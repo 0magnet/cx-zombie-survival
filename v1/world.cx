@@ -1,0 +1,478 @@
+package main
+
+// The city is a list of axis aligned boxes. A solid box blocks and can be
+// stood on. kind says how it is drawn: a plain box, or a prop with its own
+// shape over the same box.
+
+const KindBox i32 = 0
+const KindCar i32 = 1
+const KindLamp i32 = 2
+const KindTree i32 = 3
+const KindPump i32 = 4
+const KindSandbags i32 = 5
+const KindAwning i32 = 6
+const KindWaterTank i32 = 7
+const KindHydrant i32 = 8
+
+// The map grows from the city to the urban outskirts and then the
+// countryside. v1 builds the city block only.
+const RegionCity i32 = 0
+const RegionOutskirts i32 = 1
+const RegionCountryside i32 = 2
+
+// Street protest groups with signs, in 1950s style, march through the
+// apocalypse in v2. Their sign texts come from Synth.
+const ProtestGroupMax i32 = 4
+
+const SolidMax i32 = 220
+const MapEdge f32 = 88.0
+
+// The roof of the start tower.
+const RoofHeight f32 = 60.0
+
+type Solid struct {
+	x0 f32
+	y0 f32
+	z0 f32
+	x1 f32
+	y1 f32
+	z1 f32
+	r f32
+	g f32
+	b f32
+	material f32
+	kind i32
+	solid bool
+	alongX bool
+}
+
+var solids [220]Solid
+var solidCount i32
+
+func solidAdd(x0 f32, z0 f32, w f32, d f32, y0 f32, h f32, r f32, g f32, b f32, material f32, kind i32) {
+	global solids, solidCount
+	if solidCount >= SolidMax {
+		return
+	}
+	i := solidCount
+	solids[i] = Solid{x0: x0, y0: y0, z0: z0, x1: x0 + w, y1: y0 + h, z1: z0 + d, r: r, g: g, b: b, material: material, kind: kind, solid: true, alongX: w > d}
+	solidCount++
+
+}
+
+func decorAdd(x0 f32, z0 f32, w f32, d f32, y0 f32, h f32, r f32, g f32, b f32, material f32) {
+	global solids, solidCount
+	solidAdd(x0, z0, w, d, y0, h, r, g, b, material, KindBox)
+	solids[solidCount - 1].solid = false
+}
+
+// buildingAdd adds a building with a roof slab of its own color.
+func buildingAdd(x0 f32, z0 f32, w f32, d f32, h f32, r f32, g f32, b f32) {
+	solidAdd(x0, z0, w, d, 0.0, h, r, g, b, MaterialFacade, KindBox)
+	decorAdd(x0 + 0.2, z0 + 0.2, w - 0.4, d - 0.4, h, 0.06, 0.3, 0.29, 0.28, MaterialRoof)
+}
+
+func parapetAdd(x0 f32, z0 f32, w f32, d f32, top f32) {
+	solidAdd(x0, z0, w, 0.4, top, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(x0, z0 + d - 0.4, w, 0.4, top, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(x0, z0 + 0.4, 0.4, d - 0.8, top, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(x0 + w - 0.4, z0 + 0.4, 0.4, d - 0.8, top, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+}
+
+func carAdd(centerX f32, centerZ f32, alongX bool, r f32, g f32, b f32) {
+	if alongX {
+		solidAdd(centerX - 2.3, centerZ - 0.95, 4.6, 1.9, 0.0, 1.45, r, g, b, MaterialPlain, KindCar)
+	} else {
+		solidAdd(centerX - 0.95, centerZ - 2.3, 1.9, 4.6, 0.0, 1.45, r, g, b, MaterialPlain, KindCar)
+	}
+}
+
+func lampAdd(x f32, z f32) {
+	solidAdd(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, 0.2, 0.21, 0.2, MaterialPlain, KindLamp)
+}
+
+func treeAdd(x f32, z f32) {
+	solidAdd(x - 0.25, z - 0.25, 0.5, 0.5, 0.0, 5.5, 0.35, 0.25, 0.16, MaterialPlain, KindTree)
+}
+
+func cityBuild() {
+	global solidCount
+	solidCount = 0
+	// The start tower, its roof and what lies on it.
+	buildingAdd(-42.0, -42.0, 24.0, 24.0, RoofHeight, 0.62, 0.56, 0.48)
+	parapetAdd(-42.0, -42.0, 24.0, 24.0, RoofHeight)
+	solidAdd(-39.0, -39.0, 5.0, 5.0, RoofHeight, 3.2, 0.45, 0.42, 0.4, MaterialPlain, KindBox)
+	solidAdd(-28.0, -39.0, 2.6, 1.7, RoofHeight, 1.3, 0.62, 0.64, 0.62, MaterialPlain, KindBox)
+	solidAdd(-24.0, -38.5, 2.6, 1.7, RoofHeight, 1.3, 0.62, 0.64, 0.62, MaterialPlain, KindBox)
+	solidAdd(-39.0, -26.0, 3.4, 3.4, RoofHeight, 4.6, 0.42, 0.3, 0.22, MaterialPlain, KindWaterTank)
+	solidAdd(-31.0, -22.0, 4.0, 1.0, RoofHeight, 0.9, 0.55, 0.5, 0.42, MaterialPlain, KindBox)
+
+	// Streets: two crossing avenues and a ring road.
+	decorAdd(-90.0, -6.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
+	decorAdd(-6.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, MaterialRoad)
+	decorAdd(-90.0, 52.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
+	decorAdd(-90.0, -64.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
+	decorAdd(52.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, MaterialRoad)
+	decorAdd(-64.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, MaterialRoad)
+
+	// South west block, around the tower.
+	buildingAdd(-16.0, -50.0, 8.0, 18.0, 9.0, 0.7, 0.42, 0.36)
+	buildingAdd(-16.0, -29.0, 8.0, 19.0, 7.0, 0.55, 0.66, 0.62)
+	solidAdd(-8.6, -29.0, 0.6, 19.0, 3.0, 0.25, 0.82, 0.3, 0.3, MaterialPlain, KindAwning)
+	buildingAdd(-50.0, -50.0, 6.0, 40.0, 14.0, 0.52, 0.38, 0.32)
+	buildingAdd(-42.0, -15.0, 22.0, 6.0, 5.0, 0.76, 0.7, 0.55)
+
+	// North east block: the gas station and the garage with the low roof.
+	solidAdd(16.0, 16.0, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, MaterialPlain, KindBox)
+	solidAdd(31.6, 16.0, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, MaterialPlain, KindBox)
+	solidAdd(16.0, 27.6, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, MaterialPlain, KindBox)
+	solidAdd(31.6, 27.6, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, MaterialPlain, KindBox)
+	solidAdd(15.0, 15.0, 18.0, 14.0, 4.6, 0.6, 0.88, 0.3, 0.24, MaterialPlain, KindBox)
+	solidAdd(20.2, 21.4, 1.2, 0.8, 0.0, 1.5, 0.9, 0.86, 0.75, MaterialPlain, KindPump)
+	solidAdd(26.2, 21.4, 1.2, 0.8, 0.0, 1.5, 0.9, 0.86, 0.75, MaterialPlain, KindPump)
+	buildingAdd(34.0, 14.0, 14.0, 16.0, 5.0, 0.86, 0.82, 0.7)
+	solidAdd(31.0, 25.6, 2.2, 2.0, 0.0, 1.4, 0.2, 0.4, 0.3, MaterialPlain, KindBox)
+	solidAdd(32.2, 27.8, 1.8, 2.0, 0.0, 2.8, 0.55, 0.42, 0.26, MaterialPlain, KindBox)
+	buildingAdd(8.0, 36.0, 14.0, 14.0, 6.0, 0.5, 0.75, 0.72)
+	solidAdd(8.0, 35.2, 14.0, 0.8, 3.2, 0.25, 0.9, 0.85, 0.9, MaterialPlain, KindAwning)
+	buildingAdd(26.0, 36.0, 24.0, 14.0, 22.0, 0.6, 0.32, 0.26)
+	buildingAdd(8.0, 8.0, 6.0, 20.0, 10.0, 0.66, 0.6, 0.5)
+
+	// North west block.
+	buildingAdd(-50.0, 8.0, 20.0, 22.0, 28.0, 0.48, 0.44, 0.52)
+	buildingAdd(-26.0, 8.0, 18.0, 16.0, 16.0, 0.72, 0.58, 0.42)
+	buildingAdd(-28.0, 30.0, 20.0, 20.0, 12.0, 0.7, 0.28, 0.25)
+	solidAdd(-28.0, 29.2, 20.0, 0.8, 3.4, 0.3, 0.95, 0.85, 0.6, MaterialPlain, KindAwning)
+	buildingAdd(-50.0, 34.0, 18.0, 16.0, 18.0, 0.58, 0.55, 0.44)
+
+	// South east block: offices and a small park.
+	buildingAdd(10.0, -48.0, 20.0, 22.0, 36.0, 0.5, 0.52, 0.55)
+	buildingAdd(34.0, -50.0, 16.0, 20.0, 20.0, 0.66, 0.5, 0.38)
+	buildingAdd(8.0, -22.0, 22.0, 12.0, 7.0, 0.78, 0.72, 0.6)
+	decorAdd(34.0, -26.0, 16.0, 16.0, 0.0, 0.05, 0.28, 0.4, 0.22, MaterialPlain)
+	treeAdd(37.0, -22.0)
+	treeAdd(45.0, -20.0)
+	treeAdd(40.0, -14.0)
+	treeAdd(47.0, -12.0)
+
+	// The far rows past the ring road close the map.
+	buildingAdd(-90.0, 66.0, 40.0, 24.0, 34.0, 0.45, 0.42, 0.4)
+	buildingAdd(-48.0, 66.0, 44.0, 24.0, 24.0, 0.56, 0.44, 0.36)
+	buildingAdd(-2.0, 66.0, 38.0, 24.0, 42.0, 0.42, 0.45, 0.5)
+	buildingAdd(38.0, 66.0, 52.0, 24.0, 28.0, 0.6, 0.55, 0.48)
+	buildingAdd(-90.0, -90.0, 46.0, 24.0, 30.0, 0.5, 0.46, 0.42)
+	buildingAdd(-42.0, -90.0, 40.0, 24.0, 22.0, 0.62, 0.5, 0.4)
+	buildingAdd(0.0, -90.0, 44.0, 24.0, 38.0, 0.44, 0.44, 0.48)
+	buildingAdd(46.0, -90.0, 44.0, 24.0, 26.0, 0.58, 0.48, 0.42)
+	buildingAdd(66.0, -64.0, 24.0, 60.0, 32.0, 0.5, 0.42, 0.38)
+	buildingAdd(66.0, -2.0, 24.0, 66.0, 24.0, 0.46, 0.48, 0.5)
+	buildingAdd(-90.0, -64.0, 24.0, 60.0, 26.0, 0.55, 0.5, 0.44)
+	buildingAdd(-90.0, -2.0, 24.0, 66.0, 36.0, 0.44, 0.4, 0.42)
+
+	// Street props: old cars, lamps, sandbags to vault, hydrants.
+	carAdd(-2.8, -20.0, false, 0.62, 0.78, 0.74)
+	carAdd(2.9, 14.0, false, 0.85, 0.35, 0.3)
+	carAdd(-14.0, 2.8, true, 0.9, 0.82, 0.55)
+	carAdd(20.0, -3.0, true, 0.35, 0.45, 0.65)
+	carAdd(36.0, 3.2, true, 0.92, 0.6, 0.65)
+	carAdd(-30.0, -2.6, true, 0.4, 0.55, 0.42)
+	carAdd(24.0, 24.0, true, 0.95, 0.92, 0.85)
+	carAdd(58.0, 20.0, false, 0.7, 0.3, 0.42)
+	carAdd(-58.0, -30.0, false, 0.5, 0.6, 0.8)
+	carAdd(10.0, 56.0, true, 0.82, 0.74, 0.4)
+	lampAdd(-7.0, -7.0)
+	lampAdd(7.0, 7.0)
+	lampAdd(-7.0, 7.0)
+	lampAdd(7.0, -7.0)
+	lampAdd(-7.0, -30.0)
+	lampAdd(7.0, 30.0)
+	lampAdd(30.0, -7.0)
+	lampAdd(-30.0, 7.0)
+	solidAdd(8.0, -1.0, 5.0, 1.2, 0.0, 1.0, 0.62, 0.55, 0.38, MaterialPlain, KindSandbags)
+	solidAdd(-13.0, 8.0, 1.2, 5.0, 0.0, 1.0, 0.62, 0.55, 0.38, MaterialPlain, KindSandbags)
+	solidAdd(-1.0, -14.0, 5.0, 1.2, 0.0, 1.0, 0.62, 0.55, 0.38, MaterialPlain, KindSandbags)
+	solidAdd(12.0, 30.0, 1.2, 4.0, 0.0, 1.0, 0.62, 0.55, 0.38, MaterialPlain, KindSandbags)
+	solidAdd(6.6, 12.0, 0.4, 0.4, 0.0, 0.75, 0.8, 0.2, 0.15, MaterialPlain, KindHydrant)
+	solidAdd(-7.0, -12.0, 0.4, 0.4, 0.0, 0.75, 0.8, 0.2, 0.15, MaterialPlain, KindHydrant)
+	gridBuild()
+}
+
+// The grid lists, for each 10 m cell of the map, the solids that come
+// within 1 m of it, so a body only checks the solids near it.
+const GridCells i32 = 18
+const GridSize f32 = 10.0
+const GridItemMax i32 = 3000
+
+var gridStart [325]i32
+var gridItems [3000]i32
+
+func gridCell(v f32) i32 {
+	c := f32.i32((v + MapEdge + 2.0) / GridSize)
+	if c < 0 {
+		return 0
+	}
+	if c >= GridCells {
+		return GridCells - 1
+	}
+	return c
+}
+
+func gridBuild() {
+	global solids, solidCount, gridStart, gridItems
+	var counts [325]i32
+	var pass i32
+	for pass = 0; pass < 2; pass++ {
+		var i i32
+		for i = 0; i < solidCount; i++ {
+			if solids[i].solid {
+				var cx0 i32 = gridCell(solids[i].x0 - 1.0)
+				var cx1 i32 = gridCell(solids[i].x1 + 1.0)
+				var cz0 i32 = gridCell(solids[i].z0 - 1.0)
+				var cz1 i32 = gridCell(solids[i].z1 + 1.0)
+				var a i32
+				for a = cx0; a <= cx1; a++ {
+					var b i32
+					for b = cz0; b <= cz1; b++ {
+						cell := a * GridCells + b
+						if pass == 0 {
+							counts[cell] = counts[cell] + 1
+						} else {
+							slot := gridStart[cell] + counts[cell]
+							if slot < GridItemMax {
+								gridItems[slot] = i
+							}
+							counts[cell] = counts[cell] + 1
+						}
+					}
+				}
+			}
+		}
+		if pass == 0 {
+			total := 0
+			var c i32
+			for c = 0; c < GridCells * GridCells; c++ {
+				gridStart[c] = total
+				total = total + counts[c]
+				counts[c] = 0
+			}
+			gridStart[GridCells * GridCells] = total
+		}
+	}
+}
+
+// solidAt reports the index of a solid box that overlaps the square of
+// half size radius around x z between the heights bottom and top, or -1.
+// radius is at most 1 m.
+func solidAt(x f32, z f32, radius f32, bottom f32, top f32) i32 {
+	global solids, gridStart, gridItems
+	cell := gridCell(x) * GridCells + gridCell(z)
+	last := gridStart[cell + 1]
+	var k i32
+	for k = gridStart[cell]; k < last; k++ {
+		i := gridItems[k]
+		if x + radius > solids[i].x0 && x - radius < solids[i].x1 && z + radius > solids[i].z0 && z - radius < solids[i].z1 {
+			if top > solids[i].y0 && bottom < solids[i].y1 {
+				return i
+			}
+		}
+	}
+	return -1
+}
+
+// groundAt is the height of the highest top under x z that is not above
+// feet plus step, the floor a body standing at feet comes down on.
+func groundAt(x f32, z f32, radius f32, feet f32, step f32) f32 {
+	global solids, gridStart, gridItems
+	ground := 0.0
+	cell := gridCell(x) * GridCells + gridCell(z)
+	last := gridStart[cell + 1]
+	var k i32
+	for k = gridStart[cell]; k < last; k++ {
+		i := gridItems[k]
+		if x + radius > solids[i].x0 && x - radius < solids[i].x1 && z + radius > solids[i].z0 && z - radius < solids[i].z1 {
+			if solids[i].y1 <= feet + step && solids[i].y1 > ground {
+				ground = solids[i].y1
+			}
+		}
+	}
+	return ground
+}
+// bodyMove moves a body of half size radius from x z by dx dz, one axis at
+// a time so it slides along walls, and steps up ledges up to step high. It
+// returns the new x and z and whether a wall stopped it.
+func bodyMove(x f32, z f32, dx f32, dz f32, radius f32, feet f32, height f32, step f32) (f32, f32, bool) {
+	nx := x + dx
+	nz := z
+	blocked := false
+	if solidAt(nx, nz, radius, feet + step, feet + height) >= 0 {
+		nx = x
+		blocked = true
+	}
+	nz = z + dz
+	if solidAt(nx, nz, radius, feet + step, feet + height) >= 0 {
+		nz = z
+		blocked = true
+	}
+	nx = clampF(nx, 0.0 - MapEdge, MapEdge)
+	nz = clampF(nz, 0.0 - MapEdge, MapEdge)
+	return nx, nz, blocked
+}
+
+// rayHitDistance is how far along the ray from o in direction d the first
+// solid box is, up to limit.
+func rayHitDistance(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) f32 {
+	global solids, solidCount
+	best := limit
+	var i i32
+	for i = 0; i < solidCount; i++ {
+		if solids[i].solid {
+			t := rayBoxDistance(ox, oy, oz, dx, dy, dz, solids[i].x0, solids[i].y0, solids[i].z0, solids[i].x1, solids[i].y1, solids[i].z1)
+			if t >= 0.0 && t < best {
+				best = t
+			}
+		}
+	}
+	return best
+}
+
+func slabEnter(o f32, d f32, low f32, high f32) (f32, f32) {
+	if f32.abs(d) < 0.00001 {
+		if o < low || o > high {
+			return 1000000.0, -1000000.0
+		}
+		return -1000000.0, 1000000.0
+	}
+	t0 := (low - o) / d
+	t1 := (high - o) / d
+	if t0 > t1 {
+		return t1, t0
+	}
+	return t0, t1
+}
+
+func rayBoxDistance(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, x0 f32, y0 f32, z0 f32, x1 f32, y1 f32, z1 f32) f32 {
+	ax, bx := slabEnter(ox, dx, x0, x1)
+	ay, by := slabEnter(oy, dy, y0, y1)
+	az, bz := slabEnter(oz, dz, z0, z1)
+	enter := f32.max(ax, f32.max(ay, az))
+	leave := f32.min(bx, f32.min(by, bz))
+	if enter > leave || leave < 0.0 {
+		return -1.0
+	}
+	if enter < 0.0 {
+		return 0.0
+	}
+	return enter
+}
+
+// inView reports whether a point with a radius can be in front of the
+// camera, so what is behind it is not drawn.
+func inView(x f32, z f32, radius f32, cameraX f32, cameraZ f32, aheadX f32, aheadZ f32) bool {
+	dx := x - cameraX
+	dz := z - cameraZ
+	ahead := dx * aheadX + dz * aheadZ
+	if ahead < 0.0 - radius - 4.0 {
+		return false
+	}
+	return dx * dx + dz * dz < (230.0 + radius) * (230.0 + radius)
+}
+
+// worldMeshBuild captures the ground and every solid into the world mesh.
+// The city never moves, so it is built once and drawn in one call.
+func worldMeshBuild() {
+	global solids, solidCount
+	captureBegin()
+	objectSet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false)
+	partDraw(0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 600.0, 1.0, 600.0, 0.0, 0.46, 0.44, 0.41, MaterialPavement)
+	var i i32
+	for i = 0; i < solidCount; i++ {
+		centerX := (solids[i].x0 + solids[i].x1) * 0.5
+		centerZ := (solids[i].z0 + solids[i].z1) * 0.5
+		solidDraw(i, centerX, centerZ, 0.0)
+	}
+	captureEnd()
+}
+
+func worldDraw(cameraX f32, cameraY f32, cameraZ f32, aheadX f32, aheadZ f32, time f32) {
+	objectSet(cameraX, cameraY, cameraZ, 0.0, 0.0, 0.0, false)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 440.0, 440.0, 440.0, 0.0, 0.0, 0.0, 0.0, MaterialSky)
+	worldMeshDraw()
+}
+
+func solidDraw(i i32, centerX f32, centerZ f32, time f32) {
+	global solids
+	var s Solid = solids[i]
+	w := s.x1 - s.x0
+	h := s.y1 - s.y0
+	d := s.z1 - s.z0
+	if s.kind == KindBox {
+		boxDraw(s.x0, s.y0, s.z0, w, h, d, s.r, s.g, s.b, s.material)
+		return
+	}
+	if s.kind == KindCar {
+		yaw := 0.0
+		if s.alongX {
+			yaw = Pi * 0.5
+		}
+		carDraw(centerX, centerZ, yaw, s.r, s.g, s.b)
+		return
+	}
+	objectSet(centerX, s.y0, centerZ, 0.0, 0.0, 0.0, false)
+	if s.kind == KindLamp {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.16, h, 0.16, 0.5, 0.2, 0.21, 0.2, MaterialPlain)
+		partDraw(0.0, h, 0.6, 0.0, 0.0, 0.0, 0.12, 0.12, 1.3, 0.0, 0.2, 0.21, 0.2, MaterialPlain)
+		partDraw(0.0, h - 0.15, 1.1, 0.0, 0.0, 0.0, 0.4, 0.15, 0.4, 0.0, 1.0, 0.86, 0.55, MaterialGlow)
+		return
+	}
+	if s.kind == KindTree {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.35, 3.0, 0.35, 0.5, s.r, s.g, s.b, MaterialPlain)
+		partDraw(0.0, 3.6, 0.0, 0.0, 0.3, 0.0, 2.6, 2.2, 2.6, 0.0, 0.2, 0.36, 0.18, MaterialPlain)
+		partDraw(0.0, 4.9, 0.0, 0.0, 0.9, 0.0, 1.7, 1.4, 1.7, 0.0, 0.24, 0.42, 0.2, MaterialPlain)
+		return
+	}
+	if s.kind == KindPump {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, s.r, s.g, s.b, MaterialPlain)
+		partDraw(0.0, h - 0.35, 0.0, 0.0, 0.0, 0.0, w + 0.04, 0.4, d + 0.04, 0.0, 0.85, 0.2, 0.18, MaterialPlain)
+		partDraw(0.0, h + 0.15, 0.0, 0.0, 0.0, 0.0, 0.5, 0.3, 0.12, 0.0, 1.0, 0.95, 0.8, MaterialGlow)
+		return
+	}
+	if s.kind == KindSandbags {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h * 0.5, d, 0.5, s.r, s.g, s.b, MaterialPlain)
+		partDraw(0.0, h * 0.5, 0.0, 0.0, 0.0, 0.0, w * 0.92, h * 0.5, d * 0.85, 0.5, s.r * 0.9, s.g * 0.9, s.b * 0.85, MaterialPlain)
+		return
+	}
+	if s.kind == KindAwning {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, s.r, s.g, s.b, MaterialPlain)
+		return
+	}
+	if s.kind == KindWaterTank {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w * 0.8, 1.2, d * 0.8, 0.5, 0.25, 0.22, 0.2, MaterialPlain)
+		partDraw(0.0, 1.2, 0.0, 0.0, 0.0, 0.0, w, h - 2.0, d, 0.5, s.r, s.g, s.b, MaterialPlain)
+		partDraw(0.0, h - 0.8, 0.0, 0.0, Pi * 0.25, 0.0, w * 0.8, 0.8, d * 0.8, 0.5, 0.3, 0.24, 0.2, MaterialPlain)
+		return
+	}
+	if s.kind == KindHydrant {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, s.r, s.g, s.b, MaterialPlain)
+		partDraw(0.0, h * 0.6, 0.0, 0.0, 0.0, 0.0, 0.5, 0.12, 0.14, 0.0, s.r, s.g, s.b, MaterialPlain)
+		return
+	}
+}
+
+// carDraw draws a rounded old sedan with tail fins and chrome.
+func carDraw(centerX f32, centerZ f32, yaw f32, r f32, g f32, b f32) {
+	objectSet(centerX, 0.0, centerZ, yaw, 0.0, 0.0, false)
+	partDraw(0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 1.9, 0.55, 4.6, 0.5, r, g, b, MaterialPlain)
+	partDraw(0.0, 0.8, -0.2, 0.0, 0.0, 0.0, 1.6, 0.5, 2.2, 0.5, r * 0.95, g * 0.95, b * 0.95, MaterialPlain)
+	partDraw(0.0, 0.85, -0.2, 0.0, 0.0, 0.0, 1.64, 0.38, 2.0, 0.5, 0.18, 0.22, 0.26, MaterialPlain)
+	partDraw(0.0, 1.32, -0.2, 0.0, 0.0, 0.0, 1.5, 0.06, 1.9, 0.0, 0.92, 0.9, 0.84, MaterialPlain)
+	partDraw(0.0, 0.32, 2.32, 0.0, 0.0, 0.0, 1.95, 0.2, 0.12, 0.0, 0.8, 0.8, 0.82, MaterialPlain)
+	partDraw(0.0, 0.32, -2.32, 0.0, 0.0, 0.0, 1.95, 0.2, 0.12, 0.0, 0.8, 0.8, 0.82, MaterialPlain)
+	partDraw(0.62, 0.55, 2.3, 0.0, 0.0, 0.0, 0.3, 0.2, 0.06, 0.0, 1.0, 0.95, 0.7, MaterialGlow)
+	partDraw(-0.62, 0.55, 2.3, 0.0, 0.0, 0.0, 0.3, 0.2, 0.06, 0.0, 1.0, 0.95, 0.7, MaterialGlow)
+	partDraw(0.85, 0.8, -1.9, -0.5, 0.0, 0.0, 0.08, 0.35, 0.9, 0.0, r, g, b, MaterialPlain)
+	partDraw(-0.85, 0.8, -1.9, -0.5, 0.0, 0.0, 0.08, 0.35, 0.9, 0.0, r, g, b, MaterialPlain)
+	partDraw(0.9, 0.18, 1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, MaterialPlain)
+	partDraw(-0.9, 0.18, 1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, MaterialPlain)
+	partDraw(0.9, 0.18, -1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, MaterialPlain)
+	partDraw(-0.9, 0.18, -1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, MaterialPlain)
+}

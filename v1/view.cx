@@ -1,0 +1,263 @@
+package main
+
+// What the player holds, drawn in camera space after the world: x is to
+// the right, y up and z ahead, in meters from the eye.
+
+const SleeveR f32 = 0.34
+const SleeveG f32 = 0.24
+const SleeveB f32 = 0.16
+const HandR f32 = 0.9
+const HandG f32 = 0.72
+const HandB f32 = 0.6
+
+// viewObject places the next parts in camera space. The shader mirrors x
+// in camera space back, so x is to the right here.
+func viewObject(x f32, y f32, z f32, yaw f32, pitch f32, roll f32) {
+	objectSet(x, y, z, yaw, pitch, roll, true)
+}
+
+// handDraw draws a fist at x y z with its forearm reaching back and down.
+func handDraw(x f32, y f32, z f32, pitch f32, yaw f32) {
+	viewObject(x, y, z, yaw, pitch, 0.0)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.065, 0.07, 0.085, 0.0, HandR, HandG, HandB, MaterialSkin)
+	partDraw(0.0, -0.01, -0.03, 0.95, 0.0, 0.0, 0.075, 0.3, 0.075, -0.5, SleeveR, SleeveG, SleeveB, MaterialPlain)
+}
+
+func legDraw(x f32, y f32, z f32, raise f32) {
+	viewObject(x, y, z, 0.0, 0.0, 0.0)
+	partDraw(0.0, 0.0, 0.0, 0.0 - raise, 0.0, 0.0, 0.16, 0.95, 0.16, -0.5, 0.22, 0.22, 0.25, MaterialPlain)
+	partDraw(0.0, 0.0, 0.0, 0.0 - raise, 0.0, 0.0, 0.17, 0.1, 0.28, -10.0, 0.12, 0.08, 0.06, MaterialPlain)
+}
+
+func viewDraw(time f32) {
+	global player
+	viewSpaceBegin()
+	if player.state == StateDead {
+		return
+	}
+	if player.state == StateGlide {
+		gliderBarDraw(time)
+		return
+	}
+	if player.state == StateFinisher {
+		finisherDraw()
+		return
+	}
+	var bob f32 = player.bob
+	bx := f32.sin(bob) * 0.012
+	by := f32.abs(f32.cos(bob)) * 0.014 - player.dip * 0.15
+	if player.radioOut {
+		radioDraw(bx, by, time)
+		handDraw(0.24 + bx, -0.34 + by, 0.42, 0.2, 0.0)
+		return
+	}
+	var kind i32 = player.swingKind
+	s := 0.0
+	if player.swing >= 0.0 {
+		s = clampF(player.swing / swingDuration(kind), 0.0, 1.0)
+	}
+	ext := f32.sin(s * Pi)
+	if player.swing >= 0.0 && (kind == SwingKick || kind == SwingSlideKick) {
+		if kind == SwingKick {
+			legDraw(0.08, -0.95, 0.15, 0.7 + ext * 0.9)
+		} else {
+			legDraw(0.12, -0.75, 0.2, 1.2 + ext * 0.35)
+		}
+	}
+	if player.state == StateSlide && player.swing < 0.0 {
+		legDraw(0.1, -0.78, 0.25, 1.25)
+	}
+	var w i32 = player.weapon
+	if w == WeaponFists {
+		rx := 0.2
+		ry := -0.25
+		rz := 0.45
+		lx := -0.2
+		ly := -0.27
+		lz := 0.42
+		if player.swing >= 0.0 && kind == SwingPunch {
+			if player.punchSide == 0 {
+				rx = mixF(0.2, 0.03, ext)
+				ry = mixF(-0.25, -0.12, ext)
+				rz = mixF(0.45, 0.82, ext)
+			} else {
+				lx = mixF(-0.2, -0.03, ext)
+				ly = mixF(-0.27, -0.12, ext)
+				lz = mixF(0.42, 0.82, ext)
+			}
+		}
+		handDraw(rx + bx, ry + by, rz, 0.0, 0.0)
+		handDraw(lx + bx, ly + by, lz, 0.0, 0.0)
+		return
+	}
+	if w == WeaponKnife {
+		yaw := 0.3
+		hx := 0.22
+		if player.swing >= 0.0 {
+			yaw = mixF(0.9, -1.0, easeF(s, 0.05, 0.6))
+			hx = mixF(0.3, -0.05, easeF(s, 0.05, 0.6))
+		}
+		viewObject(hx + bx, -0.22 + by, 0.5, 0.0 - yaw, -0.55, 0.0)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.03, 0.035, 0.12, 0.0, 0.2, 0.13, 0.08, MaterialPlain)
+		partDraw(0.0, 0.0, 0.16, 0.0, 0.0, 0.0, 0.012, 0.045, 0.22, 0.0, 0.82, 0.84, 0.86, MaterialPlain)
+		partDraw(0.0, 0.0, 0.065, 0.0, 0.0, 0.0, 0.06, 0.02, 0.02, 0.0, 0.5, 0.5, 0.52, MaterialPlain)
+		handDraw(hx + bx, -0.25 + by, 0.45, 0.0, 0.0)
+		handDraw(-0.22 + bx, -0.3 + by, 0.38, 0.0, 0.0)
+		return
+	}
+	if w == WeaponAxe {
+		pitch := -0.5
+		az := 0.45
+		ay := -0.2
+		if player.swing >= 0.0 {
+			pitch = mixF(-1.3, 1.1, easeF(s, 0.25, 0.6))
+			az = mixF(0.35, 0.62, easeF(s, 0.25, 0.6))
+			ay = mixF(-0.08, -0.28, easeF(s, 0.25, 0.6))
+		}
+		viewObject(0.22 + bx, ay + by, az, 0.15, pitch, 0.0)
+		partDraw(0.0, 0.0, 0.0, Pi * 0.5, 0.0, 0.0, 0.045, 0.7, 0.045, 0.3, 0.48, 0.33, 0.18, MaterialPlain)
+		partDraw(0.0, 0.07, 0.5, 0.0, 0.0, 0.0, 0.03, 0.2, 0.12, 0.0, 0.7, 0.72, 0.74, MaterialPlain)
+		partDraw(0.0, 0.04, 0.42, 0.0, 0.0, 0.0, 0.05, 0.1, 0.1, 0.0, 0.7, 0.15, 0.12, MaterialPlain)
+		handDraw(0.22 + bx, ay - 0.02 + by, az, 0.0, 0.0)
+		handDraw(-0.2 + bx, -0.3 + by, 0.38, 0.0, 0.0)
+		return
+	}
+	// pistol
+	var recoil f32 = player.muzzle * 5.0
+	viewObject(0.19 + bx, -0.21 + by + recoil * 0.04, 0.48 - recoil * 0.05, 0.0, recoil * 0.9, 0.0)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.045, 0.055, 0.22, 0.0, 0.16, 0.16, 0.18, MaterialPlain)
+	partDraw(0.0, -0.07, -0.06, -0.25, 0.0, 0.0, 0.04, 0.11, 0.055, 0.0, 0.3, 0.2, 0.12, MaterialPlain)
+	partDraw(0.0, 0.035, 0.1, 0.0, 0.0, 0.0, 0.01, 0.015, 0.01, 0.0, 0.5, 0.5, 0.5, MaterialPlain)
+	if player.muzzle > 0.0 {
+		partDraw(0.0, 0.0, 0.17, 0.0, 0.0, time * 20.0, 0.1, 0.1, 0.06, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+	}
+	handDraw(0.19 + bx, -0.27 + by + recoil * 0.04, 0.44 - recoil * 0.05, 0.0, 0.0)
+	handDraw(-0.2 + bx, -0.3 + by, 0.38, 0.0, 0.0)
+}
+
+// radioDraw draws the handheld radio: a box with a dial that glows with
+// the strength of the signal and an antenna.
+func radioDraw(bx f32, by f32, time f32) {
+	global radio
+	viewObject(-0.15 + bx, -0.17 + by, 0.5, 0.25, 0.2, 0.0)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.085, 0.14, 0.045, 0.0, 0.33, 0.36, 0.26, MaterialPlain)
+	partDraw(0.0, 0.035, -0.024, 0.0, 0.0, 0.0, 0.066, 0.032, 0.004, 0.0, 0.25 + radio.voice * 0.7, 0.3 + radio.voice * 0.7, 0.15, MaterialGlow)
+	partDraw(0.0, -0.032, -0.024, 0.0, 0.0, 0.0, 0.06, 0.045, 0.003, 0.0, 0.12, 0.12, 0.12, MaterialPlain)
+	partDraw(-0.03, 0.07, 0.0, 0.0, 0.0, 0.0, 0.008, 0.2, 0.008, 0.5, 0.75, 0.75, 0.78, MaterialPlain)
+	partDraw(0.026, 0.075, 0.0, 0.0, 0.0, 0.0, 0.02, 0.016, 0.02, 0.0, 0.2, 0.2, 0.2, MaterialPlain)
+	needle := -0.027 + i32.f32(radio.channel - 1) * 0.018
+	partDraw(needle, 0.035, -0.027, 0.0, 0.0, 0.0, 0.003, 0.028, 0.002, 0.0, 0.95, 0.2, 0.15, MaterialGlow)
+	handDraw(-0.15 + bx, -0.23 + by, 0.47, 0.0, 0.0)
+}
+
+// gliderBarDraw draws the control bar with both hands on it and the fuel
+// gauge clamped to its middle.
+func gliderBarDraw(time f32) {
+	global glider
+	shake := f32.sin(time * 50.0) * 0.002 * glider.throttle
+	viewObject(0.0, -0.36 + shake, 0.66, 0.0, 0.0, 0.0 - glider.roll * 0.3)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.1, 0.025, 0.025, 0.0, 0.72, 0.74, 0.76, MaterialPlain)
+	partDraw(-0.55, 0.0, 0.0, -0.35, 0.0, -0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, MaterialPlain)
+	partDraw(0.55, 0.0, 0.0, -0.35, 0.0, 0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, MaterialPlain)
+	// fuel gauge: a dark housing and a bar from red to green, fed from the left
+	f := clampF(glider.fuel / 100.0, 0.0, 1.0)
+	partDraw(0.0, 0.04, -0.005, 0.0, 0.0, 0.0, 0.13, 0.045, 0.03, 0.0, 0.08, 0.08, 0.09, MaterialPlain)
+	width := 0.11 * f + 0.001
+	partDraw(-0.055 + width * 0.5, 0.04, -0.022, 0.0, 0.0, 0.0, width, 0.022, 0.003, 0.0, 1.0 - f, 0.25 + f * 0.75, 0.15, MaterialGlow)
+	partDraw(-0.055, 0.04, -0.023, 0.0, 0.0, 0.0, 0.003, 0.03, 0.003, 0.0, 0.9, 0.2, 0.15, MaterialGlow)
+	partDraw(0.0, 0.072, -0.01, 0.0, 0.0, 0.0, 0.04, 0.014, 0.01, 0.0, 0.9, 0.82, 0.6, MaterialPlain)
+	handDraw(0.27, -0.35 + shake, 0.64, -0.5, 0.0)
+	handDraw(-0.27, -0.35 + shake, 0.64, -0.5, 0.0)
+}
+// finisherDraw draws the hands of the finisher at its time.
+func finisherDraw() {
+	global player
+	var t f32 = player.stateTime
+	var kind i32 = player.finisherKind
+	var i i32 = player.finisherTarget
+	skinR := zombieSkinR(i)
+	skinG := zombieSkinG(i)
+	skinB := zombieSkinB(i)
+	if kind == FinisherHead {
+		rise := easeF(t, 0.0, 0.35)
+		twist := easeF(t, 0.35, 0.95)
+		pull := easeF(t, 0.95, 1.3)
+		drop := easeF(t, 1.3, 1.7)
+		lx := mixF(-0.3, -0.17, rise)
+		ly := mixF(-0.55, 0.0, rise)
+		lz := mixF(0.35, 0.92, rise)
+		turn := twist * 0.9 + f32.sin(twist * Pi * 3.0) * 0.08
+		holdX := f32.sin(turn) * 0.04
+		holdY := ly + pull * 0.18 - drop * 0.6
+		holdZ := lz - pull * 0.28
+		hx := pull * 0.12
+		handDraw(0.0 - 0.17 * f32.cos(turn) + holdX + hx, holdY - 0.17 * f32.sin(turn) * 0.3, holdZ, 0.0, 0.0)
+		handDraw(0.17 * f32.cos(turn) + holdX + hx, holdY + 0.17 * f32.sin(turn) * 0.3, holdZ, 0.0, 0.0)
+		if t < 0.35 {
+			handDraw(lx, ly, lz, 0.0, 0.0)
+			handDraw(0.0 - lx, ly, lz, 0.0, 0.0)
+		}
+		if t >= 0.95 && t < 1.3 {
+			viewObject(holdX + hx, holdY - 0.05, holdZ + 0.03, turn, 0.0, turn * 0.5)
+			headDraw(0.0, -0.1, 0.0, skinR, skinG, skinB, 0, 0.0)
+			partDraw(0.0, -0.12, 0.0, 0.0, 0.0, 0.0, 0.14, 0.05, 0.14, 0.0, 0.45, 0.02, 0.03, MaterialBlood)
+		}
+		return
+	}
+	if kind == FinisherHeart {
+		handDraw(-0.17, -0.06, 0.74, 0.0, 0.0)
+		back := easeF(t, 0.0, 0.3)
+		thrust := easeF(t, 0.3, 0.45)
+		out := easeF(t, 0.95, 1.2)
+		rx := mixF(mixF(0.25, 0.2, back), 0.04, thrust)
+		ry := mixF(mixF(-0.45, -0.32, back), -0.2, thrust)
+		rz := mixF(mixF(0.35, 0.3, back), 0.86, thrust)
+		if t > 0.45 && t < 0.95 {
+			rx = rx + f32.sin(t * 60.0) * 0.006
+		}
+		rx = mixF(rx, 0.12, out)
+		ry = mixF(ry, -0.13, out)
+		rz = mixF(rz, 0.5, out)
+		handDraw(rx, ry, rz, 0.0, 0.0)
+		if t >= 0.95 {
+			beat := 1.0 + f32.abs(f32.sin(t * 14.0)) * 0.25
+			squeeze := 1.0 - easeF(t, 1.25, 1.55) * 0.6
+			viewObject(rx, ry + 0.07, rz + 0.02, 0.4, 0.2, 0.0)
+			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1 * beat * squeeze, 0.11 * beat, 0.09 * beat * squeeze, 0.0, 0.55, 0.04, 0.06, MaterialBlood)
+			partDraw(0.02, 0.06, 0.0, 0.3, 0.0, 0.0, 0.03, 0.05, 0.03, 0.0, 0.45, 0.05, 0.08, MaterialBlood)
+		}
+		return
+	}
+	// tear off an arm and hit with it
+	grab := easeF(t, 0.0, 0.3)
+	rip := easeF(t, 0.3, 0.55)
+	pass := easeF(t, 0.55, 0.8)
+	hit := easeF(t, 0.8, 1.2)
+	toss := easeF(t, 1.6, 1.9)
+	lx := mixF(mixF(-0.3, -0.22, grab), -0.32, rip)
+	ly := mixF(mixF(-0.5, -0.17, grab), -0.24, rip)
+	lz := mixF(mixF(0.35, 0.8, grab), 0.5, rip)
+	if t < 0.8 {
+		handDraw(lx, ly, lz, 0.0, 0.0)
+	} else {
+		handDraw(-0.22, -0.32, 0.38, 0.0, 0.0)
+	}
+	rx := mixF(mixF(0.25, 0.22, pass), 0.02, hit)
+	ry := mixF(mixF(-0.4, 0.2, pass), -0.02, hit)
+	rz := mixF(mixF(0.35, 0.42, pass), 0.78, hit)
+	rx = mixF(rx, 0.3, toss)
+	ry = mixF(ry, -0.5, toss)
+	handDraw(rx, ry, rz, 0.0, 0.0)
+	if t >= 0.5 && t < 1.75 {
+		if t < 0.8 {
+			viewObject(lx, ly, lz, 0.0, 0.3, 0.0)
+			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.13, 0.66, 0.13, -0.5, skinR, skinG, skinB, MaterialSkin)
+			partDraw(0.0, 0.03, 0.0, 0.0, 0.0, 0.0, 0.15, 0.06, 0.15, 0.0, 0.45, 0.02, 0.03, MaterialBlood)
+		} else {
+			swingPitch := mixF(-2.6, 0.6, hit)
+			viewObject(rx, ry, rz, 0.0, swingPitch, 0.0)
+			partDraw(0.0, 0.0, 0.0, Pi, 0.0, 0.0, 0.13, 0.66, 0.13, -0.5, skinR, skinG, skinB, MaterialSkin)
+			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.15, 0.06, 0.15, 0.0, 0.45, 0.02, 0.03, MaterialBlood)
+		}
+	}
+}

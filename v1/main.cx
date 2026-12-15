@@ -1,0 +1,262 @@
+package main
+
+import "sys/gl"
+import "sys/glfw"
+import "sys/os"
+
+// CX Zombie Survival, v1. A working title until Synth names the game.
+//
+// The scene argument starts the game in a set place, which the browser
+// tests use for screenshots: 0 the roof, 2 the glider in flight, 3 to 5 a
+// fight with each finisher, 6 the radio, 7 the survivor found.
+
+const SceneRoof i32 = 0
+const SceneGlider i32 = 2
+const SceneFinisherHead i32 = 3
+const SceneFinisherHeart i32 = 4
+const SceneFinisherArm i32 = 5
+const SceneRadio i32 = 6
+const SceneSurvivor i32 = 7
+
+type Game struct {
+	scene i32
+	time f32
+	frame i32
+	hudWait f32
+	sceneDone bool
+	throttleHeld bool
+	width i32
+	height i32
+}
+
+var game Game
+
+func argumentNumber(index i32, fallback i32) i32 {
+	var buffer [16]ui8
+	length := os.ArgRead(index, buffer)
+	if length <= 0 {
+		return fallback
+	}
+	n := 0
+	var k i32
+	for k = 0; k < length; k++ {
+		n = n * 10 + ui8.i32(buffer[k]) - 48
+	}
+	return n
+}
+
+func worldReset() {
+	global axeTaken, ammoTaken, player
+	cityBuild()
+	worldMeshBuild()
+	zombiesSpawn()
+	survivorReset()
+	gliderReset()
+	radioReset()
+	axeTaken = false
+	player.weapon = WeaponKnife
+	player.ammo = 12
+	ammoTaken = false
+	playerReset()
+}
+
+// sceneSetup puts the player where a test scene starts.
+func sceneSetup() {
+	global game, player, glider, zombies, zombieCount, radio
+	if game.scene == SceneGlider {
+		gliderMount()
+		glider.x = -6.0
+		glider.y = 38.0
+		glider.z = -8.0
+		glider.fuel = 55.0
+		glider.pitch = -0.05
+		game.throttleHeld = true
+	}
+	if game.scene >= SceneFinisherHead && game.scene <= SceneFinisherArm {
+		player.x = 2.5
+		player.y = 0.0
+		player.z = 30.0
+		player.yaw = 0.0
+		player.pitch = -0.1
+		player.weapon = WeaponFists
+		player.finisherNext = game.scene - SceneFinisherHead
+		player.hp = 55.0
+		zombieAdd(2.5, 32.0, game.scene + 2)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(5.0, 35.0, 1)
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
+	if game.scene == SceneRadio {
+		player.radioOut = true
+		radio.channel = RadioSurvivorChannel
+		player.yaw = yawToward(SurvivorStartX - player.x, SurvivorStartZ - player.z)
+		player.pitch = -0.15
+	}
+	if game.scene == SceneSurvivor {
+		player.x = SurvivorStartX - 5.0
+		player.y = SurvivorStartY
+		player.z = SurvivorStartZ
+		player.yaw = Pi * 0.5
+		player.pitch = -0.1
+	}
+}
+
+func sceneUpdate() {
+	global game, zombieCount
+	if game.sceneDone {
+		return
+	}
+	if game.scene >= SceneFinisherHead && game.scene <= SceneFinisherArm && game.time > 0.9 {
+		game.sceneDone = true
+		finisherStart(zombieCount - 3)
+	}
+}
+
+func hudSend(dt f32) {
+	global game, player, glider, survivor
+	game.hudWait = game.hudWait - dt
+	if game.hudWait > 0.0 {
+		return
+	}
+	game.hudWait = 0.1
+	gliding := 0
+	if player.state == StateGlide {
+		gliding = 1
+	}
+	found := 0
+	if survivor.found {
+		found = 1
+	}
+	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d found %d shp %d kills %d state %d px %d py %d pz %d t %d frames %d sx %d sz %d\n", f32.i32(player.hp + 0.5), player.weapon, player.ammo, gliding, f32.i32(glider.fuel + 0.5), found, f32.i32(survivor.hp), player.kills, player.state, f32.i32(player.x), f32.i32(player.y), f32.i32(player.z), f32.i32(game.time), game.frame, f32.i32(survivor.x), f32.i32(survivor.z))
+}
+
+func main() {
+	global game, input, player, glider
+	game.scene = argumentNumber(0, 0)
+	game.width = argumentNumber(1, 960)
+	game.height = argumentNumber(2, 540)
+	glfw.Init()
+	input.window = glfw.CreateWindow(game.width, game.height, "CX Zombie Survival")
+	glfw.MakeContextCurrent(input.window)
+	glfw.SetMouseButtonCallback(input.window, mouseButtonEvent)
+	rendererInit()
+	gl.Viewport(0, 0, game.width, game.height)
+	worldReset()
+	sceneSetup()
+	printf("@ready\n")
+	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
+	os.OutputFlush()
+	aspect := i32.f32(game.width) / i32.f32(game.height)
+	last := glfw.GetTime()
+	for !glfw.ShouldClose(input.window) {
+		now := glfw.GetTime()
+		frameTime := f64.f32(now - last)
+		dt := clampF(frameTime, 0.001, 0.05)
+		last = now
+		game.time = game.time + dt
+		game.frame++
+		inputRead()
+		sceneUpdate()
+		weaponSelect()
+		interact()
+		radioUpdate(dt)
+		attackStart()
+		attackUpdate(dt)
+		playerUpdate(dt)
+		gliderUpdate(dt)
+		finisherUpdate(dt)
+		zombiesUpdate(dt)
+		survivorUpdate(dt)
+		particlesUpdate(dt)
+		hudSend(dt)
+		drawStart := glfw.GetTime()
+
+		// camera
+		var cameraX f32 = player.x
+		var cameraY f32 = player.y + player.eye - player.dip * 0.4
+		var cameraZ f32 = player.z
+		var yaw f32 = player.yaw
+		var pitch f32 = player.pitch
+		var roll f32 = player.roll
+		if player.state == StateGlide {
+			cameraY = glider.y + 0.45
+			yaw = glider.yaw
+			pitch = glider.pitch * 0.6 - 0.1
+			roll = glider.roll * 0.8
+		}
+		if player.state == StateWalk && player.grounded {
+			cameraY = cameraY + f32.abs(f32.sin(player.bob)) * 0.04
+		}
+		frameBegin(cameraX, cameraY, cameraZ, yaw, pitch, roll, aspect, 1.45)
+		effectSet(player.hurt * 0.5)
+		fx := f32.sin(yaw)
+		fz := f32.cos(yaw)
+		worldDraw(cameraX, cameraY, cameraZ, fx, fz, game.time)
+		gliderDraw(game.time)
+		pickupsDraw(game.time)
+		zombiesDraw(cameraX, cameraZ, fx, fz, game.time)
+		survivorDraw(game.time)
+		particlesDraw(cameraX, cameraZ, fx, fz)
+		effectSet(0.0)
+		viewDraw(game.time)
+		perfAdd(f64.f32(drawStart - now), f64.f32(glfw.GetTime() - drawStart), frameTime)
+		os.OutputFlush()
+		glfw.PollEvents()
+		glfw.SwapBuffers(input.window)
+	}
+}
+
+// pickupsDraw draws what lies in the city to take: the axe on the roof and
+// a box of pistol rounds at the gas station.
+func pickupsDraw(time f32) {
+	global axeTaken, ammoTaken
+	if !axeTaken {
+		objectSet(AxeX, RoofHeight + 0.04, AxeZ, 0.6, 0.0, Pi * 0.5, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.75, 0.05, 0.0, 0.48, 0.33, 0.18, MaterialPlain)
+		partDraw(0.0, 0.36, 0.06, 0.0, 0.0, 0.0, 0.04, 0.12, 0.2, 0.0, 0.7, 0.72, 0.74, MaterialPlain)
+		partDraw(0.0, 0.36, -0.03, 0.0, 0.0, 0.0, 0.06, 0.1, 0.1, 0.0, 0.7, 0.15, 0.12, MaterialPlain)
+		objectSet(AxeX, RoofHeight + 0.6 + f32.sin(time * 3.0) * 0.08, AxeZ, time, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+	}
+	if !ammoTaken {
+		objectSet(AmmoX, 0.0, AmmoZ, 0.3, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.22, 0.28, 0.5, 0.3, 0.35, 0.22, MaterialPlain)
+		partDraw(0.0, 0.22, 0.0, 0.0, 0.0, 0.0, 0.42, 0.04, 0.3, 0.5, 0.75, 0.6, 0.2, MaterialPlain)
+		objectSet(AmmoX, 0.7 + f32.sin(time * 3.0) * 0.08, AmmoZ, time, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+	}
+}
+
+
+// Perf sums frame times so the page can show and tests can read the frame
+// rate: @perf frames updateMs drawMs draws, every two seconds.
+type Perf struct {
+	frames i32
+	update f32
+	draw f32
+	wait f32
+}
+
+var perf Perf
+
+func perfAdd(updateTime f32, drawTime f32, dt f32) {
+	global perf, renderer
+	perf.frames++
+	perf.update = perf.update + updateTime
+	perf.draw = perf.draw + drawTime
+	perf.wait = perf.wait + dt
+	if perf.wait >= 2.0 {
+		n := i32.f32(perf.frames)
+		printf("@perf fps %d update %f draw %f draws %d\n", f32.i32(n / perf.wait + 0.5), perf.update / n * 1000.0, perf.draw / n * 1000.0, renderer.draws)
+		perf.frames = 0
+		perf.update = 0.0
+		perf.draw = 0.0
+		perf.wait = 0.0
+	}
+	renderer.draws = 0
+}
+
