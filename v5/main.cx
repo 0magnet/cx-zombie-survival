@@ -1,0 +1,1152 @@
+package main
+
+import "sys/gl"
+import "sys/glfw"
+import "sys/os"
+
+// CX Zombie Survival, v5. A working title until Synth names the game.
+//
+// The scene argument starts the game in a set place, which the browser
+// tests use to drive each feature and take screenshots. See sceneSetup.
+
+const SceneRoof i32 = 0
+const SceneGlider i32 = 2
+const SceneFinisherHead i32 = 3
+const SceneFinisherHeart i32 = 4
+const SceneFinisherArm i32 = 5
+const SceneRadio i32 = 6
+const SceneSurvivor i32 = 7
+const SceneGliderNoFuel i32 = 8
+const SceneGliderCrash i32 = 9
+const SceneVault i32 = 10
+const SceneWallRun i32 = 11
+const SceneSlide i32 = 12
+const ScenePistol i32 = 13
+const SceneGirlBoss i32 = 14
+const SceneOrders i32 = 15
+const SceneCraft i32 = 16
+const ScenePans i32 = 17
+const SceneProtest i32 = 18
+const SceneFinisherStomp i32 = 19
+const SceneFinisherJaw i32 = 20
+const SceneOutskirts i32 = 21
+const SceneGirlBossBlue i32 = 22
+const ScenePanLineup i32 = 23
+const SceneLedge i32 = 24
+const SceneLadder i32 = 25
+const SceneWalkway i32 = 26
+const SceneZombieLadder i32 = 27
+const SceneCompanionLadder i32 = 28
+const SceneNightStreet i32 = 29
+const SceneRooftops i32 = 30
+const SceneFinisherDeath i32 = 31
+const SceneFinisherLateDeath i32 = 32
+const SceneMelee i32 = 33
+const SceneMeleeWall i32 = 34
+const SceneMeleeLadder i32 = 35
+const SceneCompanionPan i32 = 36
+// v4
+const SceneBaseGate i32 = 37
+const SceneFood i32 = 38
+const SceneFlashlight i32 = 39
+const SceneSeismograph i32 = 40
+const SceneManhole i32 = 41
+const SceneTremor i32 = 42
+const SceneBus i32 = 43
+const SceneBusPlates i32 = 44
+const SceneBusWindow i32 = 45
+const SceneBaseBench i32 = 46
+const SceneMetro i32 = 47
+const SceneMetroDark i32 = 48
+const SceneGenerator i32 = 49
+const SceneClueTrail i32 = 50
+const SceneSlideWall i32 = 51
+const SceneFinisherWall i32 = 52
+const SceneBaseView i32 = 53
+const SceneStationView i32 = 54
+const SceneGeneratorSpawn i32 = 55
+const SceneBusView i32 = 56
+// v5
+const SceneFarmDoor i32 = 57
+const SceneFarm i32 = 58
+const SceneFarmView i32 = 59
+const SceneInvasion i32 = 60
+const SceneMole i32 = 61
+const SceneZeppelin i32 = 62
+const SceneTroopers i32 = 63
+const SceneFarmShaft i32 = 64
+const SceneTowerView i32 = 65
+const SceneCompanionBus i32 = 66
+const SceneCompanionStairs i32 = 67
+const SceneInvasionCity i32 = 68
+const SceneBaseInvasion i32 = 69
+const SceneZombieWake i32 = 70
+const SceneGirlBossView i32 = 71
+const SceneBusBomb i32 = 72
+const SceneFarmWalk i32 = 73
+const SceneMoleKill i32 = 74
+const SceneInvasionView i32 = 75
+
+
+type Game struct {
+	scene i32
+	time f32
+	frame i32
+	hudWait f32
+	sceneDone bool
+	throttleHeld bool
+	width i32
+	height i32
+	region i32
+	slow f32
+	trailStep i32
+	trailWait f32
+	frameTime f32
+}
+
+var game Game
+
+func argumentNumber(index i32, fallback i32) i32 {
+	var buffer [16]ui8
+	length := os.ArgRead(index, buffer)
+	if length <= 0 {
+		return fallback
+	}
+	n := 0
+	var k i32
+	for k = 0; k < length; k++ {
+		n = n * 10 + ui8.i32(buffer[k]) - 48
+	}
+	return n
+}
+
+func worldReset() {
+	global axeTaken, ammoTaken, player
+	cityBuild()
+	worldMeshBuild()
+	zombiesSpawn()
+	survivorsReset()
+	gliderReset()
+	radioReset()
+	craftReset()
+	protestReset()
+	cluesReset()
+	generatorReset()
+	busReset()
+	soldiersReset()
+	farmReset()
+	invasionReset()
+	axeTaken = false
+	player.weapon = WeaponKnife
+	player.ammo = 12
+	ammoTaken = false
+	playerReset()
+}
+
+// zombiesClear lays down every zombie within radius of x z, so a test
+// scene starts without them.
+func zombiesClear(x f32, z f32, radius f32) {
+	global zombies, zombieCount
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if lengthXZ(zombies[k].x - x, zombies[k].z - z) < radius {
+			zombies[k].state = ZombieDead
+			zombies[k].fall = 1.0
+			zombies[k].x = zombies[k].x + 200.0
+		}
+	}
+}
+
+func playerPlace(x f32, y f32, z f32, yaw f32, pitch f32) {
+	global player
+	player.x = x
+	player.y = y
+	player.z = z
+	player.yaw = yaw
+	player.pitch = pitch
+}
+
+func survivorPlace(i i32, x f32, z f32, found bool) {
+	global survivors
+	survivors[i].x = x
+	survivors[i].y = 0.0
+	survivors[i].z = z
+	survivors[i].homeX = x
+	survivors[i].homeZ = z
+	survivors[i].found = found
+}
+
+// sceneSetup puts the player where a test scene starts.
+func sceneSetup() {
+	global game, player, glider, zombies, zombieCount, radio, survivors, inventory
+	var scene i32 = game.scene
+	if scene == SceneGlider {
+		gliderMount()
+		glider.x = -6.0
+		glider.y = 38.0
+		glider.z = -8.0
+		glider.fuel = 55.0
+		glider.pitch = -0.05
+		game.throttleHeld = true
+	}
+	if scene == SceneGliderNoFuel {
+		// over the avenue with a few seconds of fuel: it runs dry, glides
+		// down and lands in the street
+		gliderMount()
+		glider.x = 0.0
+		glider.y = 12.0
+		glider.z = -40.0
+		glider.yaw = 0.0
+		glider.fuel = 1.5
+		game.throttleHeld = true
+	}
+	if scene == SceneGliderCrash {
+		// low, at full throttle, into the side of the start tower
+		gliderMount()
+		glider.x = 0.0
+		glider.y = 14.0
+		glider.z = -30.0
+		glider.yaw = 0.0 - Pi * 0.5
+		glider.fuel = 50.0
+		game.throttleHeld = true
+	}
+	if (scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw {
+		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = scene - SceneFinisherHead
+		if scene == SceneFinisherStomp {
+			player.finisherNext = FinisherStomp
+		}
+		if scene == SceneFinisherJaw {
+			player.finisherNext = FinisherJaw
+		}
+		player.hp = 55.0
+		zombieAdd(2.5, 32.0, (scene + 2) % 8)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(5.0, 35.0, 1)
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
+	if scene == SceneRadio {
+		player.radioOut = true
+		radio.channel = RadioSurvivorChannel
+		player.yaw = yawToward(SurvivorStartX - player.x, SurvivorStartZ - player.z)
+		player.pitch = -0.15
+	}
+	if scene == SceneSurvivor {
+		playerPlace(SurvivorStartX - 5.0, SurvivorStartY, SurvivorStartZ, Pi * 0.5, -0.1)
+	}
+	if scene == SceneVault {
+		playerPlace(10.5, 0.0, -1.85, 0.0, -0.2)
+		zombiesClear(10.5, -1.0, 14.0)
+	}
+	if scene == SceneWallRun {
+		playerPlace(-7.45, 0.0, -48.0, 0.0, 0.0)
+	}
+	if scene == SceneSlide {
+		playerPlace(-4.0, 0.0, 27.0, 0.0, -0.15)
+		player.weapon = WeaponFists
+		zombiesClear(-4.0, 27.0, 9.0)
+		zombieAdd(-4.0, 37.0, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.6
+	}
+	if scene == ScenePistol {
+		playerPlace(23.0, 0.0, 26.6, 0.0, 0.0)
+		zombiesClear(23.0, 26.6, 9.0)
+		zombieAdd(23.0, 34.0, 1)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.3
+	}
+	if scene == SceneGirlBoss {
+		playerPlace(31.0, 0.0, -4.0, yawToward(GirlBossRedX - 31.0, GirlBossRedZ + 4.0), -0.12)
+	}
+	if scene == SceneOrders {
+		zombiesClear(GirlBossRedX, GirlBossRedZ, 30.0)
+		survivorPlace(1, GirlBossRedX, GirlBossRedZ, true)
+		survivors[1].order = OrderFollow
+		playerPlace(GirlBossRedX - 3.0, 0.0, GirlBossRedZ + 3.0, yawToward(3.0, -3.0), -0.1)
+	}
+	if scene == SceneCraft {
+		zombiesClear(-25.0, -17.0, 26.0)
+		playerPlace(-25.0, 0.0, -16.5, Pi, -0.55)
+		player.hp = 60.0
+		inventory[ItemCloth] = 1
+		inventory[ItemBottle] = 1
+		inventory[ItemPan1] = 1
+		inventory[ItemBlades] = 1
+		inventory[ItemChain] = 1
+		inventory[ItemMotor] = 1
+	}
+	if scene == ScenePans {
+		survivorPlace(1, GirlBossRedX - 6.0, GirlBossRedZ + 6.5, true)
+		survivorPlace(0, GirlBossRedX - 9.5, GirlBossRedZ + 8.0, true)
+		survivors[0].panTier = PanTierBladed
+		playerPlace(GirlBossRedX - 7.0, 0.0, GirlBossRedZ + 8.0, yawToward(1.0, -1.5), -0.1)
+		inventory[ItemPan3] = 1
+		survivors[1].scanWait = 2.0
+		zombiesAlert(GirlBossRedX, GirlBossRedZ, 16.0)
+	}
+	if scene == SceneProtest {
+		zombiesClear(-26.0, -4.5, 12.0)
+		playerPlace(-26.0, 0.0, -4.5, yawToward(-12.0, 4.0), -0.02)
+	}
+	if scene == SceneOutskirts {
+		playerPlace(86.0, 0.0, 0.0, Pi * 0.5, -0.04)
+	}
+	if scene == SceneGirlBossBlue {
+		playerPlace(114.0, 0.0, 2.0, yawToward(GirlBossBlueX - 114.0, GirlBossBlueZ - 2.0), -0.1)
+	}
+	if scene == ScenePanLineup {
+		zombiesClear(0.0, -30.0, 40.0)
+		survivorPlace(0, -1.8, -26.0, true)
+		survivorPlace(1, 0.0, -26.0, true)
+		survivorPlace(2, 1.8, -26.0, true)
+		var k i32
+		for k = 0; k < 3; k++ {
+			survivors[k].order = OrderStay
+			survivors[k].yaw = 0.0
+			survivors[k].panTier = k + 1
+			survivors[k].scanWait = 60.0
+		}
+		playerPlace(0.0, 0.0, -21.0, Pi, -0.12)
+	}
+	if scene == SceneLedge {
+		// in front of the brick wall across the alley mouth, 3.3 m high
+		zombiesClear(-28.0, 6.0, 16.0)
+		playerPlace(-28.6, 0.0, 5.6, 0.0, 0.25)
+	}
+	if scene == SceneLadder {
+		// at the foot of the fire escape ladder
+		zombiesClear(-6.0, 20.0, 14.0)
+		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
+	}
+	if scene == SceneWalkway {
+		// on the Bellmore roof at the catwalk to the hotel ledge
+		zombiesClear(-25.0, 16.0, 20.0)
+		playerPlace(-25.3, 16.0, 15.7, 0.0 - Pi * 0.5, -0.1)
+	}
+	if scene == SceneZombieLadder {
+		// on the first landing, a zombie in the street below
+		zombiesClear(-6.0, 18.0, 22.0)
+		playerPlace(-7.4, 4.0, 15.5, yawToward(1.0, 5.0), -0.45)
+		zombieAdd(-2.5, 23.0, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].speed = 1.8
+	}
+	if scene == SceneCompanionLadder {
+		// on the garage roof, the panicky survivor found and in the street
+		zombiesClear(34.0, 18.0, 26.0)
+		survivorPlace(0, 30.0, 12.0, true)
+		survivors[0].order = OrderFollow
+		survivors[0].burst = BurstRun
+		survivors[0].burstTime = 3.0
+		playerPlace(36.2, 5.0, 17.5, yawToward(-1.0, -0.6), -0.4)
+	}
+	if scene == SceneNightStreet {
+		zombiesClear(2.0, 10.0, 18.0)
+		playerPlace(2.5, 0.0, 6.0, yawToward(-0.55, 1.0), 0.06)
+	}
+	if scene == SceneRooftops {
+		zombiesClear(-10.0, 12.0, 30.0)
+		playerPlace(-11.0, 16.0, 21.0, yawToward(-1.0, -0.2), 0.3)
+	}
+	if scene == SceneFinisherDeath {
+		// a finisher the player does not live through: a second zombie
+		// lands one killing hit about 1.3 s in, while the first is held
+		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = FinisherHead
+		player.hp = 9.0
+		zombieAdd(2.5, 32.0, 1)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(3.5, 30.4, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].attackWind = 1.3
+		zombies[zombieCount - 1].speed = 0.0
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
+	if scene == SceneFinisherLateDeath {
+		// the same death, but after the finisher has already killed its
+		// target: the release must not revive a dying zombie
+		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = FinisherHead
+		player.hp = 9.0
+		zombieAdd(2.5, 32.0, 1)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(3.5, 30.4, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].attackWind = 2.2
+		zombies[zombieCount - 1].speed = 0.0
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
+	if scene == SceneMelee {
+		// zombies that stand still around the player: one in reach in
+		// front, one behind, one to the right and one ahead out of reach
+		zombiesClear(23.0, 27.0, 14.0)
+		playerPlace(23.0, 0.0, 26.6, 0.0, -0.12)
+		player.axe = true
+		meleeDummyAdd(23.0, 27.95, "front")
+		meleeDummyAdd(23.0, 25.2, "behind")
+		meleeDummyAdd(24.45, 26.6, "side")
+		meleeDummyAdd(23.9, 29.9, "far")
+	}
+	if scene == SceneMeleeWall {
+		// at the alley wall, a zombie on its far side within reach
+		zombiesClear(-28.0, 6.0, 16.0)
+		playerPlace(-28.6, 0.0, 6.8, 0.0, -0.1)
+		meleeDummyAdd(-28.6, 8.0, "beyond")
+	}
+	if scene == SceneMeleeLadder {
+		// at the foot of the fire escape ladder with the axe
+		zombiesClear(-6.0, 20.0, 14.0)
+		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
+		player.axe = true
+		player.weapon = WeaponAxe
+	}
+	if scene == SceneCompanionPan {
+		// the red haired girl boss with a zombie in front of her, seen
+		// from the side, to watch her pan swings
+		zombiesClear(23.0, 27.0, 14.0)
+		survivorPlace(1, 23.0, 27.0, true)
+		survivors[1].order = OrderStay
+		survivors[1].yaw = 0.0
+		survivors[1].scanWait = 0.0
+		playerPlace(26.2, 0.0, 27.6, yawToward(-1.0, 0.0), -0.08)
+		meleeDummyAdd(23.0, 28.1, "front")
+	}
+	sceneSetupV4(scene)
+	sceneSetupV5(scene)
+}
+
+// sceneUnderPlace puts the player below the street with a lit flashlight.
+func sceneUnderPlace(x f32, z f32, yaw f32) {
+	global inventory, player
+	playerPlace(x, UnderFloor, z, yaw, 0.0)
+	inventory[ItemFlashlight] = 1
+	player.flashlight = true
+	undergroundSet(true)
+}
+
+// sceneSetupV4 sets up the scenes of the v4 features.
+func sceneSetupV4(scene i32) {
+	global player, zombies, zombieCount, inventory, generator, soldierCount, bus, manholeWait, game
+	if scene == SceneBaseGate {
+		// on the base road outside the gate, a zombie inside comes at
+		// the soldiers
+		zombiesClear(128.0, -40.0, 14.0)
+		playerPlace(128.0, 0.0, -27.0, Pi, -0.04)
+		zombieAdd(128.0, -47.0, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].speed = 1.2
+	}
+	if scene == SceneFood {
+		player.hp = 50.0
+		playerPlace(105.5, 0.0, -57.6, Pi, -0.6)
+	}
+	if scene == SceneFlashlight {
+		playerPlace(136.6, 0.0, -39.4, Pi, -0.5)
+	}
+	if scene == SceneSeismograph {
+		playerPlace(105.0, 0.0, -43.3, Pi, -0.55)
+	}
+	if scene == SceneManhole {
+		zombiesClear(3.0, -26.0, 14.0)
+		playerPlace(3.2, 0.0, -24.2, Pi, -0.6)
+		manholeWait = 2.0
+	}
+	if scene == SceneTremor {
+		playerPlace(145.5, 0.0, -8.0, Pi, -0.1)
+		zombiesClear(145.0, -20.0, 22.0)
+	}
+	if scene == SceneBus || scene == SceneBusPlates || scene == SceneBusWindow || scene == SceneBusView {
+		// at the door of the bus in the motor pool, no soldiers firing
+		soldierCount = 0
+		zombiesClear(128.0, -60.0, 26.0)
+		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
+	}
+	if scene == SceneBus {
+		zombieAdd(128.0, -52.0, 3)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].speed = 0.0
+	}
+	if scene == SceneBusPlates || scene == SceneBusWindow {
+		if scene == SceneBusPlates {
+			inventory[ItemPlates] = 1
+		}
+		zombieAdd(129.9, -73.6, 1)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].speed = 0.0
+		zombies[zombieCount - 1].hp = 1000.0
+	}
+	if scene == SceneBusView {
+		bus.plates = true
+		playerPlace(121.0, 0.0, -66.0, yawToward(7.0, -7.0), -0.08)
+	}
+	if scene == SceneBaseBench {
+		playerPlace(111.0, 0.0, -65.3, Pi, -0.5)
+		inventory[ItemSteel] = 2
+		inventory[ItemBolts] = 1
+	}
+	if scene == SceneMetro || scene == SceneMetroDark {
+		zombiesClear(36.0, -8.0, 16.0)
+		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
+		if scene == SceneMetro {
+			inventory[ItemFlashlight] = 1
+		}
+	}
+	if scene == SceneGenerator {
+		zombiesClear(186.0, 72.0, 30.0)
+		sceneUnderPlace(186.0, 75.2, 0.0)
+		player.axe = true
+		player.weapon = WeaponAxe
+		generator.spawnWait = 60.0
+	}
+	if scene == SceneGeneratorSpawn {
+		zombiesClear(186.0, 72.0, 30.0)
+		sceneUnderPlace(186.0, 71.4, 0.0)
+		player.pitch = 0.1
+		generator.spawnWait = 1.0
+	}
+	if scene == SceneStationView {
+		zombiesClear(120.0, 66.0, 30.0)
+		zombieAddAt(121.0, UnderFloor, 67.5, 4)
+		sceneUnderPlace(106.0, 64.5, yawToward(1.0, 0.25))
+	}
+	if scene == SceneBaseView {
+		playerPlace(119.0, 0.0, -37.0, yawToward(0.15, -1.0), 0.02)
+	}
+	if scene == SceneClueTrail {
+		game.trailStep = -1
+		game.trailWait = 0.5
+		player.axe = true
+		generator.spawnWait = 600.0
+		zombiesClear(3.0, -26.0, 20.0)
+		zombiesClear(144.0, -26.0, 20.0)
+		zombiesClear(120.0, -50.0, 40.0)
+		zombiesClear(36.0, -8.0, 20.0)
+		zombiesClear(150.0, 70.0, 60.0)
+	}
+	if scene == SceneSlideWall {
+		// running at the alley wall, a zombie just behind it
+		zombiesClear(-28.0, 6.0, 16.0)
+		playerPlace(-28.6, 0.0, 3.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		meleeDummyAdd(-28.6, 7.8, "beyond")
+	}
+	if scene == SceneFinisherWall {
+		// a weak zombie between the player and the alley wall
+		zombiesClear(-28.0, 6.0, 16.0)
+		playerPlace(-28.6, 0.0, 6.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = FinisherStomp
+		zombieAdd(-28.6, 6.95, 2)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].speed = 0.0
+		zombies[zombieCount - 1].yaw = Pi
+	}
+}
+
+// The clue trail scene walks the trail: it puts the player at each clue in
+// turn, the test presses E, and when the clue is read it moves on. The
+// flashlight on the way is taken the same way, and the last step is the
+// generator, which the test breaks with the axe.
+const TrailSteps i32 = 8
+
+func trailUpdate(dt f32) {
+	global game, clueFound, inventory, generator, player
+	var step i32 = game.trailStep
+	var done bool = false
+	if step < 0 {
+		done = true
+	} else if step == 0 {
+		done = clueFound[ClueManhole]
+	} else if step == 1 {
+		done = clueFound[ClueLawn]
+	} else if step == 2 {
+		done = clueFound[ClueSeismograph]
+	} else if step == 3 {
+		done = inventory[ItemFlashlight] > 0
+	} else if step == 4 {
+		done = player.under
+	} else if step == 5 {
+		done = clueFound[ClueBoreHole]
+	} else if step == 6 {
+		done = clueFound[CluePlate]
+	} else if step == 7 {
+		done = generator.broken
+	}
+	if !done {
+		return
+	}
+	game.trailWait = game.trailWait - dt
+	if game.trailWait > 0.0 {
+		return
+	}
+	game.trailWait = 0.6
+	step++
+	game.trailStep = step
+	printf("@ev trail step %d\n", step)
+	if step == 0 {
+		playerPlace(3.2, 0.0, -24.2, Pi, -0.5)
+	} else if step == 1 {
+		playerPlace(144.5, 0.0, -24.3, Pi, -0.5)
+	} else if step == 2 {
+		playerPlace(105.0, 0.0, -43.3, Pi, -0.55)
+	} else if step == 3 {
+		playerPlace(136.6, 0.0, -39.4, Pi, -0.5)
+	} else if step == 4 {
+		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
+	} else if step == 5 {
+		playerPlace(135.5, UnderFloor, 70.0, 0.0, 0.0)
+	} else if step == 6 {
+		playerPlace(186.0, UnderFloor, 75.2, 0.0, 0.0)
+	} else if step == 7 {
+		player.weapon = WeaponAxe
+	} else {
+		printf("@ev trail done\n")
+		game.sceneDone = true
+	}
+}
+
+// meleeDummyAdd adds a zombie that stands still and does not die, for the
+// melee scenes, and prints its index under a name for the tests.
+func meleeDummyAdd(x f32, z f32, name str) {
+	global zombies, zombieCount, player
+	zombieAdd(x, z, zombieCount % 8)
+	var i i32 = zombieCount - 1
+	zombies[i].state = ZombieChase
+	zombies[i].speed = 0.0
+	zombies[i].hp = 1000.0
+	zombies[i].yaw = yawToward(player.x - x, player.z - z)
+	printf("@ev dummy %s %d\n", name, i)
+}
+
+func sceneUpdate() {
+	global game, zombieCount
+	if game.sceneDone {
+		return
+	}
+	var scene i32 = game.scene
+	if ((scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw || scene == SceneFinisherDeath || scene == SceneFinisherLateDeath) && game.time > 0.9 {
+		game.sceneDone = true
+		printf("@ev finisher target %d\n", zombieCount - 3)
+		finisherStart(zombieCount - 3)
+	}
+	if scene == SceneFinisherWall && game.time > 0.9 {
+		game.sceneDone = true
+		finisherStart(zombieCount - 1)
+	}
+	sceneUpdateV5(scene)
+	if scene == SceneClueTrail {
+		trailUpdate(game.frameTime)
+	}
+}
+
+// regionUpdate tells the player when they cross from the city into the
+// outskirts and back.
+func regionUpdate() {
+	global game, player
+	var region i32 = RegionCity
+	if player.x > OutskirtsStartX + 2.0 {
+		region = RegionOutskirts
+	}
+	if player.x > BaseMinX && player.x < BaseMaxX && player.z > BaseMinZ && player.z < BaseMaxZ {
+		region = RegionBase
+	}
+	if player.under {
+		region = RegionUnderground
+	}
+	if region != game.region {
+		var before i32 = game.region
+		game.region = region
+		if region == RegionOutskirts && before != RegionBase {
+			printf("@say The outskirts. Lawns, picket fences and a diner, and more of them.\n")
+		} else if region == RegionBase {
+			printf("@say The Army base. Wire, sandbags and soldiers who have had a long night.\n")
+		} else if region == RegionCity && before != RegionUnderground {
+			printf("@say Back into the city.\n")
+		}
+		printf("@ev region %d\n", region)
+	}
+}
+
+func boolNumber(b bool) i32 {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+func hudSend(dt f32) {
+	global game, player, glider, survivors, inventory
+	game.hudWait = game.hudWait - dt
+	if game.hudWait > 0.0 {
+		return
+	}
+	game.hudWait = 0.1
+	gliding := 0
+	if player.state == StateGlide {
+		gliding = 1
+	}
+	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d\n", f32.i32(player.hp + 0.5), player.weapon, player.ammo, gliding, f32.i32(glider.fuel + 0.5), player.kills, player.state, roundI(player.x), roundI(player.y), roundI(player.z), f32.i32(game.time), game.frame, game.region)
+	var d0 f32 = lengthXZ(survivors[0].x - player.x, survivors[0].z - player.z)
+	var d1 f32 = lengthXZ(survivors[1].x - player.x, survivors[1].z - player.z)
+	var d2 f32 = lengthXZ(survivors[2].x - player.x, survivors[2].z - player.z)
+	printf("@hud f0 %d h0 %d p0 %d o0 %d d0 %d f1 %d h1 %d p1 %d o1 %d d1 %d f2 %d h2 %d p2 %d o2 %d d2 %d\n", boolNumber(survivors[0].found), f32.i32(survivors[0].hp + 0.5), survivors[0].panTier, survivors[0].order, f32.i32(d0), boolNumber(survivors[1].found), f32.i32(survivors[1].hp + 0.5), survivors[1].panTier, survivors[1].order, f32.i32(d1), boolNumber(survivors[2].found), f32.i32(survivors[2].hp + 0.5), survivors[2].panTier, survivors[2].order, f32.i32(d2))
+	printf("@hud i0 %d i1 %d i2 %d i3 %d i4 %d i5 %d i6 %d i7 %d i8 %d i9 %d\n", inventory[0], inventory[1], inventory[2], inventory[3], inventory[4], inventory[5], inventory[6], inventory[7], inventory[8], inventory[9])
+	hudSendV4()
+	hudSendV5()
+}
+
+// hudSendV4 sends what v4 adds: the items, the clues found, the
+// flashlight, the bus and its plates, being below the street and the
+// generator's health.
+func hudSendV4() {
+	global inventory, cluesFound, player, bus, generator
+	printf("@hud i10 %d i11 %d i12 %d i13 %d i14 %d clues %d light %d bus %d plates %d under %d gen %d\n", inventory[10], inventory[11], inventory[12], inventory[13], inventory[14], cluesFound, boolNumber(player.flashlight && inventory[ItemFlashlight] > 0), boolNumber(bus.mounted), boolNumber(bus.plates), boolNumber(player.under), f32.i32(f32.max(0.0, generator.hp)))
+}
+
+func main() {
+	global game, input, player, glider, renderer, perf
+	game.scene = argumentNumber(0, 0)
+	game.width = argumentNumber(1, 960)
+	game.height = argumentNumber(2, 540)
+	game.slow = i32.f32(argumentNumber(3, 1))
+	if game.slow < 1.0 {
+		game.slow = 1.0
+	}
+	glfw.Init()
+	input.window = glfw.CreateWindow(game.width, game.height, "CX Zombie Survival")
+	glfw.MakeContextCurrent(input.window)
+	glfw.SetMouseButtonCallback(input.window, mouseButtonEvent)
+	rendererInit()
+	gl.Viewport(0, 0, game.width, game.height)
+	signsPrepare()
+	worldReset()
+	sceneSetup()
+	printf("@ready\n")
+	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
+	os.OutputFlush()
+	aspect := i32.f32(game.width) / i32.f32(game.height)
+	last := glfw.GetTime()
+	for !glfw.ShouldClose(input.window) {
+		now := glfw.GetTime()
+		frameTime := f64.f32(now - last)
+		dt := clampF(frameTime, 0.001, 0.05) / game.slow
+		last = now
+		game.time = game.time + dt
+		game.frameTime = dt
+		renderer.time = game.time
+		game.frame++
+		inputRead()
+		sceneUpdate()
+		weaponSelect()
+		interact()
+		bandageUse()
+		radioUpdate(dt)
+		attackStart()
+		attackUpdate(dt)
+		playerUpdate(dt)
+		gliderUpdate(dt)
+		finisherUpdate(dt)
+		aiStart := glfw.GetTime()
+		zombiesUpdate(dt)
+		zombieTime := glfw.GetTime() - aiStart
+		survivorsUpdate(dt)
+		protestUpdate(dt)
+		soldiersUpdate(dt)
+		busUpdate(dt)
+		generatorUpdate(dt)
+		farmUpdate(dt)
+		invasionClock := glfw.GetTime()
+		invasionUpdate(dt)
+		perf.invasion = perf.invasion + f64.f32(glfw.GetTime() - invasionClock)
+		cluesUpdate(dt)
+		foodUpdate(dt)
+		aiTime := glfw.GetTime() - aiStart
+		particlesUpdate(dt)
+		regionUpdate()
+		hudSend(dt)
+		drawStart := glfw.GetTime()
+
+		// camera
+		var cameraX f32 = player.x
+		var cameraY f32 = player.y + player.eye - player.dip * 0.4
+		var cameraZ f32 = player.z
+		var yaw f32 = player.yaw
+		var pitch f32 = player.pitch
+		var roll f32 = player.roll
+		if player.state == StateGlide {
+			cameraY = glider.y + 0.45
+			yaw = glider.yaw
+			pitch = glider.pitch * 0.6 - 0.1
+			roll = glider.roll * 0.8
+		}
+		if player.state == StateWalk && player.grounded {
+			cameraY = cameraY + f32.abs(f32.sin(player.bob)) * 0.04
+		}
+		if player.shake > 0.0 {
+			var quake f32 = f32.min(player.shake, 1.0)
+			cameraY = cameraY + f32.sin(game.time * 43.0) * 0.035 * quake
+			roll = roll + f32.sin(game.time * 31.0) * 0.03 * quake
+		}
+		frameBegin(cameraX, cameraY, cameraZ, yaw, pitch, roll, aspect, 1.45)
+		effectSet(player.hurt * 0.5)
+		fx := f32.sin(yaw)
+		fz := f32.cos(yaw)
+		worldDraw(cameraX, cameraY, cameraZ, fx, fz, game.time)
+		if player.under {
+			underDraw(cameraX, cameraZ, game.time)
+			farmDraw(cameraX, cameraZ, fx, fz, game.time)
+		} else {
+			gliderDraw(game.time)
+			pickupsDraw(game.time)
+			pickupsDrawAll(cameraX, cameraZ, fx, fz, game.time)
+			survivorsDraw(cameraX, cameraZ, fx, fz, game.time)
+			marchersDraw(cameraX, cameraZ, fx, fz, game.time)
+			neonsDraw(cameraX, cameraZ, fx, fz)
+			soldiersDraw(cameraX, cameraZ, fx, fz)
+			busDraw(cameraX, cameraZ, fx, fz)
+			cluesDraw(cameraX, cameraZ, fx, fz)
+			invasionDraw(cameraX, cameraZ, fx, fz, game.time)
+		}
+		zombiesDraw(cameraX, cameraZ, fx, fz, game.time)
+		particlesDraw(cameraX, cameraZ, fx, fz)
+		effectSet(0.0)
+		viewDraw(game.time)
+		perfAdd(f64.f32(drawStart - now), f64.f32(zombieTime), f64.f32(aiTime - zombieTime), f64.f32(glfw.GetTime() - drawStart), frameTime)
+		os.OutputFlush()
+		glfw.PollEvents()
+		glfw.SwapBuffers(input.window)
+	}
+}
+
+// pickupsDraw draws what lies in the city to take: the axe on the roof and
+// a box of pistol rounds at the gas station.
+func pickupsDraw(time f32) {
+	global axeTaken, ammoTaken
+	if !axeTaken {
+		objectSet(AxeX, RoofHeight + 0.04, AxeZ, 0.6, 0.0, Pi * 0.5, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.75, 0.05, 0.0, 0.48, 0.33, 0.18, MaterialPlain)
+		partDraw(0.0, 0.36, 0.06, 0.0, 0.0, 0.0, 0.04, 0.12, 0.2, 0.0, 0.7, 0.72, 0.74, MaterialPlain)
+		partDraw(0.0, 0.36, -0.03, 0.0, 0.0, 0.0, 0.06, 0.1, 0.1, 0.0, 0.7, 0.15, 0.12, MaterialPlain)
+		objectSet(AxeX, RoofHeight + 0.6 + f32.sin(time * 3.0) * 0.08, AxeZ, time, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+	}
+	if !ammoTaken {
+		objectSet(AmmoX, 0.0, AmmoZ, 0.3, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.22, 0.28, 0.5, 0.3, 0.35, 0.22, MaterialPlain)
+		partDraw(0.0, 0.22, 0.0, 0.0, 0.0, 0.0, 0.42, 0.04, 0.3, 0.5, 0.75, 0.6, 0.2, MaterialPlain)
+		objectSet(AmmoX, 0.7 + f32.sin(time * 3.0) * 0.08, AmmoZ, time, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+	}
+}
+
+
+// Perf sums frame times so the page can show and tests can read the frame
+// rate: @perf fps, update ms with its zombie and survivor parts, draw ms
+// and draws,
+// every two seconds.
+type Perf struct {
+	frames i32
+	update f32
+	ai f32
+	people f32
+	draw f32
+	wait f32
+	invasion f32
+}
+
+var perf Perf
+
+func perfAdd(updateTime f32, aiTime f32, peopleTime f32, drawTime f32, dt f32) {
+	global perf, renderer
+	perf.frames++
+	perf.update = perf.update + updateTime
+	perf.ai = perf.ai + aiTime
+	perf.people = perf.people + peopleTime
+	perf.draw = perf.draw + drawTime
+	perf.wait = perf.wait + dt
+	if perf.wait >= 2.0 {
+		n := i32.f32(perf.frames)
+		printf("@perf fps %d update %f zombies %f people %f draw %f draws %d invasion %f\n", f32.i32(n / perf.wait + 0.5), perf.update / n * 1000.0, perf.ai / n * 1000.0, perf.people / n * 1000.0, perf.draw / n * 1000.0, renderer.draws, perf.invasion / n * 1000.0)
+		perf.invasion = 0.0
+		perf.frames = 0
+		perf.update = 0.0
+		perf.ai = 0.0
+		perf.people = 0.0
+		perf.draw = 0.0
+		perf.wait = 0.0
+	}
+	renderer.draws = 0
+}
+
+// roundI rounds to the nearest whole number, halves away from zero, where
+// f32.i32 truncates toward zero (task 0023).
+func roundI(v f32) i32 {
+	if v >= 0.0 {
+		return f32.i32(v + 0.5)
+	}
+	return 0 - f32.i32(0.5 - v)
+}
+
+// hudSendV5 sends what v5 adds: being in the farm and its tanks left, the
+// invasion and its counts, and the bus's health.
+func hudSendV5() {
+	global player, farm, invasion, bus
+	var inFarm i32 = boolNumber(player.under && farmInside(player.x, player.z))
+	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, farmTanksLeft(), boolNumber(farm.destroyed), boolNumber(invasion.on), troopersActive(), molesActive(), zeppelinsActive(), invasion.kills, invasion.blasts, roundI(bus.hp))
+}
+
+// sceneSetupV5 sets up the scenes of the v5 features: the farm, the
+// trigger and the invasion, and the tasks of the v4 review.
+func sceneSetupV5(scene i32) {
+	global player, generator, farm, survivors, zombies, zombieCount, inventory, bus, game, soldierCount, moles, troopers, zeppelins
+	if scene == SceneFarmDoor || scene == SceneFarmWalk {
+		// on the sewer walkway at the blast door, facing it
+		zombiesClear(172.0, 60.0, 24.0)
+		sceneUnderPlace(172.2, 59.4, Pi)
+		generator.spawnWait = 600.0
+		if scene == SceneFarmWalk {
+			generator.hp = 0.0
+			generator.broken = true
+		}
+	}
+	if scene == SceneFarm || scene == SceneFarmView {
+		zombiesClear(172.0, 50.0, 40.0)
+		generator.hp = 0.0
+		generator.broken = true
+		player.axe = true
+		player.weapon = WeaponAxe
+		farm.spawnWait = 600.0
+		if scene == SceneFarm {
+			// at the first feed tank; the scene walks the player from tank to
+			// tank and to the shaft, the test swings the axe
+			game.trailStep = 0
+			game.trailWait = 0.0
+			sceneUnderPlace(160.0, 38.7, Pi)
+		} else {
+			farm.spawnWait = 1.0
+			sceneUnderPlace(172.2, 55.8, Pi)
+			player.pitch = 0.02
+			zombieAddAt(166.5, UnderFloor, 45.5, 3)
+			zombies[zombieCount - 1].state = ZombieChase
+			zombies[zombieCount - 1].fromBelow = true
+			zombieAddAt(176.5, UnderFloor, 40.0, 6)
+			zombies[zombieCount - 1].state = ZombieChase
+			zombies[zombieCount - 1].fromBelow = true
+		}
+	}
+	if scene == SceneFarmShaft {
+		// the farm has just blown; at the foot of the shaft
+		zombiesClear(172.0, 50.0, 40.0)
+		generator.hp = 0.0
+		generator.broken = true
+		sceneUnderPlace(190.0, 35.4, 0.0 - Pi * 0.5)
+		farmDestroy()
+	}
+	if scene == SceneInvasion || scene == SceneMole || scene == SceneZeppelin || scene == SceneTroopers || scene == SceneMoleKill {
+		// on the outskirts avenue, looking east down the road
+		zombiesClear(140.0, -2.0, 45.0)
+		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.0)
+		invasionSceneStart()
+	}
+	if scene == SceneInvasion {
+		player.pitch = 0.2
+		invasionStage(true)
+	}
+	if scene == SceneInvasionCity {
+		zombiesClear(2.0, 10.0, 16.0)
+		playerPlace(2.5, 0.0, 6.0, yawToward(-0.3, 1.0), 0.2)
+		invasionSceneStart()
+		invasionStage(true)
+	}
+	if scene == SceneMole {
+		moleAt(0, 140.0, -2.0, 0.0 - Pi * 0.5, MoleDig)
+	}
+	if scene == SceneMoleKill {
+		player.axe = true
+		player.weapon = WeaponAxe
+		moleAt(0, 125.4, -2.0, 0.0 - Pi * 0.5, MoleDrive)
+		moles[0].hp = 100.0
+		moles[0].shotWait = 600.0
+	}
+	if scene == SceneZeppelin {
+		// one zeppelin ahead and low on health, in the sights; a second one
+		// coming from behind to bomb the road
+		player.weapon = WeaponPistol
+		player.ammo = 12
+		player.pitch = 0.9
+		zeppelinAt(0, 150.0, 32.0, -2.0, 0.0 - Pi * 0.5)
+		zeppelins[0].hp = 20.0
+		zeppelinAt(1, 70.0, 32.0, -2.0, Pi * 0.5)
+	}
+	if scene == SceneTroopers {
+		// a squad down the road, and one soldier right in front
+		player.axe = true
+		player.weapon = WeaponAxe
+		trooperAdd(136.0, -4.0)
+		trooperAdd(136.0, 0.0)
+		trooperAdd(123.3, -2.0)
+		troopers[2].shotWait = 600.0
+	}
+	if scene == SceneBaseInvasion {
+		// invaders inside the gate, the soldiers fight them
+		zombiesClear(128.0, -45.0, 20.0)
+		playerPlace(128.0, 0.0, -27.0, Pi, -0.04)
+		invasionSceneStart()
+		trooperAdd(127.0, -46.0)
+		trooperAdd(130.0, -47.0)
+	}
+	if scene == SceneBusBomb {
+		soldierCount = 0
+		zombiesClear(128.0, -60.0, 26.0)
+		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
+		busMount()
+		bus.hp = 30.0
+		invasionSceneStart()
+		game.trailWait = 1.0
+	}
+	if scene == SceneTowerView {
+		// on the guard tower platform, looking out over the wire (0029)
+		playerPlace(134.5, 4.0, -36.0, 0.0, 0.0)
+		printf("@ev tower light below eye %d\n", roundI((player.y + player.eye - TowerLightTop) * 10.0))
+	}
+	if scene == SceneCompanionBus {
+		// the panicky survivor follows the player to the bus door (0028)
+		soldierCount = 0
+		zombiesClear(128.0, -60.0, 26.0)
+		survivorPlace(0, 124.0, -71.4, true)
+		survivors[0].order = OrderFollow
+		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
+	}
+	if scene == SceneCompanionStairs {
+		zombiesClear(36.0, -8.0, 16.0)
+		survivorPlace(0, 36.5, -3.5, true)
+		survivors[0].order = OrderFollow
+		inventory[ItemFlashlight] = 1
+		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
+	}
+	if scene == SceneZombieWake {
+		// a companion told to stay far from the player, a zombie asleep
+		// beside her (0024)
+		zombiesClear(42.0, -17.0, 20.0)
+		survivorPlace(1, 42.0, -17.0, true)
+		survivors[1].order = OrderStay
+		zombieAdd(38.0, -17.0, 2)
+		zombies[zombieCount - 1].state = ZombieIdle
+		zombies[zombieCount - 1].speed = 1.8
+		printf("@ev sleeper %d\n", zombieCount - 1)
+		playerPlace(104.0, 0.0, -2.0, Pi * 0.5, 0.0)
+	}
+	if scene == SceneGirlBossView {
+		// she looks up the street; one zombie is in the player's view, a
+		// nearer one is behind the player (0026)
+		zombiesClear(42.0, -10.0, 26.0)
+		survivors[1].yaw = 0.0
+		survivors[1].scanWait = 0.5
+		playerPlace(42.0, 0.0, -11.0, 0.0, 0.0)
+		meleeDummyAdd(40.0, -2.0, "seen")
+		meleeDummyAdd(48.0, -12.0, "unseen")
+	}
+	if scene == SceneInvasionView {
+		// for screenshots: the invasion on the avenue in view, nobody firing
+		zombiesClear(130.0, -2.0, 40.0)
+		playerPlace(150.0, 0.0, -2.0, 0.0 - Pi * 0.5, 0.16)
+		invasionSceneStart()
+		invasionStage(false)
+		zeppelins[0].yaw = zeppelins[0].yaw + Pi * 0.5
+		zeppelinAt(0, 108.0, 24.0, -12.0, 0.0)
+		moles[1].yaw = moles[1].yaw + 0.9
+		var k i32
+		for k = 0; k < TrooperMax; k++ {
+			troopers[k].shotWait = 600.0
+		}
+		moles[1].shotWait = 600.0
+	}
+}
+
+// invasionSceneStart starts the invasion for a test scene with no waves,
+// so the scene places what it tests.
+func invasionSceneStart() {
+	global invasion
+	invasionStart()
+	invasion.surfaced = true
+	invasion.squadWait = 600.0
+	invasion.moleWait = 600.0
+	invasion.zeppelinWait = 600.0
+}
+
+// invasionStage puts a full wave in front of the player: a squad, a mole
+// tank coming up, one already out, and a zeppelin on its way. With waves
+// on, more keep coming, for the frame rate under load.
+func invasionStage(waves bool) {
+	global player, invasion
+	var fx f32 = forwardX()
+	var fz f32 = forwardZ()
+	var x f32 = player.x
+	var z f32 = player.z
+	trooperAdd(x + fx * 14.0 + fz * 2.0, z + fz * 14.0 - fx * 2.0)
+	trooperAdd(x + fx * 15.0 - fz * 1.0, z + fz * 15.0 + fx * 1.0)
+	trooperAdd(x + fx * 12.0 - fz * 4.0, z + fz * 12.0 + fx * 4.0)
+	moleAt(0, x + fx * 20.0 - fz * 3.0, z + fz * 20.0 + fx * 3.0, yawToward(0.0 - fx, 0.0 - fz), MoleRise)
+	moleAt(1, x + fx * 26.0 + fz * 7.0, z + fz * 26.0 - fx * 7.0, yawToward(0.0 - fx, 0.0 - fz), MoleDrive)
+	zeppelinAt(0, x + fx * 48.0, 30.0, z + fz * 48.0, yawToward(0.0 - fx, 0.0 - fz))
+	if waves {
+		invasion.squadWait = 8.0
+		invasion.moleWait = 20.0
+		invasion.zeppelinWait = 16.0
+	}
+}
+
+// sceneUpdateV5 drives the v5 scenes that move the player on: the farm
+// scene walks from tank to tank and on to the shaft, and the bus scene
+// sets off its blasts.
+func sceneUpdateV5(scene i32) {
+	global game, farmTankHp, farm, bus
+	if scene == SceneFarm {
+		var step i32 = game.trailStep
+		if step < 3 && farmTankHp[step] <= 0.0 {
+			game.trailWait = game.trailWait + game.frameTime
+			if game.trailWait > 0.6 {
+				game.trailWait = 0.0
+				step++
+				game.trailStep = step
+				if step == 1 {
+					playerPlace(172.0, UnderFloor, 37.7, Pi, 0.0)
+				} else if step == 2 {
+					playerPlace(184.0, UnderFloor, 38.7, Pi, 0.0)
+				}
+				printf("@ev farm step %d\n", step)
+			}
+		}
+		if step == 3 && farm.destroyed && farm.blastTime > 1.5 {
+			game.trailStep = 4
+			playerPlace(190.0, UnderFloor, 35.4, 0.0 - Pi * 0.5, 0.0)
+			printf("@ev farm at shaft\n")
+		}
+	}
+	if scene == SceneBusBomb && bus.mounted {
+		game.trailWait = game.trailWait - game.frameTime
+		if game.trailWait <= 0.0 {
+			game.trailWait = 1.2
+			invasionBlast(bus.x + 4.0, 0.0, bus.z, 6.0, 38.0)
+		}
+	}
+}

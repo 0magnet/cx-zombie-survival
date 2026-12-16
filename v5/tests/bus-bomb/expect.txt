@@ -1,0 +1,4 @@
+contains lines.txt @ev bus hurt
+contains lines.txt @ev bus wrecked
+contains state.txt "bushp":0
+contains state.txt "bus":0

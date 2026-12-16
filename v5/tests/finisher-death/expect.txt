@@ -1,0 +1,4 @@
+contains lines.txt @ev finisher 0
+contains released.txt true
+contains state.txt "state":7
+contains state2.txt "state":0

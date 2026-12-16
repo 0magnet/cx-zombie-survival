@@ -1,0 +1,4 @@
+contains lines.txt @ev farm door locked
+contains check.txt "blocked":true
+contains check.txt "farm":0
+contains check.txt "open":false

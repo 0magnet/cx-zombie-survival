@@ -1,0 +1,2 @@
+contains lines.txt @ev craft 3
+contains state.txt "i12":1

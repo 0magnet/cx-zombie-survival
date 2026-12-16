@@ -1,0 +1,569 @@
+package main
+
+const SwingPunch i32 = 0
+const SwingKick i32 = 1
+const SwingKnife i32 = 2
+const SwingAxe i32 = 3
+const SwingShot i32 = 4
+const SwingSlideKick i32 = 5
+
+// The finishers Synth asked for, three from v1 and two more in v2: kick the
+// knee and stomp the head, and tear off the jaw.
+const FinisherHead i32 = 0
+const FinisherHeart i32 = 1
+const FinisherArm i32 = 2
+const FinisherStomp i32 = 3
+const FinisherJaw i32 = 4
+const FinisherCount i32 = 5
+
+const ParticleMax i32 = 120
+
+type Particle struct {
+	x f32
+	y f32
+	z f32
+	vx f32
+	vy f32
+	vz f32
+	life f32
+	size f32
+	r f32
+	g f32
+	b f32
+	material f32
+	spin f32
+	shape i32
+	floor f32
+}
+
+var particles [120]Particle
+var particleNext i32
+
+// particleTime is how long the longest living particle has left, so the
+// loops over all particles are skipped when none is alive.
+var particleTime f32
+
+func particleAdd(x f32, y f32, z f32, vx f32, vy f32, vz f32, life f32, size f32, r f32, g f32, b f32, material f32) {
+	global particles, particleNext, particleTime
+	if life > particleTime {
+		particleTime = life
+	}
+	particles[particleNext] = Particle{x: x, y: y, z: z, vx: vx, vy: vy, vz: vz, life: life, size: size, r: r, g: g, b: b, material: material, spin: random01() * 6.0, shape: 0, floor: groundAt(x, z, 0.05, y + 0.3, 0.0)}
+	particleNext = (particleNext + 1) % ParticleMax
+}
+
+func bloodBurst(x f32, y f32, z f32, count i32, force f32) {
+	var i i32
+	for i = 0; i < count; i++ {
+		particleAdd(x, y, z, randomBetween(0.0 - force, force), randomBetween(0.5, force * 1.6), randomBetween(0.0 - force, force), randomBetween(0.6, 1.4), randomBetween(0.04, 0.1), randomBetween(0.35, 0.55), 0.02, 0.03, MaterialBlood)
+	}
+}
+
+func particlesUpdate(dt f32) {
+	global particles, particleTime, game
+	if particleTime <= 0.0 {
+		return
+	}
+	particleTime = particleTime - dt
+	var i i32
+	for i = 0; i < ParticleMax; i++ {
+		if particles[i].life > 0.0 {
+			particles[i].life = particles[i].life - dt
+			particles[i].vy = particles[i].vy - Gravity * dt
+			particles[i].x = particles[i].x + particles[i].vx * dt
+			particles[i].y = particles[i].y + particles[i].vy * dt
+			particles[i].z = particles[i].z + particles[i].vz * dt
+			// the floor under it is looked up again every eighth frame only
+			if (i + game.frame) % 8 == 0 {
+				particles[i].floor = groundAt(particles[i].x, particles[i].z, 0.05, particles[i].y + 0.3, 0.0)
+			}
+			var floor f32 = particles[i].floor
+			if particles[i].y < floor + particles[i].size * 0.5 {
+				particles[i].y = floor + particles[i].size * 0.5
+				particles[i].vx = particles[i].vx * 0.3
+				particles[i].vz = particles[i].vz * 0.3
+				particles[i].vy = 0.0
+			}
+		}
+	}
+}
+
+func particlesDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
+	global particles, particleTime
+	if particleTime <= 0.0 {
+		return
+	}
+	var i i32
+	for i = 0; i < ParticleMax; i++ {
+		if particles[i].life > 0.0 && inView(particles[i].x, particles[i].z, 1.0, cameraX, cameraZ, fx, fz) {
+			var p Particle = particles[i]
+			objectSet(p.x, p.y, p.z, p.spin, p.spin * 0.7, 0.0, false)
+			if p.shape == 1 {
+				headDraw(0.0, 0.0, 0.0, p.r, p.g, p.b, 0, 0.0)
+			} else if p.shape == 2 {
+				partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.14, 0.68, 0.14, 0.0, p.r, p.g, p.b, MaterialSkin)
+				partDraw(0.0, 0.36, 0.0, 0.0, 0.0, 0.0, 0.16, 0.06, 0.16, 0.0, 0.45, 0.03, 0.03, MaterialBlood)
+			} else if p.shape == 3 {
+				jawDraw(p.r, p.g, p.b)
+			} else {
+				partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, p.size, p.size, p.size, 0.0, p.r, p.g, p.b, p.material)
+			}
+		}
+	}
+}
+
+// attackStart starts the attack of the weapon in hand.
+func attackStart() {
+	global player, input
+	var pressed bool = input.attackPressed || keyPressed(KeyAttack)
+	input.attackPressed = false
+	if !pressed || player.swing >= 0.0 {
+		return
+	}
+	if player.state != StateWalk && player.state != StateSlide && player.state != StateWallRun {
+		return
+	}
+	if player.radioOut {
+		player.radioOut = false
+		return
+	}
+	player.swingHit = false
+	player.swing = 0.0
+	player.swingWeapon = player.weapon
+	if player.weapon == WeaponFists {
+		if player.state == StateSlide {
+			player.swingKind = SwingSlideKick
+		} else if !player.grounded || player.state == StateWallRun {
+			player.swingKind = SwingKick
+		} else {
+			player.swingKind = SwingPunch
+			player.punchSide = 1 - player.punchSide
+		}
+	} else if player.weapon == WeaponKnife {
+		player.swingKind = SwingKnife
+	} else if player.weapon == WeaponAxe {
+		player.swingKind = SwingAxe
+	} else {
+		player.swingKind = SwingShot
+		if player.ammo <= 0 {
+			printf("@sfx empty\n")
+			player.swing = 0.15
+			return
+		}
+		player.ammo = player.ammo - 1
+		player.muzzle = 0.06
+		printf("@sfx shot\n")
+		pistolFire()
+		zombiesAlert(player.x, player.z, 45.0)
+		return
+	}
+	printf("@sfx swing\n")
+}
+
+func swingDuration(kind i32) f32 {
+	if kind == SwingPunch {
+		return 0.32
+	}
+	if kind == SwingKick || kind == SwingSlideKick {
+		return 0.5
+	}
+	if kind == SwingKnife {
+		return 0.34
+	}
+	if kind == SwingAxe {
+		return 0.62
+	}
+	return 0.3
+}
+
+func attackUpdate(dt f32) {
+	global player
+	if player.swing < 0.0 {
+		return
+	}
+	// A swing stops when the weapon is put away or the player grabs a
+	// ladder or a ledge, vaults or climbs, so it cannot land from there.
+	if player.weapon != player.swingWeapon || (player.state != StateWalk && player.state != StateSlide && player.state != StateWallRun) {
+		printf("@ev swing cancel %d %d\n", player.swingKind, player.state)
+		player.swing = -1.0
+		return
+	}
+	player.swing = player.swing + dt
+	var kind i32 = player.swingKind
+	if !player.swingHit {
+		if kind == SwingPunch && player.swing > 0.12 {
+			player.swingHit = true
+			meleeHit(1.7, 20.0, 2.5, 1, false)
+		} else if (kind == SwingKick || kind == SwingSlideKick) && player.swing > 0.18 {
+			player.swingHit = true
+			printf("@ev kick %d\n", kind)
+			meleeHit(2.0, 30.0, 7.0, 1, true)
+		} else if kind == SwingKnife && player.swing > 0.14 {
+			player.swingHit = true
+			meleeHit(1.9, 36.0, 1.5, 1, false)
+		} else if kind == SwingAxe && player.swing > 0.27 {
+			player.swingHit = true
+			meleeHit(2.4, 62.0, 4.0, 2, false)
+		}
+	}
+	if player.swing > swingDuration(kind) {
+		player.swing = -1.0
+	}
+}
+
+// meleeHit hits up to count zombies in front of the player within reach.
+func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
+	global player, zombies, zombieCount
+	fx := forwardX()
+	fz := forwardZ()
+	hits := 0
+	for hits < count {
+		best := -1
+		bestDistance := reach
+		var i i32
+		for i = 0; i < zombieCount; i++ {
+			if zombieHittable(i) && !zombies[i].hitThisSwing {
+				var dx f32 = zombies[i].x - player.x
+				var dz f32 = zombies[i].z - player.z
+				d := lengthXZ(dx, dz)
+				if d < bestDistance && f32.abs(zombies[i].y - player.y) < 1.6 && (dx * fx + dz * fz) > d * 0.5 {
+					if meleeReachClear(i, d) {
+						best = i
+						bestDistance = d
+					}
+				}
+			}
+		}
+		if best < 0 {
+			if hits == 0 && generatorInReach(reach) {
+				printf("@ev melee hit generator %d\n", player.swingKind)
+				generatorDamage(damage)
+			} else if hits == 0 {
+				// v5: an invader, a mole tank or a feed tank of the farm
+				if !invasionMelee(reach, damage, reach) {
+					printf("@ev melee miss %d %d\n", player.swingKind, player.state)
+				}
+			}
+			hits = count
+		} else if hits == 0 && invasionMelee(reach, damage, bestDistance) {
+			// v5: an invader nearer than the zombie takes the first hit
+			hits = count
+		} else {
+			printf("@ev melee hit %d %d %d\n", player.swingKind, best, player.state)
+			zombies[best].hitThisSwing = true
+			zombieDamage(best, damage, fx * knock, fz * knock, knockDown)
+			hits++
+		}
+	}
+	var j i32
+	for j = 0; j < zombieCount; j++ {
+		zombies[j].hitThisSwing = false
+	}
+}
+
+// meleeReachClear is true when no wall stands between the player and
+// zombie i, d away, at chest height of the higher of the two.
+func meleeReachClear(i i32, d f32) bool {
+	global player, zombies
+	if d < 0.05 {
+		return true
+	}
+	var dx f32 = (zombies[i].x - player.x) / d
+	var dz f32 = (zombies[i].z - player.z) / d
+	var y f32 = f32.max(player.y, zombies[i].y) + 1.2
+	return rayHitDistance(player.x, y, player.z, dx, 0.0, dz, d) >= d - 0.25
+}
+
+func slideKicks() {
+	global player, zombies, zombieCount
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		if zombieHittable(i) && zombies[i].state != ZombieDown {
+			d := lengthXZ(zombies[i].x - player.x, zombies[i].z - player.z)
+			// v4: a wall between them stops the kick, as it stops a swing
+			if d < 1.1 && f32.abs(zombies[i].y - player.y) < 1.2 && meleeReachClear(i, d) {
+				zombieDamage(i, 25.0, player.vx * 0.6, player.vz * 0.6, true)
+				printf("@ev slidekick %d\n", i)
+				player.slideHits++
+			}
+		}
+	}
+}
+
+// pistolFire traces the shot from the eye: the head takes a killing hit,
+// the body less. A wall stops the round.
+func pistolFire() {
+	global player, zombies, zombieCount
+	var ox f32 = player.x
+	var oy f32 = player.y + player.eye
+	var oz f32 = player.z
+	cp := f32.cos(player.pitch)
+	dx := f32.sin(player.yaw) * cp
+	dy := f32.sin(player.pitch)
+	dz := f32.cos(player.yaw) * cp
+	wall := rayHitDistance(ox, oy, oz, dx, dy, dz, 120.0)
+	best := -1
+	bestT := wall
+	headshot := false
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		if zombieHittable(i) {
+			th := raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 1.68, zombies[i].z, 0.2)
+			tb := raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 1.1, zombies[i].z, 0.38)
+			if zombies[i].state == ZombieDown {
+				th = -1.0
+				tb = raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 0.3, zombies[i].z, 0.6)
+			}
+			if !zombies[i].head {
+				th = -1.0
+			}
+			if th > 0.0 && th < bestT {
+				best = i
+				bestT = th
+				headshot = true
+			}
+			if tb > 0.0 && tb < bestT {
+				best = i
+				bestT = tb
+				headshot = false
+			}
+		}
+	}
+	// v5: invaders, mole tanks, zeppelins and the farm's feed tanks
+	if invasionShot(ox, oy, oz, dx, dy, dz, bestT) {
+		return
+	}
+	if generatorInReach(bestT) {
+		var tg f32 = raySphere(ox, oy, oz, dx, dy, dz, GeneratorX, UnderFloor + 1.8, GeneratorZ, 1.5)
+		if tg > 0.0 && tg < bestT {
+			printf("@ev shot generator\n")
+			generatorDamage(30.0)
+			return
+		}
+	}
+	if best >= 0 {
+		damage := 45.0
+		if headshot {
+			damage = 120.0
+		}
+		if headshot {
+			printf("@ev shot head %d\n", best)
+		} else {
+			printf("@ev shot body %d\n", best)
+		}
+		zombieDamage(best, damage, dx * 2.0, dz * 2.0, false)
+		return
+	}
+	printf("@ev shot miss\n")
+	hx := ox + dx * wall
+	hy := oy + dy * wall
+	hz := oz + dz * wall
+	var k i32
+	for k = 0; k < 5; k++ {
+		particleAdd(hx, hy, hz, randomBetween(-2.0, 2.0), randomBetween(0.0, 3.0), randomBetween(-2.0, 2.0), 0.4, 0.05, 1.0, 0.85, 0.5, MaterialGlow)
+	}
+}
+
+func raySphere(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, sx f32, sy f32, sz f32, radius f32) f32 {
+	lx := sx - ox
+	ly := sy - oy
+	lz := sz - oz
+	t := lx * dx + ly * dy + lz * dz
+	if t < 0.0 {
+		return -1.0
+	}
+	d2 := lx * lx + ly * ly + lz * lz - t * t
+	if d2 > radius * radius {
+		return -1.0
+	}
+	return t
+}
+
+// finisherStart grabs a weak zombie for a finisher. The kinds take turns.
+func finisherStart(i i32) {
+	global player, zombies
+	player.state = StateFinisher
+	player.stateTime = 0.0
+	player.finisherTarget = i
+	player.finisherKind = player.finisherNext
+	player.finisherNext = (player.finisherNext + 1) % FinisherCount
+	printf("@ev finisher %d\n", player.finisherKind)
+	player.swing = -1.0
+	player.radioOut = false
+	player.vx = 0.0
+	player.vz = 0.0
+	zombies[i].state = ZombieHeld
+	zombies[i].stateTime = 0.0
+	// Put the zombie close in front, facing the player. v4: not into a
+	// wall, where neither of them could move again.
+	fx := forwardX()
+	fz := forwardZ()
+	var room f32 = rayHitDistance(player.x, player.y + 1.0, player.z, fx, 0.0, fz, 3.0)
+	var hold f32 = clampF(room - 0.32, 0.6, 1.1)
+	player.finisherRoom = room
+	zombies[i].x = player.x + fx * hold
+	zombies[i].z = player.z + fz * hold
+	zombies[i].y = player.y
+	zombies[i].yaw = yawToward(0.0 - fx, 0.0 - fz)
+	player.fromY = player.pitch
+	player.fromX = player.x
+	player.fromZ = player.z
+	printf("@sfx groan\n")
+}
+
+func finisherDuration(kind i32) f32 {
+	if kind == FinisherStomp {
+		return 2.0
+	}
+	if kind == FinisherJaw {
+		return 1.8
+	}
+	if kind == FinisherHead {
+		return 1.7
+	}
+	if kind == FinisherHeart {
+		return 1.6
+	}
+	return 2.0
+}
+
+// finisherUpdate runs the timeline of a finisher. The hands are drawn in
+// view.cx from the same time, here the zombie and the blood follow it.
+func finisherUpdate(dt f32) {
+	global player, zombies, particles, particleNext
+	if player.state != StateFinisher {
+		return
+	}
+	var i i32 = player.finisherTarget
+	var t f32 = player.stateTime
+	before := t - dt
+	var kind i32 = player.finisherKind
+	player.pitch = mixF(player.fromY, -0.12, easeF(t, 0.0, 0.25))
+	fx := forwardX()
+	fz := forwardZ()
+	var zx f32 = zombies[i].x
+	var zy f32 = zombies[i].y
+	var zz f32 = zombies[i].z
+	if kind == FinisherHead {
+		if before < 0.95 && t >= 0.95 {
+			zombies[i].head = false
+			printf("@sfx tear\n")
+			bloodBurst(zx, zy + 1.5, zz, 26, 2.4)
+		}
+		if before < 1.3 && t >= 1.3 {
+			particleAdd(zx + 0.3, zy + 1.7, zz, fx * 1.0 + 2.0, 3.0, fz * 1.0, 6.0, 0.3, zombieSkinR(i), zombieSkinG(i), zombieSkinB(i), MaterialSkin)
+			particles[(particleNext + ParticleMax - 1) % ParticleMax].shape = 1
+		}
+		if t >= 1.1 && zombies[i].state == ZombieHeld {
+			zombieKill(i, fx, fz)
+		}
+	} else if kind == FinisherHeart {
+		if before < 0.42 && t >= 0.42 {
+			printf("@sfx hit\n")
+			bloodBurst(zx, zy + 1.2, zz, 14, 1.6)
+		}
+		if before < 0.95 && t >= 0.95 {
+			zombies[i].heart = false
+			printf("@sfx tear\n")
+			bloodBurst(zx, zy + 1.2, zz, 22, 2.0)
+		}
+		if t >= 1.15 && zombies[i].state == ZombieHeld {
+			zombieKill(i, fx, fz)
+		}
+	} else if kind == FinisherStomp {
+		finisherStompUpdate(i, t, before, fx, fz)
+	} else if kind == FinisherJaw {
+		if before < 0.9 && t >= 0.9 {
+			zombies[i].jaw = false
+			printf("@sfx tear\n")
+			bloodBurst(zx, zy + 1.55, zz, 24, 2.2)
+		}
+		if t >= 1.0 && zombies[i].state == ZombieHeld {
+			zombieKill(i, fx, fz)
+		}
+		if before < 1.45 && t >= 1.45 {
+			particleAdd(player.x + fx * 0.5 - fz * 0.3, player.y + 1.3, player.z + fz * 0.5 + fx * 0.3, fx * 1.5 - fz * 2.5, 2.5, fz * 1.5 + fx * 2.5, 8.0, 0.2, zombieSkinR(i), zombieSkinG(i), zombieSkinB(i), MaterialSkin)
+			particles[(particleNext + ParticleMax - 1) % ParticleMax].shape = 3
+		}
+	} else {
+		if before < 0.55 && t >= 0.55 {
+			zombies[i].armRight = false
+			printf("@sfx tear\n")
+			bloodBurst(zx, zy + 1.45, zz, 18, 1.8)
+		}
+		if before < 1.2 && t >= 1.2 {
+			zombies[i].head = false
+			printf("@sfx hit\n")
+			bloodBurst(zx, zy + 1.65, zz, 22, 2.6)
+		}
+		if t >= 1.3 && zombies[i].state == ZombieHeld {
+			zombieKill(i, fx, fz)
+		}
+		if before < 1.75 && t >= 1.75 {
+			particleAdd(player.x + fx * 0.6, player.y + 1.2, player.z + fz * 0.6, fx * 2.0 - fz, 2.0, fz * 2.0 + fx, 8.0, 0.3, zombieSkinR(i), zombieSkinG(i), zombieSkinB(i), MaterialSkin)
+			particles[(particleNext + ParticleMax - 1) % ParticleMax].shape = 2
+		}
+	}
+	if t >= finisherDuration(kind) {
+		player.state = StateWalk
+		player.stateTime = 0.0
+		playerHeal(35.0)
+		printf("@say +35 health\n")
+		// v4: whether the finisher left the player standing inside a wall
+		printf("@ev finisher done %d room %f\n", boolNumber(solidAt(player.x, player.z, BodyRadius - 0.05, player.y + 0.4, player.y + 1.7) >= 0), player.finisherRoom)
+	}
+}
+
+// finisherStompUpdate runs the stomp: a kick to the knee drops the zombie
+// to its knees, a knee to the face puts it on its back, a step forward and
+// a stomp on the head.
+func finisherStompUpdate(i i32, t f32, before f32, fx f32, fz f32) {
+	global player, zombies
+	var zx f32 = zombies[i].x
+	var zy f32 = zombies[i].y
+	var zz f32 = zombies[i].z
+	if before < 0.3 && t >= 0.3 {
+		printf("@sfx hit\n")
+		bloodBurst(zx, zy + 0.5, zz, 6, 1.2)
+	}
+	if t >= 0.3 {
+		zombies[i].kneel = easeF(t, 0.3, 0.5)
+	}
+	// look down at the knee for the kick, v4, then at the kneeling head
+	if before < 0.225 && t >= 0.225 {
+		var raise f32 = stompKneeRaise(0.225)
+		var footY f32 = StompHipY - LegLength * f32.cos(raise)
+		var footZ f32 = StompHipZ + LegLength * f32.sin(raise)
+		printf("@ev stomp kick foot %d\n", boolNumber(viewPointShown(footY, footZ)))
+	}
+	look := mixF(-0.12, -0.5, easeF(t, 0.0, 0.2))
+	look = mixF(look, -0.4, easeF(t, 0.45, 0.7))
+	look = mixF(look, -1.05, easeF(t, 1.0, 1.35))
+	player.pitch = mixF(look, -0.15, easeF(t, 1.7, 2.0))
+	if before < 0.85 && t >= 0.85 {
+		printf("@sfx hit\n")
+		bloodBurst(zx, zy + 1.1, zz, 18, 2.0)
+	}
+	if t >= 0.95 && zombies[i].state == ZombieHeld {
+		zombieKill(i, fx, fz)
+	}
+	// the step forward stops short of a wall, v4
+	step := easeF(t, 1.1, 1.4)
+	var reach f32 = clampF(player.finisherRoom - BodyRadius - 0.1, 0.0, 1.3)
+	player.x = player.fromX + fx * reach * step
+	player.z = player.fromZ + fz * reach * step
+	if before < 1.55 && t >= 1.55 {
+		zombies[i].head = false
+		printf("@sfx tear\n")
+		var hx f32 = player.x + fx * 1.15
+		var hz f32 = player.z + fz * 1.15
+		bloodBurst(hx, zy + 0.15, hz, 30, 2.6)
+	}
+}
+
+// jawDraw draws a torn off lower jaw with its teeth at the current object.
+func jawDraw(r f32, g f32, b f32) {
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.26, 0.08, 0.2, 0.0, r, g, b, MaterialSkin)
+	partDraw(0.0, 0.05, 0.07, 0.0, 0.0, 0.0, 0.2, 0.04, 0.03, 0.0, 0.85, 0.82, 0.62, MaterialPlain)
+	partDraw(0.0, 0.03, -0.09, 0.0, 0.0, 0.0, 0.24, 0.07, 0.05, 0.0, 0.45, 0.02, 0.03, MaterialBlood)
+}

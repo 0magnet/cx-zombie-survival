@@ -6,17 +6,17 @@ and drawn with WebGL in the browser. The name is a working title.
 Play it at https://0magnet.github.io/cx-zombie-survival/
 
 Each version is kept in its own folder and stays playable. `v1/CHANGES.md`
-says what v1 has, and `v2/CHANGES.md`, `v3/CHANGES.md` and `v4/CHANGES.md` what v2, v3 and v4
+says what v1 has, and `v2/CHANGES.md` to `v5/CHANGES.md` what v2 to v5
 changed and why.
 
 ## Running it locally
 
-Serve the repository folder with any static file server and open `v4/`.
+Serve the repository folder with any static file server and open `v5/`.
 With the skywire CLI:
 
     skywire cli util serve -a 127.0.0.1:8080 .
 
-Then open http://localhost:8080/v4/. `?fps` shows the frame rate in the
+Then open http://localhost:8080/v5/. `?fps` shows the frame rate in the
 log. `?slow=N` runs the game N times slower, for frame by frame
 screenshots. `?scene=N` starts a test scene:
 
@@ -64,12 +64,22 @@ screenshots. `?scene=N` starts a test scene:
 | 50 | v4: the whole clue trail to the broken generator |
 | 51, 52 | v4: slide kick and stomp finisher at a wall |
 | 53, 54, 56 | v4: the base, the metro station and the plated bus, for screenshots |
+| 57, 73 | v5: the sealed farm door, the walk into the farm after the generator breaks |
+| 58, 59 | v5: breaking the farm tanks and climbing out, a view of the farm |
+| 60, 68, 69 | v5: the invasion on the outskirts, in the city and at the Army base |
+| 61 | v5: a mole tank digging up |
+| 62, 63 | v5: shooting down a zeppelin, a squad of invading soldiers |
+| 64 | v5: the farm shaft after the farm has blown |
+| 65 | v5: the view from the guard tower |
+| 66, 67 | v5: a companion rides the bus, a companion takes the stairs |
+| 70, 71, 72 | v5: a sleeper wakes for a companion, the girl boss and the player's view, the bus under bombs |
+| 74, 75 | v5: an axe against a mole tank, the whole invasion in view for screenshots |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75.
 
 ## Tests
 
-`v4/tests/` holds a test per scene for the browser test driver in the
+`v5/tests/` holds a test per scene for the browser test driver in the
 [CX playground](https://github.com/skycoin/skycoin-cx-playground)
 (`browsertest`). Each test drives the scene with key presses and checks the
 events the game prints.
@@ -80,12 +90,12 @@ is the `.cx` files.
 ## Sign texts
 
 The protest signs show placeholder text. The texts are one marked list at
-the top of `v4/signs.cx`. The made up neon sign names are listed below it.
+the top of `v5/signs.cx`. The made up neon sign names are listed below it.
 
 ## Screenshots
 
 The `shots/` folder holds screenshots taken in headless Brave, `v2-*.png`
-for v2, `v3-*.png` for v3 and `v4-*.png` for v4.
+for v2, `v3-*.png` for v3, `v4-*.png` for v4 and `v5-*.png` for v5.
 
 ## Tasks
 
