@@ -1,0 +1,498 @@
+package main
+
+import "sys/gl"
+
+// The renderer draws every shape from one vertex buffer that holds a unit
+// cube and a unit wedge. The vertex shader does all the matrix math, so a
+// draw only sets a few uniforms: the camera once a frame, the object, and
+// the part of the object with its pivot rotation and scale.
+
+const MeshCubeFirst i32 = 0
+const MeshCubeCount i32 = 36
+const MeshWedgeFirst i32 = 36
+const MeshWedgeCount i32 = 24
+
+const MaterialPlain f32 = 0.0
+const MaterialFacade f32 = 1.0
+const MaterialRoad f32 = 2.0
+const MaterialGlow f32 = 3.0
+const MaterialPavement f32 = 4.0
+const MaterialRoof f32 = 5.0
+const MaterialSky f32 = 6.0
+const MaterialSkin f32 = 7.0
+const MaterialRoadAcross f32 = 8.0
+const MaterialBlood f32 = 9.0
+const MaterialPoster f32 = 10.0
+const MaterialSign f32 = 11.0
+
+type Renderer struct {
+	program i32
+	vertexArray i32
+	vertexBuffer i32
+	locationCamera i32
+	locationCameraTurn i32
+	locationObject i32
+	locationObjectTurn i32
+	locationPart i32
+	locationPartTurn i32
+	locationScale i32
+	locationColor i32
+	locationFog i32
+	locationEffect i32
+	locationSign0 i32
+	locationSign1 i32
+	locationSign2 i32
+	mesh i32
+	draws i32
+	worldArray i32
+	worldBuffer i32
+	worldVertices i32
+}
+
+var renderer Renderer
+
+var vertexShaderSource str = `#version 330 core
+layout(location = 0) in vec3 vertexPosition;
+layout(location = 1) in vec4 vertexColor;
+uniform vec4 camera;
+uniform vec4 cameraTurn;
+uniform vec4 object;
+uniform vec4 objectTurn;
+uniform vec4 part;
+uniform vec4 partTurn;
+uniform vec4 scale;
+uniform vec4 color;
+out vec4 tint;
+out vec3 worldPosition;
+out vec3 eyePosition;
+out vec3 localPosition;
+vec3 turnX(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
+vec3 turnY(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(p.x * c + p.z * s, p.y, -p.x * s + p.z * c); }
+vec3 turnZ(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(p.x * c - p.y * s, p.x * s + p.y * c, p.z); }
+void main() {
+	tint = objectTurn.w > 0.5 ? vertexColor : color;
+	localPosition = vertexPosition;
+	vec3 p = vertexPosition;
+	p.y += scale.w;
+	p *= scale.xyz;
+	p = turnY(turnX(turnZ(p, partTurn.z), partTurn.x), partTurn.y);
+	p += part.xyz;
+	p = turnY(turnX(turnZ(p, objectTurn.y), objectTurn.x), object.w);
+	p += object.xyz;
+	vec3 v;
+	if (objectTurn.z > 0.5) {
+		v = vec3(-p.x, p.y, p.z);
+		worldPosition = camera.xyz + p;
+	} else {
+		worldPosition = p;
+		vec3 d = p - camera.xyz;
+		float cy = cos(cameraTurn.x); float sy = sin(cameraTurn.x);
+		v = vec3(d.x * cy - d.z * sy, d.y, d.x * sy + d.z * cy);
+		float cp = cos(cameraTurn.y); float sp = sin(cameraTurn.y);
+		v = vec3(v.x, v.y * cp - v.z * sp, v.y * sp + v.z * cp);
+		v = turnZ(v, camera.w);
+	}
+	eyePosition = v;
+	float zNear = 0.05;
+	float zFar = 400.0;
+	gl_Position = vec4(-v.x * cameraTurn.w / cameraTurn.z, v.y * cameraTurn.w, (v.z * (zFar + zNear) - 2.0 * zFar * zNear) / (zFar - zNear), v.z);
+}
+`
+
+// The fragment shader draws two materials in the style of 1950s posters:
+// poster, flat color in two tones with halftone dots in the shade and an
+// ink line on every edge, and sign, a board lettered with the text of the
+// sign uniforms in a 5 by 7 font.
+var fragmentShaderSource str = `#version 330 core
+in vec3 worldPosition;
+in vec3 eyePosition;
+in vec3 localPosition;
+in vec4 tint;
+uniform vec4 camera;
+uniform vec4 fog;
+uniform vec4 effect;
+uniform vec4 signLine0;
+uniform vec4 signLine1;
+uniform vec4 signLine2;
+out vec4 fragmentColor;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+// glyphAt is the glyph in column col of a line: three glyphs of 6 bits in
+// each float of the vec4.
+int glyphAt(vec4 line, int col) {
+	int f = col / 3;
+	float v = f == 0 ? line.x : (f == 1 ? line.y : (f == 2 ? line.z : line.w));
+	return (int(v + 0.5) >> ((col - f * 3) * 6)) & 63;
+}
+// The font is local here: a global const array may be set up for every
+// fragment, a local one only for the sign fragments that call this.
+bool glyphPixel(int g, int px, int py) {
+	// " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?.,'-&:\"", rows 0-3 and rows 4-6
+	const int fontTop[46] = int[46](0, 476735, 1001022, 476688, 1001009, 1032734, 1032734, 476695, 575039, 462980, 231490, 576152, 541200, 585397, 575285, 476721, 1001022, 476721, 1001022, 508430, 1020036, 575025, 575025, 575029, 574788, 574788, 1016900, 476789, 143492, 476194, 1017986, 72018, 1033153, 205342, 1016900, 476718, 476719, 135300, 476194, 0, 0, 135424, 31, 412296, 12672, 338240);
+	const int fontBottom[46] = int[46](0, 17969, 17982, 16942, 17982, 16927, 16912, 17966, 17969, 4238, 2636, 21073, 16927, 17969, 20017, 17966, 16912, 22093, 21073, 1086, 4228, 17966, 17732, 22186, 10801, 4228, 8735, 26158, 4238, 4383, 1582, 31810, 1582, 17966, 8456, 17966, 1100, 4100, 4100, 396, 12424, 0, 0, 22093, 12672, 0);
+	int row = py < 4 ? (fontTop[g] >> ((3 - py) * 5)) & 31 : (fontBottom[g] >> ((6 - py) * 5)) & 31;
+	return ((row >> (4 - px)) & 1) == 1;
+}
+// inkEdge is 1 near an edge of the unit box of the part, about 1.3 pixels wide.
+float inkEdge() {
+	vec3 a = 0.5 - abs(localPosition);
+	vec3 w = max(fwidth(localPosition), vec3(0.00001));
+	vec3 d = a / w;
+	float mid = d.x + d.y + d.z - max(d.x, max(d.y, d.z)) - min(d.x, min(d.y, d.z));
+	return mid < 1.3 ? 1.0 : 0.0;
+}
+void main() {
+	vec3 n = normalize(cross(dFdx(worldPosition), dFdy(worldPosition)));
+	vec3 toEye = camera.xyz - worldPosition;
+	if (dot(n, toEye) < 0.0) { n = -n; }
+	vec3 sun = normalize(vec3(0.45, 0.8, 0.3));
+	float light = 0.42 + 0.58 * max(dot(n, sun), 0.0);
+	vec3 c = tint.rgb;
+	float m = tint.a;
+	if (m > 0.5 && m < 1.5) {
+		if (abs(n.y) < 0.5) {
+			float u = abs(n.x) > 0.5 ? worldPosition.z : worldPosition.x;
+			float fu = fract(u / 2.6);
+			float fv = fract(worldPosition.y / 3.2);
+			if (fu > 0.22 && fu < 0.78 && fv > 0.3 && fv < 0.82 && worldPosition.y > 1.2) {
+				float h = hash(floor(vec2(u / 2.6, worldPosition.y / 3.2)) + floor(worldPosition.xz * 0.01) * 7.0);
+				c = h > 0.86 ? vec3(0.95, 0.78, 0.42) : vec3(0.12, 0.16, 0.22) + 0.08 * h;
+				if (h > 0.86) { light = 1.0; }
+			}
+		}
+	} else if ((m > 1.5 && m < 2.5) || (m > 7.5 && m < 8.5)) {
+		float g = hash(floor(worldPosition.xz * 4.0));
+		c = c * (0.85 + 0.15 * g);
+		float lane = abs(fract(worldPosition.x / 8.0) - 0.5);
+		float dash = fract(worldPosition.z / 4.0);
+		if (m > 7.5) { lane = abs(fract(worldPosition.z / 8.0) - 0.5); dash = fract(worldPosition.x / 4.0); }
+		if (lane > 0.493 && dash < 0.5) { c = vec3(0.75, 0.7, 0.45); }
+	} else if (m > 2.5 && m < 3.5) {
+		light = 1.0;
+	} else if (m > 3.5 && m < 4.5) {
+		vec2 t = fract(worldPosition.xz / 1.5);
+		if (t.x < 0.04 || t.y < 0.04) { c = c * 0.75; }
+	} else if (m > 4.5 && m < 5.5) {
+		c = c * (0.88 + 0.12 * hash(floor(worldPosition.xz * 6.0)));
+	} else if (m > 5.5 && m < 6.5) {
+		float h = clamp(normalize(worldPosition - camera.xyz).y, 0.0, 1.0);
+		c = mix(fog.rgb, vec3(0.16, 0.2, 0.34), pow(h, 0.6));
+		light = 1.0;
+	} else if (m > 9.5 && m < 11.5) {
+		float lit = dot(n, sun);
+		light = lit > 0.2 ? 1.0 : 0.72;
+		if (lit <= 0.2) {
+			vec2 dotCell = fract(gl_FragCoord.xy / 4.0) - 0.5;
+			if (length(dotCell) < 0.3) { c = c * 0.72; }
+		}
+		if (m > 10.5 && abs(localPosition.z) > 0.49) {
+			float u = localPosition.z > 0.0 ? localPosition.x + 0.5 : 0.5 - localPosition.x;
+			float v = 0.5 - localPosition.y;
+			if (u > 0.05 && u < 0.95 && v > 0.1 && v < 0.88) {
+				float cu = (u - 0.05) / 0.9 * 12.0;
+				float cv = (v - 0.1) / 0.78 * 3.0;
+				int col = int(cu);
+				int line = int(cv);
+				int px = int(fract(cu) * 6.0);
+				int py = int(fract(cv) * 10.0) - 1;
+				vec4 text = line == 0 ? signLine0 : (line == 1 ? signLine1 : signLine2);
+				if (px < 5 && py >= 0 && py < 7 && glyphPixel(glyphAt(text, col), px, py)) {
+					c = line == 0 ? vec3(0.72, 0.1, 0.08) : vec3(0.1, 0.08, 0.07);
+					light = 1.0;
+				}
+			}
+		}
+		if (inkEdge() > 0.5) { c = vec3(0.07, 0.05, 0.05); light = 1.0; }
+	}
+	vec3 lit = c * light;
+	if (m < 5.5 || m > 6.5) {
+		float d = length(eyePosition);
+		float f = 1.0 - exp(-d * fog.w);
+		lit = mix(lit, fog.rgb, clamp(f, 0.0, 1.0));
+	}
+	lit = mix(lit, vec3(0.7, 0.0, 0.0), effect.x);
+	fragmentColor = vec4(lit, 1.0);
+}
+`
+
+func shaderCompile(kind i32, source str) i32 {
+	shader := gl.CreateShader(kind)
+	gl.ShaderSource(shader, 1, source)
+	gl.CompileShader(shader)
+	if gl.GetShaderiv(shader, gl.COMPILE_STATUS) == 0 {
+		printf("@log shader error: %s\n", gl.GetShaderInfoLog(shader, 1024))
+	}
+	return shader
+}
+
+func vertexAppend(bytes []ui8, x f32, y f32, z f32) []ui8 {
+	bytes = gl.AppendF32(bytes, x)
+	bytes = gl.AppendF32(bytes, y)
+	bytes = gl.AppendF32(bytes, z)
+	return bytes
+}
+
+// quadAppend appends the two triangles of the quad a b c d.
+func quadAppend(bytes []ui8, a [3]f32, b [3]f32, c [3]f32, d [3]f32) []ui8 {
+	bytes = vertexAppend(bytes, a[0], a[1], a[2])
+	bytes = vertexAppend(bytes, b[0], b[1], b[2])
+	bytes = vertexAppend(bytes, c[0], c[1], c[2])
+	bytes = vertexAppend(bytes, a[0], a[1], a[2])
+	bytes = vertexAppend(bytes, c[0], c[1], c[2])
+	bytes = vertexAppend(bytes, d[0], d[1], d[2])
+	return bytes
+}
+
+func corner(x f32, y f32, z f32) [3]f32 {
+	return [3]f32{x, y, z}
+}
+
+func meshBytes() []ui8 {
+	var bytes []ui8
+	h := 0.5
+	n := -0.5
+	// cube
+	bytes = quadAppend(bytes, corner(h, n, n), corner(h, h, n), corner(h, h, h), corner(h, n, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(n, h, n), corner(n, h, h), corner(n, n, h))
+	bytes = quadAppend(bytes, corner(n, h, n), corner(h, h, n), corner(h, h, h), corner(n, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, n, h), corner(n, n, h))
+	bytes = quadAppend(bytes, corner(n, n, h), corner(h, n, h), corner(h, h, h), corner(n, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
+	// wedge: a triangle in x z with its point at +z, extruded along y
+	bytes = vertexAppend(bytes, 0.0, h, h)
+	bytes = vertexAppend(bytes, n, h, n)
+	bytes = vertexAppend(bytes, h, h, n)
+	bytes = vertexAppend(bytes, 0.0, n, h)
+	bytes = vertexAppend(bytes, n, n, n)
+	bytes = vertexAppend(bytes, h, n, n)
+	bytes = quadAppend(bytes, corner(0.0, n, h), corner(n, n, n), corner(n, h, n), corner(0.0, h, h))
+	bytes = quadAppend(bytes, corner(0.0, n, h), corner(h, n, n), corner(h, h, n), corner(0.0, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
+	return bytes
+}
+
+func rendererInit() {
+	global renderer, vertexShaderSource, fragmentShaderSource
+	gl.Init()
+	program := gl.CreateProgram()
+	gl.AttachShader(program, shaderCompile(gl.VERTEX_SHADER, vertexShaderSource))
+	gl.AttachShader(program, shaderCompile(gl.FRAGMENT_SHADER, fragmentShaderSource))
+	gl.LinkProgram(program)
+	if gl.GetProgramiv(program, gl.LINK_STATUS) == 0 {
+		printf("@log link error: %s\n", gl.GetProgramInfoLog(program, 1024))
+	}
+	renderer.program = program
+	gl.UseProgram(program)
+	renderer.locationCamera = gl.GetUniformLocation(program, "camera")
+	renderer.locationCameraTurn = gl.GetUniformLocation(program, "cameraTurn")
+	renderer.locationObject = gl.GetUniformLocation(program, "object")
+	renderer.locationObjectTurn = gl.GetUniformLocation(program, "objectTurn")
+	renderer.locationPart = gl.GetUniformLocation(program, "part")
+	renderer.locationPartTurn = gl.GetUniformLocation(program, "partTurn")
+	renderer.locationScale = gl.GetUniformLocation(program, "scale")
+	renderer.locationColor = gl.GetUniformLocation(program, "color")
+	renderer.locationFog = gl.GetUniformLocation(program, "fog")
+	renderer.locationEffect = gl.GetUniformLocation(program, "effect")
+	renderer.locationSign0 = gl.GetUniformLocation(program, "signLine0")
+	renderer.locationSign1 = gl.GetUniformLocation(program, "signLine1")
+	renderer.locationSign2 = gl.GetUniformLocation(program, "signLine2")
+
+	renderer.vertexArray = gl.GenVertexArrays(1, 0)
+	gl.BindVertexArray(renderer.vertexArray)
+	renderer.vertexBuffer = gl.GenBuffers(1, 0)
+	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.vertexBuffer)
+	bytes := meshBytes()
+	gl.BufferData(gl.ARRAY_BUFFER, len(bytes), bytes, gl.STATIC_DRAW)
+	gl.EnableVertexAttribArray(0)
+	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 12, 0)
+	gl.Enable(gl.DEPTH_TEST)
+	gl.Enable(gl.BLEND)
+	gl.BlendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+}
+
+func frameBegin(cameraX f32, cameraY f32, cameraZ f32, yaw f32, pitch f32, roll f32, aspect f32, zoom f32) {
+	global renderer
+	gl.ClearColor(0.42, 0.36, 0.34, 1.0)
+	gl.Clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+	gl.Uniform4f(renderer.locationCamera, cameraX, cameraY, cameraZ, roll)
+	gl.Uniform4f(renderer.locationCameraTurn, yaw, pitch, aspect, zoom)
+	gl.Uniform4f(renderer.locationFog, 0.42, 0.36, 0.34, 0.012)
+	gl.Uniform4f(renderer.locationEffect, 0.0, 0.0, 0.0, 0.0)
+}
+
+func effectSet(redFlash f32) {
+	global renderer
+	gl.Uniform4f(renderer.locationEffect, redFlash, 0.0, 0.0, 0.0)
+}
+
+// objectSet places the next parts: position, yaw, pitch and roll. view
+// true draws in camera space, for what the player holds.
+func objectSet(x f32, y f32, z f32, yaw f32, pitch f32, roll f32, view bool) {
+	global renderer, capture
+	if capture.on {
+		captureObjectSet(x, y, z, yaw, pitch, roll)
+		return
+	}
+	viewFlag := 0.0
+	if view {
+		viewFlag = 1.0
+	}
+	gl.Uniform4f(renderer.locationObject, x, y, z, yaw)
+	gl.Uniform4f(renderer.locationObjectTurn, pitch, roll, viewFlag, 0.0)
+}
+
+// partDraw draws a cube of size sx sy sz whose pivot is at px py pz of the
+// object. anchor moves the cube on its pivot: 0 centered, -0.5 hanging
+// below the pivot, 0.5 standing on it. tx ty tz turn the cube on its pivot.
+func partDraw(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
+	global renderer, capture
+	if capture.on {
+		capturePart(px, py, pz, tx, ty, tz, sx, sy, sz, anchor, r, g, b, material)
+		return
+	}
+	gl.Uniform4f(renderer.locationPart, px, py, pz, 0.0)
+	gl.Uniform4f(renderer.locationPartTurn, tx, ty, tz, 0.0)
+	gl.Uniform4f(renderer.locationScale, sx, sy, sz, anchor)
+	gl.Uniform4f(renderer.locationColor, r, g, b, material)
+	renderer.draws++
+	gl.DrawArrays(gl.TRIANGLES, renderer.mesh, MeshCubeCount)
+}
+
+func wedgeDraw(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, r f32, g f32, b f32) {
+	global renderer
+	gl.Uniform4f(renderer.locationPart, px, py, pz, 0.0)
+	gl.Uniform4f(renderer.locationPartTurn, tx, ty, tz, 0.0)
+	gl.Uniform4f(renderer.locationScale, sx, sy, sz, 0.0)
+	gl.Uniform4f(renderer.locationColor, r, g, b, MaterialPlain)
+	gl.DrawArrays(gl.TRIANGLES, MeshWedgeFirst, MeshWedgeCount)
+}
+
+// boxDraw draws an axis aligned box in the world from its lowest corner.
+func boxDraw(x f32, y f32, z f32, sx f32, sy f32, sz f32, r f32, g f32, b f32, material f32) {
+	objectSet(x + sx * 0.5, y, z + sz * 0.5, 0.0, 0.0, 0.0, false)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, sx, sy, sz, 0.5, r, g, b, material)
+}
+
+func viewSpaceBegin() {
+	gl.Clear(gl.DEPTH_BUFFER_BIT)
+}
+
+// Capture records parts into one vertex buffer instead of drawing them, so
+// the city, which never moves, is drawn with a single draw call. Each vertex
+// holds its world position and its color with the material in alpha.
+type Capture struct {
+	on bool
+	bytes []ui8
+	vertices i32
+	x f32
+	y f32
+	z f32
+	yawCos f32
+	yawSin f32
+	pitchCos f32
+	pitchSin f32
+	rollCos f32
+	rollSin f32
+}
+
+var capture Capture
+
+// The corners of a cube are numbered x + 2 y + 4 z, 1 for the + side; these
+// are the two triangles of each face.
+var cubeCorners [36]i32 = [36]i32{1, 3, 7, 1, 7, 5, 0, 2, 6, 0, 6, 4, 2, 3, 7, 2, 7, 6, 0, 1, 5, 0, 5, 4, 4, 5, 7, 4, 7, 6, 0, 1, 3, 0, 3, 2}
+
+func captureBegin() {
+	global capture
+	var empty []ui8
+	capture.bytes = empty
+	capture.vertices = 0
+	capture.on = true
+}
+
+func captureObjectSet(x f32, y f32, z f32, yaw f32, pitch f32, roll f32) {
+	global capture
+	capture.x = x
+	capture.y = y
+	capture.z = z
+	capture.yawCos = f32.cos(yaw)
+	capture.yawSin = f32.sin(yaw)
+	capture.pitchCos = f32.cos(pitch)
+	capture.pitchSin = f32.sin(pitch)
+	capture.rollCos = f32.cos(roll)
+	capture.rollSin = f32.sin(roll)
+}
+
+// pointTurn turns a point as the shader does: on z by roll, then on x by
+// pitch, then on y by yaw.
+func pointTurn(x f32, y f32, z f32, cr f32, sr f32, cp f32, sp f32, cy f32, sy f32) (f32, f32, f32) {
+	ax := x * cr - y * sr
+	ay := x * sr + y * cr
+	by := ay * cp - z * sp
+	bz := ay * sp + z * cp
+	return ax * cy + bz * sy, by, 0.0 - ax * sy + bz * cy
+}
+
+func capturePart(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
+	global capture, cubeCorners
+	ptc := f32.cos(tz)
+	pts := f32.sin(tz)
+	pxc := f32.cos(tx)
+	pxs := f32.sin(tx)
+	pyc := f32.cos(ty)
+	pys := f32.sin(ty)
+	var xs [8]f32
+	var ys [8]f32
+	var zs [8]f32
+	var k i32
+	for k = 0; k < 8; k++ {
+		cornerX := (i32.f32(k % 2) - 0.5) * sx
+		cornerY := (i32.f32((k / 2) % 2) - 0.5 + anchor) * sy
+		cornerZ := (i32.f32(k / 4) - 0.5) * sz
+		ax, ay, az := pointTurn(cornerX, cornerY, cornerZ, ptc, pts, pxc, pxs, pyc, pys)
+		bx, by, bz := pointTurn(ax + px, ay + py, az + pz, capture.rollCos, capture.rollSin, capture.pitchCos, capture.pitchSin, capture.yawCos, capture.yawSin)
+		xs[k] = bx + capture.x
+		ys[k] = by + capture.y
+		zs[k] = bz + capture.z
+	}
+	for k = 0; k < 36; k++ {
+		var c i32 = cubeCorners[k]
+		capture.bytes = vertexAppend(capture.bytes, xs[c], ys[c], zs[c])
+		capture.bytes = gl.AppendF32(capture.bytes, r)
+		capture.bytes = gl.AppendF32(capture.bytes, g)
+		capture.bytes = gl.AppendF32(capture.bytes, b)
+		capture.bytes = gl.AppendF32(capture.bytes, material)
+	}
+	capture.vertices = capture.vertices + 36
+}
+
+// captureEnd uploads what was captured as the world mesh.
+func captureEnd() {
+	global capture, renderer
+	capture.on = false
+	renderer.worldArray = gl.GenVertexArrays(1, 0)
+	gl.BindVertexArray(renderer.worldArray)
+	renderer.worldBuffer = gl.GenBuffers(1, 0)
+	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.worldBuffer)
+	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
+	gl.EnableVertexAttribArray(0)
+	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 28, 0)
+	gl.EnableVertexAttribArray(1)
+	gl.VertexAttribPointerI32(1, 4, gl.FLOAT, false, 28, 12)
+	renderer.worldVertices = capture.vertices
+	var empty []ui8
+	capture.bytes = empty
+	gl.BindVertexArray(renderer.vertexArray)
+}
+
+// worldMeshDraw draws the captured world in one call.
+func worldMeshDraw() {
+	global renderer
+	gl.BindVertexArray(renderer.worldArray)
+	gl.Uniform4f(renderer.locationObject, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(renderer.locationObjectTurn, 0.0, 0.0, 0.0, 1.0)
+	gl.Uniform4f(renderer.locationPart, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(renderer.locationPartTurn, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(renderer.locationScale, 1.0, 1.0, 1.0, 0.0)
+	renderer.draws++
+	gl.DrawArrays(gl.TRIANGLES, 0, renderer.worldVertices)
+	gl.BindVertexArray(renderer.vertexArray)
+}
