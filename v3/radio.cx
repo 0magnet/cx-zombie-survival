@@ -1,0 +1,76 @@
+package main
+
+// The radio shows no direction. On the survivor's channel the call is
+// louder and clearer when the player faces her and weaker with more static
+// when facing away, and distance adds static. The player finds her by
+// turning and walking. The page makes the sound from the two numbers.
+
+const RadioChannels i32 = 4
+const RadioSurvivorChannel i32 = 3
+
+type Radio struct {
+	channel i32
+	voice f32
+	noise f32
+	sendWait f32
+	sentOn bool
+}
+
+var radio Radio
+
+func radioReset() {
+	global radio
+	radio = Radio{channel: RadioSurvivorChannel}
+}
+
+// radioSignal works out the voice and the static of the channel at the
+// player's place and facing.
+func radioSignal() (f32, f32) {
+	global radio, player, survivors
+	if radio.channel == 2 {
+		return 0.7, 0.35
+	}
+	if radio.channel != RadioSurvivorChannel || survivors[0].found || survivors[0].hp <= 0.0 {
+		return 0.0, 1.0
+	}
+	var dx f32 = survivors[0].x - player.x
+	var dz f32 = survivors[0].z - player.z
+	d := lengthXZ(dx, dz)
+	facing := 1.0
+	if d > 0.5 {
+		facing = (dx * forwardX() + dz * forwardZ()) / d
+	}
+	f := (facing + 1.0) * 0.5
+	f = f * f * f
+	far := clampF(d / 160.0, 0.0, 1.0)
+	voice := clampF(f * (1.0 - far * 0.75), 0.0, 1.0)
+	noise := clampF(1.0 - voice * 0.85 + far * 0.25, 0.05, 1.0)
+	return voice, noise
+}
+
+func radioUpdate(dt f32) {
+	global radio, player
+	if keyPressed(KeyRadio) && player.state != StateGlide && player.state != StateFinisher && player.state != StateDead {
+		player.radioOut = !player.radioOut
+		player.swing = -1.0
+		printf("@sfx click\n")
+	}
+	if player.radioOut && keyPressed(KeyTune) {
+		radio.channel = radio.channel % RadioChannels + 1
+		printf("@sfx click\n")
+	}
+	voice, noise := radioSignal()
+	radio.voice = mixF(radio.voice, voice, clampF(dt * 6.0, 0.0, 1.0))
+	radio.noise = mixF(radio.noise, noise, clampF(dt * 6.0, 0.0, 1.0))
+	radio.sendWait = radio.sendWait - dt
+	if player.radioOut {
+		if radio.sendWait <= 0.0 {
+			radio.sendWait = 0.1
+			radio.sentOn = true
+			printf("@radio 1 %d %f %f\n", radio.channel, radio.voice, radio.noise)
+		}
+	} else if radio.sentOn {
+		radio.sentOn = false
+		printf("@radio 0 0 0 0\n")
+	}
+}

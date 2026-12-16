@@ -1,0 +1,20 @@
+open /v3/index.html?scene=15&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
+wait 800
+eval tap("KeyG"); "ok"
+wait 700
+eval hold("KeyS"); "ok"
+wait 2500
+eval lift("KeyS"); "ok"
+eval-save afterfollow JSON.stringify(window.gameState)
+screenshot told-follow
+eval tap("KeyH"); "ok"
+wait 700
+eval hold("KeyS"); "ok"
+wait 2500
+eval lift("KeyS"); "ok"
+wait 1500
+screenshot told-stay
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")

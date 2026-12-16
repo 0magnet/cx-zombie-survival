@@ -6,16 +6,17 @@ and drawn with WebGL in the browser. The name is a working title.
 Play it at https://0magnet.github.io/cx-zombie-survival/
 
 Each version is kept in its own folder and stays playable. `v1/CHANGES.md`
-says what v1 has, and `v2/CHANGES.md` what v2 changed and why.
+says what v1 has, and `v2/CHANGES.md` and `v3/CHANGES.md` what v2 and v3
+changed and why.
 
 ## Running it locally
 
-Serve the repository folder with any static file server and open `v2/`.
+Serve the repository folder with any static file server and open `v3/`.
 With the skywire CLI:
 
     skywire cli util serve -a 127.0.0.1:8080 .
 
-Then open http://localhost:8080/v2/. `?fps` shows the frame rate in the
+Then open http://localhost:8080/v3/. `?fps` shows the frame rate in the
 log. `?scene=N` starts a test scene:
 
 | N | scene |
@@ -40,12 +41,18 @@ log. `?scene=N` starts a test scene:
 | 21 | the outskirts |
 | 22 | the girl boss, blue hair |
 | 23 | the three pan tiers side by side |
+| 24 | v3: hang from the alley wall, shimmy and climb over |
+| 25 | v3: up the fire escape ladder, down again and jump off |
+| 26 | v3: the catwalk, the hotel ledge and the ladder to its roof |
+| 27 | v3: a zombie follows up the fire escape ladder |
+| 28 | v3: the panicky survivor follows up the garage ladder |
+| 29, 30 | v3: the night street and the rooftops, for screenshots |
 
-v1 has scenes 0 to 7.
+v1 has scenes 0 to 7, v2 scenes 0 to 23.
 
 ## Tests
 
-`v2/tests/` holds a test per scene for the browser test driver in the
+`v3/tests/` holds a test per scene for the browser test driver in the
 [CX playground](https://github.com/skycoin/skycoin-cx-playground)
 (`browsertest`). Each test drives the scene with key presses and checks the
 events the game prints.
@@ -56,9 +63,9 @@ is the `.cx` files.
 ## Sign texts
 
 The protest signs show placeholder text. The texts are one marked list at
-the top of `v2/signs.cx`.
+the top of `v3/signs.cx`. The made up neon sign names are listed below it.
 
 ## Screenshots
 
 The `shots/` folder holds screenshots taken in headless Brave, `v2-*.png`
-for v2.
+for v2 and `v3-*.png` for v3.
