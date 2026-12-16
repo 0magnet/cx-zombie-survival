@@ -2,6 +2,7 @@
 
 One line per completed task or version step, newest first.
 
+- 2026-12-16 v6 review filed tasks 0055 to 0061 for v7
 - 2026-12-16 v6: tasks 0043 to 0045 and 0047 to 0049 done, the coast, the speed boat, the oil rig, the secret base, the Lenin figure and a placeholder ending built, tasks 0050 to 0054 filed for Synth
 
 - 2026-12-16 v5 review filed tasks 0043 to 0049 for v6
