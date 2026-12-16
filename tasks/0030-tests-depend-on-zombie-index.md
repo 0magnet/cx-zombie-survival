@@ -1,6 +1,6 @@
 # 0030 finisher-death checks a fixed zombie index
 
-- Status: open
+- Status: done
 - Version: v5
 - Kind: improvement (test)
 
@@ -14,3 +14,7 @@ was 41 in v3).
 
 Have the scene print the held zombie's index and check the release
 against it.
+
+## Result
+
+Done in v5 (0339d72). The finisher scene prints `@ev finisher target N` and `v5/tests/finisher-death` checks the release of that index.

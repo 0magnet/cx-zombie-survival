@@ -1,6 +1,6 @@
 # 0032 Soldiers cost about 3 ms a frame near the base
 
-- Status: open
+- Status: done
 - Version: v5
 - Kind: improvement
 
@@ -14,3 +14,7 @@ checks.
 
 Scan only zombies in the base's grid cells, and skip soldiers far from
 the player more often.
+
+## Result
+
+Done in v5 (0339d72). Soldiers share one candidate list of zombies near the base, rebuilt every 0.3 s. Soldiers more than 60 m from the player scan once a second, and past 28 m they draw with three parts.

@@ -1,6 +1,6 @@
 # 0023 HUD positions truncate toward zero
 
-- Status: open
+- Status: done
 - Version: v5
 - Kind: improvement
 
@@ -12,3 +12,7 @@
 ## Plan
 
 Round instead of truncating, and check the tests that read px pz.
+
+## Result
+
+Done in v5 (0339d72). hudSend rounds px, py and pz with roundI. Test `v5/tests/hud-round` checks that scene 24 reports px -29.
