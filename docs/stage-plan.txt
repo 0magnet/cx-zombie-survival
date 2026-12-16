@@ -53,7 +53,7 @@ OPEN QUESTIONS FOR THE STORY
 
 PART 2, PROJECT STAGES
 
-Synth asked for v1, v2 and v3, each saved for reference (6612). The plan below proposes v4 and v5 after v3, because the story now reaches further than three versions can hold. Synth can merge or cut them.
+Synth asked for v1, v2 and v3, each saved for reference (6612), and in 6712 for v3 to v6 with an improvement loop between them.
 
 LIMITS EVERY STAGE MUST FIT
 - CX runs as an interpreter in WebAssembly, at about 3 microseconds per CX operation. One frame at 60 frames per second lasts 16.7 milliseconds, so a frame has room for roughly 5000 CX operations. Far zombies and people therefore wait or update less often, as v2 already does.
@@ -76,34 +76,42 @@ V2, LIVE SINCE 12-16
 - [DONE] Every scene from 0 to 23 in the repo README passes its browser test, and v2 runs at about the frame rate of v1.
 - [CHECK] I run the checks above and take screenshots named v2-*.png.
 
-V3, THE NIGHT LOOK AND VERTICALITY
+V3, THE NIGHT LOOK AND VERTICALITY, LIVE SINCE 12-16
 Synth changed v3 on 12-16: "move graphics closer to vampire the masquade blood lines; and add ledges and verticality and vertical transversal elements, like running on ledges and ladders and walk ways and etc; and so on; and upgrade graphical style to 1998 deux ex and vampire the masquade style low poly". The underground and the invasion move to v4.
 - [SCOPE] v3 moves the city to night in an original late 1990s low poly style: low resolution textures made in the shader, flat lit faces, pools of light under sodium lamps, neon signs with made up names, wet streets and heavy fog. Nothing is taken from those games.
 - [SCOPE] v3 adds ladders, ledges to hang from and shimmy along, a fire escape, a scaffold, a catwalk between two roofs and a narrow ledge to run along. Zombies and companions take ladders, and a workbench and supplies wait up high.
 - [DONE] Every v2 scene still passes its test in v3, and the ledge, ladder and walkway moves pass new tests. The frame rate stays close to v2.
 - [CHECK] I run the checks above, compare the frame rate with v2 on the same scenes and take screenshots of the new look.
 
-V4, THE CLUES, THE UNDERGROUND AND THE INVASION
-This holds what the plan had as v3 and v4 before Synth's 12-16 change. Synth can split it into v4 and v5 again.
-- [SCOPE] v4 adds the Army base with the four soldier lines, one wandering squad and food.
-- [SCOPE] v4 adds the clue trail through the city and the outskirts, and the battle bus with its first upgrade.
-- [SCOPE] v4 adds the first metro station and sewer stretch, the flashlight and one zombie generator.
-- [SCOPE] v4 adds the countryside, the zombie farm in the sewers and the trigger.
-- [SCOPE] v4 adds an original rock battle track, Soviet foot soldiers, mole tanks that come up through the ground and zeppelins that drop bombs.
-- [DONE] The player can follow the clues from the roof to the first generator and break it. Every time the player destroys the farm, the music and the invasion start. Each new part has a passing test scene, and the frame rate stays close to v3 during the invasion.
-- [CHECK] I run the checks above, plus a test that walks the clue trail and a test that destroys the farm and confirms the invasion events.
+SYNTH'S 6712 SPLIT
+Synth wrote on 12-16 (6712): "/goal continue on updated versions 3,4,5,6 and improvement loop recursive; with change list and identify problem, or area for improvement, create task folder; execute, etc". The plan's old v4 held too much, so it now runs over v4, v5 and v6. Every round reviews the newest version and files tasks in tasks/ at the repo root, one file per problem or area for improvement, and the next version executes them. tasks/CHANGELOG.md lists each finished task and version step.
 
-V5, THE COAST AND THE SECRET BASE
-- [SCOPE] v5 adds the bay, the coves, the speed boats and the oil rig.
-- [SCOPE] v5 adds the tunnels down to the secret base, the Lenin figure and an ending.
+V4, THE CLUES, THE ARMY BASE, THE BUS AND THE FIRST GENERATOR
+- [SCOPE] v4 adds the clue trail through the city and the outskirts: a burst manhole, a sunken lawn that shakes, the seismograph at the base, a bore hole in the metro and the plate on the generator.
+- [SCOPE] v4 adds the Army base with its soldiers, the four soldier lines from 6668, and food.
+- [SCOPE] v4 adds the battle bus with its first upgrade, steel plates over the windows.
+- [SCOPE] v4 adds the first metro station and a stretch of sewer, dark, with the flashlight, and one zombie generator the player can break.
+- [DONE] The player can follow the clues from the city to the first generator and break it. Each new part has a passing test scene, every v3 test still passes, and the frame rate stays close to v3.
+- [CHECK] I run the checks above, plus a test that walks the whole clue trail and breaks the generator.
+
+V5, THE FARM, THE TRIGGER AND THE INVASION
+- [SCOPE] v5 adds the zombie farm in the sewers and the trigger: destroying it starts the invasion.
+- [SCOPE] v5 adds an original rock battle track, Soviet foot soldiers, mole tanks that come up through the ground and zeppelins that drop bombs.
+- [SCOPE] v5 executes the open v5 tasks from the v4 review.
+- [DONE] Every time the player destroys the farm, the music and the invasion start. The frame rate stays close to v4 during the invasion.
+- [CHECK] I run the checks above, plus a test that destroys the farm and confirms the invasion events.
+
+V6, THE COAST, THE SECRET BASE AND THE ENDING
+- [SCOPE] v6 adds the bay, the coves, the speed boats and the oil rig.
+- [SCOPE] v6 adds the tunnels down to the secret base, the Lenin figure and an ending.
 - [DONE] The player can play from the roof to the ending without a break. Each new part has a passing test scene.
 - [CHECK] I run the checks above, plus one long test that plays the whole story in order.
 
 OPEN QUESTIONS FOR THE PROJECT
-- Does Synth want v4 and v5, or should v3 hold more of the story?
+- Answered in 6712: the story runs over v4, v5 and v6, with the task loop between versions.
 - Does Synth write the lines for the Lenin figure and the protest signs before v4?
 
 
 GOAL TEXT FOR /goal
 
-Build CX Zombie Survival, an original first person zombie survival game. The game uses CX and runs in the browser on WebGL, as Synth designed it in the trading chat from message 6609 on. The player starts on a skyscraper roof and rescues survivors in the city, the suburbs and the countryside. The player follows the clues to the metro and the sewers and destroys the zombie farm. Then the player survives the Soviet invasion and reaches the secret underground base and the Lenin figure. Build the game in saved, playable versions. Version 2 finishes the tested moves, the girl bosses, the pans, crafting, the protests and the outskirts. Version 3 moves the city to night in a late 1990s low poly style and adds ladders, ledges, a fire escape, a catwalk and rooftop routes. Version 4 adds the Army base, the clue trail, food, the battle bus, the first generator underground, the farm and the invasion. Version 5 adds the coast, the oil rig, the secret base and the ending. A version counts as done only when a fresh cx.wasm loads without errors and every new scene passes its browser test. Screenshots of the new scenes go to Synth, and the frame rate must stay close to the previous version.
+Build CX Zombie Survival, an original first person zombie survival game. The game uses CX and runs in the browser on WebGL, as Synth designed it in the trading chat from message 6609 on. The player starts on a skyscraper roof and rescues survivors in the city, the suburbs and the countryside. The player follows the clues to the metro and the sewers and destroys the zombie farm. Then the player survives the Soviet invasion and reaches the secret underground base and the Lenin figure. Build the game in saved, playable versions. Version 2 finishes the tested moves, the girl bosses, the pans, crafting, the protests and the outskirts. Version 3 moves the city to night in a late 1990s low poly style and adds ladders, ledges, a fire escape, a catwalk and rooftop routes. Version 4 adds the clue trail, the Army base with its soldiers and food, the battle bus with its first upgrade, and the first metro station and sewer with the flashlight and one generator. Version 5 adds the zombie farm, the trigger, the rock track and the Soviet invasion. Version 6 adds the coast, the oil rig, the secret base, the Lenin figure and the ending. Between versions, a review files tasks in tasks/ and the next version executes them (6712). A version counts as done only when a fresh cx.wasm loads without errors and every new scene passes its browser test. Screenshots of the new scenes go to Synth, and the frame rate must stay close to the previous version.
