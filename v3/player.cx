@@ -89,6 +89,7 @@ type Player struct {
 	ammo i32
 	swing f32
 	swingKind i32
+	swingWeapon i32
 	swingHit bool
 	punchSide i32
 	bob f32

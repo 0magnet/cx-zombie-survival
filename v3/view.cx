@@ -23,6 +23,23 @@ func handDraw(x f32, y f32, z f32, pitch f32, yaw f32) {
 	partDraw(0.0, -0.01, -0.03, 0.95, 0.0, 0.0, 0.075, 0.3, 0.075, -0.5, SleeveR, SleeveG, SleeveB, MaterialPlain)
 }
 
+// handPunchDraw draws a punching fist. As the punch reaches out by ext the
+// forearm turns from down to back toward the shoulder and gets longer.
+func handPunchDraw(x f32, y f32, z f32, ext f32) {
+	viewObject(x, y, z, 0.0, 0.0, 0.0)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.065, 0.07, 0.085, 0.0, HandR, HandG, HandB, MaterialSkin)
+	partDraw(0.0, -0.01, -0.03, 0.95 + ext * 0.45, 0.0, 0.0, 0.075, 0.3 + ext * 0.4, 0.075, -0.5, SleeveR, SleeveG, SleeveB, MaterialPlain)
+}
+
+// swingPose eases a value from rest to the wind up, on to the end of the
+// swing and back to rest, by the swing time s from 0 to 1. wind, strike
+// and back are the times each part ends; back is where the return starts.
+func swingPose(s f32, rest f32, cocked f32, struck f32, wind f32, strike f32, back f32) f32 {
+	v := mixF(rest, cocked, easeF(s, 0.0, wind))
+	v = mixF(v, struck, easeF(s, wind, strike))
+	return mixF(v, rest, easeF(s, back, 1.0))
+}
+
 func legDraw(x f32, y f32, z f32, raise f32) {
 	viewObject(x, y, z, 0.0, 0.0, 0.0)
 	partDraw(0.0, 0.0, 0.0, 0.0 - raise, 0.0, 0.0, 0.16, 0.95, 0.16, -0.5, 0.22, 0.22, 0.25, MaterialPlain)
@@ -70,7 +87,9 @@ func viewDraw(time f32) {
 	ext := f32.sin(s * Pi)
 	if player.swing >= 0.0 && (kind == SwingKick || kind == SwingSlideKick) {
 		if kind == SwingKick {
-			legDraw(0.08, -0.95, 0.15, 0.7 + ext * 0.9)
+			// the hip is low and back, so only the lower leg and the foot
+			// come up into view at the height of the kick
+			legDraw(0.1, -0.85, 0.0, 0.6 + ext * 1.5)
 		} else {
 			legDraw(0.12, -0.75, 0.2, 1.2 + ext * 0.35)
 		}
@@ -86,50 +105,66 @@ func viewDraw(time f32) {
 		lx := -0.2
 		ly := -0.27
 		lz := 0.42
+		rightExt := 0.0
+		leftExt := 0.0
 		if player.swing >= 0.0 && kind == SwingPunch {
 			if player.punchSide == 0 {
-				rx = mixF(0.2, 0.03, ext)
-				ry = mixF(-0.25, -0.12, ext)
-				rz = mixF(0.45, 0.82, ext)
+				rightExt = ext
 			} else {
-				lx = mixF(-0.2, -0.03, ext)
-				ly = mixF(-0.27, -0.12, ext)
-				lz = mixF(0.42, 0.82, ext)
+				leftExt = ext
 			}
 		}
-		handDraw(rx + bx, ry + by, rz, 0.0, 0.0)
-		handDraw(lx + bx, ly + by, lz, 0.0, 0.0)
+		rx = mixF(rx, 0.03, rightExt)
+		ry = mixF(ry, -0.12, rightExt)
+		rz = mixF(rz, 0.82, rightExt)
+		lx = mixF(lx, -0.03, leftExt)
+		ly = mixF(ly, -0.12, leftExt)
+		lz = mixF(lz, 0.82, leftExt)
+		handPunchDraw(rx + bx, ry + by, rz, rightExt)
+		handPunchDraw(lx + bx, ly + by, lz, leftExt)
 		return
 	}
 	if w == WeaponKnife {
-		yaw := 0.3
+		// a forehand slash from the right shoulder down to the left hip,
+		// the tip leading: cock back, cut across the middle, come back
+		yaw := -0.3
 		hx := 0.22
-		if player.swing >= 0.0 {
-			yaw = mixF(0.9, -1.0, easeF(s, 0.05, 0.6))
-			hx = mixF(0.3, -0.05, easeF(s, 0.05, 0.6))
+		hy := -0.22
+		pitch := -0.55
+		if player.swing >= 0.0 && kind == SwingKnife {
+			yaw = swingPose(s, -0.3, 1.0, -1.1, 0.25, 0.6, 0.7)
+			hx = swingPose(s, 0.22, 0.32, -0.06, 0.25, 0.6, 0.7)
+			hy = swingPose(s, -0.22, -0.13, -0.3, 0.25, 0.6, 0.7)
+			pitch = swingPose(s, -0.55, -0.85, -0.3, 0.25, 0.6, 0.7)
 		}
-		viewObject(hx + bx, -0.22 + by, 0.5, 0.0 - yaw, -0.55, 0.0)
+		viewObject(hx + bx, hy + by, 0.5, yaw, pitch, 0.0)
 		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.03, 0.035, 0.12, 0.0, 0.2, 0.13, 0.08, MaterialPlain)
 		partDraw(0.0, 0.0, 0.16, 0.0, 0.0, 0.0, 0.012, 0.045, 0.22, 0.0, 0.82, 0.84, 0.86, MaterialPlain)
 		partDraw(0.0, 0.0, 0.065, 0.0, 0.0, 0.0, 0.06, 0.02, 0.02, 0.0, 0.5, 0.5, 0.52, MaterialPlain)
-		handDraw(hx + bx, -0.25 + by, 0.45, 0.0, 0.0)
+		handDraw(hx + bx, hy - 0.03 + by, 0.45, 0.0, 0.0)
 		handDraw(-0.22 + bx, -0.3 + by, 0.38, 0.0, 0.0)
 		return
 	}
 	if w == WeaponAxe {
+		// raised behind the shoulder, chopped down and in toward the
+		// middle of the view, then brought back up to rest
 		pitch := -0.5
-		az := 0.45
+		ax := 0.22
 		ay := -0.2
-		if player.swing >= 0.0 {
-			pitch = mixF(-1.3, 1.1, easeF(s, 0.25, 0.6))
-			az = mixF(0.35, 0.62, easeF(s, 0.25, 0.6))
-			ay = mixF(-0.08, -0.28, easeF(s, 0.25, 0.6))
+		az := 0.45
+		yaw := 0.15
+		if player.swing >= 0.0 && kind == SwingAxe {
+			pitch = swingPose(s, -0.5, -1.45, 1.05, 0.3, 0.55, 0.68)
+			ax = swingPose(s, 0.22, 0.26, 0.08, 0.3, 0.55, 0.68)
+			ay = swingPose(s, -0.2, -0.06, -0.3, 0.3, 0.55, 0.68)
+			az = swingPose(s, 0.45, 0.36, 0.62, 0.3, 0.55, 0.68)
+			yaw = swingPose(s, 0.15, 0.2, -0.25, 0.3, 0.55, 0.68)
 		}
-		viewObject(0.22 + bx, ay + by, az, 0.15, pitch, 0.0)
+		viewObject(ax + bx, ay + by, az, yaw, pitch, 0.0)
 		partDraw(0.0, 0.0, 0.0, Pi * 0.5, 0.0, 0.0, 0.045, 0.7, 0.045, 0.3, 0.48, 0.33, 0.18, MaterialPlain)
 		partDraw(0.0, 0.07, 0.5, 0.0, 0.0, 0.0, 0.03, 0.2, 0.12, 0.0, 0.7, 0.72, 0.74, MaterialPlain)
 		partDraw(0.0, 0.04, 0.42, 0.0, 0.0, 0.0, 0.05, 0.1, 0.1, 0.0, 0.7, 0.15, 0.12, MaterialPlain)
-		handDraw(0.22 + bx, ay - 0.02 + by, az, 0.0, 0.0)
+		handDraw(ax + bx, ay - 0.02 + by, az, 0.0, 0.0)
 		handDraw(-0.2 + bx, -0.3 + by, 0.38, 0.0, 0.0)
 		return
 	}

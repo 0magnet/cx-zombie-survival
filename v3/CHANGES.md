@@ -129,3 +129,41 @@ export and the game code:
   own crash or landing damage while mounted. No current damage path
   reaches that, so this is a guard, not a visible fix: a dead pilot now
   stays dead.
+
+## Melee swings
+
+Synth asked to check the weapon swings. Each swing was filmed frame by
+frame in headless Brave at `?slow=8`, and its hits were checked against
+still zombies in front, behind, beside and out of reach (scene 33).
+Every swing hits the zombie in front once and none of the others. These
+were wrong and are fixed:
+
+- The knife and the axe jumped from rest to the start of their swing in
+  one frame, held the end pose and jumped back. Both now wind up, swing
+  and come back to rest smoothly. The knife cut turned the wrong way, the
+  tip going right while the hand went left. It is now a slash from the
+  right shoulder across the middle with the tip leading. The axe chopped
+  straight down the right edge of the view and now chops in toward the
+  middle. The axe hit moved from 0.30 s to 0.27 s, the middle of the chop.
+- The kick leg was drawn below the bottom of the view, so a kick showed
+  nothing. The foot now comes up into the view.
+- A punching forearm hung straight down from the fist at full reach. It
+  now turns back toward the shoulder.
+- A swing hit zombies through walls. The knife hit a zombie behind the
+  0.4 m alley wall. A wall between the player and a zombie now blocks
+  the hit (scene 34, test melee-wall).
+- Switching weapons mid swing kept the old swing, so an axe hit landed
+  with the knife in hand. Switching now ends the swing (test
+  melee-switch).
+- A swing kept going after the player grabbed a ladder or a ledge, or
+  vaulted, and could land from there. It now ends (scene 35, test
+  melee-ladder).
+- Companions raised the pan overhead in one frame and dropped it back
+  the same way. Their swing now winds up and returns smoothly, and the
+  pan is level with the zombie when the hit lands (scene 36, test
+  companion-pan).
+
+Tests melee-knife, melee-axe, melee-punch and melee-kick check that each
+swing hits only the zombie in front, and save screenshots of the swing.
+Swinging on a ladder, while hanging and on the glider was already
+blocked. On the catwalk a swing works as on the ground.

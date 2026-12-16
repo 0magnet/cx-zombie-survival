@@ -17,7 +17,8 @@ With the skywire CLI:
     skywire cli util serve -a 127.0.0.1:8080 .
 
 Then open http://localhost:8080/v3/. `?fps` shows the frame rate in the
-log. `?scene=N` starts a test scene:
+log. `?slow=N` runs the game N times slower, for frame by frame
+screenshots. `?scene=N` starts a test scene:
 
 | N | scene |
 |---|---|
@@ -49,8 +50,12 @@ log. `?scene=N` starts a test scene:
 | 29, 30 | v3: the night street and the rooftops, for screenshots |
 | 31 | v3: death interrupts a finisher |
 | 32 | v3: death after the finisher's own kill |
+| 33 | v3: still zombies in front, behind, beside and out of reach, for melee swings |
+| 34 | v3: a zombie behind the alley wall, within reach |
+| 35 | v3: an axe swing at the foot of a ladder |
+| 36 | v3: the girl boss swinging her pan, seen from the side |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 32.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36.
 
 ## Tests
 

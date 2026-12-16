@@ -41,6 +41,10 @@ const SceneNightStreet i32 = 29
 const SceneRooftops i32 = 30
 const SceneFinisherDeath i32 = 31
 const SceneFinisherLateDeath i32 = 32
+const SceneMelee i32 = 33
+const SceneMeleeWall i32 = 34
+const SceneMeleeLadder i32 = 35
+const SceneCompanionPan i32 = 36
 
 
 type Game struct {
@@ -53,6 +57,7 @@ type Game struct {
 	width i32
 	height i32
 	region i32
+	slow f32
 }
 
 var game Game
@@ -339,6 +344,54 @@ func sceneSetup() {
 		zombieAdd(0.0, 37.0, 6)
 		zombiesAlert(2.5, 30.0, 12.0)
 	}
+	if scene == SceneMelee {
+		// zombies that stand still around the player: one in reach in
+		// front, one behind, one to the right and one ahead out of reach
+		zombiesClear(23.0, 27.0, 14.0)
+		playerPlace(23.0, 0.0, 26.6, 0.0, -0.12)
+		player.axe = true
+		meleeDummyAdd(23.0, 27.95, "front")
+		meleeDummyAdd(23.0, 25.2, "behind")
+		meleeDummyAdd(24.45, 26.6, "side")
+		meleeDummyAdd(23.9, 29.9, "far")
+	}
+	if scene == SceneMeleeWall {
+		// at the alley wall, a zombie on its far side within reach
+		zombiesClear(-28.0, 6.0, 16.0)
+		playerPlace(-28.6, 0.0, 6.8, 0.0, -0.1)
+		meleeDummyAdd(-28.6, 8.0, "beyond")
+	}
+	if scene == SceneMeleeLadder {
+		// at the foot of the fire escape ladder with the axe
+		zombiesClear(-6.0, 20.0, 14.0)
+		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
+		player.axe = true
+		player.weapon = WeaponAxe
+	}
+	if scene == SceneCompanionPan {
+		// the red haired girl boss with a zombie in front of her, seen
+		// from the side, to watch her pan swings
+		zombiesClear(23.0, 27.0, 14.0)
+		survivorPlace(1, 23.0, 27.0, true)
+		survivors[1].order = OrderStay
+		survivors[1].yaw = 0.0
+		survivors[1].scanWait = 0.0
+		playerPlace(26.2, 0.0, 27.6, yawToward(-1.0, 0.0), -0.08)
+		meleeDummyAdd(23.0, 28.1, "front")
+	}
+}
+
+// meleeDummyAdd adds a zombie that stands still and does not die, for the
+// melee scenes, and prints its index under a name for the tests.
+func meleeDummyAdd(x f32, z f32, name str) {
+	global zombies, zombieCount, player
+	zombieAdd(x, z, zombieCount % 8)
+	var i i32 = zombieCount - 1
+	zombies[i].state = ZombieChase
+	zombies[i].speed = 0.0
+	zombies[i].hp = 1000.0
+	zombies[i].yaw = yawToward(player.x - x, player.z - z)
+	printf("@ev dummy %s %d\n", name, i)
 }
 
 func sceneUpdate() {
@@ -403,6 +456,10 @@ func main() {
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
 	game.height = argumentNumber(2, 540)
+	game.slow = i32.f32(argumentNumber(3, 1))
+	if game.slow < 1.0 {
+		game.slow = 1.0
+	}
 	glfw.Init()
 	input.window = glfw.CreateWindow(game.width, game.height, "CX Zombie Survival")
 	glfw.MakeContextCurrent(input.window)
@@ -420,7 +477,7 @@ func main() {
 	for !glfw.ShouldClose(input.window) {
 		now := glfw.GetTime()
 		frameTime := f64.f32(now - last)
-		dt := clampF(frameTime, 0.001, 0.05)
+		dt := clampF(frameTime, 0.001, 0.05) / game.slow
 		last = now
 		game.time = game.time + dt
 		renderer.time = game.time

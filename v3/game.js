@@ -9,6 +9,8 @@ const sources = params.get("files") ? params.get("files").split(",") :
 const $ = (id) => document.getElementById(id);
 const canvas = $("cxfx-canvas");
 const scene = params.get("scene") || "0";
+// slow=N runs the game N times slower, for frame by frame screenshots.
+const slow = params.get("slow") || "1";
 window.gameLines = [];
 window.gameState = {};
 
@@ -422,7 +424,7 @@ async function gameStart() {
 			pending = pending.slice(i + 1);
 		}
 	};
-	const argv = ["cx", "--file-system=os", "--enable=graphics", ...sources.map((f) => "/home/cx/" + f), "++" + scene, "++" + width, "++" + height];
+	const argv = ["cx", "--file-system=os", "--enable=graphics", ...sources.map((f) => "/home/cx/" + f), "++" + scene, "++" + width, "++" + height, "++" + slow];
 	const h = proc.spawn({argv, env: {PATH: "/bin", HOME: "/home/cx"}, cwd: "/home/cx", stdout: sink, stderr: sink});
 	window.gameProcess = h;
 	h.exited.then((c) => { logAdd("cx exited with status " + c); window.gameExit = c; $("go").textContent = "The game stopped, status " + c + ". Reload to play again."; });
