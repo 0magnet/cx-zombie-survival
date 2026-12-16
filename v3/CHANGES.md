@@ -111,3 +111,21 @@ The roof is about the same or a little faster. Scene 7 is within a frame
 or so of v2; its cost is the zombie update, which v3 did not change for
 zombies on the ground. The canvas also draws fewer pixels in v3, at most
 480 lines against 720, which helps the GPU but not the CX side.
+
+## Fixed in review
+
+Two death bugs carried over from v2, found in the review of the prompt
+export and the game code:
+
+- Dying mid-finisher left the grabbed zombie held forever, since nothing
+  releases it once the finisher stops running. Death now lets it go with
+  an @ev release event, but only while the target is still held: late in
+  the finisher the target is already dying, and reviving it would stand
+  a dead zombie back up. Scene 31 (death before the kill) and scene 32
+  (death after it), tests finisher-death and finisher-late-death; each
+  fails without its half of the fix.
+- gliderLeave set StateWalk unconditionally, which would stand a dead
+  pilot back up if death ever came from a source other than the glider's
+  own crash or landing damage while mounted. No current damage path
+  reaches that, so this is a guard, not a visible fix: a dead pilot now
+  stays dead.

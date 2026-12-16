@@ -1,0 +1,109 @@
+CX ZOMBIE SURVIVAL, STAGE PLAN
+
+This file answers message 6672. Part 1 gives the story stages, in the order the player meets the world. Part 2 gives the project stages, with the scope of each version and the check that ends it. The file ends with a goal text for /goal.
+
+In each story stage, a line marked [DECIDED] gives what Synth said, with the message id. A line marked [PROPOSED] gives an option I suggest. Synth sets the creative direction (6624), so every proposal is an option for him to accept, change or drop. The companion files are zombie-prompt-export.txt and zombie-world-design.txt.
+
+OPEN QUESTION FOR SYNTH
+- Message 6672 asks for "dsm mstic". I do not know what that means, and I have not guessed. Does it mean systematic, or something else?
+
+
+PART 1, STORY STAGES
+
+STAGE 1, SURVIVE THE CITY
+- [DECIDED] The player starts on a skyscraper roof with a knife and a pistol, and an axe lies on the roof. A motorized hang glider with limited fuel waits on the roof (6609).
+- [DECIDED] The player fights with punches, kicks and weapons, and gets health back from first person finishers (6616).
+- [PROPOSED] The player learns to move, fight and fly in the city before anything else opens.
+
+STAGE 2, RESCUE SURVIVORS
+- [DECIDED] The radio picks up survivors who call for help, and it shows no direction (6609, 6614).
+- [DECIDED] Survivors follow the player once found, except the girl boss, who does the opposite of what the player asks (6620, 6628).
+- [PROPOSED] Each rescue gives the player a companion with one skill, and the safe house fills up over the game.
+
+STAGE 3, FIND SIGNS THAT THE ATTACK IS STAGED
+- [DECIDED] The zombie attack is a distraction from a secret Soviet invasion from underground (6668).
+- [DECIDED] The soldiers say "damn communists", "i know its the communists", "zombies dont just attack by themselves" and "i know this is a trap" (6668).
+- [PROPOSED] The player follows a clue trail through the city, the suburbs and the countryside. The first clues are the pushed up manhole covers and the tremors. The later clues are the drill holes in the fields, the seismograph at the Army base and the newsreel at the drive-in.
+
+STAGE 4, GO DOWN INTO THE METRO AND THE SEWERS
+- [DECIDED] The underground has the metro, the sewers and a tunnel system (6668).
+- [PROPOSED] The player enters through a metro station or the bomb shelter breach in the suburbs. The player needs a flashlight and a gas mask.
+
+STAGE 5, FIND THE ZOMBIE GENERATORS AND THE FARM
+- [DECIDED] The zombie generators are in the sewers, and the zombie farm is there too (6670).
+- [PROPOSED] Each generator the player breaks lowers the number of zombies in the area above it. The farm sits behind the generators.
+
+STAGE 6, DESTROY THE FARM
+- [DECIDED] When the player destroys the zombie farm, a rock battle track starts and the Soviet invasion begins (6670).
+- [PROPOSED] The music starts the moment the farm falls, and the player climbs out into a city under attack.
+
+STAGE 7, SURVIVE THE OPEN INVASION
+- [DECIDED] The invasion comes with land troops, mole tanks and zeppelins that carry the hammer and sickle and drop bombs (6670, 6672).
+- [DECIDED] A Lenin figure leads the Soviet army, shown as a loud cartoon army (6670).
+- [PROPOSED] The player takes survivors to safety, helps the Army base and brings down zeppelins. Fewer zombies appear, because the player destroyed the farm.
+
+STAGE 8, REACH THE SECRET UNDERGROUND BASE
+- [DECIDED] The game has a secret underground base and Soviet mole tanks (6668).
+- [PROPOSED] The player can take a captured mole tank or go on foot through the tunnels down to the base. The Lenin figure waits in the command room at the end.
+
+OPEN QUESTIONS FOR THE STORY
+- Does the game end with a fight against the Lenin figure, or in another way?
+- Does the invasion cover the whole map at once, or one area at a time?
+
+
+PART 2, PROJECT STAGES
+
+Synth asked for v1, v2 and v3, each saved for reference (6612). The plan below proposes v4 and v5 after v3, because the story now reaches further than three versions can hold. Synth can merge or cut them.
+
+LIMITS EVERY STAGE MUST FIT
+- CX runs as an interpreter in WebAssembly, at about 3 microseconds per CX operation. One frame at 60 frames per second lasts 16.7 milliseconds, so a frame has room for roughly 5000 CX operations. Far zombies and people therefore wait or update less often, as v2 already does.
+- CX bug skycoin-cx #871 makes a := from a global struct field write zeroes into later fields. The code uses a typed var declaration instead.
+- CX bug skycoin-cx #688 types a struct array element wrongly. The code avoids that pattern.
+- CX has no audio in the browser, so game.js plays every sound with WebAudio. The rock track for the invasion needs the same path.
+- The underground fits these limits well. In closed tunnels the game has fewer zombies, walls and lights to draw and update at once.
+
+HOW EVERY STAGE IS CHECKED
+- A fresh cx.wasm build loads the game in the browser without errors.
+- Each new feature gets a test scene. The browser test driver from the CX playground drives the scene with key presses and checks the events the game prints.
+- Headless Brave takes screenshots of each new scene for Synth.
+- The ?fps log shows a frame rate close to the previous version under the same load.
+- The new version sits in its own folder, keeps the older versions playable, and has a CHANGES.md that says what changed and why.
+
+V2, LIVE SINCE 12-16
+- [SCOPE] v2 adds tests for the moves that v1 shipped without them, and it fixes the vault, the wall run and the glider landing.
+- [SCOPE] v2 adds the girl boss with red and blue hair, the three pan tiers and crafting at workbenches.
+- [SCOPE] v2 adds the protest groups with placeholder signs, two more finishers and the first stretch of the outskirts.
+- [DONE] Every scene from 0 to 23 in the repo README passes its browser test, and v2 runs at about the frame rate of v1.
+- [CHECK] I run the checks above and take screenshots named v2-*.png.
+
+V3, THE NIGHT LOOK AND VERTICALITY
+Synth changed v3 on 12-16: "move graphics closer to vampire the masquade blood lines; and add ledges and verticality and vertical transversal elements, like running on ledges and ladders and walk ways and etc; and so on; and upgrade graphical style to 1998 deux ex and vampire the masquade style low poly". The underground and the invasion move to v4.
+- [SCOPE] v3 moves the city to night in an original late 1990s low poly style: low resolution textures made in the shader, flat lit faces, pools of light under sodium lamps, neon signs with made up names, wet streets and heavy fog. Nothing is taken from those games.
+- [SCOPE] v3 adds ladders, ledges to hang from and shimmy along, a fire escape, a scaffold, a catwalk between two roofs and a narrow ledge to run along. Zombies and companions take ladders, and a workbench and supplies wait up high.
+- [DONE] Every v2 scene still passes its test in v3, and the ledge, ladder and walkway moves pass new tests. The frame rate stays close to v2.
+- [CHECK] I run the checks above, compare the frame rate with v2 on the same scenes and take screenshots of the new look.
+
+V4, THE CLUES, THE UNDERGROUND AND THE INVASION
+This holds what the plan had as v3 and v4 before Synth's 12-16 change. Synth can split it into v4 and v5 again.
+- [SCOPE] v4 adds the Army base with the four soldier lines, one wandering squad and food.
+- [SCOPE] v4 adds the clue trail through the city and the outskirts, and the battle bus with its first upgrade.
+- [SCOPE] v4 adds the first metro station and sewer stretch, the flashlight and one zombie generator.
+- [SCOPE] v4 adds the countryside, the zombie farm in the sewers and the trigger.
+- [SCOPE] v4 adds an original rock battle track, Soviet foot soldiers, mole tanks that come up through the ground and zeppelins that drop bombs.
+- [DONE] The player can follow the clues from the roof to the first generator and break it. Every time the player destroys the farm, the music and the invasion start. Each new part has a passing test scene, and the frame rate stays close to v3 during the invasion.
+- [CHECK] I run the checks above, plus a test that walks the clue trail and a test that destroys the farm and confirms the invasion events.
+
+V5, THE COAST AND THE SECRET BASE
+- [SCOPE] v5 adds the bay, the coves, the speed boats and the oil rig.
+- [SCOPE] v5 adds the tunnels down to the secret base, the Lenin figure and an ending.
+- [DONE] The player can play from the roof to the ending without a break. Each new part has a passing test scene.
+- [CHECK] I run the checks above, plus one long test that plays the whole story in order.
+
+OPEN QUESTIONS FOR THE PROJECT
+- Does Synth want v4 and v5, or should v3 hold more of the story?
+- Does Synth write the lines for the Lenin figure and the protest signs before v4?
+
+
+GOAL TEXT FOR /goal
+
+Build CX Zombie Survival, an original first person zombie survival game. The game uses CX and runs in the browser on WebGL, as Synth designed it in the trading chat from message 6609 on. The player starts on a skyscraper roof and rescues survivors in the city, the suburbs and the countryside. The player follows the clues to the metro and the sewers and destroys the zombie farm. Then the player survives the Soviet invasion and reaches the secret underground base and the Lenin figure. Build the game in saved, playable versions. Version 2 finishes the tested moves, the girl bosses, the pans, crafting, the protests and the outskirts. Version 3 moves the city to night in a late 1990s low poly style and adds ladders, ledges, a fire escape, a catwalk and rooftop routes. Version 4 adds the Army base, the clue trail, food, the battle bus, the first generator underground, the farm and the invasion. Version 5 adds the coast, the oil rig, the secret base and the ending. A version counts as done only when a fresh cx.wasm loads without errors and every new scene passes its browser test. Screenshots of the new scenes go to Synth, and the frame rate must stay close to the previous version.
