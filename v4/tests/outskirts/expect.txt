@@ -1,0 +1,3 @@
+contains lines.txt @ev region 1
+contains lines.txt The outskirts.
+contains stuck.txt clear

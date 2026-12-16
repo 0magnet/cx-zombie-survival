@@ -1,0 +1,9 @@
+contains lines.txt @ev clue 1 1
+contains lines.txt @ev clue 2 2
+contains lines.txt @ev clue 3 3
+contains lines.txt @ev pickup 14
+contains lines.txt @ev underground 1
+contains lines.txt @ev clue 4 4
+contains lines.txt @ev clue 5 5
+contains lines.txt @ev generator broken
+contains lines.txt @ev trail done

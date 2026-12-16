@@ -1,0 +1,255 @@
+package main
+
+// Street protest groups from Synth's design: satire in 1950s style. Each
+// group marches round a loop of streets with picket signs, through the
+// apocalypse, and the zombies pass them by. The sign texts are the list in
+// signs.cx. Marchers are drawn in the poster material, flat colors with
+// ink lines, like the posters of the time.
+
+const ProtestGroupMax i32 = 2
+const MarcherPerGroup i32 = 5
+const MarcherMax i32 = 10
+
+type ProtestGroup struct {
+	x0 f32
+	z0 f32
+	x1 f32
+	z1 f32
+	lead f32
+	speed f32
+	chantWait f32
+}
+
+type Marcher struct {
+	group i32
+	look i32
+	sign i32
+	row f32
+	side f32
+	x f32
+	z f32
+	yaw f32
+	walk f32
+}
+
+var protestGroups [2]ProtestGroup
+var marchers [10]Marcher
+
+func protestReset() {
+	global protestGroups, marchers
+	// The city group goes round the north west block, the outskirts group
+	// up and down the road past the diner.
+	protestGroups[0] = ProtestGroup{x0: -58.0, z0: 0.0, x1: 0.0, z1: 58.0, lead: 20.0, speed: 1.25, chantWait: 2.0}
+	protestGroups[1] = ProtestGroup{x0: 100.0, z0: -3.2, x1: 170.0, z1: 3.2, lead: 30.0, speed: 1.15, chantWait: 3.0}
+	var k i32
+	for k = 0; k < MarcherMax; k++ {
+		var place i32 = k % MarcherPerGroup
+		side := 0.8
+		if place % 2 == 1 {
+			side = -0.8
+		}
+		if place == 4 {
+			side = 0.0
+		}
+		marchers[k] = Marcher{group: k / MarcherPerGroup, look: (k * 3) % 5, sign: k % SignCount, row: i32.f32(place / 2) * 2.3, side: side, walk: i32.f32(k) * 1.7}
+	}
+	protestUpdate(0.0)
+}
+
+// loopPoint is the point and the heading at distance t round the loop of
+// group g, which runs x0 z0, x1 z0, x1 z1, x0 z1.
+func loopPoint(g i32, t f32) (f32, f32, f32) {
+	global protestGroups
+	var x0 f32 = protestGroups[g].x0
+	var z0 f32 = protestGroups[g].z0
+	var x1 f32 = protestGroups[g].x1
+	var z1 f32 = protestGroups[g].z1
+	w := x1 - x0
+	d := z1 - z0
+	perimeter := 2.0 * (w + d)
+	for t < 0.0 {
+		t = t + perimeter
+	}
+	for t >= perimeter {
+		t = t - perimeter
+	}
+	if t < w {
+		return x0 + t, z0, Pi * 0.5
+	}
+	t = t - w
+	if t < d {
+		return x1, z0 + t, 0.0
+	}
+	t = t - d
+	if t < w {
+		return x1 - t, z1, 0.0 - Pi * 0.5
+	}
+	t = t - w
+	return x0, z1 - t, Pi
+}
+
+func protestUpdate(dt f32) {
+	global protestGroups, marchers, player, game
+	var g i32
+	for g = 0; g < ProtestGroupMax; g++ {
+		protestGroups[g].lead = protestGroups[g].lead + protestGroups[g].speed * dt
+		protestGroups[g].chantWait = protestGroups[g].chantWait - dt
+	}
+	var k i32
+	for k = 0; k < MarcherMax; k++ {
+		// a marcher far off turns and steps every fourth frame; where it is
+		// comes from the lead of its group, so nothing drifts
+		var mdx f32 = marchers[k].x - player.x
+		var mdz f32 = marchers[k].z - player.z
+		var step f32 = dt
+		if dt > 0.0 && mdx * mdx + mdz * mdz > 26.0 * 26.0 {
+			if (k + game.frame) % 4 != 0 {
+				continue
+			}
+			step = dt * 4.0
+		}
+		var group i32 = marchers[k].group
+		var t f32 = protestGroups[group].lead - marchers[k].row
+		px, pz, heading := loopPoint(group, t)
+		var side f32 = marchers[k].side
+		marchers[k].x = px - f32.cos(heading) * side
+		marchers[k].z = pz + f32.sin(heading) * side
+		if dt <= 0.0 {
+			marchers[k].yaw = heading
+		} else {
+			marchers[k].yaw = turnToward(marchers[k].yaw, heading, step * 2.5)
+		}
+		marchers[k].walk = marchers[k].walk + step * protestGroups[group].speed * 2.6
+	}
+	// the chant, when the player is near the lead of a group
+	for g = 0; g < ProtestGroupMax; g++ {
+		var lead i32 = g * MarcherPerGroup
+		if protestGroups[g].chantWait <= 0.0 {
+			protestGroups[g].chantWait = 4.5
+			if lengthXZ(marchers[lead].x - player.x, marchers[lead].z - player.z) < 26.0 {
+				printf("@sfx chant\n")
+			}
+		}
+	}
+}
+
+// marcherClothes is the main color, the second color and the hat color of
+// a look, and whether it is a dress.
+func marcherClothes(look i32) (f32, f32, f32, f32, f32, f32, bool) {
+	if look == 0 {
+		return 0.46, 0.48, 0.52, 0.78, 0.16, 0.14, false
+	}
+	if look == 1 {
+		return 0.84, 0.2, 0.17, 0.97, 0.95, 0.9, true
+	}
+	if look == 2 {
+		return 0.74, 0.6, 0.4, 0.16, 0.2, 0.42, false
+	}
+	if look == 3 {
+		return 0.96, 0.8, 0.28, 0.2, 0.38, 0.75, true
+	}
+	return 0.18, 0.23, 0.42, 0.96, 0.94, 0.88, false
+}
+
+func marcherSkin(look i32) (f32, f32, f32) {
+	if look == 0 || look == 3 {
+		return 0.96, 0.8, 0.68
+	}
+	if look == 1 {
+		return 0.72, 0.52, 0.38
+	}
+	if look == 2 {
+		return 0.55, 0.38, 0.27
+	}
+	return 0.9, 0.72, 0.58
+}
+
+func marchersDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
+	global marchers
+	var k i32
+	for k = 0; k < MarcherMax; k++ {
+		var mx f32 = marchers[k].x
+		var mz f32 = marchers[k].z
+		dx := mx - cameraX
+		dz := mz - cameraZ
+		d := dx * dx + dz * dz
+		if d < 70.0 * 70.0 && dx * fx + dz * fz > -6.0 {
+			if d < 26.0 * 26.0 {
+				marcherDraw(k, time)
+			} else {
+				marcherFarDraw(k)
+			}
+		}
+	}
+}
+
+func marcherFarDraw(k i32) {
+	global marchers
+	var m Marcher = marchers[k]
+	objectSet(m.x, 0.0, m.z, m.yaw, 0.0, 0.0, false)
+	mainR, mainG, mainB, otherR, otherG, otherB, dress := marcherClothes(m.look)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.46, 1.42, 0.26, 0.5, mainR, mainG, mainB, MaterialPoster)
+	skinR, skinG, skinB := marcherSkin(m.look)
+	partDraw(0.0, 1.42, 0.0, 0.0, 0.0, 0.0, 0.3, 0.32, 0.3, 0.5, skinR, skinG, skinB, MaterialPoster)
+	partDraw(0.0, 1.45, 0.3, 0.0, 0.0, 0.0, 0.05, 1.3, 0.05, 0.5, 0.55, 0.4, 0.24, MaterialPoster)
+	partDraw(0.0, 2.55, 0.3, 0.0, 0.0, 0.0, 1.1, 0.7, 0.05, 0.0, 0.95, 0.92, 0.82, MaterialPoster)
+}
+
+// marcherDraw draws a marcher in 1950s clothes, both hands up on the pole
+// of the sign.
+func marcherDraw(k i32, time f32) {
+	global marchers
+	var m Marcher = marchers[k]
+	bob := f32.abs(f32.sin(m.walk)) * 0.04
+	objectSet(m.x, bob, m.z, m.yaw, 0.0, 0.0, false)
+	mainR, mainG, mainB, otherR, otherG, otherB, dress := marcherClothes(m.look)
+	skinR, skinG, skinB := marcherSkin(m.look)
+	swing := f32.sin(m.walk) * 0.45
+	// legs and shoes
+	legR := mainR
+	legG := mainG
+	legB := mainB
+	if dress {
+		legR = skinR
+		legG = skinG
+		legB = skinB
+	}
+	partDraw(-0.1, 0.86, 0.0, swing, 0.0, 0.0, 0.15, 0.86, 0.17, -0.5, legR, legG, legB, MaterialPoster)
+	partDraw(0.1, 0.86, 0.0, 0.0 - swing, 0.0, 0.0, 0.15, 0.86, 0.17, -0.5, legR, legG, legB, MaterialPoster)
+	partDraw(-0.1, 0.86, 0.0, swing, 0.0, 0.0, 0.16, 0.09, 0.26, -9.1, 0.12, 0.09, 0.08, MaterialPoster)
+	partDraw(0.1, 0.86, 0.0, 0.0 - swing, 0.0, 0.0, 0.16, 0.09, 0.26, -9.1, 0.12, 0.09, 0.08, MaterialPoster)
+	// body: a suit with a tie, or a dress with a full skirt and a collar
+	partDraw(0.0, 0.86, 0.0, 0.0, 0.0, 0.0, 0.44, 0.56, 0.27, 0.5, mainR, mainG, mainB, MaterialPoster)
+	if dress {
+		partDraw(0.0, 0.42, 0.0, 0.0, 0.0, 0.0, 0.6, 0.5, 0.44, 0.5, mainR, mainG, mainB, MaterialPoster)
+		partDraw(0.0, 1.36, 0.02, 0.0, 0.0, 0.0, 0.34, 0.05, 0.27, 0.5, otherR, otherG, otherB, MaterialPoster)
+	} else {
+		partDraw(0.0, 1.0, 0.14, 0.0, 0.0, 0.0, 0.08, 0.36, 0.02, 0.5, otherR, otherG, otherB, MaterialPoster)
+	}
+	// arms up and forward to the pole
+	partDraw(-0.27, 1.36, 0.0, -2.35, 0.0, 0.35, 0.12, 0.56, 0.12, -0.5, mainR * 0.9, mainG * 0.9, mainB * 0.9, MaterialPoster)
+	partDraw(0.27, 1.36, 0.0, -2.35, 0.0, -0.35, 0.12, 0.56, 0.12, -0.5, mainR * 0.9, mainG * 0.9, mainB * 0.9, MaterialPoster)
+	partDraw(0.0, 1.72, 0.37, 0.0, 0.0, 0.0, 0.2, 0.1, 0.1, 0.0, skinR, skinG, skinB, MaterialPoster)
+	// head and hat
+	partDraw(0.0, 1.42, 0.0, 0.0, 0.0, 0.0, 0.3, 0.33, 0.3, 0.5, skinR, skinG, skinB, MaterialPoster)
+	partDraw(-0.07, 1.6, 0.151, 0.0, 0.0, 0.0, 0.05, 0.04, 0.01, 0.5, 0.1, 0.08, 0.08, MaterialPlain)
+	partDraw(0.07, 1.6, 0.151, 0.0, 0.0, 0.0, 0.05, 0.04, 0.01, 0.5, 0.1, 0.08, 0.08, MaterialPlain)
+	partDraw(0.0, 1.5, 0.151, 0.0, 0.0, 0.0, 0.1, 0.035, 0.01, 0.5, 0.45, 0.12, 0.1, MaterialPlain)
+	if m.look == 0 || m.look == 4 {
+		partDraw(0.0, 1.74, 0.0, 0.0, 0.0, 0.0, 0.46, 0.03, 0.44, 0.5, 0.3, 0.24, 0.2, MaterialPoster)
+		partDraw(0.0, 1.76, 0.0, 0.0, 0.0, 0.0, 0.3, 0.15, 0.3, 0.5, 0.34, 0.27, 0.22, MaterialPoster)
+	} else if m.look == 1 {
+		partDraw(0.0, 1.68, -0.08, 0.0, 0.0, 0.0, 0.34, 0.2, 0.2, 0.5, 0.25, 0.14, 0.08, MaterialPoster)
+		partDraw(0.0, 1.76, 0.02, 0.0, 0.0, 0.0, 0.22, 0.1, 0.22, 0.5, 0.15, 0.18, 0.36, MaterialPoster)
+	} else if m.look == 3 {
+		partDraw(0.0, 1.66, -0.02, 0.0, 0.0, 0.0, 0.34, 0.14, 0.34, 0.5, 0.2, 0.38, 0.75, MaterialPoster)
+	} else {
+		partDraw(0.0, 1.74, 0.0, 0.0, 0.0, 0.0, 0.32, 0.07, 0.32, 0.5, 0.15, 0.12, 0.1, MaterialPoster)
+	}
+	// the pole and the sign, which sways with the step
+	sway := f32.sin(m.walk * 0.5) * 0.05
+	objectSet(m.x, bob, m.z, m.yaw, 0.0, sway, false)
+	partDraw(0.0, 1.5, 0.37, 0.0, 0.0, 0.0, 0.05, 1.3, 0.05, 0.5, 0.55, 0.4, 0.24, MaterialPoster)
+	signSet(m.sign)
+	partDraw(0.0, 2.55, 0.37, 0.0, 0.0, 0.0, 1.1, 0.72, 0.05, 0.0, 0.95, 0.92, 0.82, MaterialSign)
+}

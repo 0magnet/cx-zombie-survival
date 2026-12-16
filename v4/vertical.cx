@@ -1,0 +1,593 @@
+package main
+
+// v3 gives the city height: ladders, a fire escape, a scaffold, a catwalk
+// between two roofs, a narrow ledge to run along and walls and roof edges
+// to hang from. The player climbs ladders and shimmies along ledges, and
+// zombies and companions take the ladders too.
+
+const KindLadder i32 = 16
+const KindRail i32 = 17
+const KindGrate i32 = 18
+const KindCatwalk i32 = 19
+const KindLedge i32 = 20
+const KindPole i32 = 21
+
+const LadderMax i32 = 16
+const LadderClimbSpeed f32 = 2.4
+const LadderZombieSpeed f32 = 0.7
+const LadderSurvivorSpeed f32 = 1.8
+
+// A ladder is where a climber stands, the way the climber faces, the
+// heights of its foot and top, and where the climber steps off at the top.
+var ladderX [16]f32
+var ladderZ [16]f32
+var ladderBottom [16]f32
+var ladderTop [16]f32
+var ladderFaceX [16]f32
+var ladderFaceZ [16]f32
+var ladderExitX [16]f32
+var ladderExitZ [16]f32
+var ladderCount i32
+
+// ladderAdd adds a ladder and its rails and rungs, which do not block.
+func ladderAdd(x f32, z f32, faceX f32, faceZ f32, bottom f32, top f32, exitX f32, exitZ f32) {
+	global ladderX, ladderZ, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, ladderCount
+	if ladderCount >= LadderMax {
+		return
+	}
+	var l i32 = ladderCount
+	ladderX[l] = x
+	ladderZ[l] = z
+	ladderBottom[l] = bottom
+	ladderTop[l] = top
+	ladderFaceX[l] = faceX
+	ladderFaceZ[l] = faceZ
+	ladderExitX[l] = exitX
+	ladderExitZ[l] = exitZ
+	ladderCount++
+	railX := x + faceX * 0.32
+	railZ := z + faceZ * 0.32
+	if faceX != 0.0 {
+		solidAdd(railX - 0.05, railZ - 0.28, 0.1, 0.56, bottom, top - bottom + 0.9, 0.2, 0.17, 0.15, MaterialMetal, KindLadder)
+	} else {
+		solidAdd(railX - 0.28, railZ - 0.05, 0.56, 0.1, bottom, top - bottom + 0.9, 0.2, 0.17, 0.15, MaterialMetal, KindLadder)
+	}
+	solidLastSet(false, KindLadder)
+}
+
+// gratingAdd adds a fire escape landing, a steel grating with its top at
+// top.
+func gratingAdd(x0 f32, z0 f32, w f32, d f32, top f32) {
+	solidAdd(x0, z0, w, d, top - 0.14, 0.14, 0.22, 0.2, 0.19, MaterialMetal, KindGrate)
+}
+
+// planksAdd adds a walkway of planks with its top at top.
+func planksAdd(x0 f32, z0 f32, w f32, d f32, top f32) {
+	solidAdd(x0, z0, w, d, top - 0.16, 0.16, 0.42, 0.3, 0.2, MaterialWood, KindCatwalk)
+}
+
+// railAdd adds a railing a meter high standing at base.
+func railAdd(x0 f32, z0 f32, w f32, d f32, base f32) {
+	solidAdd(x0, z0, w, d, base, 1.0, 0.2, 0.18, 0.16, MaterialMetal, KindRail)
+}
+
+func poleAdd(x f32, z f32, top f32) {
+	decorAdd(x - 0.05, z - 0.05, 0.1, 0.1, 0.0, top, 0.25, 0.24, 0.22, MaterialMetal)
+	solidLastSet(false, KindPole)
+}
+
+// verticalBuild adds the climbing routes of the north west block. From
+// the avenue: the fire escape up the Bellmore building to its roof, or
+// over the alley wall and up the scaffold. From that roof the catwalk
+// crosses the alley to the ledge of the Hotel Meridian, and a ladder at
+// the end of the ledge reaches the hotel roof with its workbench.
+func verticalBuild() {
+	global ladderCount
+	ladderCount = 0
+	// The fire escape on the east face of the Bellmore (x -8), three
+	// landings and four ladders, the last one up to the roof at 16 m.
+	gratingAdd(-8.0, 11.0, 1.3, 10.0, 4.0)
+	railAdd(-6.8, 11.0, 0.1, 8.3, 4.0)
+	railAdd(-6.8, 20.7, 0.1, 0.3, 4.0)
+	railAdd(-8.0, 11.0, 1.3, 0.08, 4.0)
+	railAdd(-8.0, 20.92, 1.3, 0.08, 4.0)
+	gratingAdd(-8.0, 13.2, 1.3, 7.8, 8.0)
+	railAdd(-6.8, 13.2, 0.1, 7.8, 8.0)
+	railAdd(-8.0, 20.92, 1.3, 0.08, 8.0)
+	gratingAdd(-8.0, 11.0, 1.3, 7.8, 12.0)
+	railAdd(-6.8, 11.0, 0.1, 7.8, 12.0)
+	railAdd(-8.0, 11.0, 1.3, 0.08, 12.0)
+	ladderAdd(-6.25, 20.0, -1.0, 0.0, 0.0, 4.0, -7.35, 20.0)
+	ladderAdd(-7.45, 12.0, -1.0, 0.0, 4.0, 8.0, -7.35, 14.0)
+	ladderAdd(-7.45, 20.0, -1.0, 0.0, 8.0, 12.0, -7.35, 18.0)
+	ladderAdd(-7.45, 12.0, -1.0, 0.0, 12.0, 16.0, -9.0, 12.0)
+
+	// The alley between the Bellmore and the hotel: a brick wall across
+	// its mouth to hang from and climb, and a scaffold against the
+	// Bellmore with three plank decks, the top one 2.4 m under its roof.
+	solidAdd(-30.0, 7.4, 4.0, 0.4, 0.0, 3.3, 0.5, 0.3, 0.24, MaterialFacade, KindBox)
+	planksAdd(-27.6, 18.0, 1.6, 3.8, 4.5)
+	planksAdd(-27.6, 19.2, 1.6, 3.8, 9.0)
+	planksAdd(-27.6, 18.0, 1.6, 3.8, 13.6)
+	railAdd(-27.6, 18.0, 0.1, 5.0, 4.5)
+	railAdd(-27.6, 18.0, 0.1, 5.0, 9.0)
+	railAdd(-27.6, 18.0, 0.1, 5.0, 13.6)
+	poleAdd(-27.55, 17.95, 14.6)
+	poleAdd(-27.55, 23.05, 14.6)
+	poleAdd(-26.1, 17.95, 14.6)
+	poleAdd(-26.1, 23.05, 14.6)
+	ladderAdd(-26.45, 22.4, 1.0, 0.0, 0.0, 4.5, -26.8, 21.0)
+	ladderAdd(-26.45, 18.6, 1.0, 0.0, 4.5, 9.0, -26.8, 20.0)
+	ladderAdd(-26.45, 22.4, 1.0, 0.0, 9.0, 13.6, -26.8, 21.0)
+
+	// The catwalk from the Bellmore roof west to the hotel ledge, the
+	// ledge along the hotel's east face and the ladder to its roof.
+	planksAdd(-29.45, 15.0, 3.45, 1.4, 16.0)
+	railAdd(-29.1, 15.0, 3.1, 0.08, 16.0)
+	railAdd(-29.1, 16.32, 3.1, 0.08, 16.0)
+	solidAdd(-30.0, 9.0, 0.55, 20.6, 15.7, 0.3, 0.42, 0.4, 0.38, MaterialPlain, KindLedge)
+	ladderAdd(-29.68, 28.8, -1.0, 0.0, 16.0, 28.0, -31.2, 28.8)
+
+	// The hotel roof: a workbench, a water tank and the frame of the
+	// big neon sign over the avenue.
+	solidAdd(-37.0, 27.0, 2.0, 0.7, 28.0, 0.95, 0.5, 0.36, 0.22, MaterialPlain, KindBench)
+	solidAdd(-48.0, 26.0, 3.4, 3.4, 28.0, 4.6, 0.38, 0.28, 0.22, MaterialPlain, KindWaterTank)
+	decorAdd(-31.1, 12.5, 0.25, 11.0, 28.0, 0.5, 0.2, 0.18, 0.16, MaterialMetal)
+	poleAdd(-30.95, 13.4, 33.0)
+	poleAdd(-30.95, 22.6, 33.0)
+
+	// The garage where the panicky survivor waits gets a ladder on its
+	// west face, so a companion can follow the player up.
+	ladderAdd(33.55, 17.5, 1.0, 0.0, 0.0, 5.0, 35.0, 17.5)
+
+	// A balcony row on the east face of the hotel, too high to reach
+	// but for the look of the street.
+	var k i32
+	for k = 0; k < 3; k++ {
+		var bz f32 = 34.0 + i32.f32(k) * 5.0
+		gratingAdd(-32.0, bz, 1.2, 2.6, 7.0)
+		railAdd(-30.9, bz, 0.08, 2.6, 7.0)
+	}
+}
+
+// ladderFor is the ladder whose foot is at the height y of a body at x z,
+// within reach, that climbs toward targetY without going past it, or -1.
+func ladderFor(x f32, y f32, z f32, targetY f32, reach f32) i32 {
+	global ladderX, ladderZ, ladderBottom, ladderTop, ladderCount
+	var best i32 = -1
+	var bestDistance f32 = reach
+	var l i32
+	for l = 0; l < ladderCount; l++ {
+		if f32.abs(ladderBottom[l] - y) < 0.7 && ladderTop[l] <= targetY + 0.7 {
+			d := lengthXZ(ladderX[l] - x, ladderZ[l] - z)
+			if d < bestDistance {
+				best = l
+				bestDistance = d
+			}
+		}
+	}
+	return best
+}
+
+// ladderGrabTry puts the player on a ladder they walk into, from its foot
+// or from the air, and reports whether it did.
+func ladderGrabTry() bool {
+	global player, ladderX, ladderZ, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderCount
+	if player.grabWait > 0.0 {
+		return false
+	}
+	fx := forwardX()
+	fz := forwardZ()
+	var l i32
+	for l = 0; l < ladderCount; l++ {
+		if lengthXZ(player.x - ladderX[l], player.z - ladderZ[l]) < 0.6 && player.y > ladderBottom[l] - 0.4 && player.y < ladderTop[l] - 0.5 && fx * ladderFaceX[l] + fz * ladderFaceZ[l] > 0.5 {
+			player.state = StateLadder
+			player.stateTime = 0.0
+			player.ladder = l
+			player.x = ladderX[l]
+			player.z = ladderZ[l]
+			player.vx = 0.0
+			player.vy = 0.0
+			player.vz = 0.0
+			printf("@sfx land\n")
+			printf("@ev ladder %d\n", l)
+			return true
+		}
+	}
+	return false
+}
+
+// ladderDownNear is the ladder whose top the player stands at, or -1.
+func ladderDownNear() i32 {
+	global player, ladderX, ladderZ, ladderTop, ladderCount
+	var l i32
+	for l = 0; l < ladderCount; l++ {
+		if lengthXZ(player.x - ladderX[l], player.z - ladderZ[l]) < 1.8 && f32.abs(player.y - ladderTop[l]) < 0.35 {
+			return l
+		}
+	}
+	return -1
+}
+
+func ladderDownStart(l i32) {
+	global player, ladderX, ladderZ, ladderTop, ladderFaceX, ladderFaceZ
+	player.state = StateLadder
+	player.stateTime = 0.0
+	player.ladder = l
+	player.x = ladderX[l]
+	player.z = ladderZ[l]
+	player.y = ladderTop[l] - 0.7
+	player.yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+	player.vx = 0.0
+	player.vy = 0.0
+	player.vz = 0.0
+	printf("@ev ladder down %d\n", l)
+}
+
+// ladderMove: W climbs, S goes down, Space jumps off backwards. At the top
+// the player steps off as in a climb, at the foot they stand.
+func ladderMove(dt f32) {
+	global player, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ
+	var l i32 = player.ladder
+	var faceX f32 = ladderFaceX[l]
+	var faceZ f32 = ladderFaceZ[l]
+	if keyPressed(KeyJump) {
+		player.vx = 0.0 - faceX * 3.5
+		player.vz = 0.0 - faceZ * 3.5
+		player.vy = 5.0
+		player.state = StateWalk
+		player.grounded = false
+		player.grabWait = 0.5
+		printf("@sfx jump\n")
+		printf("@ev ladder jump %d\n", l)
+		return
+	}
+	up := keyAxis(KeyForward, KeyBack)
+	speed := LadderClimbSpeed
+	if keyDown(KeyRun) {
+		speed = LadderClimbSpeed * 1.4
+	}
+	player.y = player.y + up * speed * dt
+	player.bob = player.bob + f32.abs(up) * dt * 7.0
+	var top f32 = ladderTop[l]
+	var bottom f32 = ladderBottom[l]
+	if player.y >= top {
+		player.y = top
+		player.fromX = player.x
+		player.fromY = top - 0.4
+		player.fromZ = player.z
+		player.toX = ladderExitX[l]
+		player.toY = top
+		player.toZ = ladderExitZ[l]
+		player.state = StateClimb
+		player.stateTime = 0.3
+		printf("@ev ladder top %d\n", l)
+		return
+	}
+	if player.y <= bottom {
+		player.y = bottom
+		if up < 0.0 {
+			player.state = StateWalk
+			player.grounded = true
+			player.grabWait = 0.5
+			printf("@ev ladder bottom %d\n", l)
+		}
+	}
+}
+
+// ledgeGrabTry catches a ledge in front of the player's hands while in
+// the air: a wall top 1.55 to 2.3 m over the feet with room on it.
+func ledgeGrabTry() bool {
+	global player, solids
+	if player.grabWait > 0.0 {
+		return false
+	}
+	fx := forwardX()
+	fz := forwardZ()
+	var px f32 = player.x + fx * 0.55
+	var pz f32 = player.z + fz * 0.55
+	k := solidAt(px, pz, 0.1, player.y + 1.3, player.y + 2.3)
+	if k < 0 {
+		return false
+	}
+	var top f32 = solids[k].y1
+	rise := top - player.y
+	if rise < 1.55 || rise > 2.3 {
+		return false
+	}
+	if solidAt(px, pz, 0.2, top + 0.05, top + 1.6) >= 0 {
+		return false
+	}
+	var x0 f32 = solids[k].x0
+	var x1 f32 = solids[k].x1
+	var z0 f32 = solids[k].z0
+	var z1 f32 = solids[k].z1
+	ox := f32.max(x0 - player.x, player.x - x1)
+	oz := f32.max(z0 - player.z, player.z - z1)
+	normalX := 0.0
+	normalZ := 0.0
+	inward := 0.0
+	if ox >= oz {
+		if player.x < (x0 + x1) * 0.5 {
+			normalX = -1.0
+			player.x = x0 - 0.32
+		} else {
+			normalX = 1.0
+			player.x = x1 + 0.32
+		}
+		inward = f32.min(0.6, (x1 - x0) * 0.5)
+	} else {
+		if player.z < (z0 + z1) * 0.5 {
+			normalZ = -1.0
+			player.z = z0 - 0.32
+		} else {
+			normalZ = 1.0
+			player.z = z1 + 0.32
+		}
+		inward = f32.min(0.6, (z1 - z0) * 0.5)
+	}
+	player.hangNormalX = normalX
+	player.hangNormalZ = normalZ
+	player.hangInward = inward
+	player.hangTop = top
+	player.y = top - 1.95
+	player.vx = 0.0
+	player.vy = 0.0
+	player.vz = 0.0
+	player.yaw = yawToward(0.0 - normalX, 0.0 - normalZ)
+	player.state = StateHang
+	player.stateTime = 0.0
+	player.shimmy = 0.0
+	player.shimmyTold = false
+	printf("@sfx land\n")
+	printf("@ev hang %d\n", f32.i32(top * 10.0))
+	return true
+}
+
+// hangMove: A and D shimmy along the ledge while there is a hold, W or
+// Space climbs up, S or C lets go.
+func hangMove(dt f32) {
+	global player, solids
+	var normalX f32 = player.hangNormalX
+	var normalZ f32 = player.hangNormalZ
+	var top f32 = player.hangTop
+	if keyPressed(KeyForward) || keyPressed(KeyJump) {
+		var inward f32 = player.hangInward
+		var toX f32 = player.x - normalX * (0.32 + inward)
+		var toZ f32 = player.z - normalZ * (0.32 + inward)
+		if solidAt(toX, toZ, 0.22, top + 0.05, top + 1.7) >= 0 {
+			return
+		}
+		player.fromX = player.x
+		player.fromY = player.y
+		player.fromZ = player.z
+		player.toX = toX
+		player.toY = top
+		player.toZ = toZ
+		player.state = StateClimb
+		player.stateTime = 0.0
+		printf("@sfx jump\n")
+		printf("@ev ledge climb\n")
+		return
+	}
+	if keyPressed(KeyBack) || keyPressed(KeySlide) {
+		player.state = StateWalk
+		player.grounded = false
+		player.grabWait = 0.6
+		player.x = player.x + normalX * 0.1
+		player.z = player.z + normalZ * 0.1
+		printf("@ev drop\n")
+		return
+	}
+	side := keyAxis(KeyRight, KeyLeft)
+	if side == 0.0 {
+		return
+	}
+	alongX := normalZ * side
+	alongZ := 0.0 - normalX * side
+	var nx f32 = player.x + alongX * 1.5 * dt
+	var nz f32 = player.z + alongZ * 1.5 * dt
+	var holdX f32 = nx - normalX * 0.45 + alongX * 0.25
+	var holdZ f32 = nz - normalZ * 0.45 + alongZ * 0.25
+	k := solidAt(holdX, holdZ, 0.05, top - 0.15, top - 0.02)
+	if k < 0 {
+		return
+	}
+	if f32.abs(solids[k].y1 - top) > 0.12 {
+		return
+	}
+	if solidAt(nx, nz, 0.25, player.y + 0.1, player.y + 1.9) >= 0 {
+		return
+	}
+	player.x = nx
+	player.z = nz
+	player.shimmy = player.shimmy + 1.5 * dt
+	player.bob = player.bob + dt * 6.0
+	if player.shimmy > 0.6 && !player.shimmyTold {
+		player.shimmyTold = true
+		printf("@ev shimmy\n")
+	}
+}
+
+// solidUnder is the solid whose top the body at x y z stands on, or -1.
+func solidUnder(x f32, y f32, z f32) i32 {
+	global solids, gridStart, gridItems
+	cell := gridCellX(x) * GridCellsZ + gridCellZ(z)
+	last := gridStart[cell + 1]
+	var k i32
+	for k = gridStart[cell]; k < last; k++ {
+		i := gridItems[k]
+		if x + 0.1 > solids[i].x0 && x - 0.1 < solids[i].x1 && z + 0.1 > solids[i].z0 && z - 0.1 < solids[i].z1 {
+			if f32.abs(solids[i].y1 - y) < 0.05 {
+				return i
+			}
+		}
+	}
+	return -1
+}
+
+// surfaceCheck tells when the player steps onto a walkway, a ledge or a
+// fire escape.
+func surfaceCheck() {
+	global player, solids
+	if !player.grounded {
+		return
+	}
+	var kind i32 = -1
+	k := solidUnder(player.x, player.y, player.z)
+	if k >= 0 {
+		kind = solids[k].kind
+	}
+	if kind == player.surface {
+		return
+	}
+	player.surface = kind
+	if kind == KindCatwalk {
+		printf("@ev walkway\n")
+	} else if kind == KindLedge {
+		printf("@ev ledgewalk\n")
+	} else if kind == KindGrate {
+		printf("@ev fireescape\n")
+	}
+}
+
+// zombieLadderClimb moves a zombie up its ladder, slowly, and off the top.
+func zombieLadderClimb(i i32, dt f32) {
+	global zombies, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ
+	var l i32 = zombies[i].ladder
+	zombies[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+	zombies[i].y = zombies[i].y + LadderZombieSpeed * dt
+	zombies[i].walk = zombies[i].walk + dt * 2.0
+	zombies[i].vy = 0.0
+	if zombies[i].y >= ladderTop[l] {
+		zombies[i].y = ladderTop[l]
+		zombies[i].x = ladderExitX[l]
+		zombies[i].z = ladderExitZ[l]
+		zombies[i].climb = false
+		printf("@ev zombie ladder top %d\n", l)
+	}
+}
+
+// survivorLadderClimb moves a companion up her ladder and off the top.
+func survivorLadderClimb(i i32, dt f32) {
+	global survivors, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ
+	var l i32 = survivors[i].ladder
+	survivors[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+	survivors[i].y = survivors[i].y + LadderSurvivorSpeed * dt
+	survivors[i].walk = survivors[i].walk + dt * 4.0
+	survivors[i].vy = 0.0
+	survivors[i].moving = true
+	if survivors[i].y >= ladderTop[l] {
+		survivors[i].y = ladderTop[l]
+		survivors[i].x = ladderExitX[l]
+		survivors[i].z = ladderExitZ[l]
+		survivors[i].climb = false
+		printf("@ev survivor ladder top %d %d\n", i, l)
+	}
+}
+
+// survivorUpward steers a companion whose target is above her to a
+// ladder and onto it. It reports false when there is no ladder, and she
+// waits below and says so once.
+func survivorUpward(i i32, targetY f32, dt f32) bool {
+	global survivors, ladderX, ladderZ
+	var sx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	var l i32 = ladderFor(sx, sy, sz, targetY, 30.0)
+	if l < 0 {
+		if !survivors[i].waitTold {
+			survivors[i].waitTold = true
+			survivorSay(i, "I can't get up there! I'll wait right here.")
+			printf("@ev survivor waits %d\n", i)
+		}
+		return false
+	}
+	var lx f32 = ladderX[l]
+	var lz f32 = ladderZ[l]
+	if lengthXZ(lx - sx, lz - sz) < 0.5 {
+		survivors[i].climb = true
+		survivors[i].ladder = l
+		survivors[i].x = lx
+		survivors[i].z = lz
+		printf("@ev survivor ladder %d %d\n", i, l)
+		return true
+	}
+	survivorWalk(i, lx, sy, lz, 4.2, dt)
+	return true
+}
+
+// The look of the new kinds, drawn into the world mesh.
+func verticalDraw(kind i32, w f32, h f32, d f32, alongX bool, r f32, g f32, b f32) {
+	if kind == KindLadder {
+		var steps i32 = f32.i32((h - 0.6) / 0.3)
+		var k i32
+		if alongX {
+			partDraw(-0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, h, 0.06, 0.5, r, g, b, MaterialMetal)
+			partDraw(0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, h, 0.06, 0.5, r, g, b, MaterialMetal)
+			for k = 1; k <= steps; k++ {
+				partDraw(0.0, i32.f32(k) * 0.3, 0.0, 0.0, 0.0, 0.0, 0.5, 0.04, 0.04, 0.0, r, g, b, MaterialMetal)
+			}
+		} else {
+			partDraw(0.0, 0.0, -0.25, 0.0, 0.0, 0.0, 0.06, h, 0.06, 0.5, r, g, b, MaterialMetal)
+			partDraw(0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.06, h, 0.06, 0.5, r, g, b, MaterialMetal)
+			for k = 1; k <= steps; k++ {
+				partDraw(0.0, i32.f32(k) * 0.3, 0.0, 0.0, 0.0, 0.0, 0.04, 0.04, 0.5, 0.0, r, g, b, MaterialMetal)
+			}
+		}
+		return
+	}
+	if kind == KindRail {
+		var length f32 = d
+		if alongX {
+			length = w
+		}
+		partDraw(0.0, h - 0.05, 0.0, 0.0, 0.0, 0.0, w, 0.06, d, 0.5, r, g, b, MaterialMetal)
+		partDraw(0.0, h * 0.5, 0.0, 0.0, 0.0, 0.0, w * 0.8, 0.04, d * 0.8, 0.5, r, g, b, MaterialMetal)
+		var posts i32 = f32.i32(length / 1.2) + 1
+		var p i32
+		for p = 0; p <= posts; p++ {
+			var at f32 = (i32.f32(p) / i32.f32(posts) - 0.5) * (length - 0.05)
+			if alongX {
+				partDraw(at, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, h, 0.05, 0.5, r, g, b, MaterialMetal)
+			} else {
+				partDraw(0.0, 0.0, at, 0.0, 0.0, 0.0, 0.05, h, 0.05, 0.5, r, g, b, MaterialMetal)
+			}
+		}
+		return
+	}
+	if kind == KindGrate {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, MaterialMetal)
+		return
+	}
+	if kind == KindCatwalk {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, MaterialWood)
+		if alongX {
+			partDraw(0.0, -0.12, d * 0.35, 0.0, 0.0, 0.0, w, 0.12, 0.08, 0.5, 0.2, 0.18, 0.16, MaterialMetal)
+			partDraw(0.0, -0.12, 0.0 - d * 0.35, 0.0, 0.0, 0.0, w, 0.12, 0.08, 0.5, 0.2, 0.18, 0.16, MaterialMetal)
+		} else {
+			partDraw(w * 0.35, -0.12, 0.0, 0.0, 0.0, 0.0, 0.08, 0.12, d, 0.5, 0.2, 0.18, 0.16, MaterialMetal)
+			partDraw(0.0 - w * 0.35, -0.12, 0.0, 0.0, 0.0, 0.0, 0.08, 0.12, d, 0.5, 0.2, 0.18, 0.16, MaterialMetal)
+		}
+		return
+	}
+	if kind == KindLedge {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, MaterialPlain)
+		var length f32 = d
+		if alongX {
+			length = w
+		}
+		var brackets i32 = f32.i32(length / 2.5)
+		var p i32
+		for p = 0; p <= brackets; p++ {
+			var at f32 = (i32.f32(p) / i32.f32(brackets) - 0.5) * (length - 0.3)
+			if alongX {
+				partDraw(at, -0.35, 0.0, 0.0, 0.0, 0.0, 0.18, 0.35, d * 0.8, 0.5, r * 0.8, g * 0.8, b * 0.8, MaterialPlain)
+			} else {
+				partDraw(0.0, -0.35, at, 0.0, 0.0, 0.0, w * 0.8, 0.35, 0.18, 0.5, r * 0.8, g * 0.8, b * 0.8, MaterialPlain)
+			}
+		}
+		return
+	}
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, MaterialMetal)
+}
