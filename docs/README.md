@@ -21,9 +21,10 @@ each saved and playable.
   v4, so the version scopes in this file are partly superseded.
 - `review-findings.md` — the qwen bot's review of the game code and the
   prompt export: bugs, observations, coverage and the test baseline.
-- `../patches/` — fixes held as patches, because v1 and v2 are saved
-  versions and stay unchanged. The findings say what each patch does and
-  how it was verified.
+- `../patches/` — the death fixes as a patch against v2, kept for the
+  record because v1 and v2 are saved versions and stay unchanged. The
+  same fixes are applied to v3 on this branch; the findings say how they
+  were verified.
 
 The design files refer to each other by their original names:
 `zombie-prompt-export.txt` is `prompt-export.txt`, `zombie-world-design.txt`

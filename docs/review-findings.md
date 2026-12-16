@@ -1,10 +1,11 @@
 # CX Zombie Survival — review findings
 
 Review of the game code at `a898e02` (v2), the prompt export (19 messages,
-6609 to 6696) and the design files. By the qwen bot, 2026-12-16. v3 is
-being built by the Claude agent at the same time; v1 and v2 are saved
-versions, so the fixes ship as a patch in `patches/`, not as edits to
-`v2/`.
+6609 to 6696) and the design files. By the qwen bot, 2026-12-16. v3 was
+being built by the Claude agent at the same time; it landed at `a86e22d`
+during the review. v1 and v2 are saved versions and stay unchanged: the
+fixes ship as `patches/v2-death-fixes.patch` for the record, and are
+applied to v3, the version in progress, on this branch.
 
 ## 1. Fixes in the patch
 
@@ -33,7 +34,7 @@ for the finisher bug, and the README/CHANGES lines.
   killing hit lands at 2.2 s, after the finisher's own kill at ~2.0 s;
   it checks that no release fires and the player still dies and
   respawns. Verified: 25 fails without the release, 26 fails without
-  the held-only guard.
+  the held-only guard. In v3 the same scenes are 31 and 32.
 
 ### B2. gliderLeave would stand a dead pilot back up (latent)
 
@@ -191,9 +192,29 @@ Security, performance and reuse passes found nothing: no secrets in the
 export (message 6696 asked for it to be published), no per-frame cost,
 no duplication beyond the deliberate verbatim records.
 
-## 7. Applying the patch
+## 7. Review round 3 — the v3 port
+
+v3 landed at `a86e22d` (night look, ledges, ladders, walkways). Its
+`playerHurt` and `gliderLeave` are byte-for-byte the v2 shapes, so both
+death bugs carried over. The fixes are applied to v3 on this branch:
+
+- The guarded release in `v3/player.cx`, the `StateDead` guard in
+  `v3/glider.cx`.
+- Scenes 31 and 32 (v3 uses 24 to 30 for its traversal scenes, so the
+  death scenes renumber from the patch's 25 and 26), with tests
+  `v3/tests/finisher-death` and `v3/tests/finisher-late-death`. The
+  release index is still 41: v3 spawns the same 41 base zombies.
+- README table rows and a `v3/CHANGES.md` entry.
+
+Verified in headless Brave: the full v3 suite, 24 tests (22 existing plus
+the two death scenes), all pass. The mutation checks repeat on v3:
+removing the guard turns scene 32's test red, removing the release turns
+scene 31's test red.
+
+## 8. Applying the v2 patch
+
+`patches/v2-death-fixes.patch` targets v2 at `a898e02` and is kept as the
+record of the fix for the saved version. v2 stays unchanged on this
+branch; the live fixes are in v3. To apply the patch to a v2 copy:
 
     git apply patches/v2-death-fixes.patch
-
-It targets v2 at `a898e02`. v3 is a copy of v2, so it should apply there
-too; check it when v3 lands and the branch rebases.
