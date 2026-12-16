@@ -39,6 +39,8 @@ const SceneZombieLadder i32 = 27
 const SceneCompanionLadder i32 = 28
 const SceneNightStreet i32 = 29
 const SceneRooftops i32 = 30
+const SceneFinisherDeath i32 = 31
+const SceneFinisherLateDeath i32 = 32
 
 
 type Game struct {
@@ -299,6 +301,44 @@ func sceneSetup() {
 		zombiesClear(-10.0, 12.0, 30.0)
 		playerPlace(-11.0, 16.0, 21.0, yawToward(-1.0, -0.2), 0.3)
 	}
+	if scene == SceneFinisherDeath {
+		// a finisher the player does not live through: a second zombie
+		// lands one killing hit about 1.3 s in, while the first is held
+		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = FinisherHead
+		player.hp = 9.0
+		zombieAdd(2.5, 32.0, 1)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(3.5, 30.4, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].attackWind = 1.3
+		zombies[zombieCount - 1].speed = 0.0
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
+	if scene == SceneFinisherLateDeath {
+		// the same death, but after the finisher has already killed its
+		// target: the release must not revive a dying zombie
+		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = FinisherHead
+		player.hp = 9.0
+		zombieAdd(2.5, 32.0, 1)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(3.5, 30.4, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].attackWind = 2.2
+		zombies[zombieCount - 1].speed = 0.0
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
 }
 
 func sceneUpdate() {
@@ -307,7 +347,7 @@ func sceneUpdate() {
 		return
 	}
 	var scene i32 = game.scene
-	if ((scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw) && game.time > 0.9 {
+	if ((scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw || scene == SceneFinisherDeath || scene == SceneFinisherLateDeath) && game.time > 0.9 {
 		game.sceneDone = true
 		finisherStart(zombieCount - 3)
 	}

@@ -47,8 +47,10 @@ log. `?scene=N` starts a test scene:
 | 27 | v3: a zombie follows up the fire escape ladder |
 | 28 | v3: the panicky survivor follows up the garage ladder |
 | 29, 30 | v3: the night street and the rooftops, for screenshots |
+| 31 | v3: death interrupts a finisher |
+| 32 | v3: death after the finisher's own kill |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 32.
 
 ## Tests
 
