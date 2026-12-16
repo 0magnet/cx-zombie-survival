@@ -1,0 +1,13 @@
+open /v7/index.html?scene=21&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
+wait 600
+screenshot road
+eval hold("ShiftLeft"); hold("KeyW"); "ok"
+wait 2600
+eval lift("KeyW"); lift("ShiftLeft"); "ok"
+wait 500
+screenshot outskirts
+eval-save stuck window.gameLines.some((l) => l.startsWith("@ev stuck")) ? "stuck" : "clear"
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")

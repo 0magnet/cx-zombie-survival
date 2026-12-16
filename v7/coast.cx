@@ -1,0 +1,1045 @@
+package main
+
+// v6: the coast, the speed boat, the oil rig, the secret base, the Lenin
+// figure and an ending (stage plan, story stages 7 and 8).
+//
+// North of the city a promenade runs along the bay. The marina pier holds
+// a speed boat, and out in the bay stands the oil rig Merrow Bank 7. A
+// lift down its drill shaft reaches the secret base under the bay floor,
+// where the Lenin figure waits in the command room.
+//
+// Much of this is not decided yet. Every text Synth has not written is in
+// the marked lists below, and each open question has a "needs Synth" task
+// in tasks/: the call that sends the player to the coast (0046), the
+// Lenin figure's look and lines and the ending (0012), the rig and its
+// guards (0051), the coves (0052), the speed boats (0053) and where the
+// secret base lies (0054). The game plays through to an end with these
+// placeholders.
+
+// ===================================================================
+// v6 STORY TEXTS. PLACEHOLDERS FOR SYNTH TO REPLACE.
+// Each line says which task holds the question.
+// ===================================================================
+var storyLines [6]str = [6]str{
+	"[PLACEHOLDER 0046] A radio call: head for the marina on the north shore.",
+	"[PLACEHOLDER 0053] A speed boat at the end of the pier, the key in it.",
+	"[PLACEHOLDER 0051] The rig is empty. Nobody guards it now.",
+	"[PLACEHOLDER 0016] The drill log: a hollow layer under the bay floor.",
+	"[PLACEHOLDER 0054] The drill shaft lift goes down a long way.",
+	"[PLACEHOLDER 0012] The command room. The Lenin figure stands on his podium.",
+}
+
+var leninLines [3]str = [3]str{
+	"[LENIN LINE 1, NEEDS SYNTH 0012]",
+	"[LENIN LINE 2, NEEDS SYNTH 0012]",
+	"[LENIN LINE 3, NEEDS SYNTH 0012]",
+}
+
+var goalLines [5]str = [5]str{
+	"Goal (placeholder 0046): reach the marina on the north shore",
+	"Goal (placeholder 0053): take the speed boat out to the oil rig",
+	"Goal (placeholder 0054): find the way down from the rig",
+	"Goal (placeholder 0012): face the Lenin figure in the command room",
+	"",
+}
+// ===================================================================
+
+// The shore: the sea starts at ShoreZ. The pier, the rig's dock and its
+// deck are places in the sea where a body can stand.
+const ShoreZ f32 = 118.0
+const PierX0 f32 = 16.0
+const PierX1 f32 = 22.0
+const PierZ1 f32 = 160.0
+const PierTop f32 = 0.5
+const DockX0 f32 = 35.0
+const DockX1 f32 = 45.0
+const DockZ0 f32 = 183.5
+const DockZ1 f32 = 188.5
+const DockTop f32 = 0.4
+const RigX0 f32 = 28.0
+const RigX1 f32 = 52.0
+const RigZ0 f32 = 188.0
+const RigZ1 f32 = 210.0
+const RigDeck f32 = 12.0
+const WaterY f32 = -0.75
+
+// The secret base under the bay floor.
+const SecretFloor f32 = -40.0
+const LeninX f32 = 40.0
+const LeninZ f32 = 121.5
+const PodiumTop f32 = 2.4
+
+// The places the player uses.
+const BoatPierX f32 = 24.6
+const BoatPierZ f32 = 152.0
+const PierDockX f32 = 21.0
+const PierDockZ f32 = 152.0
+const BoatRigX f32 = 40.0
+const BoatRigZ f32 = 180.6
+const RigDockX f32 = 40.0
+const RigDockZ f32 = 185.0
+const RigLiftX f32 = 40.0
+const RigLiftZ f32 = 190.6
+const DrillLogX f32 = 47.0
+const DrillLogZ f32 = 196.6
+const ShaftLiftX f32 = 40.0
+const ShaftLiftZ f32 = 199.0
+const BaseLiftZ f32 = 198.0
+
+const StateBoat i32 = 11
+
+
+const PromptBoat i32 = 100
+const PromptBoatDrive i32 = 101
+const PromptRigLiftUp i32 = 102
+const PromptRigLiftDown i32 = 103
+const PromptDrillLog i32 = 104
+const PromptShaftLift i32 = 105
+const PromptConfront i32 = 106
+const PromptBaseLiftUp i32 = 107
+const PromptBoatDock i32 = 108
+
+// v6 kinds of prop in the world mesh.
+const KindLattice i32 = 40
+const KindBanner i32 = 41
+const KindBuoy i32 = 42
+const KindRock i32 = 43
+
+const ModelBoat i32 = 43
+const ModelLenin i32 = 44
+
+// v6 signs, packed after the station sign.
+const SignMarina i32 = 19
+const SignLeninPlaceholder i32 = 20
+const SignLeninNeedsSynth i32 = 21
+const SignCove i32 = 22
+const SignRig i32 = 23
+
+type Story struct {
+	called bool
+	surfaceTime f32
+	marina bool
+	rig bool
+	logRead bool
+	inBase bool
+	guards bool
+	commandRoom bool
+	ended bool
+	lineWait f32
+	lineNext i32
+	goal i32
+	waterWait f32
+}
+
+var story Story
+
+type Boat struct {
+	x f32
+	z f32
+	yaw f32
+	speed f32
+	mounted bool
+	lookYaw f32
+	bob f32
+	bumpWait f32
+	engineWait f32
+	engineSent f32
+	dock i32
+}
+
+var boat Boat
+
+func coastReset() {
+	global story, boat, zombieCount
+	story = Story{goal: -1}
+	boat = Boat{x: BoatPierX, z: BoatPierZ, yaw: 0.0, engineSent: -1.0}
+	// three rig hands on the deck, turned (placeholder, 0051)
+	if zombieCount < ZombieMax - 3 {
+		zombieAddAt(33.5, RigDeck, 193.0, 2)
+		zombieAddAt(48.0, RigDeck, 191.5, 6)
+		zombieAddAt(38.0, RigDeck, 206.5, 0)
+	}
+}
+
+// seaBlocked is whether a body standing at feet may not go to x z: the
+// sea, outside the pier, the rig's dock and its deck.
+func seaBlocked(x f32, z f32, feet f32) bool {
+	if z <= ShoreZ || feet < -1.0 {
+		return false
+	}
+	if x > PierX0 && x < PierX1 && z < PierZ1 && feet < 3.0 {
+		return false
+	}
+	if x > DockX0 && x < DockX1 && z > DockZ0 && z < DockZ1 && feet < 3.0 {
+		return false
+	}
+	if x > RigX0 && x < RigX1 && z > RigZ0 && z < RigZ1 && feet > 6.0 {
+		return false
+	}
+	return true
+}
+
+// ---------------------------------------------------------------- building
+
+func coastLampAdd(x f32, z f32, armX f32, armZ f32) {
+	global lightCount
+	solidAdd(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, armX, armZ, 0.0, MaterialPlain, KindLamp)
+	power := 1.35
+	if lightCount % 5 == 3 {
+		power = -1.35
+	}
+	lightAdd(x + armX * 1.1, 4.8, z + armZ * 1.1, 15.0, 1.0, 0.56, 0.22, power)
+}
+
+func coastBuild() {
+	// the promenade: a road along the shore, a sea wall with a gap for
+	// the pier, benches and lamps
+	decorAdd(-90.0, 94.0, 300.0, 9.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
+	solidAdd(-88.0, 117.3, PierX0 + 88.0, 0.7, 0.0, 1.05, 0.46, 0.44, 0.4, MaterialPlain, KindBox)
+	solidAdd(PierX1, 117.3, 206.0 - PierX1, 0.7, 0.0, 1.05, 0.46, 0.44, 0.4, MaterialPlain, KindBox)
+	var k i32
+	for k = 0; k < 9; k++ {
+		var x f32 = -80.0 + i32.f32(k) * 30.0
+		coastLampAdd(x, 112.0, 0.0, -1.0)
+		if k % 2 == 0 {
+			solidAdd(x + 6.0, 114.5, 2.0, 0.7, 0.0, 0.95, 0.5, 0.36, 0.22, MaterialPlain, KindBench)
+		}
+	}
+	// the marina: a hut at the root of the pier and the pier on its posts
+	buildingAdd(6.0, 104.0, 8.0, 6.0, 3.6, 0.82, 0.8, 0.72)
+	solidAdd(PierX0, 108.0, PierX1 - PierX0, PierZ1 - 108.0, -4.0, 4.0 + PierTop, 0.42, 0.3, 0.2, MaterialWood, KindBox)
+	for k = 0; k < 7; k++ {
+		var pz f32 = 122.0 + i32.f32(k) * 6.0
+		decorAdd(PierX0 - 0.25, pz, 0.3, 0.3, -4.0, 5.4, 0.3, 0.22, 0.15, MaterialWood)
+		decorAdd(PierX1 - 0.05, pz, 0.3, 0.3, -4.0, 5.4, 0.3, 0.22, 0.15, MaterialWood)
+	}
+	coastLampAdd(PierX1 - 0.3, 134.0, -1.0, 0.0)
+	coastLampAdd(PierX0 + 0.3, 156.0, 1.0, 0.0)
+	// a channel of buoys out to the rig, each with a red lamp
+	for k = 0; k < 4; k++ {
+		var bz f32 = 162.0 + i32.f32(k) * 6.0
+		solidAdd(23.0 + i32.f32(k) * 1.5, bz, 0.8, 0.8, -1.5, 2.2, 0.8, 0.2, 0.15, MaterialPlain, KindBuoy)
+		lightAdd(23.4 + i32.f32(k) * 1.5, 1.2, bz + 0.4, 6.0, 1.0, 0.15, 0.1, -0.9)
+	}
+	coveBuild()
+	rigBuild()
+	secretBaseBuild()
+}
+
+// coveBuild: a smugglers' cove at the east end of the shore, rocks, a
+// shack and crates. Who lives here is Synth's call (task 0052); it is
+// empty for now.
+func coveBuild() {
+	decorAdd(150.0, 103.0, 56.0, 14.3, 0.0, 0.05, 0.55, 0.5, 0.36, MaterialPlain)
+	solidAdd(150.0, 103.0, 5.0, 4.0, 0.0, 3.2, 0.3, 0.29, 0.27, MaterialPlain, KindRock)
+	solidAdd(154.0, 99.0, 4.0, 4.0, 0.0, 4.6, 0.28, 0.27, 0.26, MaterialPlain, KindRock)
+	solidAdd(196.0, 101.0, 6.0, 5.0, 0.0, 5.0, 0.3, 0.29, 0.27, MaterialPlain, KindRock)
+	solidAdd(188.0, 106.0, 3.0, 3.0, 0.0, 2.2, 0.32, 0.3, 0.28, MaterialPlain, KindRock)
+	buildingAdd(168.0, 104.0, 7.0, 5.0, 3.0, 0.42, 0.34, 0.26)
+	solidAdd(176.5, 106.0, 1.2, 1.2, 0.0, 1.0, 0.45, 0.33, 0.2, MaterialWood, KindBox)
+	solidAdd(176.8, 107.4, 1.0, 1.0, 0.0, 0.9, 0.42, 0.3, 0.18, MaterialWood, KindBox)
+	lightAdd(171.5, 3.4, 102.6, 10.0, 1.0, 0.7, 0.35, -1.1)
+}
+
+// rigBuild: the oil rig Merrow Bank 7, a made up name. Four legs out of
+// the water hold the deck at RigDeck. A floating dock and a cargo lift
+// on the south side, crew quarters, a drill shack, fuel tanks, a crane, a
+// flare boom and the derrick over the drill shaft.
+func rigBuild() {
+	var d f32 = RigDeck
+	solidAdd(30.0, 189.0, 1.8, 1.8, -5.0, 17.0, 0.4, 0.38, 0.3, MaterialMetal, KindBox)
+	solidAdd(48.2, 189.0, 1.8, 1.8, -5.0, 17.0, 0.4, 0.38, 0.3, MaterialMetal, KindBox)
+	solidAdd(30.0, 207.2, 1.8, 1.8, -5.0, 17.0, 0.4, 0.38, 0.3, MaterialMetal, KindBox)
+	solidAdd(48.2, 207.2, 1.8, 1.8, -5.0, 17.0, 0.4, 0.38, 0.3, MaterialMetal, KindBox)
+	// braces between the legs above the water
+	decorAdd(30.5, 189.6, 19.0, 0.5, 3.0, 0.5, 0.36, 0.34, 0.28, MaterialMetal)
+	decorAdd(30.5, 207.8, 19.0, 0.5, 3.0, 0.5, 0.36, 0.34, 0.28, MaterialMetal)
+	decorAdd(30.6, 189.5, 0.5, 19.0, 6.5, 0.5, 0.36, 0.34, 0.28, MaterialMetal)
+	decorAdd(48.8, 189.5, 0.5, 19.0, 6.5, 0.5, 0.36, 0.34, 0.28, MaterialMetal)
+	// the deck and its railing
+	solidAdd(RigX0, RigZ0, RigX1 - RigX0, RigZ1 - RigZ0, d - 1.0, 1.0, 0.38, 0.37, 0.33, MaterialMetal, KindBox)
+	solidAdd(RigX0, RigZ0, RigX1 - RigX0, 0.15, d, 1.1, 0.8, 0.62, 0.15, MaterialMetal, KindBox)
+	solidAdd(RigX0, RigZ1 - 0.15, RigX1 - RigX0, 0.15, d, 1.1, 0.8, 0.62, 0.15, MaterialMetal, KindBox)
+	solidAdd(RigX0, RigZ0, 0.15, RigZ1 - RigZ0, d, 1.1, 0.8, 0.62, 0.15, MaterialMetal, KindBox)
+	solidAdd(RigX1 - 0.15, RigZ0, 0.15, RigZ1 - RigZ0, d, 1.1, 0.8, 0.62, 0.15, MaterialMetal, KindBox)
+	// the floating dock and the cage of the cargo lift
+	solidAdd(DockX0, DockZ0, DockX1 - DockX0, DockZ1 - DockZ0, -1.4, 1.4 + DockTop, 0.36, 0.28, 0.2, MaterialWood, KindBox)
+	decorAdd(38.6, 187.9, 0.2, 0.2, DockTop, d - DockTop + 2.6, 0.75, 0.6, 0.15, MaterialMetal)
+	decorAdd(41.2, 187.9, 0.2, 0.2, DockTop, d - DockTop + 2.6, 0.75, 0.6, 0.15, MaterialMetal)
+	decorAdd(38.6, 187.9, 2.8, 0.3, d + 2.6, 0.3, 0.75, 0.6, 0.15, MaterialMetal)
+	lightAdd(40.0, 3.0, 185.0, 9.0, 1.0, 0.72, 0.4, 1.0)
+	// crew quarters, two decks high, with lit windows
+	solidAdd(29.0, 202.0, 8.0, 7.5, d, 6.0, 0.72, 0.7, 0.62, MaterialFacade, KindBox)
+	decorAdd(29.2, 202.2, 7.6, 7.1, d + 6.0, 0.08, 0.3, 0.29, 0.28, MaterialRoof)
+	// the drill shack, its desk with the drill log under the eave
+	solidAdd(44.0, 199.0, 7.0, 7.0, d, 3.2, 0.55, 0.58, 0.6, MaterialMetal, KindBox)
+	decorAdd(43.6, 197.2, 7.8, 1.8, d + 3.0, 0.15, 0.3, 0.3, 0.32, MaterialMetal)
+	solidAdd(46.2, 197.6, 1.6, 0.8, d, 0.95, 0.4, 0.3, 0.2, MaterialWood, KindBox)
+	decorAdd(46.6, 197.8, 0.6, 0.4, d + 0.95, 0.06, 0.9, 0.88, 0.8, MaterialPlain)
+	lightAdd(47.0, d + 2.6, 196.4, 8.0, 1.0, 0.8, 0.5, 1.1)
+	// fuel tanks and the crane
+	solidAdd(29.5, 190.5, 3.4, 3.4, d, 4.0, 0.85, 0.42, 0.12, MaterialMetal, KindWaterTank)
+	solidAdd(29.5, 195.5, 3.4, 3.4, d, 4.0, 0.85, 0.42, 0.12, MaterialMetal, KindWaterTank)
+	solidAdd(48.6, 207.0, 1.4, 1.4, d, 7.0, 0.8, 0.62, 0.15, MaterialMetal, KindBox)
+	decorAdd(38.0, 207.4, 11.0, 0.6, d + 6.6, 0.6, 0.8, 0.62, 0.15, MaterialMetal)
+	// the flare boom out to the east and its flame, a flickering light
+	decorAdd(RigX1, 199.6, 10.0, 0.6, d + 1.2, 0.6, 0.4, 0.38, 0.32, MaterialMetal)
+	decorAdd(61.6, 199.3, 1.2, 1.2, d + 1.4, 2.4, 1.0, 0.55, 0.12, MaterialGlow)
+	lightAdd(62.2, d + 3.0, 199.9, 22.0, 1.0, 0.5, 0.15, -1.6)
+	// the derrick: a lattice tower in four tiers over the shaft
+	var t i32
+	for t = 0; t < 4; t++ {
+		var inset f32 = i32.f32(t) * 0.7
+		solidAdd(36.6 + inset, 195.6 + inset, 6.8 - inset * 2.0, 6.8 - inset * 2.0, d + i32.f32(t) * 6.0, 6.0, 0.72, 0.62, 0.3, MaterialMetal, KindLattice)
+		solidLastSet(false, KindLattice)
+	}
+	decorAdd(39.2, 198.2, 1.6, 1.6, d + 24.0, 1.0, 0.72, 0.62, 0.3, MaterialMetal)
+	lightAdd(40.0, d + 26.0, 199.0, 10.0, 1.0, 0.1, 0.08, -1.4)
+	// the lift cage in the derrick, and the deck lamps
+	decorAdd(39.0, 200.0, 2.0, 0.1, d, 2.6, 0.5, 0.5, 0.48, MaterialMetal)
+	lightAdd(34.0, d + 4.5, 192.0, 13.0, 1.0, 0.56, 0.22, 1.3)
+	lightAdd(46.0, d + 4.5, 192.0, 13.0, 1.0, 0.56, 0.22, 1.3)
+	lightAdd(40.0, d + 4.5, 206.0, 13.0, 1.0, 0.56, 0.22, 1.3)
+}
+
+// secretBaseBuild: under the bay floor, a lift room at the foot of the
+// drill shaft, a bored tunnel south and the command room with the
+// podium. Where the base lies is Synth's call (task 0054).
+func secretBaseBuild() {
+	var f f32 = SecretFloor
+	// the lift room
+	solidAdd(34.0, 192.0, 12.0, 12.0, f - 1.0, 1.0, 0.3, 0.28, 0.26, MaterialMetal, KindBox)
+	solidAdd(33.4, 192.0, 0.6, 12.0, f, 5.0, 0.42, 0.12, 0.1, MaterialMetal, KindBox)
+	solidAdd(46.0, 192.0, 0.6, 12.0, f, 5.0, 0.42, 0.12, 0.1, MaterialMetal, KindBox)
+	solidAdd(33.4, 204.0, 13.2, 0.6, f, 5.0, 0.42, 0.12, 0.1, MaterialMetal, KindBox)
+	solidAdd(33.4, 191.4, 3.6, 0.6, f, 5.0, 0.42, 0.12, 0.1, MaterialMetal, KindBox)
+	solidAdd(43.0, 191.4, 3.6, 0.6, f, 5.0, 0.42, 0.12, 0.1, MaterialMetal, KindBox)
+	decorAdd(33.4, 191.4, 13.2, 13.2, f + 5.0, 0.6, 0.2, 0.19, 0.18, MaterialMetal)
+	decorAdd(39.0, 199.6, 2.0, 2.0, f, 3.0, 0.5, 0.5, 0.48, MaterialMetal)
+	lightAdd(40.0, f + 4.2, 196.0, 12.0, 1.0, 0.2, 0.12, 1.2)
+	// the bored tunnel, rails along its floor and red lamps
+	solidAdd(37.0, 150.0, 6.0, 42.0, f - 1.0, 1.0, 0.24, 0.22, 0.2, MaterialPavement, KindBox)
+	solidAdd(36.4, 150.0, 0.6, 42.0, f, 4.6, 0.32, 0.3, 0.27, MaterialPlain, KindBox)
+	solidAdd(43.0, 150.0, 0.6, 42.0, f, 4.6, 0.32, 0.3, 0.27, MaterialPlain, KindBox)
+	decorAdd(36.4, 150.0, 7.2, 42.0, f + 4.6, 0.6, 0.28, 0.26, 0.24, MaterialPlain)
+	decorAdd(37.0, 150.0, 1.0, 42.0, f + 3.6, 1.0, 0.3, 0.28, 0.25, MaterialPlain)
+	decorAdd(42.0, 150.0, 1.0, 42.0, f + 3.6, 1.0, 0.3, 0.28, 0.25, MaterialPlain)
+	decorAdd(38.6, 150.0, 0.12, 42.0, f, 0.1, 0.4, 0.38, 0.36, MaterialMetal)
+	decorAdd(41.3, 150.0, 0.12, 42.0, f, 0.1, 0.4, 0.38, 0.36, MaterialMetal)
+	var k i32
+	for k = 0; k < 4; k++ {
+		lightAdd(40.0, f + 3.8, 156.0 + i32.f32(k) * 10.0, 9.0, 1.0, 0.12, 0.08, 1.1)
+	}
+	// the Lenin hall (task 0071): a hall 28 m high with an apse behind the
+	// rostrum for the statue; columns, galleries, dome and banners are in
+	// hall.cx
+	solidAdd(22.0, 118.0, 36.0, 32.0, f - 1.0, 1.0, 0.2, 0.06, 0.05, MaterialTile, KindBox)
+	solidAdd(29.4, 104.0, 21.2, 14.0, f - 1.0, 1.0, 0.2, 0.06, 0.05, MaterialTile, KindBox)
+	solidAdd(21.4, 118.0, 0.6, 32.0, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(58.0, 118.0, 0.6, 32.0, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(21.4, 117.4, 8.6, 0.6, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(50.0, 117.4, 8.6, 0.6, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(29.4, 104.0, 0.6, 13.4, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(50.0, 104.0, 0.6, 13.4, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(29.4, 103.4, 21.2, 0.6, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(21.4, 150.0, 15.0, 0.6, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(43.6, 150.0, 15.0, 0.6, f, HallHeight, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	solidAdd(36.4, 150.0, 7.2, 0.6, f + 4.6, HallHeight - 4.6, 0.4, 0.09, 0.07, MaterialFacade, KindBox)
+	// the podium with a step, clad in hall.cx
+	solidAdd(35.0, 118.0, 10.0, 5.6, f, PodiumTop, 0.5, 0.08, 0.06, MaterialPlain, KindBox)
+	solidAdd(36.5, 123.6, 7.0, 1.0, f, PodiumTop * 0.5, 0.45, 0.07, 0.05, MaterialPlain, KindBox)
+	lightAdd(40.0, f + 8.0, 122.0, 18.0, 1.0, 0.22, 0.14, 1.5)
+	// a white light on the figure from the front
+	lightAdd(40.0, f + 5.5, 127.0, 11.0, 1.0, 0.92, 0.8, 1.6)
+	lightAdd(28.0, f + 7.0, 140.0, 14.0, 1.0, 0.3, 0.2, 1.0)
+	lightAdd(52.0, f + 7.0, 140.0, 14.0, 1.0, 0.3, 0.2, 1.0)
+	// the torch lines, the statue from below and the dome
+	lightAdd(35.0, f + 4.0, 136.0, 12.0, 1.0, 0.45, 0.12, 1.3)
+	lightAdd(45.0, f + 4.0, 136.0, 12.0, 1.0, 0.45, 0.12, 1.3)
+	lightAdd(40.0, f + 7.0, 117.0, 16.0, 1.0, 0.6, 0.3, 1.8)
+	lightAdd(40.0, f + 14.0, 124.0, 20.0, 1.0, 0.72, 0.45, 2.4)
+	lightAdd(30.0, f + 12.0, 134.0, 16.0, 1.0, 0.8, 0.6, 1.0)
+	lightAdd(50.0, f + 12.0, 134.0, 16.0, 1.0, 0.8, 0.6, 1.0)
+	lightAdd(40.0, f + 24.0, 136.0, 24.0, 1.0, 0.1, 0.06, 1.4)
+}
+
+// v6KindDraw draws the v6 props of the world mesh.
+func v6KindDraw(kind i32, w f32, h f32, d f32, alongX bool, r f32, g f32, b f32) {
+	if kind == KindLattice {
+		// four corner posts and cross braces of one tier of the derrick
+		var hx f32 = w * 0.5 - 0.15
+		var hz f32 = d * 0.5 - 0.15
+		partDraw(0.0 - hx, 0.0, 0.0 - hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, MaterialMetal)
+		partDraw(hx, 0.0, 0.0 - hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, MaterialMetal)
+		partDraw(0.0 - hx, 0.0, hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, MaterialMetal)
+		partDraw(hx, 0.0, hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, MaterialMetal)
+		var slant f32 = angleOfVector(w, h)
+		var span f32 = f32.sqrt(h * h + w * w)
+		partDraw(0.0, h * 0.5, 0.0 - hz, 0.0, 0.0, slant, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, MaterialMetal)
+		partDraw(0.0, h * 0.5, hz, 0.0, 0.0, 0.0 - slant, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, MaterialMetal)
+		partDraw(0.0 - hx, h * 0.5, 0.0, slant, 0.0, 0.0, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, MaterialMetal)
+		partDraw(hx, h * 0.5, 0.0, 0.0 - slant, 0.0, 0.0, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, MaterialMetal)
+		partDraw(0.0, h - 0.1, 0.0, 0.0, 0.0, 0.0, w, 0.2, d, 0.0, r * 0.7, g * 0.7, b * 0.7, MaterialMetal)
+	} else if kind == KindBanner {
+		// a red banner with the gold hammer and sickle, facing +z (0063)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, MaterialCanvas)
+		emblemPlace(0.0, h * 0.62, d * 0.5, 0.0, 0.0, w * 0.38)
+		emblemDisc(1.1, 0.0, 0.04, 0.035, 0.035, MaterialPlain)
+		hammerSickleDraw(1.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
+	} else if kind == KindBuoy {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h * 0.7, d, 0.5, r, g, b, MaterialPlain)
+		partDraw(0.0, h * 0.7, 0.0, 0.0, 0.0, 0.0, w * 0.3, h * 0.3, d * 0.3, 0.5, 0.2, 0.2, 0.2, MaterialMetal)
+		partDraw(0.0, h, 0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.2, 0.0, 1.0, 0.15, 0.1, MaterialGlow)
+	} else if kind == KindRock {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.3, 0.0, w, h, d, 0.5, r, g, b, MaterialPlain)
+		partDraw(w * 0.15, h * 0.6, 0.0, 0.2, 0.9, 0.1, w * 0.7, h * 0.6, d * 0.7, 0.5, r * 1.1, g * 1.1, b * 1.1, MaterialPlain)
+	}
+}
+
+// ---------------------------------------------------------------- models
+
+func v6Bake() {
+	modelBegin(ModelBoat)
+	boatParts()
+	modelEnd(ModelBoat)
+	modelBegin(ModelLenin)
+	leninParts()
+	modelEnd(ModelLenin)
+}
+
+// boatParts: a 1950s wooden runabout, varnished hull and deck, a white
+// stripe, a raked windshield, two bench seats and an outboard motor.
+func boatParts() {
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.2, 0.8, 5.4, 0.5, 0.45, 0.22, 0.1, MaterialWood)
+	partDraw(0.0, 0.0, 2.7, 0.0, Pi * 0.25, 0.0, 1.56, 0.8, 1.56, 0.5, 0.45, 0.22, 0.1, MaterialWood)
+	partDraw(0.0, 0.55, 0.0, 0.0, 0.0, 0.0, 2.24, 0.1, 5.44, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+	partDraw(0.0, 0.8, 1.4, 0.0, 0.0, 0.0, 2.1, 0.06, 2.4, 0.5, 0.55, 0.3, 0.14, MaterialWood)
+	partDraw(0.0, 0.86, 0.25, -0.35, 0.0, 0.0, 1.9, 0.55, 0.05, 0.0, 0.55, 0.65, 0.7, MaterialMetal)
+	partDraw(0.0, 0.6, -0.6, 0.0, 0.0, 0.0, 1.8, 0.35, 0.6, 0.5, 0.7, 0.14, 0.12, MaterialPlain)
+	partDraw(0.0, 0.6, -1.8, 0.0, 0.0, 0.0, 1.8, 0.35, 0.6, 0.5, 0.7, 0.14, 0.12, MaterialPlain)
+	partDraw(0.0, 0.3, -2.9, 0.0, 0.0, 0.0, 0.45, 1.0, 0.5, 0.5, 0.2, 0.2, 0.22, MaterialMetal)
+	partDraw(0.0, 0.5, 0.6, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.5, 0.3, 0.3, 0.3, MaterialMetal)
+	partDraw(0.0, 1.0, 0.6, 0.0, 0.0, 0.0, 0.4, 0.06, 0.08, 0.0, 0.15, 0.15, 0.15, MaterialMetal)
+}
+
+// leninParts: the Lenin figure, a PLACEHOLDER look (task 0012). A big
+// cartoon figure in a long grey coat with a red armband, a plain cap and
+// one arm thrown forward, as a loud cartoon leader (6670). Synth decides
+// the real look.
+func leninParts() {
+	var s f32 = 1.8
+	partDraw(-0.14 * s, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2 * s, 0.9 * s, 0.24 * s, 0.5, 0.12, 0.11, 0.12, MaterialPoster)
+	partDraw(0.14 * s, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2 * s, 0.9 * s, 0.24 * s, 0.5, 0.12, 0.11, 0.12, MaterialPoster)
+	partDraw(0.0, 0.35 * s, 0.0, 0.0, 0.0, 0.0, 0.66 * s, 1.3 * s, 0.42 * s, 0.5, 0.32, 0.32, 0.34, MaterialPoster)
+	partDraw(0.0, 1.2 * s, 0.22 * s, 0.0, 0.0, 0.0, 0.08 * s, 0.4 * s, 0.02 * s, 0.5, 0.55, 0.08, 0.06, MaterialPoster)
+	partDraw(0.31 * s, 1.35 * s, 0.0, 0.0, 0.0, 0.0, 0.16 * s, 0.14 * s, 0.2 * s, 0.5, 0.9, 0.1, 0.08, MaterialPoster)
+	partDraw(0.0, 1.65 * s, 0.0, 0.0, 0.0, 0.0, 0.34 * s, 0.36 * s, 0.32 * s, 0.5, 0.92, 0.76, 0.62, MaterialPoster)
+	partDraw(0.0, 2.01 * s, 0.02 * s, 0.0, 0.0, 0.0, 0.38 * s, 0.1 * s, 0.4 * s, 0.5, 0.24, 0.24, 0.26, MaterialPoster)
+	partDraw(0.0, 1.98 * s, 0.22 * s, 0.0, 0.0, 0.0, 0.3 * s, 0.04 * s, 0.14 * s, 0.5, 0.18, 0.18, 0.2, MaterialPoster)
+	partDraw(-0.08 * s, 1.84 * s, 0.165 * s, 0.0, 0.0, 0.0, 0.06 * s, 0.04 * s, 0.01, 0.5, 0.1, 0.08, 0.08, MaterialPlain)
+	partDraw(0.08 * s, 1.84 * s, 0.165 * s, 0.0, 0.0, 0.0, 0.06 * s, 0.04 * s, 0.01, 0.5, 0.1, 0.08, 0.08, MaterialPlain)
+	partDraw(-0.42 * s, 1.55 * s, 0.0, -2.3, 0.15, 0.0, 0.15 * s, 0.7 * s, 0.15 * s, -0.5, 0.32, 0.32, 0.34, MaterialPoster)
+	partDraw(0.42 * s, 1.55 * s, 0.0, -0.3, 0.0, 0.5, 0.15 * s, 0.6 * s, 0.15 * s, -0.5, 0.32, 0.32, 0.34, MaterialPoster)
+}
+
+// ---------------------------------------------------------------- playing
+
+func coastUpdate(dt f32) {
+	global story, player, invasion, leninLines
+	boatUpdate(dt)
+	if story.inBase && !player.under {
+		// the player died below and woke on the roof
+		story.inBase = false
+	}
+	if story.ended {
+		return
+	}
+	// the placeholder trigger that sends the player to the coast (0046):
+	// six invaders down, or ninety seconds of the invasion on the street
+	if invasion.on && !player.under {
+		story.surfaceTime = story.surfaceTime + dt
+	}
+	if invasion.on && !story.called && !player.under && (invasion.kills >= 6 || story.surfaceTime >= 90.0) {
+		story.called = true
+		printf("@sfx radio\n")
+		storySay(0)
+		printf("@ev story call %d %d\n", invasion.kills, f32.i32(story.surfaceTime))
+		goalSet(0)
+	}
+	if !story.marina && !player.under && player.z > 100.0 && player.x > 0.0 && player.x < 30.0 {
+		story.marina = true
+		printf("@ev story marina\n")
+		storySay(1)
+		if story.called {
+			goalSet(1)
+		}
+	}
+	if !story.rig && !player.under && player.y > RigDeck - 1.0 && player.x > RigX0 && player.x < RigX1 && player.z > RigZ0 && player.z < RigZ1 {
+		story.rig = true
+		printf("@ev story rig\n")
+		storySay(2)
+		goalSet(2)
+	}
+	if story.inBase && player.under {
+		if player.z < 150.0 && !story.commandRoom {
+			story.commandRoom = true
+			printf("@ev story command room\n")
+			storySay(5)
+			goalSet(3)
+			story.lineWait = 3.5
+		}
+		if story.commandRoom {
+			story.lineWait = story.lineWait - dt
+			if story.lineWait <= 0.0 {
+				story.lineWait = 7.0
+				var n i32 = story.lineNext % 3
+				var line str = leninLines[n]
+				printf("@say Lenin figure: \"%s\"\n", line)
+				printf("@sfx invader\n")
+				printf("@ev lenin line %d\n", n)
+				story.lineNext = story.lineNext + 1
+			}
+		}
+	}
+	// the player came down in the bay, from the glider: back on the shore
+	story.waterWait = story.waterWait - dt
+	if !player.under && player.state == StateWalk && player.grounded && player.z > ShoreZ && story.waterWait <= 0.0 && seaBlocked(player.x, player.z, player.y) {
+		story.waterWait = 1.0
+		playerPlace(19.0, 0.0, 112.0, Pi, 0.0)
+		player.vy = 0.0
+		printf("@say You haul yourself out of the cold water.\n")
+		printf("@ev water out\n")
+	}
+}
+
+func storySay(k i32) {
+	global storyLines
+	var line str = storyLines[k]
+	printf("@say %s\n", line)
+}
+
+func goalSet(k i32) {
+	global story, goalLines
+	if story.goal == k {
+		return
+	}
+	story.goal = k
+	var line str = goalLines[k]
+	printf("@goal %s\n", line)
+	printf("@ev goal %d\n", k)
+}
+
+// ---------------------------------------------------------------- boat
+
+func boatSeat() {
+	global boat, player
+	player.x = boat.x - f32.sin(boat.yaw) * 1.2
+	player.z = boat.z - f32.cos(boat.yaw) * 1.2
+	player.y = WaterY + 0.15 + f32.sin(boat.bob) * 0.05
+	player.yaw = angleWrap(boat.yaw + boat.lookYaw)
+	player.grounded = true
+}
+
+func boatNearDock() i32 {
+	global boat
+	if lengthXZ(boat.x - BoatPierX, boat.z - BoatPierZ) < 5.0 {
+		return 1
+	}
+	if lengthXZ(boat.x - BoatRigX, boat.z - BoatRigZ) < 5.0 {
+		return 2
+	}
+	return 0
+}
+
+func boatMount() {
+	global boat, player
+	boat.mounted = true
+	boat.lookYaw = 0.0
+	boat.speed = 0.0
+	boat.dock = boatNearDock()
+	player.state = StateBoat
+	player.stateTime = 0.0
+	player.radioOut = false
+	player.swing = -1.0
+	player.pitch = -0.05
+	player.vx = 0.0
+	player.vz = 0.0
+	player.vy = 0.0
+	boatSeat()
+	printf("@sfx land\n")
+	printf("@ev boat mount\n")
+}
+
+// boatLeave ties up at the dock the boat is beside and puts the player
+// on it.
+func boatLeave() {
+	global boat, player
+	var dock i32 = boatNearDock()
+	if dock == 0 || f32.abs(boat.speed) > 3.0 {
+		return
+	}
+	boat.mounted = false
+	boat.speed = 0.0
+	printf("@engine 0\n")
+	boat.engineSent = 0.0
+	player.state = StateWalk
+	if dock == 1 {
+		boat.x = BoatPierX
+		boat.z = BoatPierZ
+		boat.yaw = 0.0
+		playerPlace(PierDockX, PierTop, PierDockZ, 0.0 - Pi * 0.5, 0.0)
+	} else {
+		boat.x = BoatRigX
+		boat.z = BoatRigZ
+		boat.yaw = Pi * 0.5
+		playerPlace(RigDockX, DockTop, RigDockZ, 0.0, 0.0)
+	}
+	player.vx = 0.0
+	player.vz = 0.0
+	player.vy = 0.0
+	printf("@ev boat leave %d\n", dock)
+}
+
+func boatBlocked(x f32, z f32) bool {
+	if z < ShoreZ + 2.0 || x < MapMinX + 3.0 || x > MapMaxX - 3.0 || z > MapMaxZ - 3.0 {
+		return true
+	}
+	return solidAt(x, z, 1.0, WaterY - 0.3, WaterY + 1.0) >= 0
+}
+
+func boatUpdate(dt f32) {
+	global boat, input, player
+	boat.bob = boat.bob + dt * 2.2
+	boat.bumpWait = boat.bumpWait - dt
+	if !boat.mounted {
+		return
+	}
+	if player.state != StateBoat {
+		boat.mounted = false
+		printf("@engine 0\n")
+		boat.engineSent = 0.0
+		return
+	}
+	boat.lookYaw = clampF(boat.lookYaw - input.lookX * 0.0024, -1.9, 1.9)
+	player.pitch = clampF(player.pitch - input.lookY * 0.0024, -0.9, 0.9)
+	ahead := keyAxis(KeyForward, KeyBack)
+	if ahead > 0.0 {
+		boat.speed = f32.min(14.0, boat.speed + 4.5 * dt)
+	} else if ahead < 0.0 {
+		boat.speed = f32.max(-3.0, boat.speed - 6.0 * dt)
+	} else {
+		boat.speed = boat.speed * clampF(1.0 - dt * 0.9, 0.0, 1.0)
+		if f32.abs(boat.speed) < 0.05 {
+			boat.speed = 0.0
+		}
+	}
+	steer := keyAxis(KeyRight, KeyLeft)
+	var yaw f32 = angleWrap(boat.yaw - steer * (0.5 + f32.abs(boat.speed) * 0.08) * dt)
+	var nx f32 = boat.x + f32.sin(yaw) * boat.speed * dt
+	var nz f32 = boat.z + f32.cos(yaw) * boat.speed * dt
+	var bowX f32 = nx + f32.sin(yaw) * 2.4
+	var bowZ f32 = nz + f32.cos(yaw) * 2.4
+	if boat.speed < 0.0 {
+		bowX = nx - f32.sin(yaw) * 2.4
+		bowZ = nz - f32.cos(yaw) * 2.4
+	}
+	if boatBlocked(bowX, bowZ) {
+		if f32.abs(boat.speed) > 2.0 && boat.bumpWait <= 0.0 {
+			boat.bumpWait = 0.5
+			printf("@sfx hit\n")
+			printf("@ev boat bump %d\n", f32.i32(f32.abs(boat.speed)))
+		}
+		boat.speed = 0.0 - boat.speed * 0.2
+	} else {
+		boat.x = nx
+		boat.z = nz
+		boat.yaw = yaw
+	}
+	boatSeat()
+	var dock i32 = boatNearDock()
+	if dock != boat.dock {
+		boat.dock = dock
+		printf("@ev boat dock %d\n", dock)
+	}
+	boat.engineWait = boat.engineWait - dt
+	if boat.engineWait <= 0.0 {
+		boat.engineWait = 0.2
+		level := 0.25 + f32.abs(boat.speed) / 14.0 * 0.6
+		if level != boat.engineSent {
+			boat.engineSent = level
+			printf("@engine %f\n", level)
+		}
+	}
+}
+
+// ---------------------------------------------------------------- E
+
+func coastInteract(pressed bool) bool {
+	global player, boat, story
+	if player.state == StateBoat {
+		if boatNearDock() > 0 {
+			promptShow(PromptBoatDock)
+			if pressed {
+				boatLeave()
+			}
+		} else {
+			promptShow(PromptBoatDrive)
+		}
+		return true
+	}
+	if !player.under && !boat.mounted && player.y > -0.5 && player.y < 1.0 && lengthXZ(player.x - boat.x, player.z - boat.z) < 4.2 {
+		promptShow(PromptBoat)
+		if pressed {
+			boatMount()
+		}
+		return true
+	}
+	if !player.under && nearPoint(RigLiftX, DockTop, 186.6, 2.6) {
+		promptShow(PromptRigLiftUp)
+		if pressed {
+			playerPlace(RigLiftX, RigDeck, RigLiftZ + 1.4, 0.0, 0.0)
+			printf("@sfx rumble\n")
+			printf("@ev rig lift up\n")
+		}
+		return true
+	}
+	if !player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 1.2) {
+		promptShow(PromptRigLiftDown)
+		if pressed {
+			playerPlace(RigLiftX, DockTop, 185.6, Pi, 0.0)
+			printf("@sfx rumble\n")
+			printf("@ev rig lift down\n")
+		}
+		return true
+	}
+	if !player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
+		promptShow(PromptDrillLog)
+		if pressed && !story.logRead {
+			story.logRead = true
+			printf("@sfx pickup\n")
+			storySay(3)
+			printf("@ev clue drill log\n")
+		}
+		return true
+	}
+	if !player.under && nearPoint(ShaftLiftX, RigDeck, ShaftLiftZ, 2.0) {
+		promptShow(PromptShaftLift)
+		if pressed {
+			secretBaseEnter()
+		}
+		return true
+	}
+	if player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
+		promptShow(PromptBaseLiftUp)
+		if pressed {
+			undergroundSet(false)
+			story.inBase = false
+			playerPlace(ShaftLiftX, RigDeck, ShaftLiftZ - 2.8, Pi, 0.0)
+			printf("@sfx rumble\n")
+			printf("@ev base leave\n")
+		}
+		return true
+	}
+	if player.under && story.inBase && !story.ended && nearPoint(LeninX, SecretFloor, 126.0, 3.2) {
+		promptShow(PromptConfront)
+		if pressed {
+			storyEnd()
+		}
+		return true
+	}
+	return false
+}
+
+func secretBaseEnter() {
+	global story, player
+	undergroundSet(true)
+	story.inBase = true
+	playerPlace(40.0, SecretFloor, BaseLiftZ - 2.0, Pi, 0.0)
+	player.vy = 0.0
+	printf("@sfx rumble\n")
+	storySay(4)
+	printf("@ev base enter\n")
+	goalSet(3)
+	if !story.guards {
+		story.guards = true
+		trooperAddAt(31.0, SecretFloor, 142.0)
+		trooperAddAt(49.0, SecretFloor, 142.0)
+		trooperAddAt(30.0, SecretFloor, 127.0)
+		trooperAddAt(50.0, SecretFloor, 127.0)
+	}
+}
+
+// trooperAddAt puts an invading soldier at x y z, for the guards below.
+func trooperAddAt(x f32, y f32, z f32) {
+	global troopers, player
+	var k i32 = trooperSlot()
+	if k < 0 {
+		return
+	}
+	troopers[k] = Trooper{x: x, y: y, z: z, yaw: yawToward(player.x - x, player.z - z), hp: TrooperHealth, state: TrooperWalk, t: 0.0, shotWait: randomBetween(1.5, 3.0), lookWait: random01() * 0.5, loot: true}
+	printf("@ev invader guard %d\n", k)
+}
+
+// storyEnd is the PLACEHOLDER ending (tasks 0012 and 0046): the player
+// faces the Lenin figure and the game ends with a card that says how it
+// went. How the game really ends is Synth's call.
+func storyEnd() {
+	global story, player, invasion, game
+	story.ended = true
+	var found i32 = companionsFound()
+	printf("@ev ending %d %d %d\n", player.kills, invasion.kills, found)
+	printf("@ending %d %d %d %d\n", player.kills, invasion.kills, found, f32.i32(game.time))
+	goalSet(4)
+}
+
+func companionsFound() i32 {
+	global survivors, survivorCount
+	var n i32 = 0
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].found {
+			n++
+		}
+	}
+	return n
+}
+
+func coastPromptText(p i32) bool {
+	if p == PromptBoat {
+		printf("@prompt E  take the speed boat\n")
+	} else if p == PromptBoatDrive {
+		printf("@prompt W S  throttle   A D  steer   E at a dock  tie up\n")
+	} else if p == PromptBoatDock {
+		printf("@prompt E  tie up and get out\n")
+	} else if p == PromptRigLiftUp {
+		printf("@prompt E  ride the cargo lift up to the deck\n")
+	} else if p == PromptRigLiftDown {
+		printf("@prompt E  ride the cargo lift down to the dock\n")
+	} else if p == PromptDrillLog {
+		printf("@prompt E  read the drill log\n")
+	} else if p == PromptShaftLift {
+		printf("@prompt E  ride the lift down the drill shaft\n")
+	} else if p == PromptBaseLiftUp {
+		printf("@prompt E  ride the lift back up to the rig\n")
+	} else if p == PromptConfront {
+		printf("@prompt E  face the Lenin figure (placeholder ending)\n")
+	} else {
+		return false
+	}
+	return true
+}
+
+// ---------------------------------------------------------------- drawing
+
+func coastDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
+	global boat, player, story
+	if !player.under {
+		// the boat rides the swell
+		var bob f32 = f32.sin(boat.bob) * 0.05
+		if (boat.x - cameraX) * fx + (boat.z - cameraZ) * fz > -8.0 && lengthXZ(boat.x - cameraX, boat.z - cameraZ) < 120.0 {
+			modelDraw(ModelBoat, boat.x, WaterY - 0.15 + bob, boat.z, boat.yaw, f32.sin(boat.bob * 0.7) * 0.03 - boat.speed * 0.006, f32.sin(boat.bob) * 0.03, 0.0)
+		}
+		if cameraZ > 60.0 {
+			signBoardDraw(SignMarina, 10.0, 3.0, 103.9, Pi, 4.4, 1.1, 0.35, 0.85, 0.95, MaterialNeon)
+			signBoardDraw(SignCove, 171.5, 2.2, 103.9, Pi, 3.4, 1.0, 0.9, 0.85, 0.7, MaterialSign)
+			signBoardDraw(SignRig, 40.0, RigDeck + 7.5, RigZ0 - 0.1, Pi, 5.0, 1.3, 0.95, 0.75, 0.2, MaterialNeon)
+		}
+		return
+	}
+	if story.inBase && cameraZ < 160.0 {
+		modelDraw(ModelLenin, LeninX, SecretFloor + PodiumTop, LeninZ, 0.0, 0.0, 0.0, 0.0)
+		signBoardDraw(SignLeninPlaceholder, 40.0, SecretFloor + 9.0, 118.1, 0.0, 7.0, 1.3, 0.95, 0.92, 0.82, MaterialSign)
+		signBoardDraw(SignLeninNeedsSynth, 40.0, SecretFloor + 7.6, 118.1, 0.0, 7.0, 1.3, 0.95, 0.92, 0.82, MaterialSign)
+	}
+}
+
+// signBoardDraw draws a lettered board of w by h centered at x y z,
+// facing yaw.
+func signBoardDraw(sign i32, x f32, y f32, z f32, yaw f32, w f32, h f32, r f32, g f32, b f32, material f32) {
+	signSet(sign)
+	objectSet(x, y, z, yaw, 0.0, 0.0, false)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, 0.12, 0.0, r, g, b, material)
+}
+
+func coastSignsPrepare() {
+	signPack(SignMarina, "GULL POINT MARINA")
+	signPack(SignLeninPlaceholder, "PLACEHOLDER: LENIN FIGURE")
+	signPack(SignLeninNeedsSynth, "LOOK & LINES NEED SYNTH")
+	signPack(SignCove, "COVE: NEEDS SYNTH 0052")
+	signPack(SignRig, "MERROW BANK 7")
+}
+
+// ---------------------------------------------------------------- scenes
+
+const SceneBlastNear i32 = 76
+const SceneZeppelinBelow i32 = 77
+const SceneProtestScatter i32 = 78
+const SceneCoastView i32 = 79
+const SceneMarina i32 = 80
+const SceneBoatRide i32 = 81
+const SceneRigView i32 = 82
+const SceneDrillLog i32 = 83
+const SceneSecretBaseView i32 = 84
+const SceneLeninView i32 = 85
+const SceneEnding i32 = 86
+const ScenePlayThrough i32 = 87
+
+// hudSendV6 sends the boat, the dock it is at and the goal.
+func hudSendV6() {
+	global boat, story
+	printf("@hud boat %d dock %d bs %d goal %d base %d\n", boolNumber(boat.mounted), boatNearDock(), f32.i32(boat.speed), story.goal, boolNumber(story.inBase))
+}
+
+// guardsHold keeps the guards of the base from firing, for the scenes
+// that look at the base.
+func guardsHold() {
+	global troopers
+	var k i32
+	for k = 0; k < TrooperMax; k++ {
+		troopers[k].shotWait = 600.0
+	}
+}
+
+func sceneSetupV6(scene i32) {
+	global game, story, boat, marchers, zeppelins
+	if scene == SceneBlastNear {
+		// a shell lands three meters in front of the player (0044)
+		zombiesClear(130.0, -2.0, 30.0)
+		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.05)
+		invasionSceneStart()
+		game.trailWait = 1.0
+	}
+	if scene == SceneZeppelinBelow {
+		// a zeppelin passes right over the player (0045)
+		zombiesClear(130.0, -2.0, 40.0)
+		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 1.25)
+		invasionSceneStart()
+		zeppelinAt(0, 142.0, 24.0, -2.0, 0.0 - Pi * 0.5)
+		zeppelins[0].bombWait = 600.0
+	}
+	if scene == SceneProtestScatter {
+		// the outskirts march in front of the player when the invasion
+		// starts (0047)
+		var mx f32 = marchers[7].x
+		var mz f32 = marchers[7].z
+		zombiesClear(mx, mz, 30.0)
+		playerPlace(mx - 9.0, 0.0, mz, Pi * 0.5, 0.0)
+		game.trailWait = 1.5
+	}
+	if scene == SceneCoastView {
+		zombiesClear(10.0, 100.0, 40.0)
+		playerPlace(-6.0, 0.0, 109.0, yawToward(0.65, 1.0), 0.06)
+	}
+	if scene == SceneMarina {
+		zombiesClear(15.0, 110.0, 40.0)
+		playerPlace(PierDockX, PierTop, PierDockZ - 2.0, yawToward(1.0, 0.7), -0.1)
+	}
+	if scene == SceneBoatRide {
+		zombiesClear(15.0, 110.0, 40.0)
+		boatMount()
+		boat.yaw = yawToward(BoatRigX - boat.x, BoatRigZ - boat.z)
+		boatSeat()
+	}
+	if scene == SceneRigView {
+		playerPlace(34.5, RigDeck, 190.0, yawToward(0.55, 1.0), 0.18)
+	}
+	if scene == SceneDrillLog {
+		zombiesClear(40.0, 200.0, 20.0)
+		playerPlace(DrillLogX - 0.6, RigDeck, DrillLogZ - 1.2, 0.0, -0.3)
+		game.trailStep = 0
+	}
+	if scene == SceneSecretBaseView || scene == SceneLeninView || scene == SceneEnding {
+		invasionSceneStart()
+		secretBaseEnter()
+		guardsHold()
+	}
+	if scene == SceneSecretBaseView {
+		playerPlace(40.0, SecretFloor, 166.0, Pi, 0.04)
+	}
+	if scene == SceneLeninView {
+		playerPlace(40.0, SecretFloor, 139.0, Pi, 0.14)
+	}
+	if scene == SceneEnding {
+		playerPlace(40.0, SecretFloor, 127.4, Pi, 0.22)
+	}
+	if scene == ScenePlayThrough {
+		// the invasion in the city, ninety seconds on the street but four,
+		// so the placeholder call comes soon
+		zombiesClear(2.0, 10.0, 16.0)
+		playerPlace(2.5, 0.0, 6.0, yawToward(-0.3, 1.0), 0.2)
+		invasionSceneStart()
+		story.surfaceTime = 86.0
+		game.trailStep = 0
+		game.trailWait = 0.0
+	}
+}
+
+func sceneUpdateV6(scene i32) {
+	global game, player, story
+	if scene == SceneBlastNear && game.trailStep == 0 {
+		game.trailWait = game.trailWait - game.frameTime
+		if game.trailWait <= 0.0 {
+			game.trailStep = 1
+			invasionBlast(player.x + 3.0, 0.0, player.z, 6.0, 10.0)
+		}
+	}
+	if scene == SceneProtestScatter && game.trailStep == 0 {
+		game.trailWait = game.trailWait - game.frameTime
+		if game.trailWait <= 0.0 {
+			game.trailStep = 1
+			invasionSceneStart()
+		}
+	}
+	if scene == SceneDrillLog && game.trailStep == 0 && story.logRead {
+		game.trailStep = 1
+		playerPlace(ShaftLiftX + 0.8, RigDeck, ShaftLiftZ - 1.4, 0.0, 0.0)
+		printf("@ev trail v6 lift\n")
+	}
+	if scene == ScenePlayThrough {
+		playThroughUpdate()
+	}
+}
+
+// playThroughUpdate walks the play-through scene from the invasion to
+// the ending. Like the clue trail scene, it moves the player from place
+// to place; the test presses the keys, drives the boat and rides the
+// lifts.
+func playThroughUpdate() {
+	global game, player, story, boat
+	var step i32 = game.trailStep
+	var next i32 = step
+	game.trailWait = game.trailWait + game.frameTime
+	player.hp = f32.max(player.hp, 60.0)
+	if step == 0 && story.called && game.trailWait > 1.5 {
+		playerPlace(19.0, 0.0, 104.0, 0.0, 0.0)
+		next = 1
+	} else if step == 1 && game.trailWait > 1.0 {
+		zombiesClear(15.0, 110.0, 40.0)
+		playerPlace(PierDockX, PierTop, PierDockZ - 2.0, yawToward(1.0, 0.7), 0.0)
+		next = 2
+	} else if step == 2 && boat.mounted {
+		boat.yaw = yawToward(BoatRigX - boat.x, BoatRigZ - boat.z)
+		next = 3
+	} else if step == 3 && !boat.mounted && player.z > 183.0 && player.y < 2.0 {
+		zombiesClear(40.0, 200.0, 20.0)
+		next = 4
+	} else if step == 4 && player.y > RigDeck - 1.0 && game.trailWait > 0.8 {
+		playerPlace(DrillLogX - 0.6, RigDeck, DrillLogZ - 1.2, 0.0, -0.3)
+		next = 5
+	} else if step == 5 && story.logRead && game.trailWait > 0.8 {
+		playerPlace(ShaftLiftX + 0.8, RigDeck, ShaftLiftZ - 1.4, 0.0, 0.0)
+		next = 6
+	} else if step == 6 && story.inBase && game.trailWait > 1.0 {
+		guardsHold()
+		playerPlace(40.0, SecretFloor, 127.4, Pi, 0.2)
+		next = 7
+	} else if step == 7 && story.ended {
+		printf("@ev trail v6 done\n")
+		next = 8
+	}
+	if next != step {
+		game.trailStep = next
+		game.trailWait = 0.0
+		printf("@ev trail v6 %d\n", next)
+	}
+}

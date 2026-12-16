@@ -1,0 +1,948 @@
+package main
+
+// Survivors from Synth's design.
+//
+// The panicky type: she runs, stops, screams and swings her frying pan in
+// bursts, and follows the player once found.
+//
+// The berserker girl boss type comes from 1950s propaganda posters and the
+// media of the time, and is drawn in that poster style. Her hair is red or
+// blue. She shouts "You won't oppress me!", charges any zombie in her view
+// and does the opposite of what she is told: told to follow she stays,
+// told to stay she follows.
+const SurvivorPanicky i32 = 0
+const SurvivorGirlBoss i32 = 1
+const HairRed i32 = 0
+const HairBlue i32 = 1
+
+// Frying pan tiers for companions: plain, blades and spikes, chainsaw.
+const PanTierPlain i32 = 1
+const PanTierBladed i32 = 2
+const PanTierChainsaw i32 = 3
+
+const OrderFollow i32 = 0
+const OrderStay i32 = 1
+
+const BurstRun i32 = 0
+const BurstStop i32 = 1
+const BurstScream i32 = 2
+const BurstAttack i32 = 3
+
+const SurvivorMax i32 = 3
+
+// Where the panicky survivor waits: the low roof of the garage by the gas
+// station.
+const SurvivorStartX f32 = 41.0
+const SurvivorStartY f32 = 5.0
+const SurvivorStartZ f32 = 22.0
+// The girl bosses: the red haired one in the park of the city, the blue
+// haired one at the diner in the outskirts.
+const GirlBossRedX f32 = 42.0
+const GirlBossRedZ f32 = -17.0
+const GirlBossBlueX f32 = 122.0
+const GirlBossBlueZ f32 = 8.0
+
+type Survivor struct {
+	x f32
+	y f32
+	z f32
+	yaw f32
+	vy f32
+	hp f32
+	hpMax f32
+	found bool
+	kind i32
+	hair i32
+	panTier i32
+	burst i32
+	burstTime f32
+	walk f32
+	panSwing f32
+	panHit bool
+	sayWait f32
+	line i32
+	target i32
+	leftBehind bool
+	moving bool
+	order i32
+	homeX f32
+	homeZ f32
+	cryWait f32
+	scanWait f32
+	hurtWait f32
+	shout f32
+	climb bool
+	ladder i32
+	waitTold bool
+	riding bool
+	row i32
+}
+
+var survivors [3]Survivor
+var survivorCount i32
+
+func survivorsReset() {
+	global survivors, survivorCount
+	survivorCount = SurvivorMax
+	survivors[0] = Survivor{x: SurvivorStartX, y: SurvivorStartY, z: SurvivorStartZ, yaw: 0.0 - Pi * 0.5, hp: 60.0, hpMax: 60.0, kind: SurvivorPanicky, panTier: PanTierPlain, panSwing: -1.0, target: -1, sayWait: 4.0, homeX: SurvivorStartX, homeZ: SurvivorStartZ}
+	survivors[1] = Survivor{x: GirlBossRedX, y: 0.0, z: GirlBossRedZ, yaw: Pi, hp: 160.0, hpMax: 160.0, kind: SurvivorGirlBoss, hair: HairRed, panTier: PanTierPlain, panSwing: -1.0, target: -1, order: OrderStay, homeX: GirlBossRedX, homeZ: GirlBossRedZ}
+	survivors[2] = Survivor{x: GirlBossBlueX, y: 0.0, z: GirlBossBlueZ, yaw: 0.0, hp: 160.0, hpMax: 160.0, kind: SurvivorGirlBoss, hair: HairBlue, panTier: PanTierPlain, panSwing: -1.0, target: -1, order: OrderStay, homeX: GirlBossBlueX, homeZ: GirlBossBlueZ}
+}
+
+func survivorSay(i i32, text str) {
+	global survivors
+	printf("@say \"%s\"\n", text)
+	survivors[i].sayWait = 3.5
+}
+
+// survivorTargetable reports whether zombies go for survivor i: once found,
+// and the girl boss always, as she goes for them.
+func survivorTargetable(i i32) bool {
+	global survivors
+	if survivorDormant(i) {
+		return false
+	}
+	if survivors[i].hp <= 0.0 || survivors[i].riding {
+		return false
+	}
+	return survivors[i].found || survivors[i].kind == SurvivorGirlBoss
+}
+
+func survivorScream(i i32) {
+	global survivors
+	survivors[i].line = (survivors[i].line + 1) % 5
+	var line i32 = survivors[i].line
+	if line == 0 {
+		survivorSay(i, "Eeeeek!")
+	} else if line == 1 {
+		survivorSay(i, "Goodness gracious, they're everywhere!")
+	} else if line == 2 {
+		survivorSay(i, "Oh my stars, oh my stars!")
+	} else if line == 3 {
+		survivorSay(i, "I set my hair this morning and now THIS!")
+	} else {
+		survivorSay(i, "Don't just stand there, do something!")
+	}
+	printf("@sfx scream\n")
+	var x f32 = survivors[i].x
+	var z f32 = survivors[i].z
+	zombiesAlert(x, z, 14.0)
+}
+
+func survivorHurt(i i32, amount f32) {
+	global survivors
+	if survivors[i].hp <= 0.0 {
+		return
+	}
+	survivors[i].hp = survivors[i].hp - amount
+	survivors[i].hurtWait = 3.0
+	// before she is found she holds on, so there is someone to rescue
+	if !survivors[i].found && survivors[i].hp < 25.0 {
+		survivors[i].hp = 25.0
+	}
+	if survivors[i].hp <= 0.0 {
+		survivors[i].hp = 0.0
+		printf("@say A survivor is down.\n")
+		printf("@ev survivordown %d\n", i)
+		return
+	}
+	if survivors[i].kind == SurvivorPanicky && survivors[i].sayWait <= 0.0 {
+		survivorSay(i, "Ow! Help me!")
+	}
+}
+
+// survivorNearestZombie is the closest zombie survivor i could fight, and
+// how far it is.
+func survivorNearestZombie(i i32) (i32, f32) {
+	global survivors, zombies, zombieCount
+	best := -1
+	bestDistance := 1000.0
+	var sx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 1.5 {
+			d := lengthXZ(zombies[k].x - sx, zombies[k].z - sz)
+			if d < bestDistance {
+				best = k
+				bestDistance = d
+			}
+		}
+	}
+	return best, bestDistance
+}
+
+// survivorsOrder gives an order to every found survivor in earshot. The
+// panicky type does as told, the girl boss the opposite.
+func survivorsOrder(order i32) {
+	global survivors, survivorCount, player
+	var girlBossHeard bool = false
+	var anyHeard bool = false
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - player.x, survivors[k].z - player.z) < 40.0 {
+			var effective i32 = order
+			if survivors[k].kind == SurvivorGirlBoss {
+				effective = 1 - order
+				girlBossHeard = true
+			}
+			anyHeard = true
+			survivors[k].order = effective
+			if effective == OrderStay {
+				survivors[k].homeX = survivors[k].x
+				survivors[k].homeZ = survivors[k].z
+			}
+			printf("@ev order %d %d\n", k, effective)
+		}
+	}
+	var said str = "\"Follow me!\""
+	if order == OrderStay {
+		said = "\"Stay here!\""
+	}
+	if !anyHeard {
+		printf("@say %s  (Nobody is with you to hear it.)\n", said)
+	} else if girlBossHeard && order == OrderFollow {
+		printf("@say %s  (The girl boss plants her feet and stays.)\n", said)
+	} else if girlBossHeard {
+		printf("@say %s  (The girl boss comes right after you.)\n", said)
+	} else if order == OrderFollow {
+		printf("@say %s  (She follows you.)\n", said)
+	} else {
+		printf("@say %s  (She stays put.)\n", said)
+	}
+}
+
+func survivorsUpdate(dt f32) {
+	global survivors, survivorCount
+	if keyPressed(KeyFollow) {
+		survivorsOrder(OrderFollow)
+	}
+	if keyPressed(KeyStay) {
+		survivorsOrder(OrderStay)
+	}
+	companionsRide()
+	var i i32
+	for i = 0; i < survivorCount; i++ {
+		survivors[i].sayWait = survivors[i].sayWait - dt
+		if survivors[i].riding {
+			survivors[i].moving = false
+		} else if survivors[i].climb {
+			survivorLadderClimb(i, dt)
+		} else if survivors[i].hp > 0.0 && !survivorDormant(i) {
+			if survivors[i].kind == SurvivorGirlBoss {
+				girlBossUpdate(i, dt)
+			} else {
+				panickyUpdate(i, dt)
+			}
+			survivorPanUpdate(i, dt)
+			survivorFall(i, dt)
+		}
+	}
+}
+
+// survivorFound checks whether the player has reached survivor i.
+func survivorFound(i i32) bool {
+	global survivors, player
+	if survivors[i].found {
+		return true
+	}
+	var dy f32 = player.y - survivors[i].y
+	if lengthXZ(player.x - survivors[i].x, player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && player.state != StateDead {
+		survivors[i].found = true
+		survivors[i].order = OrderFollow
+		printf("@sfx pickup\n")
+		printf("@ev found %d\n", i)
+		if survivors[i].kind == SurvivorPanicky {
+			survivors[i].burst = BurstRun
+			survivors[i].burstTime = 2.0
+			survivorSay(i, "Oh, thank heavens! I'll stay right behind you, I promise!")
+		} else {
+			printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
+		}
+		return true
+	}
+	return false
+}
+
+// survivorFollowPoint is where a following survivor heads: two meters
+// behind the player, to the side by her number.
+func survivorFollowPoint(i i32) (f32, f32) {
+	global player
+	fx := forwardX()
+	fz := forwardZ()
+	side := i32.f32(i - 1) * 1.3
+	return player.x - fx * 2.0 - fz * side, player.z - fz * 2.0 + fx * side
+}
+
+func panickyUpdate(i i32, dt f32) {
+	global survivors, player
+	survivors[i].moving = false
+	var sx f32 = survivors[i].x
+	var sz f32 = survivors[i].z
+	pd := lengthXZ(player.x - sx, player.z - sz)
+	if !survivors[i].found {
+		if survivorFound(i) {
+			return
+		}
+		nearest, nd := survivorNearestZombie(i)
+		if nearest >= 0 && survivors[i].sayWait <= 0.0 && pd < 30.0 && nd < 12.0 {
+			survivorScream(i)
+			survivors[i].sayWait = randomBetween(4.0, 7.0)
+		}
+		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(player.x - sx, player.z - sz), dt * 1.5)
+		survivors[i].walk = survivors[i].walk + dt * 6.0
+		return
+	}
+	var following bool = survivors[i].order == OrderFollow
+	if following && (pd > 45.0 || player.state == StateGlide) {
+		if !survivors[i].leftBehind {
+			survivors[i].leftBehind = true
+			survivorSay(i, "Don't you leave me here!")
+		}
+		survivors[i].burst = BurstStop
+		return
+	}
+	survivors[i].leftBehind = false
+	survivors[i].burstTime = survivors[i].burstTime - dt
+	nearest, nd := survivorNearestZombie(i)
+	if survivors[i].burstTime <= 0.0 {
+		r := random01()
+		var next i32 = BurstRun
+		if nd < 9.0 {
+			if r < 0.38 {
+				next = BurstAttack
+			} else if r < 0.62 {
+				next = BurstScream
+			} else if r < 0.82 {
+				next = BurstStop
+			}
+		} else if r >= 0.82 {
+			next = BurstStop
+		}
+		survivors[i].burst = next
+		survivors[i].burstTime = randomBetween(1.0, 2.6)
+		if next == BurstScream {
+			if survivors[i].sayWait <= 0.0 {
+				survivorScream(i)
+			} else {
+				survivors[i].burst = BurstStop
+			}
+		}
+		if next == BurstAttack {
+			survivors[i].target = nearest
+		}
+	}
+	tx, tz := survivorFollowPoint(i)
+	if !following {
+		tx = survivors[i].homeX
+		tz = survivors[i].homeZ
+	}
+	if lengthXZ(tx - sx, tz - sz) > 14.0 && survivors[i].burst != BurstAttack {
+		survivors[i].burst = BurstRun
+	}
+	if survivors[i].burst == BurstRun {
+		if lengthXZ(tx - sx, tz - sz) > 1.2 || player.y > survivors[i].y + 1.5 {
+			survivorStep(i, tx, player.y, tz, 5.2, dt)
+		} else if following {
+			survivors[i].yaw = turnToward(survivors[i].yaw, player.yaw, dt * 3.0)
+		}
+	} else if survivors[i].burst == BurstAttack {
+		survivorCharge(i, 4.6, dt)
+	}
+}
+
+// survivorCharge runs survivor i at her target and swings when close.
+func survivorCharge(i i32, speed f32, dt f32) {
+	global survivors, zombies
+	var t i32 = survivors[i].target
+	if t < 0 || !zombieHittable(t) {
+		survivors[i].target = -1
+		survivors[i].burst = BurstStop
+		return
+	}
+	var zx f32 = zombies[t].x
+	var zy f32 = zombies[t].y
+	var zz f32 = zombies[t].z
+	var sx f32 = survivors[i].x
+	var sz f32 = survivors[i].z
+	zd := lengthXZ(zx - sx, zz - sz)
+	if zd > 1.25 {
+		survivorStep(i, zx, zy, zz, speed, dt)
+	} else {
+		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(zx - sx, zz - sz), dt * 8.0)
+		if survivors[i].panSwing < 0.0 {
+			survivors[i].panSwing = 0.0
+			survivors[i].panHit = false
+		}
+	}
+}
+
+// panDamage is the damage of a pan hit by tier.
+func panDamage(tier i32) f32 {
+	if tier >= PanTierChainsaw {
+		return 70.0
+	}
+	if tier == PanTierBladed {
+		return 40.0
+	}
+	return 22.0
+}
+
+func survivorPanUpdate(i i32, dt f32) {
+	global survivors, zombies
+	if survivors[i].panSwing < 0.0 {
+		return
+	}
+	survivors[i].panSwing = survivors[i].panSwing + dt
+	var t i32 = survivors[i].target
+	if !survivors[i].panHit && survivors[i].panSwing > 0.22 && t >= 0 && zombieHittable(t) {
+		survivors[i].panHit = true
+		var sx f32 = survivors[i].x
+		var sz f32 = survivors[i].z
+		var yaw f32 = survivors[i].yaw
+		var zx f32 = zombies[t].x
+		var zy f32 = zombies[t].y
+		var zz f32 = zombies[t].z
+		if lengthXZ(zx - sx, zz - sz) < 1.8 {
+			var tier i32 = survivors[i].panTier
+			if tier >= PanTierChainsaw {
+				printf("@sfx chainsaw\n")
+				bloodBurst(zx, zy + 1.3, zz, 24, 3.2)
+				if random01() < 0.5 {
+					zombies[t].armLeft = false
+				} else {
+					zombies[t].armRight = false
+				}
+			} else if tier == PanTierBladed {
+				printf("@sfx pan2\n")
+				bloodBurst(zx, zy + 1.3, zz, 12, 2.2)
+			} else {
+				printf("@sfx pan\n")
+			}
+			printf("@ev panhit %d %d\n", i, tier)
+			zombieDamage(t, panDamage(tier), f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0, false)
+		}
+	}
+	if survivors[i].panSwing > 0.55 {
+		survivors[i].panSwing = -1.0
+	}
+}
+
+// girlBossSpot is the nearest zombie in her view: ahead of her within 24
+// meters with nothing in the way, or any within 5 meters. -1 for none.
+func girlBossSpot(i i32) i32 {
+	global survivors, zombies, zombieCount
+	var sx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	var yaw f32 = survivors[i].yaw
+	ax := f32.sin(yaw)
+	az := f32.cos(yaw)
+	best := -1
+	bestDistance := 24.0
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 3.0 {
+			var dx f32 = zombies[k].x - sx
+			var dz f32 = zombies[k].z - sz
+			d := lengthXZ(dx, dz)
+			// v5: past arm's length only a zombie the player sees too (6620, task 0026)
+			if d < bestDistance && (d < 5.0 || (dx * ax + dz * az > d * 0.35 && playerSees(zombies[k].x, zombies[k].z))) {
+				if lineClear(sx, sy + 1.4, sz, zombies[k].x, zombies[k].z) {
+					best = k
+					bestDistance = d
+				}
+			}
+		}
+	}
+	return best
+}
+
+func girlBossUpdate(i i32, dt f32) {
+	global survivors, player
+	survivors[i].moving = false
+	survivors[i].cryWait = survivors[i].cryWait - dt
+	survivors[i].scanWait = survivors[i].scanWait - dt
+	survivors[i].shout = survivors[i].shout - dt
+	survivors[i].hurtWait = survivors[i].hurtWait - dt
+	if survivors[i].hurtWait <= 0.0 && survivors[i].hp < survivors[i].hpMax {
+		survivors[i].hp = f32.min(survivors[i].hpMax, survivors[i].hp + 4.0 * dt)
+	}
+	var sx f32 = survivors[i].x
+	var sz f32 = survivors[i].z
+	pd := lengthXZ(player.x - sx, player.z - sz)
+	var joined bool = survivorFound(i)
+	// she looks around a few times a second, seldom when far from the player
+	if survivors[i].scanWait <= 0.0 {
+		survivors[i].scanWait = 0.35
+		if pd > 70.0 {
+			survivors[i].scanWait = 1.5
+		}
+		var spotted i32 = girlBossSpot(i)
+		if spotted >= 0 && spotted != survivors[i].target {
+			if survivors[i].cryWait <= 0.0 {
+				survivors[i].cryWait = 7.0
+				survivors[i].shout = 1.4
+				if pd < 60.0 {
+					survivorSay(i, "You won't oppress me!")
+					printf("@sfx battlecry\n")
+				}
+			}
+			printf("@ev charge %d %d\n", i, spotted)
+		}
+		if spotted >= 0 {
+			survivors[i].target = spotted
+		}
+	}
+	var t i32 = survivors[i].target
+	if t >= 0 && zombieHittable(t) {
+		survivors[i].burst = BurstAttack
+		survivorCharge(i, 6.4, dt)
+		return
+	}
+	survivors[i].target = -1
+	survivors[i].burst = BurstStop
+	if joined && survivors[i].order == OrderFollow && player.state != StateGlide && pd < 60.0 {
+		tx, tz := survivorFollowPoint(i)
+		if lengthXZ(tx - sx, tz - sz) > 1.4 || player.y > survivors[i].y + 1.5 {
+			survivors[i].burst = BurstRun
+			survivorStep(i, tx, player.y, tz, 6.0, dt)
+		}
+		return
+	}
+	var hx f32 = survivors[i].homeX
+	var hz f32 = survivors[i].homeZ
+	if lengthXZ(hx - sx, hz - sz) > 1.0 {
+		survivors[i].burst = BurstRun
+		var hy f32 = survivors[i].y
+		survivorStep(i, hx, hy, hz, 4.0, dt)
+	} else {
+		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(player.x - sx, player.z - sz), dt * 1.5)
+	}
+}
+
+// survivorStep moves survivor i toward x y z. When that is well above her
+// she heads for a ladder up, and with none in reach she says she waits.
+func survivorStep(i i32, x f32, y f32, z f32, speed f32, dt f32) {
+	global survivors
+	var sy f32 = survivors[i].y
+	if y > sy + 1.5 && survivors[i].found {
+		if survivorUpward(i, y, dt) {
+			return
+		}
+	} else {
+		survivors[i].waitTold = false
+	}
+	survivorWalk(i, x, y, z, speed, dt)
+}
+
+// survivorWalk moves survivor i toward x z. She follows drops, and climbs
+// a ledge as the player did when the player is above her.
+func survivorWalk(i i32, x f32, y f32, z f32, speed f32, dt f32) {
+	global survivors, solids
+	var sx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	dx := x - sx
+	dz := z - sz
+	d := lengthXZ(dx, dz)
+	if d < 0.01 {
+		return
+	}
+	survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(dx, dz), dt * 6.0)
+	stepX := dx / d * speed * dt
+	stepZ := dz / d * speed * dt
+	nx, nz, blocked := bodyMove(sx, sz, stepX, stepZ, 0.25, sy, 1.6, StepHeight)
+	if blocked && y > sy + 0.5 {
+		k := solidAt(sx + dx / d * 0.6, sz + dz / d * 0.6, 0.2, sy + 0.3, sy + 2.7)
+		if k >= 0 {
+			var top f32 = solids[k].y1
+			if top - sy < 2.7 && solidAt(sx + dx / d * 0.8, sz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
+				survivors[i].y = top
+				nx = sx + dx / d * 0.8
+				nz = sz + dz / d * 0.8
+			}
+		}
+	}
+	survivors[i].x = nx
+	survivors[i].z = nz
+	survivors[i].walk = survivors[i].walk + dt * speed * 2.4
+	survivors[i].moving = true
+}
+
+func survivorFall(i i32, dt f32) {
+	global survivors
+	var sx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	ground := groundAt(sx, sz, 0.25, sy, StepHeight)
+	if sy > ground {
+		survivors[i].vy = survivors[i].vy - Gravity * dt
+		survivors[i].y = f32.max(ground, sy + survivors[i].vy * dt)
+	} else {
+		survivors[i].y = ground
+		survivors[i].vy = 0.0
+	}
+}
+
+func survivorsDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
+	global survivors, survivorCount
+	var i i32
+	for i = 0; i < survivorCount; i++ {
+		var sx f32 = survivors[i].x
+		var sz f32 = survivors[i].z
+		dx := sx - cameraX
+		dz := sz - cameraZ
+		d := dx * dx + dz * dz
+		if d > 30.0 * 30.0 && d < 90.0 * 90.0 && inView(sx, sz, 2.0, cameraX, cameraZ, fx, fz) {
+			survivorFarDraw(i)
+		} else if d <= 30.0 * 30.0 && inView(sx, sz, 2.0, cameraX, cameraZ, fx, fz) {
+			if survivors[i].kind == SurvivorGirlBoss {
+				girlBossDraw(i, time)
+			} else {
+				panickyDraw(i, time)
+			}
+		}
+	}
+}
+
+// survivorPanDraw draws her pan in her right hand. The arm turns on the
+// shoulder at local x 0.23 y 1.3 by pitch and roll, the hand 0.48 down it.
+func survivorPanDraw(i i32, pitch f32, roll f32, time f32) {
+	global survivors
+	var yaw f32 = survivors[i].yaw
+	var tier i32 = survivors[i].panTier
+	if tier < 1 {
+		return
+	}
+	c := f32.cos(yaw)
+	s := f32.sin(yaw)
+	var x f32 = survivors[i].x + 0.23 * c
+	var y f32 = survivors[i].y + 1.3
+	var z f32 = survivors[i].z - 0.23 * s
+	objectSet(x, y, z, yaw, pitch, roll, false)
+	panDraw(tier, -0.48, time, survivors[i].panSwing >= 0.0 || survivors[i].burst == BurstAttack)
+}
+
+// panickyDraw draws her in 1950s clothes: a teal swing dress, a white
+// collar, a yellow head scarf and saddle shoes, with a frying pan. The
+// proportions are cartoon, a big head and big eyes.
+func panickyDraw(i i32, time f32) {
+	global survivors
+	var sv Survivor = survivors[i]
+	lean := 0.0
+	if sv.hp <= 0.0 {
+		lean = 0.0 - Pi * 0.48
+	}
+	objectSet(sv.x, sv.y, sv.z, sv.yaw, lean, 0.0, false)
+	skinR := 0.96
+	skinG := 0.8
+	skinB := 0.68
+	swing := 0.0
+	if sv.moving {
+		swing = f32.sin(sv.walk) * 0.6
+	}
+	shake := 0.0
+	if sv.burst == BurstScream || sv.burst == BurstStop {
+		shake = f32.sin(time * 40.0) * 0.04
+	}
+	// legs and saddle shoes
+	partDraw(-0.09, 0.5, 0.0, swing, 0.0, 0.0, 0.11, 0.5, 0.11, -0.5, skinR, skinG, skinB, MaterialSkin)
+	partDraw(0.09, 0.5, 0.0, 0.0 - swing, 0.0, 0.0, 0.11, 0.5, 0.11, -0.5, skinR, skinG, skinB, MaterialSkin)
+	partDraw(-0.09, 0.5, 0.0, swing, 0.0, 0.0, 0.13, 0.08, 0.2, -6.0, 0.95, 0.95, 0.92, MaterialPlain)
+	partDraw(0.09, 0.5, 0.0, 0.0 - swing, 0.0, 0.0, 0.13, 0.08, 0.2, -6.0, 0.95, 0.95, 0.92, MaterialPlain)
+	partDraw(-0.09, 0.5, 0.0, swing, 0.0, 0.0, 0.135, 0.085, 0.08, -5.9, 0.08, 0.08, 0.08, MaterialPlain)
+	partDraw(0.09, 0.5, 0.0, 0.0 - swing, 0.0, 0.0, 0.135, 0.085, 0.08, -5.9, 0.08, 0.08, 0.08, MaterialPlain)
+	// swing dress with a petticoat edge, belt and collar
+	partDraw(0.0, 0.45, 0.0, 0.0, 0.0, shake, 0.64, 0.52, 0.5, 0.5, 0.2, 0.6, 0.6, MaterialPlain)
+	partDraw(0.0, 0.43, 0.0, 0.0, 0.0, shake, 0.66, 0.05, 0.52, 0.5, 0.97, 0.96, 0.92, MaterialPlain)
+	partDraw(0.0, 0.95, 0.0, 0.0, 0.0, shake, 0.36, 0.4, 0.24, 0.5, 0.2, 0.6, 0.6, MaterialPlain)
+	partDraw(0.0, 0.94, 0.0, 0.0, 0.0, shake, 0.38, 0.07, 0.26, 0.5, 0.82, 0.16, 0.16, MaterialPlain)
+	partDraw(0.0, 1.32, 0.01, 0.0, 0.0, shake, 0.3, 0.05, 0.25, 0.5, 0.97, 0.96, 0.92, MaterialPlain)
+	// arms: the left one, and the right one with the pan
+	leftX := 0.1
+	leftZ := 0.0
+	rightX := 0.15
+	if !sv.found {
+		rightX = -2.9
+		leftX = 0.1
+	}
+	if sv.burst == BurstStop && sv.found {
+		leftX = -2.7
+		rightX = -2.7
+		leftZ = -0.5
+	}
+	if sv.burst == BurstScream && sv.found {
+		leftX = -2.5 + shake * 4.0
+		rightX = -2.5 - shake * 4.0
+	}
+	if sv.panSwing >= 0.0 {
+		var s f32 = sv.panSwing / 0.55
+		rightX = swingPose(s, rightX, -2.8, -0.4, 0.2, 0.6, 0.72)
+	}
+	waveZ := 0.0
+	if !sv.found {
+		waveZ = f32.sin(time * 7.0) * 0.4
+	}
+	partDraw(-0.23, 1.3, 0.0, leftX, 0.0, 0.0 - leftZ, 0.1, 0.5, 0.1, -0.5, skinR, skinG, skinB, MaterialSkin)
+	partDraw(-0.23, 1.3, 0.0, leftX, 0.0, 0.0 - leftZ, 0.13, 0.16, 0.13, -0.5, 0.2, 0.6, 0.6, MaterialPlain)
+	partDraw(0.23, 1.3, 0.0, rightX, 0.0, leftZ + waveZ, 0.1, 0.5, 0.1, -0.5, skinR, skinG, skinB, MaterialSkin)
+	partDraw(0.23, 1.3, 0.0, rightX, 0.0, leftZ + waveZ, 0.13, 0.16, 0.13, -0.5, 0.2, 0.6, 0.6, MaterialPlain)
+	// a big head, dark curls, a yellow scarf, big eyes
+	partDraw(0.0, 1.36, 0.0, 0.0, 0.0, shake, 0.4, 0.42, 0.38, 0.5, skinR, skinG, skinB, MaterialSkin)
+	partDraw(0.0, 1.6, -0.05, 0.0, 0.0, shake, 0.45, 0.3, 0.38, 0.5, 0.3, 0.18, 0.1, MaterialPlain)
+	partDraw(0.0, 1.73, 0.16, 0.0, 0.0, shake, 0.42, 0.08, 0.08, 0.5, 0.3, 0.18, 0.1, MaterialPlain)
+	partDraw(0.0, 1.76, 0.0, 0.0, 0.0, shake, 0.47, 0.07, 0.42, 0.5, 0.98, 0.84, 0.3, MaterialPlain)
+	partDraw(0.0, 1.74, -0.24, 0.3, 0.0, 0.0, 0.14, 0.12, 0.08, 0.5, 0.98, 0.84, 0.3, MaterialPlain)
+	partDraw(-0.09, 1.53, 0.19, 0.0, 0.0, 0.0, 0.1, 0.12, 0.02, 0.5, 0.25, 0.15, 0.1, MaterialPlain)
+	partDraw(0.09, 1.53, 0.19, 0.0, 0.0, 0.0, 0.1, 0.12, 0.02, 0.5, 0.25, 0.15, 0.1, MaterialPlain)
+	partDraw(-0.07, 1.6, 0.2, 0.0, 0.0, 0.0, 0.035, 0.035, 0.01, 0.5, 1.0, 1.0, 1.0, MaterialGlow)
+	partDraw(0.11, 1.6, 0.2, 0.0, 0.0, 0.0, 0.035, 0.035, 0.01, 0.5, 1.0, 1.0, 1.0, MaterialGlow)
+	partDraw(-0.14, 1.47, 0.19, 0.0, 0.0, 0.0, 0.06, 0.03, 0.01, 0.5, 0.98, 0.6, 0.6, MaterialPlain)
+	partDraw(0.14, 1.47, 0.19, 0.0, 0.0, 0.0, 0.06, 0.03, 0.01, 0.5, 0.98, 0.6, 0.6, MaterialPlain)
+	if sv.burst == BurstScream || !sv.found {
+		partDraw(0.0, 1.42, 0.19, 0.0, 0.0, 0.0, 0.08, 0.07, 0.02, 0.5, 0.5, 0.1, 0.12, MaterialPlain)
+	} else {
+		partDraw(0.0, 1.44, 0.19, 0.0, 0.0, 0.0, 0.07, 0.02, 0.02, 0.5, 0.75, 0.25, 0.28, MaterialPlain)
+	}
+	if sv.hp > 0.0 {
+		survivorPanDraw(i, rightX, leftZ + waveZ, time)
+	}
+}
+
+// girlBossDraw draws the girl boss in the style of a 1950s poster: flat
+// bold colors with ink lines, a work shirt with rolled sleeves, high
+// waisted trousers and boots, and her hair, red or blue, in a rolled up
+// do. Shouting, she pumps her left fist in the air.
+func girlBossDraw(i i32, time f32) {
+	global survivors
+	var sv Survivor = survivors[i]
+	lean := 0.0
+	if sv.hp <= 0.0 {
+		lean = 0.0 - Pi * 0.48
+	}
+	objectSet(sv.x, sv.y, sv.z, sv.yaw, lean, 0.0, false)
+	skinR := 0.97
+	skinG := 0.79
+	skinB := 0.66
+	hairR := 0.84
+	hairG := 0.13
+	hairB := 0.09
+	shirtR := 0.3
+	shirtG := 0.5
+	shirtB := 0.86
+	if sv.hair == HairBlue {
+		hairR = 0.13
+		hairG = 0.3
+		hairB = 0.88
+		shirtR = 0.96
+		shirtG = 0.76
+		shirtB = 0.2
+	}
+	swing := 0.0
+	if sv.moving {
+		swing = f32.sin(sv.walk) * 0.7
+	}
+	// trousers and boots
+	partDraw(-0.1, 0.52, 0.0, swing, 0.0, 0.0, 0.14, 0.52, 0.15, -0.5, 0.18, 0.2, 0.32, MaterialPoster)
+	partDraw(0.1, 0.52, 0.0, 0.0 - swing, 0.0, 0.0, 0.14, 0.52, 0.15, -0.5, 0.18, 0.2, 0.32, MaterialPoster)
+	partDraw(-0.1, 0.52, 0.02, swing, 0.0, 0.0, 0.16, 0.12, 0.24, -4.0, 0.3, 0.18, 0.1, MaterialPoster)
+	partDraw(0.1, 0.52, 0.02, 0.0 - swing, 0.0, 0.0, 0.16, 0.12, 0.24, -4.0, 0.3, 0.18, 0.1, MaterialPoster)
+	// high waist, belt, work shirt, collar and neckerchief
+	partDraw(0.0, 0.52, 0.0, 0.0, 0.0, 0.0, 0.36, 0.38, 0.24, 0.5, 0.18, 0.2, 0.32, MaterialPoster)
+	partDraw(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.38, 0.07, 0.26, 0.5, 0.45, 0.3, 0.16, MaterialPoster)
+	partDraw(0.0, 0.95, 0.0, 0.0, 0.0, 0.0, 0.38, 0.38, 0.25, 0.5, shirtR, shirtG, shirtB, MaterialPoster)
+	partDraw(0.0, 1.29, 0.02, 0.0, 0.0, 0.0, 0.3, 0.05, 0.25, 0.5, 0.97, 0.95, 0.88, MaterialPoster)
+	partDraw(0.0, 1.22, 0.12, 0.0, 0.0, 0.0, 0.14, 0.1, 0.04, 0.5, 0.86, 0.12, 0.1, MaterialPoster)
+	// arms: rolled up sleeves. Left: a fist pumped when she shouts.
+	leftX := 0.0 - swing * 0.6
+	leftZ := 0.08
+	if sv.shout > 0.0 {
+		leftX = -2.95 + f32.sin(time * 14.0) * 0.12
+		leftZ = 0.25
+	}
+	rightX := swing * 0.6
+	if sv.burst == BurstAttack {
+		rightX = -1.2
+	}
+	if sv.panSwing >= 0.0 {
+		var s f32 = sv.panSwing / 0.55
+		rightX = swingPose(s, rightX, -2.9, -0.3, 0.18, 0.62, 0.72)
+	}
+	partDraw(-0.25, 1.3, 0.0, leftX, 0.0, 0.0 - leftZ, 0.13, 0.26, 0.13, -0.5, shirtR, shirtG, shirtB, MaterialPoster)
+	partDraw(-0.25, 1.3, 0.0, leftX, 0.0, 0.0 - leftZ, 0.1, 0.28, 0.1, -1.4, skinR, skinG, skinB, MaterialPoster)
+	partDraw(-0.25, 1.3, 0.0, leftX, 0.0, 0.0 - leftZ, 0.13, 0.12, 0.13, -4.6, skinR, skinG, skinB, MaterialPoster)
+	partDraw(0.23, 1.3, 0.0, rightX, 0.0, 0.0, 0.13, 0.26, 0.13, -0.5, shirtR, shirtG, shirtB, MaterialPoster)
+	partDraw(0.23, 1.3, 0.0, rightX, 0.0, 0.0, 0.1, 0.28, 0.1, -1.4, skinR, skinG, skinB, MaterialPoster)
+	// a big head, the rolled hair, firm brows
+	partDraw(0.0, 1.34, 0.0, 0.0, 0.0, 0.0, 0.4, 0.42, 0.38, 0.5, skinR, skinG, skinB, MaterialPoster)
+	partDraw(0.0, 1.56, -0.08, 0.0, 0.0, 0.0, 0.46, 0.3, 0.3, 0.5, hairR, hairG, hairB, MaterialPoster)
+	partDraw(-0.12, 1.78, 0.06, 0.0, 0.0, 0.0, 0.18, 0.15, 0.34, 0.5, hairR, hairG, hairB, MaterialPoster)
+	partDraw(0.12, 1.78, 0.06, 0.0, 0.0, 0.0, 0.18, 0.15, 0.34, 0.5, hairR, hairG, hairB, MaterialPoster)
+	partDraw(0.0, 1.43, -0.24, 0.0, 0.0, 0.0, 0.42, 0.18, 0.12, 0.5, hairR, hairG, hairB, MaterialPoster)
+	partDraw(-0.09, 1.66, 0.195, 0.0, 0.0, -0.25, 0.12, 0.03, 0.02, 0.5, hairR * 0.5, hairG * 0.5, hairB * 0.5, MaterialPlain)
+	partDraw(0.09, 1.66, 0.195, 0.0, 0.0, 0.25, 0.12, 0.03, 0.02, 0.5, hairR * 0.5, hairG * 0.5, hairB * 0.5, MaterialPlain)
+	partDraw(-0.08, 1.56, 0.192, 0.0, 0.0, 0.0, 0.07, 0.07, 0.02, 0.5, 0.12, 0.1, 0.12, MaterialPlain)
+	partDraw(0.08, 1.56, 0.192, 0.0, 0.0, 0.0, 0.07, 0.07, 0.02, 0.5, 0.12, 0.1, 0.12, MaterialPlain)
+	if sv.shout > 0.0 {
+		partDraw(0.0, 1.4, 0.192, 0.0, 0.0, 0.0, 0.12, 0.09, 0.02, 0.5, 0.45, 0.06, 0.08, MaterialPlain)
+	} else {
+		partDraw(0.0, 1.44, 0.192, 0.0, 0.0, 0.0, 0.1, 0.03, 0.02, 0.5, 0.78, 0.16, 0.16, MaterialPlain)
+	}
+	if sv.hp > 0.0 {
+		survivorPanDraw(i, rightX, 0.0, time)
+	}
+}
+
+// survivorDormant is true for a girl boss not yet found while the player is
+// far off. Like an idle zombie far away she waits, which saves time each
+// frame and keeps her fights where the player can see them.
+func survivorDormant(i i32) bool {
+	global survivors, player
+	if survivors[i].found {
+		return false
+	}
+	var dx f32 = survivors[i].x - player.x
+	var dz f32 = survivors[i].z - player.z
+	return dx * dx + dz * dz > 35.0 * 35.0
+}
+
+// survivorFarDraw draws a far survivor as four blocks in her colours, as
+// zombieFarDraw does for zombies.
+func survivorFarDraw(i i32) {
+	global survivors
+	var sv Survivor = survivors[i]
+	lean := 0.0
+	if sv.hp <= 0.0 {
+		lean = 0.0 - Pi * 0.48
+	}
+	objectSet(sv.x, sv.y, sv.z, sv.yaw, lean, 0.0, false)
+	legR := 0.96
+	legG := 0.8
+	legB := 0.68
+	shirtR := 0.9
+	shirtG := 0.45
+	shirtB := 0.55
+	hairR := 0.55
+	hairG := 0.35
+	hairB := 0.16
+	if sv.kind == SurvivorGirlBoss {
+		legR = 0.18
+		legG = 0.2
+		legB = 0.32
+		shirtR = 0.3
+		shirtG = 0.5
+		shirtB = 0.86
+		hairR = 0.84
+		hairG = 0.13
+		hairB = 0.09
+		if sv.hair == HairBlue {
+			shirtR = 0.96
+			shirtG = 0.76
+			shirtB = 0.2
+			hairR = 0.13
+			hairG = 0.3
+			hairB = 0.88
+		}
+	}
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.34, 0.9, 0.2, 0.5, legR, legG, legB, MaterialPoster)
+	partDraw(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.42, 0.45, 0.26, 0.5, shirtR, shirtG, shirtB, MaterialPoster)
+	partDraw(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 0.26, 0.28, 0.26, 0.5, 0.97, 0.79, 0.66, MaterialPoster)
+	partDraw(0.0, 1.55, -0.03, 0.0, 0.0, 0.0, 0.32, 0.14, 0.3, 0.5, hairR, hairG, hairB, MaterialPoster)
+}
+
+// v5: companions come along (task 0028). companionsBring takes the found
+// survivors who follow and are near to where the player now stands, down
+// or up the stairs, and says which came.
+func companionsBring(x f32, y f32, z f32, fromX f32, fromZ f32, under bool) {
+	global survivors, survivorCount
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].order == OrderFollow && !survivors[k].riding {
+			if lengthXZ(survivors[k].x - fromX, survivors[k].z - fromZ) < 16.0 {
+				survivors[k].x = x - forwardX() * 1.6 + forwardZ() * i32.f32(k - 1) * 1.0
+				survivors[k].y = y
+				survivors[k].z = z - forwardZ() * 1.6 - forwardX() * i32.f32(k - 1) * 1.0
+				survivors[k].vy = 0.0
+				survivors[k].climb = false
+				if under {
+					printf("@ev companion under %d\n", k)
+				} else {
+					printf("@ev companion up %d\n", k)
+				}
+			}
+		}
+	}
+}
+
+// companionsSeat puts the following survivors near the bus in its rows.
+func companionsSeat() {
+	global survivors, survivorCount, bus
+	var row i32 = 0
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].order == OrderFollow {
+			if lengthXZ(survivors[k].x - bus.x, survivors[k].z - bus.z) < 16.0 {
+				survivors[k].riding = true
+				survivors[k].climb = false
+				survivors[k].row = row
+				row++
+				printf("@ev companion seat %d\n", k)
+			}
+		}
+	}
+	companionsRide()
+}
+
+// companionsRide keeps the seated survivors in their rows as the bus
+// moves: one behind the other on the left, behind the driver.
+func companionsRide() {
+	global survivors, survivorCount, bus
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].riding {
+			var forward f32 = 0.6 - i32.f32(survivors[k].row) * 1.7
+			survivors[k].x = busPointX(forward, 0.6)
+			survivors[k].z = busPointZ(forward, 0.6)
+			survivors[k].y = 0.35
+			survivors[k].yaw = bus.yaw
+		}
+	}
+}
+
+// companionsUnseat lets them out of the door after the player.
+func companionsUnseat() {
+	global survivors, survivorCount
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].riding {
+			survivors[k].riding = false
+			var ox f32 = busPointX(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
+			var oz f32 = busPointZ(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
+			survivors[k].x = ox
+			survivors[k].z = oz
+			survivors[k].y = groundAt(ox, oz, 0.3, 0.5, StepHeight)
+			printf("@ev companion unseat %d\n", k)
+		}
+	}
+}
+
+// playerSees is whether x z is in the player's view: ahead within about
+// 55 degrees either side, within 45 m, with no wall between (task 0026).
+func playerSees(x f32, z f32) bool {
+	global player
+	var dx f32 = x - player.x
+	var dz f32 = z - player.z
+	var d f32 = lengthXZ(dx, dz)
+	if d > 45.0 {
+		return false
+	}
+	if d < 1.0 {
+		return true
+	}
+	if dx * forwardX() + dz * forwardZ() < d * 0.57 {
+		return false
+	}
+	return lineClear(player.x, player.y + 1.5, player.z, x, z)
+}

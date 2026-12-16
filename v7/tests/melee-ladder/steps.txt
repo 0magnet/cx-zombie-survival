@@ -1,0 +1,11 @@
+open /v7/index.html?scene=35
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
+eval window.dummy = {}; gameLines.forEach(l => { const m = l.match(/^@ev dummy (\w+) (\d+)/); if (m) dummy[m[1]] = m[2]; }); JSON.stringify(dummy)
+eval tap("KeyF"); hold("KeyW"); "ok"
+wait 1200
+eval lift("KeyW"); "ok"
+screenshot ladder
+eval-save state JSON.stringify(window.gameState)
+eval-save lines gameLines.filter(l => l.startsWith("@ev")).join("\n")
+eval-save verdict gameLines.some(l => l.startsWith("@ev melee")) ? "the swing landed" : "no melee"

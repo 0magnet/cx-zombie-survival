@@ -11,12 +11,12 @@ changed and why.
 
 ## Running it locally
 
-Serve the repository folder with any static file server and open `v6/`.
+Serve the repository folder with any static file server and open `v7/`.
 With the skywire CLI:
 
     skywire cli util serve -a 127.0.0.1:8080 .
 
-Then open http://localhost:8080/v6/. `?fps` shows the frame rate in the
+Then open http://localhost:8080/v7/. `?fps` shows the frame rate in the
 log. `?slow=N` runs the game N times slower, for frame by frame
 screenshots. `?scene=N` starts a test scene:
 
@@ -79,12 +79,16 @@ screenshots. `?scene=N` starts a test scene:
 | 82, 83 | v6: the oil rig deck, the drill log and the lift down the drill shaft |
 | 84, 85, 86 | v6: the secret base tunnel, the command room and the Lenin figure, the ending |
 | 87 | v6: a play-through from the invasion to the ending |
+| 88, 89 | v7: the rally on the lawn, the wolf standard and its guard |
+| 90, 91 | v7: banners over the city avenue, a squad with its wolf officer |
+| 92 | v7: the farm the moment it blows |
+| 93, 94 | v7: the Lenin hall from the door, the statue and the rostrum |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94.
 
 ## Tests
 
-`v6/tests/` holds a test per scene for the browser test driver in the
+`v7/tests/` holds a test per scene for the browser test driver in the
 [CX playground](https://github.com/skycoin/skycoin-cx-playground)
 (`browsertest`). Each test drives the scene with key presses and checks the
 events the game prints.
@@ -102,7 +106,7 @@ Synth are marked lists at the top of `v6/coast.cx`.
 ## Screenshots
 
 The `shots/` folder holds screenshots taken in headless Brave, `v2-*.png`
-for v2, `v3-*.png` for v3, `v4-*.png` for v4, `v5-*.png` for v5 and `v6-*.png` for v6.
+for v2, `v3-*.png` for v3, `v4-*.png` for v4, `v5-*.png` for v5, `v6-*.png` for v6 and `v7-*.png` for v7 (`v7-r1-*` to `v7-r3-*` and `v7-hall-r1-*` to `v7-hall-r3-*` are the revision rounds).
 
 ## Tasks
 

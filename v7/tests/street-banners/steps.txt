@@ -1,0 +1,5 @@
+open /v7/index.html?scene=90&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+wait 3000
+screenshot banners
+eval-save lines window.gameLines.join("\n")

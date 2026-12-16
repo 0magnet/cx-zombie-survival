@@ -2,6 +2,8 @@
 
 One line per completed task or version step, newest first.
 
+- 2026-12-16 v7: tasks 0062 to 0073 done: hammer and sickle, brown shirts, the Order of the Wolf, the rally, street banners, farm banners, war drums and chant, the Lenin hall, a faster startup bake; three revision rounds each for the faction and the hall
+- 2026-12-16 design decisions recorded: open world, no story, no ending (0074, Synth 6742); three crises for v8 (0075, 6744, 6746, 6749); building destruction (0076)
 - 2026-12-16 v6 review filed tasks 0055 to 0061 for v7
 - 2026-12-16 v6: tasks 0043 to 0045 and 0047 to 0049 done, the coast, the speed boat, the oil rig, the secret base, the Lenin figure and a placeholder ending built, tasks 0050 to 0054 filed for Synth
 

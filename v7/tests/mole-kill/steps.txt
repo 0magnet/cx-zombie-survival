@@ -1,0 +1,10 @@
+open /v7/index.html?scene=74&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+wait 600
+eval window.swings = setInterval(() => tap("KeyF", 120), 750); "ok"
+wait-eval has("@ev mole destroyed 0")
+eval clearInterval(window.swings); "ok"
+wait 300
+screenshot wreck
+eval-save lines window.gameLines.join("\n")

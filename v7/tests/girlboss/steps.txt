@@ -1,0 +1,9 @@
+open /v7/index.html?scene=14&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
+wait 2500
+screenshot spotted
+wait 2500
+screenshot charge
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")
