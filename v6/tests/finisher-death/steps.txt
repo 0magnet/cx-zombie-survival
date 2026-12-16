@@ -1,0 +1,10 @@
+open /v6/index.html?scene=31&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
+wait-eval window.gameLines.some(l => l.startsWith("@ev release")) && window.gameState.state === 7
+screenshot interrupted
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")
+eval-save released (() => { const t = window.gameLines.find(l => l.startsWith("@ev finisher target")).split(" ")[3]; return String(window.gameLines.includes("@ev release " + t)); })()
+wait-eval window.gameState.state === 0
+eval-save state2 JSON.stringify(window.gameState)

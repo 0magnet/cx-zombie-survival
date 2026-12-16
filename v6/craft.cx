@@ -1,0 +1,432 @@
+package main
+
+// Crafting: materials lie around the city and the outskirts. At a
+// workbench E combines them, T picks another recipe. A pan and blades make
+// the bladed pan, that and a saw chain and a motor make the chainsaw pan,
+// cloth and a bottle make a bandage. B uses a bandage. Pans are for the
+// companions: E beside one hands over a better pan.
+
+const ItemCloth i32 = 0
+const ItemBottle i32 = 1
+const ItemBlades i32 = 2
+const ItemChain i32 = 3
+const ItemMotor i32 = 4
+const ItemPan1 i32 = 5
+const ItemPan2 i32 = 6
+const ItemPan3 i32 = 7
+const ItemBandage i32 = 8
+const ItemFuelCan i32 = 9
+// v4: steel sheets and a box of bolts make the window plates of the
+// battle bus, canned food heals slowly, and the flashlight lights the
+// metro and the sewer.
+const ItemSteel i32 = 10
+const ItemBolts i32 = 11
+const ItemPlates i32 = 12
+const ItemFood i32 = 13
+const ItemFlashlight i32 = 14
+const ItemCount i32 = 15
+
+const RecipeBandage i32 = 0
+const RecipePanBladed i32 = 1
+const RecipePanChainsaw i32 = 2
+const RecipePlates i32 = 3
+const RecipeCount i32 = 4
+
+const PickupMax i32 = 48
+const BenchCount i32 = 4
+
+type Pickup struct {
+	x f32
+	y f32
+	z f32
+	item i32
+	taken bool
+}
+
+var pickups [48]Pickup
+var pickupCount i32
+var inventory [15]i32
+var recipeChoice i32
+
+// The workbenches: one at the foot of the tower, one at the hardware
+// store in the outskirts, one on the roof of the Hotel Meridian, up the
+// catwalk and the ledge, and v4 adds one in the motor pool of the Army
+// base. These are their centers; world.cx, outskirts.cx, vertical.cx and
+// base.cx build them.
+var benchX [4]f32 = [4]f32{-25.0, 160.0, -36.0, 111.0}
+var benchZ [4]f32 = [4]f32{-17.65, 8.25, 27.35, -66.35}
+var benchY [4]f32 = [4]f32{0.0, 0.0, 28.0, 0.0}
+
+func pickupAdd(x f32, y f32, z f32, item i32) {
+	global pickups, pickupCount
+	if pickupCount >= PickupMax {
+		return
+	}
+	pickups[pickupCount] = Pickup{x: x, y: y, z: z, item: item}
+	pickupCount++
+}
+
+func craftReset() {
+	global pickupCount, inventory, recipeChoice
+	pickupCount = 0
+	var k i32
+	for k = 0; k < ItemCount; k++ {
+		inventory[k] = 0
+	}
+	recipeChoice = 0
+	// the city
+	pickupAdd(-35.0, RoofHeight, -23.5, ItemCloth)
+	pickupAdd(18.5, 0.0, 19.0, ItemBottle)
+	pickupAdd(-18.0, 0.0, 27.6, ItemPan1)
+	pickupAdd(36.0, 0.0, 12.6, ItemBlades)
+	pickupAdd(28.5, 0.0, 18.0, ItemFuelCan)
+	// up high: the fire escape, the scaffold, the ledge and the hotel roof
+	pickupAdd(-7.4, 12.0, 16.0, ItemCloth)
+	pickupAdd(-27.0, 13.6, 19.0, ItemBottle)
+	pickupAdd(-29.72, 16.0, 9.8, ItemFuelCan)
+	pickupAdd(-38.5, 28.0, 25.0, ItemChain)
+	pickupAdd(-41.0, 28.0, 25.5, ItemMotor)
+	pickupAdd(-45.0, 28.0, 12.0, ItemBlades)
+	// the outskirts
+	pickupAdd(103.0, 0.18, 10.9, ItemPan1)
+	pickupAdd(110.0, 0.0, -10.8, ItemCloth)
+	pickupAdd(126.0, 0.0, 8.7, ItemBottle)
+	pickupAdd(154.5, 0.0, 8.7, ItemBlades)
+	pickupAdd(165.5, 0.0, 8.7, ItemPan2)
+	pickupAdd(140.0, 0.0, -9.0, ItemFuelCan)
+	pickupAdd(178.0, 0.0, -27.0, ItemChain)
+	pickupAdd(182.0, 0.0, -27.0, ItemMotor)
+	pickupAdd(186.5, 0.0, -26.6, ItemPan3)
+	// v4: a box of bolts at the hardware store, canned food at the diner
+	// and in the city, and at the Army base the flashlight, the rations
+	// of the mess tent and the steel sheets of the motor pool
+	pickupAdd(162.0, 0.0, 8.7, ItemBolts)
+	pickupAdd(119.0, 0.0, 9.2, ItemFood)
+	pickupAdd(-14.0, 0.0, 5.2, ItemFood)
+	pickupAdd(136.6, 0.9, -40.6, ItemFlashlight)
+	pickupAdd(104.0, 0.9, -59.0, ItemFood)
+	pickupAdd(105.5, 0.9, -59.0, ItemFood)
+	pickupAdd(107.0, 0.9, -59.0, ItemFood)
+	pickupAdd(117.0, 0.0, -79.0, ItemSteel)
+	pickupAdd(118.6, 0.0, -79.0, ItemSteel)
+}
+
+func itemSay(item i32) {
+	if item == ItemCloth {
+		printf("@say Clean cloth.\n")
+	} else if item == ItemBottle {
+		printf("@say A bottle of rubbing alcohol.\n")
+	} else if item == ItemBlades {
+		printf("@say A box of mower blades.\n")
+	} else if item == ItemChain {
+		printf("@say A saw chain.\n")
+	} else if item == ItemMotor {
+		printf("@say A small two stroke motor.\n")
+	} else if item == ItemPan1 {
+		printf("@say A frying pan. A companion could use it.\n")
+	} else if item == ItemPan2 {
+		printf("@say A frying pan with blades and spikes on it.\n")
+	} else if item == ItemPan3 {
+		printf("@say A frying pan with a chainsaw on it.\n")
+	} else if item == ItemBandage {
+		printf("@say A bandage.\n")
+	} else if item == ItemSteel {
+		printf("@say A sheet of steel from the motor pool.\n")
+	} else if item == ItemBolts {
+		printf("@say A box of bolts.\n")
+	} else if item == ItemPlates {
+		printf("@say Window plates for the bus.\n")
+	} else if item == ItemFood {
+		foodSay()
+	} else if item == ItemFlashlight {
+		printf("@say A flashlight. L switches it on and off.\n")
+	} else {
+		printf("@say A can of fuel for the glider.\n")
+	}
+}
+
+// pickupNear is the pickup in reach of the player, or -1.
+func pickupNear() i32 {
+	global pickups, pickupCount
+	var k i32
+	for k = 0; k < pickupCount; k++ {
+		if !pickups[k].taken {
+			var x f32 = pickups[k].x
+			var y f32 = pickups[k].y
+			var z f32 = pickups[k].z
+			if nearPoint(x, y, z, 1.7) {
+				return k
+			}
+		}
+	}
+	return -1
+}
+
+func pickupTake(k i32) {
+	global pickups, inventory
+	pickups[k].taken = true
+	var item i32 = pickups[k].item
+	inventory[item] = inventory[item] + 1
+	printf("@sfx pickup\n")
+	printf("@ev pickup %d\n", item)
+	itemSay(item)
+}
+
+// benchNear is the workbench in reach of the player, or -1.
+func benchNear() i32 {
+	global benchX, benchY, benchZ
+	var b i32
+	for b = 0; b < BenchCount; b++ {
+		if nearPoint(benchX[b], benchY[b], benchZ[b], 1.9) {
+			return b
+		}
+	}
+	return -1
+}
+
+func recipeReady(r i32) bool {
+	global inventory
+	if r == RecipeBandage {
+		return inventory[ItemCloth] > 0 && inventory[ItemBottle] > 0
+	}
+	if r == RecipePanBladed {
+		return inventory[ItemPan1] > 0 && inventory[ItemBlades] > 0
+	}
+	if r == RecipePlates {
+		return inventory[ItemSteel] > 1 && inventory[ItemBolts] > 0
+	}
+	return inventory[ItemPan2] > 0 && inventory[ItemChain] > 0 && inventory[ItemMotor] > 0
+}
+
+// recipeNext is the first recipe from start on that is ready, or -1.
+func recipeNext(start i32) i32 {
+	var k i32
+	for k = 0; k < RecipeCount; k++ {
+		var r i32 = (start + k) % RecipeCount
+		if recipeReady(r) {
+			return r
+		}
+	}
+	return -1
+}
+
+func recipeCraft(r i32) {
+	global inventory
+	if r == RecipeBandage {
+		inventory[ItemCloth] = inventory[ItemCloth] - 1
+		inventory[ItemBottle] = inventory[ItemBottle] - 1
+		inventory[ItemBandage] = inventory[ItemBandage] + 1
+		printf("@say Cloth and alcohol: a bandage. B to use it.\n")
+	} else if r == RecipePanBladed {
+		inventory[ItemPan1] = inventory[ItemPan1] - 1
+		inventory[ItemBlades] = inventory[ItemBlades] - 1
+		inventory[ItemPan2] = inventory[ItemPan2] + 1
+		printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
+	} else if r == RecipePlates {
+		inventory[ItemSteel] = inventory[ItemSteel] - 2
+		inventory[ItemBolts] = inventory[ItemBolts] - 1
+		inventory[ItemPlates] = inventory[ItemPlates] + 1
+		printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
+	} else {
+		inventory[ItemPan2] = inventory[ItemPan2] - 1
+		inventory[ItemChain] = inventory[ItemChain] - 1
+		inventory[ItemMotor] = inventory[ItemMotor] - 1
+		inventory[ItemPan3] = inventory[ItemPan3] + 1
+		printf("@say A motor and a saw chain on the bladed pan: a tier 3 chainsaw pan.\n")
+	}
+	printf("@sfx craft\n")
+	printf("@ev craft %d\n", r)
+}
+
+// benchUse handles E and T at a workbench and shows the prompt.
+func benchUse(pressed bool) {
+	global recipeChoice, player
+	if keyPressed(KeyTune) {
+		var other i32 = recipeNext(recipeChoice + 1)
+		if other >= 0 {
+			recipeChoice = other
+			printf("@sfx click\n")
+		}
+	}
+	var r i32 = recipeNext(recipeChoice)
+	if r < 0 {
+		promptShow(PromptBenchEmpty)
+		return
+	}
+	recipeChoice = r
+	promptShow(PromptCraft + r)
+	if pressed {
+		recipeCraft(r)
+		player.prompt = -1
+	}
+}
+
+func bandageUse() {
+	global inventory, player
+	if !keyPressed(KeyBandage) || player.state == StateDead {
+		return
+	}
+	if inventory[ItemBandage] <= 0 {
+		printf("@say No bandage. Cloth and a bottle make one at a workbench.\n")
+		return
+	}
+	if player.hp >= 100.0 {
+		return
+	}
+	inventory[ItemBandage] = inventory[ItemBandage] - 1
+	playerHeal(40.0)
+	printf("@sfx bandage\n")
+	printf("@say +40 health\n")
+	printf("@ev bandage\n")
+}
+
+// panBest is the best pan the player carries, 0 for none.
+func panBest() i32 {
+	global inventory
+	if inventory[ItemPan3] > 0 {
+		return 3
+	}
+	if inventory[ItemPan2] > 0 {
+		return 2
+	}
+	if inventory[ItemPan1] > 0 {
+		return 1
+	}
+	return 0
+}
+
+func panGive(i i32, tier i32) {
+	global inventory, survivors
+	inventory[ItemPan1 + tier - 1] = inventory[ItemPan1 + tier - 1] - 1
+	var old i32 = survivors[i].panTier
+	survivors[i].panTier = tier
+	if old >= 1 {
+		inventory[ItemPan1 + old - 1] = inventory[ItemPan1 + old - 1] + 1
+	}
+	printf("@sfx pickup\n")
+	printf("@ev give %d %d\n", i, tier)
+	if tier == 3 {
+		printf("@say She takes the chainsaw pan and pulls the cord.\n")
+		printf("@sfx chainsaw\n")
+	} else if tier == 2 {
+		printf("@say She takes the bladed pan.\n")
+	} else {
+		printf("@say She takes the pan.\n")
+	}
+}
+
+func pickupsDrawAll(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
+	global pickups, pickupCount
+	var k i32
+	for k = 0; k < pickupCount; k++ {
+		if !pickups[k].taken {
+			var x f32 = pickups[k].x
+			var y f32 = pickups[k].y
+			var z f32 = pickups[k].z
+			dx := x - cameraX
+			dz := z - cameraZ
+			if dx * dx + dz * dz < 36.0 * 36.0 && inView(x, z, 1.0, cameraX, cameraZ, fx, fz) {
+				var item i32 = pickups[k].item
+				itemDraw(item, x, y, z, 0.4 + i32.f32(k), time)
+				objectSet(x, y + 0.75 + f32.sin(time * 3.0 + i32.f32(k)) * 0.08, z, time, 0.0, 0.0, false)
+				partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+			}
+		}
+	}
+}
+
+// itemDraw draws an item lying at x y z.
+func itemDraw(item i32, x f32, y f32, z f32, yaw f32, time f32) {
+	if item >= ItemPan1 && item <= ItemPan3 {
+		objectSet(x, y + 0.03, z, yaw, Pi * 0.5, 0.0, false)
+		panDraw(item - ItemPan1 + 1, 0.0, time, false)
+		return
+	}
+	objectSet(x, y, z, yaw, 0.0, 0.0, false)
+	if item == ItemCloth {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.42, 0.08, 0.32, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+		partDraw(0.04, 0.08, 0.02, 0.0, 0.3, 0.0, 0.3, 0.05, 0.24, 0.5, 0.88, 0.3, 0.3, MaterialPlain)
+	} else if item == ItemBottle {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.24, 0.1, 0.5, 0.55, 0.75, 0.65, MaterialPlain)
+		partDraw(0.0, 0.24, 0.0, 0.0, 0.0, 0.0, 0.04, 0.08, 0.04, 0.5, 0.55, 0.75, 0.65, MaterialPlain)
+		partDraw(0.0, 0.08, 0.0, 0.0, 0.0, 0.0, 0.105, 0.08, 0.105, 0.5, 0.95, 0.92, 0.8, MaterialPlain)
+	} else if item == ItemBlades {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.12, 0.3, 0.5, 0.75, 0.3, 0.15, MaterialPlain)
+		partDraw(0.0, 0.12, 0.0, 0.0, 0.5, 0.0, 0.55, 0.02, 0.06, 0.5, 0.8, 0.82, 0.84, MaterialPlain)
+		partDraw(0.0, 0.14, 0.0, 0.0, -0.4, 0.0, 0.55, 0.02, 0.06, 0.5, 0.8, 0.82, 0.84, MaterialPlain)
+	} else if item == ItemChain {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.03, 0.18, 0.5, 0.35, 0.35, 0.38, MaterialPlain)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.035, 0.1, 0.5, 0.2, 0.2, 0.22, MaterialPlain)
+	} else if item == ItemMotor {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.32, 0.26, 0.24, 0.5, 0.85, 0.35, 0.12, MaterialPlain)
+		partDraw(0.0, 0.26, 0.0, 0.0, 0.0, 0.0, 0.2, 0.08, 0.16, 0.5, 0.2, 0.2, 0.22, MaterialPlain)
+		partDraw(0.2, 0.12, 0.0, 0.0, 0.0, 0.0, 0.1, 0.12, 0.12, 0.5, 0.15, 0.15, 0.15, MaterialPlain)
+	} else if item == ItemBandage {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.14, 0.1, 0.14, 0.5, 0.96, 0.95, 0.92, MaterialPlain)
+	} else if item == ItemSteel || item == ItemPlates {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 0.03, 0.6, 0.5, 0.45, 0.46, 0.48, MaterialMetal)
+		if item == ItemPlates {
+			partDraw(0.0, 0.03, 0.04, 0.0, 0.0, 0.0, 0.88, 0.03, 0.58, 0.5, 0.4, 0.41, 0.42, MaterialMetal)
+			partDraw(0.0, 0.06, 0.1, 0.0, 0.0, 0.0, 0.5, 0.01, 0.05, 0.5, 0.05, 0.05, 0.05, MaterialPlain)
+		}
+	} else if item == ItemBolts {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.24, 0.12, 0.16, 0.5, 0.25, 0.35, 0.55, MaterialPlain)
+		partDraw(0.0, 0.12, 0.0, 0.0, 0.0, 0.0, 0.2, 0.03, 0.12, 0.5, 0.65, 0.66, 0.68, MaterialMetal)
+	} else if item == ItemFood {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.11, 0.15, 0.11, 0.5, 0.72, 0.73, 0.75, MaterialMetal)
+		partDraw(0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.115, 0.1, 0.115, 0.5, 0.85, 0.28, 0.16, MaterialPlain)
+		partDraw(0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.116, 0.03, 0.116, 0.3, 0.98, 0.86, 0.4, MaterialPlain)
+	} else if item == ItemFlashlight {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, 0.06, 0.26, 0.5, 0.2, 0.32, 0.22, MaterialPlain)
+		partDraw(0.0, -0.01, 0.15, 0.0, 0.0, 0.0, 0.09, 0.09, 0.06, 0.5, 0.65, 0.66, 0.68, MaterialMetal)
+		partDraw(0.0, 0.0, 0.185, 0.0, 0.0, 0.0, 0.07, 0.07, 0.01, 0.5, 1.0, 0.95, 0.75, MaterialGlow)
+	} else {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 0.44, 0.18, 0.5, 0.78, 0.14, 0.1, MaterialPlain)
+		partDraw(0.08, 0.44, 0.0, 0.0, 0.0, 0.0, 0.07, 0.08, 0.07, 0.5, 0.75, 0.72, 0.2, MaterialPlain)
+		partDraw(-0.04, 0.48, 0.0, 0.0, 0.0, 0.0, 0.16, 0.04, 0.04, 0.5, 0.2, 0.2, 0.2, MaterialPlain)
+	}
+}
+
+// panDraw draws a frying pan of a tier in the current object, its handle
+// from y base down and the pan below it. Tier 2 adds blades round the rim
+// and spikes out of both faces, tier 3 a saw chain on a bar and a motor.
+func panDraw(tier i32, base f32, time f32, running bool) {
+	b := base
+	partDraw(0.0, b - 0.15, 0.0, 0.0, 0.0, 0.0, 0.04, 0.3, 0.04, 0.0, 0.12, 0.1, 0.1, MaterialPlain)
+	partDraw(0.0, b - 0.45, 0.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.045, 0.0, 0.16, 0.16, 0.17, MaterialPlain)
+	partDraw(0.0, b - 0.45, 0.0, 0.0, 0.0, Pi * 0.25, 0.3, 0.3, 0.04, 0.0, 0.16, 0.16, 0.17, MaterialPlain)
+	if tier < 2 {
+		return
+	}
+	var k i32
+	for k = 0; k < 4; k++ {
+		angle := i32.f32(k) * Pi * 0.5 + Pi * 0.25
+		bx := f32.sin(angle) * 0.22
+		by := b - 0.45 - f32.cos(angle) * 0.22
+		partDraw(bx, by, 0.0, 0.0, 0.0, 0.0 - angle, 0.035, 0.16, 0.012, 0.3, 0.82, 0.84, 0.86, MaterialPlain)
+	}
+	partDraw(0.06, b - 0.4, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, MaterialPlain)
+	partDraw(-0.07, b - 0.5, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, MaterialPlain)
+	partDraw(0.0, b - 0.56, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, MaterialPlain)
+	if tier < 3 {
+		return
+	}
+	partDraw(0.0, b - 0.2, 0.07, 0.0, 0.0, 0.0, 0.13, 0.16, 0.1, 0.0, 0.86, 0.36, 0.12, MaterialPlain)
+	partDraw(0.0, b - 0.13, 0.12, 0.0, 0.0, 0.0, 0.06, 0.05, 0.04, 0.0, 0.2, 0.2, 0.2, MaterialPlain)
+	partDraw(0.0, b - 0.84, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.02, 0.0, 0.3, 0.3, 0.33, MaterialPlain)
+	speed := 1.0
+	if running {
+		speed = 9.0
+	}
+	run := f32.abs(time * speed * 0.4)
+	shift := run - i32.f32(f32.i32(run))
+	var t i32
+	for t = 0; t < 5; t++ {
+		step := (i32.f32(t) + shift) * 0.09
+		partDraw(0.05, b - 0.62 - step, 0.0, 0.0, 0.0, 0.0, 0.025, 0.04, 0.03, 0.0, 0.75, 0.75, 0.78, MaterialPlain)
+		partDraw(-0.05, b - 1.06 + step, 0.0, 0.0, 0.0, 0.0, 0.025, 0.04, 0.03, 0.0, 0.75, 0.75, 0.78, MaterialPlain)
+	}
+	if running {
+		partDraw(0.0, b - 0.12, 0.17, 0.0, 0.0, time * 30.0, 0.05, 0.05, 0.05, 0.0, 1.0, 0.6, 0.2, MaterialGlow)
+	}
+}

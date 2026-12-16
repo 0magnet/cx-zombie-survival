@@ -1,0 +1,2 @@
+contains lines.txt @ev manhole zombie
+contains lines.txt @ev clue 1 1

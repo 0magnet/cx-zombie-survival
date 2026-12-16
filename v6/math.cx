@@ -1,0 +1,115 @@
+package main
+
+const Pi f32 = 3.14159265
+const TwoPi f32 = 6.2831853
+
+// The game carries its own generator, seeded from the scene, so a run is
+// the same each time.
+var randomState i32 = 20261215
+
+func random01() f32 {
+	global randomState
+	randomState = (randomState * 1103515245 + 12345) & 2147483647
+	return i32.f32(randomState % 100000) / 100000.0
+}
+
+func randomBetween(low f32, high f32) f32 {
+	return low + (high - low) * random01()
+}
+
+func clampF(value f32, low f32, high f32) f32 {
+	if value < low {
+		return low
+	}
+	if value > high {
+		return high
+	}
+	return value
+}
+
+func mixF(a f32, b f32, t f32) f32 {
+	return a + (b - a) * t
+}
+
+// easeF is a smooth step from 0 to 1 of t between start and end.
+func easeF(t f32, start f32, end f32) f32 {
+	u := clampF((t - start) / (end - start), 0.0, 1.0)
+	return u * u * (3.0 - 2.0 * u)
+}
+
+func angleWrap(angle f32) f32 {
+	a := angle
+	for a > Pi {
+		a = a - TwoPi
+	}
+	for a < 0.0 - Pi {
+		a = a + TwoPi
+	}
+	return a
+}
+
+// arcTangentUnit is atan of t for t from 0 to 1.
+func arcTangentUnit(t f32) f32 {
+	return 0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t)
+}
+
+// angleOfVector is atan2(y, x).
+func angleOfVector(y f32, x f32) f32 {
+	ax := f32.abs(x)
+	ay := f32.abs(y)
+	if ax < 0.000001 && ay < 0.000001 {
+		return 0.0
+	}
+	var r f32
+	if ax >= ay {
+		r = arcTangentUnit(ay / ax)
+	} else {
+		r = Pi * 0.5 - arcTangentUnit(ax / ay)
+	}
+	if x < 0.0 {
+		r = Pi - r
+	}
+	if y < 0.0 {
+		r = 0.0 - r
+	}
+	return r
+}
+
+// yawToward is the yaw that faces the direction dx dz. Yaw 0 faces +z and
+// the forward vector is (sin yaw, cos yaw).
+func yawToward(dx f32, dz f32) f32 {
+	return angleOfVector(dx, dz)
+}
+
+func lengthXZ(dx f32, dz f32) f32 {
+	return f32.sqrt(dx * dx + dz * dz)
+}
+
+// turnToward turns angle toward target by at most step.
+func turnToward(angle f32, target f32, step f32) f32 {
+	d := angleWrap(target - angle)
+	if d > step {
+		d = step
+	}
+	if d < 0.0 - step {
+		d = 0.0 - step
+	}
+	return angleWrap(angle + d)
+}
+
+// boolF is 1 for true and 0 for false.
+func boolF(b bool) f32 {
+	if b {
+		return 1.0
+	}
+	return 0.0
+}
+
+// fractOf is the part of x after the whole number, from 0 up to 1.
+func fractOf(x f32) f32 {
+	var r f32 = x - i32.f32(f32.i32(x))
+	if r < 0.0 {
+		r = r + 1.0
+	}
+	return r
+}

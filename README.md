@@ -6,17 +6,17 @@ and drawn with WebGL in the browser. The name is a working title.
 Play it at https://0magnet.github.io/cx-zombie-survival/
 
 Each version is kept in its own folder and stays playable. `v1/CHANGES.md`
-says what v1 has, and `v2/CHANGES.md` to `v5/CHANGES.md` what v2 to v5
+says what v1 has, and `v2/CHANGES.md` to `v6/CHANGES.md` what v2 to v6
 changed and why.
 
 ## Running it locally
 
-Serve the repository folder with any static file server and open `v5/`.
+Serve the repository folder with any static file server and open `v6/`.
 With the skywire CLI:
 
     skywire cli util serve -a 127.0.0.1:8080 .
 
-Then open http://localhost:8080/v5/. `?fps` shows the frame rate in the
+Then open http://localhost:8080/v6/. `?fps` shows the frame rate in the
 log. `?slow=N` runs the game N times slower, for frame by frame
 screenshots. `?scene=N` starts a test scene:
 
@@ -74,12 +74,17 @@ screenshots. `?scene=N` starts a test scene:
 | 66, 67 | v5: a companion rides the bus, a companion takes the stairs |
 | 70, 71, 72 | v5: a sleeper wakes for a companion, the girl boss and the player's view, the bus under bombs |
 | 74, 75 | v5: an axe against a mole tank, the whole invasion in view for screenshots |
+| 76, 77, 78 | v6: a shell lands beside the player, a zeppelin right overhead, the protest scatters |
+| 79, 80, 81 | v6: the promenade and the bay, the marina pier and the speed boat, the boat ride to the rig |
+| 82, 83 | v6: the oil rig deck, the drill log and the lift down the drill shaft |
+| 84, 85, 86 | v6: the secret base tunnel, the command room and the Lenin figure, the ending |
+| 87 | v6: a play-through from the invasion to the ending |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87.
 
 ## Tests
 
-`v5/tests/` holds a test per scene for the browser test driver in the
+`v6/tests/` holds a test per scene for the browser test driver in the
 [CX playground](https://github.com/skycoin/skycoin-cx-playground)
 (`browsertest`). Each test drives the scene with key presses and checks the
 events the game prints.
@@ -90,12 +95,14 @@ is the `.cx` files.
 ## Sign texts
 
 The protest signs show placeholder text. The texts are one marked list at
-the top of `v5/signs.cx`. The made up neon sign names are listed below it.
+the top of `v6/signs.cx`, and the made up neon sign names are listed below
+it. The v6 story texts, the Lenin lines and the goal lines that wait for
+Synth are marked lists at the top of `v6/coast.cx`.
 
 ## Screenshots
 
 The `shots/` folder holds screenshots taken in headless Brave, `v2-*.png`
-for v2, `v3-*.png` for v3, `v4-*.png` for v4 and `v5-*.png` for v5.
+for v2, `v3-*.png` for v3, `v4-*.png` for v4, `v5-*.png` for v5 and `v6-*.png` for v6.
 
 ## Tasks
 

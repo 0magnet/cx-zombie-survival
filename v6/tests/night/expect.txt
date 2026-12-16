@@ -1,0 +1,4 @@
+png street
+png rooftops
+contains street.txt @ready
+contains lines.txt @ready

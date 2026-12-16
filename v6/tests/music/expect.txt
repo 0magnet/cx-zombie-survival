@@ -1,0 +1,3 @@
+contains music.txt "loud":true
+contains music.txt "steady":true
+contains music.txt "clean":true
