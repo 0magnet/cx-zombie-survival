@@ -69,3 +69,9 @@ the top of `v3/signs.cx`. The made up neon sign names are listed below it.
 
 The `shots/` folder holds screenshots taken in headless Brave, `v2-*.png`
 for v2 and `v3-*.png` for v3.
+
+## Design documents
+
+`docs/` holds the prompt export, the world design, the stage plan and
+the review findings. `patches/` holds fixes for the saved versions, to
+apply to the version in progress.
