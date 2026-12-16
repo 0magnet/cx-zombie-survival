@@ -8,7 +8,8 @@ each saved and playable.
 
 - `prompt-export.txt` — every game prompt Synth sent in the trading chat,
   word for word with message ids and times, and the replies. 19 prompts,
-  6609 to 6696. Sent by Synth on 2026-12-16 and copied here unchanged.
+  6609 to 6696, sent on 2026-12-15 and 2026-12-16 (UTC) and copied here
+  unchanged.
 - `world-design.txt` — the world under the headings Synth gave in message
   6666, each section split into DECIDED (Synth's words), PROPOSED (options
   for him to accept, change or drop) and OPEN QUESTIONS. Written by the
@@ -23,6 +24,12 @@ each saved and playable.
 - `../patches/` — fixes held as patches, because v1 and v2 are saved
   versions and stay unchanged. The findings say what each patch does and
   how it was verified.
+
+The design files refer to each other by their original names:
+`zombie-prompt-export.txt` is `prompt-export.txt`, `zombie-world-design.txt`
+is `world-design.txt`, and `zombie-stage-plan.txt` is `stage-plan.txt`.
+The copies here are unchanged, so the references inside them still use
+the original names.
 
 ## Who decides what
 

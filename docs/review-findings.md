@@ -8,8 +8,8 @@ versions, so the fixes ship as a patch in `patches/`, not as edits to
 
 ## 1. Fixes in the patch
 
-`patches/v2-death-fixes.patch` carries both fixes, the test scene for the
-finisher bug, and the README/CHANGES lines.
+`patches/v2-death-fixes.patch` carries both fixes, the two test scenes
+for the finisher bug, and the README/CHANGES lines.
 
 ### B1. Dying mid-finisher freezes the grabbed zombie forever
 
@@ -20,11 +20,20 @@ finisher bug, and the README/CHANGES lines.
   `finisherUpdate` releases it, and that stops running when the player
   dies. `zombieUpdate` skips `ZombieHeld` (`v2/zombie.cx`).
 - Fix: the death branch of `playerHurt` releases the held zombie
-  (`ZombieDown`, stateTime 0) and prints `@ev release`.
-- Test: scene 25, `tests/finisher-death` — a second zombie lands one
+  (`ZombieDown`, stateTime 0) and prints `@ev release`, but only while
+  the target is still `ZombieHeld`. Late in the finisher the target is
+  already `ZombieDying` (the finisher's own kill lands before the
+  animation ends), and an unconditional release would stand a dead
+  zombie back up: the review's first round caught exactly that, and
+  scene 26 now pins it.
+- Tests: scene 25, `tests/finisher-death` — a second zombie lands one
   killing hit 1.3 s in, while the first is held. It checks the finisher
-  event, the release event, the dead state and the respawn. Verified:
-  passes with the fix, fails without it (`@ev release` missing).
+  event, the release event with its index (`@ev release 41`), the dead
+  state and the respawn. Scene 26, `tests/finisher-late-death` — the
+  killing hit lands at 2.2 s, after the finisher's own kill at ~2.0 s;
+  it checks that no release fires and the player still dies and
+  respawns. Verified: 25 fails without the release, 26 fails without
+  the held-only guard.
 
 ### B2. gliderLeave would stand a dead pilot back up (latent)
 
@@ -125,15 +134,64 @@ Open items for Synth (the design files carry the full lists):
 
 - Baseline at `a898e02`: all 16 v2 scenes pass the browser tests
   (`browsertest` from the CX playground, headless Brave, same machine).
-- With the patch: 17 scenes, the 16 above plus finisher-death. All pass.
-- Without the fix but with the scene: finisher-death fails on the
-  missing `@ev release`, so the test discriminates.
+- With the patch: 18 scenes, the 16 above plus finisher-death and
+  finisher-late-death. All pass.
+- Mutation checks: without the release block, finisher-death fails on
+  the missing `@ev release 41`; without the held-only guard,
+  finisher-late-death fails on a spurious release. Each test pins its
+  half of the fix.
 - Frame rate is as `v2/CHANGES.md` reports: roof 39 to 41 fps, survivor
   scene 25 to 30. Scene 7 draws outskirts zombies hidden behind a wall;
   culling is already left for v3 there. The patch adds no per-frame work
   outside the death paths.
 
-## 6. Applying the patch
+## 6. Review round 2 — findings and dispositions
+
+An 8-agent review pass (issue fidelity, correctness, security, quality,
+performance, test coverage) over the PR diff, cross-repo lightweight
+mode. One Critical, fixed; the rest disposed as follows.
+
+- **Critical — late-death revival (fixed).** The first release was
+  unconditional: death in the finisher's last ~0.6 s, after
+  `finisherUpdate` had already killed the target, set the dying zombie
+  back to `ZombieDown`, which stands up and chases at 0 hp and counts a
+  second kill. Fixed with the `ZombieHeld` guard and scene 26.
+- **Suggestion — export date (fixed).** `docs/README.md` said the
+  export was sent on 2026-12-16; 13 of the 19 prompts carry 2026-12-15
+  UTC timestamps. Now says both days.
+- **Suggestion — companion file names (fixed).** The design files refer
+  to each other as `zombie-*.txt`; the copies land as `docs/*.txt`.
+  `docs/README.md` now carries the name mapping; the copies stay
+  verbatim.
+- **Suggestion — test pins mechanism, not effect (partly fixed).** The
+  release check now pins the index (`@ev release 41`), and scene 26
+  asserts the absence of a release for the already-killed target.
+  `gameState` carries exactly one `state` field (the player's), so the
+  state substrings are effectively anchored. Asserting the released
+  zombie's own state would need a bridge change (zombie fields in
+  `@hud`); left out of this patch as beyond its scope.
+- **Suggestion — central finisher cancel (noted for v3).** A single
+  release at every exit from `StateFinisher`, or a fail-closed check in
+  `zombieUpdate`, would close the class for future interrupts. Death is
+  the only interrupt in v2 today; the guarded death-branch fix is the
+  surgical change, and the centralization is v3 material.
+- **Suggestion — hand-listed scene disjunction (kept).** Extending the
+  shared trigger line is the file's established pattern; a registry
+  would be a refactor addressing no current defect.
+- **Low confidence — zombiesAlert clobbering the killer (dismissed).**
+  `zombiesAlert` only flips `ZombieIdle` to `ZombieChase`
+  (`v2/zombie.cx`); it touches neither `attackWind` nor `speed`, and the
+  killer is already `Chase`. The timed hit is safe.
+- **Low confidence — stale finisherTarget index (dismissed).**
+  `finisherStart` sets the target before entering `StateFinisher`, and
+  the guard keys on `ZombieHeld`, which only the current finisher's
+  target can carry. A stale index cannot release an unrelated zombie.
+
+Security, performance and reuse passes found nothing: no secrets in the
+export (message 6696 asked for it to be published), no per-frame cost,
+no duplication beyond the deliberate verbatim records.
+
+## 7. Applying the patch
 
     git apply patches/v2-death-fixes.patch
 

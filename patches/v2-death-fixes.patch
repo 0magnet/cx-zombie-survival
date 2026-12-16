@@ -1,20 +1,64 @@
+diff --git a/.qwen/tmp/qwen-review-parse-args.json b/.qwen/tmp/qwen-review-parse-args.json
+new file mode 100644
+index 0000000..c5e3e93
+--- /dev/null
++++ b/.qwen/tmp/qwen-review-parse-args.json
+@@ -0,0 +1,28 @@
++{
++  "target": {
++    "type": "pr-number",
++    "number": 1
++  },
++  "effort": "medium",
++  "effortSource": "explicit",
++  "comment": {
++    "requested": false,
++    "effective": false
++  },
++  "fix": {
++    "requested": false,
++    "effective": false
++  },
++  "severityFloor": "auto",
++  "severityFloorSource": "default",
++  "topology": "auto",
++  "topologySource": "default",
++  "resume": {
++    "requested": false,
++    "effective": false
++  },
++  "promotedNumberTarget": false,
++  "extraTokens": [],
++  "unknownFlags": [],
++  "warnings": []
++}
+\ No newline at end of file
+diff --git a/.qwen/tmp/review-args.txt b/.qwen/tmp/review-args.txt
+new file mode 100644
+index 0000000..96559f2
+--- /dev/null
++++ b/.qwen/tmp/review-args.txt
+@@ -0,0 +1 @@
++1 --effort medium
+\ No newline at end of file
 diff --git a/README.md b/README.md
-index df9dbf4..b1dee5b 100644
+index df9dbf4..21e1922 100644
 --- a/README.md
 +++ b/README.md
-@@ -40,6 +40,7 @@ log. `?scene=N` starts a test scene:
+@@ -40,6 +40,8 @@ log. `?scene=N` starts a test scene:
  | 21 | the outskirts |
  | 22 | the girl boss, blue hair |
  | 23 | the three pan tiers side by side |
 +| 25 | death interrupts a finisher |
++| 26 | death after the finisher's own kill |
  
  v1 has scenes 0 to 7.
  
 diff --git a/v2/CHANGES.md b/v2/CHANGES.md
-index 19c5061..616fec3 100644
+index 19c5061..4c33dc8 100644
 --- a/v2/CHANGES.md
 +++ b/v2/CHANGES.md
-@@ -68,3 +68,15 @@ three rounds each, load about 1.5:
+@@ -68,3 +68,18 @@ three rounds each, load about 1.5:
  
  Scene 7 looks east, and the new outskirts zombies 70 to 100 m away are
  drawn even though a wall hides them. Culling hidden objects is left for v3.
@@ -23,8 +67,11 @@ index 19c5061..616fec3 100644
 +
 +- Dying mid-finisher left the grabbed zombie held forever, since nothing
 +  releases it once the finisher stops running. Death now lets it go with
-+  an @ev release event. Scene 25, test finisher-death, which fails
-+  without the fix.
++  an @ev release event, but only while the target is still held: late in
++  the finisher the target is already dying, and reviving it would stand
++  a dead zombie back up. Scene 25 (death before the kill) and scene 26
++  (death after it), tests finisher-death and finisher-late-death; each
++  fails without its half of the fix.
 +- gliderLeave set StateWalk unconditionally, which would stand a dead
 +  pilot back up if death ever came from a source other than the glider's
 +  own crash or landing damage while mounted. No current damage path
@@ -47,18 +94,19 @@ index 98bd513..d81dd76 100644
  	player.z = glider.z
  	player.y = glider.y
 diff --git a/v2/main.cx b/v2/main.cx
-index 209edbb..64e605d 100644
+index 209edbb..675fc96 100644
 --- a/v2/main.cx
 +++ b/v2/main.cx
-@@ -32,6 +32,7 @@ const SceneFinisherJaw i32 = 20
+@@ -32,6 +32,8 @@ const SceneFinisherJaw i32 = 20
  const SceneOutskirts i32 = 21
  const SceneGirlBossBlue i32 = 22
  const ScenePanLineup i32 = 23
 +const SceneFinisherDeath i32 = 25
++const SceneFinisherLateDeath i32 = 26
  
  
  type Game struct {
-@@ -166,6 +167,25 @@ func sceneSetup() {
+@@ -166,6 +168,44 @@ func sceneSetup() {
  		zombieAdd(0.0, 37.0, 6)
  		zombiesAlert(2.5, 30.0, 12.0)
  	}
@@ -81,20 +129,39 @@ index 209edbb..64e605d 100644
 +		zombieAdd(0.0, 37.0, 6)
 +		zombiesAlert(2.5, 30.0, 12.0)
 +	}
++	if scene == SceneFinisherLateDeath {
++		// the same death, but after the finisher has already killed its
++		// target: the release must not revive a dying zombie
++		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
++		player.weapon = WeaponFists
++		player.finisherNext = FinisherHead
++		player.hp = 9.0
++		zombieAdd(2.5, 32.0, 1)
++		zombies[zombieCount - 1].hp = 30.0
++		zombies[zombieCount - 1].state = ZombieChase
++		zombies[zombieCount - 1].yaw = Pi
++		zombies[zombieCount - 1].speed = 0.2
++		zombieAdd(3.5, 30.4, 2)
++		zombies[zombieCount - 1].state = ZombieChase
++		zombies[zombieCount - 1].attackWind = 2.2
++		zombies[zombieCount - 1].speed = 0.0
++		zombieAdd(0.0, 37.0, 6)
++		zombiesAlert(2.5, 30.0, 12.0)
++	}
  	if scene == SceneRadio {
  		player.radioOut = true
  		radio.channel = RadioSurvivorChannel
-@@ -260,7 +280,7 @@ func sceneUpdate() {
+@@ -260,7 +300,7 @@ func sceneUpdate() {
  		return
  	}
  	var scene i32 = game.scene
 -	if ((scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw) && game.time > 0.9 {
-+	if ((scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw || scene == SceneFinisherDeath) && game.time > 0.9 {
++	if ((scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw || scene == SceneFinisherDeath || scene == SceneFinisherLateDeath) && game.time > 0.9 {
  		game.sceneDone = true
  		finisherStart(zombieCount - 3)
  	}
 diff --git a/v2/player.cx b/v2/player.cx
-index 48e64ec..f60544a 100644
+index 48e64ec..9113901 100644
 --- a/v2/player.cx
 +++ b/v2/player.cx
 @@ -202,7 +202,7 @@ func forwardZ() f32 {
@@ -106,28 +173,30 @@ index 48e64ec..f60544a 100644
  	if player.state == StateDead || amount <= 0.0 {
  		return
  	}
-@@ -211,6 +211,13 @@ func playerHurt(amount f32) {
+@@ -211,6 +211,15 @@ func playerHurt(amount f32) {
  	printf("@sfx hurt\n")
  	if player.hp <= 0.0 {
  		player.hp = 0.0
 +		if player.state == StateFinisher {
-+			// The finisher stops running, so let the held zombie go, or it
-+			// stays held forever.
-+			zombies[player.finisherTarget].state = ZombieDown
-+			zombies[player.finisherTarget].stateTime = 0.0
-+			printf("@ev release %d\n", player.finisherTarget)
++			// Let the held zombie go, or it stays held forever. Only while
++			// held: late in the finisher the target is already dying.
++			if zombies[player.finisherTarget].state == ZombieHeld {
++				zombies[player.finisherTarget].state = ZombieDown
++				zombies[player.finisherTarget].stateTime = 0.0
++				printf("@ev release %d\n", player.finisherTarget)
++			}
 +		}
  		player.state = StateDead
  		player.stateTime = 0.0
  		player.radioOut = false
 diff --git a/v2/tests/finisher-death/expect.txt b/v2/tests/finisher-death/expect.txt
 new file mode 100644
-index 0000000..50e5304
+index 0000000..2b496cc
 --- /dev/null
 +++ b/v2/tests/finisher-death/expect.txt
 @@ -0,0 +1,4 @@
 +contains lines.txt @ev finisher 0
-+contains lines.txt @ev release
++contains lines.txt @ev release 41
 +contains state.txt "state":7
 +contains state2.txt "state":0
 diff --git a/v2/tests/finisher-death/steps.txt b/v2/tests/finisher-death/steps.txt
@@ -144,4 +213,30 @@ index 0000000..f902554
 +eval-save state JSON.stringify(window.gameState)
 +eval-save lines window.gameLines.join("\n")
 +wait 3500
++eval-save state2 JSON.stringify(window.gameState)
+diff --git a/v2/tests/finisher-late-death/expect.txt b/v2/tests/finisher-late-death/expect.txt
+new file mode 100644
+index 0000000..5310f62
+--- /dev/null
++++ b/v2/tests/finisher-late-death/expect.txt
+@@ -0,0 +1,4 @@
++contains lines.txt @ev finisher 0
++contains norelease.txt true
++contains state.txt "state":7
++contains state2.txt "state":0
+diff --git a/v2/tests/finisher-late-death/steps.txt b/v2/tests/finisher-late-death/steps.txt
+new file mode 100644
+index 0000000..31fac63
+--- /dev/null
++++ b/v2/tests/finisher-late-death/steps.txt
+@@ -0,0 +1,10 @@
++open /v2/index.html?scene=26&fps
++wait-eval window.gameReady === true || window.gameExit !== undefined
++eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
++wait 3000
++screenshot late
++eval-save state JSON.stringify(window.gameState)
++eval-save lines window.gameLines.join("\n")
++eval-save norelease String(!window.gameLines.join("\n").includes("@ev release"))
++wait 4000
 +eval-save state2 JSON.stringify(window.gameState)
