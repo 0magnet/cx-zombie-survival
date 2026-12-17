@@ -3,36 +3,36 @@ package main
 // sceneSetup puts the player where a test scene starts.
 // task 00082 R01 Fon, 00130 R05
 func sceneSetup() {
-	global game, glider, zombies, zombieCount, survivors, story, boat, marchers, generator, farm, bus, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount, survivalState
+	global game, zombies, zombieCount, survivors, story, boat, marchers, generator, farm, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount, survivalState
 	var scene i32 = game.scene
 	if scene == SceneGlider {
 		gliderMount()
-		glider.x = -6.0
-		glider.y = 38.0
-		glider.z = -8.0
-		glider.fuel = 55.0
-		glider.pitch = -0.05
+		survivalState.area.glider.x = -6.0
+		survivalState.area.glider.y = 38.0
+		survivalState.area.glider.z = -8.0
+		survivalState.area.glider.fuel = 55.0
+		survivalState.area.glider.pitch = -0.05
 		game.throttleHeld = true
 	}
 	if scene == SceneGliderNoFuel {
 		// over the avenue with a few seconds of fuel: it runs dry, glides
 		// down and lands in the street
 		gliderMount()
-		glider.x = 0.0
-		glider.y = 12.0
-		glider.z = -40.0
-		glider.yaw = 0.0
-		glider.fuel = 1.5
+		survivalState.area.glider.x = 0.0
+		survivalState.area.glider.y = 12.0
+		survivalState.area.glider.z = -40.0
+		survivalState.area.glider.yaw = 0.0
+		survivalState.area.glider.fuel = 1.5
 		game.throttleHeld = true
 	}
 	if scene == SceneGliderCrash {
 		// low, at full throttle, into the side of the start tower
 		gliderMount()
-		glider.x = 0.0
-		glider.y = 14.0
-		glider.z = -30.0
-		glider.yaw = 0.0 - Pi * 0.5
-		glider.fuel = 50.0
+		survivalState.area.glider.x = 0.0
+		survivalState.area.glider.y = 14.0
+		survivalState.area.glider.z = -30.0
+		survivalState.area.glider.yaw = 0.0 - Pi * 0.5
+		survivalState.area.glider.fuel = 50.0
 		game.throttleHeld = true
 	}
 	if (scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw {
@@ -304,7 +304,7 @@ func sceneSetup() {
 		zombies[zombieCount - 1].hp = 1000.0
 	}
 	if scene == SceneBusView {
-		bus.plates = true
+		survivalState.area.bus.plates = true
 		playerPlace(121.0, 0.0, -66.0, yawToward(7.0, -7.0), -0.08)
 	}
 	if scene == SceneBaseBench {
@@ -476,10 +476,10 @@ func sceneSetup() {
 		soldierCount = 0
 		zombiesKillNear(128.0, -60.0, 26.0)
 		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
-		bus.mounted = true
-		bus.lookYaw = 0.0
-		bus.speed = 0.0
-		bus.windowWait = 1.0
+		survivalState.area.bus.mounted = true
+		survivalState.area.bus.lookYaw = 0.0
+		survivalState.area.bus.speed = 0.0
+		survivalState.area.bus.windowWait = 1.0
 		survivalState.shared.player.state = StateBus
 		survivalState.shared.player.stateTime = 0.0
 		survivalState.shared.player.radioOut = false
@@ -492,14 +492,14 @@ func sceneSetup() {
 		survivalState.shared.player.x = busPointX(2.4, 0.6)
 		survivalState.shared.player.z = busPointZ(2.4, 0.6)
 		survivalState.shared.player.y = 0.35
-		survivalState.shared.player.yaw = angleWrap(bus.yaw + bus.lookYaw)
+		survivalState.shared.player.yaw = angleWrap(survivalState.area.bus.yaw + survivalState.area.bus.lookYaw)
 		survivalState.shared.player.grounded = true
 		// puts the following survivors near the bus in its rows.
 		var row i32 = 0
 		var k i32
 		for k = 0; k < survivorCount; k++ {
 			if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].order == OrderFollow {
-				if lengthXZ(survivors[k].x - bus.x, survivors[k].z - bus.z) < 16.0 {
+				if lengthXZ(survivors[k].x - survivalState.area.bus.x, survivors[k].z - survivalState.area.bus.z) < 16.0 {
 					survivors[k].riding = true
 					survivors[k].climb = false
 					survivors[k].row = row
@@ -510,9 +510,9 @@ func sceneSetup() {
 		}
 		companionsRide()
 		printf("@sfx land\n")
-		printf("@ev bus mount %d\n", boolNumber(bus.plates))
+		printf("@ev bus mount %d\n", boolNumber(survivalState.area.bus.plates))
 		printf("@say The keys are in it. The engine catches on the second try.\n")
-		bus.hp = 30.0
+		survivalState.area.bus.hp = 30.0
 		invasionSceneStart()
 		game.trailWait = 1.0
 	}
@@ -717,12 +717,12 @@ func sceneSetup() {
 		invasionSceneStart()
 		if scene == SceneRallyHigh {
 			gliderMount()
-			glider.x = RallyX - 26.0
-			glider.y = 20.0
-			glider.z = RallyZ - 26.0
-			glider.yaw = yawToward(1.0, 1.0)
-			glider.pitch = -0.3
-			glider.fuel = 50.0
+			survivalState.area.glider.x = RallyX - 26.0
+			survivalState.area.glider.y = 20.0
+			survivalState.area.glider.z = RallyZ - 26.0
+			survivalState.area.glider.yaw = yawToward(1.0, 1.0)
+			survivalState.area.glider.pitch = -0.3
+			survivalState.area.glider.fuel = 50.0
 		} else if scene == SceneRallyWide {
 			playerPlace(RallyX - 7.0, 0.0, RallyZ - 30.0, yawToward(0.25, 1.0), 0.08)
 		} else if scene == SceneRallySide {

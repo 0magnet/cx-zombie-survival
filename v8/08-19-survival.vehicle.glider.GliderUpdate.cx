@@ -2,9 +2,9 @@ package main
 
 // task 00078 R01 Fon, 00126 R05
 func gliderUpdate(dt f32) {
-	global glider, game, survivalState
-	glider.propeller = glider.propeller + dt * (4.0 + glider.throttle * 40.0)
-	if !glider.mounted {
+	global game, survivalState
+	survivalState.area.glider.propeller = survivalState.area.glider.propeller + dt * (4.0 + survivalState.area.glider.throttle * 40.0)
+	if !survivalState.area.glider.mounted {
 		return
 	}
 	// playerHurt only sets the dead state; the glider lets go here (R18: no call cycle)
@@ -13,46 +13,46 @@ func gliderUpdate(dt f32) {
 		return
 	}
 	// mouse and A D bank and turn, mouse up and down pitch
-	glider.roll = clampF(glider.roll + survivalState.shared.input.lookX * 0.0035 + keyAxis(KeyRight, KeyLeft) * dt * 1.2, -0.75, 0.75)
-	glider.roll = glider.roll * clampF(1.0 - dt * 0.6, 0.0, 1.0)
-	glider.yaw = angleWrap(glider.yaw - glider.roll * 1.15 * dt)
-	glider.pitch = clampF(glider.pitch - survivalState.shared.input.lookY * 0.0025, -0.6, 0.38)
-	glider.pitch = mixF(glider.pitch, -0.04, clampF(dt * 0.4, 0.0, 1.0))
-	glider.throttle = 0.0
-	if (keyDown(KeyForward) || game.throttleHeld) && glider.fuel > 0.0 {
-		glider.throttle = 1.0
-		glider.fuel = f32.max(0.0, glider.fuel - GliderFuelBurn * dt)
-		if glider.fuel <= 0.0 {
+	survivalState.area.glider.roll = clampF(survivalState.area.glider.roll + survivalState.shared.input.lookX * 0.0035 + keyAxis(KeyRight, KeyLeft) * dt * 1.2, -0.75, 0.75)
+	survivalState.area.glider.roll = survivalState.area.glider.roll * clampF(1.0 - dt * 0.6, 0.0, 1.0)
+	survivalState.area.glider.yaw = angleWrap(survivalState.area.glider.yaw - survivalState.area.glider.roll * 1.15 * dt)
+	survivalState.area.glider.pitch = clampF(survivalState.area.glider.pitch - survivalState.shared.input.lookY * 0.0025, -0.6, 0.38)
+	survivalState.area.glider.pitch = mixF(survivalState.area.glider.pitch, -0.04, clampF(dt * 0.4, 0.0, 1.0))
+	survivalState.area.glider.throttle = 0.0
+	if (keyDown(KeyForward) || game.throttleHeld) && survivalState.area.glider.fuel > 0.0 {
+		survivalState.area.glider.throttle = 1.0
+		survivalState.area.glider.fuel = f32.max(0.0, survivalState.area.glider.fuel - GliderFuelBurn * dt)
+		if survivalState.area.glider.fuel <= 0.0 {
 			printf("@say The engine coughs and dies. Pick a roof, or the street.\n")
 			printf("@ev fuelout\n")
 		}
 	}
-	var accel f32 = glider.throttle * 7.0 - (glider.speed - 12.0) * 0.6 - f32.sin(glider.pitch) * 9.0
-	glider.speed = clampF(glider.speed + accel * dt, 5.0, 30.0)
-	sink := 2.6 - glider.throttle * 4.4
-	if glider.speed < 9.0 {
-		sink = sink + (9.0 - glider.speed) * 1.3
+	var accel f32 = survivalState.area.glider.throttle * 7.0 - (survivalState.area.glider.speed - 12.0) * 0.6 - f32.sin(survivalState.area.glider.pitch) * 9.0
+	survivalState.area.glider.speed = clampF(survivalState.area.glider.speed + accel * dt, 5.0, 30.0)
+	sink := 2.6 - survivalState.area.glider.throttle * 4.4
+	if survivalState.area.glider.speed < 9.0 {
+		sink = sink + (9.0 - survivalState.area.glider.speed) * 1.3
 	}
-	glider.climb = glider.speed * f32.sin(glider.pitch) - sink
-	var h f32 = glider.speed * f32.cos(glider.pitch)
-	var nx f32 = glider.x + f32.sin(glider.yaw) * h * dt
-	var nz f32 = glider.z + f32.cos(glider.yaw) * h * dt
-	var ny f32 = glider.y + glider.climb * dt
+	survivalState.area.glider.climb = survivalState.area.glider.speed * f32.sin(survivalState.area.glider.pitch) - sink
+	var h f32 = survivalState.area.glider.speed * f32.cos(survivalState.area.glider.pitch)
+	var nx f32 = survivalState.area.glider.x + f32.sin(survivalState.area.glider.yaw) * h * dt
+	var nz f32 = survivalState.area.glider.z + f32.cos(survivalState.area.glider.yaw) * h * dt
+	var ny f32 = survivalState.area.glider.y + survivalState.area.glider.climb * dt
 	if nx < MapMinX || nx > MapMaxX || nz < MapMinZ || nz > MapMaxZ {
-		glider.yaw = angleWrap(glider.yaw + Pi * dt)
+		survivalState.area.glider.yaw = angleWrap(survivalState.area.glider.yaw + Pi * dt)
 		nx = clampF(nx, MapMinX, MapMaxX)
 		nz = clampF(nz, MapMinZ, MapMaxZ)
 	}
 	k := solidAt(nx, nz, 0.45, ny - 0.1, ny + 1.6)
 	if k >= 0 {
-		if glider.y >= survivalState.area.solids[k].y1 - 0.35 {
+		if survivalState.area.glider.y >= survivalState.area.solids[k].y1 - 0.35 {
 			// came down on a roof or a top
-			glider.x = nx
-			glider.z = nz
-			glider.y = survivalState.area.solids[k].y1
+			survivalState.area.glider.x = nx
+			survivalState.area.glider.z = nz
+			survivalState.area.glider.y = survivalState.area.solids[k].y1
 			landing := 0.0
-			if glider.climb < -7.0 {
-				landing = (0.0 - glider.climb - 7.0) * 5.0
+			if survivalState.area.glider.climb < -7.0 {
+				landing = (0.0 - survivalState.area.glider.climb - 7.0) * 5.0
 			}
 			printf("@sfx land\n")
 			printf("@ev land roof %d\n", f32.i32(landing))
@@ -62,39 +62,39 @@ func gliderUpdate(dt f32) {
 		// flew into a wall: the pilot drops off
 		printf("@sfx hit\n")
 		printf("@ev crash %d\n", f32.i32(f32.max(0.0, h * 1.4 - 6.0)))
-		glider.speed = 0.0
-		glider.climb = -2.0
+		survivalState.area.glider.speed = 0.0
+		survivalState.area.glider.climb = -2.0
 		// back off far enough that a new launch is clear of the wall
-		glider.x = glider.x - f32.sin(glider.yaw) * 1.5
-		glider.z = glider.z - f32.cos(glider.yaw) * 1.5
+		survivalState.area.glider.x = survivalState.area.glider.x - f32.sin(survivalState.area.glider.yaw) * 1.5
+		survivalState.area.glider.z = survivalState.area.glider.z - f32.cos(survivalState.area.glider.yaw) * 1.5
 		gliderLeave(f32.max(0.0, h * 1.4 - 6.0))
 		return
 	}
 	ground := groundAt(nx, nz, 0.45, ny + 0.5, 0.0)
-	glider.x = nx
-	glider.z = nz
-	glider.y = ny
+	survivalState.area.glider.x = nx
+	survivalState.area.glider.z = nz
+	survivalState.area.glider.y = ny
 	if ny <= ground {
-		glider.y = ground
+		survivalState.area.glider.y = ground
 		landing := 0.0
-		if glider.climb < -7.0 {
-			landing = (0.0 - glider.climb - 7.0) * 5.0
+		if survivalState.area.glider.climb < -7.0 {
+			landing = (0.0 - survivalState.area.glider.climb - 7.0) * 5.0
 		}
 		printf("@sfx land\n")
 		printf("@ev land ground %d\n", f32.i32(landing))
 		gliderLeave(landing)
 		return
 	}
-	survivalState.shared.player.x = glider.x
-	survivalState.shared.player.y = glider.y
-	survivalState.shared.player.z = glider.z
-	survivalState.shared.player.yaw = glider.yaw
-	glider.engineWait = glider.engineWait - dt
-	if glider.engineWait <= 0.0 {
-		glider.engineWait = 0.2
-		level := 0.25 + glider.throttle * 0.75
-		if level != glider.engineSent {
-			glider.engineSent = level
+	survivalState.shared.player.x = survivalState.area.glider.x
+	survivalState.shared.player.y = survivalState.area.glider.y
+	survivalState.shared.player.z = survivalState.area.glider.z
+	survivalState.shared.player.yaw = survivalState.area.glider.yaw
+	survivalState.area.glider.engineWait = survivalState.area.glider.engineWait - dt
+	if survivalState.area.glider.engineWait <= 0.0 {
+		survivalState.area.glider.engineWait = 0.2
+		level := 0.25 + survivalState.area.glider.throttle * 0.75
+		if level != survivalState.area.glider.engineSent {
+			survivalState.area.glider.engineSent = level
 			printf("@engine %f\n", level)
 		}
 	}

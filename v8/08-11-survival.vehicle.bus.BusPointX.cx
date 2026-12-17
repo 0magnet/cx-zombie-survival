@@ -4,6 +4,6 @@ package main
 // frame lies in the world.
 // task 00078 R01 Fof, 00126 R05
 func busPointX(forward f32, left f32) f32 {
-	global bus
-	return bus.x + f32.sin(bus.yaw) * forward + f32.cos(bus.yaw) * left
+	global survivalState
+	return survivalState.area.bus.x + f32.sin(survivalState.area.bus.yaw) * forward + f32.cos(survivalState.area.bus.yaw) * left
 }

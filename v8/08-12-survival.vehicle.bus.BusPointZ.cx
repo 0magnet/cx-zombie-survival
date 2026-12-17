@@ -2,6 +2,6 @@ package main
 
 // task 00078 R01 Fof, 00126 R05
 func busPointZ(forward f32, left f32) f32 {
-	global bus
-	return bus.z + f32.cos(bus.yaw) * forward - f32.sin(bus.yaw) * left
+	global survivalState
+	return survivalState.area.bus.z + f32.cos(survivalState.area.bus.yaw) * forward - f32.sin(survivalState.area.bus.yaw) * left
 }

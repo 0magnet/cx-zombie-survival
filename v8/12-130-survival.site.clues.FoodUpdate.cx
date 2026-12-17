@@ -4,7 +4,7 @@ package main
 // way to heal. L switches the flashlight.
 // task 00077 R01 Fon, 00125 R05
 func foodUpdate(dt f32) {
-	global bus, survivalState
+	global survivalState
 	if keyPressed(KeyEat) && survivalState.shared.player.state != StateDead {
 		if survivalState.shared.inventory[ItemFood] <= 0 {
 			printf("@say Nothing to eat.\n")
@@ -36,7 +36,7 @@ func foodUpdate(dt f32) {
 	if survivalState.shared.player.flashlight && survivalState.shared.inventory[ItemFlashlight] > 0 {
 		survivalState.shared.renderer.beam = 1.0
 	}
-	if bus.mounted {
+	if survivalState.area.bus.mounted {
 		survivalState.shared.renderer.beam = 1.7
 	}
 }

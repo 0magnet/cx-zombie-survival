@@ -4,14 +4,14 @@ package main
 // gauge clamped to its middle.
 // task 00088 R01 Fon, 00136 R05
 func gliderBarDraw(time f32) {
-	global glider
-	shake := f32.sin(time * 50.0) * 0.002 * glider.throttle
-	viewObject(0.0, -0.36 + shake, 0.66, 0.0, 0.0, 0.0 - glider.roll * 0.3)
+	global survivalState
+	shake := f32.sin(time * 50.0) * 0.002 * survivalState.area.glider.throttle
+	viewObject(0.0, -0.36 + shake, 0.66, 0.0, 0.0, 0.0 - survivalState.area.glider.roll * 0.3)
 	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.1, 0.025, 0.025, 0.0, 0.72, 0.74, 0.76, MaterialPlain)
 	partDraw(-0.55, 0.0, 0.0, -0.35, 0.0, -0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, MaterialPlain)
 	partDraw(0.55, 0.0, 0.0, -0.35, 0.0, 0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, MaterialPlain)
 	// fuel gauge: a dark housing and a bar from red to green, fed from the left
-	f := clampF(glider.fuel / 100.0, 0.0, 1.0)
+	f := clampF(survivalState.area.glider.fuel / 100.0, 0.0, 1.0)
 	partDraw(0.0, 0.04, -0.005, 0.0, 0.0, 0.0, 0.13, 0.045, 0.03, 0.0, 0.08, 0.08, 0.09, MaterialPlain)
 	width := 0.11 * f + 0.001
 	partDraw(-0.055 + width * 0.5, 0.04, -0.022, 0.0, 0.0, 0.0, width, 0.022, 0.003, 0.0, 1.0 - f, 0.25 + f * 0.75, 0.15, MaterialGlow)

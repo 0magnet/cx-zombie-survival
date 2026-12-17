@@ -185,8 +185,6 @@
 08-05-survival.vehicle.glider.GliderFuel.cx
 08-06-survival.vehicle.bus.Bus.cx
 08-07-survival.vehicle.glider.Glider.cx
-08-08-survival.vehicle.bus.BusInstance.cx
-08-09-survival.vehicle.glider.GliderInstance.cx
 08-10-survival.vehicle.bus.BusReset.cx
 08-11-survival.vehicle.bus.BusPointX.cx
 08-12-survival.vehicle.bus.BusPointZ.cx

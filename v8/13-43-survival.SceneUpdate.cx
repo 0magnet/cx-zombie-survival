@@ -2,7 +2,7 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func sceneUpdate() {
-	global game, zombieCount, story, farmTankHp, farm, bus, boat, invasion, clueFound, generator, survivalState
+	global game, zombieCount, story, farmTankHp, farm, boat, invasion, clueFound, generator, survivalState
 	if game.sceneDone {
 		return
 	}
@@ -41,11 +41,11 @@ func sceneUpdate() {
 			printf("@ev farm at shaft\n")
 		}
 	}
-	if scene == SceneBusBomb && bus.mounted {
+	if scene == SceneBusBomb && survivalState.area.bus.mounted {
 		game.trailWait = game.trailWait - game.frameTime
 		if game.trailWait <= 0.0 {
 			game.trailWait = 1.2
-			invasionBlast(bus.x + 4.0, 0.0, bus.z, 6.0, 38.0)
+			invasionBlast(survivalState.area.bus.x + 4.0, 0.0, survivalState.area.bus.z, 6.0, 38.0)
 		}
 	}
 	if scene == SceneBlastNear && game.trailStep == 0 {

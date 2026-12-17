@@ -1,4 +1,0 @@
-package main
-
-// task 00138 R06, 00150 R07, 00175 R11, 00188 R13
-var bus Bus

@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, glider, perf, story, invasion, rallyReady, zombies, zombieCount, survivalState
+	global game, perf, story, invasion, rallyReady, zombies, zombieCount, survivalState
 	survivalStateInit()
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
@@ -147,10 +147,10 @@ func main() {
 		var pitch f32 = survivalState.shared.player.pitch
 		var roll f32 = survivalState.shared.player.roll
 		if survivalState.shared.player.state == StateGlide {
-			cameraY = glider.y + 0.45
-			yaw = glider.yaw
-			pitch = glider.pitch * 0.6 - 0.1
-			roll = glider.roll * 0.8
+			cameraY = survivalState.area.glider.y + 0.45
+			yaw = survivalState.area.glider.yaw
+			pitch = survivalState.area.glider.pitch * 0.6 - 0.1
+			roll = survivalState.area.glider.roll * 0.8
 		}
 		if survivalState.shared.player.state == StateWalk && survivalState.shared.player.grounded {
 			cameraY = cameraY + f32.abs(f32.sin(survivalState.shared.player.bob)) * 0.04

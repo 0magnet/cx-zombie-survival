@@ -4,7 +4,7 @@ package main
 // within range, then it stops and fires. It looks again twice a second.
 // task 00081 R01 Fon, 00129 R05, 00217 R16
 func trooperThink(k i32, dt f32) {
-	global troopers, invasion, invaderLines, story, bus, survivalState
+	global troopers, invasion, invaderLines, story, survivalState
 	var x f32 = troopers[k].x
 	var z f32 = troopers[k].z
 	var dx f32 = survivalState.shared.player.x - x
@@ -69,17 +69,17 @@ func trooperThink(k i32, dt f32) {
 					// takes health off the bus, from blasts and rifle rounds in the
 					// invasion; the plates take half of it. At none it is a wreck: the driver
 					// is thrown out and it does not drive again (task 00033, the damage half).
-					if !bus.wrecked {
+					if !survivalState.area.bus.wrecked {
 						var taken f32 = 2.0
-						if bus.plates {
+						if survivalState.area.bus.plates {
 							taken = 2.0 * 0.5
 						}
-						bus.hp = bus.hp - taken
+						survivalState.area.bus.hp = survivalState.area.bus.hp - taken
 						printf("@sfx clang\n")
-						printf("@ev bus hurt %d\n", roundI(f32.max(0.0, bus.hp)))
-						if !(bus.hp > 0.0) {
-							bus.hp = 0.0
-							bus.wrecked = true
+						printf("@ev bus hurt %d\n", roundI(f32.max(0.0, survivalState.area.bus.hp)))
+						if !(survivalState.area.bus.hp > 0.0) {
+							survivalState.area.bus.hp = 0.0
+							survivalState.area.bus.wrecked = true
 							printf("@ev bus wrecked\n")
 							printf("@say The bus is done for. Out, now!\n")
 							busLeave()

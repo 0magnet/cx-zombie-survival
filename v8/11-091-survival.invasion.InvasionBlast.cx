@@ -4,7 +4,7 @@ package main
 // shake, and damage that falls off to nothing at radius, to everyone.
 // task 00081 R01 Fon, 00129 R05
 func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
-	global invasion, zombies, zombieCount, troopers, moles, bus, survivalState
+	global invasion, zombies, zombieCount, troopers, moles, survivalState
 	invasion.blasts++
 	var j i32
 	for j = 0; j < 6; j++ {
@@ -35,17 +35,17 @@ func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
 	if pd < radius && f32.abs(survivalState.shared.player.y - y) < radius && !survivalState.shared.player.under {
 		var hurt f32 = damage * (1.0 - pd / radius)
 		if survivalState.shared.player.state == StateBus {
-			if !bus.wrecked {
+			if !survivalState.area.bus.wrecked {
 				var taken f32 = hurt
-				if bus.plates {
+				if survivalState.area.bus.plates {
 					taken = hurt * 0.5
 				}
-				bus.hp = bus.hp - taken
+				survivalState.area.bus.hp = survivalState.area.bus.hp - taken
 				printf("@sfx clang\n")
-				printf("@ev bus hurt %d\n", roundI(f32.max(0.0, bus.hp)))
-				if !(bus.hp > 0.0) {
-					bus.hp = 0.0
-					bus.wrecked = true
+				printf("@ev bus hurt %d\n", roundI(f32.max(0.0, survivalState.area.bus.hp)))
+				if !(survivalState.area.bus.hp > 0.0) {
+					survivalState.area.bus.hp = 0.0
+					survivalState.area.bus.wrecked = true
 					printf("@ev bus wrecked\n")
 					printf("@say The bus is done for. Out, now!\n")
 					busLeave()

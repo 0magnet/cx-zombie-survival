@@ -4,7 +4,7 @@ package main
 // moves: one behind the other on the left, behind the driver.
 // task 00086 R01 Fon, 00134 R05
 func companionsRide() {
-	global survivors, survivorCount, bus
+	global survivors, survivorCount, survivalState
 	var k i32
 	for k = 0; k < survivorCount; k++ {
 		if survivors[k].riding {
@@ -12,7 +12,7 @@ func companionsRide() {
 			survivors[k].x = busPointX(forward, 0.6)
 			survivors[k].z = busPointZ(forward, 0.6)
 			survivors[k].y = 0.35
-			survivors[k].yaw = bus.yaw
+			survivors[k].yaw = survivalState.area.bus.yaw
 		}
 	}
 }

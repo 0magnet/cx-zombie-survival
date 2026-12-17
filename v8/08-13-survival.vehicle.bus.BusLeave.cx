@@ -4,11 +4,11 @@ package main
 // something stands there.
 // task 00078 R01 Fon, 00126 R05
 func busLeave() {
-	global bus, survivors, survivorCount, survivalState
-	if !bus.mounted {
+	global survivors, survivorCount, survivalState
+	if !survivalState.area.bus.mounted {
 		return
 	}
-	bus.mounted = false
+	survivalState.area.bus.mounted = false
 	// lets them out of the door after the player.
 	var k i32
 	for k = 0; k < survivorCount; k++ {
@@ -22,9 +22,9 @@ func busLeave() {
 			printf("@ev companion unseat %d\n", k)
 		}
 	}
-	bus.speed = 0.0
+	survivalState.area.bus.speed = 0.0
 	printf("@engine 0\n")
-	bus.engineSent = 0.0
+	survivalState.area.bus.engineSent = 0.0
 	if survivalState.shared.player.state == StateDead {
 		return
 	}
@@ -38,7 +38,7 @@ func busLeave() {
 	survivalState.shared.player.x = ox
 	survivalState.shared.player.z = oz
 	survivalState.shared.player.y = groundAt(ox, oz, BodyRadius, 0.5, StepHeight)
-	survivalState.shared.player.yaw = bus.yaw
+	survivalState.shared.player.yaw = survivalState.area.bus.yaw
 	survivalState.shared.player.vx = 0.0
 	survivalState.shared.player.vz = 0.0
 	survivalState.shared.player.vy = 0.0

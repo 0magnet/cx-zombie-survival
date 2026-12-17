@@ -6,20 +6,20 @@ package main
 // cab instead of the body's outside, so the walls do not hide the road.
 // task 00078 R01 Fon, 00126 R05
 func busDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
-	global bus, survivalState
+	global survivalState
 	if survivalState.shared.player.under {
 		return
 	}
-	var dx f32 = bus.x - cameraX
-	var dz f32 = bus.z - cameraZ
-	if dx * dx + dz * dz > 110.0 * 110.0 || !inView(bus.x, bus.z, 6.0, cameraX, cameraZ, fx, fz) {
+	var dx f32 = survivalState.area.bus.x - cameraX
+	var dz f32 = survivalState.area.bus.z - cameraZ
+	if dx * dx + dz * dz > 110.0 * 110.0 || !inView(survivalState.area.bus.x, survivalState.area.bus.z, 6.0, cameraX, cameraZ, fx, fz) {
 		return
 	}
-	objectSet(bus.x, 0.0, bus.z, bus.yaw, 0.0, 0.0, false)
+	objectSet(survivalState.area.bus.x, 0.0, survivalState.area.bus.z, survivalState.area.bus.yaw, 0.0, 0.0, false)
 	var yr f32 = 0.95
 	var yg f32 = 0.7
 	var yb f32 = 0.12
-	var inside bool = bus.mounted
+	var inside bool = survivalState.area.bus.mounted
 	partDraw(0.0, 0.3, -0.1, 0.0, 0.0, 0.0, 2.4, 0.3, 9.9, 0.5, 0.06, 0.06, 0.06, MaterialPlain)
 	if !inside {
 		partDraw(0.0, 0.6, -0.9, 0.0, 0.0, 0.0, 2.5, 1.3, 8.2, 0.5, yr, yg, yb, MaterialPlain)
@@ -72,7 +72,7 @@ func busDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
 	partDraw(-1.12, 0.0, 3.4, 0.0, 0.0, 0.0, 0.34, 0.95, 0.95, 0.5, 0.07, 0.07, 0.07, MaterialPlain)
 	partDraw(1.12, 0.0, -3.2, 0.0, 0.0, 0.0, 0.34, 0.95, 0.95, 0.5, 0.07, 0.07, 0.07, MaterialPlain)
 	partDraw(-1.12, 0.0, -3.2, 0.0, 0.0, 0.0, 0.34, 0.95, 0.95, 0.5, 0.07, 0.07, 0.07, MaterialPlain)
-	if bus.plates {
+	if survivalState.area.bus.plates {
 		// steel over the side windows with a slit to see through, and a
 		// grille of bars across the windshield
 		partDraw(1.29, 1.88, -1.6, 0.0, 0.0, 0.0, 0.05, 0.84, 6.7, 0.5, 0.42, 0.43, 0.45, MaterialMetal)

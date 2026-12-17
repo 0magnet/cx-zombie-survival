@@ -60,4 +60,6 @@ type SurvivalStateArea struct {
 	ammoTaken bool
 	// Things lying in the city that the player can take.
 	axeTaken bool
+	bus Bus
+	glider Glider
 }
