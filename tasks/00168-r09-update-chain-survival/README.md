@@ -14,4 +14,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 ## Violations
 
-- `main.cx:644` `sceneUpdate`: calls trailUpdate
+- `main.cx:646` `sceneUpdate`: calls trailUpdate

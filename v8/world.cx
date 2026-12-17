@@ -1,3 +1,4 @@
+// task 00242 R18
 package main
 // task 00108 R03, 00120 R04
 
@@ -535,8 +536,13 @@ func worldMeshBuild() {
 	global solids, solidCount
 	captureBegin()
 	objectSet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false)
-	// the land ends at the shore; beyond it the bay, its floor 6 m down
-	partDraw(0.0, -0.5, (ShoreZ - 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 1.0, 300.0 + ShoreZ, 0.0, 0.46, 0.44, 0.41, MaterialPavement)
+	// the land ends at the shore; beyond it the bay, its floor 6 m down.
+	// The land is four slabs round the hole of the kiosk stairwell.
+	var landEdge f32 = -300.0
+	partDraw((landEdge + KioskStairsX0) * 0.5, -0.5, (ShoreZ + landEdge) * 0.5, 0.0, 0.0, 0.0, KioskStairsX0 - landEdge, 1.0, ShoreZ - landEdge, 0.0, 0.46, 0.44, 0.41, MaterialPavement)
+	partDraw((KioskStairsX1 + 300.0) * 0.5, -0.5, (ShoreZ + landEdge) * 0.5, 0.0, 0.0, 0.0, 300.0 - KioskStairsX1, 1.0, ShoreZ - landEdge, 0.0, 0.46, 0.44, 0.41, MaterialPavement)
+	partDraw((KioskStairsX0 + KioskStairsX1) * 0.5, -0.5, (landEdge + KioskStairsZ0) * 0.5, 0.0, 0.0, 0.0, KioskStairsX1 - KioskStairsX0, 1.0, KioskStairsZ0 - landEdge, 0.0, 0.46, 0.44, 0.41, MaterialPavement)
+	partDraw((KioskStairsX0 + KioskStairsX1) * 0.5, -0.5, (KioskStairsZ1 + ShoreZ) * 0.5, 0.0, 0.0, 0.0, KioskStairsX1 - KioskStairsX0, 1.0, ShoreZ - KioskStairsZ1, 0.0, 0.46, 0.44, 0.41, MaterialPavement)
 	partDraw(0.0, -6.5, (ShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 1.0, 300.0 - ShoreZ, 0.0, 0.2, 0.2, 0.18, MaterialPlain)
 	partDraw(0.0, WaterY - 0.06, (ShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 0.12, 300.0 - ShoreZ, 0.0, 0.1, 0.13, 0.12, MaterialWater)
 	var i i32

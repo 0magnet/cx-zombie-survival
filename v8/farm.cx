@@ -1,3 +1,4 @@
+// task 00235 R18
 package main
 // task 00101 R03, 00113 R04
 
@@ -350,7 +351,7 @@ func farmShaftUse() {
 		player.yaw = 0.0 - Pi * 0.5
 		player.pitch = 0.0
 		undergroundSet(false)
-		companionsBring(player.x, 0.0, player.z, FarmShaftX, FarmShaftZ, false)
+		companionsBring(false)
 		printf("@sfx clang\n")
 		printf("@ev underground 0\n")
 		printf("@ev farm shaft up\n")
@@ -367,7 +368,7 @@ func farmShaftUse() {
 	player.yaw = 0.0 - Pi * 0.5
 	player.pitch = 0.0
 	undergroundSet(true)
-	companionsBring(player.x, UnderFloor, player.z, FarmShaftX, FarmShaftZ, true)
+	companionsBring(true)
 	if !player.flashlight {
 		player.flashlight = true
 		printf("@ev flashlight 1\n")

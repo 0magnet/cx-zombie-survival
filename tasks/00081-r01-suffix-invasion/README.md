@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 83 (line numbers count without the `// task` comments)
+- Count: 85 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,54 +14,54 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 ## Violations
 
-- `invasion.cx:1001` `invasionDraw`: no suffix, wants Fon
-- `invasion.cx:1072` `invadersBake`: no suffix, wants Fon
-- `invasion.cx:1123` `trooperParts`: no suffix, wants Fon
-- `invasion.cx:1139` `trooperDraw`: no suffix, wants Fon
-- `invasion.cx:1169` `trooperFarDraw`: no suffix, wants Fon
-- `invasion.cx:1189` `moleParts`: no suffix, wants Fon
-- `invasion.cx:1230` `moleDraw`: no suffix, wants Fon
-- `invasion.cx:1251` `moleFarDraw`: no suffix, wants Fon
-- `invasion.cx:1264` `zeppelinParts`: no suffix, wants Fon
-- `invasion.cx:1326` `zeppelinDraw`: no suffix, wants Fon
-- `invasion.cx:132` `invasionReset`: no suffix, wants Fon
-- `invasion.cx:1346` `emblemDraw`: no suffix, wants Fon
-- `invasion.cx:1367` `starFlatDraw`: no suffix, wants Fon
-- `invasion.cx:1380` `molesActive`: no suffix, wants Fof
-- `invasion.cx:1392` `zeppelinsActive`: no suffix, wants Fof
-- `invasion.cx:1405` `moleAt`: no suffix, wants Fon
-- `invasion.cx:1418` `zeppelinAt`: no suffix, wants Fon
-- `invasion.cx:1426` `invasionMusicNear`: no suffix, wants Fon
-- `invasion.cx:159` `invasionBuild`: no suffix, wants Fon
-- `invasion.cx:167` `invasionStart`: no suffix, wants Fon
-- `invasion.cx:184` `invasionSpot`: no suffix, wants Fon
-- `invasion.cx:201` `invasionUpdate`: no suffix, wants Fon
-- `invasion.cx:262` `troopersActive`: no suffix, wants Fof
-- `invasion.cx:275` `trooperSlot`: no suffix, wants Fof
-- `invasion.cx:288` `trooperAdd`: no suffix, wants Fon
-- `invasion.cx:300` `squadSpawn`: no suffix, wants Fon
-- `invasion.cx:317` `troopersUpdate`: no suffix, wants Fon
-- `invasion.cx:358` `trooperThink`: no suffix, wants Fon
-- `invasion.cx:437` `trooperDamage`: no suffix, wants Fon
-- `invasion.cx:462` `trooperInReach`: no suffix, wants Fof
-- `invasion.cx:486` `moleSpawn`: no suffix, wants Fon
-- `invasion.cx:506` `molesUpdate`: no suffix, wants Fon
-- `invasion.cx:523` `moleUpdate`: no suffix, wants Fon
-- `invasion.cx:616` `moleInReach`: no suffix, wants Fof
-- `invasion.cx:637` `moleDamage`: no suffix, wants Fon
-- `invasion.cx:660` `zeppelinSpawn`: no suffix, wants Fon
-- `invasion.cx:675` `zeppelinsUpdate`: no suffix, wants Fon
-- `invasion.cx:692` `zeppelinFly`: no suffix, wants Fon
-- `invasion.cx:714` `zeppelinFall`: no suffix, wants Fon
-- `invasion.cx:736` `zeppelinShot`: no suffix, wants Fof
-- `invasion.cx:759` `zeppelinDamage`: no suffix, wants Fon
-- `invasion.cx:780` `bombSlot`: no suffix, wants Fof
-- `invasion.cx:791` `bombDrop`: no suffix, wants Fon
-- `invasion.cx:802` `shellFire`: no suffix, wants Fon
-- `invasion.cx:814` `bombsUpdate`: no suffix, wants Fon
-- `invasion.cx:842` `invasionBlast`: no suffix, wants Fon
-- `invasion.cx:914` `invasionMelee`: no suffix, wants Fon
-- `invasion.cx:940` `invasionShot`: no suffix, wants Fon
+- `invasion.cx:1012` `invasionMelee`: no suffix, wants Fon
+- `invasion.cx:1038` `invasionShot`: no suffix, wants Fon
+- `invasion.cx:1105` `invasionDraw`: no suffix, wants Fon
+- `invasion.cx:1187` `invadersBake`: no suffix, wants Fon
+- `invasion.cx:1238` `trooperParts`: no suffix, wants Fon
+- `invasion.cx:1254` `trooperDraw`: no suffix, wants Fon
+- `invasion.cx:1284` `trooperFarDraw`: no suffix, wants Fon
+- `invasion.cx:1304` `moleParts`: no suffix, wants Fon
+- `invasion.cx:1355` `moleDraw`: no suffix, wants Fon
+- `invasion.cx:1376` `moleFarDraw`: no suffix, wants Fon
+- `invasion.cx:1389` `zeppelinParts`: no suffix, wants Fon
+- `invasion.cx:1451` `zeppelinDraw`: no suffix, wants Fon
+- `invasion.cx:1471` `emblemDraw`: no suffix, wants Fon
+- `invasion.cx:1492` `starFlatDraw`: no suffix, wants Fon
+- `invasion.cx:1505` `molesActive`: no suffix, wants Fof
+- `invasion.cx:1517` `zeppelinsActive`: no suffix, wants Fof
+- `invasion.cx:1530` `moleAt`: no suffix, wants Fon
+- `invasion.cx:1543` `zeppelinAt`: no suffix, wants Fon
+- `invasion.cx:1551` `invasionMusicNear`: no suffix, wants Fon
+- `invasion.cx:165` `invasionReset`: no suffix, wants Fon
+- `invasion.cx:194` `invasionBuild`: no suffix, wants Fon
+- `invasion.cx:202` `invasionStart`: no suffix, wants Fon
+- `invasion.cx:219` `invasionSpot`: no suffix, wants Fon
+- `invasion.cx:236` `invasionUpdate`: no suffix, wants Fon
+- `invasion.cx:300` `troopersActive`: no suffix, wants Fof
+- `invasion.cx:313` `trooperSlot`: no suffix, wants Fof
+- `invasion.cx:326` `trooperAdd`: no suffix, wants Fon
+- `invasion.cx:338` `squadSpawn`: no suffix, wants Fon
+- `invasion.cx:355` `troopersUpdate`: no suffix, wants Fon
+- `invasion.cx:407` `trooperThink`: no suffix, wants Fon
+- `invasion.cx:515` `trooperDamage`: no suffix, wants Fon
+- `invasion.cx:551` `trooperInReach`: no suffix, wants Fof
+- `invasion.cx:575` `moleSpawn`: no suffix, wants Fon
+- `invasion.cx:595` `molesUpdate`: no suffix, wants Fon
+- `invasion.cx:612` `moleUpdate`: no suffix, wants Fon
+- `invasion.cx:722` `moleInReach`: no suffix, wants Fof
+- `invasion.cx:743` `moleDamage`: no suffix, wants Fon
+- `invasion.cx:771` `zeppelinSpawn`: no suffix, wants Fon
+- `invasion.cx:786` `zeppelinsUpdate`: no suffix, wants Fon
+- `invasion.cx:803` `zeppelinFly`: no suffix, wants Fon
+- `invasion.cx:819` `zeppelinFall`: no suffix, wants Fon
+- `invasion.cx:845` `zeppelinShot`: no suffix, wants Fof
+- `invasion.cx:868` `zeppelinDamage`: no suffix, wants Fon
+- `invasion.cx:889` `bombSlot`: no suffix, wants Fof
+- `invasion.cx:900` `shellFire`: no suffix, wants Fon
+- `invasion.cx:912` `bombsUpdate`: no suffix, wants Fon
+- `invasion.cx:940` `invasionBlast`: no suffix, wants Fon
+- `rally.cx:1018` `rallyMarcherShot`: no suffix, wants Fon
 - `rally.cx:112` `hammerSickleDraw`: no suffix, wants Fon
 - `rally.cx:138` `wolfHeadDraw`: no suffix, wants Fon
 - `rally.cx:166` `wolfInsigniaDraw`: no suffix, wants Fon
@@ -85,15 +85,17 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `rally.cx:617` `rallyInnerAngle`: no suffix, wants Fof
 - `rally.cx:621` `rallyOuterAngle`: no suffix, wants Fof
 - `rally.cx:628` `rallyCrowdDraw`: no suffix, wants Fon
-- `rally.cx:647` `rallyFlamesParts`: no suffix, wants Fon
-- `rally.cx:666` `streetDressingParts`: no suffix, wants Fon
-- `rally.cx:721` `farmDressingParts`: no suffix, wants Fon
-- `rally.cx:748` `rallyBuild`: no suffix, wants Fon
+- `rally.cx:650` `rallyFlamesParts`: no suffix, wants Fon
+- `rally.cx:669` `streetDressingParts`: no suffix, wants Fon
+- `rally.cx:724` `farmDressingParts`: no suffix, wants Fon
+- `rally.cx:751` `rallyBuild`: no suffix, wants Fon
 - `rally.cx:76` `emblemBox`: no suffix, wants Fon
-- `rally.cx:773` `rallyReset`: no suffix, wants Fon
-- `rally.cx:785` `rallyUpdate`: no suffix, wants Fon
-- `rally.cx:814` `rallyDraw`: no suffix, wants Fon
-- `rally.cx:850` `sceneSetupV7`: no suffix, wants Fon
+- `rally.cx:776` `rallyReset`: no suffix, wants Fon
+- `rally.cx:794` `rallyUpdate`: no suffix, wants Fon
+- `rally.cx:824` `rallyDraw`: no suffix, wants Fon
+- `rally.cx:868` `sceneSetupV7`: no suffix, wants Fon
 - `rally.cx:86` `emblemBar`: no suffix, wants Fon
 - `rally.cx:91` `emblemDisc`: no suffix, wants Fon
+- `rally.cx:969` `rallyMarcherFight`: no suffix, wants Fon
+- `rally.cx:984` `rallyMarchersUpdate`: no suffix, wants Fon
 - `rally.cx:99` `emblemRing`: no suffix, wants Fon

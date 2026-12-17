@@ -30,11 +30,11 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `clues.cx:20` `clueZ`: global outside the state pools
 - `clues.cx:21` `cluesFound`: global outside the state pools
 - `clues.cx:22` `tremorDone`: global outside the state pools
-- `clues.cx:252` `foodNames`: global outside the state pools
-- `clues.cx:259` `foodNext`: global outside the state pools
+- `clues.cx:260` `foodNames`: global outside the state pools
+- `clues.cx:267` `foodNext`: global outside the state pools
 - `clues.cx:28` `manholeWait`: global outside the state pools
-- `coast.cx:134` `story`: global outside the state pools
-- `coast.cx:150` `boat`: global outside the state pools
+- `coast.cx:133` `story`: global outside the state pools
+- `coast.cx:149` `boat`: global outside the state pools
 - `coast.cx:23` `storyLines`: global outside the state pools
 - `coast.cx:32` `leninLines`: global outside the state pools
 - `coast.cx:38` `goalLines`: global outside the state pools

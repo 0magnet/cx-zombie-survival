@@ -14,5 +14,5 @@ Main calls the teardown or unload verb directly; split a Reset into an unload an
 
 ## Violations
 
-- `coast.cx:1007` `playThroughUpdate`: calls zombiesClear
-- `coast.cx:903` `sceneSetupV6`: calls zombiesClear
+- `coast.cx:882` `sceneSetupV6`: calls zombiesClear
+- `coast.cx:989` `playThroughUpdate`: calls zombiesClear

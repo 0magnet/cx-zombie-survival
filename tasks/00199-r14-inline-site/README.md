@@ -6,7 +6,7 @@
 - Rule: R14, inline functions with one or two uses. See docs/rules/RULES.md.
 - Plan step: 2 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R14`
-- Count: 40 (line numbers count without the `// task` comments)
+- Count: 38 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -22,25 +22,23 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `base.cx:432` `soldierParts`: 1 use(s), inline
 - `base.cx:73` `sandbagsAdd`: 2 use(s), inline
 - `base.cx:79` `tentAdd`: 2 use(s), inline
-- `clues.cx:131` `interactV4`: 1 use(s), inline
-- `clues.cx:210` `stationEnter`: 1 use(s), inline
-- `clues.cx:232` `stationLeave`: 1 use(s), inline
-- `clues.cx:261` `foodSay`: 1 use(s), inline
-- `clues.cx:47` `clueSay`: 1 use(s), inline
-- `clues.cx:62` `clueNear`: 1 use(s), inline
-- `clues.cx:73` `clueRead`: 1 use(s), inline
+- `clues.cx:139` `interactV4`: 1 use(s), inline
+- `clues.cx:218` `stationEnter`: 1 use(s), inline
+- `clues.cx:240` `stationLeave`: 1 use(s), inline
+- `clues.cx:269` `foodSay`: 1 use(s), inline
+- `clues.cx:55` `clueSay`: 1 use(s), inline
+- `clues.cx:70` `clueNear`: 1 use(s), inline
+- `clues.cx:81` `clueRead`: 1 use(s), inline
 - `coast.cx:412` `boatParts`: 1 use(s), inline
 - `coast.cx:429` `leninParts`: 1 use(s), inline
 - `coast.cx:554` `boatMount`: 2 use(s), inline
 - `coast.cx:575` `boatLeave`: 1 use(s), inline
 - `coast.cx:603` `boatBlocked`: 1 use(s), inline
 - `coast.cx:677` `coastInteract`: 2 use(s), inline
-- `coast.cx:786` `storyEnd`: 1 use(s), inline
-- `coast.cx:795` `companionsFound`: 1 use(s), inline
-- `coast.cx:807` `coastPromptText`: 1 use(s), inline
-- `coast.cx:888` `hudSendV6`: 1 use(s), inline
-- `coast.cx:903` `sceneSetupV6`: 1 use(s), inline
-- `coast.cx:977` `sceneUpdateV6`: 1 use(s), inline
+- `coast.cx:789` `coastPromptText`: 1 use(s), inline
+- `coast.cx:867` `hudSendV6`: 1 use(s), inline
+- `coast.cx:882` `sceneSetupV6`: 1 use(s), inline
+- `coast.cx:959` `sceneUpdateV6`: 1 use(s), inline
 - `farm.cx:126` `farmTanksLeft`: 2 use(s), inline
 - `farm.cx:203` `farmTankInReach`: 1 use(s), inline
 - `farm.cx:224` `farmTankShot`: 1 use(s), inline

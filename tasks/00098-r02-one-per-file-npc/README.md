@@ -66,11 +66,11 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `survivor.cx:82` `var survivorCount`: declaration 12 of 42 in the file
 - `survivor.cx:84` `func survivorsReset`: declaration 13 of 42 in the file
 - `survivor.cx:858` `func companionsBring`: declaration 38 of 42 in the file
-- `survivor.cx:880` `func companionsSeat`: declaration 39 of 42 in the file
-- `survivor.cx:900` `func companionsRide`: declaration 40 of 42 in the file
-- `survivor.cx:915` `func companionsUnseat`: declaration 41 of 42 in the file
+- `survivor.cx:886` `func companionsSeat`: declaration 39 of 42 in the file
+- `survivor.cx:906` `func companionsRide`: declaration 40 of 42 in the file
+- `survivor.cx:921` `func companionsUnseat`: declaration 41 of 42 in the file
 - `survivor.cx:92` `func survivorSay`: declaration 14 of 42 in the file
-- `survivor.cx:933` `func playerSees`: declaration 42 of 42 in the file
+- `survivor.cx:939` `func playerSees`: declaration 42 of 42 in the file
 - `zombie.cx:127` `func zombieAddAt`: declaration 14 of 42 in the file
 - `zombie.cx:135` `func zombieSlot`: declaration 15 of 42 in the file
 - `zombie.cx:13` `enum ZombieWeak`: declaration 2 of 42 in the file

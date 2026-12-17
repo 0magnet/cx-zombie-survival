@@ -64,9 +64,9 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `world.cx:445` `rayBoxDistance`: no suffix, wants Fof
 - `world.cx:462` `inView`: no suffix, wants Fof
 - `world.cx:474` `worldMeshBuild`: no suffix, wants Fon
-- `world.cx:491` `worldDraw`: no suffix, wants Fon
-- `world.cx:499` `solidDraw`: no suffix, wants Fon
-- `world.cx:592` `carDraw`: no suffix, wants Fon
+- `world.cx:496` `worldDraw`: no suffix, wants Fon
+- `world.cx:504` `solidDraw`: no suffix, wants Fon
+- `world.cx:597` `carDraw`: no suffix, wants Fon
 - `world.cx:71` `solidAdd`: no suffix, wants Fon
 - `world.cx:88` `solidLastSet`: no suffix, wants Fon
 - `world.cx:97` `decorAdd`: no suffix, wants Fon

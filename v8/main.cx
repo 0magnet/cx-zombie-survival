@@ -1,3 +1,4 @@
+// task 00240 R18
 package main
 // task 00106 R03, 00118 R04, 00186 R12, 00192 R13
 
@@ -221,6 +222,8 @@ func worldReset() {
 	axeTaken = false
 	player.weapon = WeaponKnife
 	player.ammo = 12
+	player.rifle = false
+	player.rifleAmmo = 0
 	ammoTaken = false
 	playerReset()
 }
@@ -802,7 +805,7 @@ func hudSend(dt f32) {
 	if player.state == StateGlide {
 		gliding = 1
 	}
-	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d\n", f32.i32(player.hp + 0.5), player.weapon, player.ammo, gliding, f32.i32(glider.fuel + 0.5), player.kills, player.state, roundI(player.x), roundI(player.y), roundI(player.z), f32.i32(game.time), game.frame, game.region)
+	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d yaw %d pitch %d rifle %d\n", f32.i32(player.hp + 0.5), player.weapon, player.ammo, gliding, f32.i32(glider.fuel + 0.5), player.kills, player.state, roundI(player.x), roundI(player.y), roundI(player.z), f32.i32(game.time), game.frame, game.region, f32.i32(player.yaw * 1000.0), f32.i32(player.pitch * 1000.0), player.rifleAmmo)
 	var d0 f32 = lengthXZ(survivors[0].x - player.x, survivors[0].z - player.z)
 	var d1 f32 = lengthXZ(survivors[1].x - player.x, survivors[1].z - player.z)
 	var d2 f32 = lengthXZ(survivors[2].x - player.x, survivors[2].z - player.z)
@@ -918,7 +921,6 @@ func main() {
 		fx := f32.sin(yaw)
 		fz := f32.cos(yaw)
 		worldDraw(cameraX, cameraY, cameraZ, fx, fz, game.time)
-		// task 00219: survivors, pickups, marchers and soldiers are not drawn underground
 		if player.under {
 			underDraw(cameraX, cameraZ, game.time)
 			farmDraw(cameraX, cameraZ, fx, fz, game.time)
@@ -930,7 +932,6 @@ func main() {
 			gliderDraw(game.time)
 			pickupsDraw(game.time)
 			pickupsDrawAll(cameraX, cameraZ, fx, fz, game.time)
-			survivorsDraw(cameraX, cameraZ, fx, fz, game.time)
 			marchersDraw(cameraX, cameraZ, fx, fz, game.time)
 			neonsDraw(cameraX, cameraZ, fx, fz)
 			soldiersDraw(cameraX, cameraZ, fx, fz)
@@ -939,6 +940,7 @@ func main() {
 			invasionDraw(cameraX, cameraZ, fx, fz, game.time)
 			rallyDraw(cameraX, cameraZ, game.time)
 		}
+		survivorsDraw(cameraX, cameraZ, fx, fz, game.time)
 		coastDraw(cameraX, cameraZ, fx, fz, game.time)
 		zombiesDraw(cameraX, cameraZ, fx, fz, game.time)
 		particlesDraw(cameraX, cameraZ, fx, fz)
@@ -1110,7 +1112,7 @@ func sceneSetupV5(scene i32) {
 	}
 	if scene == SceneZeppelin {
 		// one zeppelin ahead and low on health, in the sights; a second one
-		// coming from behind to bomb the road
+		// coming from behind, which drops no bombs (task 00231)
 		player.weapon = WeaponPistol
 		player.ammo = 12
 		player.pitch = 0.9

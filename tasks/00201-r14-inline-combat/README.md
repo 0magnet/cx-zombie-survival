@@ -14,8 +14,8 @@ Write the function into its callers and delete it. Delete this folder and the `/
 
 ## Violations
 
-- `combat.cx:174` `swingDuration`: 2 use(s), inline
-- `combat.cx:277` `meleeReachClear`: 2 use(s), inline
-- `combat.cx:288` `slideKicks`: 1 use(s), inline
-- `combat.cx:306` `pistolFire`: 1 use(s), inline
-- `combat.cx:425` `finisherDuration`: 1 use(s), inline
+- `combat.cx:189` `swingDuration`: 2 use(s), inline
+- `combat.cx:292` `meleeReachClear`: 2 use(s), inline
+- `combat.cx:303` `slideKicks`: 1 use(s), inline
+- `combat.cx:321` `pistolFire`: 2 use(s), inline
+- `combat.cx:440` `finisherDuration`: 1 use(s), inline

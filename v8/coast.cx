@@ -1,3 +1,4 @@
+// task 00235 R18
 package main
 // task 00101 R03, 00113 R04
 
@@ -43,7 +44,7 @@ var goalLines [5]str = [5]str{
 	"Goal (placeholder 0046): reach the marina on the north shore",
 	"Goal (placeholder 0053): take the speed boat out to the oil rig",
 	"Goal (placeholder 0054): find the way down from the rig",
-	"Goal (placeholder 0012): face the Lenin figure in the command room",
+	"Goal: find Lenin in the command room under the rig and defeat him",
 	"",
 }
 // ===================================================================
@@ -113,7 +114,7 @@ const RigDockZ f32 = 185.0
 // task 00089 R02, 00137 R06
 const RigLiftX f32 = 40.0
 // task 00137 R06
-const RigLiftZ f32 = 190.6
+const RigLiftZ f32 = 189.4
 // task 00089 R02, 00137 R06
 const DrillLogX f32 = 47.0
 // task 00137 R06
@@ -141,8 +142,6 @@ const PromptRigLiftDown i32 = 103
 const PromptDrillLog i32 = 104
 // task 00089 R02, 00137 R06
 const PromptShaftLift i32 = 105
-// task 00137 R06
-const PromptConfront i32 = 106
 // task 00089 R02, 00137 R06
 const PromptBaseLiftUp i32 = 107
 // task 00137 R06
@@ -210,7 +209,7 @@ type Boat struct {
 	dock i32
 }
 
-// task 00089 R02, 00137 R06, 00174 R11, 00187 R13
+// task 00089 R02, 00137 R06, 00149 R07, 00174 R11, 00187 R13
 var boat Boat
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05
@@ -314,6 +313,7 @@ func coveBuild() {
 // the water hold the deck at RigDeck. A floating dock and a cargo lift
 // on the south side, crew quarters, a drill shack, fuel tanks, a crane, a
 // flare boom and the derrick over the drill shaft.
+// task 00230: the rig does nothing yet, Synth picks what it is for
 // task 00077 R01 Fon, 00089 R02, 00125 R05
 func rigBuild() {
 	var d f32 = RigDeck
@@ -564,13 +564,13 @@ func coastUpdate(dt f32) {
 			goalSet(3)
 			story.lineWait = 3.5
 		}
-		if story.commandRoom {
+		if story.commandRoom && invasion.leaderAlive {
 			story.lineWait = story.lineWait - dt
 			if story.lineWait <= 0.0 {
 				story.lineWait = 7.0
 				var n i32 = story.lineNext % 3
 				var line str = leninLines[n]
-				printf("@say Lenin figure: \"%s\"\n", line)
+				printf("@say Lenin: \"%s\"\n", line)
 				printf("@sfx invader\n")
 				printf("@ev lenin line %d\n", n)
 				story.lineNext = story.lineNext + 1
@@ -788,10 +788,12 @@ func coastInteract(pressed bool) bool {
 		}
 		return true
 	}
-	if !player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 1.2) {
+	// the reach covers the cage at the rail and where the lift up leaves the
+	// player; the lift down leaves the player at the boat (task 00229)
+	if !player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 2.0) {
 		promptShow(PromptRigLiftDown)
 		if pressed {
-			playerPlace(RigLiftX, DockTop, 185.6, Pi, 0.0)
+			playerPlace(RigLiftX, DockTop, 184.4, Pi, 0.0)
 			printf("@sfx rumble\n")
 			printf("@ev rig lift down\n")
 		}
@@ -820,15 +822,9 @@ func coastInteract(pressed bool) bool {
 			undergroundSet(false)
 			story.inBase = false
 			playerPlace(ShaftLiftX, RigDeck, ShaftLiftZ - 2.8, Pi, 0.0)
+			companionsBring(false)
 			printf("@sfx rumble\n")
 			printf("@ev base leave\n")
-		}
-		return true
-	}
-	if player.under && story.inBase && !story.ended && nearPoint(LeninX, SecretFloor, 126.0, 3.2) {
-		promptShow(PromptConfront)
-		if pressed {
-			storyEnd()
 		}
 		return true
 	}
@@ -837,10 +833,11 @@ func coastInteract(pressed bool) bool {
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05
 func secretBaseEnter() {
-	global story, player
+	global story, player, troopers, invasion
 	undergroundSet(true)
 	story.inBase = true
 	playerPlace(40.0, SecretFloor, BaseLiftZ - 2.0, Pi, 0.0)
+	companionsBring(true)
 	player.vy = 0.0
 	printf("@sfx rumble\n")
 	storySay(4)
@@ -852,6 +849,15 @@ func secretBaseEnter() {
 		trooperAddAt(49.0, SecretFloor, 142.0)
 		trooperAddAt(30.0, SecretFloor, 127.0)
 		trooperAddAt(50.0, SecretFloor, 127.0)
+		// Lenin himself, the leader of the invaders, on the podium
+		var k i32 = trooperSlot()
+		if k >= 0 {
+			troopers[k] = Trooper{x: LeninX, y: SecretFloor + PodiumTop, z: LeninZ, yaw: 0.0, hp: TrooperHealth * LeninHealthScale, state: TrooperAim, shotWait: 3.0, lookWait: 0.0, loot: true, wolf: true, leader: true}
+			invasion.leader = k
+			invasion.leaderAlive = true
+			invasion.leaderCallWait = LeninGuardCallTime
+			printf("@ev lenin spawn %d\n", k)
+		}
 	}
 }
 
@@ -865,32 +871,6 @@ func trooperAddAt(x f32, y f32, z f32) {
 	}
 	troopers[k] = Trooper{x: x, y: y, z: z, yaw: yawToward(player.x - x, player.z - z), hp: TrooperHealth, state: TrooperWalk, t: 0.0, shotWait: randomBetween(1.5, 3.0), lookWait: random01() * 0.5, loot: true}
 	printf("@ev invader guard %d\n", k)
-}
-
-// storyEnd is the PLACEHOLDER ending (tasks 0012 and 0046): the player
-// faces the Lenin figure and the game ends with a card that says how it
-// went. How the game really ends is Synth's call.
-// task 00077 R01 Fon, 00089 R02, 00125 R05, 00199 R14
-func storyEnd() {
-	global story, player, invasion, game
-	story.ended = true
-	var found i32 = companionsFound()
-	printf("@ev ending %d %d %d\n", player.kills, invasion.kills, found)
-	printf("@ending %d %d %d %d\n", player.kills, invasion.kills, found, f32.i32(game.time))
-	goalSet(4)
-}
-
-// task 00077 R01 Fof, 00089 R02, 00125 R05, 00199 R14
-func companionsFound() i32 {
-	global survivors, survivorCount
-	var n i32 = 0
-	var k i32
-	for k = 0; k < survivorCount; k++ {
-		if survivors[k].found {
-			n++
-		}
-	}
-	return n
 }
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05, 00199 R14
@@ -911,8 +891,6 @@ func coastPromptText(p i32) bool {
 		printf("@prompt E  ride the lift down the drill shaft\n")
 	} else if p == PromptBaseLiftUp {
 		printf("@prompt E  ride the lift back up to the rig\n")
-	} else if p == PromptConfront {
-		printf("@prompt E  face the Lenin figure (placeholder ending)\n")
 	} else {
 		return false
 	}
@@ -938,7 +916,6 @@ func coastDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
 		return
 	}
 	if story.inBase && cameraZ < 160.0 {
-		modelDraw(ModelLenin, LeninX, SecretFloor + PodiumTop, LeninZ, 0.0, 0.0, 0.0, 0.0)
 		signBoardDraw(SignLeninPlaceholder, 40.0, SecretFloor + 9.0, 118.1, 0.0, 7.0, 1.3, 0.95, 0.92, 0.82, MaterialSign)
 		signBoardDraw(SignLeninNeedsSynth, 40.0, SecretFloor + 7.6, 118.1, 0.0, 7.0, 1.3, 0.95, 0.92, 0.82, MaterialSign)
 	}
@@ -985,7 +962,7 @@ const SceneSecretBaseView i32 = 84
 // task 00089 R02, 00137 R06
 const SceneLeninView i32 = 85
 // task 00137 R06
-const SceneEnding i32 = 86
+const SceneLeninFight i32 = 86
 // task 00089 R02, 00137 R06
 const ScenePlayThrough i32 = 87
 
@@ -1009,7 +986,7 @@ func guardsHold() {
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05, 00171 R10, 00199 R14
 func sceneSetupV6(scene i32) {
-	global game, story, boat, marchers, zeppelins
+	global game, story, boat, marchers, player
 	if scene == SceneBlastNear {
 		// a shell lands three meters in front of the player (0044)
 		zombiesClear(130.0, -2.0, 30.0)
@@ -1023,7 +1000,6 @@ func sceneSetupV6(scene i32) {
 		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 1.25)
 		invasionSceneStart()
 		zeppelinAt(0, 142.0, 24.0, -2.0, 0.0 - Pi * 0.5)
-		zeppelins[0].bombWait = 600.0
 	}
 	if scene == SceneProtestScatter {
 		// the outskirts march in front of the player when the invasion
@@ -1056,7 +1032,7 @@ func sceneSetupV6(scene i32) {
 		playerPlace(DrillLogX - 0.6, RigDeck, DrillLogZ - 1.2, 0.0, -0.3)
 		game.trailStep = 0
 	}
-	if scene == SceneSecretBaseView || scene == SceneLeninView || scene == SceneEnding {
+	if scene == SceneSecretBaseView || scene == SceneLeninView || scene == SceneLeninFight {
 		invasionSceneStart()
 		secretBaseEnter()
 		guardsHold()
@@ -1067,8 +1043,12 @@ func sceneSetupV6(scene i32) {
 	if scene == SceneLeninView {
 		playerPlace(40.0, SecretFloor, 139.0, Pi, 0.14)
 	}
-	if scene == SceneEnding {
-		playerPlace(40.0, SecretFloor, 127.4, Pi, 0.22)
+	if scene == SceneLeninFight {
+		// in front of the podium with a rifle: Lenin and his guards hold fire
+		playerPlace(40.0, SecretFloor, 128.4, Pi, 0.45)
+		player.rifle = true
+		player.rifleAmmo = 30
+		player.weapon = WeaponRifle
 	}
 	if scene == ScenePlayThrough {
 		// the invasion in the city, ninety seconds on the street but four,
@@ -1115,7 +1095,7 @@ func sceneUpdateV6(scene i32) {
 // lifts.
 // task 00077 R01 Fon, 00089 R02, 00125 R05, 00171 R10
 func playThroughUpdate() {
-	global game, player, story, boat
+	global game, player, story, boat, invasion
 	var step i32 = game.trailStep
 	var next i32 = step
 	game.trailWait = game.trailWait + game.frameTime
@@ -1143,7 +1123,7 @@ func playThroughUpdate() {
 		guardsHold()
 		playerPlace(40.0, SecretFloor, 127.4, Pi, 0.2)
 		next = 7
-	} else if step == 7 && story.ended {
+	} else if step == 7 && story.commandRoom && invasion.leaderAlive {
 		printf("@ev trail v6 done\n")
 		next = 8
 	}

@@ -14,9 +14,9 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 ## Violations
 
-- `combat.cx:105` `particlesDraw`: local struct instance outside a pool
-- `combat.cx:39` `particles`: global outside the state pools
-- `combat.cx:40` `particleNext`: global outside the state pools
-- `combat.cx:45` `particleLive`: global outside the state pools
-- `combat.cx:46` `particleLast`: global outside the state pools
-- `combat.cx:69` `particlesUpdate`: local struct instance outside a pool
+- `combat.cx:107` `particlesDraw`: local struct instance outside a pool
+- `combat.cx:41` `particles`: global outside the state pools
+- `combat.cx:42` `particleNext`: global outside the state pools
+- `combat.cx:47` `particleLive`: global outside the state pools
+- `combat.cx:48` `particleLast`: global outside the state pools
+- `combat.cx:71` `particlesUpdate`: local struct instance outside a pool

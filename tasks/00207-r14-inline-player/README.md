@@ -14,12 +14,12 @@ Write the function into its callers and delete it. Delete this folder and the `/
 
 ## Violations
 
-- `player.cx:262` `obstacleAhead`: 1 use(s), inline
-- `player.cx:271` `parkourStart`: 1 use(s), inline
-- `player.cx:327` `wallBeside`: 2 use(s), inline
-- `player.cx:342` `playerLook`: 1 use(s), inline
-- `player.cx:392` `parkourMove`: 1 use(s), inline
-- `player.cx:424` `walkMove`: 1 use(s), inline
-- `player.cx:538` `slideMove`: 1 use(s), inline
-- `player.cx:550` `wallRunMove`: 1 use(s), inline
-- `player.cx:689` `companionForPan`: 1 use(s), inline
+- `player.cx:267` `obstacleAhead`: 1 use(s), inline
+- `player.cx:276` `parkourStart`: 1 use(s), inline
+- `player.cx:332` `wallBeside`: 2 use(s), inline
+- `player.cx:347` `playerLook`: 1 use(s), inline
+- `player.cx:421` `parkourMove`: 1 use(s), inline
+- `player.cx:453` `walkMove`: 1 use(s), inline
+- `player.cx:567` `slideMove`: 1 use(s), inline
+- `player.cx:579` `wallRunMove`: 1 use(s), inline
+- `player.cx:718` `companionForPan`: 1 use(s), inline

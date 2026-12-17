@@ -1,3 +1,4 @@
+// task 00239 R18
 package main
 // task 00105 R03, 00117 R04
 
@@ -692,7 +693,7 @@ func rallyInnerAngle(j i32) f32 {
 	return Pi * 0.18 + i32.f32(j) * (Pi * 1.64 / 17.0)
 }
 
-// task 00081 R01 Fof, 00093 R02, 00129 R05, 00203 R14
+// task 00081 R01 Fof, 00093 R02, 00129 R05
 func rallyOuterAngle(j i32) f32 {
 	return Pi * 0.14 + i32.f32(j) * (Pi * 1.72 / 23.0)
 }
@@ -702,6 +703,7 @@ func rallyOuterAngle(j i32) f32 {
 // the standard.
 // task 00081 R01 Fon, 00093 R02, 00129 R05
 func rallyCrowdDraw(beat i32, flicker i32) {
+	global rallyTorchGone
 	var j i32
 	for j = 0; j < 18; j++ {
 		var a f32 = rallyInnerAngle(j)
@@ -709,7 +711,9 @@ func rallyCrowdDraw(beat i32, flicker i32) {
 	}
 	for j = 0; j < 24; j++ {
 		var a f32 = rallyOuterAngle(j)
-		modelDraw(ModelRallyArms + (flicker + j) % 2, RallyX + f32.sin(a) * 8.6, 0.0, RallyZ + f32.cos(a) * 8.6, a + Pi, 0.0, 0.0, 0.0)
+		if !rallyTorchGone[j] {
+			modelDraw(ModelRallyArms + (flicker + j) % 2, RallyX + f32.sin(a) * 8.6, 0.0, RallyZ + f32.cos(a) * 8.6, a + Pi, 0.0, 0.0, 0.0)
+		}
 	}
 	for j = 0; j < 4; j++ {
 		var side f32 = 1.0
@@ -852,9 +856,15 @@ func rallyBuild() {
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05
 func rallyReset() {
-	global rallyLightOn, lightY, lightPower, rallyLightFirst
+	global rallyLightOn, lightY, lightPower, rallyLightFirst, rallyTorchGone, rallyRankGone
 	rallyLightOn = false
 	var k i32
+	for k = 0; k < 24; k++ {
+		rallyTorchGone[k] = false
+	}
+	for k = 0; k < RallyRanks; k++ {
+		rallyRankGone[k] = false
+	}
 	for k = 0; k < RallyLightCount; k++ {
 		lightY[rallyLightFirst + k] = -200.0
 		lightPower[rallyLightFirst + k] = 0.0
@@ -886,6 +896,7 @@ func rallyUpdate(dt f32, time f32) {
 	for j = 0; j < RallyLightCount; j++ {
 		lightPower[rallyLightFirst + j] = rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1
 	}
+	rallyMarchersUpdate(time)
 	var near bool = !player.under && lengthXZ(player.x - RallyX, player.z - RallyZ) < 40.0
 	if near != rallyNear {
 		rallyNear = near
@@ -895,7 +906,7 @@ func rallyUpdate(dt f32, time f32) {
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05
 func rallyDraw(cameraX f32, cameraZ f32, time f32) {
-	global invasion
+	global invasion, rallyRankGone
 	if !invasion.on {
 		return
 	}
@@ -918,7 +929,9 @@ func rallyDraw(cameraX f32, cameraZ f32, time f32) {
 		var z f32 = RallyZ + f32.cos(a) * RallyPathRadius
 		var step f32 = fractOf(time * 1.1 / 1.4 + i32.f32(k) * 0.37)
 		var id i32 = ModelRallyRank + f32.i32(step * i32.f32(RallyRankFrames)) % RallyRankFrames
-		modelDraw(id, x, 0.0, z, a + Pi * 0.5, 0.0, 0.0, 0.0)
+		if !rallyRankGone[k] {
+			modelDraw(id, x, 0.0, z, a + Pi * 0.5, 0.0, 0.0, 0.0)
+		}
 	}
 }
 
@@ -934,16 +947,69 @@ const SceneStreetBanners i32 = 90
 const SceneWolfSquad i32 = 91
 // task 00093 R02, 00141 R06
 const SceneFarmTrigger i32 = 92
+// v8 bug scenes
+// task 00093 R02, 00141 R06
+const SceneCompanionsStairs i32 = 95
+// task 00093 R02, 00141 R06
+const SceneRigLeave i32 = 96
+// task 00093 R02, 00141 R06
+const SceneTrooperLoot i32 = 97
+// outside the torch ring with a pistol, facing the first torch (task 00225)
+// task 00141 R06
+const SceneRallyFight i32 = 98
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05, 00162 R08, 00173 R10, 00203 R14
 func sceneSetupV7(scene i32) {
-	global player, generator, farm, farmTankHp, troopers
+	global player, generator, farm, farmTankHp, troopers, survivors, inventory, boat
 	hallSceneSetup(scene)
+	if scene == SceneCompanionsStairs {
+		// the red haired girl boss follows from 30 m off, the panicky
+		// survivor from close by, and the player is at the metro stairs
+		zombiesClear(50.0, -6.0, 40.0)
+		survivorPlace(0, 36.5, -3.5, true)
+		survivors[0].order = OrderFollow
+		survivorPlace(1, 66.0, -6.0, true)
+		survivors[1].order = OrderFollow
+		inventory[ItemFlashlight] = 1
+		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
+	}
+	if scene == SceneRigLeave {
+		// on the rig deck at the cargo lift, the boat tied up at the rig dock
+		boat.x = BoatRigX
+		boat.z = BoatRigZ
+		boat.yaw = Pi * 0.5
+		playerPlace(RigLiftX, RigDeck, 195.0, Pi, 0.0)
+	}
+	if scene == SceneTrooperLoot {
+		// three invaders close in front, holding fire, one shot from dying
+		zombiesClear(124.0, -2.0, 30.0)
+		invasionSceneStart()
+		playerPlace(121.0, 0.0, -2.0, Pi * 0.5, 0.0)
+		trooperAdd(124.5, -2.0)
+		trooperAdd(124.5, -3.2)
+		trooperAdd(124.5, -0.8)
+		var t i32
+		for t = 0; t < 3; t++ {
+			troopers[t].shotWait = 600.0
+			troopers[t].state = TrooperAim
+			troopers[t].hp = 1.0
+		}
+		player.weapon = WeaponPistol
+		player.ammo = 12
+	}
 	if scene == SceneRally {
 		// on the lawn south of the rally, looking at the fire
 		zombiesClear(176.0, 30.0, 40.0)
 		invasionSceneStart()
 		playerPlace(170.0, 0.0, 16.0, yawToward(8.0, 24.0), 0.1)
+	}
+	if scene == SceneRallyFight {
+		zombiesClear(176.0, 30.0, 40.0)
+		invasionSceneStart()
+		var a f32 = rallyOuterAngle(0)
+		playerPlace(RallyX + f32.sin(a) * 13.6, 0.0, RallyZ + f32.cos(a) * 13.6, yawToward(0.0 - f32.sin(a), 0.0 - f32.cos(a)), -0.1)
+		player.weapon = WeaponPistol
+		player.ammo = 12
 	}
 	if scene == SceneRallyGuard {
 		zombiesClear(176.0, 30.0, 40.0)
@@ -983,4 +1049,116 @@ func sceneSetupV7(scene i32) {
 		player.pitch = 0.14
 		farmDestroy()
 	}
+}
+
+// The torch marchers of the rally are baked figures until the player
+// shoots one or comes within RallyMarcherFightRange: then it leaves the
+// baked rally and fights as a trooper, so it can be killed like one.
+// task 00093 R02, 00141 R06
+const RallyMarcherFightRange f32 = 4.0
+// task 00093 R02, 00141 R06, 00178 R11, 00191 R13
+var rallyTorchGone [24]bool
+// task 00093 R02, 00141 R06, 00178 R11, 00191 R13
+var rallyRankGone [6]bool
+
+// rallyMarcherFight puts a trooper where a torch marcher stood and gives
+// it damage, 0 when it only turns to fight.
+// task 00081 R01 Fon, 00093 R02, 00129 R05
+func rallyMarcherFight(x f32, z f32, damage f32, pushX f32, pushZ f32) {
+	global troopers, player
+	var k i32 = trooperSlot()
+	if k < 0 {
+		return
+	}
+	troopers[k] = Trooper{x: x, y: 0.0, z: z, yaw: yawToward(player.x - x, player.z - z), hp: TrooperHealth, state: TrooperAim, t: 0.0, shotWait: randomBetween(1.0, 2.0), lookWait: 0.0, loot: true, see: true}
+	printf("@ev rally fight %d\n", k)
+	if damage > 0.0 {
+		trooperDamage(k, damage, pushX, pushZ)
+	}
+}
+
+// rallyMarchersUpdate turns the torch marchers near the player into
+// troopers.
+// task 00081 R01 Fon, 00093 R02, 00129 R05
+func rallyMarchersUpdate(time f32) {
+	global player, rallyTorchGone, rallyRankGone
+	if lengthXZ(player.x - RallyX, player.z - RallyZ) > 30.0 {
+		return
+	}
+	var j i32
+	for j = 0; j < 24; j++ {
+		if !rallyTorchGone[j] {
+			var a f32 = rallyOuterAngle(j)
+			var x f32 = RallyX + f32.sin(a) * 8.6
+			var z f32 = RallyZ + f32.cos(a) * 8.6
+			if lengthXZ(player.x - x, player.z - z) < RallyMarcherFightRange {
+				rallyTorchGone[j] = true
+				rallyMarcherFight(x, z, 0.0, 0.0, 0.0)
+			}
+		}
+	}
+	for j = 0; j < RallyRanks; j++ {
+		if !rallyRankGone[j] {
+			var a f32 = time * 1.1 / RallyPathRadius + i32.f32(j) * 0.34
+			var x f32 = RallyX + f32.sin(a) * RallyPathRadius
+			var z f32 = RallyZ + f32.cos(a) * RallyPathRadius
+			if lengthXZ(player.x - x, player.z - z) < RallyMarcherFightRange {
+				rallyRankGone[j] = true
+				rallyMarcherFight(x + f32.cos(a) * 0.65, z - f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
+				rallyMarcherFight(x - f32.cos(a) * 0.65, z + f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
+			}
+		}
+	}
+}
+
+// rallyMarcherShot finds the torch marcher a shot hits first before
+// limit, breaks it out to fight with the damage, and says whether one was
+// hit.
+// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
+func rallyMarcherShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32, damage f32, time f32) bool {
+	global invasion, rallyTorchGone, rallyRankGone
+	if !invasion.on {
+		return false
+	}
+	var best i32 = -1
+	var bestT f32 = limit
+	var j i32
+	for j = 0; j < 24; j++ {
+		if !rallyTorchGone[j] {
+			var a f32 = rallyOuterAngle(j)
+			var t f32 = raySphere(ox, oy, oz, dx, dy, dz, RallyX + f32.sin(a) * 8.6, 1.2, RallyZ + f32.cos(a) * 8.6, 0.45)
+			if t > 0.0 && t < bestT {
+				best = j
+				bestT = t
+			}
+		}
+	}
+	for j = 0; j < RallyRanks; j++ {
+		if !rallyRankGone[j] {
+			var a f32 = time * 1.1 / RallyPathRadius + i32.f32(j) * 0.34
+			var t f32 = raySphere(ox, oy, oz, dx, dy, dz, RallyX + f32.sin(a) * RallyPathRadius, 1.2, RallyZ + f32.cos(a) * RallyPathRadius, 1.0)
+			if t > 0.0 && t < bestT {
+				best = 100 + j
+				bestT = t
+			}
+		}
+	}
+	if best < 0 {
+		return false
+	}
+	printf("@ev shot rally %d\n", best)
+	if best < 100 {
+		rallyTorchGone[best] = true
+		var a f32 = rallyOuterAngle(best)
+		rallyMarcherFight(RallyX + f32.sin(a) * 8.6, RallyZ + f32.cos(a) * 8.6, damage, dx * 3.0, dz * 3.0)
+		return true
+	}
+	var k i32 = best - 100
+	rallyRankGone[k] = true
+	var b f32 = time * 1.1 / RallyPathRadius + i32.f32(k) * 0.34
+	var x f32 = RallyX + f32.sin(b) * RallyPathRadius
+	var z f32 = RallyZ + f32.cos(b) * RallyPathRadius
+	rallyMarcherFight(x + f32.cos(b) * 0.65, z - f32.sin(b) * 0.65, damage, dx * 3.0, dz * 3.0)
+	rallyMarcherFight(x - f32.cos(b) * 0.65, z + f32.sin(b) * 0.65, 0.0, 0.0, 0.0)
+	return true
 }

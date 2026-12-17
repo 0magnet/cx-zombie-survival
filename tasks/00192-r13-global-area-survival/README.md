@@ -15,6 +15,6 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 ## Violations
 
 - `main.cx:107` `game`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `main.cx:895` `perf`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `main.cx:896` `perf`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `main.cx:1` `SurvivalStateArea`: no area load and unload
 - `main.cx:1` `SurvivalState`: no state save and load

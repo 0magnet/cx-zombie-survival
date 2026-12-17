@@ -6,7 +6,7 @@
 - Rule: R09, update verbs called only from main, no update chaining. See docs/rules/RULES.md.
 - Plan step: 3 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R09`
-- Count: 3 (line numbers count without the `// task` comments)
+- Count: 4 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,6 +14,7 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 ## Violations
 
-- `player.cx:424` `walkMove`: calls bodyStep
-- `player.cx:538` `slideMove`: calls bodyStep
-- `player.cx:550` `wallRunMove`: calls bodyStep
+- `player.cx:353` `playerUpdate`: calls bodyStep
+- `player.cx:453` `walkMove`: calls bodyStep
+- `player.cx:567` `slideMove`: calls bodyStep
+- `player.cx:579` `wallRunMove`: calls bodyStep

@@ -4,4 +4,7 @@ v8 is a copy of v7 that is being refactored to the rules in
 `docs/rules/RULES.md` (Synth, 12-16). v7 stays as it was.
 Phase 1 adds only the rules, the naming scheme, the plan, the
 violation tasks with a `// task` comment over each violation, and five
-bug tasks; the code is otherwise v7 code.
+bug tasks; the code stayed v7 code until step 1.
+
+- 2026-12-17 v8 step 1b: Synth's bugs and changes 00219 to 00229, 00231 and 00232 done, each with a play test: girl bosses drawn underground, no camera jump on a click, a finisher no longer stops the player, brighter night streets, more ammo and a rifle from dead invaders (12 rounds, a rifle 34 percent of the time, 10 rifle rounds), Lenin a live boss under the rig whose defeat ends the invasion but not the game, torch marchers fight and die like troopers, food from 25 percent of dead invaders, companions come along at every above and below ground move, real stairs in the metro kiosk, the rig lift leaves you at the boat, zeppelins drop no bombs but their load adds to the crash blast, mole tanks with a fuel tank that burns and blows; rule R18 and tasks 00230 and 00233 to 00246 filed
+- 2026-12-17 v8 step 1: the sources load from files.txt as one folder

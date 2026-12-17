@@ -6,7 +6,7 @@
 - Rule: R11, every noun instance in a pool, no state outside a pool, no new. See docs/rules/RULES.md.
 - Plan step: 4 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R11`
-- Count: 33 (line numbers count without the `// task` comments)
+- Count: 35 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,17 +14,17 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 ## Violations
 
-- `invasion.cx:1139` `trooperDraw`: local struct instance outside a pool
-- `invasion.cx:1169` `trooperFarDraw`: local struct instance outside a pool
-- `invasion.cx:1230` `moleDraw`: local struct instance outside a pool
-- `invasion.cx:1251` `moleFarDraw`: local struct instance outside a pool
-- `invasion.cx:126` `invasion`: global outside the state pools
-- `invasion.cx:127` `troopers`: global outside the state pools
-- `invasion.cx:128` `moles`: global outside the state pools
-- `invasion.cx:129` `zeppelins`: global outside the state pools
-- `invasion.cx:130` `bombs`: global outside the state pools
-- `invasion.cx:1326` `zeppelinDraw`: local struct instance outside a pool
+- `invasion.cx:1254` `trooperDraw`: local struct instance outside a pool
+- `invasion.cx:1284` `trooperFarDraw`: local struct instance outside a pool
+- `invasion.cx:1355` `moleDraw`: local struct instance outside a pool
+- `invasion.cx:1376` `moleFarDraw`: local struct instance outside a pool
+- `invasion.cx:1451` `zeppelinDraw`: local struct instance outside a pool
 - `invasion.cx:14` `invaderLines`: global outside the state pools
+- `invasion.cx:159` `invasion`: global outside the state pools
+- `invasion.cx:160` `troopers`: global outside the state pools
+- `invasion.cx:161` `moles`: global outside the state pools
+- `invasion.cx:162` `zeppelins`: global outside the state pools
+- `invasion.cx:163` `bombs`: global outside the state pools
 - `rally.cx:237` `bannerSides`: global outside the state pools
 - `rally.cx:238` `bannerCheap`: global outside the state pools
 - `rally.cx:37` `rallyLightFirst`: global outside the state pools
@@ -47,3 +47,5 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `rally.cx:55` `emblemSp`: global outside the state pools
 - `rally.cx:56` `emblemCy`: global outside the state pools
 - `rally.cx:57` `emblemSy`: global outside the state pools
+- `rally.cx:964` `rallyTorchGone`: global outside the state pools
+- `rally.cx:965` `rallyRankGone`: global outside the state pools

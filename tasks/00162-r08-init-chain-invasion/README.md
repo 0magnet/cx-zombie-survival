@@ -14,4 +14,4 @@ Main calls the init verb directly; the caller no longer chains it. Delete this f
 
 ## Violations
 
-- `rally.cx:850` `sceneSetupV7`: calls hallSceneSetup
+- `rally.cx:868` `sceneSetupV7`: calls hallSceneSetup

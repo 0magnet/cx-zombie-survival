@@ -6,7 +6,7 @@
 - Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R02`
-- Count: 25 (line numbers count without the `// task` comments)
+- Count: 26 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,28 +14,29 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 
 ## Violations
 
-- `combat.cx:105` `func particlesDraw`: declaration 13 of 26 in the file
-- `combat.cx:127` `func attackStart`: declaration 14 of 26 in the file
-- `combat.cx:12` `enum Finisher`: declaration 3 of 26 in the file
-- `combat.cx:174` `func swingDuration`: declaration 15 of 26 in the file
-- `combat.cx:190` `func attackUpdate`: declaration 16 of 26 in the file
-- `combat.cx:19` `enum Particle`: declaration 4 of 26 in the file
-- `combat.cx:21` `type Particle`: declaration 5 of 26 in the file
-- `combat.cx:226` `func meleeHit`: declaration 17 of 26 in the file
-- `combat.cx:277` `func meleeReachClear`: declaration 18 of 26 in the file
-- `combat.cx:288` `func slideKicks`: declaration 19 of 26 in the file
-- `combat.cx:306` `func pistolFire`: declaration 20 of 26 in the file
-- `combat.cx:378` `func raySphere`: declaration 21 of 26 in the file
-- `combat.cx:394` `func finisherStart`: declaration 22 of 26 in the file
-- `combat.cx:39` `var particles`: declaration 6 of 26 in the file
-- `combat.cx:40` `var particleNext`: declaration 7 of 26 in the file
-- `combat.cx:425` `func finisherDuration`: declaration 23 of 26 in the file
-- `combat.cx:443` `func finisherUpdate`: declaration 24 of 26 in the file
-- `combat.cx:45` `var particleLive`: declaration 8 of 26 in the file
-- `combat.cx:46` `var particleLast`: declaration 9 of 26 in the file
-- `combat.cx:48` `func particleAdd`: declaration 10 of 26 in the file
-- `combat.cx:531` `func finisherStompUpdate`: declaration 25 of 26 in the file
-- `combat.cx:576` `func jawDraw`: declaration 26 of 26 in the file
-- `combat.cx:62` `func bloodBurst`: declaration 11 of 26 in the file
-- `combat.cx:69` `func particlesUpdate`: declaration 12 of 26 in the file
-- `combat.cx:8` `enum SwingSlide`: declaration 2 of 26 in the file
+- `combat.cx:107` `func particlesDraw`: declaration 14 of 27 in the file
+- `combat.cx:10` `enum SwingSlide`: declaration 3 of 27 in the file
+- `combat.cx:129` `func attackStart`: declaration 15 of 27 in the file
+- `combat.cx:14` `enum Finisher`: declaration 4 of 27 in the file
+- `combat.cx:189` `func swingDuration`: declaration 16 of 27 in the file
+- `combat.cx:205` `func attackUpdate`: declaration 17 of 27 in the file
+- `combat.cx:21` `enum Particle`: declaration 5 of 27 in the file
+- `combat.cx:23` `type Particle`: declaration 6 of 27 in the file
+- `combat.cx:241` `func meleeHit`: declaration 18 of 27 in the file
+- `combat.cx:292` `func meleeReachClear`: declaration 19 of 27 in the file
+- `combat.cx:303` `func slideKicks`: declaration 20 of 27 in the file
+- `combat.cx:321` `func pistolFire`: declaration 21 of 27 in the file
+- `combat.cx:393` `func raySphere`: declaration 22 of 27 in the file
+- `combat.cx:409` `func finisherStart`: declaration 23 of 27 in the file
+- `combat.cx:41` `var particles`: declaration 7 of 27 in the file
+- `combat.cx:42` `var particleNext`: declaration 8 of 27 in the file
+- `combat.cx:440` `func finisherDuration`: declaration 24 of 27 in the file
+- `combat.cx:458` `func finisherUpdate`: declaration 25 of 27 in the file
+- `combat.cx:47` `var particleLive`: declaration 9 of 27 in the file
+- `combat.cx:48` `var particleLast`: declaration 10 of 27 in the file
+- `combat.cx:50` `func particleAdd`: declaration 11 of 27 in the file
+- `combat.cx:555` `func finisherStompUpdate`: declaration 26 of 27 in the file
+- `combat.cx:600` `func jawDraw`: declaration 27 of 27 in the file
+- `combat.cx:64` `func bloodBurst`: declaration 12 of 27 in the file
+- `combat.cx:71` `func particlesUpdate`: declaration 13 of 27 in the file
+- `combat.cx:9` `enum RifleDamage`: declaration 2 of 27 in the file

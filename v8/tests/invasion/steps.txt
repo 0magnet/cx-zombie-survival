@@ -4,8 +4,8 @@ eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, fal
 wait 1500
 screenshot rise
 wait-eval has("@ev mole surfaced 0")
-wait-eval has("@ev zeppelin bomb 0")
-screenshot bombs
+wait-eval has("@ev zeppelin 0")
+screenshot zeppelin
 wait-eval has("@ev blast")
 wait-eval has("@ev invader shot")
 wait 1500

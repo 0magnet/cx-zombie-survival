@@ -14,17 +14,17 @@ Write the function into its callers and delete it. Delete this folder and the `/
 
 ## Violations
 
-- `render.cx:435` `shaderCompile`: 2 use(s), inline
-- `render.cx:472` `meshBytes`: 1 use(s), inline
-- `render.cx:594` `lightLocationsFind`: 1 use(s), inline
-- `render.cx:605` `lightsPick`: 1 use(s), inline
-- `render.cx:712` `meshUpload`: 1 use(s), inline
-- `render.cx:761` `viewSpaceBegin`: 1 use(s), inline
-- `render.cx:790` `captureBegin`: 2 use(s), inline
-- `render.cx:798` `captureObjectSet`: 2 use(s), inline
-- `render.cx:833` `capturePart`: 1 use(s), inline
-- `render.cx:872` `captureEnd`: 1 use(s), inline
-- `render.cx:925` `colorPack`: 1 use(s), inline
+- `render.cx:434` `shaderCompile`: 2 use(s), inline
+- `render.cx:471` `meshBytes`: 1 use(s), inline
+- `render.cx:593` `lightLocationsFind`: 1 use(s), inline
+- `render.cx:604` `lightsPick`: 1 use(s), inline
+- `render.cx:711` `meshUpload`: 1 use(s), inline
+- `render.cx:760` `viewSpaceBegin`: 1 use(s), inline
+- `render.cx:789` `captureBegin`: 2 use(s), inline
+- `render.cx:797` `captureObjectSet`: 2 use(s), inline
+- `render.cx:832` `capturePart`: 1 use(s), inline
+- `render.cx:871` `captureEnd`: 1 use(s), inline
+- `render.cx:924` `colorPack`: 1 use(s), inline
 - `signs.cx:58` `signGlyph`: 1 use(s), inline
 - `view.cx:53` `stompKneeRaise`: 2 use(s), inline
 - `view.cx:59` `viewPointShown`: 1 use(s), inline

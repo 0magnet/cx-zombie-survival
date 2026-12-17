@@ -59,7 +59,7 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 - `main.cx:54` `SceneTremor`: const lacks system prefix Survival
 - `main.cx:55` `SceneBus`: const lacks system prefix Survival
 - `main.cx:56` `SceneBusPlates`: const lacks system prefix Survival
-- `main.cx:573` `TrailSteps`: const lacks system prefix Survival
+- `main.cx:575` `TrailSteps`: const lacks system prefix Survival
 - `main.cx:57` `SceneBusWindow`: const lacks system prefix Survival
 - `main.cx:58` `SceneBaseBench`: const lacks system prefix Survival
 - `main.cx:59` `SceneMetro`: const lacks system prefix Survival
@@ -90,7 +90,7 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 - `main.cx:85` `SceneBusBomb`: const lacks system prefix Survival
 - `main.cx:86` `SceneFarmWalk`: const lacks system prefix Survival
 - `main.cx:87` `SceneMoleKill`: const lacks system prefix Survival
-- `main.cx:885` `Perf`: type lacks system prefix Survival
+- `main.cx:886` `Perf`: type lacks system prefix Survival
 - `main.cx:88` `SceneInvasionView`: const lacks system prefix Survival
-- `main.cx:895` `perf`: var lacks system prefix Survival
+- `main.cx:896` `perf`: var lacks system prefix Survival
 - `main.cx:91` `Game`: type lacks system prefix Survival

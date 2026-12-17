@@ -31,10 +31,10 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `survivor.cx:542` `survivorWalk`: 2 use(s), inline
 - `survivor.cx:574` `survivorFall`: 1 use(s), inline
 - `survivor.cx:801` `survivorDormant`: 2 use(s), inline
-- `survivor.cx:880` `companionsSeat`: 1 use(s), inline
-- `survivor.cx:900` `companionsRide`: 2 use(s), inline
-- `survivor.cx:915` `companionsUnseat`: 1 use(s), inline
-- `survivor.cx:933` `playerSees`: 1 use(s), inline
+- `survivor.cx:886` `companionsSeat`: 1 use(s), inline
+- `survivor.cx:906` `companionsRide`: 2 use(s), inline
+- `survivor.cx:921` `companionsUnseat`: 1 use(s), inline
+- `survivor.cx:939` `playerSees`: 1 use(s), inline
 - `zombie.cx:152` `zombieRevive`: 1 use(s), inline
 - `zombie.cx:162` `zombiesCalm`: 1 use(s), inline
 - `zombie.cx:224` `zombieWeakInReach`: 1 use(s), inline

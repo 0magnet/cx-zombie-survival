@@ -1,3 +1,4 @@
+// task 00237 R18
 package main
 // task 00103 R03, 00115 R04
 
@@ -11,6 +12,9 @@ const SwingKnife i32 = 2
 const SwingAxe i32 = 3
 // task 00139 R06
 const SwingShot i32 = 4
+// a rifle round does this many times the damage of a pistol round
+// task 00091 R02, 00139 R06
+const RifleDamageScale f32 = 1.8
 // task 00091 R02, 00139 R06
 const SwingSlideKick i32 = 5
 
@@ -178,6 +182,19 @@ func attackStart() {
 		player.swingKind = SwingKnife
 	} else if player.weapon == WeaponAxe {
 		player.swingKind = SwingAxe
+	} else if player.weapon == WeaponRifle {
+		player.swingKind = SwingShot
+		if player.rifleAmmo <= 0 {
+			printf("@sfx empty\n")
+			player.swing = 0.15
+			return
+		}
+		player.rifleAmmo = player.rifleAmmo - 1
+		player.muzzle = 0.08
+		printf("@sfx rifle\n")
+		pistolFire(RifleDamageScale)
+		zombiesAlert(player.x, player.z, 60.0)
+		return
 	} else {
 		player.swingKind = SwingShot
 		if player.ammo <= 0 {
@@ -188,7 +205,7 @@ func attackStart() {
 		player.ammo = player.ammo - 1
 		player.muzzle = 0.06
 		printf("@sfx shot\n")
-		pistolFire()
+		pistolFire(1.0)
 		zombiesAlert(player.x, player.z, 45.0)
 		return
 	}
@@ -333,7 +350,7 @@ func slideKicks() {
 // pistolFire traces the shot from the eye: the head takes a killing hit,
 // the body less. A wall stops the round.
 // task 00079 R01 Fon, 00091 R02, 00127 R05, 00201 R14
-func pistolFire() {
+func pistolFire(power f32) {
 	global player, zombies, zombieCount
 	var ox f32 = player.x
 	var oy f32 = player.y + player.eye
@@ -371,7 +388,7 @@ func pistolFire() {
 		}
 	}
 	// v5: invaders, mole tanks, zeppelins and the farm's feed tanks
-	if invasionShot(ox, oy, oz, dx, dy, dz, bestT) {
+	if invasionShot(ox, oy, oz, dx, dy, dz, bestT, power) {
 		return
 	}
 	if generatorInReach(bestT) {
@@ -383,9 +400,9 @@ func pistolFire() {
 		}
 	}
 	if best >= 0 {
-		damage := 45.0
+		damage := 45.0 * power
 		if headshot {
-			damage = 120.0
+			damage = 120.0 * power
 		}
 		if headshot {
 			printf("@ev shot head %d\n", best)
@@ -486,6 +503,15 @@ func finisherUpdate(dt f32) {
 	player.pitch = mixF(player.fromY, -0.12, easeF(t, 0.0, 0.25))
 	fx := forwardX()
 	fz := forwardZ()
+	// the player may walk and turn: the held zombie stays in front
+	if zombies[i].state == ZombieHeld {
+		var room f32 = rayHitDistance(player.x, player.y + 1.0, player.z, fx, 0.0, fz, 3.0)
+		var hold f32 = clampF(room - 0.32, 0.6, 1.1)
+		zombies[i].x = player.x + fx * hold
+		zombies[i].z = player.z + fz * hold
+		zombies[i].y = player.y
+		zombies[i].yaw = yawToward(0.0 - fx, 0.0 - fz)
+	}
 	var zx f32 = zombies[i].x
 	var zy f32 = zombies[i].y
 	var zz f32 = zombies[i].z

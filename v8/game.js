@@ -27,6 +27,23 @@ window.addEventListener("mousemove", (e) => {
 		Object.defineProperty(e, "offsetY", {value: mouseY});
 	}
 }, true);
+// A mouse button event sets the shim's cursor from its offsetX and offsetY
+// too, and while the pointer is locked those are the frozen position, so a
+// click jumped the view and back. Give them the summed values.
+for (const type of ["mousedown", "mouseup"]) {
+	window.addEventListener(type, (e) => {
+		if (document.pointerLockElement === canvas || e.gameSynthetic) {
+			Object.defineProperty(e, "offsetX", {value: mouseX});
+			Object.defineProperty(e, "offsetY", {value: mouseY});
+		}
+	}, true);
+}
+// gameClick presses or releases the left mouse button, for tests.
+window.gameClick = (down) => {
+	const e = new MouseEvent(down ? "mousedown" : "mouseup", {button: 0, bubbles: true});
+	e.gameSynthetic = true;
+	canvas.dispatchEvent(e);
+};
 // gameMouse turns the view as a mouse move of dx dy would, for tests.
 window.gameMouse = (dx, dy) => {
 	const e = new MouseEvent("mousemove", {movementX: dx, movementY: dy, bubbles: true});
@@ -571,7 +588,7 @@ function chant() {
 
 // Lines the program prints. "@hud k v k v ..." sets the state, the rest
 // are events. Anything else goes to the log panel.
-const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol"};
+const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol", 4: "Rifle"};
 let sayTimer = 0;
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
@@ -688,7 +705,7 @@ function hudDraw() {
 	$("fuelText").textContent = Math.round(s.fuel ?? 0);
 	$("fuel").firstElementChild.style.width = Math.max(0, Math.min(100, s.fuel ?? 0)) + "%";
 	$("weaponName").textContent = hudNames[s.weapon ?? 1] || "";
-	$("ammo").textContent = s.weapon === 3 ? "Rounds " + (s.ammo ?? 0) : "";
+	$("ammo").textContent = s.weapon === 3 ? "Rounds " + (s.ammo ?? 0) : s.weapon === 4 ? "Rifle rounds " + (s.rifle ?? 0) : "";
 	const party = [];
 	survivorNames.forEach((name, k) => {
 		if (s["f" + k] > 0) {

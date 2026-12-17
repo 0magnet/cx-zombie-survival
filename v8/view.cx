@@ -1,3 +1,4 @@
+// task 00246 R18
 package main
 // task 00112 R03, 00124 R04
 
@@ -213,8 +214,22 @@ func viewDraw(time f32) {
 		handDraw(-0.2 + bx, -0.3 + by, 0.38, 0.0, 0.0)
 		return
 	}
+	if w == WeaponRifle {
+		// a bolt action rifle at the hip, the barrel out to the middle of the view
+		var kick f32 = player.muzzle * 4.0
+		viewObject(0.17 + bx, -0.24 + by + kick * 0.03, 0.42 - kick * 0.08, 0.0, kick * 0.5, 0.0)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.07, 0.42, 0.0, 0.36, 0.23, 0.12, MaterialPlain)
+		partDraw(0.0, 0.03, 0.38, 0.0, 0.0, 0.0, 0.025, 0.025, 0.5, 0.0, 0.2, 0.2, 0.22, MaterialPlain)
+		partDraw(0.0, -0.06, -0.24, 0.2, 0.0, 0.0, 0.05, 0.12, 0.16, 0.0, 0.36, 0.23, 0.12, MaterialPlain)
+		partDraw(0.04, 0.05, 0.05, 0.0, 0.0, 0.0, 0.03, 0.02, 0.03, 0.0, 0.5, 0.5, 0.52, MaterialPlain)
+		if player.muzzle > 0.0 {
+			partDraw(0.0, 0.03, 0.66, 0.0, 0.0, time * 20.0, 0.12, 0.12, 0.08, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+		}
+		handDraw(0.17 + bx, -0.29 + by, 0.36, 0.0, 0.0)
+		handDraw(0.12 + bx, -0.24 + by, 0.62, 0.0, 0.0)
+		return
+	}
 	// pistol
-	// task 00220: camera glitch with weapons, recoil is one suspect
 	var recoil f32 = player.muzzle * 5.0
 	viewObject(0.19 + bx, -0.21 + by + recoil * 0.04, 0.48 - recoil * 0.05, 0.0, recoil * 0.9, 0.0)
 	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.045, 0.055, 0.22, 0.0, 0.16, 0.16, 0.18, MaterialPlain)

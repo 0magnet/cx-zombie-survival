@@ -14,20 +14,20 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 ## Violations
 
-- `combat.cx:105` `particlesDraw`: no suffix, wants Fon
-- `combat.cx:127` `attackStart`: no suffix, wants Fon
-- `combat.cx:174` `swingDuration`: no suffix, wants Fof
-- `combat.cx:190` `attackUpdate`: no suffix, wants Fon
-- `combat.cx:226` `meleeHit`: no suffix, wants Fon
-- `combat.cx:277` `meleeReachClear`: no suffix, wants Fof
-- `combat.cx:288` `slideKicks`: no suffix, wants Fon
-- `combat.cx:306` `pistolFire`: no suffix, wants Fon
-- `combat.cx:378` `raySphere`: no suffix, wants Fof
-- `combat.cx:394` `finisherStart`: no suffix, wants Fon
-- `combat.cx:425` `finisherDuration`: no suffix, wants Fof
-- `combat.cx:443` `finisherUpdate`: no suffix, wants Fon
-- `combat.cx:48` `particleAdd`: no suffix, wants Fon
-- `combat.cx:531` `finisherStompUpdate`: no suffix, wants Fon
-- `combat.cx:576` `jawDraw`: no suffix, wants Fon
-- `combat.cx:62` `bloodBurst`: no suffix, wants Fon
-- `combat.cx:69` `particlesUpdate`: no suffix, wants Fon
+- `combat.cx:107` `particlesDraw`: no suffix, wants Fon
+- `combat.cx:129` `attackStart`: no suffix, wants Fon
+- `combat.cx:189` `swingDuration`: no suffix, wants Fof
+- `combat.cx:205` `attackUpdate`: no suffix, wants Fon
+- `combat.cx:241` `meleeHit`: no suffix, wants Fon
+- `combat.cx:292` `meleeReachClear`: no suffix, wants Fof
+- `combat.cx:303` `slideKicks`: no suffix, wants Fon
+- `combat.cx:321` `pistolFire`: no suffix, wants Fon
+- `combat.cx:393` `raySphere`: no suffix, wants Fof
+- `combat.cx:409` `finisherStart`: no suffix, wants Fon
+- `combat.cx:440` `finisherDuration`: no suffix, wants Fof
+- `combat.cx:458` `finisherUpdate`: no suffix, wants Fon
+- `combat.cx:50` `particleAdd`: no suffix, wants Fon
+- `combat.cx:555` `finisherStompUpdate`: no suffix, wants Fon
+- `combat.cx:600` `jawDraw`: no suffix, wants Fon
+- `combat.cx:64` `bloodBurst`: no suffix, wants Fon
+- `combat.cx:71` `particlesUpdate`: no suffix, wants Fon

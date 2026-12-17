@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 99 (line numbers count without the `// task` comments)
+- Count: 97 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -37,25 +37,24 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `base.cx:79` `tentAdd`: verb lacks system prefix Site
 - `base.cx:89` `tableAdd`: verb lacks system prefix Site
 - `base.cx:93` `baseBuild`: verb lacks system prefix Site
-- `clues.cx:131` `interactV4`: verb lacks system prefix Site
-- `clues.cx:201` `undergroundSet`: verb lacks system prefix Site
-- `clues.cx:210` `stationEnter`: verb lacks system prefix Site
-- `clues.cx:232` `stationLeave`: verb lacks system prefix Site
-- `clues.cx:261` `foodSay`: verb lacks system prefix Site
-- `clues.cx:270` `foodUpdate`: verb lacks system prefix Site
-- `clues.cx:310` `cluesDraw`: verb lacks system prefix Site
-- `clues.cx:328` `cluesBuild`: verb lacks system prefix Site
-- `clues.cx:36` `cluesReset`: verb lacks system prefix Site
-- `clues.cx:47` `clueSay`: verb lacks system prefix Site
-- `clues.cx:62` `clueNear`: verb lacks system prefix Site
-- `clues.cx:73` `clueRead`: verb lacks system prefix Site
-- `clues.cx:84` `cluesUpdate`: verb lacks system prefix Site
-- `coast.cx:1007` `playThroughUpdate`: verb lacks system prefix Site
-- `coast.cx:152` `coastReset`: verb lacks system prefix Site
-- `coast.cx:166` `seaBlocked`: verb lacks system prefix Site
-- `coast.cx:184` `coastLampAdd`: verb lacks system prefix Site
-- `coast.cx:194` `coastBuild`: verb lacks system prefix Site
-- `coast.cx:232` `coveBuild`: verb lacks system prefix Site
+- `clues.cx:139` `interactV4`: verb lacks system prefix Site
+- `clues.cx:209` `undergroundSet`: verb lacks system prefix Site
+- `clues.cx:218` `stationEnter`: verb lacks system prefix Site
+- `clues.cx:240` `stationLeave`: verb lacks system prefix Site
+- `clues.cx:269` `foodSay`: verb lacks system prefix Site
+- `clues.cx:278` `foodUpdate`: verb lacks system prefix Site
+- `clues.cx:318` `cluesDraw`: verb lacks system prefix Site
+- `clues.cx:336` `cluesBuild`: verb lacks system prefix Site
+- `clues.cx:44` `cluesReset`: verb lacks system prefix Site
+- `clues.cx:55` `clueSay`: verb lacks system prefix Site
+- `clues.cx:70` `clueNear`: verb lacks system prefix Site
+- `clues.cx:81` `clueRead`: verb lacks system prefix Site
+- `clues.cx:92` `cluesUpdate`: verb lacks system prefix Site
+- `coast.cx:151` `coastReset`: verb lacks system prefix Site
+- `coast.cx:165` `seaBlocked`: verb lacks system prefix Site
+- `coast.cx:183` `coastLampAdd`: verb lacks system prefix Site
+- `coast.cx:193` `coastBuild`: verb lacks system prefix Site
+- `coast.cx:231` `coveBuild`: verb lacks system prefix Site
 - `coast.cx:248` `rigBuild`: verb lacks system prefix Site
 - `coast.cx:308` `secretBaseBuild`: verb lacks system prefix Site
 - `coast.cx:367` `v6KindDraw`: verb lacks system prefix Site
@@ -72,18 +71,17 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `coast.cx:603` `boatBlocked`: verb lacks system prefix Site
 - `coast.cx:610` `boatUpdate`: verb lacks system prefix Site
 - `coast.cx:677` `coastInteract`: verb lacks system prefix Site
-- `coast.cx:753` `secretBaseEnter`: verb lacks system prefix Site
-- `coast.cx:773` `trooperAddAt`: verb lacks system prefix Site
-- `coast.cx:786` `storyEnd`: verb lacks system prefix Site
-- `coast.cx:795` `companionsFound`: verb lacks system prefix Site
-- `coast.cx:807` `coastPromptText`: verb lacks system prefix Site
-- `coast.cx:834` `coastDraw`: verb lacks system prefix Site
-- `coast.cx:858` `signBoardDraw`: verb lacks system prefix Site
-- `coast.cx:864` `coastSignsPrepare`: verb lacks system prefix Site
-- `coast.cx:888` `hudSendV6`: verb lacks system prefix Site
-- `coast.cx:895` `guardsHold`: verb lacks system prefix Site
-- `coast.cx:903` `sceneSetupV6`: verb lacks system prefix Site
-- `coast.cx:977` `sceneUpdateV6`: verb lacks system prefix Site
+- `coast.cx:749` `secretBaseEnter`: verb lacks system prefix Site
+- `coast.cx:779` `trooperAddAt`: verb lacks system prefix Site
+- `coast.cx:789` `coastPromptText`: verb lacks system prefix Site
+- `coast.cx:814` `coastDraw`: verb lacks system prefix Site
+- `coast.cx:837` `signBoardDraw`: verb lacks system prefix Site
+- `coast.cx:843` `coastSignsPrepare`: verb lacks system prefix Site
+- `coast.cx:867` `hudSendV6`: verb lacks system prefix Site
+- `coast.cx:874` `guardsHold`: verb lacks system prefix Site
+- `coast.cx:882` `sceneSetupV6`: verb lacks system prefix Site
+- `coast.cx:959` `sceneUpdateV6`: verb lacks system prefix Site
+- `coast.cx:989` `playThroughUpdate`: verb lacks system prefix Site
 - `farm.cx:122` `farmInside`: verb lacks system prefix Site
 - `farm.cx:126` `farmTanksLeft`: verb lacks system prefix Site
 - `farm.cx:141` `farmUpdate`: verb lacks system prefix Site

@@ -1,3 +1,4 @@
+// task 00239 R18
 package main
 // task 00105 R03, 00117 R04
 
@@ -25,18 +26,59 @@ var invaderLines [4]str = [4]str{
 const TrooperMax i32 = 12
 // task 00141 R06
 const TrooperHealth f32 = 60.0
+// what a dead invader leaves: pistol rounds always, a can of food and a
+// rifle (or rifle rounds) by chance. Synth tunes the numbers.
+// task 00093 R02, 00141 R06
+const TrooperAmmoDrop i32 = 12
+// task 00093 R02, 00141 R06
+const TrooperFoodDropChance f32 = 0.25
+// task 00093 R02, 00141 R06
+const TrooperRifleDropChance f32 = 0.34
+// task 00093 R02, 00141 R06
+const TrooperRifleRounds i32 = 10
+// Lenin, the leader of the invaders, waits in the command room: this many
+// times a trooper's health; while he lives troopers fire this much sooner,
+// his shots hurt this much, and he calls two guards this often (seconds)
+// task 00093 R02, 00141 R06
+const LeninHealthScale f32 = 15.0
+// task 00093 R02, 00141 R06
+const LeninCommandScale f32 = 0.65
+// task 00093 R02, 00141 R06
+const LeninShotHurt f32 = 14.0
+// task 00093 R02, 00141 R06
+const LeninGuardCallTime f32 = 12.0
 // task 00141 R06
 const TrooperRange f32 = 26.0
 // task 00093 R02, 00141 R06
 const MoleMax i32 = 3
 // task 00141 R06
 const MoleHealth f32 = 280.0
+// a hit sets the fuel tank burning; it blows after this many seconds,
+// hurting everything within the radius
+// task 00093 R02, 00141 R06
+const MoleBurnTime f32 = 2.5
+// task 00093 R02, 00141 R06
+const MoleBlastRadius f32 = 8.0
+// task 00141 R06
+const MoleBlastDamage f32 = 60.0
 // task 00093 R02, 00141 R06
 const ZeppelinMax i32 = 2
 // task 00141 R06
 const ZeppelinHealth f32 = 125.0
 // task 00141 R06
 const ZeppelinHeight f32 = 40.0
+// the zeppelins drop no bombs (task 00231) but carry them: each bomb on
+// board adds to the crash blast
+// task 00093 R02, 00141 R06
+const ZeppelinBombLoad i32 = 6
+// task 00093 R02, 00141 R06
+const ZeppelinCrashRadius f32 = 9.0
+// task 00141 R06
+const ZeppelinCrashDamage f32 = 45.0
+// task 00141 R06
+const ZeppelinBombRadius f32 = 1.5
+// task 00141 R06
+const ZeppelinBombDamage f32 = 10.0
 // task 00093 R02, 00141 R06
 const BombMax i32 = 10
 // task 00093 R02, 00141 R06
@@ -90,6 +132,10 @@ type Invasion struct {
 	musicNear i32
 	musicWait f32
 	blasts i32
+	leader i32
+	leaderAlive bool
+	leaderCallWait f32
+	defeated bool
 }
 
 // task 00093 R02, 00141 R06
@@ -109,6 +155,9 @@ type Trooper struct {
 	loot bool
 	dodge f32
 	wolf bool
+	lootFood bool
+	lootRifle bool
+	leader bool
 }
 
 // task 00093 R02, 00141 R06
@@ -125,6 +174,7 @@ type Mole struct {
 	drill f32
 	dirtWait f32
 	hitFlash f32
+	burn f32
 }
 
 // task 00093 R02, 00141 R06
@@ -137,7 +187,7 @@ type Zeppelin struct {
 	hp f32
 	state i32
 	t f32
-	bombWait f32
+	bombs i32
 	speed f32
 	hitFlash f32
 }
@@ -174,6 +224,8 @@ func invasionReset() {
 	invasion.kills = 0
 	invasion.blasts = 0
 	invasion.blastGlow = 0.0
+	invasion.leaderAlive = false
+	invasion.defeated = false
 	var k i32
 	for k = 0; k < TrooperMax; k++ {
 		troopers[k].state = TrooperNone
@@ -279,6 +331,9 @@ func invasionUpdate(dt f32) {
 		printf("@ev invasion surface\n")
 		printf("@say Red stars everywhere. Soldiers in the streets, tanks out of the ground, airships overhead. It was never about the zombies.\n")
 	}
+	if invasion.defeated {
+		return
+	}
 	invasion.squadWait = invasion.squadWait - dt
 	if invasion.squadWait <= 0.0 {
 		invasion.squadWait = 10.0
@@ -300,7 +355,7 @@ func invasionUpdate(dt f32) {
 
 // ---------------------------------------------------------------- troopers
 
-// task 00081 R01 Fof, 00093 R02, 00129 R05, 00203 R14
+// task 00081 R01 Fof, 00093 R02, 00129 R05
 func troopersActive() i32 {
 	global troopers
 	var n i32 = 0
@@ -361,7 +416,7 @@ func squadSpawn() {
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05
 func troopersUpdate(dt f32) {
-	global troopers, player, game
+	global troopers, player, game, inventory
 	var k i32
 	for k = 0; k < TrooperMax; k++ {
 		var s i32 = troopers[k].state
@@ -376,10 +431,21 @@ func troopersUpdate(dt f32) {
 			} else if s == TrooperDead {
 				if troopers[k].loot && lengthXZ(player.x - troopers[k].x, player.z - troopers[k].z) < 1.6 && f32.abs(player.y - troopers[k].y) < 1.5 {
 					troopers[k].loot = false
-					// task 00223: too little ammo, and no rifle drop
-					player.ammo = player.ammo + 4
+					player.ammo = player.ammo + TrooperAmmoDrop
 					printf("@sfx pickup\n")
 					printf("@ev loot ammo %d\n", player.ammo)
+					if troopers[k].lootRifle {
+						player.rifleAmmo = player.rifleAmmo + TrooperRifleRounds
+						if !player.rifle {
+							player.rifle = true
+							printf("@say A rifle. 5 to carry it.\n")
+						}
+						printf("@ev loot rifle %d\n", player.rifleAmmo)
+					}
+					if troopers[k].lootFood {
+						inventory[ItemFood] = inventory[ItemFood] + 1
+						printf("@ev loot food %d\n", inventory[ItemFood])
+					}
 				}
 			} else {
 				// near soldiers think every frame, past 14 m every other frame
@@ -409,6 +475,9 @@ func trooperThink(k i32, dt f32) {
 	var dx f32 = player.x - x
 	var dz f32 = player.z - z
 	var d f32 = lengthXZ(dx, dz)
+	if d > 90.0 && troopers[k].leader {
+		return
+	}
 	if d > 90.0 {
 		troopers[k].state = TrooperNone
 		return
@@ -422,10 +491,25 @@ func trooperThink(k i32, dt f32) {
 		troopers[k].see = d < TrooperRange && f32.abs(player.y - troopers[k].y) < 4.0 && lineClear(x, troopers[k].y + 1.5, z, player.x, player.z)
 	}
 	var want f32 = yawToward(dx, dz)
+	if troopers[k].leader {
+	}
+	if troopers[k].leader && troopers[k].see {
+		// Lenin calls his guard down from the gallery
+		invasion.leaderCallWait = invasion.leaderCallWait - dt
+		if invasion.leaderCallWait <= 0.0 {
+			invasion.leaderCallWait = LeninGuardCallTime
+			if troopersActive() <= TrooperMax - 2 {
+				trooperAddAt(31.0, SecretFloor, 142.0)
+				trooperAddAt(49.0, SecretFloor, 142.0)
+				printf("@say Lenin: \"Guards! To me!\"\n")
+				printf("@ev lenin guards\n")
+			}
+		}
+	}
 	if troopers[k].see {
 		troopers[k].state = TrooperAim
 		troopers[k].yaw = turnToward(troopers[k].yaw, want, dt * 5.0)
-		if d <= 9.0 && d > 0.1 {
+		if d <= 9.0 && d > 0.1 && !troopers[k].leader {
 			// too close: they back off a step, further off they stand
 			bx, bz, backed := bodyMove(x, z, (0.0 - dx / d) * 1.6 * dt, (0.0 - dz / d) * 1.6 * dt, 0.3, troopers[k].y, 1.8, StepHeight)
 			troopers[k].x = bx
@@ -435,6 +519,9 @@ func trooperThink(k i32, dt f32) {
 		troopers[k].shotWait = troopers[k].shotWait - dt
 		if troopers[k].shotWait <= 0.0 && f32.abs(angleWrap(want - troopers[k].yaw)) < 0.3 {
 			troopers[k].shotWait = randomBetween(1.4, 2.4)
+			if invasion.leaderAlive && !troopers[k].leader {
+				troopers[k].shotWait = troopers[k].shotWait * LeninCommandScale
+			}
 			troopers[k].flash = 0.07
 			printf("@sfx rifle\n")
 			var chance f32 = clampF(0.8 - d * 0.025, 0.2, 0.7)
@@ -444,7 +531,11 @@ func trooperThink(k i32, dt f32) {
 				if player.state == StateBus {
 					busHurt(2.0)
 				} else {
-					playerHurt(6.0)
+					if troopers[k].leader {
+						playerHurt(LeninShotHurt)
+					} else {
+						playerHurt(6.0)
+					}
 				}
 			}
 			printf("@ev invader shot %d %d\n", k, hit)
@@ -457,6 +548,10 @@ func trooperThink(k i32, dt f32) {
 				printf("@ev invader line %d\n", n)
 			}
 		}
+		return
+	}
+	if troopers[k].leader {
+		troopers[k].state = TrooperAim
 		return
 	}
 	troopers[k].state = TrooperWalk
@@ -493,16 +588,27 @@ func trooperDamage(k i32, damage f32, pushX f32, pushZ f32) {
 	bloodBurst(troopers[k].x, troopers[k].y + 1.3, troopers[k].z, 5, 1.4)
 	troopers[k].see = true
 	troopers[k].lookWait = 1.0
+	if troopers[k].hp > 0.0 && troopers[k].leader {
+		return
+	}
 	if troopers[k].hp > 0.0 {
 		troopers[k].x = troopers[k].x + pushX * 0.1
 		troopers[k].z = troopers[k].z + pushZ * 0.1
 		return
 	}
 	troopers[k].state = TrooperDying
+	troopers[k].lootFood = random01() < TrooperFoodDropChance
+	troopers[k].lootRifle = troopers[k].leader || random01() < TrooperRifleDropChance
 	troopers[k].t = 0.0
 	invasion.kills++
 	player.kills++
 	printf("@ev invader down %d\n", k)
+	if troopers[k].leader {
+		invasion.leaderAlive = false
+		invasion.defeated = true
+		printf("@say Lenin is down. No more squads, no more mole tanks, no more airships: the invasion is broken.\n")
+		printf("@ev lenin down %d\n", k)
+	}
 }
 
 // trooperInReach is the nearest soldier in front of the player within
@@ -582,6 +688,23 @@ func moleUpdate(k i32, dt f32) {
 	var dx f32 = player.x - x
 	var dz f32 = player.z - z
 	var d f32 = lengthXZ(dx, dz)
+	if moles[k].burn > 0.0 && (s == MoleDrive || s == MoleRise) {
+		moles[k].burn = moles[k].burn - dt
+		var c f32 = f32.cos(moles[k].yaw)
+		var sn f32 = f32.sin(moles[k].yaw)
+		var flameSide f32 = 1.32
+		if random01() < 0.5 {
+			flameSide = -1.32
+		}
+		var flameX f32 = x + c * flameSide - sn * 1.6
+		var flameZ f32 = z - sn * flameSide - c * 1.6
+		particleAdd(flameX + randomBetween(-0.3, 0.3), moles[k].y + 1.7, flameZ + randomBetween(-0.5, 0.5), randomBetween(-0.4, 0.4), 3.5, randomBetween(-0.4, 0.4), 0.5, 0.45, 1.0, 0.55, 0.12, MaterialGlow)
+		if moles[k].burn <= 0.0 {
+			printf("@ev mole blast %d\n", k)
+			moleDamage(k, moles[k].hp + 1.0)
+			return
+		}
+	}
 	if s == MoleWreck {
 		moles[k].dirtWait = moles[k].dirtWait - dt
 		if moles[k].dirtWait <= 0.0 && moles[k].t < 20.0 && d < 60.0 {
@@ -687,7 +810,7 @@ func moleInReach(reach f32) (i32, f32) {
 	return best, bestD - 2.2
 }
 
-// task 00081 R01 Fon, 00093 R02, 00129 R05
+// task 00081 R01 Fon, 00093 R02, 00129 R05, 00239 R18
 func moleDamage(k i32, damage f32) {
 	global moles, invasion
 	if moles[k].state != MoleDrive && moles[k].state != MoleRise {
@@ -698,6 +821,10 @@ func moleDamage(k i32, damage f32) {
 	printf("@sfx clang\n")
 	printf("@ev mole hit %d %d\n", k, f32.i32(f32.max(0.0, moles[k].hp)))
 	if moles[k].hp > 0.0 {
+		if moles[k].burn <= 0.0 {
+			moles[k].burn = MoleBurnTime
+			printf("@ev mole burn %d\n", k)
+		}
 		return
 	}
 	moles[k].state = MoleWreck
@@ -706,7 +833,8 @@ func moleDamage(k i32, damage f32) {
 	moles[k].pitch = 0.0
 	invasion.kills++
 	printf("@ev mole destroyed %d\n", k)
-	invasionBlast(moles[k].x, 1.5, moles[k].z, 5.0, 30.0)
+	moles[k].burn = 0.0
+	invasionBlast(moles[k].x, 1.5, moles[k].z, MoleBlastRadius, MoleBlastDamage)
 }
 
 // ---------------------------------------------------------------- zeppelins
@@ -720,7 +848,7 @@ func zeppelinSpawn() {
 			var a f32 = randomBetween(0.0 - Pi, Pi)
 			var x f32 = player.x - f32.sin(a) * 95.0
 			var z f32 = player.z - f32.cos(a) * 95.0
-			zeppelins[k] = Zeppelin{x: x, y: ZeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: ZeppelinHealth, state: ZeppelinFly, t: 0.0, bombWait: 0.0, speed: 7.5}
+			zeppelins[k] = Zeppelin{x: x, y: ZeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: ZeppelinHealth, state: ZeppelinFly, t: 0.0, bombs: ZeppelinBombLoad, speed: 7.5}
 			printf("@ev zeppelin %d\n", k)
 			return
 		}
@@ -760,12 +888,6 @@ func zeppelinFly(k i32, dt f32) {
 		printf("@ev zeppelin gone %d\n", k)
 		return
 	}
-	zeppelins[k].bombWait = zeppelins[k].bombWait - dt
-	if d < 16.0 && zeppelins[k].bombWait <= 0.0 && !player.under {
-		zeppelins[k].bombWait = 1.4
-		bombDrop(zeppelins[k].x, zeppelins[k].y - 3.6, zeppelins[k].z, fx * zeppelins[k].speed, fz * zeppelins[k].speed)
-		printf("@ev zeppelin bomb %d\n", k)
-	}
 }
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
@@ -785,7 +907,11 @@ func zeppelinFall(k i32, dt f32) {
 		zeppelins[k].t = 0.0
 		zeppelins[k].y = 0.0
 		printf("@ev zeppelin down %d\n", k)
-		invasionBlast(zeppelins[k].x, 1.0, zeppelins[k].z, 9.0, 45.0)
+		var radius f32 = ZeppelinCrashRadius + i32.f32(zeppelins[k].bombs) * ZeppelinBombRadius
+		var damage f32 = ZeppelinCrashDamage + i32.f32(zeppelins[k].bombs) * ZeppelinBombDamage
+		printf("@ev zeppelin crash %d bombs %d radius %d damage %d\n", k, zeppelins[k].bombs, f32.i32(radius), f32.i32(damage))
+		zeppelins[k].bombs = 0
+		invasionBlast(zeppelins[k].x, 1.0, zeppelins[k].z, radius, damage)
 	}
 }
 
@@ -850,18 +976,6 @@ func bombSlot() i32 {
 }
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func bombDrop(x f32, y f32, z f32, vx f32, vz f32) {
-	global bombs
-	var k i32 = bombSlot()
-	if k < 0 {
-		return
-	}
-	bombs[k] = Bomb{x: x, y: y, z: z, vx: vx, vy: 0.0, vz: vz, live: true, shell: false}
-	printf("@sfx whistle\n")
-}
-
-// shellFire lobs a shell from x y z to land at tx tz in 1.3 s.
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
 func shellFire(x f32, y f32, z f32, tx f32, tz f32) {
 	global bombs
 	var k i32 = bombSlot()
@@ -903,7 +1017,7 @@ func bombsUpdate(dt f32) {
 
 // invasionBlast is an explosion: fire, smoke and a flash of light, a
 // shake, and damage that falls off to nothing at radius, to everyone.
-// task 00081 R01 Fon, 00093 R02, 00129 R05
+// task 00081 R01 Fon, 00093 R02, 00129 R05, 00239 R18
 func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
 	global invasion, player, zombies, zombieCount, troopers, moles, lightX, lightY, lightZ, lightPower, lightPickWait
 	invasion.blasts++
@@ -1004,8 +1118,8 @@ func invasionMelee(reach f32, damage f32, limit f32) bool {
 // invasionShot takes a pistol round from o along d if it hits an invader,
 // a mole tank, a zeppelin or a feed tank before limit.
 // task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func invasionShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) bool {
-	global troopers, moles, invasion
+func invasionShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32, power f32) bool {
+	global troopers, moles, invasion, game
 	var bestKind i32 = -1
 	var best i32 = -1
 	var bestT f32 = limit
@@ -1015,6 +1129,9 @@ func invasionShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) boo
 			var s i32 = troopers[k].state
 			if s == TrooperWalk || s == TrooperAim {
 				var t f32 = raySphere(ox, oy, oz, dx, dy, dz, troopers[k].x, troopers[k].y + 1.2, troopers[k].z, 0.45)
+				if troopers[k].leader {
+					t = raySphere(ox, oy, oz, dx, dy, dz, troopers[k].x, troopers[k].y + 2.4, troopers[k].z, 1.0)
+				}
 				if t > 0.0 && t < bestT {
 					bestKind = 0
 					best = k
@@ -1045,18 +1162,21 @@ func invasionShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) boo
 		best = fk
 		bestT = ftt
 	}
+	if rallyMarcherShot(ox, oy, oz, dx, dy, dz, bestT, 45.0 * power, game.time) {
+		return true
+	}
 	if bestKind == 0 {
 		printf("@ev shot invader %d\n", best)
-		trooperDamage(best, 45.0, dx * 3.0, dz * 3.0)
+		trooperDamage(best, 45.0 * power, dx * 3.0, dz * 3.0)
 	} else if bestKind == 1 {
 		printf("@ev shot mole %d\n", best)
-		moleDamage(best, 30.0)
+		moleDamage(best, 30.0 * power)
 	} else if bestKind == 2 {
 		printf("@ev shot zeppelin %d\n", best)
-		zeppelinDamage(best, 25.0)
+		zeppelinDamage(best, 25.0 * power)
 	} else if bestKind == 3 {
 		printf("@ev shot farm tank %d\n", best)
-		farmTankDamage(best, 30.0)
+		farmTankDamage(best, 30.0 * power)
 	}
 	return bestKind >= 0
 }
@@ -1078,6 +1198,17 @@ func invasionDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
 			var dz f32 = troopers[k].z - cameraZ
 			if dx * fx + dz * fz > -3.0 {
 				var d f32 = dx * dx + dz * dz
+				if troopers[k].leader {
+					// Lenin, the leader of the invaders: the big figure, falling when he dies
+					var fall f32 = 0.0
+					if troopers[k].state == TrooperDying {
+						fall = clampF(troopers[k].t / 0.6, 0.0, 1.0) * Pi * 0.48
+					} else if troopers[k].state == TrooperDead {
+						fall = Pi * 0.48
+					}
+					modelDraw(ModelLenin, troopers[k].x, troopers[k].y, troopers[k].z, troopers[k].yaw, 0.0 - fall, 0.0, 0.0)
+					d = 1000000.0
+				}
 				if d < 15.0 * 15.0 {
 					trooperDraw(k, time)
 				} else if d < 75.0 * 75.0 {
@@ -1303,6 +1434,16 @@ func moleParts(spin f32, wreck bool) {
 		emblemPlace(-0.52, 3.65, -1.95, 0.0 - Pi * 0.5, 0.0, 0.3)
 		hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 0)
 	}
+	// a fuel tank on each side of the hull, yellow with black bands, that
+	// burns and blows when the mole is hit
+	if !wreck {
+		partDraw(1.32, 1.25, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, MaterialMetal)
+		partDraw(-1.32, 1.25, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, MaterialMetal)
+		partDraw(1.33, 1.25, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+		partDraw(1.33, 1.25, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+		partDraw(-1.33, 1.25, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+		partDraw(-1.33, 1.25, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+	}
 	// the turret and its stubby cannon
 	partDraw(0.0, 1.8, -0.8, 0.0, 0.0, 0.0, 1.4, 0.6, 1.4, 0.5, hR * 0.9, hG * 0.9, hB * 0.9, MaterialMetal)
 	partDraw(0.0, 2.1, 0.4, 0.0, 0.0, 0.0, 0.26, 0.26, 1.6, 0.0, 0.15, 0.15, 0.15, MaterialMetal)
@@ -1513,7 +1654,7 @@ func moleAt(k i32, x f32, z f32, yaw f32, state i32) {
 // task 00081 R01 Fon, 00093 R02, 00129 R05
 func zeppelinAt(k i32, x f32, y f32, z f32, yaw f32) {
 	global zeppelins
-	zeppelins[k] = Zeppelin{x: x, y: y, z: z, yaw: yaw, pitch: 0.0, hp: ZeppelinHealth, state: ZeppelinFly, t: 0.0, bombWait: 0.0, speed: 7.5}
+	zeppelins[k] = Zeppelin{x: x, y: y, z: z, yaw: yaw, pitch: 0.0, hp: ZeppelinHealth, state: ZeppelinFly, t: 0.0, bombs: ZeppelinBombLoad, speed: 7.5}
 	printf("@ev zeppelin %d\n", k)
 }
 

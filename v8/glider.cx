@@ -1,3 +1,4 @@
+// task 00236 R18
 package main
 // task 00102 R03, 00114 R04
 
@@ -55,7 +56,7 @@ func gliderMount() {
 
 // gliderLeave puts the player under the glider back on its feet, with the
 // glider's speed when it lets go in the air. damage is from a hard landing.
-// task 00078 R01 Fon, 00090 R02, 00126 R05
+// task 00078 R01 Fon, 00090 R02, 00126 R05, 00236 R18
 func gliderLeave(damage f32) {
 	global glider, player
 	if !glider.mounted {

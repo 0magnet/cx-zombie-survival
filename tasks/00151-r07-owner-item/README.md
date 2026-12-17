@@ -14,4 +14,4 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 ## Violations
 
-- `craft.cx:48` `inventory`: written by systems vehicle site item survival player
+- `craft.cx:48` `inventory`: written by systems vehicle site item invasion survival player

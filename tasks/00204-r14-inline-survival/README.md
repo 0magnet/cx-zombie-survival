@@ -14,8 +14,8 @@ Write the function into its callers and delete it. Delete this folder and the `/
 
 ## Violations
 
-- `main.cx:1140` `sceneUpdateV5`: 1 use(s), inline
-- `main.cx:450` `sceneSetupV4`: 1 use(s), inline
-- `main.cx:726` `hudSendV4`: 1 use(s), inline
-- `main.cx:930` `hudSendV5`: 1 use(s), inline
-- `main.cx:938` `sceneSetupV5`: 1 use(s), inline
+- `main.cx:1141` `sceneUpdateV5`: 1 use(s), inline
+- `main.cx:452` `sceneSetupV4`: 1 use(s), inline
+- `main.cx:728` `hudSendV4`: 1 use(s), inline
+- `main.cx:931` `hudSendV5`: 1 use(s), inline
+- `main.cx:939` `sceneSetupV5`: 1 use(s), inline

@@ -14,5 +14,5 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 ## Violations
 
-- `survivor.cx:81` `survivors`: written by systems item survival npc world
+- `survivor.cx:81` `survivors`: written by systems item survival invasion npc world
 - `zombie.cx:49` `zombies`: written by systems vehicle site combat survival player npc world

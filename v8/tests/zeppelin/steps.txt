@@ -7,5 +7,6 @@ eval tap("KeyF", 120); "ok"
 wait-eval has("@ev zeppelin burning 0")
 screenshot burning
 wait-eval has("@ev zeppelin down 0")
-wait-eval has("@ev zeppelin bomb 1")
+wait 8000
+eval-save nobomb window.gameLines.some(l => l.startsWith("@ev zeppelin bomb")) ? "bombed" : "nobomb"
 eval-save lines window.gameLines.join("\n")

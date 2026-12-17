@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 99 (line numbers count without the `// task` comments)
+- Count: 97 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -37,25 +37,24 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `base.cx:79` `tentAdd`: no suffix, wants Fon
 - `base.cx:89` `tableAdd`: no suffix, wants Fon
 - `base.cx:93` `baseBuild`: no suffix, wants Fon
-- `clues.cx:131` `interactV4`: no suffix, wants Fon
-- `clues.cx:201` `undergroundSet`: no suffix, wants Fon
-- `clues.cx:210` `stationEnter`: no suffix, wants Fon
-- `clues.cx:232` `stationLeave`: no suffix, wants Fon
-- `clues.cx:261` `foodSay`: no suffix, wants Fon
-- `clues.cx:270` `foodUpdate`: no suffix, wants Fon
-- `clues.cx:310` `cluesDraw`: no suffix, wants Fon
-- `clues.cx:328` `cluesBuild`: no suffix, wants Fon
-- `clues.cx:36` `cluesReset`: no suffix, wants Fon
-- `clues.cx:47` `clueSay`: no suffix, wants Fon
-- `clues.cx:62` `clueNear`: no suffix, wants Fof
-- `clues.cx:73` `clueRead`: no suffix, wants Fon
-- `clues.cx:84` `cluesUpdate`: no suffix, wants Fon
-- `coast.cx:1007` `playThroughUpdate`: no suffix, wants Fon
-- `coast.cx:152` `coastReset`: no suffix, wants Fon
-- `coast.cx:166` `seaBlocked`: no suffix, wants Fof
-- `coast.cx:184` `coastLampAdd`: no suffix, wants Fon
-- `coast.cx:194` `coastBuild`: no suffix, wants Fon
-- `coast.cx:232` `coveBuild`: no suffix, wants Fon
+- `clues.cx:139` `interactV4`: no suffix, wants Fon
+- `clues.cx:209` `undergroundSet`: no suffix, wants Fon
+- `clues.cx:218` `stationEnter`: no suffix, wants Fon
+- `clues.cx:240` `stationLeave`: no suffix, wants Fon
+- `clues.cx:269` `foodSay`: no suffix, wants Fon
+- `clues.cx:278` `foodUpdate`: no suffix, wants Fon
+- `clues.cx:318` `cluesDraw`: no suffix, wants Fon
+- `clues.cx:336` `cluesBuild`: no suffix, wants Fon
+- `clues.cx:44` `cluesReset`: no suffix, wants Fon
+- `clues.cx:55` `clueSay`: no suffix, wants Fon
+- `clues.cx:70` `clueNear`: no suffix, wants Fof
+- `clues.cx:81` `clueRead`: no suffix, wants Fon
+- `clues.cx:92` `cluesUpdate`: no suffix, wants Fon
+- `coast.cx:151` `coastReset`: no suffix, wants Fon
+- `coast.cx:165` `seaBlocked`: no suffix, wants Fof
+- `coast.cx:183` `coastLampAdd`: no suffix, wants Fon
+- `coast.cx:193` `coastBuild`: no suffix, wants Fon
+- `coast.cx:231` `coveBuild`: no suffix, wants Fon
 - `coast.cx:248` `rigBuild`: no suffix, wants Fon
 - `coast.cx:308` `secretBaseBuild`: no suffix, wants Fon
 - `coast.cx:367` `v6KindDraw`: no suffix, wants Fon
@@ -72,18 +71,17 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `coast.cx:603` `boatBlocked`: no suffix, wants Fof
 - `coast.cx:610` `boatUpdate`: no suffix, wants Fon
 - `coast.cx:677` `coastInteract`: no suffix, wants Fon
-- `coast.cx:753` `secretBaseEnter`: no suffix, wants Fon
-- `coast.cx:773` `trooperAddAt`: no suffix, wants Fon
-- `coast.cx:786` `storyEnd`: no suffix, wants Fon
-- `coast.cx:795` `companionsFound`: no suffix, wants Fof
-- `coast.cx:807` `coastPromptText`: no suffix, wants Fon
-- `coast.cx:834` `coastDraw`: no suffix, wants Fon
-- `coast.cx:858` `signBoardDraw`: no suffix, wants Fon
-- `coast.cx:864` `coastSignsPrepare`: no suffix, wants Fon
-- `coast.cx:888` `hudSendV6`: no suffix, wants Fon
-- `coast.cx:895` `guardsHold`: no suffix, wants Fon
-- `coast.cx:903` `sceneSetupV6`: no suffix, wants Fon
-- `coast.cx:977` `sceneUpdateV6`: no suffix, wants Fon
+- `coast.cx:749` `secretBaseEnter`: no suffix, wants Fon
+- `coast.cx:779` `trooperAddAt`: no suffix, wants Fon
+- `coast.cx:789` `coastPromptText`: no suffix, wants Fon
+- `coast.cx:814` `coastDraw`: no suffix, wants Fon
+- `coast.cx:837` `signBoardDraw`: no suffix, wants Fon
+- `coast.cx:843` `coastSignsPrepare`: no suffix, wants Fon
+- `coast.cx:867` `hudSendV6`: no suffix, wants Fon
+- `coast.cx:874` `guardsHold`: no suffix, wants Fon
+- `coast.cx:882` `sceneSetupV6`: no suffix, wants Fon
+- `coast.cx:959` `sceneUpdateV6`: no suffix, wants Fon
+- `coast.cx:989` `playThroughUpdate`: no suffix, wants Fon
 - `farm.cx:122` `farmInside`: no suffix, wants Fof
 - `farm.cx:126` `farmTanksLeft`: no suffix, wants Fof
 - `farm.cx:141` `farmUpdate`: no suffix, wants Fon

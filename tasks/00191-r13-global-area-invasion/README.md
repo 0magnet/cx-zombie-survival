@@ -6,7 +6,7 @@
 - Rule: R13, global (singleton) data apart from area (instance) data, with load, unload, save and load. See docs/rules/RULES.md.
 - Plan step: 4 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R13`
-- Count: 28 (line numbers count without the `// task` comments)
+- Count: 30 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,12 +14,12 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 
 ## Violations
 
-- `invasion.cx:126` `invasion`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `invasion.cx:127` `troopers`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `invasion.cx:128` `moles`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `invasion.cx:129` `zeppelins`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `invasion.cx:130` `bombs`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `invasion.cx:14` `invaderLines`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `invasion.cx:159` `invasion`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `invasion.cx:160` `troopers`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `invasion.cx:161` `moles`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `invasion.cx:162` `zeppelins`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `invasion.cx:163` `bombs`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `rally.cx:237` `bannerSides`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `rally.cx:238` `bannerCheap`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `rally.cx:37` `rallyLightFirst`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
@@ -42,3 +42,5 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 - `rally.cx:55` `emblemSp`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `rally.cx:56` `emblemCy`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `rally.cx:57` `emblemSy`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `rally.cx:964` `rallyTorchGone`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `rally.cx:965` `rallyRankGone`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

@@ -9,5 +9,5 @@ contains lines.txt @ev story rig
 contains lines.txt @ev clue drill log
 contains lines.txt @ev base enter
 contains lines.txt @ev story command room
-contains lines.txt @ev ending
+contains lines.txt @ev lenin spawn
 contains lines.txt @ev trail v6 done

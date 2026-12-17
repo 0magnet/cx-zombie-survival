@@ -14,4 +14,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 ## Violations
 
-- `combat.cx:443` `finisherUpdate`: calls finisherStompUpdate
+- `combat.cx:458` `finisherUpdate`: calls finisherStompUpdate

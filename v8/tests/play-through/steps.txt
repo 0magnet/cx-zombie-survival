@@ -11,6 +11,6 @@ wait-eval has("@ev base enter")
 wait-eval has("@ev trail v6 done")
 eval clearInterval(window.drive); lift("KeyW"); lift("KeyS"); "ok"
 wait 600
-screenshot ending
+screenshot lenin
 eval-save state JSON.stringify(window.gameState)
 eval-save lines window.gameLines.join("\n")

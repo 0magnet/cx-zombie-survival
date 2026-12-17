@@ -1,3 +1,4 @@
+// task 00243 R18
 package main
 // task 00109 R03, 00121 R04
 
@@ -34,6 +35,9 @@ const WeaponKnife i32 = 1
 const WeaponAxe i32 = 2
 // task 00145 R06
 const WeaponPistol i32 = 3
+// the rifle dropped by invaders, its own rounds, key 5
+// task 00145 R06
+const WeaponRifle i32 = 4
 
 // Crafting is in craft.cx.
 
@@ -81,7 +85,9 @@ const KeyEat i32 = 19
 // task 00145 R06
 const KeyLight i32 = 20
 // task 00145 R06
-const KeyCount i32 = 21
+const KeyRifle i32 = 21
+// task 00145 R06
+const KeyCount i32 = 22
 
 // task 00097 R02, 00145 R06
 const Gravity f32 = 20.0
@@ -95,8 +101,8 @@ const StepHeight f32 = 0.45
 // task 00097 R02, 00145 R06
 type Input struct {
 	window i32
-	keysNow [21]bool
-	keysBefore [21]bool
+	keysNow [22]bool
+	keysBefore [22]bool
 	mouseX f64
 	mouseY f64
 	mouseKnown bool
@@ -109,7 +115,7 @@ type Input struct {
 // task 00097 R02, 00145 R06, 00154 R07, 00182 R11, 00195 R13
 var input Input
 // task 00097 R02, 00145 R06, 00182 R11, 00195 R13
-var keyCodes [21]i32 = [21]i32{87, 65, 83, 68, 32, 340, 67, 69, 82, 84, 49, 50, 51, 52, 81, 70, 71, 72, 66, 86, 76}
+var keyCodes [22]i32 = [22]i32{87, 65, 83, 68, 32, 340, 67, 69, 82, 84, 49, 50, 51, 52, 81, 70, 71, 72, 66, 86, 76, 53}
 
 // task 00097 R02
 type Player struct {
@@ -136,6 +142,8 @@ type Player struct {
 	weapon i32
 	axe bool
 	ammo i32
+	rifle bool
+	rifleAmmo i32
 	swing f32
 	swingKind i32
 	swingWeapon i32
@@ -279,7 +287,7 @@ func forwardZ() f32 {
 	return f32.cos(player.yaw)
 }
 
-// task 00085 R01 Fon, 00097 R02, 00133 R05
+// task 00085 R01 Fon, 00097 R02, 00133 R05, 00243 R18
 func playerHurt(amount f32) {
 	global player, zombies
 	if player.state == StateDead || amount <= 0.0 {
@@ -406,9 +414,9 @@ func playerLook(scale f32) {
 	player.pitch = clampF(player.pitch - input.lookY * 0.0024 * scale, -1.45, 1.45)
 }
 
-// task 00085 R01 Fon, 00097 R02, 00133 R05, 00161 R08
+// task 00085 R01 Fon, 00097 R02, 00133 R05, 00161 R08, 00169 R09
 func playerUpdate(dt f32) {
-	global player
+	global player, input
 	player.hurt = f32.max(0.0, player.hurt - dt * 0.9)
 	player.dip = f32.max(0.0, player.dip - dt * 3.0)
 	player.muzzle = f32.max(0.0, player.muzzle - dt)
@@ -424,8 +432,32 @@ func playerUpdate(dt f32) {
 		}
 		return
 	}
-	// task 00221: the finisher state skips the look and the walk
-	if player.state == StateGlide || player.state == StateFinisher || player.state == StateBus || player.state == StateBoat {
+	// During a finisher the player still turns and walks; the finisher
+	// keeps the held zombie in front and animates the pitch.
+	if player.state == StateFinisher {
+		player.yaw = angleWrap(player.yaw - input.lookX * 0.0024)
+		fx := forwardX()
+		fz := forwardZ()
+		ahead := keyAxis(KeyForward, KeyBack)
+		side := keyAxis(KeyRight, KeyLeft)
+		wx := fx * ahead - fz * side
+		wz := fz * ahead + fx * side
+		wl := lengthXZ(wx, wz)
+		if wl > 0.001 {
+			wx = wx / wl
+			wz = wz / wl
+		}
+		speed := 4.4
+		if keyDown(KeyRun) {
+			speed = 7.4
+		}
+		t := clampF(12.0 * dt, 0.0, 1.0)
+		player.vx = mixF(player.vx, wx * speed, t)
+		player.vz = mixF(player.vz, wz * speed, t)
+		bodyStep(dt, Gravity)
+		return
+	}
+	if player.state == StateGlide || player.state == StateBus || player.state == StateBoat {
 		return
 	}
 	playerLook(1.0)
@@ -956,10 +988,16 @@ func weaponSelect() {
 	if keyPressed(KeyPistol) {
 		player.weapon = WeaponPistol
 	}
+	if keyPressed(KeyRifle) && player.rifle {
+		player.weapon = WeaponRifle
+	}
 	if keyPressed(KeyCycle) {
-		player.weapon = (player.weapon + 1) % 4
+		player.weapon = (player.weapon + 1) % 5
 		if player.weapon == WeaponAxe && !player.axe {
 			player.weapon = WeaponPistol
+		}
+		if player.weapon == WeaponRifle && !player.rifle {
+			player.weapon = WeaponFists
 		}
 	}
 }

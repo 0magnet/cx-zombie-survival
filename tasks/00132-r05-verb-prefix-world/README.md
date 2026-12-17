@@ -64,9 +64,9 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `world.cx:445` `rayBoxDistance`: verb lacks system prefix World
 - `world.cx:462` `inView`: verb lacks system prefix World
 - `world.cx:474` `worldMeshBuild`: verb lacks system prefix World
-- `world.cx:491` `worldDraw`: verb lacks system prefix World
-- `world.cx:499` `solidDraw`: verb lacks system prefix World
-- `world.cx:592` `carDraw`: verb lacks system prefix World
+- `world.cx:496` `worldDraw`: verb lacks system prefix World
+- `world.cx:504` `solidDraw`: verb lacks system prefix World
+- `world.cx:597` `carDraw`: verb lacks system prefix World
 - `world.cx:71` `solidAdd`: verb lacks system prefix World
 - `world.cx:88` `solidLastSet`: verb lacks system prefix World
 - `world.cx:97` `decorAdd`: verb lacks system prefix World

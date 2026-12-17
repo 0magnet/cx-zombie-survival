@@ -14,14 +14,14 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 ## Violations
 
-- `render.cx:563` `lightX`: written by systems invasion render
-- `render.cx:564` `lightY`: written by systems invasion render
-- `render.cx:565` `lightZ`: written by systems invasion render
-- `render.cx:567` `lightR`: written by systems site invasion render
-- `render.cx:568` `lightG`: written by systems site invasion render
-- `render.cx:569` `lightB`: written by systems site invasion render
-- `render.cx:570` `lightPower`: written by systems site invasion render
-- `render.cx:571` `lightCount`: written by systems render world
-- `render.cx:572` `lightPickWait`: written by systems site invasion render
-- `render.cx:70` `renderer`: written by systems site survival render
-- `render.cx:784` `capture`: written by systems invasion render
+- `render.cx:562` `lightX`: written by systems invasion render
+- `render.cx:563` `lightY`: written by systems invasion render
+- `render.cx:564` `lightZ`: written by systems invasion render
+- `render.cx:566` `lightR`: written by systems site invasion render
+- `render.cx:567` `lightG`: written by systems site invasion render
+- `render.cx:568` `lightB`: written by systems site invasion render
+- `render.cx:569` `lightPower`: written by systems site invasion render
+- `render.cx:570` `lightCount`: written by systems render world
+- `render.cx:571` `lightPickWait`: written by systems site invasion render
+- `render.cx:69` `renderer`: written by systems site survival render
+- `render.cx:783` `capture`: written by systems invasion render

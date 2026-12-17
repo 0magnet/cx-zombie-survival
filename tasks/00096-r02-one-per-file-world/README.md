@@ -100,9 +100,9 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `world.cx:462` `func inView`: declaration 36 of 40 in the file
 - `world.cx:474` `func worldMeshBuild`: declaration 37 of 40 in the file
 - `world.cx:47` `type Solid`: declaration 9 of 40 in the file
-- `world.cx:491` `func worldDraw`: declaration 38 of 40 in the file
-- `world.cx:499` `func solidDraw`: declaration 39 of 40 in the file
-- `world.cx:592` `func carDraw`: declaration 40 of 40 in the file
+- `world.cx:496` `func worldDraw`: declaration 38 of 40 in the file
+- `world.cx:504` `func solidDraw`: declaration 39 of 40 in the file
+- `world.cx:597` `func carDraw`: declaration 40 of 40 in the file
 - `world.cx:63` `var solids`: declaration 10 of 40 in the file
 - `world.cx:64` `var solidCount`: declaration 11 of 40 in the file
 - `world.cx:69` `var solidAdded`: declaration 12 of 40 in the file

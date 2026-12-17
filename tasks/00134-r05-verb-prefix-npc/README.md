@@ -48,11 +48,11 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `survivor.cx:813` `survivorFarDraw`: verb lacks system prefix Npc
 - `survivor.cx:84` `survivorsReset`: verb lacks system prefix Npc
 - `survivor.cx:858` `companionsBring`: verb lacks system prefix Npc
-- `survivor.cx:880` `companionsSeat`: verb lacks system prefix Npc
-- `survivor.cx:900` `companionsRide`: verb lacks system prefix Npc
-- `survivor.cx:915` `companionsUnseat`: verb lacks system prefix Npc
+- `survivor.cx:886` `companionsSeat`: verb lacks system prefix Npc
+- `survivor.cx:906` `companionsRide`: verb lacks system prefix Npc
+- `survivor.cx:921` `companionsUnseat`: verb lacks system prefix Npc
 - `survivor.cx:92` `survivorSay`: verb lacks system prefix Npc
-- `survivor.cx:933` `playerSees`: verb lacks system prefix Npc
+- `survivor.cx:939` `playerSees`: verb lacks system prefix Npc
 - `zombie.cx:127` `zombieAddAt`: verb lacks system prefix Npc
 - `zombie.cx:135` `zombieSlot`: verb lacks system prefix Npc
 - `zombie.cx:152` `zombieRevive`: verb lacks system prefix Npc

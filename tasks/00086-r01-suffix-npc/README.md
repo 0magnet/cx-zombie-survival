@@ -48,11 +48,11 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `survivor.cx:813` `survivorFarDraw`: no suffix, wants Fon
 - `survivor.cx:84` `survivorsReset`: no suffix, wants Fon
 - `survivor.cx:858` `companionsBring`: no suffix, wants Fon
-- `survivor.cx:880` `companionsSeat`: no suffix, wants Fon
-- `survivor.cx:900` `companionsRide`: no suffix, wants Fon
-- `survivor.cx:915` `companionsUnseat`: no suffix, wants Fon
+- `survivor.cx:886` `companionsSeat`: no suffix, wants Fon
+- `survivor.cx:906` `companionsRide`: no suffix, wants Fon
+- `survivor.cx:921` `companionsUnseat`: no suffix, wants Fon
 - `survivor.cx:92` `survivorSay`: no suffix, wants Fon
-- `survivor.cx:933` `playerSees`: no suffix, wants Fof
+- `survivor.cx:939` `playerSees`: no suffix, wants Fof
 - `zombie.cx:127` `zombieAddAt`: no suffix, wants Fon
 - `zombie.cx:135` `zombieSlot`: no suffix, wants Fon
 - `zombie.cx:152` `zombieRevive`: no suffix, wants Fon
