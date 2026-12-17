@@ -7,7 +7,7 @@ Each section has three parts.
 2. PROPOSED lists options that fill out the world, because Synth asked for that in 6666. Each proposal has a code in brackets, such as [U3]. Synth sets the creative direction (6624), so every proposal is an option for him to accept, change or drop. None of them is a decision.
 3. OPEN QUESTIONS lists what Synth still needs to decide.
 
-Some sections also say what v1 and v2 already built. The game is at https://0magnet.github.io/cx-zombie-survival/ and the companion file zombie-prompt-export.txt holds every prompt word for word.
+Some sections also say what v1 and v2 already built. The game is at https://skycoin.github.io/skycoin-cx-games/zombie-survival/ and the companion file zombie-prompt-export.txt holds every prompt word for word.
 
 
 THEMES

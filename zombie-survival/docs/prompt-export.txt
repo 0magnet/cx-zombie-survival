@@ -1,9 +1,9 @@
 CX ZOMBIE SURVIVAL, PROMPT EXPORT
 
-GitHub: https://github.com/0magnet/cx-zombie-survival
-Play v1: https://0magnet.github.io/cx-zombie-survival/v1/
-Play v2: https://0magnet.github.io/cx-zombie-survival/v2/
-v3 will be at https://0magnet.github.io/cx-zombie-survival/v3/ when it is live.
+GitHub: https://github.com/skycoin/skycoin-cx-games/tree/main/zombie-survival
+Play v1: https://skycoin.github.io/skycoin-cx-games/zombie-survival/v1/
+Play v2: https://skycoin.github.io/skycoin-cx-games/zombie-survival/v2/
+v3 will be at https://skycoin.github.io/skycoin-cx-games/zombie-survival/v3/ when it is live.
 
 This file holds every game prompt Synth sent in the trading chat, in time order.
 Each entry gives the message id and the UTC time. I kept Synth's words exactly as he wrote them, on lines that start with "| ".
