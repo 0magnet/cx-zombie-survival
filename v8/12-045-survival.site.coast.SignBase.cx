@@ -1,0 +1,7 @@
+package main
+
+// the road signs to the army base
+// task 00137 R06
+const SignBaseSouth i32 = 20
+// task 00137 R06
+const SignBaseEast i32 = 21

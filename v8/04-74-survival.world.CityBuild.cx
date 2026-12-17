@@ -1,0 +1,120 @@
+package main
+
+// task 00084 R01 Fon, 00132 R05, 00164 R08
+func cityBuild() {
+	global solidCount, lightCount, ladderCount, gridStart
+	solidCount = 0
+	lightCount = 0
+	// The start tower, its roof and what lies on it.
+	buildingAdd(-42.0, -42.0, 24.0, 24.0, RoofHeight, 0.62, 0.56, 0.48)
+	// the parapet round the roof
+	solidAdd(-42.0, -42.0, 24.0, 0.4, RoofHeight, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(-42.0, -42.0 + 24.0 - 0.4, 24.0, 0.4, RoofHeight, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(-42.0, -42.0 + 0.4, 0.4, 24.0 - 0.8, RoofHeight, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(-42.0 + 24.0 - 0.4, -42.0 + 0.4, 0.4, 24.0 - 0.8, RoofHeight, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(-39.0, -39.0, 5.0, 5.0, RoofHeight, 3.2, 0.45, 0.42, 0.4, MaterialPlain, KindBox)
+	solidAdd(-28.0, -39.0, 2.6, 1.7, RoofHeight, 1.3, 0.62, 0.64, 0.62, MaterialPlain, KindBox)
+	solidAdd(-24.0, -38.5, 2.6, 1.7, RoofHeight, 1.3, 0.62, 0.64, 0.62, MaterialPlain, KindBox)
+	solidAdd(-39.0, -26.0, 3.4, 3.4, RoofHeight, 4.6, 0.42, 0.3, 0.22, MaterialPlain, KindWaterTank)
+	solidAdd(-31.0, -22.0, 4.0, 1.0, RoofHeight, 0.9, 0.55, 0.5, 0.42, MaterialPlain, KindBox)
+
+	// Streets: two crossing avenues and a ring road.
+	decorAdd(-90.0, -6.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
+	decorAdd(-6.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, MaterialRoad)
+	decorAdd(-90.0, 52.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
+	decorAdd(-90.0, -64.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
+	decorAdd(52.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, MaterialRoad)
+	decorAdd(-64.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, MaterialRoad)
+
+	// South west block, around the tower.
+	buildingAdd(-16.0, -50.0, 8.0, 18.0, 9.0, 0.7, 0.42, 0.36)
+	buildingAdd(-16.0, -29.0, 8.0, 19.0, 7.0, 0.55, 0.66, 0.62)
+	solidAdd(-8.6, -29.0, 0.6, 19.0, 3.0, 0.25, 0.82, 0.3, 0.3, MaterialPlain, KindAwning)
+	buildingAdd(-50.0, -50.0, 6.0, 40.0, 14.0, 0.52, 0.38, 0.32)
+	buildingAdd(-42.0, -15.0, 22.0, 6.0, 5.0, 0.76, 0.7, 0.55)
+
+	// North east block: the gas station and the garage with the low roof.
+	solidAdd(16.0, 16.0, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, MaterialPlain, KindBox)
+	solidAdd(31.6, 16.0, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, MaterialPlain, KindBox)
+	solidAdd(16.0, 27.6, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, MaterialPlain, KindBox)
+	solidAdd(31.6, 27.6, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, MaterialPlain, KindBox)
+	solidAdd(15.0, 15.0, 18.0, 14.0, 4.6, 0.6, 0.88, 0.3, 0.24, MaterialPlain, KindBox)
+	solidAdd(20.2, 21.4, 1.2, 0.8, 0.0, 1.5, 0.9, 0.86, 0.75, MaterialPlain, KindPump)
+	solidAdd(26.2, 21.4, 1.2, 0.8, 0.0, 1.5, 0.9, 0.86, 0.75, MaterialPlain, KindPump)
+	buildingAdd(34.0, 14.0, 14.0, 16.0, 5.0, 0.86, 0.82, 0.7)
+	solidAdd(31.0, 25.6, 2.2, 2.0, 0.0, 1.4, 0.2, 0.4, 0.3, MaterialPlain, KindBox)
+	solidAdd(32.2, 27.8, 1.8, 2.0, 0.0, 2.8, 0.55, 0.42, 0.26, MaterialPlain, KindBox)
+	buildingAdd(8.0, 36.0, 14.0, 14.0, 6.0, 0.5, 0.75, 0.72)
+	solidAdd(8.0, 35.2, 14.0, 0.8, 3.2, 0.25, 0.9, 0.85, 0.9, MaterialPlain, KindAwning)
+	buildingAdd(26.0, 36.0, 24.0, 14.0, 22.0, 0.6, 0.32, 0.26)
+	buildingAdd(8.0, 8.0, 6.0, 20.0, 10.0, 0.66, 0.6, 0.5)
+
+	// North west block.
+	buildingAdd(-50.0, 8.0, 20.0, 22.0, 28.0, 0.48, 0.44, 0.52)
+	buildingAdd(-26.0, 8.0, 18.0, 16.0, 16.0, 0.72, 0.58, 0.42)
+	buildingAdd(-28.0, 30.0, 20.0, 20.0, 12.0, 0.7, 0.28, 0.25)
+	solidAdd(-28.0, 29.2, 20.0, 0.8, 3.4, 0.3, 0.95, 0.85, 0.6, MaterialPlain, KindAwning)
+	buildingAdd(-50.0, 34.0, 18.0, 16.0, 18.0, 0.58, 0.55, 0.44)
+
+	// South east block: offices and a small park.
+	buildingAdd(10.0, -48.0, 20.0, 22.0, 36.0, 0.5, 0.52, 0.55)
+	buildingAdd(34.0, -50.0, 16.0, 20.0, 20.0, 0.66, 0.5, 0.38)
+	buildingAdd(8.0, -22.0, 22.0, 12.0, 7.0, 0.78, 0.72, 0.6)
+	decorAdd(34.0, -26.0, 16.0, 16.0, 0.0, 0.05, 0.28, 0.4, 0.22, MaterialPlain)
+	treeAdd(37.0, -22.0)
+	treeAdd(45.0, -20.0)
+	treeAdd(40.0, -14.0)
+	treeAdd(47.0, -12.0)
+
+	// The far rows past the ring road close the map.
+	buildingAdd(-90.0, 66.0, 40.0, 24.0, 34.0, 0.45, 0.42, 0.4)
+	buildingAdd(-48.0, 66.0, 44.0, 24.0, 24.0, 0.56, 0.44, 0.36)
+	buildingAdd(-2.0, 66.0, 38.0, 24.0, 42.0, 0.42, 0.45, 0.5)
+	buildingAdd(38.0, 66.0, 52.0, 24.0, 28.0, 0.6, 0.55, 0.48)
+	buildingAdd(-90.0, -90.0, 46.0, 24.0, 30.0, 0.5, 0.46, 0.42)
+	buildingAdd(-42.0, -90.0, 40.0, 24.0, 22.0, 0.62, 0.5, 0.4)
+	buildingAdd(0.0, -90.0, 44.0, 24.0, 38.0, 0.44, 0.44, 0.48)
+	buildingAdd(46.0, -90.0, 44.0, 24.0, 26.0, 0.58, 0.48, 0.42)
+	// the east rows leave the avenue open to the outskirts
+	buildingAdd(66.0, -64.0, 24.0, 58.0, 32.0, 0.5, 0.42, 0.38)
+	buildingAdd(66.0, 6.0, 24.0, 58.0, 24.0, 0.46, 0.48, 0.5)
+	buildingAdd(-90.0, -64.0, 24.0, 60.0, 26.0, 0.55, 0.5, 0.44)
+	buildingAdd(-90.0, -2.0, 24.0, 66.0, 36.0, 0.44, 0.4, 0.42)
+
+	// Street props: old cars, lamps, sandbags to vault, hydrants.
+	carAdd(-2.8, -20.0, false, 0.62, 0.78, 0.74)
+	carAdd(2.9, 14.0, false, 0.85, 0.35, 0.3)
+	carAdd(-14.0, 2.8, true, 0.9, 0.82, 0.55)
+	carAdd(20.0, -3.0, true, 0.35, 0.45, 0.65)
+	carAdd(36.0, 3.2, true, 0.92, 0.6, 0.65)
+	carAdd(-30.0, -2.6, true, 0.4, 0.55, 0.42)
+	carAdd(24.0, 24.0, true, 0.95, 0.92, 0.85)
+	carAdd(58.0, 20.0, false, 0.7, 0.3, 0.42)
+	carAdd(-58.0, -30.0, false, 0.5, 0.6, 0.8)
+	carAdd(10.0, 56.0, true, 0.82, 0.74, 0.4)
+	lampAdd(-7.0, -7.0)
+	lampAdd(7.0, 7.0)
+	lampAdd(-7.0, 7.0)
+	lampAdd(7.0, -7.0)
+	lampAdd(-7.0, -30.0)
+	lampAdd(7.0, 30.0)
+	lampAdd(30.0, -7.0)
+	lampAdd(-30.0, 7.0)
+	solidAdd(8.0, -1.0, 5.0, 1.2, 0.0, 1.0, 0.62, 0.55, 0.38, MaterialPlain, KindSandbags)
+	solidAdd(-13.0, 8.0, 1.2, 5.0, 0.0, 1.0, 0.62, 0.55, 0.38, MaterialPlain, KindSandbags)
+	solidAdd(-1.0, -14.0, 5.0, 1.2, 0.0, 1.0, 0.62, 0.55, 0.38, MaterialPlain, KindSandbags)
+	solidAdd(12.0, 30.0, 1.2, 4.0, 0.0, 1.0, 0.62, 0.55, 0.38, MaterialPlain, KindSandbags)
+	solidAdd(6.6, 12.0, 0.4, 0.4, 0.0, 0.75, 0.8, 0.2, 0.15, MaterialPlain, KindHydrant)
+	solidAdd(-7.0, -12.0, 0.4, 0.4, 0.0, 0.75, 0.8, 0.2, 0.15, MaterialPlain, KindHydrant)
+	// the workbench at the foot of the tower, by the stairs door
+	solidAdd(-26.0, -18.0, 2.0, 0.7, 0.0, 0.95, 0.5, 0.36, 0.22, MaterialPlain, KindBench)
+	outskirtsBuild()
+	verticalBuild()
+	nightBuild()
+	baseBuild()
+	underBuild()
+	cluesBuild()
+	coastBuild()
+	gridBuild()
+	printf("@ev world solids %d lights %d ladders %d grid %d\n", solidCount, lightCount, ladderCount, gridStart[GridCellsX * GridCellsZ])
+}

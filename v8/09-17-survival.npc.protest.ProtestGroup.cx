@@ -1,0 +1,12 @@
+package main
+
+// task 00146 R06
+type ProtestGroup struct {
+	x0 f32
+	z0 f32
+	x1 f32
+	z1 f32
+	lead f32
+	speed f32
+	chantWait f32
+}

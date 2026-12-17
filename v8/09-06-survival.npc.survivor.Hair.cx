@@ -1,0 +1,6 @@
+package main
+
+// task 00146 R06
+const HairRed i32 = 0
+// task 00146 R06
+const HairBlue i32 = 1

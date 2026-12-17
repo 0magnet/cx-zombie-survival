@@ -1,0 +1,18 @@
+package main
+
+// v4: the battle bus, a 1950s school bus parked in the Army base. E at
+// its door gets in, W S drive and brake, A D steer, the mouse looks round
+// the cab and E gets out. It runs zombies down. Standing still, zombies
+// at its sides reach in through the windows; its first upgrade, steel
+// plates bolted over the windows, stops that. The plates are crafted at a
+// workbench from two steel sheets and a box of bolts.
+//
+// In the bus frame z is forward and x is to the driver's left, so the
+// driver sits at x 0.6 and the door is on the right side at x -1.25.
+
+// task 00138 R06
+const BusLength f32 = 9.8
+// task 00138 R06
+const BusFront f32 = 4.8
+// task 00138 R06
+const BusBack f32 = -5.0

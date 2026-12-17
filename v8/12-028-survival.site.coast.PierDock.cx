@@ -1,0 +1,6 @@
+package main
+
+// task 00137 R06
+const PierDockX f32 = 21.0
+// task 00137 R06
+const PierDockZ f32 = 152.0

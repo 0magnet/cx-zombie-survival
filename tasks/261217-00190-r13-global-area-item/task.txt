@@ -14,10 +14,10 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 
 Violations
 
-- craft.cx:46 pickups: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- craft.cx:47 pickupCount: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- craft.cx:48 inventory: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- craft.cx:49 recipeChoice: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- craft.cx:56 benchX: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- craft.cx:57 benchZ: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- craft.cx:58 benchY: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 06-08-survival.item.craft.Pickups.cx:3 pickups: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 06-09-survival.item.craft.PickupCount.cx:3 pickupCount: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 06-10-survival.item.craft.Inventory.cx:3 inventory: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 06-11-survival.item.craft.RecipeChoice.cx:3 recipeChoice: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 06-12-survival.item.craft.BenchX.cx:8 benchX: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 06-13-survival.item.craft.BenchZ.cx:3 benchZ: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 06-14-survival.item.craft.BenchY.cx:3 benchY: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

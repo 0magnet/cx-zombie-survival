@@ -1,0 +1,16 @@
+package main
+
+// moleAt and zeppelinAt place one for a test scene.
+// task 00081 R01 Fon, 00129 R05
+func moleAt(k i32, x f32, z f32, yaw f32, state i32) {
+	global moles
+	moles[k] = Mole{x: x, y: -3.4, z: z, yaw: yaw, pitch: -0.9, hp: MoleHealth, state: state, t: 0.0, shotWait: 3.0}
+	if state == MoleRise {
+		moles[k].t = 0.6
+	}
+	if state == MoleDrive {
+		moles[k].y = 0.0
+		moles[k].pitch = 0.0
+	}
+	printf("@ev mole place %d %d\n", k, state)
+}

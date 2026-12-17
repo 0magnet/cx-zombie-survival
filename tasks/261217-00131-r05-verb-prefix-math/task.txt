@@ -14,14 +14,14 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 Violations
 
-- math.cx:100 fractOf: verb lacks system prefix Math
-- math.cx:10 random01: verb lacks system prefix Math
-- math.cx:16 randomBetween: verb lacks system prefix Math
-- math.cx:20 clampF: verb lacks system prefix Math
-- math.cx:30 mixF: verb lacks system prefix Math
-- math.cx:35 easeF: verb lacks system prefix Math
-- math.cx:40 angleWrap: verb lacks system prefix Math
-- math.cx:52 angleOfVector: verb lacks system prefix Math
-- math.cx:79 yawToward: verb lacks system prefix Math
-- math.cx:83 lengthXZ: verb lacks system prefix Math
-- math.cx:88 turnToward: verb lacks system prefix Math
+- 01-04-survival.math.Random01.cx:3 random01: verb lacks system prefix Math
+- 01-05-survival.math.RandomBetween.cx:3 randomBetween: verb lacks system prefix Math
+- 01-06-survival.math.ClampF.cx:3 clampF: verb lacks system prefix Math
+- 01-07-survival.math.MixF.cx:3 mixF: verb lacks system prefix Math
+- 01-08-survival.math.EaseF.cx:4 easeF: verb lacks system prefix Math
+- 01-09-survival.math.AngleWrap.cx:3 angleWrap: verb lacks system prefix Math
+- 01-10-survival.math.AngleOfVector.cx:4 angleOfVector: verb lacks system prefix Math
+- 01-11-survival.math.YawToward.cx:5 yawToward: verb lacks system prefix Math
+- 01-12-survival.math.LengthXZ.cx:3 lengthXZ: verb lacks system prefix Math
+- 01-13-survival.math.TurnToward.cx:4 turnToward: verb lacks system prefix Math
+- 01-14-survival.math.FractOf.cx:4 fractOf: verb lacks system prefix Math

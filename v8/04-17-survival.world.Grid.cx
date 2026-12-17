@@ -1,0 +1,4 @@
+package main
+
+// task 00144 R06
+const GridSize f32 = 5.0

@@ -1,0 +1,46 @@
+package main
+
+// survivorFarDraw draws a far survivor as four blocks in her colours, as
+// zombieFarDraw does for zombies.
+// task 00086 R01 Fon, 00134 R05, 00183 R11
+func survivorFarDraw(i i32) {
+	global survivors
+	var sv Survivor = survivors[i]
+	lean := 0.0
+	if sv.hp <= 0.0 {
+		lean = 0.0 - Pi * 0.48
+	}
+	objectSet(sv.x, sv.y, sv.z, sv.yaw, lean, 0.0, false)
+	legR := 0.96
+	legG := 0.8
+	legB := 0.68
+	shirtR := 0.9
+	shirtG := 0.45
+	shirtB := 0.55
+	hairR := 0.55
+	hairG := 0.35
+	hairB := 0.16
+	if sv.kind == SurvivorGirlBoss {
+		legR = 0.18
+		legG = 0.2
+		legB = 0.32
+		shirtR = 0.3
+		shirtG = 0.5
+		shirtB = 0.86
+		hairR = 0.84
+		hairG = 0.13
+		hairB = 0.09
+		if sv.hair == HairBlue {
+			shirtR = 0.96
+			shirtG = 0.76
+			shirtB = 0.2
+			hairR = 0.13
+			hairG = 0.3
+			hairB = 0.88
+		}
+	}
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.34, 0.9, 0.2, 0.5, legR, legG, legB, MaterialPoster)
+	partDraw(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.42, 0.45, 0.26, 0.5, shirtR, shirtG, shirtB, MaterialPoster)
+	partDraw(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 0.26, 0.28, 0.26, 0.5, 0.97, 0.79, 0.66, MaterialPoster)
+	partDraw(0.0, 1.55, -0.03, 0.0, 0.0, 0.0, 0.32, 0.14, 0.3, 0.5, hairR, hairG, hairB, MaterialPoster)
+}

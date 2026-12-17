@@ -1,0 +1,4 @@
+package main
+
+// task 00146 R06
+const SurvivorGirlBoss i32 = 1

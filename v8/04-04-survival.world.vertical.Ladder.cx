@@ -1,0 +1,4 @@
+package main
+
+// task 00144 R06
+const LadderMax i32 = 16

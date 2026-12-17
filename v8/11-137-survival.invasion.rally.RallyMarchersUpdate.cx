@@ -1,0 +1,35 @@
+package main
+
+// rallyMarchersUpdate turns the torch marchers near the player into
+// troopers.
+// task 00081 R01 Fon, 00129 R05
+func rallyMarchersUpdate(time f32) {
+	global player, rallyTorchGone, rallyRankGone
+	if lengthXZ(player.x - RallyX, player.z - RallyZ) > 30.0 {
+		return
+	}
+	var j i32
+	for j = 0; j < 24; j++ {
+		if !rallyTorchGone[j] {
+			var a f32 = rallyOuterAngle(j)
+			var x f32 = RallyX + f32.sin(a) * 8.6
+			var z f32 = RallyZ + f32.cos(a) * 8.6
+			if lengthXZ(player.x - x, player.z - z) < RallyMarcherFightRange {
+				rallyTorchGone[j] = true
+				rallyMarcherFight(x, z, 0.0, 0.0, 0.0)
+			}
+		}
+	}
+	for j = 0; j < RallyRanks; j++ {
+		if !rallyRankGone[j] {
+			var a f32 = time * 1.1 / RallyPathRadius + i32.f32(j) * 0.34
+			var x f32 = RallyX + f32.sin(a) * RallyPathRadius
+			var z f32 = RallyZ + f32.cos(a) * RallyPathRadius
+			if lengthXZ(player.x - x, player.z - z) < RallyMarcherFightRange {
+				rallyRankGone[j] = true
+				rallyMarcherFight(x + f32.cos(a) * 0.65, z - f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
+				rallyMarcherFight(x - f32.cos(a) * 0.65, z + f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
+			}
+		}
+	}
+}

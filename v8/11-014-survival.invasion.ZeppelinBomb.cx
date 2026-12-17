@@ -1,0 +1,10 @@
+package main
+
+// the zeppelins drop no bombs (task 00231) but carry them: each bomb on
+// board adds to the crash blast
+// task 00141 R06
+const ZeppelinBombLoad i32 = 6
+// task 00141 R06
+const ZeppelinBombRadius f32 = 1.5
+// task 00141 R06
+const ZeppelinBombDamage f32 = 10.0

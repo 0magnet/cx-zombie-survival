@@ -1,0 +1,6 @@
+package main
+
+// task 00145 R06
+const PromptBusLeave i32 = 12
+// task 00145 R06
+const PromptBusFit i32 = 13

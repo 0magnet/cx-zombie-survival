@@ -14,10 +14,10 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 Violations
 
-- protest.cx:42 protestReset: calls protestUpdate
-- survivor.cx:217 panickyUpdate: calls survivorStep
-- survivor.cx:513 girlBossUpdate: calls survivorStep
-- survivor.cx:98 survivorsUpdate: calls girlBossUpdate
-- survivor.cx:98 survivorsUpdate: calls panickyUpdate
-- survivor.cx:98 survivorsUpdate: calls survivorPanUpdate
-- zombie.cx:152 zombiesUpdate: calls zombieUpdate
+- 09-35-survival.npc.protest.ProtestReset.cx:3 protestReset: calls protestUpdate
+- 09-46-survival.npc.survivor.GirlBossUpdate.cx:3 girlBossUpdate: calls survivorStep
+- 09-48-survival.npc.survivor.PanickyUpdate.cx:3 panickyUpdate: calls survivorStep
+- 09-52-survival.npc.survivor.SurvivorsUpdate.cx:3 survivorsUpdate: calls girlBossUpdate
+- 09-52-survival.npc.survivor.SurvivorsUpdate.cx:3 survivorsUpdate: calls panickyUpdate
+- 09-52-survival.npc.survivor.SurvivorsUpdate.cx:3 survivorsUpdate: calls survivorPanUpdate
+- 09-65-survival.npc.zombie.ZombiesUpdate.cx:3 zombiesUpdate: calls zombieUpdate

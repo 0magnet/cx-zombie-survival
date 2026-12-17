@@ -14,4 +14,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 Violations
 
-- player.cx:265 playerUpdate: calls bodyStep
+- 05-37-survival.player.PlayerUpdate.cx:3 playerUpdate: calls bodyStep

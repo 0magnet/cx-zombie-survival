@@ -1,0 +1,18 @@
+package main
+
+// bannerMastParts places two black iron masts h high with gilded tops at
+// x z, facing yaw, and a banner w wide between them.
+// task 00081 R01 Fon, 00129 R05
+func bannerMastParts(x f32, z f32, yaw f32, h f32, w f32, kind i32) {
+	objectSet(x, 0.0, z, yaw, 0.0, 0.0, false)
+	var j i32
+	for j = 0; j < 2; j++ {
+		var px f32 = (i32.f32(j) - 0.5) * (w + 1.0)
+		partDraw(px, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.5, 0.7, 0.5, 0.2, 0.19, 0.18, MaterialPavement)
+		partDraw(px, 0.5, 0.0, 0.0, 0.0, 0.0, 0.2, h - 0.5, 0.2, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		partDraw(px, h, 0.0, 0.0, Pi * 0.25, Pi * 0.25, 0.3, 0.3, 0.3, 0.0, GoldR, GoldG, GoldB, MaterialMetal)
+		partDraw(px, h + 0.3, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.5, GoldR, GoldG, GoldB, MaterialMetal)
+	}
+	objectSet(x, h - 0.4, z, yaw, 0.0, 0.0, false)
+	bannerParts(w, h * 0.78, kind)
+}

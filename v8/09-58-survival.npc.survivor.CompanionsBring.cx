@@ -1,0 +1,32 @@
+package main
+
+// companionsBring puts every found survivor who follows beside the player,
+// wherever she was, when the player goes down or up (stairs, shaft, lift),
+// and says which came. Call it after the player is placed.
+// task 00086 R01 Fon, 00134 R05
+func companionsBring(under bool) {
+	global survivors, survivorCount, player
+	fx := forwardX()
+	fz := forwardZ()
+	var slot i32 = 0
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].order == OrderFollow && !survivors[k].riding {
+			var side f32 = 1.2 * i32.f32(1 + slot / 2)
+			if slot % 2 == 1 {
+				side = 0.0 - side
+			}
+			slot++
+			survivors[k].x = player.x - fz * side - fx * 0.3
+			survivors[k].y = player.y
+			survivors[k].z = player.z + fx * side - fz * 0.3
+			survivors[k].vy = 0.0
+			survivors[k].climb = false
+			if under {
+				printf("@ev companion under %d\n", k)
+			} else {
+				printf("@ev companion up %d\n", k)
+			}
+		}
+	}
+}

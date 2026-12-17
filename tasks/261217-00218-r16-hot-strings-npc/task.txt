@@ -14,6 +14,6 @@ Pass a table index instead of a str; format text only in SurvivalSayFon. Delete 
 
 Violations
 
-- survivor.cx:92 survivorSay: str parameter on the frame path
-- survivor.cx:92 survivorSay: str value formatted on the frame path
-- survivor.cx:98 survivorsUpdate: str value formatted on the frame path
+- 09-40-survival.npc.survivor.SurvivorSay.cx:3 survivorSay: str parameter on the frame path
+- 09-40-survival.npc.survivor.SurvivorSay.cx:3 survivorSay: str value formatted on the frame path
+- 09-52-survival.npc.survivor.SurvivorsUpdate.cx:3 survivorsUpdate: str value formatted on the frame path

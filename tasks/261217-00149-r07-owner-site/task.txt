@@ -14,13 +14,13 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 Violations
 
-- base.cx:50 soldiers: written by systems site npc
-- base.cx:51 soldierCount: written by systems site survival
-- clues.cx:17 clueFound: written by systems site player
-- clues.cx:21 cluesFound: written by systems site player
-- clues.cx:28 manholeWait: written by systems site survival
-- coast.cx:135 story: written by systems site survival player
-- coast.cx:151 boat: written by systems site survival player
-- farm.cx:35 farm: written by systems combat site survival player
-- farm.cx:36 farmTankHp: written by systems combat site survival
-- under.cx:24 generator: written by systems combat survival site
+- 12-080-survival.site.base.Soldiers.cx:3 soldiers: written by systems npc site
+- 12-081-survival.site.base.SoldierCount.cx:3 soldierCount: written by systems site survival
+- 12-090-survival.site.clues.ClueFound.cx:3 clueFound: written by systems player site
+- 12-094-survival.site.clues.CluesFound.cx:3 cluesFound: written by systems player site
+- 12-096-survival.site.clues.ManholeWait.cx:3 manholeWait: written by systems site survival
+- 12-102-survival.site.coast.StoryInstance.cx:3 story: written by systems player site survival
+- 12-103-survival.site.coast.BoatInstance.cx:3 boat: written by systems player site survival
+- 12-104-survival.site.farm.FarmInstance.cx:3 farm: written by systems player combat site survival
+- 12-105-survival.site.farm.FarmTankHp.cx:3 farmTankHp: written by systems combat site survival
+- 12-110-survival.site.under.GeneratorInstance.cx:3 generator: written by systems combat site survival

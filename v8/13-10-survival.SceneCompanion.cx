@@ -1,0 +1,10 @@
+package main
+
+// task 00142 R06
+const SceneCompanionLadder i32 = 28
+// task 00142 R06
+const SceneCompanionPan i32 = 36
+// task 00142 R06
+const SceneCompanionBus i32 = 66
+// task 00142 R06
+const SceneCompanionStairs i32 = 67

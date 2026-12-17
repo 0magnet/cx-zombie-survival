@@ -1,0 +1,46 @@
+package main
+
+// busLeave lets the player out by the door, or by the other side when
+// something stands there.
+// task 00078 R01 Fon, 00126 R05
+func busLeave() {
+	global bus, player, survivors, survivorCount
+	if !bus.mounted {
+		return
+	}
+	bus.mounted = false
+	// lets them out of the door after the player.
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].riding {
+			survivors[k].riding = false
+			var ox f32 = busPointX(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
+			var oz f32 = busPointZ(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
+			survivors[k].x = ox
+			survivors[k].z = oz
+			survivors[k].y = groundAt(ox, oz, 0.3, 0.5, StepHeight)
+			printf("@ev companion unseat %d\n", k)
+		}
+	}
+	bus.speed = 0.0
+	printf("@engine 0\n")
+	bus.engineSent = 0.0
+	if player.state == StateDead {
+		return
+	}
+	player.state = StateWalk
+	var ox f32 = busPointX(2.6, -2.0)
+	var oz f32 = busPointZ(2.6, -2.0)
+	if solidAt(ox, oz, BodyRadius, 0.4, 1.7) >= 0 {
+		ox = busPointX(2.6, 2.0)
+		oz = busPointZ(2.6, 2.0)
+	}
+	player.x = ox
+	player.z = oz
+	player.y = groundAt(ox, oz, BodyRadius, 0.5, StepHeight)
+	player.yaw = bus.yaw
+	player.vx = 0.0
+	player.vz = 0.0
+	player.vy = 0.0
+	printf("@ev bus leave\n")
+}

@@ -1,0 +1,4 @@
+package main
+
+// task 00139 R06
+const SwingSlideKick i32 = 5

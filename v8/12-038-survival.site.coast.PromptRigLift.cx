@@ -1,0 +1,6 @@
+package main
+
+// task 00137 R06
+const PromptRigLiftUp i32 = 102
+// task 00137 R06
+const PromptRigLiftDown i32 = 103

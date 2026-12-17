@@ -1,0 +1,6 @@
+package main
+
+// task 00140 R06
+const RecipePanBladed i32 = 1
+// task 00140 R06
+const RecipePanChainsaw i32 = 2

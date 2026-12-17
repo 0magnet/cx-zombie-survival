@@ -1,0 +1,10 @@
+package main
+
+// task 00137 R06, 00174 R11, 00187 R13
+var goalLines [5]str = [5]str{
+	"Goal (placeholder 0046): reach the marina on the north shore",
+	"Goal (placeholder 0053): take the speed boat out to the oil rig",
+	"Goal (placeholder 0054): find the way down from the rig",
+	"Goal: find Lenin in the command room under the rig and defeat him",
+	"",
+}

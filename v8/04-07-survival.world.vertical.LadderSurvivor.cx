@@ -1,0 +1,4 @@
+package main
+
+// task 00144 R06
+const LadderSurvivorSpeed f32 = 1.8

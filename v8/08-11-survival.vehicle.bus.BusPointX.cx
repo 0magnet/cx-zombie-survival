@@ -1,0 +1,9 @@
+package main
+
+// busPoint is where a point x forward and side to the left in the bus
+// frame lies in the world.
+// task 00078 R01 Fof, 00126 R05
+func busPointX(forward f32, left f32) f32 {
+	global bus
+	return bus.x + f32.sin(bus.yaw) * forward + f32.cos(bus.yaw) * left
+}

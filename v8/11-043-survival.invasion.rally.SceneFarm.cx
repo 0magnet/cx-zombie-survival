@@ -1,0 +1,4 @@
+package main
+
+// task 00141 R06
+const SceneFarmTrigger i32 = 92

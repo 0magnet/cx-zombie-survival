@@ -1,0 +1,22 @@
+package main
+
+// task 00145 R06
+const StateWalk i32 = 0
+// task 00145 R06
+const StateVault i32 = 1
+// task 00145 R06
+const StateClimb i32 = 2
+// task 00145 R06
+const StateSlide i32 = 4
+// task 00145 R06
+const StateGlide i32 = 5
+// task 00145 R06
+const StateFinisher i32 = 6
+// task 00145 R06
+const StateDead i32 = 7
+// task 00145 R06
+const StateLadder i32 = 8
+// task 00145 R06
+const StateHang i32 = 9
+// task 00145 R06
+const StateBus i32 = 10

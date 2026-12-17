@@ -1,0 +1,6 @@
+package main
+
+// task 00145 R06
+const StairsX f32 = -33.5
+// task 00145 R06
+const StairsZ f32 = -36.5

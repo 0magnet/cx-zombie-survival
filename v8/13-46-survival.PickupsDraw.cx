@@ -1,0 +1,23 @@
+package main
+
+// pickupsDraw draws what lies in the city to take: the axe on the roof and
+// a box of pistol rounds at the gas station.
+// task 00082 R01 Fon, 00130 R05
+func pickupsDraw(time f32) {
+	global axeTaken, ammoTaken
+	if !axeTaken {
+		objectSet(AxeX, RoofHeight + 0.04, AxeZ, 0.6, 0.0, Pi * 0.5, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.75, 0.05, 0.0, 0.48, 0.33, 0.18, MaterialPlain)
+		partDraw(0.0, 0.36, 0.06, 0.0, 0.0, 0.0, 0.04, 0.12, 0.2, 0.0, 0.7, 0.72, 0.74, MaterialPlain)
+		partDraw(0.0, 0.36, -0.03, 0.0, 0.0, 0.0, 0.06, 0.1, 0.1, 0.0, 0.7, 0.15, 0.12, MaterialPlain)
+		objectSet(AxeX, RoofHeight + 0.6 + f32.sin(time * 3.0) * 0.08, AxeZ, time, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+	}
+	if !ammoTaken {
+		objectSet(AmmoX, 0.0, AmmoZ, 0.3, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.22, 0.28, 0.5, 0.3, 0.35, 0.22, MaterialPlain)
+		partDraw(0.0, 0.22, 0.0, 0.0, 0.0, 0.0, 0.42, 0.04, 0.3, 0.5, 0.75, 0.6, 0.2, MaterialPlain)
+		objectSet(AmmoX, 0.7 + f32.sin(time * 3.0) * 0.08, AmmoZ, time, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+	}
+}

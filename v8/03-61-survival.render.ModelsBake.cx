@@ -1,0 +1,58 @@
+package main
+
+import "sys/gl"
+
+// modelsBake captures every baked model after the unit cube and the wedge
+// and uploads them together, once at startup (task 00043).
+// task 00088 R01 Fon, 00136 R05, 00163 R08
+func modelsBake() {
+	global capture, renderer
+	var captureBeginEmpty []ui8
+	capture.bytes = captureBeginEmpty
+	capture.vertices = 0
+	capture.on = true
+	capture.local = true
+	var bytes []ui8
+	h := 0.5
+	n := -0.5
+	// cube
+	bytes = quadAppend(bytes, corner(h, n, n), corner(h, h, n), corner(h, h, h), corner(h, n, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(n, h, n), corner(n, h, h), corner(n, n, h))
+	bytes = quadAppend(bytes, corner(n, h, n), corner(h, h, n), corner(h, h, h), corner(n, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, n, h), corner(n, n, h))
+	bytes = quadAppend(bytes, corner(n, n, h), corner(h, n, h), corner(h, h, h), corner(n, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
+	// wedge: a triangle in x z with its point at +z, extruded along y
+	bytes = vertexAppend(bytes, 0.0, h, h)
+	bytes = vertexAppend(bytes, n, h, n)
+	bytes = vertexAppend(bytes, h, h, n)
+	bytes = vertexAppend(bytes, 0.0, n, h)
+	bytes = vertexAppend(bytes, n, n, n)
+	bytes = vertexAppend(bytes, h, n, n)
+	bytes = quadAppend(bytes, corner(0.0, n, h), corner(n, n, n), corner(n, h, n), corner(0.0, h, h))
+	bytes = quadAppend(bytes, corner(0.0, n, h), corner(h, n, n), corner(h, h, n), corner(0.0, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
+	var meshBytes []ui8 = bytes
+	capture.bytes = meshBytes
+	capture.vertices = MeshWedgeFirst + MeshWedgeCount
+	invadersBake()
+	zombiesBake()
+	soldiersBake()
+	v6Bake()
+	rallyBake()
+	// sends the unit cube, the wedge and the baked models to the
+	// shared vertex buffer. modelsBake calls it once the models are captured.
+	gl.BindVertexArray(renderer.vertexArray)
+	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.vertexBuffer)
+	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
+	gl.EnableVertexAttribArray(0)
+	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
+	gl.EnableVertexAttribArray(1)
+	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
+	gl.EnableVertexAttribArray(2)
+	gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
+	var empty []ui8
+	capture.bytes = empty
+	capture.on = false
+	capture.local = false
+}

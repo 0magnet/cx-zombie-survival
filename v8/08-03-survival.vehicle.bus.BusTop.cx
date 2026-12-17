@@ -1,0 +1,4 @@
+package main
+
+// task 00138 R06
+const BusTopSpeed f32 = 13.0

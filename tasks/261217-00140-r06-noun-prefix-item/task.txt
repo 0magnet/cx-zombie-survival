@@ -14,18 +14,18 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 
 Violations
 
-- craft.cx:29 RecipeBandage: const lacks system prefix Item
-- craft.cx:30 RecipePanBladed: const lacks system prefix Item
-- craft.cx:31 RecipePanChainsaw: const lacks system prefix Item
-- craft.cx:32 RecipePlates: const lacks system prefix Item
-- craft.cx:33 RecipeCount: const lacks system prefix Item
-- craft.cx:35 PickupMax: const lacks system prefix Item
-- craft.cx:36 BenchCount: const lacks system prefix Item
-- craft.cx:38 Pickup: type lacks system prefix Item
-- craft.cx:46 pickups: var lacks system prefix Item
-- craft.cx:47 pickupCount: var lacks system prefix Item
-- craft.cx:48 inventory: var lacks system prefix Item
-- craft.cx:49 recipeChoice: var lacks system prefix Item
-- craft.cx:56 benchX: var lacks system prefix Item
-- craft.cx:57 benchZ: var lacks system prefix Item
-- craft.cx:58 benchY: var lacks system prefix Item
+- 06-03-survival.item.craft.Recipe.cx:3 RecipeBandage: const lacks system prefix Item
+- 06-03-survival.item.craft.Recipe.cx:4 RecipePlates: const lacks system prefix Item
+- 06-03-survival.item.craft.Recipe.cx:5 RecipeCount: const lacks system prefix Item
+- 06-04-survival.item.craft.RecipePan.cx:3 RecipePanBladed: const lacks system prefix Item
+- 06-04-survival.item.craft.RecipePan.cx:4 RecipePanChainsaw: const lacks system prefix Item
+- 06-05-survival.item.craft.PickupConstants.cx:3 PickupMax: const lacks system prefix Item
+- 06-06-survival.item.craft.Bench.cx:3 BenchCount: const lacks system prefix Item
+- 06-07-survival.item.craft.Pickup.cx:3 Pickup: type lacks system prefix Item
+- 06-08-survival.item.craft.Pickups.cx:3 pickups: var lacks system prefix Item
+- 06-09-survival.item.craft.PickupCount.cx:3 pickupCount: var lacks system prefix Item
+- 06-10-survival.item.craft.Inventory.cx:3 inventory: var lacks system prefix Item
+- 06-11-survival.item.craft.RecipeChoice.cx:3 recipeChoice: var lacks system prefix Item
+- 06-12-survival.item.craft.BenchX.cx:8 benchX: var lacks system prefix Item
+- 06-13-survival.item.craft.BenchZ.cx:3 benchZ: var lacks system prefix Item
+- 06-14-survival.item.craft.BenchY.cx:3 benchY: var lacks system prefix Item

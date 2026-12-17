@@ -14,14 +14,14 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 Violations
 
-- bus.cx:309 busDraw: no suffix, wants Fon
-- bus.cx:38 busReset: no suffix, wants Fon
-- bus.cx:45 busPointX: no suffix, wants Fof
-- bus.cx:50 busPointZ: no suffix, wants Fof
-- bus.cx:57 busLeave: no suffix, wants Fon
-- bus.cx:99 busUpdate: no suffix, wants Fon
-- glider.cx:109 gliderLeave: no suffix, wants Fon
-- glider.cx:140 gliderUpdate: no suffix, wants Fon
-- glider.cx:236 gliderDraw: no suffix, wants Fon
-- glider.cx:29 gliderReset: no suffix, wants Fon
-- glider.cx:34 gliderMount: no suffix, wants Fon
+- 08-10-survival.vehicle.bus.BusReset.cx:3 busReset: no suffix, wants Fon
+- 08-11-survival.vehicle.bus.BusPointX.cx:5 busPointX: no suffix, wants Fof
+- 08-12-survival.vehicle.bus.BusPointZ.cx:3 busPointZ: no suffix, wants Fof
+- 08-13-survival.vehicle.bus.BusLeave.cx:5 busLeave: no suffix, wants Fon
+- 08-14-survival.vehicle.bus.BusUpdate.cx:3 busUpdate: no suffix, wants Fon
+- 08-15-survival.vehicle.bus.BusDraw.cx:7 busDraw: no suffix, wants Fon
+- 08-16-survival.vehicle.glider.GliderReset.cx:3 gliderReset: no suffix, wants Fon
+- 08-17-survival.vehicle.glider.GliderMount.cx:3 gliderMount: no suffix, wants Fon
+- 08-18-survival.vehicle.glider.GliderLeave.cx:5 gliderLeave: no suffix, wants Fon
+- 08-19-survival.vehicle.glider.GliderUpdate.cx:3 gliderUpdate: no suffix, wants Fon
+- 08-20-survival.vehicle.glider.GliderDraw.cx:5 gliderDraw: no suffix, wants Fon

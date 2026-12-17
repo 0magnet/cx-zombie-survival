@@ -1,0 +1,4 @@
+package main
+
+// task 00143 R06
+const TwoPi f32 = 6.2831853

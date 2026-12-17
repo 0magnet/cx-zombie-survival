@@ -1,0 +1,44 @@
+package main
+
+// task 00077 R01 Fon, 00125 R05
+func soldiersDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
+	global soldiers, soldierCount, player, game
+	if player.under {
+		return
+	}
+	// two searchlights sweep the sky over the base, seen from
+	// the streets, so the player can find it
+	if inView(TowerLightX, TowerLightZ, 40.0, cameraX, cameraZ, fx, fz) {
+		var beam i32
+		for beam = 0; beam < 2; beam++ {
+			var sweep f32 = game.time * 0.35 + i32.f32(beam) * Pi
+			objectSet(TowerLightX, TowerLightTop + 0.4, TowerLightZ, sweep, 0.0, 0.0, false)
+			partDraw(0.0, 0.0, 0.0, -0.45, 0.0, 0.0, 0.5, 90.0, 0.5, 0.5, 0.2, 0.21, 0.24, MaterialGlow)
+		}
+	}
+	// road signs to the gate, on the avenue and by the metro kiosk
+	if lengthXZ(127.0 - cameraX, -9.0 - cameraZ) < 70.0 && inView(127.0, -9.0, 2.0, cameraX, cameraZ, fx, fz) {
+		objectSet(127.0, 0.0, -9.0, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 3.0, 0.12, 0.5, 0.3, 0.3, 0.32, MaterialMetal)
+		signBoardDraw(SignBaseSouth, 127.0, 3.4, -9.0, 0.0, 2.6, 1.0, 0.2, 0.45, 0.25, MaterialSign)
+	}
+	if lengthXZ(40.0 - cameraX, -4.0 - cameraZ) < 70.0 && inView(40.0, -4.0, 2.0, cameraX, cameraZ, fx, fz) {
+		objectSet(40.0, 0.0, -4.0, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 3.0, 0.12, 0.5, 0.3, 0.3, 0.32, MaterialMetal)
+		signBoardDraw(SignBaseEast, 40.0, 3.4, -4.0, Pi * 0.5, 2.6, 1.0, 0.2, 0.45, 0.25, MaterialSign)
+	}
+	var s i32
+	for s = 0; s < soldierCount; s++ {
+		var x f32 = soldiers[s].x
+		var z f32 = soldiers[s].z
+		dx := x - cameraX
+		dz := z - cameraZ
+		if dx * dx + dz * dz < 70.0 * 70.0 && inView(x, z, 1.0, cameraX, cameraZ, fx, fz) {
+			if dx * dx + dz * dz < 28.0 * 28.0 {
+				soldierDraw(s)
+			} else {
+				soldierFarDraw(s)
+			}
+		}
+	}
+}

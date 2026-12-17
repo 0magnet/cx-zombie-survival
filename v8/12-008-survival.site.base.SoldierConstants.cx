@@ -1,0 +1,6 @@
+package main
+
+// task 00137 R06
+const SoldierMax i32 = 5
+// task 00137 R06
+const SoldierRange f32 = 24.0

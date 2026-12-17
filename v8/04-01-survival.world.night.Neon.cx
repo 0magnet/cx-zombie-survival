@@ -1,0 +1,8 @@
+package main
+
+// v3 plays at night. Sodium street lamps and neon signs light the streets
+// in pools, and the rest is moonlight and fog. The renderer lights with
+// the lights nearest the camera, see lightsPick in render.cx.
+
+// task 00144 R06
+const NeonMax i32 = 8

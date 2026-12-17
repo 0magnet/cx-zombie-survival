@@ -1,0 +1,65 @@
+package main
+
+// farmUpdate opens the door once the generator is broken, makes zombies
+// in the vats while the farm runs and the player is in the hall, and
+// plays out the blast.
+// task 00077 R01 Fon, 00125 R05
+func farmUpdate(dt f32) {
+	global farm, generator, player, zombies, zombieCount, solids, farmVatX, farmVatZ
+	farm.hitFlash = f32.max(0.0, farm.hitFlash - dt)
+	farm.pump = farm.pump + dt
+	if generator.broken && !farm.doorOpen {
+		farm.doorOpen = true
+		if farm.doorSolid >= 0 {
+			solids[farm.doorSolid].y0 = UnderFloor + 6.0
+			solids[farm.doorSolid].y1 = UnderFloor + 9.0
+		}
+		printf("@ev farm door open\n")
+		if player.under {
+			printf("@sfx clang\n")
+		}
+	}
+	if farm.doorOpen && farm.doorLift < 1.0 {
+		farm.doorLift = f32.min(1.0, farm.doorLift + dt * 0.4)
+	}
+	if farm.destroyed {
+		farm.blastTime = farm.blastTime + dt
+		return
+	}
+	if !player.under || !farmInside(player.x, player.z) {
+		return
+	}
+	if !farm.warned {
+		farm.warned = true
+		printf("@ev farm enter\n")
+		printf("@say Rows of glass vats, and something grows in every one. Those red tanks feed them.\n")
+	}
+	farm.spawnWait = farm.spawnWait - dt
+	if farm.spawnWait > 0.0 {
+		return
+	}
+	farm.spawnWait = 8.0
+	var alive i32 = 0
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if zombies[k].fromBelow && zombieHittable(k) && farmInside(zombies[k].x, zombies[k].z) && zombies[k].y < -1.0 {
+			alive++
+		}
+	}
+	if alive >= FarmSpawnMax {
+		return
+	}
+	var v i32 = f32.i32(random01() * 11.99)
+	var i i32 = zombieSlot(farmVatX[v], farmVatZ[v])
+	if i < 0 {
+		return
+	}
+	zombies[i].x = farmVatX[v]
+	zombies[i].y = UnderFloor
+	zombies[i].z = farmVatZ[v] - 1.3
+	zombies[i].yaw = yawToward(player.x - zombies[i].x, player.z - zombies[i].z)
+	zombies[i].state = ZombieChase
+	zombies[i].fromBelow = true
+	printf("@sfx glass\n")
+	printf("@ev farm spawn %d\n", i)
+}

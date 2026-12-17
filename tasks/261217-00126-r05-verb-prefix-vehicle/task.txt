@@ -14,14 +14,14 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 Violations
 
-- bus.cx:309 busDraw: verb lacks system prefix Vehicle
-- bus.cx:38 busReset: verb lacks system prefix Vehicle
-- bus.cx:45 busPointX: verb lacks system prefix Vehicle
-- bus.cx:50 busPointZ: verb lacks system prefix Vehicle
-- bus.cx:57 busLeave: verb lacks system prefix Vehicle
-- bus.cx:99 busUpdate: verb lacks system prefix Vehicle
-- glider.cx:109 gliderLeave: verb lacks system prefix Vehicle
-- glider.cx:140 gliderUpdate: verb lacks system prefix Vehicle
-- glider.cx:236 gliderDraw: verb lacks system prefix Vehicle
-- glider.cx:29 gliderReset: verb lacks system prefix Vehicle
-- glider.cx:34 gliderMount: verb lacks system prefix Vehicle
+- 08-10-survival.vehicle.bus.BusReset.cx:3 busReset: verb lacks system prefix Vehicle
+- 08-11-survival.vehicle.bus.BusPointX.cx:5 busPointX: verb lacks system prefix Vehicle
+- 08-12-survival.vehicle.bus.BusPointZ.cx:3 busPointZ: verb lacks system prefix Vehicle
+- 08-13-survival.vehicle.bus.BusLeave.cx:5 busLeave: verb lacks system prefix Vehicle
+- 08-14-survival.vehicle.bus.BusUpdate.cx:3 busUpdate: verb lacks system prefix Vehicle
+- 08-15-survival.vehicle.bus.BusDraw.cx:7 busDraw: verb lacks system prefix Vehicle
+- 08-16-survival.vehicle.glider.GliderReset.cx:3 gliderReset: verb lacks system prefix Vehicle
+- 08-17-survival.vehicle.glider.GliderMount.cx:3 gliderMount: verb lacks system prefix Vehicle
+- 08-18-survival.vehicle.glider.GliderLeave.cx:5 gliderLeave: verb lacks system prefix Vehicle
+- 08-19-survival.vehicle.glider.GliderUpdate.cx:3 gliderUpdate: verb lacks system prefix Vehicle
+- 08-20-survival.vehicle.glider.GliderDraw.cx:5 gliderDraw: verb lacks system prefix Vehicle

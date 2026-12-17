@@ -1,0 +1,6 @@
+package main
+
+// task 00146 R06
+const OrderFollow i32 = 0
+// task 00146 R06
+const OrderStay i32 = 1

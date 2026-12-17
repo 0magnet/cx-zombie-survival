@@ -14,8 +14,8 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 Violations
 
-- player.cx:133 player: global outside the state pools
-- player.cx:69 input: global outside the state pools
-- player.cx:70 keyCodes: global outside the state pools
-- player.cx:975 axeTaken: global outside the state pools
-- player.cx:976 ammoTaken: global outside the state pools
+- 05-21-survival.player.InputInstance.cx:3 input: global outside the state pools
+- 05-22-survival.player.KeyCodes.cx:3 keyCodes: global outside the state pools
+- 05-23-survival.player.PlayerInstance.cx:3 player: global outside the state pools
+- 05-24-survival.player.AxeTaken.cx:4 axeTaken: global outside the state pools
+- 05-25-survival.player.AmmoTaken.cx:3 ammoTaken: global outside the state pools

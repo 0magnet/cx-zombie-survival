@@ -14,28 +14,28 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 Violations
 
-- night.cx:10 neonY: global outside the state pools
-- night.cx:11 neonZ: global outside the state pools
-- night.cx:12 neonYaw: global outside the state pools
-- night.cx:13 neonW: global outside the state pools
-- night.cx:14 neonH: global outside the state pools
-- night.cx:15 neonR: global outside the state pools
-- night.cx:16 neonG: global outside the state pools
-- night.cx:17 neonB: global outside the state pools
-- night.cx:18 neonCount: global outside the state pools
-- night.cx:9 neonX: global outside the state pools
-- vertical.cx:22 ladderX: global outside the state pools
-- vertical.cx:23 ladderZ: global outside the state pools
-- vertical.cx:24 ladderBottom: global outside the state pools
-- vertical.cx:25 ladderTop: global outside the state pools
-- vertical.cx:26 ladderFaceX: global outside the state pools
-- vertical.cx:27 ladderFaceZ: global outside the state pools
-- vertical.cx:28 ladderExitX: global outside the state pools
-- vertical.cx:29 ladderExitZ: global outside the state pools
-- vertical.cx:30 ladderCount: global outside the state pools
-- world.cx:248 gridStart: global outside the state pools
-- world.cx:249 gridItems: global outside the state pools
-- world.cx:512 solidDraw: local struct instance outside a pool
-- world.cx:63 solids: global outside the state pools
-- world.cx:64 solidCount: global outside the state pools
-- world.cx:69 solidAdded: global outside the state pools
+- 04-20-survival.world.night.NeonX.cx:3 neonX: global outside the state pools
+- 04-21-survival.world.night.NeonY.cx:3 neonY: global outside the state pools
+- 04-22-survival.world.night.NeonZ.cx:3 neonZ: global outside the state pools
+- 04-23-survival.world.night.NeonYaw.cx:3 neonYaw: global outside the state pools
+- 04-24-survival.world.night.NeonW.cx:3 neonW: global outside the state pools
+- 04-25-survival.world.night.NeonH.cx:3 neonH: global outside the state pools
+- 04-26-survival.world.night.NeonR.cx:3 neonR: global outside the state pools
+- 04-27-survival.world.night.NeonG.cx:3 neonG: global outside the state pools
+- 04-28-survival.world.night.NeonB.cx:3 neonB: global outside the state pools
+- 04-29-survival.world.night.NeonCount.cx:3 neonCount: global outside the state pools
+- 04-30-survival.world.vertical.LadderX.cx:5 ladderX: global outside the state pools
+- 04-31-survival.world.vertical.LadderZ.cx:3 ladderZ: global outside the state pools
+- 04-32-survival.world.vertical.LadderBottom.cx:3 ladderBottom: global outside the state pools
+- 04-33-survival.world.vertical.LadderTop.cx:3 ladderTop: global outside the state pools
+- 04-34-survival.world.vertical.LadderFaceX.cx:3 ladderFaceX: global outside the state pools
+- 04-35-survival.world.vertical.LadderFaceZ.cx:3 ladderFaceZ: global outside the state pools
+- 04-36-survival.world.vertical.LadderExitX.cx:3 ladderExitX: global outside the state pools
+- 04-37-survival.world.vertical.LadderExitZ.cx:3 ladderExitZ: global outside the state pools
+- 04-38-survival.world.vertical.LadderCount.cx:3 ladderCount: global outside the state pools
+- 04-39-survival.world.Solids.cx:3 solids: global outside the state pools
+- 04-40-survival.world.SolidCount.cx:3 solidCount: global outside the state pools
+- 04-41-survival.world.SolidAdded.cx:6 solidAdded: global outside the state pools
+- 04-42-survival.world.GridStart.cx:3 gridStart: global outside the state pools
+- 04-43-survival.world.GridItems.cx:3 gridItems: global outside the state pools
+- 04-82-survival.world.SolidDraw.cx:3 solidDraw: local struct instance outside a pool

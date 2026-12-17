@@ -1,0 +1,4 @@
+package main
+
+// task 00146 R06, 00183 R11, 00196 R13
+var marchers [10]Marcher

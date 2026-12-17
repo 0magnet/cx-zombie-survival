@@ -1,0 +1,16 @@
+package main
+
+// task 00141 R06
+const ZeppelinMax i32 = 2
+// task 00141 R06
+const ZeppelinHealth f32 = 125.0
+// task 00141 R06
+const ZeppelinHeight f32 = 40.0
+// task 00141 R06
+const ZeppelinNone i32 = 0
+// task 00141 R06
+const ZeppelinFly i32 = 1
+// task 00141 R06
+const ZeppelinFall i32 = 2
+// task 00141 R06
+const ZeppelinWreck i32 = 3

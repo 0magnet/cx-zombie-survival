@@ -1,0 +1,4 @@
+package main
+
+// task 00137 R06
+const BaseLiftZ f32 = 198.0

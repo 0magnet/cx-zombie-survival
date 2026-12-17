@@ -14,6 +14,6 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 Violations
 
-- survivor.cx:81 survivors: written by systems vehicle survival player npc
-- zombie.cx:49 zombies: written by systems vehicle site combat survival player npc
-- zombie.cx:57 zombieCount: written by systems survival npc
+- 09-24-survival.npc.survivor.Survivors.cx:3 survivors: written by systems player vehicle npc survival
+- 09-26-survival.npc.zombie.Zombies.cx:3 zombies: written by systems player vehicle npc combat site survival
+- 09-32-survival.npc.zombie.ZombieCount.cx:3 zombieCount: written by systems npc survival

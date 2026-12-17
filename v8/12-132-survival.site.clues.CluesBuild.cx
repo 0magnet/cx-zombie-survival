@@ -1,0 +1,38 @@
+package main
+
+// cluesBuild adds what of the trail never moves: the dropped lawn in the
+// outskirts and the metro kiosk at the corner of the park.
+// task 00077 R01 Fon, 00125 R05
+func cluesBuild() {
+	// the lawn: a round pit, a ring of turned up dirt and a split in the
+	// turf toward the base
+	solidAdd(142.8, -27.7, 3.4, 3.4, -0.3, 0.33, 0.05, 0.04, 0.03, MaterialPlain, KindPit)
+	solidLastSet(false, KindPit)
+	decorAdd(141.4, -28.4, 1.2, 0.6, 0.0, 0.25, 0.3, 0.22, 0.14, MaterialPlain)
+	decorAdd(146.0, -25.0, 1.0, 1.2, 0.0, 0.3, 0.3, 0.22, 0.14, MaterialPlain)
+	decorAdd(143.6, -24.0, 1.5, 0.7, 0.0, 0.22, 0.28, 0.2, 0.13, MaterialPlain)
+	decorAdd(144.0, -31.0, 0.25, 3.0, 0.0, 0.035, 0.08, 0.06, 0.04, MaterialPlain)
+	// the kiosk: green iron rails round a stairwell that goes down under
+	// the street from the open side on the avenue (task 00228), and two
+	// globe lamps
+	var tread f32 = (KioskStairsZ1 - KioskStairsZ0) / i32.f32(KioskStairsSteps)
+	var s i32
+	for s = 0; s < KioskStairsSteps; s++ {
+		var top f32 = 0.0 - i32.f32(s + 1) * KioskStairsRise
+		var shade f32 = 0.3 - i32.f32(s) * 0.04
+		decorAdd(KioskStairsX0, KioskStairsZ1 - i32.f32(s + 1) * tread, KioskStairsX1 - KioskStairsX0, tread, KioskStairsBottom, top - KioskStairsBottom, shade, shade * 0.97, shade * 0.92, MaterialPlain)
+	}
+	decorAdd(KioskStairsX0 - 0.1, KioskStairsZ0, 0.1, KioskStairsZ1 - KioskStairsZ0, KioskStairsBottom, 0.0 - KioskStairsBottom, 0.38, 0.4, 0.37, MaterialTile)
+	decorAdd(KioskStairsX1, KioskStairsZ0, 0.1, KioskStairsZ1 - KioskStairsZ0, KioskStairsBottom, 0.0 - KioskStairsBottom, 0.38, 0.4, 0.37, MaterialTile)
+	decorAdd(KioskStairsX0 - 0.1, KioskStairsZ0 - 0.1, KioskStairsX1 - KioskStairsX0 + 0.2, 0.1, KioskStairsBottom, 0.0 - KioskStairsBottom, 0.38, 0.4, 0.37, MaterialTile)
+	// the passage on into the dark at the foot of the stairs
+	decorAdd(KioskStairsX0 + 0.5, KioskStairsZ0 - 0.02, KioskStairsX1 - KioskStairsX0 - 1.0, 0.04, 0.0 - i32.f32(KioskStairsSteps) * KioskStairsRise, 1.7, 0.01, 0.01, 0.012, MaterialPlain)
+	solidAdd(34.5, -10.0, 4.0, 0.08, 0.0, 1.1, 0.12, 0.28, 0.2, MaterialMetal, KindRail)
+	solidAdd(34.5, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, MaterialMetal, KindRail)
+	solidAdd(38.42, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, MaterialMetal, KindRail)
+	decorAdd(34.45, -7.7, 0.12, 0.12, 0.0, 2.6, 0.12, 0.28, 0.2, MaterialMetal)
+	decorAdd(38.43, -7.7, 0.12, 0.12, 0.0, 2.6, 0.12, 0.28, 0.2, MaterialMetal)
+	decorAdd(34.33, -7.82, 0.36, 0.36, 2.6, 0.36, 0.55, 1.0, 0.6, MaterialGlow)
+	decorAdd(38.31, -7.82, 0.36, 0.36, 2.6, 0.36, 0.55, 1.0, 0.6, MaterialGlow)
+	lightAdd(36.5, 2.8, -7.6, 9.0, 0.5, 1.0, 0.55, 1.0)
+}

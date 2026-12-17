@@ -1,0 +1,12 @@
+package main
+
+import "sys/gl"
+
+// effectSet sets the red flash of a hurt player. The shader also reads
+// the time for flicker, the darkness underground and the beam of the
+// flashlight or the headlights from the effect uniform.
+// task 00088 R01 Fon, 00136 R05
+func effectSet(redFlash f32) {
+	global renderer
+	gl.Uniform4f(renderer.locationEffect, redFlash, renderer.time, renderer.dark, renderer.beam)
+}

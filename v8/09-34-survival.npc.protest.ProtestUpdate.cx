@@ -1,0 +1,114 @@
+package main
+
+// task 00086 R01 Fon, 00134 R05
+func protestUpdate(dt f32) {
+	global protestGroups, marchers, player, game, invasion, protestScattered
+	if invasion.on && !player.under {
+		// the marchers scatter from the player and run home
+		var n i32
+		if !protestScattered {
+			protestScattered = true
+			for n = 0; n < MarcherMax; n++ {
+				var ax f32 = marchers[n].x - player.x
+				var az f32 = marchers[n].z - player.z
+				marchers[n].flee = true
+				marchers[n].fleeTime = 7.0 + i32.f32(n % 3)
+				marchers[n].yaw = yawToward(ax, az) + randomBetween(-0.6, 0.6)
+			}
+			printf("@ev protest scatter\n")
+		}
+		for n = 0; n < MarcherMax; n++ {
+			if !marchers[n].gone {
+				marchers[n].fleeTime = marchers[n].fleeTime - dt
+				var fx f32 = f32.sin(marchers[n].yaw)
+				var fz f32 = f32.cos(marchers[n].yaw)
+				var nx f32 = marchers[n].x + fx * 4.2 * dt
+				var nz f32 = marchers[n].z + fz * 4.2 * dt
+				if solidAt(nx, nz, 0.3, 0.2, 1.7) >= 0 {
+					// a wall or a car in the way: turn and try another way
+					marchers[n].yaw = marchers[n].yaw + 1.3
+				} else {
+					marchers[n].x = nx
+					marchers[n].z = nz
+				}
+				marchers[n].walk = marchers[n].walk + dt * 9.0
+				if marchers[n].fleeTime <= 0.0 {
+					marchers[n].gone = true
+					printf("@ev marcher home %d\n", n)
+				}
+			}
+		}
+		return
+	}
+	var g i32
+	for g = 0; g < ProtestGroupMax; g++ {
+		protestGroups[g].lead = protestGroups[g].lead + protestGroups[g].speed * dt
+		protestGroups[g].chantWait = protestGroups[g].chantWait - dt
+	}
+	var k i32
+	for k = 0; k < MarcherMax; k++ {
+		// a marcher far off turns and steps every fourth frame; where it is
+		// comes from the lead of its group, so nothing drifts
+		var mdx f32 = marchers[k].x - player.x
+		var mdz f32 = marchers[k].z - player.z
+		var step f32 = dt
+		if dt > 0.0 && mdx * mdx + mdz * mdz > 26.0 * 26.0 {
+			if (k + game.frame) % 4 != 0 {
+				continue
+			}
+			step = dt * 4.0
+		}
+		var group i32 = marchers[k].group
+		var t f32 = protestGroups[group].lead - marchers[k].row
+		// the point t along the loop of the group's block and the heading
+		// there, the loop walked clockwise from the low corner
+		var x0 f32 = protestGroups[group].x0
+		var z0 f32 = protestGroups[group].z0
+		var x1 f32 = protestGroups[group].x1
+		var z1 f32 = protestGroups[group].z1
+		var w f32 = x1 - x0
+		var d f32 = z1 - z0
+		var perimeter f32 = 2.0 * (w + d)
+		for t < 0.0 {
+			t = t + perimeter
+		}
+		for t >= perimeter {
+			t = t - perimeter
+		}
+		var px f32 = x0
+		var pz f32 = z1 - (t - 2.0 * w - d)
+		var heading f32 = Pi
+		if t < w {
+			px = x0 + t
+			pz = z0
+			heading = Pi * 0.5
+		} else if t < w + d {
+			px = x1
+			pz = z0 + t - w
+			heading = 0.0
+		} else if t < 2.0 * w + d {
+			px = x1 - (t - w - d)
+			pz = z1
+			heading = 0.0 - Pi * 0.5
+		}
+		var side f32 = marchers[k].side
+		marchers[k].x = px - f32.cos(heading) * side
+		marchers[k].z = pz + f32.sin(heading) * side
+		if dt <= 0.0 {
+			marchers[k].yaw = heading
+		} else {
+			marchers[k].yaw = turnToward(marchers[k].yaw, heading, step * 2.5)
+		}
+		marchers[k].walk = marchers[k].walk + step * protestGroups[group].speed * 2.6
+	}
+	// the chant, when the player is near the lead of a group
+	for g = 0; g < ProtestGroupMax; g++ {
+		var lead i32 = g * MarcherPerGroup
+		if protestGroups[g].chantWait <= 0.0 {
+			protestGroups[g].chantWait = 4.5
+			if lengthXZ(marchers[lead].x - player.x, marchers[lead].z - player.z) < 26.0 {
+				printf("@sfx chant\n")
+			}
+		}
+	}
+}

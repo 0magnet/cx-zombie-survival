@@ -1,0 +1,11 @@
+package main
+
+// v5
+// task 00142 R06
+const SceneFarmDoor i32 = 57
+// task 00142 R06
+const SceneFarmView i32 = 59
+// task 00142 R06
+const SceneFarmShaft i32 = 64
+// task 00142 R06
+const SceneFarmWalk i32 = 73

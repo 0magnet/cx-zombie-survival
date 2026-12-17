@@ -1,0 +1,8 @@
+package main
+
+// The girl bosses: the red haired one in the park of the city, the blue
+// haired one at the diner in the outskirts.
+// task 00146 R06
+const GirlBossRedX f32 = 42.0
+// task 00146 R06
+const GirlBossRedZ f32 = -17.0

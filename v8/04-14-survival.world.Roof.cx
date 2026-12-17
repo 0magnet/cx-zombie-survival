@@ -1,0 +1,5 @@
+package main
+
+// The roof of the start tower.
+// task 00144 R06
+const RoofHeight f32 = 60.0

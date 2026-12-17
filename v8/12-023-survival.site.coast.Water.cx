@@ -1,0 +1,4 @@
+package main
+
+// task 00137 R06
+const WaterY f32 = -0.75

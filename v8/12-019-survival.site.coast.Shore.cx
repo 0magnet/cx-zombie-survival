@@ -1,0 +1,8 @@
+package main
+
+// ===================================================================
+
+// The shore: the sea starts at ShoreZ. The pier, the rig's dock and its
+// deck are places in the sea where a body can stand.
+// task 00137 R06
+const ShoreZ f32 = 118.0

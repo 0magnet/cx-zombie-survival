@@ -14,9 +14,9 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 Violations
 
-- craft.cx:114 bandageUse: no suffix, wants Fon
-- craft.cx:133 pickupsDrawAll: no suffix, wants Fon
-- craft.cx:154 itemDraw: no suffix, wants Fon
-- craft.cx:208 panDraw: no suffix, wants Fon
-- craft.cx:60 pickupAdd: no suffix, wants Fon
-- craft.cx:69 craftReset: no suffix, wants Fon
+- 06-15-survival.item.craft.PickupAdd.cx:3 pickupAdd: no suffix, wants Fon
+- 06-16-survival.item.craft.CraftReset.cx:3 craftReset: no suffix, wants Fon
+- 06-17-survival.item.craft.BandageUse.cx:3 bandageUse: no suffix, wants Fon
+- 06-18-survival.item.craft.PanDraw.cx:6 panDraw: no suffix, wants Fon
+- 06-19-survival.item.craft.ItemDraw.cx:4 itemDraw: no suffix, wants Fon
+- 06-20-survival.item.craft.PickupsDrawAll.cx:3 pickupsDrawAll: no suffix, wants Fon

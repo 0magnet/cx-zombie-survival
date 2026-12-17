@@ -14,36 +14,36 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 Violations
 
-- base.cx:210 soldierCandidates: global outside the state pools
-- base.cx:211 soldierCandidateCount: global outside the state pools
-- base.cx:212 soldierCandidateWait: global outside the state pools
-- base.cx:408 soldierDraw: local struct instance outside a pool
-- base.cx:50 soldiers: global outside the state pools
-- base.cx:51 soldierCount: global outside the state pools
-- base.cx:52 soldierLineWait: global outside the state pools
-- base.cx:53 soldierLineLast: global outside the state pools
-- base.cx:58 soldierLines: global outside the state pools
-- base.cx:605 soldierFarDraw: local struct instance outside a pool
-- base.cx:70 soldierWarnings: global outside the state pools
-- base.cx:78 soldierWarningNext: global outside the state pools
-- clues.cx:115 foodNames: global outside the state pools
-- clues.cx:122 foodNext: global outside the state pools
-- clues.cx:17 clueFound: global outside the state pools
-- clues.cx:18 clueX: global outside the state pools
-- clues.cx:19 clueY: global outside the state pools
-- clues.cx:20 clueZ: global outside the state pools
-- clues.cx:21 cluesFound: global outside the state pools
-- clues.cx:22 tremorDone: global outside the state pools
-- clues.cx:28 manholeWait: global outside the state pools
-- coast.cx:135 story: global outside the state pools
-- coast.cx:151 boat: global outside the state pools
-- coast.cx:23 storyLines: global outside the state pools
-- coast.cx:32 leninLines: global outside the state pools
-- coast.cx:38 goalLines: global outside the state pools
-- farm.cx:35 farm: global outside the state pools
-- farm.cx:36 farmTankHp: global outside the state pools
-- farm.cx:37 farmTankX: global outside the state pools
-- farm.cx:38 farmTankZ: global outside the state pools
-- farm.cx:39 farmVatX: global outside the state pools
-- farm.cx:40 farmVatZ: global outside the state pools
-- under.cx:24 generator: global outside the state pools
+- 12-080-survival.site.base.Soldiers.cx:3 soldiers: global outside the state pools
+- 12-081-survival.site.base.SoldierCount.cx:3 soldierCount: global outside the state pools
+- 12-082-survival.site.base.SoldierLineWait.cx:3 soldierLineWait: global outside the state pools
+- 12-083-survival.site.base.SoldierLineLast.cx:3 soldierLineLast: global outside the state pools
+- 12-084-survival.site.base.SoldierLines.cx:6 soldierLines: global outside the state pools
+- 12-085-survival.site.base.SoldierWarnings.cx:9 soldierWarnings: global outside the state pools
+- 12-086-survival.site.base.SoldierWarningNext.cx:3 soldierWarningNext: global outside the state pools
+- 12-087-survival.site.base.SoldierCandidates.cx:10 soldierCandidates: global outside the state pools
+- 12-088-survival.site.base.SoldierCandidateCount.cx:3 soldierCandidateCount: global outside the state pools
+- 12-089-survival.site.base.SoldierCandidateWait.cx:3 soldierCandidateWait: global outside the state pools
+- 12-090-survival.site.clues.ClueFound.cx:3 clueFound: global outside the state pools
+- 12-091-survival.site.clues.ClueX.cx:3 clueX: global outside the state pools
+- 12-092-survival.site.clues.ClueY.cx:3 clueY: global outside the state pools
+- 12-093-survival.site.clues.ClueZ.cx:3 clueZ: global outside the state pools
+- 12-094-survival.site.clues.CluesFound.cx:3 cluesFound: global outside the state pools
+- 12-095-survival.site.clues.TremorDone.cx:3 tremorDone: global outside the state pools
+- 12-096-survival.site.clues.ManholeWait.cx:3 manholeWait: global outside the state pools
+- 12-097-survival.site.clues.FoodNames.cx:7 foodNames: global outside the state pools
+- 12-098-survival.site.clues.FoodNext.cx:4 foodNext: global outside the state pools
+- 12-099-survival.site.coast.StoryLines.cx:23 storyLines: global outside the state pools
+- 12-100-survival.site.coast.LeninLines.cx:3 leninLines: global outside the state pools
+- 12-101-survival.site.coast.GoalLines.cx:3 goalLines: global outside the state pools
+- 12-102-survival.site.coast.StoryInstance.cx:3 story: global outside the state pools
+- 12-103-survival.site.coast.BoatInstance.cx:3 boat: global outside the state pools
+- 12-104-survival.site.farm.FarmInstance.cx:3 farm: global outside the state pools
+- 12-105-survival.site.farm.FarmTankHp.cx:3 farmTankHp: global outside the state pools
+- 12-106-survival.site.farm.FarmTankX.cx:3 farmTankX: global outside the state pools
+- 12-107-survival.site.farm.FarmTankZ.cx:3 farmTankZ: global outside the state pools
+- 12-108-survival.site.farm.FarmVatX.cx:3 farmVatX: global outside the state pools
+- 12-109-survival.site.farm.FarmVatZ.cx:3 farmVatZ: global outside the state pools
+- 12-110-survival.site.under.GeneratorInstance.cx:3 generator: global outside the state pools
+- 12-118-survival.site.base.SoldierDraw.cx:6 soldierDraw: local struct instance outside a pool
+- 12-119-survival.site.base.SoldierFarDraw.cx:4 soldierFarDraw: local struct instance outside a pool

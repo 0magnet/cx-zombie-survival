@@ -14,4 +14,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 Violations
 
-- render.cx:652 modelDraw: calls rallyBakeStep
+- 03-52-survival.render.ModelDraw.cx:7 modelDraw: calls rallyBakeStep

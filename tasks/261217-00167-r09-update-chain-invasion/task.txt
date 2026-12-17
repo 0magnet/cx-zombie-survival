@@ -14,10 +14,10 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 Violations
 
-- invasion.cx:200 invasionUpdate: calls bombsUpdate
-- invasion.cx:200 invasionUpdate: calls molesUpdate
-- invasion.cx:200 invasionUpdate: calls troopersUpdate
-- invasion.cx:200 invasionUpdate: calls zeppelinsUpdate
-- invasion.cx:629 molesUpdate: calls moleUpdate
-- rally.cx:837 rallyUpdate: calls rallyBakeStep
-- rally.cx:837 rallyUpdate: calls rallyMarchersUpdate
+- 11-099-survival.invasion.MolesUpdate.cx:5 molesUpdate: calls moleUpdate
+- 11-101-survival.invasion.InvasionUpdate.cx:3 invasionUpdate: calls bombsUpdate
+- 11-101-survival.invasion.InvasionUpdate.cx:3 invasionUpdate: calls molesUpdate
+- 11-101-survival.invasion.InvasionUpdate.cx:3 invasionUpdate: calls troopersUpdate
+- 11-101-survival.invasion.InvasionUpdate.cx:3 invasionUpdate: calls zeppelinsUpdate
+- 11-138-survival.invasion.rally.RallyUpdate.cx:5 rallyUpdate: calls rallyBakeStep
+- 11-138-survival.invasion.rally.RallyUpdate.cx:5 rallyUpdate: calls rallyMarchersUpdate

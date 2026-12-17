@@ -14,4 +14,4 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 Violations
 
-- radio.cx:19 radio: global outside the state pools
+- 07-04-survival.radio.RadioInstance.cx:3 radio: global outside the state pools

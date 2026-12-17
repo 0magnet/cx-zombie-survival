@@ -14,7 +14,7 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 
 Violations
 
-- combat.cx:41 particles: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- combat.cx:42 particleNext: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- combat.cx:47 particleLive: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- combat.cx:48 particleLast: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 10-07-survival.combat.Particles.cx:3 particles: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 10-08-survival.combat.ParticleNext.cx:3 particleNext: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 10-09-survival.combat.ParticleLive.cx:6 particleLive: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 10-10-survival.combat.ParticleLast.cx:3 particleLast: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

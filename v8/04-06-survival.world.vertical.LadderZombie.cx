@@ -1,0 +1,4 @@
+package main
+
+// task 00144 R06
+const LadderZombieSpeed f32 = 0.7

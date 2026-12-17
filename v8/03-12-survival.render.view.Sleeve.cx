@@ -1,0 +1,11 @@
+package main
+
+// What the player holds, drawn in camera space after the world: x is to
+// the right, y up and z ahead, in meters from the eye.
+
+// task 00148 R06
+const SleeveR f32 = 0.34
+// task 00148 R06
+const SleeveG f32 = 0.24
+// task 00148 R06
+const SleeveB f32 = 0.16

@@ -14,6 +14,6 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 
 Violations
 
-- math.cx:3 Pi: const lacks system prefix Math
-- math.cx:4 TwoPi: const lacks system prefix Math
-- math.cx:8 randomState: var lacks system prefix Math
+- 01-01-survival.math.Pi.cx:3 Pi: const lacks system prefix Math
+- 01-02-survival.math.Two.cx:3 TwoPi: const lacks system prefix Math
+- 01-03-survival.math.RandomState.cx:5 randomState: var lacks system prefix Math

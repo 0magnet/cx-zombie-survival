@@ -1,0 +1,12 @@
+package main
+
+// task 00137 R06
+const RigX0 f32 = 28.0
+// task 00137 R06
+const RigX1 f32 = 52.0
+// task 00137 R06
+const RigZ0 f32 = 188.0
+// task 00137 R06
+const RigZ1 f32 = 210.0
+// task 00137 R06
+const RigDeck f32 = 12.0

@@ -15,7 +15,8 @@ trap 'rm -f "$inv"' EXIT
 # survival.<system>.<object>.<Name>.cx, in v1 to v8 the table below.
 systems_awk='
 function systemOf(f,   p) {
-	if (f ~ /^survival\./) { split(f, p, "."); return p[2] }
+	sub(/^[0-9][0-9]-[0-9][0-9][0-9]?-/, "", f)
+	if (f ~ /^survival\./) { split(f, p, "."); return (p[2] ~ /^[A-Z]/) ? "survival" : p[2] }
 	if (f ~ /^tests\//) return "tests"
 	if (f == "main.cx") return "survival"
 	if (f == "player.cx") return "player"
@@ -55,7 +56,7 @@ R02) # one function, type, enum (a const group) or global per file
 	END { for (f in cnt) if (cnt[f] > 1) for (i = 2; i <= cnt[f]; i++) { split(line[f, i], a, FS); printf "R02\t%s:%s\t%s\tdeclaration %d of %d in the file\n", f, a[1], a[2], i, cnt[f] } }' "$inv" | sort ;;
 R03) # file name survival.<system>.<object>.<Name>.cx or survival.<system>.<Name>.cx
 	for f in "$dir"/*.cx; do b=$(basename "$f")
-		echo "$b" | grep -Eq '^survival\.[a-z]+(\.[a-z]+)?\.[A-Z][A-Za-z0-9]*\.cx$' || printf 'R03\t%s:1\t%s\tnot project.system[.object].Name.cx\n' "$b" "$b"
+		echo "$b" | sed -E 's/^[0-9]{2}-[0-9]{2,3}-//' | grep -Eq '^survival\.([a-z]+\.){0,3}[A-Z][A-Za-z0-9]*\.cx$' || printf 'R03\t%s:1\t%s\tnot project[.system[.object]].Name.cx\n' "$b" "$b"
 	done ;;
 R04) # a file holds nouns (type, var, const) or verbs (func), never both
 	awk -F'\t' '{ if ($1 == "func") v[$2]++; else n[$2]++ }
@@ -103,7 +104,7 @@ R16) # no str parameter in a function reached from the frame loop
 	}' "$inv" | sort ;;
 R18) # SS-FF numbered files; no import cycles; no call cycles
 	for f in "$dir"/*.cx; do b=$(basename "$f")
-		echo "$b" | grep -Eq '^[0-9]{2}-[0-9]{2}-survival\.' || printf 'R18\t%s:1\t%s\tnot numbered SS-FF-\n' "$b" "$b"
+		echo "$b" | grep -Eq '^[0-9]{2}-[0-9]{2,3}-survival\.' || printf 'R18\t%s:1\t%s\tnot numbered SS-FF-\n' "$b" "$b"
 	done
 	# a system imports only systems with a lower number
 	awk '

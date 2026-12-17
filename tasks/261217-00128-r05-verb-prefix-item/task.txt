@@ -14,9 +14,9 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 Violations
 
-- craft.cx:114 bandageUse: verb lacks system prefix Item
-- craft.cx:133 pickupsDrawAll: verb lacks system prefix Item
-- craft.cx:154 itemDraw: verb lacks system prefix Item
-- craft.cx:208 panDraw: verb lacks system prefix Item
-- craft.cx:60 pickupAdd: verb lacks system prefix Item
-- craft.cx:69 craftReset: verb lacks system prefix Item
+- 06-15-survival.item.craft.PickupAdd.cx:3 pickupAdd: verb lacks system prefix Item
+- 06-16-survival.item.craft.CraftReset.cx:3 craftReset: verb lacks system prefix Item
+- 06-17-survival.item.craft.BandageUse.cx:3 bandageUse: verb lacks system prefix Item
+- 06-18-survival.item.craft.PanDraw.cx:6 panDraw: verb lacks system prefix Item
+- 06-19-survival.item.craft.ItemDraw.cx:4 itemDraw: verb lacks system prefix Item
+- 06-20-survival.item.craft.PickupsDrawAll.cx:3 pickupsDrawAll: verb lacks system prefix Item

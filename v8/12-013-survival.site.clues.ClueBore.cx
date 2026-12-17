@@ -1,0 +1,4 @@
+package main
+
+// task 00137 R06
+const ClueBoreHole i32 = 3

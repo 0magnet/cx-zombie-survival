@@ -1,0 +1,6 @@
+package main
+
+// task 00137 R06
+const FarmMaxX f32 = 194.0
+// task 00137 R06
+const FarmMaxZ f32 = 57.0

@@ -1,0 +1,72 @@
+package main
+
+// ---------------------------------------------------------------- playing
+
+// task 00077 R01 Fon, 00125 R05, 00165 R09, 00216 R16
+func coastUpdate(dt f32) {
+	global story, player, invasion, leninLines
+	boatUpdate(dt)
+	if story.inBase && !player.under {
+		// the player died below and woke on the roof
+		story.inBase = false
+	}
+	if story.ended {
+		return
+	}
+	// the placeholder trigger that sends the player to the coast (00046):
+	// six invaders down, or ninety seconds of the invasion on the street
+	if invasion.on && !player.under {
+		story.surfaceTime = story.surfaceTime + dt
+	}
+	if invasion.on && !story.called && !player.under && (invasion.kills >= 6 || story.surfaceTime >= 90.0) {
+		story.called = true
+		printf("@sfx radio\n")
+		storySay(0)
+		printf("@ev story call %d %d\n", invasion.kills, f32.i32(story.surfaceTime))
+		goalSet(0)
+	}
+	if !story.marina && !player.under && player.z > 100.0 && player.x > 0.0 && player.x < 30.0 {
+		story.marina = true
+		printf("@ev story marina\n")
+		storySay(1)
+		if story.called {
+			goalSet(1)
+		}
+	}
+	if !story.rig && !player.under && player.y > RigDeck - 1.0 && player.x > RigX0 && player.x < RigX1 && player.z > RigZ0 && player.z < RigZ1 {
+		story.rig = true
+		printf("@ev story rig\n")
+		storySay(2)
+		goalSet(2)
+	}
+	if story.inBase && player.under {
+		if player.z < 150.0 && !story.commandRoom {
+			story.commandRoom = true
+			printf("@ev story command room\n")
+			storySay(5)
+			goalSet(3)
+			story.lineWait = 3.5
+		}
+		if story.commandRoom && invasion.leaderAlive {
+			story.lineWait = story.lineWait - dt
+			if story.lineWait <= 0.0 {
+				story.lineWait = 7.0
+				var n i32 = story.lineNext % 3
+				var line str = leninLines[n]
+				printf("@say Lenin: \"%s\"\n", line)
+				printf("@sfx invader\n")
+				printf("@ev lenin line %d\n", n)
+				story.lineNext = story.lineNext + 1
+			}
+		}
+	}
+	// the player came down in the bay, from the glider: back on the shore
+	story.waterWait = story.waterWait - dt
+	if !player.under && player.state == StateWalk && player.grounded && player.z > ShoreZ && story.waterWait <= 0.0 && seaBlocked(player.x, player.z, player.y) {
+		story.waterWait = 1.0
+		playerPlace(19.0, 0.0, 112.0, Pi, 0.0)
+		player.vy = 0.0
+		printf("@say You haul yourself out of the cold water.\n")
+		printf("@ev water out\n")
+	}
+}

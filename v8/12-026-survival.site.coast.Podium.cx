@@ -1,0 +1,4 @@
+package main
+
+// task 00137 R06
+const PodiumTop f32 = 2.4

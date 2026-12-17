@@ -1,0 +1,83 @@
+package main
+
+// task 00085 R01 Fon, 00133 R05
+func promptShow(p i32) {
+	global player
+	if p == player.prompt {
+		return
+	}
+	player.prompt = p
+	if p == PromptFinisher {
+		printf("@prompt E  finisher\n")
+	} else if p == PromptAxe {
+		printf("@prompt E  take the axe\n")
+	} else if p == PromptGlider {
+		printf("@prompt E  fly the glider\n")
+	} else if p == PromptLeave {
+		printf("@prompt E  let go of the glider\n")
+	} else if p == PromptStairs {
+		printf("@prompt E  take the stairs down\n")
+	} else if p == PromptAmmo {
+		printf("@prompt E  take the pistol rounds\n")
+	} else if p == PromptNoFuel {
+		printf("@prompt The glider tank is empty. A fuel can would fill it\n")
+	} else if p == PromptRefuel {
+		printf("@prompt E  pour the fuel can into the glider, then E again to fly\n")
+	} else if p == PromptLadderDown {
+		printf("@prompt E  climb down the ladder\n")
+	} else if p == PromptBus {
+		printf("@prompt E  drive the bus\n")
+	} else if p == PromptBusLeave {
+		printf("@prompt W S  drive and brake   A D  steer   E  get out\n")
+	} else if p == PromptBusFit {
+		printf("@prompt E  bolt the plates over the bus windows\n")
+	} else if p == PromptKiosk {
+		printf("@prompt E  take the stairs down into the station\n")
+	} else if p == PromptStationUp {
+		printf("@prompt E  take the stairs up to the street\n")
+	} else if p == PromptClue {
+		printf("@prompt E  look closer\n")
+	} else if p == PromptFarmDoor {
+		printf("@prompt The blast door is sealed. Something in the generator chamber powers its lock\n")
+	} else if p == PromptShaftUp {
+		printf("@prompt E  climb the service shaft up to the surface\n")
+	} else if p == PromptShaftDown {
+		printf("@prompt E  climb down the shaft into the farm\n")
+	} else if p == PromptBenchEmpty {
+		printf("@prompt Workbench: pan + blades, bladed pan + chain + motor, cloth + bottle, 2 steel + bolts\n")
+	} else if p == PromptCraft + RecipePlates {
+		printf("@prompt E  craft bus window plates (2 steel + bolts)   T  next recipe\n")
+	} else if p == PromptCraft + RecipeBandage {
+		printf("@prompt E  craft a bandage (cloth + bottle)   T  next recipe\n")
+	} else if p == PromptCraft + RecipePanBladed {
+		printf("@prompt E  craft a tier 2 pan (pan + blades)   T  next recipe\n")
+	} else if p == PromptCraft + RecipePanChainsaw {
+		printf("@prompt E  craft a tier 3 pan (tier 2 pan + chain + motor)   T  next recipe\n")
+	} else if p == PromptGive + 1 {
+		printf("@prompt E  give her the frying pan\n")
+	} else if p == PromptGive + 2 {
+		printf("@prompt E  give her the tier 2 pan\n")
+	} else if p == PromptGive + 3 {
+		printf("@prompt E  give her the tier 3 chainsaw pan\n")
+	} else if p >= PromptPickup && p < PromptPickup + ItemCount {
+		printf("@prompt E  take it\n")
+	} else if p == PromptBoat {
+		printf("@prompt E  take the speed boat\n")
+	} else if p == PromptBoatDrive {
+		printf("@prompt W S  throttle   A D  steer   E at a dock  tie up\n")
+	} else if p == PromptBoatDock {
+		printf("@prompt E  tie up and get out\n")
+	} else if p == PromptRigLiftUp {
+		printf("@prompt E  ride the cargo lift up to the deck\n")
+	} else if p == PromptRigLiftDown {
+		printf("@prompt E  ride the cargo lift down to the dock\n")
+	} else if p == PromptDrillLog {
+		printf("@prompt E  read the drill log\n")
+	} else if p == PromptShaftLift {
+		printf("@prompt E  ride the lift down the drill shaft\n")
+	} else if p == PromptBaseLiftUp {
+		printf("@prompt E  ride the lift back up to the rig\n")
+	} else {
+		printf("@prompt \n")
+	}
+}

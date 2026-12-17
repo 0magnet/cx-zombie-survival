@@ -1,0 +1,4 @@
+package main
+
+// task 00140 R06, 00177 R11, 00190 R13
+var pickupCount i32

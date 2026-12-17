@@ -14,4 +14,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 Violations
 
-- coast.cx:441 coastUpdate: calls boatUpdate
+- 12-147-survival.site.coast.CoastUpdate.cx:5 coastUpdate: calls boatUpdate

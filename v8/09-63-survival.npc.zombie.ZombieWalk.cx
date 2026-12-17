@@ -1,0 +1,27 @@
+package main
+
+// zombieWalk moves a zombie forward at speed, against the city.
+// task 00086 R01 Fon, 00134 R05
+func zombieWalk(i i32, speed f32, dt f32) {
+	global zombies
+	dx := f32.sin(zombies[i].yaw) * speed + zombies[i].vx
+	dz := f32.cos(zombies[i].yaw) * speed + zombies[i].vz
+	nx, nz, blocked := bodyMove(zombies[i].x, zombies[i].z, dx * dt, dz * dt, 0.28, zombies[i].y, 1.7, StepHeight)
+	if blocked && zombies[i].state == ZombieIdle {
+		zombies[i].wanderYaw = angleWrap(zombies[i].wanderYaw + Pi * 0.6)
+	}
+	zombies[i].x = nx
+	zombies[i].z = nz
+	zombies[i].walk = zombies[i].walk + dt * speed * 2.6
+	ground := groundAt(zombies[i].x, zombies[i].z, 0.28, zombies[i].y, StepHeight)
+	if zombies[i].y > ground {
+		zombies[i].vy = zombies[i].vy - Gravity * dt
+		zombies[i].y = f32.max(ground, zombies[i].y + zombies[i].vy * dt)
+	} else {
+		zombies[i].y = ground
+		zombies[i].vy = 0.0
+	}
+	decay := clampF(1.0 - dt * 5.0, 0.0, 1.0)
+	zombies[i].vx = zombies[i].vx * decay
+	zombies[i].vz = zombies[i].vz * decay
+}

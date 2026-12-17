@@ -1,0 +1,16 @@
+package main
+
+// ---------------------------------------------------------------- troopers
+
+// task 00081 R01 Fof, 00129 R05
+func troopersActive() i32 {
+	global troopers
+	var n i32 = 0
+	var k i32
+	for k = 0; k < TrooperMax; k++ {
+		if troopers[k].state == TrooperWalk || troopers[k].state == TrooperAim {
+			n++
+		}
+	}
+	return n
+}

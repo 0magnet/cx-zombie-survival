@@ -1,0 +1,13 @@
+package main
+
+// task 00077 R01 Fof, 00125 R05
+func boatNearDock() i32 {
+	global boat
+	if lengthXZ(boat.x - BoatPierX, boat.z - BoatPierZ) < 5.0 {
+		return 1
+	}
+	if lengthXZ(boat.x - BoatRigX, boat.z - BoatRigZ) < 5.0 {
+		return 2
+	}
+	return 0
+}

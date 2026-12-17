@@ -1,0 +1,4 @@
+package main
+
+// task 00141 R06
+const RallyCrowdFrames i32 = 2

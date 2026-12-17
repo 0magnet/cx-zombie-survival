@@ -1,0 +1,18 @@
+package main
+
+// task 00146 R06
+const ZombieIdle i32 = 0
+// task 00146 R06
+const ZombieChase i32 = 1
+// task 00146 R06
+const ZombieStagger i32 = 2
+// task 00146 R06
+const ZombieDown i32 = 3
+// task 00146 R06
+const ZombieDying i32 = 4
+// task 00146 R06
+const ZombieDead i32 = 5
+// task 00146 R06
+const ZombieHeld i32 = 6
+// task 00146 R06
+const ZombieMax i32 = 64

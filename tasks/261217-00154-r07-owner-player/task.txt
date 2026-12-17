@@ -14,7 +14,7 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 Violations
 
-- player.cx:133 player: written by systems vehicle site combat invasion survival player radio npc
-- player.cx:69 input: written by systems combat survival player
-- player.cx:975 axeTaken: written by systems survival player
-- player.cx:976 ammoTaken: written by systems survival player
+- 05-21-survival.player.InputInstance.cx:3 input: written by systems player combat survival
+- 05-23-survival.player.PlayerInstance.cx:3 player: written by systems player radio vehicle npc combat invasion site survival
+- 05-24-survival.player.AxeTaken.cx:4 axeTaken: written by systems player survival
+- 05-25-survival.player.AmmoTaken.cx:3 ammoTaken: written by systems player survival

@@ -1,0 +1,21 @@
+package main
+
+// solidAt reports the index of a solid box that overlaps the square of
+// half size radius around x z between the heights bottom and top, or -1.
+// radius is at most 1 m.
+// task 00084 R01 Fof, 00132 R05
+func solidAt(x f32, z f32, radius f32, bottom f32, top f32) i32 {
+	global solids, gridStart, gridItems
+	cell := gridCellX(x) * GridCellsZ + gridCellZ(z)
+	last := gridStart[cell + 1]
+	var k i32
+	for k = gridStart[cell]; k < last; k++ {
+		i := gridItems[k]
+		if x + radius > solids[i].x0 && x - radius < solids[i].x1 && z + radius > solids[i].z0 && z - radius < solids[i].z1 {
+			if top > solids[i].y0 && bottom < solids[i].y1 {
+				return i
+			}
+		}
+	}
+	return -1
+}

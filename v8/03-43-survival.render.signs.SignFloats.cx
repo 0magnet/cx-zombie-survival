@@ -1,0 +1,6 @@
+package main
+
+// signFloats holds each sign as the shader reads it: three lines of four
+// floats, each float three glyph numbers of 6 bits.
+// task 00148 R06, 00185 R11, 00198 R13
+var signFloats [288]f32

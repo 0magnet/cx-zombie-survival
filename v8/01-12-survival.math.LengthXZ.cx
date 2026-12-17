@@ -1,0 +1,6 @@
+package main
+
+// task 00083 R01 Fof, 00131 R05
+func lengthXZ(dx f32, dz f32) f32 {
+	return f32.sqrt(dx * dx + dz * dz)
+}

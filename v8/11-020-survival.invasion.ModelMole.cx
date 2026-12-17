@@ -1,0 +1,6 @@
+package main
+
+// task 00141 R06
+const ModelMoleWreck i32 = 17
+// task 00141 R06
+const ModelMoleFar i32 = 18

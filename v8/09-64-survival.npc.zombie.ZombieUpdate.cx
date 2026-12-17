@@ -1,0 +1,252 @@
+package main
+
+// task 00086 R01 Fon, 00134 R05
+func zombieUpdate(i i32, dt f32) {
+	global zombies, player, survivors, preyX, preyY, preyZ, preyIndex, preyCount, groanWait, ladderX, ladderZ, soldiers, soldierCount, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, ladderBottom, ladderCount
+	var s i32 = zombies[i].state
+	if s == ZombieDead || s == ZombieHeld {
+		return
+	}
+	zombies[i].stateTime = zombies[i].stateTime + dt
+	if s == ZombieDying {
+		zombies[i].fall = clampF(zombies[i].stateTime / 0.6, 0.0, 1.0)
+		if zombies[i].fall >= 1.0 {
+			zombies[i].state = ZombieDead
+		}
+		zombieSlide(i, dt)
+		return
+	}
+	// far away zombies wait, which saves time each frame
+	var pdx f32 = player.x - zombies[i].x
+	var pdz f32 = player.z - zombies[i].z
+	pd := lengthXZ(pdx, pdz)
+	zombies[i].far = pd > 40.0
+	if pd > 60.0 && s == ZombieIdle {
+		// v5: a sleeper still wakes for a survivor or a soldier close by
+		// (task 00024). Far zombies come here every fourth frame only.
+		// is whether a sleeping zombie has a survivor the zombies
+		// go for, or a soldier on his feet, within 14 meters (task 00024).
+		var zombieWakeNearKnown bool
+		var zombieWakeNear bool
+		var zx f32 = zombies[i].x
+		var zz f32 = zombies[i].z
+		var k i32
+		for k = 0; !zombieWakeNearKnown && k < preyCount; k++ {
+			if f32.abs(preyX[k] - zx) < 14.0 && f32.abs(preyZ[k] - zz) < 14.0 && f32.abs(preyY[k] - zombies[i].y) < 4.0 {
+				zombieWakeNear = true
+				zombieWakeNearKnown = true
+			}
+		}
+		if !zombieWakeNearKnown {
+			if zx > BaseMinX - 14.0 && zx < BaseMaxX + 14.0 && zz > BaseMinZ - 14.0 && zz < BaseMaxZ + 14.0 {
+				for k = 0; !zombieWakeNearKnown && k < soldierCount; k++ {
+					if !soldiers[k].down && f32.abs(soldiers[k].x - zx) < 14.0 && f32.abs(soldiers[k].z - zz) < 14.0 {
+						zombieWakeNear = true
+						zombieWakeNearKnown = true
+					}
+				}
+			}
+			if !zombieWakeNearKnown {
+				zombieWakeNear = false
+			}
+		}
+		if !zombieWakeNear {
+			return
+		}
+		zombies[i].state = ZombieChase
+		zombies[i].stateTime = 0.0
+		printf("@ev zombie wake %d\n", i)
+		return
+	}
+	if s == ZombieDown {
+		zombies[i].fall = clampF(1.0 - (zombies[i].stateTime - 1.4) / 0.5, 0.0, 1.0)
+		if zombies[i].stateTime < 0.25 {
+			zombies[i].fall = zombies[i].stateTime / 0.25
+		}
+		zombieSlide(i, dt)
+		if zombies[i].stateTime > 1.9 {
+			zombies[i].state = ZombieChase
+			zombies[i].fall = 0.0
+		}
+		return
+	}
+	if s == ZombieStagger {
+		zombieSlide(i, dt)
+		if zombies[i].stateTime > 0.4 {
+			zombies[i].state = ZombieChase
+		}
+		return
+	}
+	// the target: the player, or a survivor when she is closer
+	var tx f32 = player.x
+	var ty f32 = player.y
+	var tz f32 = player.z
+	var targetPlayer bool = player.state != StateDead
+	zombies[i].chaseTarget = -1
+	var k i32
+	for k = 0; k < preyCount; k++ {
+		var sx f32 = preyX[k]
+		var sz f32 = preyZ[k]
+		sd := lengthXZ(sx - zombies[i].x, sz - zombies[i].z)
+		if sd < pd || !targetPlayer {
+			tx = sx
+			ty = preyY[k]
+			tz = sz
+			pd = sd
+			targetPlayer = true
+			zombies[i].chaseTarget = preyIndex[k]
+		}
+	}
+	// v5: in and around the Army base the soldiers are prey too, as 100
+	// plus their number (task 00024)
+	var zx f32 = zombies[i].x
+	var zz f32 = zombies[i].z
+	if zx > BaseMinX - 12.0 && zx < BaseMaxX + 12.0 && zz > BaseMinZ - 12.0 && zz < BaseMaxZ + 12.0 {
+		var so i32
+		for so = 0; so < soldierCount; so++ {
+			if !soldiers[so].down {
+				var od f32 = lengthXZ(soldiers[so].x - zx, soldiers[so].z - zz)
+				if od < pd || !targetPlayer {
+					tx = soldiers[so].x
+					ty = soldiers[so].y
+					tz = soldiers[so].z
+					pd = od
+					targetPlayer = true
+					zombies[i].chaseTarget = 100 + so
+				}
+			}
+		}
+	}
+	if s == ZombieIdle {
+		if targetPlayer && pd < 22.0 && f32.abs(ty - zombies[i].y) < 8.0 {
+			zombies[i].state = ZombieChase
+			zombies[i].stateTime = 0.0
+		}
+		zombies[i].wanderTime = zombies[i].wanderTime - dt
+		if zombies[i].wanderTime < 0.0 {
+			zombies[i].wanderTime = randomBetween(2.0, 5.0)
+			zombies[i].wanderYaw = randomBetween(0.0 - Pi, Pi)
+		}
+		zombies[i].yaw = turnToward(zombies[i].yaw, zombies[i].wanderYaw, dt * 1.0)
+		zombieWalk(i, 0.45, dt)
+		return
+	}
+	// chase
+	if !targetPlayer || player.state == StateGlide {
+		zombies[i].yaw = turnToward(zombies[i].yaw, yawToward(tx - zombies[i].x, tz - zombies[i].z), dt * 2.0)
+		if player.state == StateDead {
+			zombies[i].state = ZombieIdle
+		}
+		zombieWalk(i, 0.2, dt)
+		return
+	}
+	// a target up a ladder: walk to its foot and climb, slowly. With no
+	// ladder near they gather below.
+	if zombies[i].climb {
+		// moves a zombie up its ladder, slowly, and off the top.
+		var l i32 = zombies[i].ladder
+		zombies[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+		zombies[i].y = zombies[i].y + LadderZombieSpeed * dt
+		zombies[i].walk = zombies[i].walk + dt * 2.0
+		zombies[i].vy = 0.0
+		if zombies[i].y >= ladderTop[l] {
+			zombies[i].y = ladderTop[l]
+			zombies[i].x = ladderExitX[l]
+			zombies[i].z = ladderExitZ[l]
+			zombies[i].climb = false
+			printf("@ev zombie ladder top %d\n", l)
+		}
+		return
+	}
+	if ty > zombies[i].y + 2.0 && !zombies[i].far {
+		var best i32 = -1
+		var bestDistance f32 = 18.0
+		var ladderForL i32
+		for ladderForL = 0; ladderForL < ladderCount; ladderForL++ {
+			if f32.abs(ladderBottom[ladderForL] - zombies[i].y) < 0.7 && ladderTop[ladderForL] <= ty + 0.7 {
+				d := lengthXZ(ladderX[ladderForL] - zombies[i].x, ladderZ[ladderForL] - zombies[i].z)
+				if d < bestDistance {
+					best = ladderForL
+					bestDistance = d
+				}
+			}
+		}
+		var ladderFor i32 = best
+		var l i32 = ladderFor
+		if l >= 0 {
+			var lx f32 = ladderX[l]
+			var lz f32 = ladderZ[l]
+			if lengthXZ(lx - zombies[i].x, lz - zombies[i].z) < 0.6 {
+				zombies[i].climb = true
+				zombies[i].ladder = l
+				zombies[i].x = lx
+				zombies[i].z = lz
+				printf("@ev zombie ladder %d\n", l)
+				return
+			}
+			tx = lx
+			tz = lz
+			pd = 99.0
+		}
+	}
+	zombies[i].yaw = turnToward(zombies[i].yaw, yawToward(tx - zombies[i].x, tz - zombies[i].z), dt * 3.2)
+	var speed f32 = zombies[i].speed
+	if zombies[i].hp <= ZombieWeakHealth {
+		speed = speed * 0.55
+	}
+	adjacent := pd < 1.25 && f32.abs(ty - zombies[i].y) < 1.3
+	zombies[i].attackWait = zombies[i].attackWait - dt
+	if zombies[i].attackWind > 0.0 {
+		zombies[i].attackWind = zombies[i].attackWind - dt
+		if zombies[i].attackWind <= 0.0 && pd < 1.8 && f32.abs(ty - zombies[i].y) < 1.4 {
+			var victim i32 = zombies[i].chaseTarget
+			if victim >= 100 {
+				// is a zombie's blow on soldier s. At no health the soldier
+				// is down and fights no more.
+				var soldierHurtS i32 = victim - 100
+				if !soldiers[soldierHurtS].down {
+					soldiers[soldierHurtS].hp = soldiers[soldierHurtS].hp - 10.0
+					printf("@ev soldier hurt %d %d\n", soldierHurtS, roundI(f32.max(0.0, soldiers[soldierHurtS].hp)))
+					if soldiers[soldierHurtS].hp <= 0.0 {
+						soldiers[soldierHurtS].down = true
+						printf("@ev soldier down %d\n", soldierHurtS)
+					}
+				}
+			} else if victim >= 0 {
+				var hurt f32 = 10.0
+				if survivors[victim].kind == SurvivorGirlBoss {
+					hurt = 7.0
+				}
+				if !(survivors[victim].hp <= 0.0) {
+					survivors[victim].hp = survivors[victim].hp - hurt
+					survivors[victim].hurtWait = 3.0
+					// before she is found she holds on, so there is someone to rescue
+					if !survivors[victim].found && survivors[victim].hp < 25.0 {
+						survivors[victim].hp = 25.0
+					}
+					if survivors[victim].hp <= 0.0 {
+						survivors[victim].hp = 0.0
+						printf("@say A survivor is down.\n")
+						printf("@ev survivordown %d\n", victim)
+					} else if survivors[victim].kind == SurvivorPanicky && survivors[victim].sayWait <= 0.0 {
+						survivorSay(victim, "Ow! Help me!")
+					}
+				}
+			} else {
+				playerHurt(9.0)
+			}
+		}
+	} else if adjacent && zombies[i].attackWait <= 0.0 {
+		zombies[i].attackWind = 0.45
+		zombies[i].attackWait = 1.25
+	}
+	if !adjacent {
+		zombieWalk(i, speed, dt)
+	} else {
+		zombieSlide(i, dt)
+	}
+	if groanWait <= 0.0 && pd < 16.0 && random01() < 0.02 {
+		groanWait = 1.2
+		printf("@sfx groan\n")
+	}
+}

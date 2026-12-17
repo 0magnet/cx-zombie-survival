@@ -1,0 +1,184 @@
+package main
+
+// task 00086 R01 Fon, 00134 R05, 00170 R09
+func girlBossUpdate(i i32, dt f32) {
+	global survivors, player, zombieCount, zombies, troopers
+	survivors[i].moving = false
+	survivors[i].cryWait = survivors[i].cryWait - dt
+	survivors[i].scanWait = survivors[i].scanWait - dt
+	survivors[i].shout = survivors[i].shout - dt
+	survivors[i].hurtWait = survivors[i].hurtWait - dt
+	if survivors[i].hurtWait <= 0.0 && survivors[i].hp < survivors[i].hpMax {
+		survivors[i].hp = f32.min(survivors[i].hpMax, survivors[i].hp + 4.0 * dt)
+	}
+	var sx f32 = survivors[i].x
+	var sz f32 = survivors[i].z
+	pd := lengthXZ(player.x - sx, player.z - sz)
+	var survivorFound bool
+	if survivors[i].found {
+		survivorFound = true
+	} else {
+		var dy f32 = player.y - survivors[i].y
+		if lengthXZ(player.x - survivors[i].x, player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && player.state != StateDead {
+			survivors[i].found = true
+			survivors[i].order = OrderFollow
+			printf("@sfx pickup\n")
+			printf("@ev found %d\n", i)
+			if survivors[i].kind == SurvivorPanicky {
+				survivors[i].burst = BurstRun
+				survivors[i].burstTime = 2.0
+				survivorSay(i, "Oh, thank heavens! I'll stay right behind you, I promise!")
+			} else {
+				printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
+			}
+			survivorFound = true
+		} else {
+			survivorFound = false
+		}
+	}
+	var joined bool = survivorFound
+	// she looks around a few times a second, seldom when far from the player
+	if survivors[i].scanWait <= 0.0 {
+		survivors[i].scanWait = 0.35
+		if pd > 70.0 {
+			survivors[i].scanWait = 1.5
+		}
+		// is the nearest zombie in her view: ahead of her within 24
+		// meters with nothing in the way, or any within 5 meters. -1 for none.
+		var girlBossSpotSx f32 = survivors[i].x
+		var sy f32 = survivors[i].y
+		var girlBossSpotSz f32 = survivors[i].z
+		var yaw f32 = survivors[i].yaw
+		ax := f32.sin(yaw)
+		az := f32.cos(yaw)
+		best := -1
+		bestDistance := 24.0
+		var k i32
+		for k = 0; k < zombieCount; k++ {
+			if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 3.0 {
+				var dx f32 = zombies[k].x - girlBossSpotSx
+				var dz f32 = zombies[k].z - girlBossSpotSz
+				d := lengthXZ(dx, dz)
+				// v5: past arm's length only a zombie the player sees too (6620, task 00026)
+				// is whether x z is in the player's view: ahead within about
+				// 55 degrees either side, within 45 m, with no wall between (task 00026).
+				var playerSees bool
+				if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
+					var playerSeesDx f32 = zombies[k].x - player.x
+					var playerSeesDz f32 = zombies[k].z - player.z
+					var playerSeesD f32 = lengthXZ(playerSeesDx, playerSeesDz)
+					if playerSeesD > 45.0 {
+						playerSees = false
+					} else if playerSeesD < 1.0 {
+						playerSees = true
+					} else if playerSeesDx * forwardX() + playerSeesDz * forwardZ() < playerSeesD * 0.57 {
+						playerSees = false
+					} else {
+						playerSees = lineClear(player.x, player.y + 1.5, player.z, zombies[k].x, zombies[k].z)
+					}
+				}
+				if d < bestDistance && (d < 5.0 || playerSees) {
+					if lineClear(girlBossSpotSx, sy + 1.4, girlBossSpotSz, zombies[k].x, zombies[k].z) {
+						best = k
+						bestDistance = d
+					}
+				}
+			}
+		}
+		// troopers too, as 100 and up
+		for k = 0; k < TrooperMax; k++ {
+			if (troopers[k].state == TrooperWalk || troopers[k].state == TrooperAim) && f32.abs(troopers[k].y - sy) < 3.0 {
+				var dx f32 = troopers[k].x - girlBossSpotSx
+				var dz f32 = troopers[k].z - girlBossSpotSz
+				d := lengthXZ(dx, dz)
+				// v5: past arm's length only a zombie the player sees too (6620, task 00026)
+				// is whether x z is in the player's view: ahead within about
+				// 55 degrees either side, within 45 m, with no wall between (task 00026).
+				var playerSees bool
+				if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
+					var playerSeesDx f32 = troopers[k].x - player.x
+					var playerSeesDz f32 = troopers[k].z - player.z
+					var playerSeesD f32 = lengthXZ(playerSeesDx, playerSeesDz)
+					if playerSeesD > 45.0 {
+						playerSees = false
+					} else if playerSeesD < 1.0 {
+						playerSees = true
+					} else if playerSeesDx * forwardX() + playerSeesDz * forwardZ() < playerSeesD * 0.57 {
+						playerSees = false
+					} else {
+						playerSees = lineClear(player.x, player.y + 1.5, player.z, troopers[k].x, troopers[k].z)
+					}
+				}
+				if d < bestDistance && (d < 5.0 || playerSees) {
+					if lineClear(girlBossSpotSx, sy + 1.4, girlBossSpotSz, troopers[k].x, troopers[k].z) {
+						best = 100 + k
+						bestDistance = d
+					}
+				}
+			}
+		}
+		var girlBossSpot i32 = best
+		var spotted i32 = girlBossSpot
+		if spotted >= 0 && spotted != survivors[i].target {
+			if survivors[i].cryWait <= 0.0 {
+				survivors[i].cryWait = 7.0
+				survivors[i].shout = 1.4
+				if pd < 60.0 {
+					survivorSay(i, "You won't oppress me!")
+					printf("@sfx battlecry\n")
+				}
+			}
+			printf("@ev charge %d %d\n", i, spotted)
+		}
+		if spotted >= 0 {
+			survivors[i].target = spotted
+		}
+	}
+	var t i32 = survivors[i].target
+	if companionTargetAlive(t) {
+		survivors[i].burst = BurstAttack
+		var survivorChargeT i32 = survivors[i].target
+		if !companionTargetAlive(survivorChargeT) {
+			survivors[i].target = -1
+			survivors[i].burst = BurstStop
+		} else {
+			zx, zy, zz := companionTargetSpot(survivorChargeT)
+			var survivorChargeSx f32 = survivors[i].x
+			var survivorChargeSz f32 = survivors[i].z
+			zd := lengthXZ(zx - survivorChargeSx, zz - survivorChargeSz)
+			if zd > 1.25 {
+				survivorStep(i, zx, zy, zz, 6.4, dt)
+			} else {
+				survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(zx - survivorChargeSx, zz - survivorChargeSz), dt * 8.0)
+				if survivors[i].panSwing < 0.0 {
+					survivors[i].panSwing = 0.0
+					survivors[i].panHit = false
+				}
+			}
+		}
+		return
+	}
+	survivors[i].target = -1
+	survivors[i].burst = BurstStop
+	if joined && survivors[i].order == OrderFollow && player.state != StateGlide && pd < 60.0 {
+		fx := forwardX()
+		fz := forwardZ()
+		side := i32.f32(i - 1) * 1.3
+		tx := player.x - fx * 2.0 - fz * side
+		tz := player.z - fz * 2.0 + fx * side
+		if lengthXZ(tx - sx, tz - sz) > 1.4 || player.y > survivors[i].y + 1.5 {
+			survivors[i].burst = BurstRun
+			survivorStep(i, tx, player.y, tz, 6.0, dt)
+		}
+		return
+	}
+	var hx f32 = survivors[i].homeX
+	var hz f32 = survivors[i].homeZ
+	if lengthXZ(hx - sx, hz - sz) > 1.0 {
+		survivors[i].burst = BurstRun
+		var hy f32 = survivors[i].y
+		survivorStep(i, hx, hy, hz, 4.0, dt)
+	} else {
+		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(player.x - sx, player.z - sz), dt * 1.5)
+	}
+}

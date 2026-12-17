@@ -1,0 +1,17 @@
+package main
+
+// ===================================================================
+
+// ===================================================================
+// THE SOLDIERS' WARNINGS to a player close by, the first five word for
+// word as Synth wrote them; the last sends the player on.
+// ===================================================================
+// task 00137 R06, 00174 R11, 00187 R13
+var soldierWarnings [6]str = [6]str{
+	"watch out for communists",
+	"i know the communists are behind this",
+	"keep your eyes out for communists",
+	"i cant prove the zombies are communists but I know they are behind this somehow",
+	"if i were communist. I would be poisoning our precious bodily fluids",
+	"check the water plant and the sewers for communists",
+}

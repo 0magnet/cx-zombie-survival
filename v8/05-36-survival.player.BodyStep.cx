@@ -1,0 +1,36 @@
+package main
+
+// bodyStep moves the player by its velocity against the city, with
+// gravity, and lands it.
+// task 00085 R01 Fon, 00133 R05
+func bodyStep(dt f32, gravity f32) {
+	global player
+	nx, nz, blocked := bodyMove(player.x, player.z, player.vx * dt, player.vz * dt, BodyRadius, player.y, BodyHeight, StepHeight)
+	if blocked && player.state == StateSlide {
+		player.stateTime = 10.0
+	}
+	player.x = nx
+	player.z = nz
+	player.vy = player.vy - gravity * dt
+	var ny f32 = player.y + player.vy * dt
+	if player.vy > 0.0 && solidAt(player.x, player.z, BodyRadius, ny + 1.5, ny + BodyHeight + 0.1) >= 0 {
+		player.vy = 0.0
+		ny = player.y
+	}
+	ground := groundAt(player.x, player.z, BodyRadius, player.y, StepHeight)
+	if ny <= ground {
+		if !player.grounded && player.vy < -6.0 {
+			player.dip = clampF(0.0 - player.vy * 0.02, 0.0, 0.35)
+			printf("@sfx land\n")
+		}
+		if player.vy < -14.0 {
+			playerHurt((0.0 - player.vy - 14.0) * 6.0)
+		}
+		ny = ground
+		player.vy = 0.0
+		player.grounded = true
+	} else {
+		player.grounded = ny <= ground + 0.02
+	}
+	player.y = ny
+}

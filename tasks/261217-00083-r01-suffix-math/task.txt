@@ -14,14 +14,14 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 Violations
 
-- math.cx:100 fractOf: no suffix, wants Fof
-- math.cx:10 random01: no suffix, wants Fon
-- math.cx:16 randomBetween: no suffix, wants Fon
-- math.cx:20 clampF: no suffix, wants Fof
-- math.cx:30 mixF: no suffix, wants Fof
-- math.cx:35 easeF: no suffix, wants Fof
-- math.cx:40 angleWrap: no suffix, wants Fof
-- math.cx:52 angleOfVector: no suffix, wants Fof
-- math.cx:79 yawToward: no suffix, wants Fof
-- math.cx:83 lengthXZ: no suffix, wants Fof
-- math.cx:88 turnToward: no suffix, wants Fof
+- 01-04-survival.math.Random01.cx:3 random01: no suffix, wants Fon
+- 01-05-survival.math.RandomBetween.cx:3 randomBetween: no suffix, wants Fon
+- 01-06-survival.math.ClampF.cx:3 clampF: no suffix, wants Fof
+- 01-07-survival.math.MixF.cx:3 mixF: no suffix, wants Fof
+- 01-08-survival.math.EaseF.cx:4 easeF: no suffix, wants Fof
+- 01-09-survival.math.AngleWrap.cx:3 angleWrap: no suffix, wants Fof
+- 01-10-survival.math.AngleOfVector.cx:4 angleOfVector: no suffix, wants Fof
+- 01-11-survival.math.YawToward.cx:5 yawToward: no suffix, wants Fof
+- 01-12-survival.math.LengthXZ.cx:3 lengthXZ: no suffix, wants Fof
+- 01-13-survival.math.TurnToward.cx:4 turnToward: no suffix, wants Fof
+- 01-14-survival.math.FractOf.cx:4 fractOf: no suffix, wants Fof

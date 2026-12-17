@@ -14,5 +14,5 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 Violations
 
-- radio.cx:21 radioReset: verb lacks system prefix Radio
-- radio.cx:26 radioUpdate: verb lacks system prefix Radio
+- 07-05-survival.radio.RadioReset.cx:3 radioReset: verb lacks system prefix Radio
+- 07-06-survival.radio.RadioUpdate.cx:3 radioUpdate: verb lacks system prefix Radio

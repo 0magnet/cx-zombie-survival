@@ -1,0 +1,48 @@
+package main
+
+// task 00079 R01 Fon, 00127 R05
+func attackUpdate(dt f32) {
+	global player
+	if player.swing < 0.0 {
+		return
+	}
+	// A swing stops when the weapon is put away or the player grabs a
+	// ladder or a ledge, vaults or climbs, so it cannot land from there.
+	if player.weapon != player.swingWeapon || (player.state != StateWalk && player.state != StateSlide && player.state != StateWallRun) {
+		printf("@ev swing cancel %d %d\n", player.swingKind, player.state)
+		player.swing = -1.0
+		return
+	}
+	player.swing = player.swing + dt
+	var kind i32 = player.swingKind
+	if !player.swingHit {
+		if kind == SwingPunch && player.swing > 0.12 {
+			player.swingHit = true
+			meleeHit(1.7, 20.0, 2.5, 1, false)
+		} else if (kind == SwingKick || kind == SwingSlideKick) && player.swing > 0.18 {
+			player.swingHit = true
+			printf("@ev kick %d\n", kind)
+			meleeHit(2.0, 30.0, 7.0, 1, true)
+		} else if kind == SwingKnife && player.swing > 0.14 {
+			player.swingHit = true
+			meleeHit(1.9, 36.0, 1.5, 1, false)
+		} else if kind == SwingAxe && player.swing > 0.27 {
+			player.swingHit = true
+			meleeHit(2.4, 62.0, 4.0, 2, false)
+		}
+	}
+	// how long a swing of this kind takes
+	var swingTime f32 = 0.3
+	if kind == SwingPunch {
+		swingTime = 0.32
+	} else if kind == SwingKick || kind == SwingSlideKick {
+		swingTime = 0.5
+	} else if kind == SwingKnife {
+		swingTime = 0.34
+	} else if kind == SwingAxe {
+		swingTime = 0.62
+	}
+	if player.swing > swingTime {
+		player.swing = -1.0
+	}
+}

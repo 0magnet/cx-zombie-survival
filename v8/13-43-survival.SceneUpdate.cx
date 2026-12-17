@@ -1,0 +1,76 @@
+package main
+
+// task 00082 R01 Fon, 00130 R05, 00168 R09
+func sceneUpdate() {
+	global game, zombieCount, player, story, farmTankHp, farm, bus
+	if game.sceneDone {
+		return
+	}
+	var scene i32 = game.scene
+	if ((scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw || scene == SceneFinisherDeath || scene == SceneFinisherLateDeath) && game.time > 0.9 {
+		game.sceneDone = true
+		printf("@ev finisher target %d\n", zombieCount - 3)
+		finisherStart(zombieCount - 3)
+	}
+	if scene == SceneFinisherWall && game.time > 0.9 {
+		game.sceneDone = true
+		finisherStart(zombieCount - 1)
+	}
+	// drives the v5 scenes that move the player on: the farm
+	// scene walks from tank to tank and on to the shaft, and the bus scene
+	// sets off its blasts.
+	if scene == SceneFarm {
+		var step i32 = game.trailStep
+		if step < 3 && farmTankHp[step] <= 0.0 {
+			game.trailWait = game.trailWait + game.frameTime
+			if game.trailWait > 0.6 {
+				game.trailWait = 0.0
+				step++
+				game.trailStep = step
+				if step == 1 {
+					playerPlace(172.0, UnderFloor, 37.7, Pi, 0.0)
+				} else if step == 2 {
+					playerPlace(184.0, UnderFloor, 38.7, Pi, 0.0)
+				}
+				printf("@ev farm step %d\n", step)
+			}
+		}
+		if step == 3 && farm.destroyed && farm.blastTime > 1.5 {
+			game.trailStep = 4
+			playerPlace(190.0, UnderFloor, 35.4, 0.0 - Pi * 0.5, 0.0)
+			printf("@ev farm at shaft\n")
+		}
+	}
+	if scene == SceneBusBomb && bus.mounted {
+		game.trailWait = game.trailWait - game.frameTime
+		if game.trailWait <= 0.0 {
+			game.trailWait = 1.2
+			invasionBlast(bus.x + 4.0, 0.0, bus.z, 6.0, 38.0)
+		}
+	}
+	if scene == SceneBlastNear && game.trailStep == 0 {
+		game.trailWait = game.trailWait - game.frameTime
+		if game.trailWait <= 0.0 {
+			game.trailStep = 1
+			invasionBlast(player.x + 3.0, 0.0, player.z, 6.0, 10.0)
+		}
+	}
+	if scene == SceneProtestScatter && game.trailStep == 0 {
+		game.trailWait = game.trailWait - game.frameTime
+		if game.trailWait <= 0.0 {
+			game.trailStep = 1
+			invasionSceneStart()
+		}
+	}
+	if scene == SceneDrillLog && game.trailStep == 0 && story.logRead {
+		game.trailStep = 1
+		playerPlace(ShaftLiftX + 0.8, RigDeck, ShaftLiftZ - 1.4, 0.0, 0.0)
+		printf("@ev trail v6 lift\n")
+	}
+	if scene == ScenePlayThrough {
+		playThroughUpdate()
+	}
+	if scene == SceneClueTrail {
+		trailUpdate(game.frameTime)
+	}
+}

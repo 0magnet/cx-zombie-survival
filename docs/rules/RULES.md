@@ -240,7 +240,8 @@ systems/modules and within systems."
 
 - Every file name starts with `SS-FF-`:
   `09-14-survival.npc.zombie.ZombiesUpdateFon.cx`. `SS` is the system
-  number, `FF` the file's place in its system.
+  number, `FF` the file's place in its system. `FF` has three digits
+  in a system of more than 99 files (site and invasion in v8).
 - A system imports only systems with a lower number, so the numbers are
   the import order and the systems form no cycle.
 - Inside a system a file uses only files with a lower `FF`: types before

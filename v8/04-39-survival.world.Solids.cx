@@ -1,0 +1,4 @@
+package main
+
+// task 00144 R06, 00158 R07, 00181 R11, 00194 R13
+var solids [960]Solid

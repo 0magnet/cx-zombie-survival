@@ -14,4 +14,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 Violations
 
-- combat.cx:765 finisherUpdate: calls finisherStompUpdate
+- 10-22-survival.combat.FinisherUpdate.cx:5 finisherUpdate: calls finisherStompUpdate

@@ -1,0 +1,8 @@
+package main
+
+// yawToward is the yaw that faces the direction dx dz. Yaw 0 faces +z and
+// the forward vector is (sin yaw, cos yaw).
+// task 00083 R01 Fof, 00131 R05
+func yawToward(dx f32, dz f32) f32 {
+	return angleOfVector(dx, dz)
+}

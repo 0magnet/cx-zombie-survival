@@ -1,0 +1,41 @@
+package main
+
+// farmDestroy is the trigger: the vats die, the lights turn to alarm red,
+// the rock track starts and the invasion begins (6670).
+// task 00077 R01 Fon, 00125 R05
+func farmDestroy() {
+	global farm, player, lightR, lightG, lightB, lightPower, lightPickWait, zombies, zombieCount, invasion
+	farm.destroyed = true
+	farm.blastTime = 0.0
+	var k i32
+	for k = 0; k < 4; k++ {
+		lightR[farm.lightFirst + k] = 1.0
+		lightG[farm.lightFirst + k] = 0.12
+		lightB[farm.lightFirst + k] = 0.08
+		lightPower[farm.lightFirst + k] = -1.2
+	}
+	lightPickWait = 0
+	// the zombies still in the vats' care fall where they stand
+	for k = 0; k < zombieCount; k++ {
+		if zombieHittable(k) && zombies[k].fromBelow && farmInside(zombies[k].x, zombies[k].z) && zombies[k].y < -1.0 {
+			zombieKill(k, 0.0, 0.0)
+		}
+	}
+	player.shake = 3.0
+	printf("@sfx blast\n")
+	printf("@ev farm destroyed\n")
+	printf("@say The last tank blows. Every vat goes dark, and the whole hall shakes from above.\n")
+	// is the trigger's second half: the music and the first
+	// waves. Below the street the waves wait until the player comes up.
+	invasion.on = true
+	invasion.time = 0.0
+	invasion.squadWait = 2.0
+	invasion.moleWait = 6.0
+	invasion.zeppelinWait = 3.0
+	invasion.tremorWait = 4.0
+	invasion.lineWait = 4.0
+	invasion.musicNear = 1
+	invasion.musicWait = 1.0
+	printf("@music battle\n")
+	printf("@ev invasion start\n")
+}

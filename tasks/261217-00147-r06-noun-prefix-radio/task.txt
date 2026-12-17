@@ -14,4 +14,4 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 
 Violations
 
-- radio.cx:19 radio: var lacks system prefix Radio
+- 07-04-survival.radio.RadioInstance.cx:3 radio: var lacks system prefix Radio

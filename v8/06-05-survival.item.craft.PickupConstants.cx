@@ -1,0 +1,4 @@
+package main
+
+// task 00140 R06
+const PickupMax i32 = 48

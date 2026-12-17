@@ -1,0 +1,8 @@
+package main
+
+// ---------------------------------------------------------------- emblems
+
+// An emblem is drawn in a plane of the current object: at x y z, turned
+// by yaw and pitch, size its half width. Its strokes are thin boxes.
+// task 00141 R06, 00178 R11, 00191 R13
+var emblemX f32

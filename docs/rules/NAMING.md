@@ -60,7 +60,8 @@ in import and dependency order.
 The order follows the direction most v8 calls already take (scan of
 2026-12-17: for example 140 calls from npc to render against 5 back).
 Every call that goes the other way today is listed in task 00234 and is
-removed in the split step: a read becomes a field read of the state, a
+removed in step 6, when the systems become packages and these calls
+become imports: a read becomes a field read of the state, a
 write goes to the owner through an outbox pool (R18), and model building
 moves to the system that owns the model.
 

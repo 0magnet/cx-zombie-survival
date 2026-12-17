@@ -1,0 +1,6 @@
+package main
+
+// task 00137 R06
+const RigDockX f32 = 40.0
+// task 00137 R06
+const RigDockZ f32 = 185.0

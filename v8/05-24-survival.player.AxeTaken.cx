@@ -1,0 +1,5 @@
+package main
+
+// Things lying in the city that the player can take.
+// task 00145 R06, 00154 R07, 00182 R11, 00195 R13
+var axeTaken bool

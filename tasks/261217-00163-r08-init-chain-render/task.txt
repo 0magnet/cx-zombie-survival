@@ -14,8 +14,8 @@ Main calls the init verb directly; the caller no longer chains it. Delete this f
 
 Violations
 
-- render.cx:827 modelsBake: calls invadersBake
-- render.cx:827 modelsBake: calls rallyBake
-- render.cx:827 modelsBake: calls soldiersBake
-- render.cx:827 modelsBake: calls v6Bake
-- render.cx:827 modelsBake: calls zombiesBake
+- 03-61-survival.render.ModelsBake.cx:7 modelsBake: calls invadersBake
+- 03-61-survival.render.ModelsBake.cx:7 modelsBake: calls rallyBake
+- 03-61-survival.render.ModelsBake.cx:7 modelsBake: calls soldiersBake
+- 03-61-survival.render.ModelsBake.cx:7 modelsBake: calls v6Bake
+- 03-61-survival.render.ModelsBake.cx:7 modelsBake: calls zombiesBake

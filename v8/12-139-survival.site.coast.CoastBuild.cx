@@ -1,0 +1,37 @@
+package main
+
+// task 00077 R01 Fon, 00125 R05, 00159 R08
+func coastBuild() {
+	// the promenade: a road along the shore, a sea wall with a gap for
+	// the pier, benches and lamps
+	decorAdd(-90.0, 94.0, 300.0, 9.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
+	solidAdd(-88.0, 117.3, PierX0 + 88.0, 0.7, 0.0, 1.05, 0.46, 0.44, 0.4, MaterialPlain, KindBox)
+	solidAdd(PierX1, 117.3, 206.0 - PierX1, 0.7, 0.0, 1.05, 0.46, 0.44, 0.4, MaterialPlain, KindBox)
+	var k i32
+	for k = 0; k < 9; k++ {
+		var x f32 = -80.0 + i32.f32(k) * 30.0
+		coastLampAdd(x, 112.0, 0.0, -1.0)
+		if k % 2 == 0 {
+			solidAdd(x + 6.0, 114.5, 2.0, 0.7, 0.0, 0.95, 0.5, 0.36, 0.22, MaterialPlain, KindBench)
+		}
+	}
+	// the marina: a hut at the root of the pier and the pier on its posts
+	buildingAdd(6.0, 104.0, 8.0, 6.0, 3.6, 0.82, 0.8, 0.72)
+	solidAdd(PierX0, 108.0, PierX1 - PierX0, PierZ1 - 108.0, -4.0, 4.0 + PierTop, 0.42, 0.3, 0.2, MaterialWood, KindBox)
+	for k = 0; k < 7; k++ {
+		var pz f32 = 122.0 + i32.f32(k) * 6.0
+		decorAdd(PierX0 - 0.25, pz, 0.3, 0.3, -4.0, 5.4, 0.3, 0.22, 0.15, MaterialWood)
+		decorAdd(PierX1 - 0.05, pz, 0.3, 0.3, -4.0, 5.4, 0.3, 0.22, 0.15, MaterialWood)
+	}
+	coastLampAdd(PierX1 - 0.3, 134.0, -1.0, 0.0)
+	coastLampAdd(PierX0 + 0.3, 156.0, 1.0, 0.0)
+	// a channel of buoys out to the rig, each with a red lamp
+	for k = 0; k < 4; k++ {
+		var bz f32 = 162.0 + i32.f32(k) * 6.0
+		solidAdd(23.0 + i32.f32(k) * 1.5, bz, 0.8, 0.8, -1.5, 2.2, 0.8, 0.2, 0.15, MaterialPlain, KindBuoy)
+		lightAdd(23.4 + i32.f32(k) * 1.5, 1.2, bz + 0.4, 6.0, 1.0, 0.15, 0.1, -0.9)
+	}
+	coveBuild()
+	rigBuild()
+	secretBaseBuild()
+}

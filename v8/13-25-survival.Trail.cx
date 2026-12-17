@@ -1,0 +1,8 @@
+package main
+
+// The clue trail scene walks the trail: it puts the player at each clue in
+// turn, the test presses E, and when the clue is read it moves on. The
+// flashlight on the way is taken the same way, and the last step is the
+// generator, which the test breaks with the axe.
+// task 00142 R06
+const TrailSteps i32 = 8

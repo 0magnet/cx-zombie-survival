@@ -1,0 +1,45 @@
+package main
+
+// lampAdd adds a street lamp with its arm over the nearest road and its
+// light under the head. Every fifth lamp flickers.
+// task 00084 R01 Fon, 00132 R05
+func lampAdd(x f32, z f32) {
+	global lightCount
+	roadX := 0.0
+	if x > 29.0 {
+		roadX = 58.0
+	}
+	if x < -29.0 {
+		roadX = -58.0
+	}
+	roadZ := 0.0
+	if z > 29.0 {
+		roadZ = 58.0
+	}
+	if z < -29.0 {
+		roadZ = -58.0
+	}
+	if x > 88.0 {
+		roadX = 1000.0
+		roadZ = 0.0
+	}
+	armX := 0.0
+	armZ := 0.0
+	if f32.abs(roadX - x) < f32.abs(roadZ - z) {
+		armX = 1.0
+		if roadX < x {
+			armX = -1.0
+		}
+	} else {
+		armZ = 1.0
+		if roadZ < z {
+			armZ = -1.0
+		}
+	}
+	solidAdd(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, armX, armZ, 0.0, MaterialPlain, KindLamp)
+	power := 1.35
+	if lightCount % 5 == 3 {
+		power = -1.35
+	}
+	lightAdd(x + armX * 1.1, 4.8, z + armZ * 1.1, 15.0, 1.0, 0.56, 0.22, power)
+}

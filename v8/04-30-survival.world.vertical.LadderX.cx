@@ -1,0 +1,6 @@
+package main
+
+// A ladder is where a climber stands, the way the climber faces, the
+// heights of its foot and top, and where the climber steps off at the top.
+// task 00144 R06, 00181 R11, 00194 R13
+var ladderX [16]f32

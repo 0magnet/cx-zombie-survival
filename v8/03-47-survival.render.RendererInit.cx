@@ -1,0 +1,56 @@
+package main
+
+import "sys/gl"
+
+// task 00088 R01 Fon, 00136 R05
+func rendererInit() {
+	global renderer, vertexShaderSource, fragmentShaderSource, lightPositionLocations, lightColorLocations
+	gl.Init()
+	program := gl.CreateProgram()
+	vertexShader := gl.CreateShader(gl.VERTEX_SHADER)
+	gl.ShaderSource(vertexShader, 1, vertexShaderSource)
+	gl.CompileShader(vertexShader)
+	if gl.GetShaderiv(vertexShader, gl.COMPILE_STATUS) == 0 {
+		printf("@log shader error: %s\n", gl.GetShaderInfoLog(vertexShader, 1024))
+	}
+	gl.AttachShader(program, vertexShader)
+	fragmentShader := gl.CreateShader(gl.FRAGMENT_SHADER)
+	gl.ShaderSource(fragmentShader, 1, fragmentShaderSource)
+	gl.CompileShader(fragmentShader)
+	if gl.GetShaderiv(fragmentShader, gl.COMPILE_STATUS) == 0 {
+		printf("@log shader error: %s\n", gl.GetShaderInfoLog(fragmentShader, 1024))
+	}
+	gl.AttachShader(program, fragmentShader)
+	gl.LinkProgram(program)
+	if gl.GetProgramiv(program, gl.LINK_STATUS) == 0 {
+		printf("@log link error: %s\n", gl.GetProgramInfoLog(program, 1024))
+	}
+	renderer.program = program
+	gl.UseProgram(program)
+	renderer.locationCamera = gl.GetUniformLocation(program, "camera")
+	renderer.locationCameraTurn = gl.GetUniformLocation(program, "cameraTurn")
+	renderer.locationObject = gl.GetUniformLocation(program, "object")
+	renderer.locationObjectTurn = gl.GetUniformLocation(program, "objectTurn")
+	renderer.locationPart = gl.GetUniformLocation(program, "part")
+	renderer.locationPartTurn = gl.GetUniformLocation(program, "partTurn")
+	renderer.locationScale = gl.GetUniformLocation(program, "scale")
+	renderer.locationColor = gl.GetUniformLocation(program, "color")
+	renderer.locationFog = gl.GetUniformLocation(program, "fog")
+	renderer.locationEffect = gl.GetUniformLocation(program, "effect")
+	renderer.locationSign0 = gl.GetUniformLocation(program, "signLine0")
+	renderer.locationSign1 = gl.GetUniformLocation(program, "signLine1")
+	renderer.locationSign2 = gl.GetUniformLocation(program, "signLine2")
+	var k i32
+	for k = 0; k < LightShaderCount; k++ {
+		lightPositionLocations[k] = gl.GetUniformLocation(program, sprintf("lights[%d]", k))
+		lightColorLocations[k] = gl.GetUniformLocation(program, sprintf("lightColors[%d]", k))
+	}
+
+	renderer.vertexArray = gl.GenVertexArrays(1, 0)
+	gl.BindVertexArray(renderer.vertexArray)
+	renderer.vertexBuffer = gl.GenBuffers(1, 0)
+	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.vertexBuffer)
+	gl.Enable(gl.DEPTH_TEST)
+	gl.Enable(gl.BLEND)
+	gl.BlendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+}

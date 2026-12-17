@@ -1,0 +1,6 @@
+package main
+
+// task 00137 R06
+const FarmTankCount i32 = 3
+// task 00137 R06
+const FarmTankHealth f32 = 160.0

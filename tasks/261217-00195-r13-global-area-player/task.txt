@@ -14,8 +14,8 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 
 Violations
 
-- player.cx:133 player: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- player.cx:69 input: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- player.cx:70 keyCodes: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- player.cx:975 axeTaken: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- player.cx:976 ammoTaken: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 05-21-survival.player.InputInstance.cx:3 input: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 05-22-survival.player.KeyCodes.cx:3 keyCodes: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 05-23-survival.player.PlayerInstance.cx:3 player: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 05-24-survival.player.AxeTaken.cx:4 axeTaken: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 05-25-survival.player.AmmoTaken.cx:3 ammoTaken: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

@@ -83,17 +83,25 @@ version folders into `runtime/cx/sha1-d6d4e8abd0/`, which v1 to v8 all
 load. `scripts/scan-tasks.sh` and `scripts/scan.sh v8 R22` keep it so,
 and the sweep fails on either.
 
-## Step 2d: split v8 into numbered files, one declaration each (R18, R02, R03)
+## Step 2d (done): split v8 into numbered files, one declaration each (R02, R03, R04, R18)
 
 Synth 6886: "the files should be prefixed with NN-NN etc scheme for
 project.system and import order; for all; even retroactively and max
-of one object per file". Done now, before the steps below, one system
-per commit in import order: each declaration goes to its own file
-`SS-FF-survival.<system>[.<object>].<Name>.cx`, systems numbered in
-import order, the call cycles broken (task 00234 and the r18 tasks), and
-`files.txt` lists them in that order. The full suite and the sweep run
-before each merge to main. The names inside stay as they are until step
-6 renames them (step 6 then renames files, it no longer splits them).
+of one object per file". `scripts/split.sh v8` put each declaration (a
+const group counts as one) in its own file
+`SS-FF-survival[.<system>[.<object>]].<Name>.cx`, systems numbered as in
+`NAMING.md`, and inside a system the constants, types and globals first,
+then the functions with every callee before its callers. The two call
+cycles were broken first with outboxes: `playerHurt` no longer calls
+`gliderLeave` (the glider update lets a dead pilot go), and `moleDamage`
+no longer calls `invasionBlast` (a destroyed mole's blast goes off in
+its next update). 26 files became 710: math 14, render 73, world 84,
+player 41, item 20, radio 6, vehicle 20, npc 74, combat 22, invasion
+139, site 169, survival 48. R02, R03, R04 and R18 are at 0 and their
+48 task folders are gone. The names inside are unchanged until step 6.
+The calls that go from a lower system to a higher one (task 00234) are
+not import cycles while every file is package main; step 6 removes them
+when the systems become packages.
 
 ## Step 2e: v1 to v7 split the same way
 
@@ -141,7 +149,9 @@ One system per commit, same order as step 4:
 1. move its functions to `package <system>` and its nouns to `package state`,
 2. rename them to the `NAMING.md` scheme with the Fof or Fon suffix,
 3. rename their files to match (the split itself is step 2d),
-4. update every caller and `files.txt`.
+4. update every caller and `files.txt`,
+5. remove its calls into higher systems (task 00234): reads become
+   reads of the state, writes go through an outbox pool.
 
 Target after step 2d: about 300 verb files, 55 type files (26 types,
 about 25 pools, the 3 state types) and about 80 enum and constant

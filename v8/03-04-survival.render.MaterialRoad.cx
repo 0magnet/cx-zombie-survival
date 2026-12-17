@@ -1,0 +1,4 @@
+package main
+
+// task 00148 R06
+const MaterialRoadAcross f32 = 8.0

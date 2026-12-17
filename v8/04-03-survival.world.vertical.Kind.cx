@@ -1,0 +1,19 @@
+package main
+
+// v3 gives the city height: ladders, a fire escape, a scaffold, a catwalk
+// between two roofs, a narrow ledge to run along and walls and roof edges
+// to hang from. The player climbs ladders and shimmies along ledges, and
+// zombies and companions take the ladders too.
+
+// task 00144 R06
+const KindLadder i32 = 16
+// task 00144 R06
+const KindRail i32 = 17
+// task 00144 R06
+const KindGrate i32 = 18
+// task 00144 R06
+const KindCatwalk i32 = 19
+// task 00144 R06
+const KindLedge i32 = 20
+// task 00144 R06
+const KindPole i32 = 21

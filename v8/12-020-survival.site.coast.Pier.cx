@@ -1,0 +1,10 @@
+package main
+
+// task 00137 R06
+const PierX0 f32 = 16.0
+// task 00137 R06
+const PierX1 f32 = 22.0
+// task 00137 R06
+const PierZ1 f32 = 160.0
+// task 00137 R06
+const PierTop f32 = 0.5

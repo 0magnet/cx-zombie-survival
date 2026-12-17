@@ -1,0 +1,24 @@
+package main
+
+// task 00082 R01 Fon, 00130 R05
+func perfAdd(updateTime f32, aiTime f32, peopleTime f32, drawTime f32, dt f32) {
+	global perf, renderer
+	perf.frames++
+	perf.update = perf.update + updateTime
+	perf.ai = perf.ai + aiTime
+	perf.people = perf.people + peopleTime
+	perf.draw = perf.draw + drawTime
+	perf.wait = perf.wait + dt
+	if perf.wait >= 2.0 {
+		n := i32.f32(perf.frames)
+		printf("@perf fps %d update %f zombies %f people %f draw %f draws %d invasion %f\n", f32.i32(n / perf.wait + 0.5), perf.update / n * 1000.0, perf.ai / n * 1000.0, perf.people / n * 1000.0, perf.draw / n * 1000.0, renderer.draws, perf.invasion / n * 1000.0)
+		perf.invasion = 0.0
+		perf.frames = 0
+		perf.update = 0.0
+		perf.ai = 0.0
+		perf.people = 0.0
+		perf.draw = 0.0
+		perf.wait = 0.0
+	}
+	renderer.draws = 0
+}

@@ -14,4 +14,4 @@ Pass a table index instead of a str; format text only in SurvivalSayFon. Delete 
 
 Violations
 
-- invasion.cx:466 trooperThink: str value formatted on the frame path
+- 11-094-survival.invasion.TrooperThink.cx:5 trooperThink: str value formatted on the frame path

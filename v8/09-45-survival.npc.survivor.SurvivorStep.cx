@@ -1,0 +1,116 @@
+package main
+
+// survivorStep moves survivor i toward x y z. When that is well above her
+// she heads for a ladder up, and with none in reach she says she waits.
+// task 00086 R01 Fon, 00134 R05
+func survivorStep(i i32, x f32, y f32, z f32, speed f32, dt f32) {
+	global survivors, solids, ladderX, ladderZ, ladderBottom, ladderTop, ladderCount
+	var sy f32 = survivors[i].y
+	if y > sy + 1.5 && survivors[i].found {
+		// steers a companion whose target is above her to a
+		// ladder and onto it. It reports false when there is no ladder, and she
+		// waits below and says so once.
+		var survivorUpward bool
+		var sx f32 = survivors[i].x
+		var survivorUpwardSy f32 = survivors[i].y
+		var sz f32 = survivors[i].z
+		// is the ladder whose foot is at the height y of a body at x z,
+		// within reach, that climbs toward y without going past it, or -1.
+		var best i32 = -1
+		var bestDistance f32 = 30.0
+		var ladderForL i32
+		for ladderForL = 0; ladderForL < ladderCount; ladderForL++ {
+			if f32.abs(ladderBottom[ladderForL] - survivorUpwardSy) < 0.7 && ladderTop[ladderForL] <= y + 0.7 {
+				d := lengthXZ(ladderX[ladderForL] - sx, ladderZ[ladderForL] - sz)
+				if d < bestDistance {
+					best = ladderForL
+					bestDistance = d
+				}
+			}
+		}
+		var ladderFor i32 = best
+		var l i32 = ladderFor
+		if l < 0 {
+			if !survivors[i].waitTold {
+				survivors[i].waitTold = true
+				survivorSay(i, "I can't get up there! I'll wait right here.")
+				printf("@ev survivor waits %d\n", i)
+			}
+			survivorUpward = false
+		} else {
+			var lx f32 = ladderX[l]
+			var lz f32 = ladderZ[l]
+			if lengthXZ(lx - sx, lz - sz) < 0.5 {
+				survivors[i].climb = true
+				survivors[i].ladder = l
+				survivors[i].x = lx
+				survivors[i].z = lz
+				printf("@ev survivor ladder %d %d\n", i, l)
+				survivorUpward = true
+			} else {
+				var survivorWalkSx f32 = survivors[i].x
+				var survivorWalkSy f32 = survivors[i].y
+				var survivorWalkSz f32 = survivors[i].z
+				dx := lx - survivorWalkSx
+				dz := lz - survivorWalkSz
+				d := lengthXZ(dx, dz)
+				if !(d < 0.01) {
+					survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(dx, dz), dt * 6.0)
+					stepX := dx / d * 4.2 * dt
+					stepZ := dz / d * 4.2 * dt
+					nx, nz, blocked := bodyMove(survivorWalkSx, survivorWalkSz, stepX, stepZ, 0.25, survivorWalkSy, 1.6, StepHeight)
+					if blocked && survivorUpwardSy > survivorWalkSy + 0.5 {
+						k := solidAt(survivorWalkSx + dx / d * 0.6, survivorWalkSz + dz / d * 0.6, 0.2, survivorWalkSy + 0.3, survivorWalkSy + 2.7)
+						if k >= 0 {
+							var top f32 = solids[k].y1
+							if top - survivorWalkSy < 2.7 && solidAt(survivorWalkSx + dx / d * 0.8, survivorWalkSz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
+								survivors[i].y = top
+								nx = survivorWalkSx + dx / d * 0.8
+								nz = survivorWalkSz + dz / d * 0.8
+							}
+						}
+					}
+					survivors[i].x = nx
+					survivors[i].z = nz
+					survivors[i].walk = survivors[i].walk + dt * 4.2 * 2.4
+					survivors[i].moving = true
+				}
+				survivorUpward = true
+			}
+		}
+		if survivorUpward {
+			return
+		}
+	} else {
+		survivors[i].waitTold = false
+	}
+	// moves survivor i toward x z. She follows drops, and climbs
+	// a ledge as the player did when the player is above her.
+	var sx f32 = survivors[i].x
+	var survivorWalkSy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	dx := x - sx
+	dz := z - sz
+	d := lengthXZ(dx, dz)
+	if !(d < 0.01) {
+		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(dx, dz), dt * 6.0)
+		stepX := dx / d * speed * dt
+		stepZ := dz / d * speed * dt
+		nx, nz, blocked := bodyMove(sx, sz, stepX, stepZ, 0.25, survivorWalkSy, 1.6, StepHeight)
+		if blocked && y > survivorWalkSy + 0.5 {
+			k := solidAt(sx + dx / d * 0.6, sz + dz / d * 0.6, 0.2, survivorWalkSy + 0.3, survivorWalkSy + 2.7)
+			if k >= 0 {
+				var top f32 = solids[k].y1
+				if top - survivorWalkSy < 2.7 && solidAt(sx + dx / d * 0.8, sz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
+					survivors[i].y = top
+					nx = sx + dx / d * 0.8
+					nz = sz + dz / d * 0.8
+				}
+			}
+		}
+		survivors[i].x = nx
+		survivors[i].z = nz
+		survivors[i].walk = survivors[i].walk + dt * speed * 2.4
+		survivors[i].moving = true
+	}
+}

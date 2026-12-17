@@ -1,0 +1,34 @@
+package main
+
+// bodyMove moves a body of half size radius from x z by dx dz, one axis at
+// a time so it slides along walls, and steps up ledges up to step high. It
+// returns the new x and z and whether a wall stopped it.
+// task 00084 R01 Fof, 00132 R05
+func bodyMove(x f32, z f32, dx f32, dz f32, radius f32, feet f32, height f32, step f32) (f32, f32, bool) {
+	nx := x + dx
+	nz := z
+	blocked := false
+	if solidAt(nx, nz, radius, feet + step, feet + height) >= 0 {
+		nx = x
+		blocked = true
+	}
+	nz = z + dz
+	if solidAt(nx, nz, radius, feet + step, feet + height) >= 0 {
+		nz = z
+		blocked = true
+	}
+	if nz > ShoreZ && seaBlocked(nx, nz, feet) {
+		if !seaBlocked(x, nz, feet) {
+			nx = x
+		} else if !seaBlocked(nx, z, feet) {
+			nz = z
+		} else {
+			nx = x
+			nz = z
+		}
+		blocked = true
+	}
+	nx = clampF(nx, MapMinX, MapMaxX)
+	nz = clampF(nz, MapMinZ, MapMaxZ)
+	return nx, nz, blocked
+}

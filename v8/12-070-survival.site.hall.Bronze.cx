@@ -1,0 +1,8 @@
+package main
+
+// task 00137 R06
+const BronzeR f32 = 0.56
+// task 00137 R06
+const BronzeG f32 = 0.38
+// task 00137 R06
+const BronzeB f32 = 0.2

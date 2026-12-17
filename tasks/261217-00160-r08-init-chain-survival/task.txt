@@ -14,20 +14,20 @@ Main calls the init verb directly; the caller no longer chains it. Delete this f
 
 Violations
 
-- main.cx:123 worldReset: calls busReset
-- main.cx:123 worldReset: calls cityBuild
-- main.cx:123 worldReset: calls cluesReset
-- main.cx:123 worldReset: calls coastReset
-- main.cx:123 worldReset: calls craftReset
-- main.cx:123 worldReset: calls farmReset
-- main.cx:123 worldReset: calls generatorReset
-- main.cx:123 worldReset: calls gliderReset
-- main.cx:123 worldReset: calls invasionReset
-- main.cx:123 worldReset: calls playerReset
-- main.cx:123 worldReset: calls protestReset
-- main.cx:123 worldReset: calls radioReset
-- main.cx:123 worldReset: calls rallyReset
-- main.cx:123 worldReset: calls soldiersReset
-- main.cx:123 worldReset: calls survivorsReset
-- main.cx:123 worldReset: calls worldMeshBuild
-- main.cx:253 sceneSetup: calls hallSceneSetup
+- 13-31-survival.WorldReset.cx:3 worldReset: calls busReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls cityBuild
+- 13-31-survival.WorldReset.cx:3 worldReset: calls cluesReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls coastReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls craftReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls farmReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls generatorReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls gliderReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls invasionReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls playerReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls protestReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls radioReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls rallyReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls soldiersReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls survivorsReset
+- 13-31-survival.WorldReset.cx:3 worldReset: calls worldMeshBuild
+- 13-41-survival.SceneSetup.cx:4 sceneSetup: calls hallSceneSetup

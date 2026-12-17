@@ -14,23 +14,23 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 Violations
 
-- protest.cx:195 marcherFarDraw: local struct instance outside a pool
-- protest.cx:266 marcherDraw: local struct instance outside a pool
-- protest.cx:38 protestGroups: global outside the state pools
-- protest.cx:39 marchers: global outside the state pools
-- protest.cx:40 protestScattered: global outside the state pools
-- survivor.cx:1020 survivorFarDraw: local struct instance outside a pool
-- survivor.cx:81 survivors: global outside the state pools
-- survivor.cx:82 survivorCount: global outside the state pools
-- survivor.cx:851 panickyDraw: local struct instance outside a pool
-- survivor.cx:938 girlBossDraw: local struct instance outside a pool
-- zombie.cx:49 zombies: global outside the state pools
-- zombie.cx:52 preyX: global outside the state pools
-- zombie.cx:53 preyY: global outside the state pools
-- zombie.cx:54 preyZ: global outside the state pools
-- zombie.cx:55 preyIndex: global outside the state pools
-- zombie.cx:56 preyCount: global outside the state pools
-- zombie.cx:57 zombieCount: global outside the state pools
-- zombie.cx:58 groanWait: global outside the state pools
-- zombie.cx:621 zombieFarDraw: local struct instance outside a pool
-- zombie.cx:689 zombieDraw: local struct instance outside a pool
+- 09-21-survival.npc.protest.ProtestGroups.cx:3 protestGroups: global outside the state pools
+- 09-22-survival.npc.protest.Marchers.cx:3 marchers: global outside the state pools
+- 09-23-survival.npc.protest.ProtestScattered.cx:3 protestScattered: global outside the state pools
+- 09-24-survival.npc.survivor.Survivors.cx:3 survivors: global outside the state pools
+- 09-25-survival.npc.survivor.SurvivorCount.cx:3 survivorCount: global outside the state pools
+- 09-26-survival.npc.zombie.Zombies.cx:3 zombies: global outside the state pools
+- 09-27-survival.npc.zombie.PreyX.cx:4 preyX: global outside the state pools
+- 09-28-survival.npc.zombie.PreyY.cx:3 preyY: global outside the state pools
+- 09-29-survival.npc.zombie.PreyZ.cx:3 preyZ: global outside the state pools
+- 09-30-survival.npc.zombie.PreyIndex.cx:3 preyIndex: global outside the state pools
+- 09-31-survival.npc.zombie.PreyCount.cx:3 preyCount: global outside the state pools
+- 09-32-survival.npc.zombie.ZombieCount.cx:3 zombieCount: global outside the state pools
+- 09-33-survival.npc.zombie.GroanWait.cx:3 groanWait: global outside the state pools
+- 09-36-survival.npc.protest.MarcherDraw.cx:5 marcherDraw: local struct instance outside a pool
+- 09-37-survival.npc.protest.MarcherFarDraw.cx:3 marcherFarDraw: local struct instance outside a pool
+- 09-53-survival.npc.survivor.SurvivorFarDraw.cx:5 survivorFarDraw: local struct instance outside a pool
+- 09-55-survival.npc.survivor.GirlBossDraw.cx:7 girlBossDraw: local struct instance outside a pool
+- 09-56-survival.npc.survivor.PanickyDraw.cx:6 panickyDraw: local struct instance outside a pool
+- 09-71-survival.npc.zombie.ZombieDraw.cx:3 zombieDraw: local struct instance outside a pool
+- 09-72-survival.npc.zombie.ZombieFarDraw.cx:6 zombieFarDraw: local struct instance outside a pool

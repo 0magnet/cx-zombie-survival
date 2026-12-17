@@ -1,0 +1,7 @@
+package main
+
+// task 00085 R01 Fon, 00133 R05
+func playerHeal(amount f32) {
+	global player
+	player.hp = clampF(player.hp + amount, 0.0, 100.0)
+}

@@ -1,0 +1,36 @@
+package main
+
+// task 00081 R01 Fon, 00129 R05
+func trooperDamage(k i32, damage f32, pushX f32, pushZ f32) {
+	global troopers, invasion, player
+	var s i32 = troopers[k].state
+	if s != TrooperWalk && s != TrooperAim {
+		return
+	}
+	troopers[k].hp = troopers[k].hp - damage
+	printf("@sfx hit\n")
+	bloodBurst(troopers[k].x, troopers[k].y + 1.3, troopers[k].z, 5, 1.4)
+	troopers[k].see = true
+	troopers[k].lookWait = 1.0
+	if troopers[k].hp > 0.0 && troopers[k].leader {
+		return
+	}
+	if troopers[k].hp > 0.0 {
+		troopers[k].x = troopers[k].x + pushX * 0.1
+		troopers[k].z = troopers[k].z + pushZ * 0.1
+		return
+	}
+	troopers[k].state = TrooperDying
+	troopers[k].lootFood = random01() < TrooperFoodDropChance
+	troopers[k].lootRifle = troopers[k].leader || random01() < TrooperRifleDropChance
+	troopers[k].t = 0.0
+	invasion.kills++
+	player.kills++
+	printf("@ev invader down %d\n", k)
+	if troopers[k].leader {
+		invasion.leaderAlive = false
+		invasion.defeated = true
+		printf("@say Lenin is down. No more squads, no more mole tanks, no more airships: the invasion is broken.\n")
+		printf("@ev lenin down %d\n", k)
+	}
+}

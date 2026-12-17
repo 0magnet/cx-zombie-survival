@@ -1,0 +1,8 @@
+package main
+
+// task 00137 R06
+const MarbleR f32 = 0.72
+// task 00137 R06
+const MarbleG f32 = 0.68
+// task 00137 R06
+const MarbleB f32 = 0.62

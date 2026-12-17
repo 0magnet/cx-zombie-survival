@@ -1,0 +1,4 @@
+package main
+
+// task 00148 R06
+const LegLength f32 = 0.95

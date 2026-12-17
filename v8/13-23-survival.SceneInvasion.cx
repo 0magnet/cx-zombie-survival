@@ -1,0 +1,6 @@
+package main
+
+// task 00142 R06
+const SceneInvasionCity i32 = 68
+// task 00142 R06
+const SceneInvasionView i32 = 75

@@ -1,0 +1,20 @@
+package main
+
+// lightAdd adds a light. A negative power makes it flicker.
+// task 00088 R01 Fon, 00136 R05
+func lightAdd(x f32, y f32, z f32, radius f32, r f32, g f32, b f32, power f32) {
+	global lightX, lightY, lightZ, lightRadius, lightR, lightG, lightB, lightPower, lightCount
+	if lightCount >= LightMax {
+		return
+	}
+	var k i32 = lightCount
+	lightX[k] = x
+	lightY[k] = y
+	lightZ[k] = z
+	lightRadius[k] = radius
+	lightR[k] = r
+	lightG[k] = g
+	lightB[k] = b
+	lightPower[k] = power
+	lightCount++
+}

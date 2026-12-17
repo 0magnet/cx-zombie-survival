@@ -14,4 +14,4 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 
 Violations
 
-- math.cx:8 randomState: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 01-03-survival.math.RandomState.cx:5 randomState: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

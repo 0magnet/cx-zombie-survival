@@ -14,6 +14,6 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 Violations
 
-- craft.cx:46 pickups: written by systems item player
-- craft.cx:48 inventory: written by systems site item invasion survival player
-- craft.cx:49 recipeChoice: written by systems item player
+- 06-08-survival.item.craft.Pickups.cx:3 pickups: written by systems player item
+- 06-10-survival.item.craft.Inventory.cx:3 inventory: written by systems player item invasion site survival
+- 06-11-survival.item.craft.RecipeChoice.cx:3 recipeChoice: written by systems player item

@@ -1,0 +1,49 @@
+package main
+
+// task 00082 R01 Fon, 00130 R05
+func hudSend(dt f32) {
+	global game, player, glider, survivors, inventory, cluesFound, bus, generator, farm, invasion, farmTankHp, boat, story, moles, zeppelins
+	game.hudWait = game.hudWait - dt
+	if game.hudWait > 0.0 {
+		return
+	}
+	game.hudWait = 0.1
+	gliding := 0
+	if player.state == StateGlide {
+		gliding = 1
+	}
+	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d yaw %d pitch %d rifle %d\n", f32.i32(player.hp + 0.5), player.weapon, player.ammo, gliding, f32.i32(glider.fuel + 0.5), player.kills, player.state, roundI(player.x), roundI(player.y), roundI(player.z), f32.i32(game.time), game.frame, game.region, f32.i32(player.yaw * 1000.0), f32.i32(player.pitch * 1000.0), player.rifleAmmo)
+	var d0 f32 = lengthXZ(survivors[0].x - player.x, survivors[0].z - player.z)
+	var d1 f32 = lengthXZ(survivors[1].x - player.x, survivors[1].z - player.z)
+	var d2 f32 = lengthXZ(survivors[2].x - player.x, survivors[2].z - player.z)
+	printf("@hud f0 %d h0 %d p0 %d o0 %d d0 %d f1 %d h1 %d p1 %d o1 %d d1 %d f2 %d h2 %d p2 %d o2 %d d2 %d\n", boolNumber(survivors[0].found), f32.i32(survivors[0].hp + 0.5), survivors[0].panTier, survivors[0].order, f32.i32(d0), boolNumber(survivors[1].found), f32.i32(survivors[1].hp + 0.5), survivors[1].panTier, survivors[1].order, f32.i32(d1), boolNumber(survivors[2].found), f32.i32(survivors[2].hp + 0.5), survivors[2].panTier, survivors[2].order, f32.i32(d2))
+	printf("@hud i0 %d i1 %d i2 %d i3 %d i4 %d i5 %d i6 %d i7 %d i8 %d i9 %d\n", inventory[0], inventory[1], inventory[2], inventory[3], inventory[4], inventory[5], inventory[6], inventory[7], inventory[8], inventory[9])
+	printf("@hud i10 %d i11 %d i12 %d i13 %d i14 %d clues %d light %d bus %d plates %d under %d gen %d\n", inventory[10], inventory[11], inventory[12], inventory[13], inventory[14], cluesFound, boolNumber(player.flashlight && inventory[ItemFlashlight] > 0), boolNumber(bus.mounted), boolNumber(bus.plates), boolNumber(player.under), f32.i32(f32.max(0.0, generator.hp)))
+	var inFarm i32 = boolNumber(player.under && farmInside(player.x, player.z))
+	var tanksLeft i32 = 0
+	var tank i32
+	for tank = 0; tank < FarmTankCount; tank++ {
+		if farmTankHp[tank] > 0.0 {
+			tanksLeft++
+		}
+	}
+	var n i32 = 0
+	var k i32
+	for k = 0; k < MoleMax; k++ {
+		if moles[k].state == MoleDig || moles[k].state == MoleRise || moles[k].state == MoleDrive {
+			n++
+		}
+	}
+	var molesActive i32 = n
+	var zeppelinsActiveN i32 = 0
+	var zeppelinsActiveK i32
+	for zeppelinsActiveK = 0; zeppelinsActiveK < ZeppelinMax; zeppelinsActiveK++ {
+		if zeppelins[zeppelinsActiveK].state == ZeppelinFly || zeppelins[zeppelinsActiveK].state == ZeppelinFall {
+			zeppelinsActiveN++
+		}
+	}
+	var zeppelinsActive i32 = zeppelinsActiveN
+	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, tanksLeft, boolNumber(farm.destroyed), boolNumber(invasion.on), troopersActive(), molesActive, zeppelinsActive, invasion.kills, invasion.blasts, roundI(bus.hp))
+	// sends the boat, the dock it is at and the goal.
+	printf("@hud boat %d dock %d bs %d goal %d base %d\n", boolNumber(boat.mounted), boatNearDock(), f32.i32(boat.speed), story.goal, boolNumber(story.inBase))
+}

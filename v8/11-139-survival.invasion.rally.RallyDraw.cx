@@ -1,0 +1,32 @@
+package main
+
+// task 00081 R01 Fon, 00129 R05
+func rallyDraw(cameraX f32, cameraZ f32, time f32) {
+	global invasion, rallyRankGone
+	if !invasion.on {
+		return
+	}
+	modelDraw(ModelStreetDressing, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	var flame i32 = f32.i32(time * 9.0) % RallyFlameFrames
+	modelDraw(ModelRallyFlames + flame, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	if lengthXZ(cameraX - RallyX, cameraZ - RallyZ) > 130.0 {
+		return
+	}
+	modelDraw(ModelRallyGround, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	// the chant: fists up on every other beat of the drums
+	var beat i32 = f32.i32(time * 152.0 / 60.0 * 0.5) % 2
+	if lengthXZ(cameraX - RallyX, cameraZ - RallyZ) < 70.0 {
+		rallyCrowdDraw(beat, flame % 2)
+	}
+	var k i32
+	for k = 0; k < RallyRanks; k++ {
+		var a f32 = time * 1.1 / RallyPathRadius + i32.f32(k) * 0.34
+		var x f32 = RallyX + f32.sin(a) * RallyPathRadius
+		var z f32 = RallyZ + f32.cos(a) * RallyPathRadius
+		var step f32 = fractOf(time * 1.1 / 1.4 + i32.f32(k) * 0.37)
+		var id i32 = ModelRallyRank + f32.i32(step * i32.f32(RallyRankFrames)) % RallyRankFrames
+		if !rallyRankGone[k] {
+			modelDraw(id, x, 0.0, z, a + Pi * 0.5, 0.0, 0.0, 0.0)
+		}
+	}
+}

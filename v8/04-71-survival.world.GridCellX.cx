@@ -1,0 +1,13 @@
+package main
+
+// task 00084 R01 Fof, 00132 R05
+func gridCellX(v f32) i32 {
+	c := f32.i32((v - MapMinX + 2.0) / GridSize)
+	if c < 0 {
+		return 0
+	}
+	if c >= GridCellsX {
+		return GridCellsX - 1
+	}
+	return c
+}

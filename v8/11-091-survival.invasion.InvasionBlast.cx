@@ -1,0 +1,87 @@
+package main
+
+// invasionBlast is an explosion: fire, smoke and a flash of light, a
+// shake, and damage that falls off to nothing at radius, to everyone.
+// task 00081 R01 Fon, 00129 R05
+func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
+	global invasion, player, zombies, zombieCount, troopers, moles, lightX, lightY, lightZ, lightPower, lightPickWait, bus
+	invasion.blasts++
+	var j i32
+	for j = 0; j < 6; j++ {
+		particleAdd(x + randomBetween(-0.5, 0.5), y + 0.4, z + randomBetween(-0.5, 0.5), randomBetween(-5.0, 5.0), randomBetween(3.0, 9.0), randomBetween(-5.0, 5.0), randomBetween(0.4, 0.9), randomBetween(0.25, 0.6), 1.0, randomBetween(0.35, 0.75), 0.1, MaterialGlow)
+	}
+	for j = 0; j < 3; j++ {
+		particleAdd(x + randomBetween(-1.0, 1.0), y + 0.6, z + randomBetween(-1.0, 1.0), randomBetween(-1.5, 1.5), randomBetween(5.0, 9.0), randomBetween(-1.5, 1.5), 1.3, randomBetween(0.6, 1.1), 0.1, 0.09, 0.09, MaterialPlain)
+	}
+	lightX[invasion.blastLight] = x
+	lightY[invasion.blastLight] = y + 2.5
+	lightZ[invasion.blastLight] = z
+	// orange and short, and weaker the nearer the player is, so a near
+	// blast lights the street without flooding the view (task 00044)
+	var pdNear f32 = lengthXZ(player.x - x, player.z - z)
+	invasion.blastPower = 1.1 * clampF(pdNear / 14.0, 0.3, 1.0)
+	lightPower[invasion.blastLight] = invasion.blastPower
+	printf("@ev blast light %d\n", f32.i32(invasion.blastPower * 100.0 + 0.5))
+	invasion.blastGlow = BlastGlowTime
+	lightPickWait = 0
+	var pd f32 = lengthXZ(player.x - x, player.z - z)
+	printf("@ev blast %d %d %d\n", f32.i32(x), f32.i32(z), f32.i32(pd))
+	if pd < 90.0 {
+		printf("@sfx blast\n")
+	}
+	if pd < 40.0 && !player.under {
+		player.shake = f32.max(player.shake, 2.0 * (1.0 - pd / 40.0))
+	}
+	if pd < radius && f32.abs(player.y - y) < radius && !player.under {
+		var hurt f32 = damage * (1.0 - pd / radius)
+		if player.state == StateBus {
+			if !bus.wrecked {
+				var taken f32 = hurt
+				if bus.plates {
+					taken = hurt * 0.5
+				}
+				bus.hp = bus.hp - taken
+				printf("@sfx clang\n")
+				printf("@ev bus hurt %d\n", roundI(f32.max(0.0, bus.hp)))
+				if !(bus.hp > 0.0) {
+					bus.hp = 0.0
+					bus.wrecked = true
+					printf("@ev bus wrecked\n")
+					printf("@say The bus is done for. Out, now!\n")
+					busLeave()
+					playerHurt(8.0)
+				}
+			}
+		} else {
+			playerHurt(hurt)
+		}
+	}
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if zombieHittable(k) && zombies[k].y > -1.0 {
+			var dx f32 = zombies[k].x - x
+			var dz f32 = zombies[k].z - z
+			if f32.abs(dx) < radius && f32.abs(dz) < radius {
+				var d f32 = lengthXZ(dx, dz)
+				if d < radius {
+					var push f32 = 6.0 / (d + 0.5)
+					zombieDamage(k, damage * 2.0 * (1.0 - d / radius), dx * push, dz * push, true)
+				}
+			}
+		}
+	}
+	for k = 0; k < TrooperMax; k++ {
+		var dx f32 = troopers[k].x - x
+		var dz f32 = troopers[k].z - z
+		var d f32 = lengthXZ(dx, dz)
+		if d < radius {
+			trooperDamage(k, damage * 2.0 * (1.0 - d / radius), dx, dz)
+		}
+	}
+	for k = 0; k < MoleMax; k++ {
+		var d f32 = lengthXZ(moles[k].x - x, moles[k].z - z)
+		if d < radius + 1.5 && d > 0.5 {
+			moleDamage(k, damage * 2.0 * (1.0 - d / (radius + 1.5)))
+		}
+	}
+}

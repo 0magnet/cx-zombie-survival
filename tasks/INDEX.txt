@@ -8,9 +8,6 @@ Count per rule
 
 rule    folders  violations
 R01          12         300
-R02          12         684
-R03          12          26
-R04          12          26
 R05          12         300
 R06          12         715
 R07          10          42
@@ -22,7 +19,6 @@ R12           1           2
 R13          12         148
 R15           5           9
 R16           4           9
-R18          12          30
 
 Folders
 
@@ -38,42 +34,6 @@ Folders
 - 261217-00086-r01-suffix-npc: R01, 41
 - 261217-00087-r01-suffix-radio: R01, 2
 - 261217-00088-r01-suffix-render: R01, 30
-- 261217-00089-r02-one-per-file-site: R02, 163
-- 261217-00090-r02-one-per-file-vehicle: R02, 18
-- 261217-00091-r02-one-per-file-combat: R02, 21
-- 261217-00092-r02-one-per-file-item: R02, 19
-- 261217-00093-r02-one-per-file-invasion: R02, 137
-- 261217-00094-r02-one-per-file-survival: R02, 47
-- 261217-00095-r02-one-per-file-math: R02, 13
-- 261217-00096-r02-one-per-file-world: R02, 80
-- 261217-00097-r02-one-per-file-player: R02, 40
-- 261217-00098-r02-one-per-file-npc: R02, 71
-- 261217-00099-r02-one-per-file-radio: R02, 5
-- 261217-00100-r02-one-per-file-render: R02, 70
-- 261217-00101-r03-file-name-site: R03, 6
-- 261217-00102-r03-file-name-vehicle: R03, 2
-- 261217-00103-r03-file-name-combat: R03, 1
-- 261217-00104-r03-file-name-item: R03, 1
-- 261217-00105-r03-file-name-invasion: R03, 2
-- 261217-00106-r03-file-name-survival: R03, 1
-- 261217-00107-r03-file-name-math: R03, 1
-- 261217-00108-r03-file-name-world: R03, 4
-- 261217-00109-r03-file-name-player: R03, 1
-- 261217-00110-r03-file-name-npc: R03, 3
-- 261217-00111-r03-file-name-radio: R03, 1
-- 261217-00112-r03-file-name-render: R03, 3
-- 261217-00113-r04-noun-verb-site: R04, 6
-- 261217-00114-r04-noun-verb-vehicle: R04, 2
-- 261217-00115-r04-noun-verb-combat: R04, 1
-- 261217-00116-r04-noun-verb-item: R04, 1
-- 261217-00117-r04-noun-verb-invasion: R04, 2
-- 261217-00118-r04-noun-verb-survival: R04, 1
-- 261217-00119-r04-noun-verb-math: R04, 1
-- 261217-00120-r04-noun-verb-world: R04, 4
-- 261217-00121-r04-noun-verb-player: R04, 1
-- 261217-00122-r04-noun-verb-npc: R04, 3
-- 261217-00123-r04-noun-verb-radio: R04, 1
-- 261217-00124-r04-noun-verb-render: R04, 3
 - 261217-00125-r05-verb-prefix-site: R05, 59
 - 261217-00126-r05-verb-prefix-vehicle: R05, 11
 - 261217-00127-r05-verb-prefix-combat: R05, 12
@@ -154,18 +114,6 @@ Folders
 - 261217-00216-r16-hot-strings-site: R16, 4
 - 261217-00217-r16-hot-strings-invasion: R16, 1
 - 261217-00218-r16-hot-strings-npc: R16, 3
-- 261217-00235-r18-numbered-no-cycles-site: R18, 6
-- 261217-00236-r18-numbered-no-cycles-vehicle: R18, 3
-- 261217-00237-r18-numbered-no-cycles-combat: R18, 1
-- 261217-00238-r18-numbered-no-cycles-item: R18, 1
-- 261217-00239-r18-numbered-no-cycles-invasion: R18, 4
-- 261217-00240-r18-numbered-no-cycles-survival: R18, 1
-- 261217-00241-r18-numbered-no-cycles-math: R18, 1
-- 261217-00242-r18-numbered-no-cycles-world: R18, 4
-- 261217-00243-r18-numbered-no-cycles-player: R18, 2
-- 261217-00244-r18-numbered-no-cycles-npc: R18, 3
-- 261217-00245-r18-numbered-no-cycles-radio: R18, 1
-- 261217-00246-r18-numbered-no-cycles-render: R18, 3
 - 261217-00267-r09-update-chain-render: R09, 1
 - 261217-00268-r16-hot-strings-player: R16, 1
 

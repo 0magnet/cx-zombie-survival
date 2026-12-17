@@ -1,0 +1,10 @@
+package main
+
+// ===================================================================
+
+// task 00148 R06
+const SignCount i32 = 10
+// task 00148 R06
+const SignColumns i32 = 12
+// task 00148 R06
+const SignTotal i32 = 24

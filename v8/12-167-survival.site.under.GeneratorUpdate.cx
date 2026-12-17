@@ -1,0 +1,43 @@
+package main
+
+// generatorUpdate pumps and, while it runs and the player is near, makes
+// a zombie at its hatch every few seconds, up to three at a time.
+// task 00077 R01 Fon, 00125 R05
+func generatorUpdate(dt f32) {
+	global generator, player, zombies, zombieCount
+	generator.hitFlash = f32.max(0.0, generator.hitFlash - dt)
+	if generator.broken {
+		return
+	}
+	generator.pump = generator.pump + dt
+	if !player.under || lengthXZ(player.x - GeneratorX, player.z - GeneratorZ) > 34.0 {
+		return
+	}
+	generator.spawnWait = generator.spawnWait - dt
+	if generator.spawnWait > 0.0 {
+		return
+	}
+	generator.spawnWait = 9.0
+	var alive i32 = 0
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if zombies[k].fromBelow && zombieHittable(k) && zombies[k].y < -1.0 {
+			alive++
+		}
+	}
+	if alive >= GeneratorSpawnMax {
+		return
+	}
+	var i i32 = zombieSlot(GeneratorX, GeneratorZ)
+	if i < 0 {
+		return
+	}
+	zombies[i].x = GeneratorX
+	zombies[i].y = UnderFloor
+	zombies[i].z = GeneratorZ - 2.2
+	zombies[i].yaw = Pi
+	zombies[i].state = ZombieChase
+	zombies[i].fromBelow = true
+	printf("@sfx groan\n")
+	printf("@ev generator spawn %d\n", i)
+}

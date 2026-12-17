@@ -1,0 +1,16 @@
+package main
+
+// task 00142 R06
+const SceneFinisherHead i32 = 3
+// task 00142 R06
+const SceneFinisherHeart i32 = 4
+// task 00142 R06
+const SceneFinisherArm i32 = 5
+// task 00142 R06
+const SceneFinisherStomp i32 = 19
+// task 00142 R06
+const SceneFinisherJaw i32 = 20
+// task 00142 R06
+const SceneFinisherDeath i32 = 31
+// task 00142 R06
+const SceneFinisherWall i32 = 52

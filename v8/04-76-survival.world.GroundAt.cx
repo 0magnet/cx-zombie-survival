@@ -1,0 +1,25 @@
+package main
+
+// groundAt is the height of the highest top under x z that is not above
+// feet plus step, the floor a body standing at feet comes down on.
+// task 00084 R01 Fof, 00132 R05
+func groundAt(x f32, z f32, radius f32, feet f32, step f32) f32 {
+	global solids, gridStart, gridItems
+	ground := 0.0
+	// below the street the floors are solids of their own
+	if feet < -1.0 {
+		ground = UnderVoid
+	}
+	cell := gridCellX(x) * GridCellsZ + gridCellZ(z)
+	last := gridStart[cell + 1]
+	var k i32
+	for k = gridStart[cell]; k < last; k++ {
+		i := gridItems[k]
+		if x + radius > solids[i].x0 && x - radius < solids[i].x1 && z + radius > solids[i].z0 && z - radius < solids[i].z1 {
+			if solids[i].y1 <= feet + step && solids[i].y1 > ground {
+				ground = solids[i].y1
+			}
+		}
+	}
+	return ground
+}

@@ -14,19 +14,19 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 Violations
 
-- player.cx:135 mouseButtonEvent: verb lacks system prefix Player
-- player.cx:147 inputRead: verb lacks system prefix Player
-- player.cx:173 keyDown: verb lacks system prefix Player
-- player.cx:1751 weaponSelect: verb lacks system prefix Player
-- player.cx:178 keyPressed: verb lacks system prefix Player
-- player.cx:183 keyAxis: verb lacks system prefix Player
-- player.cx:194 playerReset: verb lacks system prefix Player
-- player.cx:222 forwardX: verb lacks system prefix Player
-- player.cx:227 forwardZ: verb lacks system prefix Player
-- player.cx:232 playerHurt: verb lacks system prefix Player
-- player.cx:260 playerHeal: verb lacks system prefix Player
-- player.cx:265 playerUpdate: verb lacks system prefix Player
-- player.cx:834 bodyStep: verb lacks system prefix Player
-- player.cx:893 promptShow: verb lacks system prefix Player
-- player.cx:984 nearPoint: verb lacks system prefix Player
-- player.cx:990 interact: verb lacks system prefix Player
+- 05-26-survival.player.MouseButtonEvent.cx:5 mouseButtonEvent: verb lacks system prefix Player
+- 05-27-survival.player.InputRead.cx:5 inputRead: verb lacks system prefix Player
+- 05-28-survival.player.KeyDown.cx:3 keyDown: verb lacks system prefix Player
+- 05-29-survival.player.KeyPressed.cx:3 keyPressed: verb lacks system prefix Player
+- 05-30-survival.player.KeyAxis.cx:3 keyAxis: verb lacks system prefix Player
+- 05-31-survival.player.PlayerReset.cx:3 playerReset: verb lacks system prefix Player
+- 05-32-survival.player.ForwardX.cx:3 forwardX: verb lacks system prefix Player
+- 05-33-survival.player.ForwardZ.cx:3 forwardZ: verb lacks system prefix Player
+- 05-34-survival.player.PlayerHurt.cx:3 playerHurt: verb lacks system prefix Player
+- 05-35-survival.player.PlayerHeal.cx:3 playerHeal: verb lacks system prefix Player
+- 05-36-survival.player.BodyStep.cx:5 bodyStep: verb lacks system prefix Player
+- 05-37-survival.player.PlayerUpdate.cx:3 playerUpdate: verb lacks system prefix Player
+- 05-38-survival.player.PromptShow.cx:3 promptShow: verb lacks system prefix Player
+- 05-39-survival.player.NearPoint.cx:3 nearPoint: verb lacks system prefix Player
+- 05-40-survival.player.Interact.cx:4 interact: verb lacks system prefix Player
+- 05-41-survival.player.WeaponSelect.cx:3 weaponSelect: verb lacks system prefix Player

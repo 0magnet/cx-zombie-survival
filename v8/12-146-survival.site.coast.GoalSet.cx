@@ -1,0 +1,13 @@
+package main
+
+// task 00077 R01 Fon, 00125 R05, 00216 R16
+func goalSet(k i32) {
+	global story, goalLines
+	if story.goal == k {
+		return
+	}
+	story.goal = k
+	var line str = goalLines[k]
+	printf("@goal %s\n", line)
+	printf("@ev goal %d\n", k)
+}

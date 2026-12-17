@@ -1,0 +1,20 @@
+package main
+
+// companionTargetSpot is where target t of a companion stands.
+// task 00086 R01 Fof, 00134 R05
+func companionTargetSpot(t i32) (f32, f32, f32) {
+	global troopers, zombies
+	var x f32 = 0.0
+	var y f32 = 0.0
+	var z f32 = 0.0
+	if t >= 100 {
+		x = troopers[t - 100].x
+		y = troopers[t - 100].y
+		z = troopers[t - 100].z
+	} else if t >= 0 {
+		x = zombies[t].x
+		y = zombies[t].y
+		z = zombies[t].z
+	}
+	return x, y, z
+}

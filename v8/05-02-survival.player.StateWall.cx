@@ -1,0 +1,4 @@
+package main
+
+// task 00145 R06
+const StateWallRun i32 = 3

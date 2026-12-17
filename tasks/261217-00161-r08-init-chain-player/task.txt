@@ -14,4 +14,4 @@ Main calls the init verb directly; the caller no longer chains it. Delete this f
 
 Violations
 
-- player.cx:265 playerUpdate: calls playerReset
+- 05-37-survival.player.PlayerUpdate.cx:3 playerUpdate: calls playerReset

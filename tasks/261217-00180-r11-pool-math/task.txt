@@ -14,4 +14,4 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 Violations
 
-- math.cx:8 randomState: global outside the state pools
+- 01-03-survival.math.RandomState.cx:5 randomState: global outside the state pools

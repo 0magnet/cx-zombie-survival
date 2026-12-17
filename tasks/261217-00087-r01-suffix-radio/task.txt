@@ -14,5 +14,5 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 Violations
 
-- radio.cx:21 radioReset: no suffix, wants Fon
-- radio.cx:26 radioUpdate: no suffix, wants Fon
+- 07-05-survival.radio.RadioReset.cx:3 radioReset: no suffix, wants Fon
+- 07-06-survival.radio.RadioUpdate.cx:3 radioUpdate: no suffix, wants Fon

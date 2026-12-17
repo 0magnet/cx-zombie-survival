@@ -1,0 +1,8 @@
+package main
+
+// task 00083 R01 Fon, 00131 R05, 00212 R15
+func random01() f32 {
+	global randomState
+	randomState = (randomState * 1103515245 + 12345) & 2147483647
+	return i32.f32(randomState % 100000) / 100000.0
+}

@@ -14,9 +14,9 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 Violations
 
-- invasion.cx:159 invasion: written by systems site combat invasion survival
-- invasion.cx:160 troopers: written by systems site invasion survival
-- invasion.cx:161 moles: written by systems invasion survival
-- invasion.cx:162 zeppelins: written by systems combat invasion survival
-- rally.cx:933 rallyTorchGone: written by systems combat invasion
-- rally.cx:934 rallyRankGone: written by systems combat invasion
+- 11-058-survival.invasion.InvasionInstance.cx:3 invasion: written by systems combat invasion site survival
+- 11-059-survival.invasion.Troopers.cx:3 troopers: written by systems invasion site survival
+- 11-060-survival.invasion.Moles.cx:3 moles: written by systems invasion survival
+- 11-061-survival.invasion.Zeppelins.cx:3 zeppelins: written by systems combat invasion survival
+- 11-085-survival.invasion.rally.RallyTorchGone.cx:3 rallyTorchGone: written by systems combat invasion
+- 11-086-survival.invasion.rally.RallyRankGone.cx:3 rallyRankGone: written by systems combat invasion

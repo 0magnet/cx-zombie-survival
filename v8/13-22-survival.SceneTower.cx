@@ -1,0 +1,4 @@
+package main
+
+// task 00142 R06
+const SceneTowerView i32 = 65

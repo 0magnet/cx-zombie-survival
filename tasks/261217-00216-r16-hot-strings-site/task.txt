@@ -14,7 +14,7 @@ Pass a table index instead of a str; format text only in SurvivalSayFon. Delete 
 
 Violations
 
-- base.cx:214 soldiersUpdate: str value formatted on the frame path
-- coast.cx:441 coastUpdate: str value formatted on the frame path
-- coast.cx:509 storySay: str value formatted on the frame path
-- coast.cx:515 goalSet: str value formatted on the frame path
+- 12-116-survival.site.base.SoldiersUpdate.cx:3 soldiersUpdate: str value formatted on the frame path
+- 12-145-survival.site.coast.StorySay.cx:3 storySay: str value formatted on the frame path
+- 12-146-survival.site.coast.GoalSet.cx:3 goalSet: str value formatted on the frame path
+- 12-147-survival.site.coast.CoastUpdate.cx:5 coastUpdate: str value formatted on the frame path

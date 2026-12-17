@@ -1,0 +1,4 @@
+package main
+
+// task 00137 R06
+const ScenePlayThrough i32 = 87

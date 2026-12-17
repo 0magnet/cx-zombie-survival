@@ -14,11 +14,11 @@ Main calls the init verb directly; the caller no longer chains it. Delete this f
 
 Violations
 
-- world.cx:121 cityBuild: calls baseBuild
-- world.cx:121 cityBuild: calls cluesBuild
-- world.cx:121 cityBuild: calls coastBuild
-- world.cx:121 cityBuild: calls gridBuild
-- world.cx:121 cityBuild: calls nightBuild
-- world.cx:121 cityBuild: calls outskirtsBuild
-- world.cx:121 cityBuild: calls underBuild
-- world.cx:121 cityBuild: calls verticalBuild
+- 04-74-survival.world.CityBuild.cx:3 cityBuild: calls baseBuild
+- 04-74-survival.world.CityBuild.cx:3 cityBuild: calls cluesBuild
+- 04-74-survival.world.CityBuild.cx:3 cityBuild: calls coastBuild
+- 04-74-survival.world.CityBuild.cx:3 cityBuild: calls gridBuild
+- 04-74-survival.world.CityBuild.cx:3 cityBuild: calls nightBuild
+- 04-74-survival.world.CityBuild.cx:3 cityBuild: calls outskirtsBuild
+- 04-74-survival.world.CityBuild.cx:3 cityBuild: calls underBuild
+- 04-74-survival.world.CityBuild.cx:3 cityBuild: calls verticalBuild

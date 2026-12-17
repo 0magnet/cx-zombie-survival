@@ -1,0 +1,7 @@
+package main
+
+// task 00085 R01 Fof, 00133 R05
+func keyPressed(k i32) bool {
+	global input
+	return input.keysNow[k] && !input.keysBefore[k]
+}

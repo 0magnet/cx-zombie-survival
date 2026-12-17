@@ -1,0 +1,6 @@
+package main
+
+// task 00083 R01 Fon, 00131 R05
+func randomBetween(low f32, high f32) f32 {
+	return low + (high - low) * random01()
+}

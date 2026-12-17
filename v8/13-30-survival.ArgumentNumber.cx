@@ -1,0 +1,18 @@
+package main
+
+import "sys/os"
+
+// task 00082 R01 Fof, 00130 R05
+func argumentNumber(index i32, fallback i32) i32 {
+	var buffer [16]ui8
+	length := os.ArgRead(index, buffer)
+	if length <= 0 {
+		return fallback
+	}
+	n := 0
+	var k i32
+	for k = 0; k < length; k++ {
+		n = n * 10 + ui8.i32(buffer[k]) - 48
+	}
+	return n
+}

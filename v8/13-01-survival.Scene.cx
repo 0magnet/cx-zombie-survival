@@ -1,0 +1,67 @@
+package main
+
+// CX Zombie Survival, v6. A working title until Synth names the game.
+//
+// The scene argument starts the game in a set place, which the browser
+// tests use to drive each feature and take screenshots. See sceneSetup.
+
+// task 00142 R06
+const SceneRoof i32 = 0
+// task 00142 R06
+const SceneGlider i32 = 2
+// task 00142 R06
+const SceneRadio i32 = 6
+// task 00142 R06
+const SceneSurvivor i32 = 7
+// task 00142 R06
+const SceneVault i32 = 10
+// task 00142 R06
+const SceneSlide i32 = 12
+// task 00142 R06
+const ScenePistol i32 = 13
+// task 00142 R06
+const SceneOrders i32 = 15
+// task 00142 R06
+const SceneCraft i32 = 16
+// task 00142 R06
+const ScenePans i32 = 17
+// task 00142 R06
+const SceneProtest i32 = 18
+// task 00142 R06
+const SceneOutskirts i32 = 21
+// task 00142 R06
+const SceneLedge i32 = 24
+// task 00142 R06
+const SceneLadder i32 = 25
+// task 00142 R06
+const SceneWalkway i32 = 26
+// task 00142 R06
+const SceneRooftops i32 = 30
+// task 00142 R06
+const SceneMelee i32 = 33
+// task 00142 R06
+const SceneFood i32 = 38
+// task 00142 R06
+const SceneFlashlight i32 = 39
+// task 00142 R06
+const SceneSeismograph i32 = 40
+// task 00142 R06
+const SceneManhole i32 = 41
+// task 00142 R06
+const SceneTremor i32 = 42
+// task 00142 R06
+const SceneBus i32 = 43
+// task 00142 R06
+const SceneMetro i32 = 47
+// task 00142 R06
+const SceneGenerator i32 = 49
+// task 00142 R06
+const SceneFarm i32 = 58
+// task 00142 R06
+const SceneInvasion i32 = 60
+// task 00142 R06
+const SceneMole i32 = 61
+// task 00142 R06
+const SceneZeppelin i32 = 62
+// task 00142 R06
+const SceneTroopers i32 = 63

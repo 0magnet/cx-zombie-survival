@@ -1,0 +1,7 @@
+package main
+
+// Vertices keep their color as four bytes, red, green, blue and the
+// material, and a model's corner as three, so a vertex is five appends
+// instead of ten and the bake at startup takes half the time (task 00073).
+// task 00148 R06, 00185 R11, 00198 R13
+var cubeCornerPacked [8]ui32 = [8]ui32{0, 255, 65280, 65535, 16711680, 16711935, 16776960, 16777215}

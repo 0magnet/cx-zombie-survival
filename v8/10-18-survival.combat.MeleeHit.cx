@@ -1,0 +1,199 @@
+package main
+
+// meleeHit hits up to count zombies in front of the player within reach.
+// task 00079 R01 Fon, 00127 R05
+func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
+	global player, zombies, zombieCount, generator, lightPower, farm, farmTankHp, farmTankX, farmTankZ, troopers, moles
+	fx := forwardX()
+	fz := forwardZ()
+	hits := 0
+	for hits < count {
+		best := -1
+		bestDistance := reach
+		var i i32
+		for i = 0; i < zombieCount; i++ {
+			if zombieHittable(i) && !zombies[i].hitThisSwing {
+				var dx f32 = zombies[i].x - player.x
+				var dz f32 = zombies[i].z - player.z
+				d := lengthXZ(dx, dz)
+				if d < bestDistance && f32.abs(zombies[i].y - player.y) < 1.6 && (dx * fx + dz * fz) > d * 0.5 {
+					// v4: no wall between them, or the swing stops at it
+					var reachClear bool = d < 0.05
+					if !reachClear {
+						var wallY f32 = f32.max(player.y, zombies[i].y) + 1.2
+						reachClear = rayHitDistance(player.x, wallY, player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
+					}
+					if reachClear {
+						best = i
+						bestDistance = d
+					}
+				}
+			}
+		}
+		// the generator is in reach when it still runs, the player is below the
+		// street and it is ahead
+		var generatorNear bool = false
+		if !generator.broken && player.under {
+			var generatorDX f32 = GeneratorX - player.x
+			var generatorDZ f32 = GeneratorZ - player.z
+			var generatorDistance f32 = lengthXZ(generatorDX, generatorDZ)
+			generatorNear = generatorDistance < reach + 1.5 && generatorDX * forwardX() + generatorDZ * forwardZ() > generatorDistance * 0.5
+		}
+		// v5: an invader, a mole tank or a feed tank of the farm takes the
+		// swing when no zombie is hit; an invader nearer than the zombie first
+		var invaderHit bool
+		if hits == 0 && !(best < 0 && generatorNear) {
+			var invaderLimit f32 = bestDistance
+			if best < 0 {
+				invaderLimit = reach
+			}
+			// hits the nearest invader or feed tank in reach that is
+			// nearer than limit, and reports whether it hit one.
+			var invasionMelee bool
+			var invasionMeleeFx f32 = forwardX()
+			var invasionMeleeFz f32 = forwardZ()
+			// is the nearest soldier in front of the player within
+			// reach, and how far, or -1.
+			var invasionMeleeBest i32 = -1
+			var bestD f32 = reach
+			var trooperInReachFx f32 = forwardX()
+			var trooperInReachFz f32 = forwardZ()
+			var k i32
+			for k = 0; k < TrooperMax; k++ {
+				var s i32 = troopers[k].state
+				if s == TrooperWalk || s == TrooperAim {
+					var dx f32 = troopers[k].x - player.x
+					var dz f32 = troopers[k].z - player.z
+					var d f32 = lengthXZ(dx, dz)
+					if d < bestD && f32.abs(troopers[k].y - player.y) < 1.6 && dx * trooperInReachFx + dz * trooperInReachFz > d * 0.5 {
+						invasionMeleeBest = k
+						bestD = d
+					}
+				}
+			}
+			tk := invasionMeleeBest
+			td := bestD
+			// moleNear is the mole tank that a point is inside of, or -1, for melee.
+			var moleInReachBest i32 = -1
+			var moleInReachBestD f32 = reach + 2.2
+			var moleInReachFx f32 = forwardX()
+			var moleInReachFz f32 = forwardZ()
+			var moleInReachK i32
+			for moleInReachK = 0; moleInReachK < MoleMax; moleInReachK++ {
+				if moles[moleInReachK].state == MoleDrive || moles[moleInReachK].state == MoleRise {
+					var dx f32 = moles[moleInReachK].x - player.x
+					var dz f32 = moles[moleInReachK].z - player.z
+					var d f32 = lengthXZ(dx, dz)
+					if d < moleInReachBestD && player.y < 3.0 && dx * moleInReachFx + dz * moleInReachFz > d * 0.4 {
+						moleInReachBest = moleInReachK
+						moleInReachBestD = d
+					}
+				}
+			}
+			mk := moleInReachBest
+			md := moleInReachBestD - 2.2
+			// v5: the feed tank of the farm in reach and ahead, or -1
+			var ft i32 = -1
+			if !farm.destroyed && player.under {
+				var tank i32
+				for tank = 0; tank < FarmTankCount; tank++ {
+					if ft < 0 && farmTankHp[tank] > 0.0 {
+						var tankDX f32 = farmTankX[tank] - player.x
+						var tankDZ f32 = farmTankZ[tank] - player.z
+						var tankDistance f32 = lengthXZ(tankDX, tankDZ)
+						if tankDistance < reach + 1.5 && tankDX * forwardX() + tankDZ * forwardZ() > tankDistance * 0.5 {
+							ft = tank
+						}
+					}
+				}
+			}
+			if tk >= 0 && td < invaderLimit && (mk < 0 || td <= md) {
+				printf("@ev melee hit invader %d\n", tk)
+				trooperDamage(tk, damage, invasionMeleeFx * 4.0, invasionMeleeFz * 4.0)
+				invasionMelee = true
+			} else if mk >= 0 && md < invaderLimit {
+				printf("@ev melee hit mole %d\n", mk)
+				moleDamage(mk, damage)
+				invasionMelee = true
+			} else if ft >= 0 && invaderLimit >= reach {
+				printf("@ev melee hit farm tank %d\n", ft)
+				// the feed tank takes the hit; the last one down blows the farm
+				if !farm.destroyed && farmTankHp[ft] > 0.0 {
+					farmTankHp[ft] = farmTankHp[ft] - damage
+					farm.hitFlash = 0.15
+					printf("@sfx clang\n")
+					printf("@ev farm tank hit %d %d\n", ft, f32.i32(f32.max(0.0, farmTankHp[ft])))
+					var tankSpark i32
+					for tankSpark = 0; tankSpark < 5; tankSpark++ {
+						particleAdd(farmTankX[ft] + randomBetween(-0.6, 0.6), UnderFloor + 2.2, farmTankZ[ft] + 1.2, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(0.0, 2.5), 0.5, 0.05, 1.0, 0.8, 0.4, MaterialGlow)
+					}
+					if farmTankHp[ft] <= 0.0 {
+						printf("@sfx tear\n")
+						printf("@ev farm tank broken %d\n", ft)
+						for tankSpark = 0; tankSpark < 14; tankSpark++ {
+							particleAdd(farmTankX[ft] + randomBetween(-1.0, 1.0), UnderFloor + 2.5, farmTankZ[ft] + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.0, 0.09, 0.35, 1.0, 0.3, MaterialGlow)
+						}
+						var tanksLeft i32 = 0
+						var tank i32
+						for tank = 0; tank < FarmTankCount; tank++ {
+							if farmTankHp[tank] > 0.0 {
+								tanksLeft++
+							}
+						}
+						if tanksLeft > 0 {
+							printf("@say One feed tank down, %d to go.\n", tanksLeft)
+						} else {
+							farmDestroy()
+						}
+					}
+				}
+				invasionMelee = true
+			} else {
+				invasionMelee = false
+			}
+			invaderHit = invasionMelee
+		}
+		if best < 0 {
+			if hits == 0 && generatorNear {
+				printf("@ev melee hit generator %d\n", player.swingKind)
+				// the generator takes the hit, sparks, and breaks at 0: its light dies
+				generator.hp = generator.hp - damage
+				generator.hitFlash = 0.15
+				printf("@sfx clang\n")
+				printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, generator.hp)))
+				var spark i32
+				for spark = 0; spark < 6; spark++ {
+					particleAdd(GeneratorX + randomBetween(-0.8, 0.8), UnderFloor + 2.0, GeneratorZ - 1.4, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(-2.5, 0.0), 0.5, 0.05, 1.0, 0.9, 0.5, MaterialGlow)
+				}
+				if generator.hp <= 0.0 {
+					generator.broken = true
+					lightPower[generator.light] = 0.0
+					printf("@sfx tear\n")
+					printf("@ev generator broken\n")
+					printf("@say The vat cracks and the pumps die. No more of them from this one.\n")
+					for spark = 0; spark < 30; spark++ {
+						particleAdd(GeneratorX + randomBetween(-1.0, 1.0), UnderFloor + 2.5, GeneratorZ + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.2, 0.08, 0.35, 1.0, 0.3, MaterialGlow)
+					}
+				}
+			} else if hits == 0 {
+				// v5: an invader, a mole tank or a feed tank of the farm
+				if !invaderHit {
+					printf("@ev melee miss %d %d\n", player.swingKind, player.state)
+				}
+			}
+			hits = count
+		} else if hits == 0 && invaderHit {
+			// v5: an invader nearer than the zombie takes the first hit
+			hits = count
+		} else {
+			printf("@ev melee hit %d %d %d\n", player.swingKind, best, player.state)
+			zombies[best].hitThisSwing = true
+			zombieDamage(best, damage, fx * knock, fz * knock, knockDown)
+			hits++
+		}
+	}
+	var j i32
+	for j = 0; j < zombieCount; j++ {
+		zombies[j].hitThisSwing = false
+	}
+}

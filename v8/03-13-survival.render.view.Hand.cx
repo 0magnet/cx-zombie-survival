@@ -1,0 +1,8 @@
+package main
+
+// task 00148 R06
+const HandR f32 = 0.9
+// task 00148 R06
+const HandG f32 = 0.72
+// task 00148 R06
+const HandB f32 = 0.6

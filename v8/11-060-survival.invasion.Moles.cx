@@ -1,0 +1,4 @@
+package main
+
+// task 00141 R06, 00152 R07, 00178 R11, 00191 R13
+var moles [3]Mole

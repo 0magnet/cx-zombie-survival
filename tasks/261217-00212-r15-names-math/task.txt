@@ -14,7 +14,7 @@ Rename with whole words. Delete this folder and the // task 00212 comments in th
 
 Violations
 
-- math.cx:10 random01: unclear or abbreviated name
-- math.cx:20 clampF: unclear or abbreviated name
-- math.cx:30 mixF: unclear or abbreviated name
-- math.cx:35 easeF: unclear or abbreviated name
+- 01-04-survival.math.Random01.cx:3 random01: unclear or abbreviated name
+- 01-06-survival.math.ClampF.cx:3 clampF: unclear or abbreviated name
+- 01-07-survival.math.MixF.cx:3 mixF: unclear or abbreviated name
+- 01-08-survival.math.EaseF.cx:4 easeF: unclear or abbreviated name

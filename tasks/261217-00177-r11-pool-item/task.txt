@@ -14,10 +14,10 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 Violations
 
-- craft.cx:46 pickups: global outside the state pools
-- craft.cx:47 pickupCount: global outside the state pools
-- craft.cx:48 inventory: global outside the state pools
-- craft.cx:49 recipeChoice: global outside the state pools
-- craft.cx:56 benchX: global outside the state pools
-- craft.cx:57 benchZ: global outside the state pools
-- craft.cx:58 benchY: global outside the state pools
+- 06-08-survival.item.craft.Pickups.cx:3 pickups: global outside the state pools
+- 06-09-survival.item.craft.PickupCount.cx:3 pickupCount: global outside the state pools
+- 06-10-survival.item.craft.Inventory.cx:3 inventory: global outside the state pools
+- 06-11-survival.item.craft.RecipeChoice.cx:3 recipeChoice: global outside the state pools
+- 06-12-survival.item.craft.BenchX.cx:8 benchX: global outside the state pools
+- 06-13-survival.item.craft.BenchZ.cx:3 benchZ: global outside the state pools
+- 06-14-survival.item.craft.BenchY.cx:3 benchY: global outside the state pools

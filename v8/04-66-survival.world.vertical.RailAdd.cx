@@ -1,0 +1,7 @@
+package main
+
+// railAdd adds a railing a meter high standing at base.
+// task 00084 R01 Fon, 00132 R05
+func railAdd(x0 f32, z0 f32, w f32, d f32, base f32) {
+	solidAdd(x0, z0, w, d, base, 1.0, 0.2, 0.18, 0.16, MaterialMetal, KindRail)
+}

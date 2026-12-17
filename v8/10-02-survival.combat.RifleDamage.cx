@@ -1,0 +1,5 @@
+package main
+
+// a rifle round does this many times the damage of a pistol round
+// task 00139 R06
+const RifleDamageScale f32 = 1.8

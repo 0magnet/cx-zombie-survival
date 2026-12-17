@@ -1,0 +1,8 @@
+package main
+
+// task 00141 R06
+const GoldR f32 = 0.95
+// task 00141 R06
+const GoldG f32 = 0.7
+// task 00141 R06
+const GoldB f32 = 0.16

@@ -1,0 +1,6 @@
+package main
+
+// The game carries its own generator, seeded from the scene, so a run is
+// the same each time.
+// task 00143 R06, 00180 R11, 00193 R13
+var randomState i32 = 20261215

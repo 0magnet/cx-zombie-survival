@@ -1,0 +1,8 @@
+package main
+
+// task 00086 R01 Fof, 00134 R05
+func zombieHittable(i i32) bool {
+	global zombies
+	var s i32 = zombies[i].state
+	return s == ZombieIdle || s == ZombieChase || s == ZombieStagger || s == ZombieDown
+}

@@ -1,0 +1,30 @@
+package main
+
+// logsDraw draws a pile of logs: three rows of eight sided logs.
+// task 00084 R01 Fon, 00132 R05
+func logsDraw(w f32, h f32, d f32, alongX bool) {
+	length := w
+	across := d
+	if !alongX {
+		length = d
+		across = w
+	}
+	size := h / 3.0
+	var row i32
+	for row = 0; row < 3; row++ {
+		count := f32.i32(across / size) - row
+		var k i32
+		for k = 0; k < count; k++ {
+			at := 0.0 - across * 0.5 + size * (i32.f32(k) + 0.5 + i32.f32(row) * 0.5)
+			y := i32.f32(row) * size * 0.95 + size * 0.5
+			tone := 0.08 * i32.f32((k + row) % 3)
+			if alongX {
+				partDraw(0.0, y, at, 0.0, 0.0, 0.0, length, size * 0.92, size * 0.92, 0.0, 0.5 + tone, 0.34 + tone, 0.2, MaterialPlain)
+				partDraw(0.0, y, at, Pi * 0.25, 0.0, 0.0, length - 0.06, size * 0.92, size * 0.92, 0.0, 0.46 + tone, 0.31 + tone, 0.18, MaterialPlain)
+			} else {
+				partDraw(at, y, 0.0, 0.0, 0.0, 0.0, size * 0.92, size * 0.92, length, 0.0, 0.5 + tone, 0.34 + tone, 0.2, MaterialPlain)
+				partDraw(at, y, 0.0, 0.0, 0.0, Pi * 0.25, size * 0.92, size * 0.92, length - 0.06, 0.0, 0.46 + tone, 0.31 + tone, 0.18, MaterialPlain)
+			}
+		}
+	}
+}

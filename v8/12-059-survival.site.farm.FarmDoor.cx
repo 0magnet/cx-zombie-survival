@@ -1,0 +1,6 @@
+package main
+
+// task 00137 R06
+const FarmDoorX f32 = 171.0
+// task 00137 R06
+const FarmDoorZ f32 = 56.9

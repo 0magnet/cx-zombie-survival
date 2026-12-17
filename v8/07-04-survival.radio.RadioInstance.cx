@@ -1,0 +1,4 @@
+package main
+
+// task 00147 R06, 00155 R07, 00184 R11, 00197 R13
+var radio Radio

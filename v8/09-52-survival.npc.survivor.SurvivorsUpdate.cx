@@ -1,0 +1,121 @@
+package main
+
+// task 00086 R01 Fon, 00134 R05, 00170 R09, 00218 R16
+func survivorsUpdate(dt f32) {
+	global survivors, survivorCount, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, player
+	if keyPressed(KeyFollow) {
+		// gives an order to every found survivor in earshot. The
+		// panicky type does as told, the girl boss the opposite.
+		var girlBossHeard bool = false
+		var anyHeard bool = false
+		var k i32
+		for k = 0; k < survivorCount; k++ {
+			if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - player.x, survivors[k].z - player.z) < 40.0 {
+				var effective i32 = OrderFollow
+				if survivors[k].kind == SurvivorGirlBoss {
+					effective = 1 - OrderFollow
+					girlBossHeard = true
+				}
+				anyHeard = true
+				survivors[k].order = effective
+				if effective == OrderStay {
+					survivors[k].homeX = survivors[k].x
+					survivors[k].homeZ = survivors[k].z
+				}
+				printf("@ev order %d %d\n", k, effective)
+			}
+		}
+		var said str = "\"Follow me!\""
+		if OrderFollow == OrderStay {
+			said = "\"Stay here!\""
+		}
+		if !anyHeard {
+			printf("@say %s  (Nobody is with you to hear it.)\n", said)
+		} else if girlBossHeard && OrderFollow == OrderFollow {
+			printf("@say %s  (The girl boss plants her feet and stays.)\n", said)
+		} else if girlBossHeard {
+			printf("@say %s  (The girl boss comes right after you.)\n", said)
+		} else if OrderFollow == OrderFollow {
+			printf("@say %s  (She follows you.)\n", said)
+		} else {
+			printf("@say %s  (She stays put.)\n", said)
+		}
+	}
+	if keyPressed(KeyStay) {
+		var girlBossHeard bool = false
+		var anyHeard bool = false
+		var k i32
+		for k = 0; k < survivorCount; k++ {
+			if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - player.x, survivors[k].z - player.z) < 40.0 {
+				var effective i32 = OrderStay
+				if survivors[k].kind == SurvivorGirlBoss {
+					effective = 1 - OrderStay
+					girlBossHeard = true
+				}
+				anyHeard = true
+				survivors[k].order = effective
+				if effective == OrderStay {
+					survivors[k].homeX = survivors[k].x
+					survivors[k].homeZ = survivors[k].z
+				}
+				printf("@ev order %d %d\n", k, effective)
+			}
+		}
+		var said str = "\"Follow me!\""
+		if OrderStay == OrderStay {
+			said = "\"Stay here!\""
+		}
+		if !anyHeard {
+			printf("@say %s  (Nobody is with you to hear it.)\n", said)
+		} else if girlBossHeard && OrderStay == OrderFollow {
+			printf("@say %s  (The girl boss plants her feet and stays.)\n", said)
+		} else if girlBossHeard {
+			printf("@say %s  (The girl boss comes right after you.)\n", said)
+		} else if OrderStay == OrderFollow {
+			printf("@say %s  (She follows you.)\n", said)
+		} else {
+			printf("@say %s  (She stays put.)\n", said)
+		}
+	}
+	companionsRide()
+	var i i32
+	for i = 0; i < survivorCount; i++ {
+		survivors[i].sayWait = survivors[i].sayWait - dt
+		if survivors[i].riding {
+			survivors[i].moving = false
+		} else if survivors[i].climb {
+			// moves a companion up her ladder and off the top.
+			var l i32 = survivors[i].ladder
+			survivors[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+			survivors[i].y = survivors[i].y + LadderSurvivorSpeed * dt
+			survivors[i].walk = survivors[i].walk + dt * 4.0
+			survivors[i].vy = 0.0
+			survivors[i].moving = true
+			if survivors[i].y >= ladderTop[l] {
+				survivors[i].y = ladderTop[l]
+				survivors[i].x = ladderExitX[l]
+				survivors[i].z = ladderExitZ[l]
+				survivors[i].climb = false
+				printf("@ev survivor ladder top %d %d\n", i, l)
+			}
+		} else if survivors[i].hp > 0.0 && (survivors[i].found || (survivors[i].x - player.x) * (survivors[i].x - player.x) + (survivors[i].z - player.z) * (survivors[i].z - player.z) <= 35.0 * 35.0) {
+			if survivors[i].kind == SurvivorGirlBoss {
+				girlBossUpdate(i, dt)
+			} else {
+				panickyUpdate(i, dt)
+			}
+			survivorPanUpdate(i, dt)
+			var sx f32 = survivors[i].x
+			var sy f32 = survivors[i].y
+			var sz f32 = survivors[i].z
+			ground := groundAt(sx, sz, 0.25, sy, StepHeight)
+			if sy > ground {
+				survivors[i].vy = survivors[i].vy - Gravity * dt
+				survivors[i].y = f32.max(ground, sy + survivors[i].vy * dt)
+			} else {
+				survivors[i].y = ground
+				survivors[i].vy = 0.0
+			}
+		}
+	}
+}

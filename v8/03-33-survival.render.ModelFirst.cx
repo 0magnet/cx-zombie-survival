@@ -1,0 +1,4 @@
+package main
+
+// task 00148 R06, 00185 R11, 00198 R13
+var modelFirst [96]i32

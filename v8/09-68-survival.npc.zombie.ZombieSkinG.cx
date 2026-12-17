@@ -1,0 +1,6 @@
+package main
+
+// task 00086 R01 Fof, 00134 R05
+func zombieSkinG(i i32) f32 {
+	return 0.58
+}

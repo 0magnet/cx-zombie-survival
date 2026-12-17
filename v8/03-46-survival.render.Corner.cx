@@ -1,0 +1,6 @@
+package main
+
+// task 00088 R01 Fof, 00136 R05, 00215 R15
+func corner(x f32, y f32, z f32) [3]f32 {
+	return [3]f32{x, y, z}
+}

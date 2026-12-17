@@ -1,0 +1,11 @@
+package main
+
+// task 00137 R06
+type Generator struct {
+	hp f32
+	broken bool
+	spawnWait f32
+	hitFlash f32
+	pump f32
+	light i32
+}

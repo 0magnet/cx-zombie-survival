@@ -1,0 +1,9 @@
+package main
+
+// task 00079 R01 Fon, 00127 R05
+func bloodBurst(x f32, y f32, z f32, count i32, force f32) {
+	var i i32
+	for i = 0; i < count; i++ {
+		particleAdd(x, y, z, randomBetween(0.0 - force, force), randomBetween(0.5, force * 1.6), randomBetween(0.0 - force, force), randomBetween(0.6, 1.4), randomBetween(0.04, 0.1), randomBetween(0.35, 0.55), 0.02, 0.03, MaterialBlood)
+	}
+}

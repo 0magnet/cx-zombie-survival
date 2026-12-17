@@ -11,3 +11,7 @@ With the systems of docs/rules/NAMING.md, 22 pairs of systems call each other in
 Plan
 
 In the split step every call from a lower to a higher system number goes: reads become field reads of the state, writes go through the owner's outbox pool, model building moves to the owning system.
+
+Update 2026-12-17: the split of step 2d put every declaration in its own
+numbered file. These calls stay until step 6 makes the systems packages;
+while every file is package main they are not import cycles.

@@ -1,0 +1,9 @@
+package main
+
+// The colors of the revolution: a deep red, black and gold.
+// task 00141 R06
+const RedR f32 = 0.55
+// task 00141 R06
+const RedG f32 = 0.025
+// task 00141 R06
+const RedB f32 = 0.03

@@ -14,22 +14,22 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 
 Violations
 
-- combat.cx:10 SwingSlideKick: const lacks system prefix Combat
-- combat.cx:14 FinisherHead: const lacks system prefix Combat
-- combat.cx:15 FinisherHeart: const lacks system prefix Combat
-- combat.cx:16 FinisherArm: const lacks system prefix Combat
-- combat.cx:17 FinisherStomp: const lacks system prefix Combat
-- combat.cx:18 FinisherJaw: const lacks system prefix Combat
-- combat.cx:19 FinisherCount: const lacks system prefix Combat
-- combat.cx:21 ParticleMax: const lacks system prefix Combat
-- combat.cx:23 Particle: type lacks system prefix Combat
-- combat.cx:3 SwingPunch: const lacks system prefix Combat
-- combat.cx:41 particles: var lacks system prefix Combat
-- combat.cx:42 particleNext: var lacks system prefix Combat
-- combat.cx:47 particleLive: var lacks system prefix Combat
-- combat.cx:48 particleLast: var lacks system prefix Combat
-- combat.cx:4 SwingKick: const lacks system prefix Combat
-- combat.cx:5 SwingKnife: const lacks system prefix Combat
-- combat.cx:6 SwingAxe: const lacks system prefix Combat
-- combat.cx:7 SwingShot: const lacks system prefix Combat
-- combat.cx:9 RifleDamageScale: const lacks system prefix Combat
+- 10-01-survival.combat.Swing.cx:3 SwingPunch: const lacks system prefix Combat
+- 10-01-survival.combat.Swing.cx:4 SwingKick: const lacks system prefix Combat
+- 10-01-survival.combat.Swing.cx:5 SwingKnife: const lacks system prefix Combat
+- 10-01-survival.combat.Swing.cx:6 SwingAxe: const lacks system prefix Combat
+- 10-01-survival.combat.Swing.cx:7 SwingShot: const lacks system prefix Combat
+- 10-02-survival.combat.RifleDamage.cx:4 RifleDamageScale: const lacks system prefix Combat
+- 10-03-survival.combat.SwingSlide.cx:3 SwingSlideKick: const lacks system prefix Combat
+- 10-04-survival.combat.Finisher.cx:10 FinisherCount: const lacks system prefix Combat
+- 10-04-survival.combat.Finisher.cx:5 FinisherHead: const lacks system prefix Combat
+- 10-04-survival.combat.Finisher.cx:6 FinisherHeart: const lacks system prefix Combat
+- 10-04-survival.combat.Finisher.cx:7 FinisherArm: const lacks system prefix Combat
+- 10-04-survival.combat.Finisher.cx:8 FinisherStomp: const lacks system prefix Combat
+- 10-04-survival.combat.Finisher.cx:9 FinisherJaw: const lacks system prefix Combat
+- 10-05-survival.combat.ParticleConstants.cx:3 ParticleMax: const lacks system prefix Combat
+- 10-06-survival.combat.Particle.cx:3 Particle: type lacks system prefix Combat
+- 10-07-survival.combat.Particles.cx:3 particles: var lacks system prefix Combat
+- 10-08-survival.combat.ParticleNext.cx:3 particleNext: var lacks system prefix Combat
+- 10-09-survival.combat.ParticleLive.cx:6 particleLive: var lacks system prefix Combat
+- 10-10-survival.combat.ParticleLast.cx:3 particleLast: var lacks system prefix Combat

@@ -1,0 +1,34 @@
+package main
+
+// The city is a list of axis aligned boxes. A solid box blocks and can be
+// stood on. kind says how it is drawn: a plain box, or a prop with its own
+// shape over the same box.
+
+// task 00144 R06
+const KindBox i32 = 0
+// task 00144 R06
+const KindCar i32 = 1
+// task 00144 R06
+const KindLamp i32 = 2
+// task 00144 R06
+const KindTree i32 = 3
+// task 00144 R06
+const KindPump i32 = 4
+// task 00144 R06
+const KindSandbags i32 = 5
+// task 00144 R06
+const KindAwning i32 = 6
+// task 00144 R06
+const KindHydrant i32 = 8
+// task 00144 R06
+const KindBench i32 = 9
+// task 00144 R06
+const KindGable i32 = 10
+// task 00144 R06
+const KindFence i32 = 11
+// task 00144 R06
+const KindLogs i32 = 12
+// task 00144 R06
+const KindSawhorse i32 = 14
+// task 00144 R06
+const KindMailbox i32 = 15

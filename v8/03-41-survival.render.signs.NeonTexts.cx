@@ -1,0 +1,15 @@
+package main
+
+// The neon signs over the night streets, made up names. They are packed
+// after the protest signs, from NeonSignFirst on.
+// task 00148 R06, 00185 R11, 00198 R13
+var neonTexts [8]str = [8]str{
+	"HOTEL MERIDIAN",
+	"BLUE COMET BAR",
+	"LIQUOR",
+	"LOUNGE 88",
+	"PAWN & LOAN",
+	"CAFE ORBITA",
+	"VACANCY",
+	"GOLDEN LANTERN",
+}

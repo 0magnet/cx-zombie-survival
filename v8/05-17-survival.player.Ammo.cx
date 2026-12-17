@@ -1,0 +1,6 @@
+package main
+
+// task 00145 R06
+const AmmoX f32 = 23.0
+// task 00145 R06
+const AmmoZ f32 = 25.5

@@ -1,0 +1,13 @@
+package main
+
+// task 00083 R01 Fof, 00131 R05
+func angleWrap(angle f32) f32 {
+	a := angle
+	for a > Pi {
+		a = a - TwoPi
+	}
+	for a < 0.0 - Pi {
+		a = a + TwoPi
+	}
+	return a
+}

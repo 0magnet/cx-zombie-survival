@@ -14,15 +14,15 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 
 Violations
 
-- bus.cx:13 BusLength: const lacks system prefix Vehicle
-- bus.cx:14 BusHalfWidth: const lacks system prefix Vehicle
-- bus.cx:15 BusFront: const lacks system prefix Vehicle
-- bus.cx:16 BusBack: const lacks system prefix Vehicle
-- bus.cx:17 BusTopSpeed: const lacks system prefix Vehicle
-- bus.cx:18 BusReverseSpeed: const lacks system prefix Vehicle
-- bus.cx:20 Bus: type lacks system prefix Vehicle
-- bus.cx:36 bus: var lacks system prefix Vehicle
-- glider.cx:10 Glider: type lacks system prefix Vehicle
-- glider.cx:27 glider: var lacks system prefix Vehicle
-- glider.cx:7 GliderFuelStart: const lacks system prefix Vehicle
-- glider.cx:8 GliderFuelBurn: const lacks system prefix Vehicle
+- 08-01-survival.vehicle.bus.BusConstants.cx:13 BusLength: const lacks system prefix Vehicle
+- 08-01-survival.vehicle.bus.BusConstants.cx:14 BusFront: const lacks system prefix Vehicle
+- 08-01-survival.vehicle.bus.BusConstants.cx:15 BusBack: const lacks system prefix Vehicle
+- 08-02-survival.vehicle.bus.BusHalf.cx:3 BusHalfWidth: const lacks system prefix Vehicle
+- 08-03-survival.vehicle.bus.BusTop.cx:3 BusTopSpeed: const lacks system prefix Vehicle
+- 08-04-survival.vehicle.bus.BusReverse.cx:3 BusReverseSpeed: const lacks system prefix Vehicle
+- 08-05-survival.vehicle.glider.GliderFuel.cx:7 GliderFuelStart: const lacks system prefix Vehicle
+- 08-05-survival.vehicle.glider.GliderFuel.cx:8 GliderFuelBurn: const lacks system prefix Vehicle
+- 08-06-survival.vehicle.bus.Bus.cx:3 Bus: type lacks system prefix Vehicle
+- 08-07-survival.vehicle.glider.Glider.cx:3 Glider: type lacks system prefix Vehicle
+- 08-08-survival.vehicle.bus.BusInstance.cx:3 bus: var lacks system prefix Vehicle
+- 08-09-survival.vehicle.glider.GliderInstance.cx:3 glider: var lacks system prefix Vehicle

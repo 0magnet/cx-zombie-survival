@@ -1,0 +1,25 @@
+package main
+
+// zombieSlide moves a zombie only by its knock back.
+// task 00086 R01 Fon, 00134 R05
+func zombieSlide(i i32, dt f32) {
+	global zombies
+	nx, nz, blocked := bodyMove(zombies[i].x, zombies[i].z, zombies[i].vx * dt, zombies[i].vz * dt, 0.28, zombies[i].y, 1.7, StepHeight)
+	if blocked {
+		zombies[i].vx = 0.0
+		zombies[i].vz = 0.0
+	}
+	zombies[i].x = nx
+	zombies[i].z = nz
+	decay := clampF(1.0 - dt * 5.0, 0.0, 1.0)
+	zombies[i].vx = zombies[i].vx * decay
+	zombies[i].vz = zombies[i].vz * decay
+	ground := groundAt(zombies[i].x, zombies[i].z, 0.28, zombies[i].y, StepHeight)
+	if zombies[i].y > ground {
+		zombies[i].vy = zombies[i].vy - Gravity * dt
+		zombies[i].y = f32.max(ground, zombies[i].y + zombies[i].vy * dt)
+	} else {
+		zombies[i].y = ground
+		zombies[i].vy = 0.0
+	}
+}

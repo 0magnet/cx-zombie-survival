@@ -1,0 +1,7 @@
+package main
+
+// the way to the army base: the avenue sign with the searchlights behind it, and the kiosk sign
+// task 00141 R06
+const SceneBaseSignAvenue i32 = 106
+// task 00141 R06
+const SceneBaseSignKiosk i32 = 107

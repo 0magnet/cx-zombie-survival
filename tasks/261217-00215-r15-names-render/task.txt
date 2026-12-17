@@ -14,4 +14,4 @@ Rename with whole words. Delete this folder and the // task 00215 comments in th
 
 Violations
 
-- render.cx:457 corner: unclear or abbreviated name
+- 03-46-survival.render.Corner.cx:3 corner: unclear or abbreviated name

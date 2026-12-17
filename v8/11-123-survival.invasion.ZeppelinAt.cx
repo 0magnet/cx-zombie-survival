@@ -1,0 +1,8 @@
+package main
+
+// task 00081 R01 Fon, 00129 R05
+func zeppelinAt(k i32, x f32, y f32, z f32, yaw f32) {
+	global zeppelins
+	zeppelins[k] = Zeppelin{x: x, y: y, z: z, yaw: yaw, pitch: 0.0, hp: ZeppelinHealth, state: ZeppelinFly, t: 0.0, bombs: ZeppelinBombLoad, speed: 7.5}
+	printf("@ev zeppelin %d\n", k)
+}

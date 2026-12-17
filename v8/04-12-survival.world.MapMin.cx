@@ -1,0 +1,6 @@
+package main
+
+// task 00144 R06
+const MapMinX f32 = -88.0
+// task 00144 R06
+const MapMinZ f32 = -88.0

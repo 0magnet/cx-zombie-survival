@@ -14,15 +14,15 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 Violations
 
-- combat.cx:107 particlesDraw: verb lacks system prefix Combat
-- combat.cx:129 attackStart: verb lacks system prefix Combat
-- combat.cx:473 attackUpdate: verb lacks system prefix Combat
-- combat.cx:50 particleAdd: verb lacks system prefix Combat
-- combat.cx:520 meleeHit: verb lacks system prefix Combat
-- combat.cx:64 bloodBurst: verb lacks system prefix Combat
-- combat.cx:716 raySphere: verb lacks system prefix Combat
-- combat.cx:71 particlesUpdate: verb lacks system prefix Combat
-- combat.cx:732 finisherStart: verb lacks system prefix Combat
-- combat.cx:765 finisherUpdate: verb lacks system prefix Combat
-- combat.cx:871 finisherStompUpdate: verb lacks system prefix Combat
-- combat.cx:919 jawDraw: verb lacks system prefix Combat
+- 10-11-survival.combat.ParticleAdd.cx:3 particleAdd: verb lacks system prefix Combat
+- 10-12-survival.combat.BloodBurst.cx:3 bloodBurst: verb lacks system prefix Combat
+- 10-13-survival.combat.ParticlesUpdate.cx:3 particlesUpdate: verb lacks system prefix Combat
+- 10-14-survival.combat.JawDraw.cx:4 jawDraw: verb lacks system prefix Combat
+- 10-15-survival.combat.ParticlesDraw.cx:3 particlesDraw: verb lacks system prefix Combat
+- 10-16-survival.combat.RaySphere.cx:3 raySphere: verb lacks system prefix Combat
+- 10-17-survival.combat.AttackStart.cx:4 attackStart: verb lacks system prefix Combat
+- 10-18-survival.combat.MeleeHit.cx:4 meleeHit: verb lacks system prefix Combat
+- 10-19-survival.combat.AttackUpdate.cx:3 attackUpdate: verb lacks system prefix Combat
+- 10-20-survival.combat.FinisherStart.cx:4 finisherStart: verb lacks system prefix Combat
+- 10-21-survival.combat.FinisherStompUpdate.cx:6 finisherStompUpdate: verb lacks system prefix Combat
+- 10-22-survival.combat.FinisherUpdate.cx:5 finisherUpdate: verb lacks system prefix Combat

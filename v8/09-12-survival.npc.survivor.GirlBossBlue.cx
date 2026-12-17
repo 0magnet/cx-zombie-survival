@@ -1,0 +1,6 @@
+package main
+
+// task 00146 R06
+const GirlBossBlueX f32 = 122.0
+// task 00146 R06
+const GirlBossBlueZ f32 = 8.0

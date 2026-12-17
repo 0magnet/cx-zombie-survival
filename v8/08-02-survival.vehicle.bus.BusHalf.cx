@@ -1,0 +1,4 @@
+package main
+
+// task 00138 R06
+const BusHalfWidth f32 = 1.25

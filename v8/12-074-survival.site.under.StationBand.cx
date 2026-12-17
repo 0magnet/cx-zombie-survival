@@ -1,0 +1,9 @@
+package main
+
+// The tile band of the station walls, the color of its line.
+// task 00137 R06
+const StationBandR f32 = 0.16
+// task 00137 R06
+const StationBandG f32 = 0.42
+// task 00137 R06
+const StationBandB f32 = 0.36

@@ -1,0 +1,6 @@
+package main
+
+// task 00148 R06
+const NeonSignFirst i32 = 10
+// task 00148 R06
+const NeonSignCount i32 = 8

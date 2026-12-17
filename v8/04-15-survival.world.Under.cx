@@ -1,0 +1,6 @@
+package main
+
+// task 00144 R06
+const UnderFloor f32 = -14.0
+// task 00144 R06
+const UnderVoid f32 = -60.0

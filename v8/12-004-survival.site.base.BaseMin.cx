@@ -1,0 +1,6 @@
+package main
+
+// task 00137 R06
+const BaseMinX f32 = 96.0
+// task 00137 R06
+const BaseMinZ f32 = -84.0

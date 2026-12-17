@@ -14,4 +14,4 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 
 Violations
 
-- radio.cx:19 radio: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- 07-04-survival.radio.RadioInstance.cx:3 radio: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

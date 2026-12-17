@@ -1,0 +1,7 @@
+package main
+
+// task 00084 R01 Fon, 00132 R05
+func poleAdd(x f32, z f32, top f32) {
+	decorAdd(x - 0.05, z - 0.05, 0.1, 0.1, 0.0, top, 0.25, 0.24, 0.22, MaterialMetal)
+	solidLastSet(false, KindPole)
+}

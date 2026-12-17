@@ -1,0 +1,16 @@
+package main
+
+import "sys/glfw"
+
+// task 00085 R01 Fon, 00133 R05
+func mouseButtonEvent(window i32, button i32, action i32, mods i32) {
+	global input
+	if button == glfw.MouseButtonLeft {
+		if action == glfw.Press {
+			input.attackPressed = true
+			input.attackHeld = true
+		} else {
+			input.attackHeld = false
+		}
+	}
+}

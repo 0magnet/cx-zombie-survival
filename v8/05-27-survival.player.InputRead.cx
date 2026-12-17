@@ -1,0 +1,30 @@
+package main
+
+import "sys/glfw"
+
+// task 00085 R01 Fon, 00133 R05
+func inputRead() {
+	global input, keyCodes
+	var k i32
+	for k = 0; k < KeyCount; k++ {
+		input.keysBefore[k] = input.keysNow[k]
+		input.keysNow[k] = glfw.GetKey(input.window, keyCodes[k]) == glfw.Press
+	}
+	mx, my := glfw.GetCursorPos(input.window)
+	if input.mouseKnown {
+		input.lookX = f64.f32(mx - input.mouseX)
+		input.lookY = f64.f32(my - input.mouseY)
+	} else {
+		input.lookX = 0.0
+		input.lookY = 0.0
+	}
+	input.mouseX = mx
+	input.mouseY = my
+	input.mouseKnown = true
+	if input.lookX > 200.0 || input.lookX < -200.0 {
+		input.lookX = 0.0
+	}
+	if input.lookY > 200.0 || input.lookY < -200.0 {
+		input.lookY = 0.0
+	}
+}

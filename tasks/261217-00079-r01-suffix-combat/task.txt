@@ -14,15 +14,15 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 Violations
 
-- combat.cx:107 particlesDraw: no suffix, wants Fon
-- combat.cx:129 attackStart: no suffix, wants Fon
-- combat.cx:473 attackUpdate: no suffix, wants Fon
-- combat.cx:50 particleAdd: no suffix, wants Fon
-- combat.cx:520 meleeHit: no suffix, wants Fon
-- combat.cx:64 bloodBurst: no suffix, wants Fon
-- combat.cx:716 raySphere: no suffix, wants Fof
-- combat.cx:71 particlesUpdate: no suffix, wants Fon
-- combat.cx:732 finisherStart: no suffix, wants Fon
-- combat.cx:765 finisherUpdate: no suffix, wants Fon
-- combat.cx:871 finisherStompUpdate: no suffix, wants Fon
-- combat.cx:919 jawDraw: no suffix, wants Fon
+- 10-11-survival.combat.ParticleAdd.cx:3 particleAdd: no suffix, wants Fon
+- 10-12-survival.combat.BloodBurst.cx:3 bloodBurst: no suffix, wants Fon
+- 10-13-survival.combat.ParticlesUpdate.cx:3 particlesUpdate: no suffix, wants Fon
+- 10-14-survival.combat.JawDraw.cx:4 jawDraw: no suffix, wants Fon
+- 10-15-survival.combat.ParticlesDraw.cx:3 particlesDraw: no suffix, wants Fon
+- 10-16-survival.combat.RaySphere.cx:3 raySphere: no suffix, wants Fof
+- 10-17-survival.combat.AttackStart.cx:4 attackStart: no suffix, wants Fon
+- 10-18-survival.combat.MeleeHit.cx:4 meleeHit: no suffix, wants Fon
+- 10-19-survival.combat.AttackUpdate.cx:3 attackUpdate: no suffix, wants Fon
+- 10-20-survival.combat.FinisherStart.cx:4 finisherStart: no suffix, wants Fon
+- 10-21-survival.combat.FinisherStompUpdate.cx:6 finisherStompUpdate: no suffix, wants Fon
+- 10-22-survival.combat.FinisherUpdate.cx:5 finisherUpdate: no suffix, wants Fon

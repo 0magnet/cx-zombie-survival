@@ -1,0 +1,15 @@
+package main
+
+// trooperSlot is a free slot for a soldier, or one long dead, or -1.
+// task 00081 R01 Fof, 00129 R05
+func trooperSlot() i32 {
+	global troopers
+	var k i32
+	for k = 0; k < TrooperMax; k++ {
+		var s i32 = troopers[k].state
+		if s == TrooperNone || (s == TrooperDead && troopers[k].t > 6.0) {
+			return k
+		}
+	}
+	return -1
+}

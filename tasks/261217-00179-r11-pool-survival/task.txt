@@ -14,5 +14,5 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 Violations
 
-- main.cx:107 game: global outside the state pools
-- main.cx:1447 perf: global outside the state pools
+- 13-28-survival.GameInstance.cx:3 game: global outside the state pools
+- 13-29-survival.PerfInstance.cx:3 perf: global outside the state pools

@@ -14,5 +14,5 @@ Rename with whole words. Delete this folder and the // task 00213 comments in th
 
 Violations
 
-- night.cx:13 neonW: unclear or abbreviated name
-- night.cx:14 neonH: unclear or abbreviated name
+- 04-24-survival.world.night.NeonW.cx:3 neonW: unclear or abbreviated name
+- 04-25-survival.world.night.NeonH.cx:3 neonH: unclear or abbreviated name

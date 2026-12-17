@@ -1,0 +1,5 @@
+package main
+
+// At this health or below a zombie is weak and E finishes it.
+// task 00146 R06
+const ZombieWeakHealth f32 = 35.0
