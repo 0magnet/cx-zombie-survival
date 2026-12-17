@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 56 (line numbers count without the `// task` comments)
+- Count: 53 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -18,16 +18,15 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `night.cx:22` `lampAdd`: verb lacks system prefix World
 - `night.cx:65` `neonAdd`: verb lacks system prefix World
 - `night.cx:90` `nightBuild`: verb lacks system prefix World
-- `outskirts.cx:10` `gableAdd`: verb lacks system prefix World
-- `outskirts.cx:136` `benchDraw`: verb lacks system prefix World
-- `outskirts.cx:151` `gableDraw`: verb lacks system prefix World
-- `outskirts.cx:174` `fenceDraw`: verb lacks system prefix World
-- `outskirts.cx:199` `logsDraw`: verb lacks system prefix World
-- `outskirts.cx:20` `fenceAdd`: verb lacks system prefix World
-- `outskirts.cx:228` `waterTowerDraw`: verb lacks system prefix World
-- `outskirts.cx:244` `sawhorseDraw`: verb lacks system prefix World
-- `outskirts.cx:27` `houseAdd`: verb lacks system prefix World
-- `outskirts.cx:41` `outskirtsBuild`: verb lacks system prefix World
+- `outskirts.cx:11` `fenceAdd`: verb lacks system prefix World
+- `outskirts.cx:139` `benchDraw`: verb lacks system prefix World
+- `outskirts.cx:154` `gableDraw`: verb lacks system prefix World
+- `outskirts.cx:177` `fenceDraw`: verb lacks system prefix World
+- `outskirts.cx:18` `houseAdd`: verb lacks system prefix World
+- `outskirts.cx:202` `logsDraw`: verb lacks system prefix World
+- `outskirts.cx:231` `waterTowerDraw`: verb lacks system prefix World
+- `outskirts.cx:247` `sawhorseDraw`: verb lacks system prefix World
+- `outskirts.cx:38` `outskirtsBuild`: verb lacks system prefix World
 - `vertical.cx:155` `ladderFor`: verb lacks system prefix World
 - `vertical.cx:174` `ladderGrabTry`: verb lacks system prefix World
 - `vertical.cx:201` `ladderDownNear`: verb lacks system prefix World
@@ -48,25 +47,23 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `vertical.cx:74` `poleAdd`: verb lacks system prefix World
 - `vertical.cx:84` `verticalBuild`: verb lacks system prefix World
 - `world.cx:103` `buildingAdd`: verb lacks system prefix World
-- `world.cx:108` `parapetAdd`: verb lacks system prefix World
-- `world.cx:115` `carAdd`: verb lacks system prefix World
-- `world.cx:124` `treeAdd`: verb lacks system prefix World
-- `world.cx:128` `cityBuild`: verb lacks system prefix World
-- `world.cx:254` `gridCellX`: verb lacks system prefix World
-- `world.cx:265` `gridCellZ`: verb lacks system prefix World
-- `world.cx:276` `gridBuild`: verb lacks system prefix World
-- `world.cx:325` `solidAt`: verb lacks system prefix World
-- `world.cx:343` `groundAt`: verb lacks system prefix World
-- `world.cx:367` `bodyMove`: verb lacks system prefix World
-- `world.cx:398` `lineClear`: verb lacks system prefix World
-- `world.cx:415` `rayHitDistance`: verb lacks system prefix World
-- `world.cx:430` `slabEnter`: verb lacks system prefix World
-- `world.cx:445` `rayBoxDistance`: verb lacks system prefix World
-- `world.cx:462` `inView`: verb lacks system prefix World
-- `world.cx:474` `worldMeshBuild`: verb lacks system prefix World
-- `world.cx:496` `worldDraw`: verb lacks system prefix World
-- `world.cx:504` `solidDraw`: verb lacks system prefix World
-- `world.cx:597` `carDraw`: verb lacks system prefix World
+- `world.cx:108` `carAdd`: verb lacks system prefix World
+- `world.cx:117` `treeAdd`: verb lacks system prefix World
+- `world.cx:121` `cityBuild`: verb lacks system prefix World
+- `world.cx:251` `gridCellX`: verb lacks system prefix World
+- `world.cx:262` `gridCellZ`: verb lacks system prefix World
+- `world.cx:273` `gridBuild`: verb lacks system prefix World
+- `world.cx:322` `solidAt`: verb lacks system prefix World
+- `world.cx:340` `groundAt`: verb lacks system prefix World
+- `world.cx:364` `bodyMove`: verb lacks system prefix World
+- `world.cx:395` `lineClear`: verb lacks system prefix World
+- `world.cx:412` `rayHitDistance`: verb lacks system prefix World
+- `world.cx:436` `slabEnter`: verb lacks system prefix World
+- `world.cx:453` `inView`: verb lacks system prefix World
+- `world.cx:465` `worldMeshBuild`: verb lacks system prefix World
+- `world.cx:487` `worldDraw`: verb lacks system prefix World
+- `world.cx:495` `solidDraw`: verb lacks system prefix World
+- `world.cx:588` `carDraw`: verb lacks system prefix World
 - `world.cx:71` `solidAdd`: verb lacks system prefix World
 - `world.cx:88` `solidLastSet`: verb lacks system prefix World
 - `world.cx:97` `decorAdd`: verb lacks system prefix World

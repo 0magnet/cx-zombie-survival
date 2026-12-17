@@ -15,6 +15,6 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 ## Violations
 
 - `night.cx:1` `night.cx`: 11 nouns and 4 verbs in one file
-- `outskirts.cx:1` `outskirts.cx`: 1 nouns and 10 verbs in one file
+- `outskirts.cx:1` `outskirts.cx`: 1 nouns and 9 verbs in one file
 - `vertical.cx:1` `vertical.cx`: 19 nouns and 19 verbs in one file
-- `world.cx:1` `world.cx`: 39 nouns and 23 verbs in one file
+- `world.cx:1` `world.cx`: 39 nouns and 21 verbs in one file

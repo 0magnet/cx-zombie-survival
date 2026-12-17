@@ -28,6 +28,6 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `combat.cx:458` `finisherUpdate`: verb lacks system prefix Combat
 - `combat.cx:50` `particleAdd`: verb lacks system prefix Combat
 - `combat.cx:555` `finisherStompUpdate`: verb lacks system prefix Combat
-- `combat.cx:600` `jawDraw`: verb lacks system prefix Combat
+- `combat.cx:603` `jawDraw`: verb lacks system prefix Combat
 - `combat.cx:64` `bloodBurst`: verb lacks system prefix Combat
 - `combat.cx:71` `particlesUpdate`: verb lacks system prefix Combat

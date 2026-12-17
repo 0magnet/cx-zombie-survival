@@ -14,4 +14,4 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 
 ## Violations
 
-- `math.cx:1` `math.cx`: 3 nouns and 13 verbs in one file
+- `math.cx:1` `math.cx`: 3 nouns and 11 verbs in one file

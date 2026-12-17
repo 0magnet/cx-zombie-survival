@@ -6,7 +6,7 @@
 - Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R02`
-- Count: 84 (line numbers count without the `// task` comments)
+- Count: 81 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -74,27 +74,24 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `render.cx:905` `func modelsBake`: declaration 59 of 61 in the file
 - `render.cx:922` `var cubeCornerPacked`: declaration 60 of 61 in the file
 - `render.cx:924` `func colorPack`: declaration 61 of 61 in the file
-- `signs.cx:100` `func signPack`: declaration 9 of 11 in the file
-- `signs.cx:167` `func signsPrepare`: declaration 10 of 11 in the file
-- `signs.cx:183` `func signSet`: declaration 11 of 11 in the file
-- `signs.cx:29` `enum Sign`: declaration 2 of 11 in the file
-- `signs.cx:34` `var neonTexts`: declaration 3 of 11 in the file
-- `signs.cx:45` `enum NeonSign`: declaration 4 of 11 in the file
-- `signs.cx:49` `var stationName`: declaration 5 of 11 in the file
-- `signs.cx:50` `enum StationSign`: declaration 6 of 11 in the file
-- `signs.cx:55` `var signFloats`: declaration 7 of 11 in the file
-- `signs.cx:58` `func signGlyph`: declaration 8 of 11 in the file
-- `view.cx:15` `func viewObject`: declaration 3 of 15 in the file
-- `view.cx:20` `func handDraw`: declaration 4 of 15 in the file
-- `view.cx:227` `func radioDraw`: declaration 13 of 15 in the file
-- `view.cx:242` `func gliderBarDraw`: declaration 14 of 15 in the file
-- `view.cx:260` `func finisherDraw`: declaration 15 of 15 in the file
-- `view.cx:28` `func handPunchDraw`: declaration 5 of 15 in the file
-- `view.cx:37` `func swingPose`: declaration 6 of 15 in the file
-- `view.cx:47` `enum StompHip`: declaration 7 of 15 in the file
-- `view.cx:50` `enum Leg`: declaration 8 of 15 in the file
-- `view.cx:53` `func stompKneeRaise`: declaration 9 of 15 in the file
-- `view.cx:59` `func viewPointShown`: declaration 10 of 15 in the file
-- `view.cx:66` `func legDraw`: declaration 11 of 15 in the file
-- `view.cx:72` `func viewDraw`: declaration 12 of 15 in the file
-- `view.cx:9` `enum Hand`: declaration 2 of 15 in the file
+- `signs.cx:156` `func signsPrepare`: declaration 9 of 10 in the file
+- `signs.cx:172` `func signSet`: declaration 10 of 10 in the file
+- `signs.cx:29` `enum Sign`: declaration 2 of 10 in the file
+- `signs.cx:34` `var neonTexts`: declaration 3 of 10 in the file
+- `signs.cx:45` `enum NeonSign`: declaration 4 of 10 in the file
+- `signs.cx:49` `var stationName`: declaration 5 of 10 in the file
+- `signs.cx:50` `enum StationSign`: declaration 6 of 10 in the file
+- `signs.cx:55` `var signFloats`: declaration 7 of 10 in the file
+- `signs.cx:59` `func signPack`: declaration 8 of 10 in the file
+- `view.cx:15` `func viewObject`: declaration 3 of 13 in the file
+- `view.cx:20` `func handDraw`: declaration 4 of 13 in the file
+- `view.cx:213` `func radioDraw`: declaration 11 of 13 in the file
+- `view.cx:228` `func gliderBarDraw`: declaration 12 of 13 in the file
+- `view.cx:246` `func finisherDraw`: declaration 13 of 13 in the file
+- `view.cx:28` `func handPunchDraw`: declaration 5 of 13 in the file
+- `view.cx:37` `func swingPose`: declaration 6 of 13 in the file
+- `view.cx:47` `enum StompHip`: declaration 7 of 13 in the file
+- `view.cx:50` `enum Leg`: declaration 8 of 13 in the file
+- `view.cx:52` `func legDraw`: declaration 9 of 13 in the file
+- `view.cx:58` `func viewDraw`: declaration 10 of 13 in the file
+- `view.cx:9` `enum Hand`: declaration 2 of 13 in the file

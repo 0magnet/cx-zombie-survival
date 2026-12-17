@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 44 (line numbers count without the `// task` comments)
+- Count: 41 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -43,18 +43,15 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `render.cx:890` `worldMeshDraw`: verb lacks system prefix Render
 - `render.cx:905` `modelsBake`: verb lacks system prefix Render
 - `render.cx:924` `colorPack`: verb lacks system prefix Render
-- `signs.cx:100` `signPack`: verb lacks system prefix Render
-- `signs.cx:167` `signsPrepare`: verb lacks system prefix Render
-- `signs.cx:183` `signSet`: verb lacks system prefix Render
-- `signs.cx:58` `signGlyph`: verb lacks system prefix Render
+- `signs.cx:156` `signsPrepare`: verb lacks system prefix Render
+- `signs.cx:172` `signSet`: verb lacks system prefix Render
+- `signs.cx:59` `signPack`: verb lacks system prefix Render
 - `view.cx:15` `viewObject`: verb lacks system prefix Render
 - `view.cx:20` `handDraw`: verb lacks system prefix Render
-- `view.cx:227` `radioDraw`: verb lacks system prefix Render
-- `view.cx:242` `gliderBarDraw`: verb lacks system prefix Render
-- `view.cx:260` `finisherDraw`: verb lacks system prefix Render
+- `view.cx:213` `radioDraw`: verb lacks system prefix Render
+- `view.cx:228` `gliderBarDraw`: verb lacks system prefix Render
+- `view.cx:246` `finisherDraw`: verb lacks system prefix Render
 - `view.cx:28` `handPunchDraw`: verb lacks system prefix Render
 - `view.cx:37` `swingPose`: verb lacks system prefix Render
-- `view.cx:53` `stompKneeRaise`: verb lacks system prefix Render
-- `view.cx:59` `viewPointShown`: verb lacks system prefix Render
-- `view.cx:66` `legDraw`: verb lacks system prefix Render
-- `view.cx:72` `viewDraw`: verb lacks system prefix Render
+- `view.cx:52` `legDraw`: verb lacks system prefix Render
+- `view.cx:58` `viewDraw`: verb lacks system prefix Render

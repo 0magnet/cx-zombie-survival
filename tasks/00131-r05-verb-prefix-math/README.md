@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 13 (line numbers count without the `// task` comments)
+- Count: 11 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,16 +14,14 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 ## Violations
 
-- `math.cx:101` `boolF`: verb lacks system prefix Math
-- `math.cx:109` `fractOf`: verb lacks system prefix Math
+- `math.cx:100` `fractOf`: verb lacks system prefix Math
 - `math.cx:10` `random01`: verb lacks system prefix Math
 - `math.cx:16` `randomBetween`: verb lacks system prefix Math
 - `math.cx:20` `clampF`: verb lacks system prefix Math
 - `math.cx:30` `mixF`: verb lacks system prefix Math
 - `math.cx:35` `easeF`: verb lacks system prefix Math
 - `math.cx:40` `angleWrap`: verb lacks system prefix Math
-- `math.cx:52` `arcTangentUnit`: verb lacks system prefix Math
-- `math.cx:57` `angleOfVector`: verb lacks system prefix Math
-- `math.cx:80` `yawToward`: verb lacks system prefix Math
-- `math.cx:84` `lengthXZ`: verb lacks system prefix Math
-- `math.cx:89` `turnToward`: verb lacks system prefix Math
+- `math.cx:52` `angleOfVector`: verb lacks system prefix Math
+- `math.cx:79` `yawToward`: verb lacks system prefix Math
+- `math.cx:83` `lengthXZ`: verb lacks system prefix Math
+- `math.cx:88` `turnToward`: verb lacks system prefix Math

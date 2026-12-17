@@ -16,5 +16,5 @@ Number the files SS-FF in import and dependency order; break each call cycle (a 
 
 - `invasion.cx:1` `invasion.cx`: not numbered SS-FF-
 - `rally.cx:1` `rally.cx`: not numbered SS-FF-
-- `invasion.cx:743` `moleDamage`: in a call cycle
-- `invasion.cx:940` `invasionBlast`: in a call cycle
+- `invasion.cx:745` `moleDamage`: in a call cycle
+- `invasion.cx:942` `invasionBlast`: in a call cycle

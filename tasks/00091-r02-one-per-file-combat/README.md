@@ -36,7 +36,7 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `combat.cx:48` `var particleLast`: declaration 10 of 27 in the file
 - `combat.cx:50` `func particleAdd`: declaration 11 of 27 in the file
 - `combat.cx:555` `func finisherStompUpdate`: declaration 26 of 27 in the file
-- `combat.cx:600` `func jawDraw`: declaration 27 of 27 in the file
+- `combat.cx:603` `func jawDraw`: declaration 27 of 27 in the file
 - `combat.cx:64` `func bloodBurst`: declaration 12 of 27 in the file
 - `combat.cx:71` `func particlesUpdate`: declaration 13 of 27 in the file
 - `combat.cx:9` `enum RifleDamage`: declaration 2 of 27 in the file

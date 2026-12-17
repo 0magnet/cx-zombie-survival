@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 44 (line numbers count without the `// task` comments)
+- Count: 41 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -43,18 +43,15 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `render.cx:890` `worldMeshDraw`: no suffix, wants Fon
 - `render.cx:905` `modelsBake`: no suffix, wants Fon
 - `render.cx:924` `colorPack`: no suffix, wants Fof
-- `signs.cx:100` `signPack`: no suffix, wants Fon
-- `signs.cx:167` `signsPrepare`: no suffix, wants Fon
-- `signs.cx:183` `signSet`: no suffix, wants Fon
-- `signs.cx:58` `signGlyph`: no suffix, wants Fof
+- `signs.cx:156` `signsPrepare`: no suffix, wants Fon
+- `signs.cx:172` `signSet`: no suffix, wants Fon
+- `signs.cx:59` `signPack`: no suffix, wants Fon
 - `view.cx:15` `viewObject`: no suffix, wants Fon
 - `view.cx:20` `handDraw`: no suffix, wants Fon
-- `view.cx:227` `radioDraw`: no suffix, wants Fon
-- `view.cx:242` `gliderBarDraw`: no suffix, wants Fon
-- `view.cx:260` `finisherDraw`: no suffix, wants Fon
+- `view.cx:213` `radioDraw`: no suffix, wants Fon
+- `view.cx:228` `gliderBarDraw`: no suffix, wants Fon
+- `view.cx:246` `finisherDraw`: no suffix, wants Fon
 - `view.cx:28` `handPunchDraw`: no suffix, wants Fon
 - `view.cx:37` `swingPose`: no suffix, wants Fof
-- `view.cx:53` `stompKneeRaise`: no suffix, wants Fof
-- `view.cx:59` `viewPointShown`: no suffix, wants Fof
-- `view.cx:66` `legDraw`: no suffix, wants Fon
-- `view.cx:72` `viewDraw`: no suffix, wants Fon
+- `view.cx:52` `legDraw`: no suffix, wants Fon
+- `view.cx:58` `viewDraw`: no suffix, wants Fon

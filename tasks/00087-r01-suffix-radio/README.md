@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 3 (line numbers count without the `// task` comments)
+- Count: 2 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -15,5 +15,4 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 ## Violations
 
 - `radio.cx:21` `radioReset`: no suffix, wants Fon
-- `radio.cx:28` `radioSignal`: no suffix, wants Fof
-- `radio.cx:51` `radioUpdate`: no suffix, wants Fon
+- `radio.cx:26` `radioUpdate`: no suffix, wants Fon

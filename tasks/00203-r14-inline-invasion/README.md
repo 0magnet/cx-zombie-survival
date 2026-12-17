@@ -14,26 +14,26 @@ Write the function into its callers and delete it. Delete this folder and the `/
 
 ## Violations
 
-- `invasion.cx:1012` `invasionMelee`: 2 use(s), inline
-- `invasion.cx:1038` `invasionShot`: 1 use(s), inline
-- `invasion.cx:1304` `moleParts`: 2 use(s), inline
-- `invasion.cx:1403` `zeppelinParts`: 2 use(s), inline
-- `invasion.cx:1519` `molesActive`: 1 use(s), inline
-- `invasion.cx:1531` `zeppelinsActive`: 1 use(s), inline
-- `invasion.cx:1565` `invasionMusicNear`: 1 use(s), inline
+- `invasion.cx:1014` `invasionMelee`: 2 use(s), inline
+- `invasion.cx:1040` `invasionShot`: 1 use(s), inline
+- `invasion.cx:1306` `moleParts`: 2 use(s), inline
+- `invasion.cx:1405` `zeppelinParts`: 2 use(s), inline
+- `invasion.cx:1521` `molesActive`: 1 use(s), inline
+- `invasion.cx:1533` `zeppelinsActive`: 1 use(s), inline
+- `invasion.cx:1567` `invasionMusicNear`: 1 use(s), inline
 - `invasion.cx:202` `invasionStart`: 2 use(s), inline
 - `invasion.cx:219` `invasionSpot`: 2 use(s), inline
 - `invasion.cx:338` `squadSpawn`: 1 use(s), inline
-- `invasion.cx:551` `trooperInReach`: 1 use(s), inline
-- `invasion.cx:575` `moleSpawn`: 1 use(s), inline
-- `invasion.cx:722` `moleInReach`: 1 use(s), inline
-- `invasion.cx:771` `zeppelinSpawn`: 1 use(s), inline
-- `invasion.cx:803` `zeppelinFly`: 1 use(s), inline
-- `invasion.cx:819` `zeppelinFall`: 1 use(s), inline
-- `invasion.cx:845` `zeppelinShot`: 1 use(s), inline
-- `invasion.cx:868` `zeppelinDamage`: 1 use(s), inline
-- `invasion.cx:889` `bombSlot`: 1 use(s), inline
-- `invasion.cx:900` `shellFire`: 1 use(s), inline
+- `invasion.cx:553` `trooperInReach`: 1 use(s), inline
+- `invasion.cx:577` `moleSpawn`: 1 use(s), inline
+- `invasion.cx:724` `moleInReach`: 1 use(s), inline
+- `invasion.cx:773` `zeppelinSpawn`: 1 use(s), inline
+- `invasion.cx:805` `zeppelinFly`: 1 use(s), inline
+- `invasion.cx:821` `zeppelinFall`: 1 use(s), inline
+- `invasion.cx:847` `zeppelinShot`: 1 use(s), inline
+- `invasion.cx:870` `zeppelinDamage`: 1 use(s), inline
+- `invasion.cx:891` `bombSlot`: 1 use(s), inline
+- `invasion.cx:902` `shellFire`: 1 use(s), inline
 - `rally.cx:1029` `rallyMarcherShot`: 1 use(s), inline
 - `rally.cx:486` `rallyBakeFinish`: 1 use(s), inline
 - `rally.cx:494` `rallyRankParts`: 1 use(s), inline

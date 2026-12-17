@@ -33,8 +33,8 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 - `vertical.cx:28` `ladderExitX`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `vertical.cx:29` `ladderExitZ`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `vertical.cx:30` `ladderCount`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `world.cx:251` `gridStart`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `world.cx:252` `gridItems`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `world.cx:248` `gridStart`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `world.cx:249` `gridItems`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `world.cx:63` `solids`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `world.cx:64` `solidCount`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `world.cx:69` `solidAdded`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

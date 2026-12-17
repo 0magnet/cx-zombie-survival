@@ -6,7 +6,7 @@
 - Rule: R14, inline functions with one or two uses. See docs/rules/RULES.md.
 - Plan step: 2 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R14`
-- Count: 14 (line numbers count without the `// task` comments)
+- Count: 11 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -25,6 +25,3 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `render.cx:832` `capturePart`: 1 use(s), inline
 - `render.cx:871` `captureEnd`: 1 use(s), inline
 - `render.cx:924` `colorPack`: 1 use(s), inline
-- `signs.cx:58` `signGlyph`: 1 use(s), inline
-- `view.cx:53` `stompKneeRaise`: 2 use(s), inline
-- `view.cx:59` `viewPointShown`: 1 use(s), inline

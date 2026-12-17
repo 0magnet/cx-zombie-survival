@@ -15,5 +15,5 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 ## Violations
 
 - `render.cx:1` `render.cx`: 53 nouns and 29 verbs in one file
-- `signs.cx:1` `signs.cx`: 10 nouns and 4 verbs in one file
-- `view.cx:1` `view.cx`: 10 nouns and 11 verbs in one file
+- `signs.cx:1` `signs.cx`: 10 nouns and 3 verbs in one file
+- `view.cx:1` `view.cx`: 10 nouns and 9 verbs in one file

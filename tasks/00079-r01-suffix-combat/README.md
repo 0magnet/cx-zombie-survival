@@ -28,6 +28,6 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `combat.cx:458` `finisherUpdate`: no suffix, wants Fon
 - `combat.cx:50` `particleAdd`: no suffix, wants Fon
 - `combat.cx:555` `finisherStompUpdate`: no suffix, wants Fon
-- `combat.cx:600` `jawDraw`: no suffix, wants Fon
+- `combat.cx:603` `jawDraw`: no suffix, wants Fon
 - `combat.cx:64` `bloodBurst`: no suffix, wants Fon
 - `combat.cx:71` `particlesUpdate`: no suffix, wants Fon

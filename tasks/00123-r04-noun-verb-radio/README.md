@@ -14,4 +14,4 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 
 ## Violations
 
-- `radio.cx:1` `radio.cx`: 4 nouns and 3 verbs in one file
+- `radio.cx:1` `radio.cx`: 4 nouns and 2 verbs in one file
