@@ -119,3 +119,11 @@ result, and `tasks/CHANGELOG.md`, the change list.
 `docs/` holds the prompt export, the world design, the stage plan and
 the review findings. `patches/` holds fixes for the saved versions, to
 apply to the version in progress.
+
+## Code rules
+
+From v8 on the code follows Synth's rules in `docs/rules/` (rules,
+naming, checklist, refactor plan); `AGENTS.md` sums them up.
+`scripts/scan.sh v8` finds the violations and `tasks/INDEX.md` lists the
+task folder for each. v8 is a work in progress and not linked from the
+top page yet.

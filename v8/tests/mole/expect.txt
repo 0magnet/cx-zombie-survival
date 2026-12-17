@@ -1,0 +1,5 @@
+contains lines.txt @ev mole place 0 1
+contains lines.txt @ev mole surfaced 0
+contains lines.txt @ev invader spawn 1
+contains lines.txt @ev mole shell 0
+contains lines.txt @ev blast

@@ -1,0 +1,115 @@
+# 00077 R01: Fof and Fon suffix on every function and its file, system site
+
+- Status: open
+- Version: v8
+- Kind: refactor (Synth rules 2026-12-16)
+- Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
+- Plan step: 6 of docs/rules/REFACTOR-PLAN.md
+- Found by: `scripts/scan.sh v8 R01`
+- Count: 99 (line numbers count without the `// task` comments)
+
+## Fix
+
+Rename each function with the suffix the scan asks for (Fon writes state, draws, prints or calls a Fon; Fof does none of these). Delete this folder and the `// task 00077` comments in the commit that fixes the last line below, and update tasks/INDEX.md.
+
+## Violations
+
+- `base.cx:168` `soldierAdd`: no suffix, wants Fon
+- `base.cx:177` `soldiersReset`: no suffix, wants Fon
+- `base.cx:190` `zombiesBaseSpawn`: no suffix, wants Fon
+- `base.cx:209` `soldierCandidatesFind`: no suffix, wants Fon
+- `base.cx:225` `soldiersUpdate`: no suffix, wants Fon
+- `base.cx:246` `soldierThink`: no suffix, wants Fon
+- `base.cx:353` `soldierHurt`: no suffix, wants Fon
+- `base.cx:366` `soldierSay`: no suffix, wants Fon
+- `base.cx:380` `soldiersDraw`: no suffix, wants Fon
+- `base.cx:404` `soldierDraw`: no suffix, wants Fon
+- `base.cx:422` `soldiersBake`: no suffix, wants Fon
+- `base.cx:432` `soldierParts`: no suffix, wants Fon
+- `base.cx:455` `v4KindDraw`: no suffix, wants Fon
+- `base.cx:513` `wireDraw`: no suffix, wants Fon
+- `base.cx:548` `truckDraw`: no suffix, wants Fon
+- `base.cx:571` `jeepDraw`: no suffix, wants Fon
+- `base.cx:586` `trainCarDraw`: no suffix, wants Fon
+- `base.cx:605` `soldierFarDraw`: no suffix, wants Fon
+- `base.cx:69` `wireAdd`: no suffix, wants Fon
+- `base.cx:73` `sandbagsAdd`: no suffix, wants Fon
+- `base.cx:79` `tentAdd`: no suffix, wants Fon
+- `base.cx:89` `tableAdd`: no suffix, wants Fon
+- `base.cx:93` `baseBuild`: no suffix, wants Fon
+- `clues.cx:131` `interactV4`: no suffix, wants Fon
+- `clues.cx:201` `undergroundSet`: no suffix, wants Fon
+- `clues.cx:210` `stationEnter`: no suffix, wants Fon
+- `clues.cx:232` `stationLeave`: no suffix, wants Fon
+- `clues.cx:261` `foodSay`: no suffix, wants Fon
+- `clues.cx:270` `foodUpdate`: no suffix, wants Fon
+- `clues.cx:310` `cluesDraw`: no suffix, wants Fon
+- `clues.cx:328` `cluesBuild`: no suffix, wants Fon
+- `clues.cx:36` `cluesReset`: no suffix, wants Fon
+- `clues.cx:47` `clueSay`: no suffix, wants Fon
+- `clues.cx:62` `clueNear`: no suffix, wants Fof
+- `clues.cx:73` `clueRead`: no suffix, wants Fon
+- `clues.cx:84` `cluesUpdate`: no suffix, wants Fon
+- `coast.cx:1007` `playThroughUpdate`: no suffix, wants Fon
+- `coast.cx:152` `coastReset`: no suffix, wants Fon
+- `coast.cx:166` `seaBlocked`: no suffix, wants Fof
+- `coast.cx:184` `coastLampAdd`: no suffix, wants Fon
+- `coast.cx:194` `coastBuild`: no suffix, wants Fon
+- `coast.cx:232` `coveBuild`: no suffix, wants Fon
+- `coast.cx:248` `rigBuild`: no suffix, wants Fon
+- `coast.cx:308` `secretBaseBuild`: no suffix, wants Fon
+- `coast.cx:367` `v6KindDraw`: no suffix, wants Fon
+- `coast.cx:401` `v6Bake`: no suffix, wants Fon
+- `coast.cx:412` `boatParts`: no suffix, wants Fon
+- `coast.cx:429` `leninParts`: no suffix, wants Fon
+- `coast.cx:447` `coastUpdate`: no suffix, wants Fon
+- `coast.cx:515` `storySay`: no suffix, wants Fon
+- `coast.cx:521` `goalSet`: no suffix, wants Fon
+- `coast.cx:534` `boatSeat`: no suffix, wants Fon
+- `coast.cx:543` `boatNearDock`: no suffix, wants Fof
+- `coast.cx:554` `boatMount`: no suffix, wants Fon
+- `coast.cx:575` `boatLeave`: no suffix, wants Fon
+- `coast.cx:603` `boatBlocked`: no suffix, wants Fof
+- `coast.cx:610` `boatUpdate`: no suffix, wants Fon
+- `coast.cx:677` `coastInteract`: no suffix, wants Fon
+- `coast.cx:753` `secretBaseEnter`: no suffix, wants Fon
+- `coast.cx:773` `trooperAddAt`: no suffix, wants Fon
+- `coast.cx:786` `storyEnd`: no suffix, wants Fon
+- `coast.cx:795` `companionsFound`: no suffix, wants Fof
+- `coast.cx:807` `coastPromptText`: no suffix, wants Fon
+- `coast.cx:834` `coastDraw`: no suffix, wants Fon
+- `coast.cx:858` `signBoardDraw`: no suffix, wants Fon
+- `coast.cx:864` `coastSignsPrepare`: no suffix, wants Fon
+- `coast.cx:888` `hudSendV6`: no suffix, wants Fon
+- `coast.cx:895` `guardsHold`: no suffix, wants Fon
+- `coast.cx:903` `sceneSetupV6`: no suffix, wants Fon
+- `coast.cx:977` `sceneUpdateV6`: no suffix, wants Fon
+- `farm.cx:122` `farmInside`: no suffix, wants Fof
+- `farm.cx:126` `farmTanksLeft`: no suffix, wants Fof
+- `farm.cx:141` `farmUpdate`: no suffix, wants Fon
+- `farm.cx:203` `farmTankInReach`: no suffix, wants Fof
+- `farm.cx:224` `farmTankShot`: no suffix, wants Fof
+- `farm.cx:244` `farmTankDamage`: no suffix, wants Fon
+- `farm.cx:275` `farmDestroy`: no suffix, wants Fon
+- `farm.cx:301` `farmShaftNear`: no suffix, wants Fof
+- `farm.cx:309` `farmShaftUse`: no suffix, wants Fon
+- `farm.cx:348` `farmDraw`: no suffix, wants Fon
+- `farm.cx:399` `farmTankDraw`: no suffix, wants Fon
+- `farm.cx:42` `farmReset`: no suffix, wants Fon
+- `farm.cx:70` `farmBuild`: no suffix, wants Fon
+- `hall.cx:101` `hallParts`: no suffix, wants Fon
+- `hall.cx:209` `hallFlamesParts`: no suffix, wants Fon
+- `hall.cx:222` `hallRankParts`: no suffix, wants Fon
+- `hall.cx:232` `hallDraw`: no suffix, wants Fon
+- `hall.cx:254` `hallSceneSetup`: no suffix, wants Fon
+- `hall.cx:27` `hallColumnParts`: no suffix, wants Fon
+- `hall.cx:41` `hallGalleryParts`: no suffix, wants Fon
+- `hall.cx:65` `hallStatueParts`: no suffix, wants Fon
+- `under.cx:147` `zombiesUnderSpawn`: no suffix, wants Fon
+- `under.cx:157` `generatorUpdate`: no suffix, wants Fon
+- `under.cx:198` `generatorInReach`: no suffix, wants Fof
+- `under.cx:209` `generatorDamage`: no suffix, wants Fon
+- `under.cx:237` `underDraw`: no suffix, wants Fon
+- `under.cx:261` `generatorDraw`: no suffix, wants Fon
+- `under.cx:31` `generatorReset`: no suffix, wants Fon
+- `under.cx:42` `underBuild`: no suffix, wants Fon

@@ -1,0 +1,93 @@
+# 00145 R06: nouns named <System>[<Object>]<Noun>, system player
+
+- Status: open
+- Version: v8
+- Kind: refactor (Synth rules 2026-12-16)
+- Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
+- Plan step: 6 of docs/rules/REFACTOR-PLAN.md
+- Found by: `scripts/scan.sh v8 R06`
+- Count: 77 (line numbers count without the `// task` comments)
+
+## Fix
+
+Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it to that system's package. Delete this folder and the `// task 00145` comments in the commit that fixes the last line below, and update tasks/INDEX.md.
+
+## Violations
+
+- `player.cx:10` `StateGlide`: const lacks system prefix Player
+- `player.cx:11` `StateFinisher`: const lacks system prefix Player
+- `player.cx:128` `player`: var lacks system prefix Player
+- `player.cx:12` `StateDead`: const lacks system prefix Player
+- `player.cx:13` `StateLadder`: const lacks system prefix Player
+- `player.cx:14` `StateHang`: const lacks system prefix Player
+- `player.cx:15` `StateBus`: const lacks system prefix Player
+- `player.cx:17` `WeaponFists`: const lacks system prefix Player
+- `player.cx:18` `WeaponKnife`: const lacks system prefix Player
+- `player.cx:19` `WeaponAxe`: const lacks system prefix Player
+- `player.cx:20` `WeaponPistol`: const lacks system prefix Player
+- `player.cx:25` `KeyForward`: const lacks system prefix Player
+- `player.cx:26` `KeyLeft`: const lacks system prefix Player
+- `player.cx:27` `KeyBack`: const lacks system prefix Player
+- `player.cx:28` `KeyRight`: const lacks system prefix Player
+- `player.cx:29` `KeyJump`: const lacks system prefix Player
+- `player.cx:30` `KeyRun`: const lacks system prefix Player
+- `player.cx:31` `KeySlide`: const lacks system prefix Player
+- `player.cx:32` `KeyUse`: const lacks system prefix Player
+- `player.cx:33` `KeyRadio`: const lacks system prefix Player
+- `player.cx:34` `KeyTune`: const lacks system prefix Player
+- `player.cx:35` `KeyFists`: const lacks system prefix Player
+- `player.cx:36` `KeyKnife`: const lacks system prefix Player
+- `player.cx:37` `KeyAxe`: const lacks system prefix Player
+- `player.cx:38` `KeyPistol`: const lacks system prefix Player
+- `player.cx:39` `KeyCycle`: const lacks system prefix Player
+- `player.cx:40` `KeyAttack`: const lacks system prefix Player
+- `player.cx:41` `KeyFollow`: const lacks system prefix Player
+- `player.cx:42` `KeyStay`: const lacks system prefix Player
+- `player.cx:43` `KeyBandage`: const lacks system prefix Player
+- `player.cx:44` `KeyEat`: const lacks system prefix Player
+- `player.cx:45` `KeyLight`: const lacks system prefix Player
+- `player.cx:46` `KeyCount`: const lacks system prefix Player
+- `player.cx:48` `Gravity`: const lacks system prefix Player
+- `player.cx:49` `BodyRadius`: const lacks system prefix Player
+- `player.cx:50` `BodyHeight`: const lacks system prefix Player
+- `player.cx:51` `StepHeight`: const lacks system prefix Player
+- `player.cx:53` `Input`: type lacks system prefix Player
+- `player.cx:578` `PromptNone`: const lacks system prefix Player
+- `player.cx:579` `PromptFinisher`: const lacks system prefix Player
+- `player.cx:580` `PromptAxe`: const lacks system prefix Player
+- `player.cx:581` `PromptGlider`: const lacks system prefix Player
+- `player.cx:582` `PromptLeave`: const lacks system prefix Player
+- `player.cx:583` `PromptStairs`: const lacks system prefix Player
+- `player.cx:584` `PromptAmmo`: const lacks system prefix Player
+- `player.cx:585` `PromptNoFuel`: const lacks system prefix Player
+- `player.cx:586` `PromptRefuel`: const lacks system prefix Player
+- `player.cx:587` `PromptBenchEmpty`: const lacks system prefix Player
+- `player.cx:588` `PromptLadderDown`: const lacks system prefix Player
+- `player.cx:589` `PromptBus`: const lacks system prefix Player
+- `player.cx:590` `PromptBusLeave`: const lacks system prefix Player
+- `player.cx:591` `PromptBusFit`: const lacks system prefix Player
+- `player.cx:592` `PromptKiosk`: const lacks system prefix Player
+- `player.cx:593` `PromptKioskDark`: const lacks system prefix Player
+- `player.cx:594` `PromptStationUp`: const lacks system prefix Player
+- `player.cx:595` `PromptClue`: const lacks system prefix Player
+- `player.cx:596` `PromptFarmDoor`: const lacks system prefix Player
+- `player.cx:597` `PromptShaftUp`: const lacks system prefix Player
+- `player.cx:598` `PromptShaftDown`: const lacks system prefix Player
+- `player.cx:599` `PromptPickup`: const lacks system prefix Player
+- `player.cx:5` `StateWalk`: const lacks system prefix Player
+- `player.cx:600` `PromptCraft`: const lacks system prefix Player
+- `player.cx:601` `PromptGive`: const lacks system prefix Player
+- `player.cx:66` `input`: var lacks system prefix Player
+- `player.cx:673` `axeTaken`: var lacks system prefix Player
+- `player.cx:674` `ammoTaken`: var lacks system prefix Player
+- `player.cx:675` `AxeX`: const lacks system prefix Player
+- `player.cx:676` `AxeZ`: const lacks system prefix Player
+- `player.cx:677` `AmmoX`: const lacks system prefix Player
+- `player.cx:678` `AmmoZ`: const lacks system prefix Player
+- `player.cx:679` `StairsX`: const lacks system prefix Player
+- `player.cx:67` `keyCodes`: var lacks system prefix Player
+- `player.cx:680` `StairsZ`: const lacks system prefix Player
+- `player.cx:6` `StateVault`: const lacks system prefix Player
+- `player.cx:7` `StateClimb`: const lacks system prefix Player
+- `player.cx:8` `StateWallRun`: const lacks system prefix Player
+- `player.cx:9` `StateSlide`: const lacks system prefix Player

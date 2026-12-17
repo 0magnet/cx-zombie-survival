@@ -1,0 +1,3 @@
+contains lines.txt You won't oppress me!
+contains lines.txt @sfx battlecry
+contains lines.txt @ev charge 1

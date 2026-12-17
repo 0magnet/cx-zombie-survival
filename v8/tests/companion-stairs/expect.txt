@@ -1,0 +1,2 @@
+contains lines.txt @ev companion under 0
+contains state.txt "f0":1

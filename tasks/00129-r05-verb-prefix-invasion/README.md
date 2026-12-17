@@ -1,0 +1,99 @@
+# 00129 R05: verbs named <System>[<Object>]<Verb>Fof|Fon, system invasion
+
+- Status: open
+- Version: v8
+- Kind: refactor (Synth rules 2026-12-16)
+- Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
+- Plan step: 6 of docs/rules/REFACTOR-PLAN.md
+- Found by: `scripts/scan.sh v8 R05`
+- Count: 83 (line numbers count without the `// task` comments)
+
+## Fix
+
+Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of docs/rules/NAMING.md, and move it to that system's package. Delete this folder and the `// task 00129` comments in the commit that fixes the last line below, and update tasks/INDEX.md.
+
+## Violations
+
+- `invasion.cx:1000` `invasionDraw`: verb lacks system prefix Invasion
+- `invasion.cx:1071` `invadersBake`: verb lacks system prefix Invasion
+- `invasion.cx:1122` `trooperParts`: verb lacks system prefix Invasion
+- `invasion.cx:1138` `trooperDraw`: verb lacks system prefix Invasion
+- `invasion.cx:1168` `trooperFarDraw`: verb lacks system prefix Invasion
+- `invasion.cx:1188` `moleParts`: verb lacks system prefix Invasion
+- `invasion.cx:1229` `moleDraw`: verb lacks system prefix Invasion
+- `invasion.cx:1250` `moleFarDraw`: verb lacks system prefix Invasion
+- `invasion.cx:1263` `zeppelinParts`: verb lacks system prefix Invasion
+- `invasion.cx:1325` `zeppelinDraw`: verb lacks system prefix Invasion
+- `invasion.cx:132` `invasionReset`: verb lacks system prefix Invasion
+- `invasion.cx:1345` `emblemDraw`: verb lacks system prefix Invasion
+- `invasion.cx:1366` `starFlatDraw`: verb lacks system prefix Invasion
+- `invasion.cx:1379` `molesActive`: verb lacks system prefix Invasion
+- `invasion.cx:1391` `zeppelinsActive`: verb lacks system prefix Invasion
+- `invasion.cx:1404` `moleAt`: verb lacks system prefix Invasion
+- `invasion.cx:1417` `zeppelinAt`: verb lacks system prefix Invasion
+- `invasion.cx:1425` `invasionMusicNear`: verb lacks system prefix Invasion
+- `invasion.cx:159` `invasionBuild`: verb lacks system prefix Invasion
+- `invasion.cx:167` `invasionStart`: verb lacks system prefix Invasion
+- `invasion.cx:184` `invasionSpot`: verb lacks system prefix Invasion
+- `invasion.cx:201` `invasionUpdate`: verb lacks system prefix Invasion
+- `invasion.cx:262` `troopersActive`: verb lacks system prefix Invasion
+- `invasion.cx:275` `trooperSlot`: verb lacks system prefix Invasion
+- `invasion.cx:288` `trooperAdd`: verb lacks system prefix Invasion
+- `invasion.cx:300` `squadSpawn`: verb lacks system prefix Invasion
+- `invasion.cx:317` `troopersUpdate`: verb lacks system prefix Invasion
+- `invasion.cx:357` `trooperThink`: verb lacks system prefix Invasion
+- `invasion.cx:436` `trooperDamage`: verb lacks system prefix Invasion
+- `invasion.cx:461` `trooperInReach`: verb lacks system prefix Invasion
+- `invasion.cx:485` `moleSpawn`: verb lacks system prefix Invasion
+- `invasion.cx:505` `molesUpdate`: verb lacks system prefix Invasion
+- `invasion.cx:522` `moleUpdate`: verb lacks system prefix Invasion
+- `invasion.cx:615` `moleInReach`: verb lacks system prefix Invasion
+- `invasion.cx:636` `moleDamage`: verb lacks system prefix Invasion
+- `invasion.cx:659` `zeppelinSpawn`: verb lacks system prefix Invasion
+- `invasion.cx:674` `zeppelinsUpdate`: verb lacks system prefix Invasion
+- `invasion.cx:691` `zeppelinFly`: verb lacks system prefix Invasion
+- `invasion.cx:713` `zeppelinFall`: verb lacks system prefix Invasion
+- `invasion.cx:735` `zeppelinShot`: verb lacks system prefix Invasion
+- `invasion.cx:758` `zeppelinDamage`: verb lacks system prefix Invasion
+- `invasion.cx:779` `bombSlot`: verb lacks system prefix Invasion
+- `invasion.cx:790` `bombDrop`: verb lacks system prefix Invasion
+- `invasion.cx:801` `shellFire`: verb lacks system prefix Invasion
+- `invasion.cx:813` `bombsUpdate`: verb lacks system prefix Invasion
+- `invasion.cx:841` `invasionBlast`: verb lacks system prefix Invasion
+- `invasion.cx:913` `invasionMelee`: verb lacks system prefix Invasion
+- `invasion.cx:939` `invasionShot`: verb lacks system prefix Invasion
+- `rally.cx:112` `hammerSickleDraw`: verb lacks system prefix Invasion
+- `rally.cx:138` `wolfHeadDraw`: verb lacks system prefix Invasion
+- `rally.cx:166` `wolfInsigniaDraw`: verb lacks system prefix Invasion
+- `rally.cx:178` `bannerParts`: verb lacks system prefix Invasion
+- `rally.cx:240` `bannerStyleSet`: verb lacks system prefix Invasion
+- `rally.cx:248` `bannerMastParts`: verb lacks system prefix Invasion
+- `rally.cx:263` `facadeBannerParts`: verb lacks system prefix Invasion
+- `rally.cx:273` `brazierParts`: verb lacks system prefix Invasion
+- `rally.cx:286` `torchPostParts`: verb lacks system prefix Invasion
+- `rally.cx:294` `flameParts`: verb lacks system prefix Invasion
+- `rally.cx:315` `brownShirtParts`: verb lacks system prefix Invasion
+- `rally.cx:384` `rallyBake`: verb lacks system prefix Invasion
+- `rally.cx:416` `rallyBakeStep`: verb lacks system prefix Invasion
+- `rally.cx:486` `rallyBakeFinish`: verb lacks system prefix Invasion
+- `rally.cx:494` `rallyRankParts`: verb lacks system prefix Invasion
+- `rally.cx:507` `rallyUpload`: verb lacks system prefix Invasion
+- `rally.cx:530` `rallyGroundParts`: verb lacks system prefix Invasion
+- `rally.cx:59` `emblemPlace`: verb lacks system prefix Invasion
+- `rally.cx:608` `rallyCrowdParts`: verb lacks system prefix Invasion
+- `rally.cx:612` `rallyTorchParts`: verb lacks system prefix Invasion
+- `rally.cx:617` `rallyInnerAngle`: verb lacks system prefix Invasion
+- `rally.cx:621` `rallyOuterAngle`: verb lacks system prefix Invasion
+- `rally.cx:628` `rallyCrowdDraw`: verb lacks system prefix Invasion
+- `rally.cx:647` `rallyFlamesParts`: verb lacks system prefix Invasion
+- `rally.cx:666` `streetDressingParts`: verb lacks system prefix Invasion
+- `rally.cx:721` `farmDressingParts`: verb lacks system prefix Invasion
+- `rally.cx:748` `rallyBuild`: verb lacks system prefix Invasion
+- `rally.cx:76` `emblemBox`: verb lacks system prefix Invasion
+- `rally.cx:773` `rallyReset`: verb lacks system prefix Invasion
+- `rally.cx:785` `rallyUpdate`: verb lacks system prefix Invasion
+- `rally.cx:814` `rallyDraw`: verb lacks system prefix Invasion
+- `rally.cx:850` `sceneSetupV7`: verb lacks system prefix Invasion
+- `rally.cx:86` `emblemBar`: verb lacks system prefix Invasion
+- `rally.cx:91` `emblemDisc`: verb lacks system prefix Invasion
+- `rally.cx:99` `emblemRing`: verb lacks system prefix Invasion

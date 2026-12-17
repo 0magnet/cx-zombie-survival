@@ -1,0 +1,4 @@
+contains lines.txt @ev ending
+contains lines.txt @ev goal 4
+contains card.txt PLACEHOLDER ENDING
+contains card.txt needs Synth

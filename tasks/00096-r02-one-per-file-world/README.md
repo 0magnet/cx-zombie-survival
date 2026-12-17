@@ -1,0 +1,111 @@
+# 00096 R02: one function, type, enum or constant group per file, system world
+
+- Status: open
+- Version: v8
+- Kind: refactor (Synth rules 2026-12-16)
+- Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
+- Plan step: 6 of docs/rules/REFACTOR-PLAN.md
+- Found by: `scripts/scan.sh v8 R02`
+- Count: 95 (line numbers count without the `// task` comments)
+
+## Fix
+
+Split each declaration into its own file, named as in docs/rules/NAMING.md. Delete this folder and the `// task 00096` comments in the commit that fixes the last line below, and update tasks/INDEX.md.
+
+## Violations
+
+- `night.cx:10` `var neonY`: declaration 3 of 15 in the file
+- `night.cx:11` `var neonZ`: declaration 4 of 15 in the file
+- `night.cx:12` `var neonYaw`: declaration 5 of 15 in the file
+- `night.cx:137` `func neonsDraw`: declaration 15 of 15 in the file
+- `night.cx:13` `var neonW`: declaration 6 of 15 in the file
+- `night.cx:14` `var neonH`: declaration 7 of 15 in the file
+- `night.cx:15` `var neonR`: declaration 8 of 15 in the file
+- `night.cx:16` `var neonG`: declaration 9 of 15 in the file
+- `night.cx:17` `var neonB`: declaration 10 of 15 in the file
+- `night.cx:18` `var neonCount`: declaration 11 of 15 in the file
+- `night.cx:22` `func lampAdd`: declaration 12 of 15 in the file
+- `night.cx:65` `func neonAdd`: declaration 13 of 15 in the file
+- `night.cx:90` `func nightBuild`: declaration 14 of 15 in the file
+- `night.cx:9` `var neonX`: declaration 2 of 15 in the file
+- `outskirts.cx:10` `func gableAdd`: declaration 2 of 11 in the file
+- `outskirts.cx:136` `func benchDraw`: declaration 6 of 11 in the file
+- `outskirts.cx:151` `func gableDraw`: declaration 7 of 11 in the file
+- `outskirts.cx:174` `func fenceDraw`: declaration 8 of 11 in the file
+- `outskirts.cx:199` `func logsDraw`: declaration 9 of 11 in the file
+- `outskirts.cx:20` `func fenceAdd`: declaration 3 of 11 in the file
+- `outskirts.cx:228` `func waterTowerDraw`: declaration 10 of 11 in the file
+- `outskirts.cx:244` `func sawhorseDraw`: declaration 11 of 11 in the file
+- `outskirts.cx:27` `func houseAdd`: declaration 4 of 11 in the file
+- `outskirts.cx:41` `func outskirtsBuild`: declaration 5 of 11 in the file
+- `vertical.cx:155` `func ladderFor`: declaration 21 of 33 in the file
+- `vertical.cx:15` `enum Ladder`: declaration 2 of 33 in the file
+- `vertical.cx:16` `enum LadderClimb`: declaration 3 of 33 in the file
+- `vertical.cx:174` `func ladderGrabTry`: declaration 22 of 33 in the file
+- `vertical.cx:17` `enum LadderZombie`: declaration 4 of 33 in the file
+- `vertical.cx:18` `enum LadderSurvivor`: declaration 5 of 33 in the file
+- `vertical.cx:201` `func ladderDownNear`: declaration 23 of 33 in the file
+- `vertical.cx:212` `func ladderDownStart`: declaration 24 of 33 in the file
+- `vertical.cx:229` `func ladderMove`: declaration 25 of 33 in the file
+- `vertical.cx:22` `var ladderX`: declaration 6 of 33 in the file
+- `vertical.cx:23` `var ladderZ`: declaration 7 of 33 in the file
+- `vertical.cx:24` `var ladderBottom`: declaration 8 of 33 in the file
+- `vertical.cx:25` `var ladderTop`: declaration 9 of 33 in the file
+- `vertical.cx:26` `var ladderFaceX`: declaration 10 of 33 in the file
+- `vertical.cx:27` `var ladderFaceZ`: declaration 11 of 33 in the file
+- `vertical.cx:280` `func ledgeGrabTry`: declaration 26 of 33 in the file
+- `vertical.cx:28` `var ladderExitX`: declaration 12 of 33 in the file
+- `vertical.cx:29` `var ladderExitZ`: declaration 13 of 33 in the file
+- `vertical.cx:30` `var ladderCount`: declaration 14 of 33 in the file
+- `vertical.cx:33` `func ladderAdd`: declaration 15 of 33 in the file
+- `vertical.cx:349` `func hangMove`: declaration 27 of 33 in the file
+- `vertical.cx:413` `func solidUnder`: declaration 28 of 33 in the file
+- `vertical.cx:431` `func surfaceCheck`: declaration 29 of 33 in the file
+- `vertical.cx:455` `func zombieLadderClimb`: declaration 30 of 33 in the file
+- `vertical.cx:472` `func survivorLadderClimb`: declaration 31 of 33 in the file
+- `vertical.cx:492` `func survivorUpward`: declaration 32 of 33 in the file
+- `vertical.cx:521` `func verticalDraw`: declaration 33 of 33 in the file
+- `vertical.cx:60` `func gratingAdd`: declaration 16 of 33 in the file
+- `vertical.cx:65` `func planksAdd`: declaration 17 of 33 in the file
+- `vertical.cx:70` `func railAdd`: declaration 18 of 33 in the file
+- `vertical.cx:74` `func poleAdd`: declaration 19 of 33 in the file
+- `vertical.cx:84` `func verticalBuild`: declaration 20 of 33 in the file
+- `world.cx:103` `func buildingAdd`: declaration 16 of 40 in the file
+- `world.cx:108` `func parapetAdd`: declaration 17 of 40 in the file
+- `world.cx:115` `func carAdd`: declaration 18 of 40 in the file
+- `world.cx:124` `func treeAdd`: declaration 19 of 40 in the file
+- `world.cx:128` `func cityBuild`: declaration 20 of 40 in the file
+- `world.cx:14` `enum KindWater`: declaration 2 of 40 in the file
+- `world.cx:246` `enum GridCells`: declaration 21 of 40 in the file
+- `world.cx:248` `enum Grid`: declaration 22 of 40 in the file
+- `world.cx:249` `enum GridItem`: declaration 23 of 40 in the file
+- `world.cx:251` `var gridStart`: declaration 24 of 40 in the file
+- `world.cx:252` `var gridItems`: declaration 25 of 40 in the file
+- `world.cx:254` `func gridCellX`: declaration 26 of 40 in the file
+- `world.cx:265` `func gridCellZ`: declaration 27 of 40 in the file
+- `world.cx:26` `enum Region`: declaration 3 of 40 in the file
+- `world.cx:276` `func gridBuild`: declaration 28 of 40 in the file
+- `world.cx:31` `enum Solid`: declaration 4 of 40 in the file
+- `world.cx:325` `func solidAt`: declaration 29 of 40 in the file
+- `world.cx:32` `enum MapMin`: declaration 5 of 40 in the file
+- `world.cx:33` `enum MapMax`: declaration 6 of 40 in the file
+- `world.cx:343` `func groundAt`: declaration 30 of 40 in the file
+- `world.cx:367` `func bodyMove`: declaration 31 of 40 in the file
+- `world.cx:38` `enum Roof`: declaration 7 of 40 in the file
+- `world.cx:398` `func lineClear`: declaration 32 of 40 in the file
+- `world.cx:415` `func rayHitDistance`: declaration 33 of 40 in the file
+- `world.cx:430` `func slabEnter`: declaration 34 of 40 in the file
+- `world.cx:445` `func rayBoxDistance`: declaration 35 of 40 in the file
+- `world.cx:44` `enum Under`: declaration 8 of 40 in the file
+- `world.cx:462` `func inView`: declaration 36 of 40 in the file
+- `world.cx:474` `func worldMeshBuild`: declaration 37 of 40 in the file
+- `world.cx:47` `type Solid`: declaration 9 of 40 in the file
+- `world.cx:491` `func worldDraw`: declaration 38 of 40 in the file
+- `world.cx:499` `func solidDraw`: declaration 39 of 40 in the file
+- `world.cx:592` `func carDraw`: declaration 40 of 40 in the file
+- `world.cx:63` `var solids`: declaration 10 of 40 in the file
+- `world.cx:64` `var solidCount`: declaration 11 of 40 in the file
+- `world.cx:69` `var solidAdded`: declaration 12 of 40 in the file
+- `world.cx:71` `func solidAdd`: declaration 13 of 40 in the file
+- `world.cx:88` `func solidLastSet`: declaration 14 of 40 in the file
+- `world.cx:97` `func decorAdd`: declaration 15 of 40 in the file

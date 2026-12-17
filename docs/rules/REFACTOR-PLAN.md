@@ -1,0 +1,110 @@
+# Refactor plan for v8
+
+v8 starts as a copy of v7 (468 functions, 26 types, 142 globals and 527
+constants in 26 files, one package). Each step below is one or more
+commits that each build and pass every test in `v8/tests`, and the frame
+rate of scenes 0, 60 and 75 stays within 5% of v7. A step is done when
+its rules scan to zero with `scripts/scan.sh v8 <rules>`; it then deletes
+the task folders of those rules and their `// task` comments (R17).
+
+The counts after each step are what the scans and a count of the
+inlined functions give today; they are targets, and each step records
+the real numbers in `v8/CHANGES.md`.
+
+## Step 0 (done in phase 1): rules, scans, tasks
+
+v8 copied from v7. `docs/rules/` written, `scripts/scan.sh` and
+`scripts/scan-inventory.sh` added, one task folder per rule and system
+under `tasks/`, a `// task` comment above each violating declaration in
+v8. No code change; the tests run as in v7. 142 rule task folders
+(00077 to 00218) and 4 bug task folders (00219 to 00222), listed in
+`tasks/INDEX.md`.
+
+## Step 1: load the sources as a folder
+
+`game.js` writes the sources to `/home/cx/src/` and passes that one
+folder to cx, and reads the file list from `v8/files.txt`, made by
+`ls *.cx`. This lifts the browser's 8 KB argv cap that stops at about
+200 files (see `NAMING.md`). Test: all tests, plus the 501 file
+experiment of phase 1. Counts unchanged.
+
+## Step 1b: Synth's four gameplay bugs
+
+Fixed before the refactor, each with a new play test in `v8/tests`, so
+the tests then guard the refactor against bringing them back:
+
+- 00219 girl bosses invisible in the sewer: the frame loop draws no
+  survivors underground. Trivial, one call moved.
+- 00221 a finisher stops the player: `playerUpdate` returns early in the
+  finisher state. Small.
+- 00220 camera glitch with the gun, aiming and some weapons: cause not
+  found yet; first a frame by frame repro, then the fix.
+- 00222 streets too dark: fog color, ambient and lamp reach, with a
+  brightness floor checked on screenshots of the repro scenes and the
+  frame rate measured.
+
+## Step 2: inline the one and two use functions (R14)
+
+Inline the 174 functions that `R14` lists into their callers, one
+source file per commit. Functions 468 to about 294. Doing this first
+means the later renames and splits touch fewer functions.
+
+## Step 3: main calls init, update and teardown (R08, R09, R10)
+
+- Split each `Reset` into `AreaUnload` and `AreaLoad` verbs of its system.
+- `main` calls each system's init, area load, update, draw and area
+  unload in a fixed order; no init, update or unload verb calls another.
+  Per object updates (`zombieUpdate` under `zombiesUpdate`) are inlined
+  into the system update.
+- The scene setups (`sceneSetup` to `sceneSetupV7`) become a scene table
+  (data) and one `SurvivalSceneLoadFon` that main calls after the area
+  loads.
+
+Violations R08 37, R09 22, R10 6 to 0. About 15 more functions (one
+load and one unload per area system, less the resets).
+
+## Step 4: the state class (R11, R12, R13)
+
+Add `SurvivalState`, `SurvivalStateGlobal` and `SurvivalStateArea`, and
+`var survivalState SurvivalState` in main. Move the globals into them,
+one system per commit in the order math, input, render, world, player,
+combat, item, radio, vehicle, npc, invasion, site, survival. Each global
+becomes a field of a pool or a singleton (the G and A columns of
+`NAMING.md`); the static tables of an area (`clueX`, `benchX`,
+`farmTankX` and the like) are written by that system's area load. Local
+noun instances become pool slots. Globals 142 to 1; R11 159, R12 2 and
+R13 144 to 0 except the save and load, which is step 7.
+
+## Step 5: no strings on the frame path (R16)
+
+Text tables go to `SurvivalStateGlobal`; `SurvivalSayFon(table, line)`
+is the one place that formats them. `survivorSay` and the other say
+verbs pass indexes. R16 9 to 0.
+
+## Step 6: packages, names and one thing per file (R01 to R07, R15)
+
+One system per commit, same order as step 4:
+
+1. move its functions and nouns to `package <system>`,
+2. rename them to the `NAMING.md` scheme with the Fof or Fon suffix,
+3. split them into one file each, `survival.<system>[.<object>].<Name>.cx`,
+4. update every caller and `files.txt`.
+
+After the last system the 26 v7 files are gone. Target: about 300 verb
+files, 55 type files (26 types, about 25 pools, the 3 state types) and
+about 80 enum and constant group files, so about 435 files in all.
+R01 467, R02 827, R03 26, R04 26, R05 467, R06 672, R07 32, R15 10 to 0.
+
+## Step 7: save and load (R13)
+
+`SurvivalStateSaveFon` writes `survivalState` to the browser's local
+storage and `SurvivalStateLoadFon` reads it back; with the area load and
+unload of step 3 that gives a clean save, load, init and teardown.
+Test: a new scene that saves, unloads, loads and checks the player, the
+zombie pool and a site.
+
+## Step 8: v8 live
+
+Full scan at zero, every task folder of R01 to R16 deleted, all tests
+pass, frame rate within 5% of v7, `v8/CHANGES.md` written, v8 linked from
+the top page.

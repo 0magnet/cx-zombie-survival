@@ -1,0 +1,115 @@
+# 00125 R05: verbs named <System>[<Object>]<Verb>Fof|Fon, system site
+
+- Status: open
+- Version: v8
+- Kind: refactor (Synth rules 2026-12-16)
+- Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
+- Plan step: 6 of docs/rules/REFACTOR-PLAN.md
+- Found by: `scripts/scan.sh v8 R05`
+- Count: 99 (line numbers count without the `// task` comments)
+
+## Fix
+
+Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of docs/rules/NAMING.md, and move it to that system's package. Delete this folder and the `// task 00125` comments in the commit that fixes the last line below, and update tasks/INDEX.md.
+
+## Violations
+
+- `base.cx:168` `soldierAdd`: verb lacks system prefix Site
+- `base.cx:177` `soldiersReset`: verb lacks system prefix Site
+- `base.cx:190` `zombiesBaseSpawn`: verb lacks system prefix Site
+- `base.cx:209` `soldierCandidatesFind`: verb lacks system prefix Site
+- `base.cx:225` `soldiersUpdate`: verb lacks system prefix Site
+- `base.cx:246` `soldierThink`: verb lacks system prefix Site
+- `base.cx:353` `soldierHurt`: verb lacks system prefix Site
+- `base.cx:366` `soldierSay`: verb lacks system prefix Site
+- `base.cx:380` `soldiersDraw`: verb lacks system prefix Site
+- `base.cx:404` `soldierDraw`: verb lacks system prefix Site
+- `base.cx:422` `soldiersBake`: verb lacks system prefix Site
+- `base.cx:432` `soldierParts`: verb lacks system prefix Site
+- `base.cx:455` `v4KindDraw`: verb lacks system prefix Site
+- `base.cx:513` `wireDraw`: verb lacks system prefix Site
+- `base.cx:548` `truckDraw`: verb lacks system prefix Site
+- `base.cx:571` `jeepDraw`: verb lacks system prefix Site
+- `base.cx:586` `trainCarDraw`: verb lacks system prefix Site
+- `base.cx:605` `soldierFarDraw`: verb lacks system prefix Site
+- `base.cx:69` `wireAdd`: verb lacks system prefix Site
+- `base.cx:73` `sandbagsAdd`: verb lacks system prefix Site
+- `base.cx:79` `tentAdd`: verb lacks system prefix Site
+- `base.cx:89` `tableAdd`: verb lacks system prefix Site
+- `base.cx:93` `baseBuild`: verb lacks system prefix Site
+- `clues.cx:131` `interactV4`: verb lacks system prefix Site
+- `clues.cx:201` `undergroundSet`: verb lacks system prefix Site
+- `clues.cx:210` `stationEnter`: verb lacks system prefix Site
+- `clues.cx:232` `stationLeave`: verb lacks system prefix Site
+- `clues.cx:261` `foodSay`: verb lacks system prefix Site
+- `clues.cx:270` `foodUpdate`: verb lacks system prefix Site
+- `clues.cx:310` `cluesDraw`: verb lacks system prefix Site
+- `clues.cx:328` `cluesBuild`: verb lacks system prefix Site
+- `clues.cx:36` `cluesReset`: verb lacks system prefix Site
+- `clues.cx:47` `clueSay`: verb lacks system prefix Site
+- `clues.cx:62` `clueNear`: verb lacks system prefix Site
+- `clues.cx:73` `clueRead`: verb lacks system prefix Site
+- `clues.cx:84` `cluesUpdate`: verb lacks system prefix Site
+- `coast.cx:1007` `playThroughUpdate`: verb lacks system prefix Site
+- `coast.cx:152` `coastReset`: verb lacks system prefix Site
+- `coast.cx:166` `seaBlocked`: verb lacks system prefix Site
+- `coast.cx:184` `coastLampAdd`: verb lacks system prefix Site
+- `coast.cx:194` `coastBuild`: verb lacks system prefix Site
+- `coast.cx:232` `coveBuild`: verb lacks system prefix Site
+- `coast.cx:248` `rigBuild`: verb lacks system prefix Site
+- `coast.cx:308` `secretBaseBuild`: verb lacks system prefix Site
+- `coast.cx:367` `v6KindDraw`: verb lacks system prefix Site
+- `coast.cx:401` `v6Bake`: verb lacks system prefix Site
+- `coast.cx:412` `boatParts`: verb lacks system prefix Site
+- `coast.cx:429` `leninParts`: verb lacks system prefix Site
+- `coast.cx:447` `coastUpdate`: verb lacks system prefix Site
+- `coast.cx:515` `storySay`: verb lacks system prefix Site
+- `coast.cx:521` `goalSet`: verb lacks system prefix Site
+- `coast.cx:534` `boatSeat`: verb lacks system prefix Site
+- `coast.cx:543` `boatNearDock`: verb lacks system prefix Site
+- `coast.cx:554` `boatMount`: verb lacks system prefix Site
+- `coast.cx:575` `boatLeave`: verb lacks system prefix Site
+- `coast.cx:603` `boatBlocked`: verb lacks system prefix Site
+- `coast.cx:610` `boatUpdate`: verb lacks system prefix Site
+- `coast.cx:677` `coastInteract`: verb lacks system prefix Site
+- `coast.cx:753` `secretBaseEnter`: verb lacks system prefix Site
+- `coast.cx:773` `trooperAddAt`: verb lacks system prefix Site
+- `coast.cx:786` `storyEnd`: verb lacks system prefix Site
+- `coast.cx:795` `companionsFound`: verb lacks system prefix Site
+- `coast.cx:807` `coastPromptText`: verb lacks system prefix Site
+- `coast.cx:834` `coastDraw`: verb lacks system prefix Site
+- `coast.cx:858` `signBoardDraw`: verb lacks system prefix Site
+- `coast.cx:864` `coastSignsPrepare`: verb lacks system prefix Site
+- `coast.cx:888` `hudSendV6`: verb lacks system prefix Site
+- `coast.cx:895` `guardsHold`: verb lacks system prefix Site
+- `coast.cx:903` `sceneSetupV6`: verb lacks system prefix Site
+- `coast.cx:977` `sceneUpdateV6`: verb lacks system prefix Site
+- `farm.cx:122` `farmInside`: verb lacks system prefix Site
+- `farm.cx:126` `farmTanksLeft`: verb lacks system prefix Site
+- `farm.cx:141` `farmUpdate`: verb lacks system prefix Site
+- `farm.cx:203` `farmTankInReach`: verb lacks system prefix Site
+- `farm.cx:224` `farmTankShot`: verb lacks system prefix Site
+- `farm.cx:244` `farmTankDamage`: verb lacks system prefix Site
+- `farm.cx:275` `farmDestroy`: verb lacks system prefix Site
+- `farm.cx:301` `farmShaftNear`: verb lacks system prefix Site
+- `farm.cx:309` `farmShaftUse`: verb lacks system prefix Site
+- `farm.cx:348` `farmDraw`: verb lacks system prefix Site
+- `farm.cx:399` `farmTankDraw`: verb lacks system prefix Site
+- `farm.cx:42` `farmReset`: verb lacks system prefix Site
+- `farm.cx:70` `farmBuild`: verb lacks system prefix Site
+- `hall.cx:101` `hallParts`: verb lacks system prefix Site
+- `hall.cx:209` `hallFlamesParts`: verb lacks system prefix Site
+- `hall.cx:222` `hallRankParts`: verb lacks system prefix Site
+- `hall.cx:232` `hallDraw`: verb lacks system prefix Site
+- `hall.cx:254` `hallSceneSetup`: verb lacks system prefix Site
+- `hall.cx:27` `hallColumnParts`: verb lacks system prefix Site
+- `hall.cx:41` `hallGalleryParts`: verb lacks system prefix Site
+- `hall.cx:65` `hallStatueParts`: verb lacks system prefix Site
+- `under.cx:147` `zombiesUnderSpawn`: verb lacks system prefix Site
+- `under.cx:157` `generatorUpdate`: verb lacks system prefix Site
+- `under.cx:198` `generatorInReach`: verb lacks system prefix Site
+- `under.cx:209` `generatorDamage`: verb lacks system prefix Site
+- `under.cx:237` `underDraw`: verb lacks system prefix Site
+- `under.cx:261` `generatorDraw`: verb lacks system prefix Site
+- `under.cx:31` `generatorReset`: verb lacks system prefix Site
+- `under.cx:42` `underBuild`: verb lacks system prefix Site

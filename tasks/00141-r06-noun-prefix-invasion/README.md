@@ -1,0 +1,116 @@
+# 00141 R06: nouns named <System>[<Object>]<Noun>, system invasion
+
+- Status: open
+- Version: v8
+- Kind: refactor (Synth rules 2026-12-16)
+- Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
+- Plan step: 6 of docs/rules/REFACTOR-PLAN.md
+- Found by: `scripts/scan.sh v8 R06`
+- Count: 100 (line numbers count without the `// task` comments)
+
+## Fix
+
+Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it to that system's package. Delete this folder and the `// task 00141` comments in the commit that fixes the last line below, and update tasks/INDEX.md.
+
+## Violations
+
+- `invasion.cx:101` `Zeppelin`: type lacks system prefix Invasion
+- `invasion.cx:1055` `ModelTrooperWalk`: const lacks system prefix Invasion
+- `invasion.cx:1056` `ModelTrooperAim`: const lacks system prefix Invasion
+- `invasion.cx:1057` `ModelTrooperDown`: const lacks system prefix Invasion
+- `invasion.cx:1058` `ModelTrooperFar`: const lacks system prefix Invasion
+- `invasion.cx:1059` `ModelMole`: const lacks system prefix Invasion
+- `invasion.cx:1060` `ModelMoleWreck`: const lacks system prefix Invasion
+- `invasion.cx:1061` `ModelMoleFar`: const lacks system prefix Invasion
+- `invasion.cx:1062` `ModelZeppelin`: const lacks system prefix Invasion
+- `invasion.cx:1063` `ModelZeppelinFall`: const lacks system prefix Invasion
+- `invasion.cx:1064` `ModelZeppelinWreck`: const lacks system prefix Invasion
+- `invasion.cx:1066` `TrooperWalkFrames`: const lacks system prefix Invasion
+- `invasion.cx:1067` `MoleDrillFrames`: const lacks system prefix Invasion
+- `invasion.cx:1068` `ZeppelinPropFrames`: const lacks system prefix Invasion
+- `invasion.cx:115` `Bomb`: type lacks system prefix Invasion
+- `invasion.cx:126` `invasion`: var lacks system prefix Invasion
+- `invasion.cx:127` `troopers`: var lacks system prefix Invasion
+- `invasion.cx:128` `moles`: var lacks system prefix Invasion
+- `invasion.cx:129` `zeppelins`: var lacks system prefix Invasion
+- `invasion.cx:130` `bombs`: var lacks system prefix Invasion
+- `invasion.cx:14` `invaderLines`: var lacks system prefix Invasion
+- `invasion.cx:22` `TrooperMax`: const lacks system prefix Invasion
+- `invasion.cx:23` `TrooperHealth`: const lacks system prefix Invasion
+- `invasion.cx:24` `TrooperRange`: const lacks system prefix Invasion
+- `invasion.cx:25` `MoleMax`: const lacks system prefix Invasion
+- `invasion.cx:26` `MoleHealth`: const lacks system prefix Invasion
+- `invasion.cx:27` `ZeppelinMax`: const lacks system prefix Invasion
+- `invasion.cx:28` `ZeppelinHealth`: const lacks system prefix Invasion
+- `invasion.cx:29` `ZeppelinHeight`: const lacks system prefix Invasion
+- `invasion.cx:30` `BombMax`: const lacks system prefix Invasion
+- `invasion.cx:31` `BlastGlowTime`: const lacks system prefix Invasion
+- `invasion.cx:33` `TrooperNone`: const lacks system prefix Invasion
+- `invasion.cx:34` `TrooperWalk`: const lacks system prefix Invasion
+- `invasion.cx:35` `TrooperAim`: const lacks system prefix Invasion
+- `invasion.cx:36` `TrooperDying`: const lacks system prefix Invasion
+- `invasion.cx:37` `TrooperDead`: const lacks system prefix Invasion
+- `invasion.cx:39` `MoleNone`: const lacks system prefix Invasion
+- `invasion.cx:40` `MoleDig`: const lacks system prefix Invasion
+- `invasion.cx:41` `MoleRise`: const lacks system prefix Invasion
+- `invasion.cx:42` `MoleDrive`: const lacks system prefix Invasion
+- `invasion.cx:43` `MoleWreck`: const lacks system prefix Invasion
+- `invasion.cx:45` `ZeppelinNone`: const lacks system prefix Invasion
+- `invasion.cx:46` `ZeppelinFly`: const lacks system prefix Invasion
+- `invasion.cx:47` `ZeppelinFall`: const lacks system prefix Invasion
+- `invasion.cx:48` `ZeppelinWreck`: const lacks system prefix Invasion
+- `invasion.cx:68` `Trooper`: type lacks system prefix Invasion
+- `invasion.cx:86` `Mole`: type lacks system prefix Invasion
+- `rally.cx:10` `ModelTrooperWolfDown`: const lacks system prefix Invasion
+- `rally.cx:11` `ModelTrooperWolfFar`: const lacks system prefix Invasion
+- `rally.cx:12` `ModelRallyGround`: const lacks system prefix Invasion
+- `rally.cx:13` `ModelRallyCrowd`: const lacks system prefix Invasion
+- `rally.cx:14` `ModelRallyFlames`: const lacks system prefix Invasion
+- `rally.cx:15` `ModelRallyRank`: const lacks system prefix Invasion
+- `rally.cx:16` `ModelStreetDressing`: const lacks system prefix Invasion
+- `rally.cx:17` `ModelFarmDressing`: const lacks system prefix Invasion
+- `rally.cx:18` `ModelRallyArms`: const lacks system prefix Invasion
+- `rally.cx:19` `RallyRankFrames`: const lacks system prefix Invasion
+- `rally.cx:21` `RallyCrowdFrames`: const lacks system prefix Invasion
+- `rally.cx:22` `RallyFlameFrames`: const lacks system prefix Invasion
+- `rally.cx:237` `bannerSides`: var lacks system prefix Invasion
+- `rally.cx:238` `bannerCheap`: var lacks system prefix Invasion
+- `rally.cx:23` `RallyX`: const lacks system prefix Invasion
+- `rally.cx:24` `RallyZ`: const lacks system prefix Invasion
+- `rally.cx:25` `RallyRanks`: const lacks system prefix Invasion
+- `rally.cx:26` `RallyPathRadius`: const lacks system prefix Invasion
+- `rally.cx:27` `RallyLightCount`: const lacks system prefix Invasion
+- `rally.cx:30` `RedR`: const lacks system prefix Invasion
+- `rally.cx:31` `RedG`: const lacks system prefix Invasion
+- `rally.cx:32` `RedB`: const lacks system prefix Invasion
+- `rally.cx:33` `GoldR`: const lacks system prefix Invasion
+- `rally.cx:34` `GoldG`: const lacks system prefix Invasion
+- `rally.cx:35` `GoldB`: const lacks system prefix Invasion
+- `rally.cx:37` `rallyLightFirst`: var lacks system prefix Invasion
+- `rally.cx:38` `rallyLightX`: var lacks system prefix Invasion
+- `rally.cx:39` `rallyLightY`: var lacks system prefix Invasion
+- `rally.cx:409` `RallyBakeUnits`: const lacks system prefix Invasion
+- `rally.cx:40` `rallyLightPower`: var lacks system prefix Invasion
+- `rally.cx:411` `rallyBakeNext`: var lacks system prefix Invasion
+- `rally.cx:412` `rallyReady`: var lacks system prefix Invasion
+- `rally.cx:413` `rallyArray`: var lacks system prefix Invasion
+- `rally.cx:414` `rallyBuffer`: var lacks system prefix Invasion
+- `rally.cx:41` `rallyLightOn`: var lacks system prefix Invasion
+- `rally.cx:42` `rallyNear`: var lacks system prefix Invasion
+- `rally.cx:48` `emblemX`: var lacks system prefix Invasion
+- `rally.cx:49` `emblemY`: var lacks system prefix Invasion
+- `rally.cx:50` `emblemZ`: var lacks system prefix Invasion
+- `rally.cx:51` `emblemYaw`: var lacks system prefix Invasion
+- `rally.cx:52` `emblemPitch`: var lacks system prefix Invasion
+- `rally.cx:53` `emblemSize`: var lacks system prefix Invasion
+- `rally.cx:54` `emblemCp`: var lacks system prefix Invasion
+- `rally.cx:55` `emblemSp`: var lacks system prefix Invasion
+- `rally.cx:56` `emblemCy`: var lacks system prefix Invasion
+- `rally.cx:57` `emblemSy`: var lacks system prefix Invasion
+- `rally.cx:844` `SceneRally`: const lacks system prefix Invasion
+- `rally.cx:845` `SceneRallyGuard`: const lacks system prefix Invasion
+- `rally.cx:846` `SceneStreetBanners`: const lacks system prefix Invasion
+- `rally.cx:847` `SceneWolfSquad`: const lacks system prefix Invasion
+- `rally.cx:848` `SceneFarmTrigger`: const lacks system prefix Invasion
+- `rally.cx:8` `ModelTrooperWolf`: const lacks system prefix Invasion
+- `rally.cx:9` `ModelTrooperWolfAim`: const lacks system prefix Invasion

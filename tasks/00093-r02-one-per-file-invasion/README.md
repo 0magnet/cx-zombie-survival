@@ -1,0 +1,161 @@
+# 00093 R02: one function, type, enum or constant group per file, system invasion
+
+- Status: open
+- Version: v8
+- Kind: refactor (Synth rules 2026-12-16)
+- Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
+- Plan step: 6 of docs/rules/REFACTOR-PLAN.md
+- Found by: `scripts/scan.sh v8 R02`
+- Count: 145 (line numbers count without the `// task` comments)
+
+## Fix
+
+Split each declaration into its own file, named as in docs/rules/NAMING.md. Delete this folder and the `// task 00093` comments in the commit that fixes the last line below, and update tasks/INDEX.md.
+
+## Violations
+
+- `invasion.cx:1000` `func invasionDraw`: declaration 48 of 71 in the file
+- `invasion.cx:101` `type Zeppelin`: declaration 10 of 71 in the file
+- `invasion.cx:1055` `enum ModelTrooper`: declaration 49 of 71 in the file
+- `invasion.cx:1059` `enum Model`: declaration 50 of 71 in the file
+- `invasion.cx:1060` `enum ModelMole`: declaration 51 of 71 in the file
+- `invasion.cx:1063` `enum ModelZeppelin`: declaration 52 of 71 in the file
+- `invasion.cx:1066` `enum TrooperWalk`: declaration 53 of 71 in the file
+- `invasion.cx:1067` `enum MoleDrill`: declaration 54 of 71 in the file
+- `invasion.cx:1068` `enum ZeppelinProp`: declaration 55 of 71 in the file
+- `invasion.cx:1071` `func invadersBake`: declaration 56 of 71 in the file
+- `invasion.cx:1122` `func trooperParts`: declaration 57 of 71 in the file
+- `invasion.cx:1138` `func trooperDraw`: declaration 58 of 71 in the file
+- `invasion.cx:115` `type Bomb`: declaration 11 of 71 in the file
+- `invasion.cx:1168` `func trooperFarDraw`: declaration 59 of 71 in the file
+- `invasion.cx:1188` `func moleParts`: declaration 60 of 71 in the file
+- `invasion.cx:1229` `func moleDraw`: declaration 61 of 71 in the file
+- `invasion.cx:1250` `func moleFarDraw`: declaration 62 of 71 in the file
+- `invasion.cx:1263` `func zeppelinParts`: declaration 63 of 71 in the file
+- `invasion.cx:126` `var invasion`: declaration 12 of 71 in the file
+- `invasion.cx:127` `var troopers`: declaration 13 of 71 in the file
+- `invasion.cx:128` `var moles`: declaration 14 of 71 in the file
+- `invasion.cx:129` `var zeppelins`: declaration 15 of 71 in the file
+- `invasion.cx:130` `var bombs`: declaration 16 of 71 in the file
+- `invasion.cx:1325` `func zeppelinDraw`: declaration 64 of 71 in the file
+- `invasion.cx:132` `func invasionReset`: declaration 17 of 71 in the file
+- `invasion.cx:1345` `func emblemDraw`: declaration 65 of 71 in the file
+- `invasion.cx:1366` `func starFlatDraw`: declaration 66 of 71 in the file
+- `invasion.cx:1379` `func molesActive`: declaration 67 of 71 in the file
+- `invasion.cx:1391` `func zeppelinsActive`: declaration 68 of 71 in the file
+- `invasion.cx:1404` `func moleAt`: declaration 69 of 71 in the file
+- `invasion.cx:1417` `func zeppelinAt`: declaration 70 of 71 in the file
+- `invasion.cx:1425` `func invasionMusicNear`: declaration 71 of 71 in the file
+- `invasion.cx:159` `func invasionBuild`: declaration 18 of 71 in the file
+- `invasion.cx:167` `func invasionStart`: declaration 19 of 71 in the file
+- `invasion.cx:184` `func invasionSpot`: declaration 20 of 71 in the file
+- `invasion.cx:201` `func invasionUpdate`: declaration 21 of 71 in the file
+- `invasion.cx:22` `enum Trooper`: declaration 2 of 71 in the file
+- `invasion.cx:25` `enum Mole`: declaration 3 of 71 in the file
+- `invasion.cx:262` `func troopersActive`: declaration 22 of 71 in the file
+- `invasion.cx:275` `func trooperSlot`: declaration 23 of 71 in the file
+- `invasion.cx:27` `enum Zeppelin`: declaration 4 of 71 in the file
+- `invasion.cx:288` `func trooperAdd`: declaration 24 of 71 in the file
+- `invasion.cx:300` `func squadSpawn`: declaration 25 of 71 in the file
+- `invasion.cx:30` `enum Bomb`: declaration 5 of 71 in the file
+- `invasion.cx:317` `func troopersUpdate`: declaration 26 of 71 in the file
+- `invasion.cx:31` `enum BlastGlow`: declaration 6 of 71 in the file
+- `invasion.cx:357` `func trooperThink`: declaration 27 of 71 in the file
+- `invasion.cx:436` `func trooperDamage`: declaration 28 of 71 in the file
+- `invasion.cx:461` `func trooperInReach`: declaration 29 of 71 in the file
+- `invasion.cx:485` `func moleSpawn`: declaration 30 of 71 in the file
+- `invasion.cx:505` `func molesUpdate`: declaration 31 of 71 in the file
+- `invasion.cx:50` `type Invasion`: declaration 7 of 71 in the file
+- `invasion.cx:522` `func moleUpdate`: declaration 32 of 71 in the file
+- `invasion.cx:615` `func moleInReach`: declaration 33 of 71 in the file
+- `invasion.cx:636` `func moleDamage`: declaration 34 of 71 in the file
+- `invasion.cx:659` `func zeppelinSpawn`: declaration 35 of 71 in the file
+- `invasion.cx:674` `func zeppelinsUpdate`: declaration 36 of 71 in the file
+- `invasion.cx:68` `type Trooper`: declaration 8 of 71 in the file
+- `invasion.cx:691` `func zeppelinFly`: declaration 37 of 71 in the file
+- `invasion.cx:713` `func zeppelinFall`: declaration 38 of 71 in the file
+- `invasion.cx:735` `func zeppelinShot`: declaration 39 of 71 in the file
+- `invasion.cx:758` `func zeppelinDamage`: declaration 40 of 71 in the file
+- `invasion.cx:779` `func bombSlot`: declaration 41 of 71 in the file
+- `invasion.cx:790` `func bombDrop`: declaration 42 of 71 in the file
+- `invasion.cx:801` `func shellFire`: declaration 43 of 71 in the file
+- `invasion.cx:813` `func bombsUpdate`: declaration 44 of 71 in the file
+- `invasion.cx:841` `func invasionBlast`: declaration 45 of 71 in the file
+- `invasion.cx:86` `type Mole`: declaration 9 of 71 in the file
+- `invasion.cx:913` `func invasionMelee`: declaration 46 of 71 in the file
+- `invasion.cx:939` `func invasionShot`: declaration 47 of 71 in the file
+- `rally.cx:112` `func hammerSickleDraw`: declaration 35 of 76 in the file
+- `rally.cx:12` `enum ModelRally`: declaration 3 of 76 in the file
+- `rally.cx:138` `func wolfHeadDraw`: declaration 36 of 76 in the file
+- `rally.cx:166` `func wolfInsigniaDraw`: declaration 37 of 76 in the file
+- `rally.cx:16` `enum ModelStreet`: declaration 4 of 76 in the file
+- `rally.cx:178` `func bannerParts`: declaration 38 of 76 in the file
+- `rally.cx:17` `enum ModelFarm`: declaration 5 of 76 in the file
+- `rally.cx:19` `enum RallyRank`: declaration 6 of 76 in the file
+- `rally.cx:21` `enum RallyCrowd`: declaration 7 of 76 in the file
+- `rally.cx:22` `enum RallyFlame`: declaration 8 of 76 in the file
+- `rally.cx:237` `var bannerSides`: declaration 39 of 76 in the file
+- `rally.cx:238` `var bannerCheap`: declaration 40 of 76 in the file
+- `rally.cx:23` `enum Rally`: declaration 9 of 76 in the file
+- `rally.cx:240` `func bannerStyleSet`: declaration 41 of 76 in the file
+- `rally.cx:248` `func bannerMastParts`: declaration 42 of 76 in the file
+- `rally.cx:263` `func facadeBannerParts`: declaration 43 of 76 in the file
+- `rally.cx:26` `enum RallyPath`: declaration 10 of 76 in the file
+- `rally.cx:273` `func brazierParts`: declaration 44 of 76 in the file
+- `rally.cx:27` `enum RallyLight`: declaration 11 of 76 in the file
+- `rally.cx:286` `func torchPostParts`: declaration 45 of 76 in the file
+- `rally.cx:294` `func flameParts`: declaration 46 of 76 in the file
+- `rally.cx:30` `enum Red`: declaration 12 of 76 in the file
+- `rally.cx:315` `func brownShirtParts`: declaration 47 of 76 in the file
+- `rally.cx:33` `enum Gold`: declaration 13 of 76 in the file
+- `rally.cx:37` `var rallyLightFirst`: declaration 14 of 76 in the file
+- `rally.cx:384` `func rallyBake`: declaration 48 of 76 in the file
+- `rally.cx:38` `var rallyLightX`: declaration 15 of 76 in the file
+- `rally.cx:39` `var rallyLightY`: declaration 16 of 76 in the file
+- `rally.cx:409` `enum RallyBake`: declaration 49 of 76 in the file
+- `rally.cx:40` `var rallyLightPower`: declaration 17 of 76 in the file
+- `rally.cx:411` `var rallyBakeNext`: declaration 50 of 76 in the file
+- `rally.cx:412` `var rallyReady`: declaration 51 of 76 in the file
+- `rally.cx:413` `var rallyArray`: declaration 52 of 76 in the file
+- `rally.cx:414` `var rallyBuffer`: declaration 53 of 76 in the file
+- `rally.cx:416` `func rallyBakeStep`: declaration 54 of 76 in the file
+- `rally.cx:41` `var rallyLightOn`: declaration 18 of 76 in the file
+- `rally.cx:42` `var rallyNear`: declaration 19 of 76 in the file
+- `rally.cx:486` `func rallyBakeFinish`: declaration 55 of 76 in the file
+- `rally.cx:48` `var emblemX`: declaration 20 of 76 in the file
+- `rally.cx:494` `func rallyRankParts`: declaration 56 of 76 in the file
+- `rally.cx:49` `var emblemY`: declaration 21 of 76 in the file
+- `rally.cx:507` `func rallyUpload`: declaration 57 of 76 in the file
+- `rally.cx:50` `var emblemZ`: declaration 22 of 76 in the file
+- `rally.cx:51` `var emblemYaw`: declaration 23 of 76 in the file
+- `rally.cx:52` `var emblemPitch`: declaration 24 of 76 in the file
+- `rally.cx:530` `func rallyGroundParts`: declaration 58 of 76 in the file
+- `rally.cx:53` `var emblemSize`: declaration 25 of 76 in the file
+- `rally.cx:54` `var emblemCp`: declaration 26 of 76 in the file
+- `rally.cx:55` `var emblemSp`: declaration 27 of 76 in the file
+- `rally.cx:56` `var emblemCy`: declaration 28 of 76 in the file
+- `rally.cx:57` `var emblemSy`: declaration 29 of 76 in the file
+- `rally.cx:59` `func emblemPlace`: declaration 30 of 76 in the file
+- `rally.cx:608` `func rallyCrowdParts`: declaration 59 of 76 in the file
+- `rally.cx:612` `func rallyTorchParts`: declaration 60 of 76 in the file
+- `rally.cx:617` `func rallyInnerAngle`: declaration 61 of 76 in the file
+- `rally.cx:621` `func rallyOuterAngle`: declaration 62 of 76 in the file
+- `rally.cx:628` `func rallyCrowdDraw`: declaration 63 of 76 in the file
+- `rally.cx:647` `func rallyFlamesParts`: declaration 64 of 76 in the file
+- `rally.cx:666` `func streetDressingParts`: declaration 65 of 76 in the file
+- `rally.cx:721` `func farmDressingParts`: declaration 66 of 76 in the file
+- `rally.cx:748` `func rallyBuild`: declaration 67 of 76 in the file
+- `rally.cx:76` `func emblemBox`: declaration 31 of 76 in the file
+- `rally.cx:773` `func rallyReset`: declaration 68 of 76 in the file
+- `rally.cx:785` `func rallyUpdate`: declaration 69 of 76 in the file
+- `rally.cx:814` `func rallyDraw`: declaration 70 of 76 in the file
+- `rally.cx:844` `enum Scene`: declaration 71 of 76 in the file
+- `rally.cx:845` `enum SceneRally`: declaration 72 of 76 in the file
+- `rally.cx:846` `enum SceneStreet`: declaration 73 of 76 in the file
+- `rally.cx:847` `enum SceneWolf`: declaration 74 of 76 in the file
+- `rally.cx:848` `enum SceneFarm`: declaration 75 of 76 in the file
+- `rally.cx:850` `func sceneSetupV7`: declaration 76 of 76 in the file
+- `rally.cx:86` `func emblemBar`: declaration 32 of 76 in the file
+- `rally.cx:91` `func emblemDisc`: declaration 33 of 76 in the file
+- `rally.cx:99` `func emblemRing`: declaration 34 of 76 in the file
+- `rally.cx:9` `enum ModelTrooperWolf`: declaration 2 of 76 in the file

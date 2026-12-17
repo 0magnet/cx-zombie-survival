@@ -1,0 +1,66 @@
+# AGENTS.md
+
+Guidance for agents and people working on this repository.
+
+## Versions
+
+Each version lives in its own folder (`v1/` to `v8/`) and stays
+playable. A saved version is never edited once the next one is copied;
+work goes into the newest folder. Each folder has a `CHANGES.md`.
+
+## Code rules (v8 on)
+
+Synth set the code rules on 2026-12-16. Read them before changing code:
+
+- `docs/rules/RULES.md`: the rules R01 to R17, with Synth's words.
+- `docs/rules/NAMING.md`: file and identifier names, the systems and the
+  nouns each owns, global and area data, and what CX allows.
+- `docs/rules/CHECKLIST.md`: one line per rule with the scan that finds
+  its violations.
+- `docs/rules/REFACTOR-PLAN.md`: the order in which v8 is brought to the
+  rules.
+
+In short: one function, type or enum per file; files named
+`survival.<system>[.<object>].<Name>.cx`; verbs end in `Fof` (modifies no
+data) or `Fon` (modifies data); every name starts with its system; nouns
+and verbs apart; every noun in a pool held by `SurvivalState`, whose one
+instance main holds; global data apart from area data; init, update and
+teardown called only from main, never chained; one and two use functions
+inlined; no strings passed on the frame path.
+
+## Tasks
+
+- Each issue is a folder `tasks/NNNNN-<name>/` (five digits, never
+  reused) with a `README.md`: status, version, kind, the problem with its
+  evidence or repro, the plan. Rule violations are one folder per rule
+  and system, `tasks/NNNNN-rNN-<rule>-<system>/`.
+- `scripts/scan.sh v8` runs the rule scans. `scripts/tasks-from-scan.sh
+  v8` makes a folder for each new rule and system it finds, puts a
+  `// task NNNNN RNN` comment above each violating declaration, and
+  rewrites `tasks/INDEX.md`. Run it again whenever code changes.
+- Other issues (bugs, features) get a folder by hand and a comment
+  `// task NNNNN: what` above the code concerned.
+- Add a task as soon as a problem is found, during a scan, a review or a
+  refactor step.
+- When a task is done, delete its folder (`git rm -r`) and its code
+  comments in the commit with the fix, add a line to
+  `tasks/CHANGELOG.md`, and rewrite the index. Git history keeps the
+  record. The older four digit task files (0001 to 0076) stay as they
+  are.
+
+## Testing
+
+`v8/tests/` holds a browser test per scene for `browsertest` of the CX
+playground (skycoin-cx-playground/browsertest). Run it with the
+repository as the site:
+
+    browsertest -site . -tests v8/tests -run 'bus,pistol'
+
+Every change runs the tests it touches, and each refactor step all of
+them. Frame rate: `?fps` on scenes 0, 60 and 75 against the previous
+version.
+
+## Commits
+
+Direct to main, no pull requests. The subject is `vN: summary` or
+`tasks: summary`. No tool attribution lines.

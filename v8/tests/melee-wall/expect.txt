@@ -1,0 +1,2 @@
+contains lines.txt @ev melee miss 2
+contains verdict.txt no hit

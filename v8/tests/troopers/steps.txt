@@ -1,0 +1,14 @@
+open /v8/index.html?scene=63&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+wait 500
+eval window.swings = setInterval(() => tap("KeyF", 120), 750); "ok"
+wait-eval has("@ev invader down 2")
+eval clearInterval(window.swings); "ok"
+screenshot down
+wait 700
+eval hold("KeyW"); "ok"
+wait-eval has("@ev loot ammo")
+eval lift("KeyW"); "ok"
+wait-eval has("@ev invader shot")
+eval-save lines window.gameLines.join("\n")

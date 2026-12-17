@@ -1,0 +1,167 @@
+package main
+// task 00108 R03, 00120 R04
+
+// v3 plays at night. Sodium street lamps and neon signs light the streets
+// in pools, and the rest is moonlight and fog. The renderer lights with
+// the lights nearest the camera, see lightsPick in render.cx.
+
+// task 00144 R06
+const NeonMax i32 = 8
+
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13
+var neonX [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13
+var neonY [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13
+var neonZ [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13
+var neonYaw [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13, 00213 R15
+var neonW [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13, 00213 R15
+var neonH [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13
+var neonR [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13
+var neonG [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13
+var neonB [8]f32
+// task 00096 R02, 00144 R06, 00181 R11, 00194 R13
+var neonCount i32
+
+// lampAdd adds a street lamp with its arm over the nearest road and its
+// light under the head. Every fifth lamp flickers.
+// task 00084 R01 Fon, 00096 R02, 00132 R05
+func lampAdd(x f32, z f32) {
+	global lightCount
+	roadX := 0.0
+	if x > 29.0 {
+		roadX = 58.0
+	}
+	if x < -29.0 {
+		roadX = -58.0
+	}
+	roadZ := 0.0
+	if z > 29.0 {
+		roadZ = 58.0
+	}
+	if z < -29.0 {
+		roadZ = -58.0
+	}
+	if x > 88.0 {
+		roadX = 1000.0
+		roadZ = 0.0
+	}
+	armX := 0.0
+	armZ := 0.0
+	if f32.abs(roadX - x) < f32.abs(roadZ - z) {
+		armX = 1.0
+		if roadX < x {
+			armX = -1.0
+		}
+	} else {
+		armZ = 1.0
+		if roadZ < z {
+			armZ = -1.0
+		}
+	}
+	solidAdd(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, armX, armZ, 0.0, MaterialPlain, KindLamp)
+	power := 1.35
+	if lightCount % 5 == 3 {
+		power = -1.35
+	}
+	lightAdd(x + armX * 1.1, 4.8, z + armZ * 1.1, 15.0, 1.0, 0.56, 0.22, power)
+}
+
+// neonAdd adds a neon sign: a board of w by h centered at x y z, facing
+// yaw, lettered with neon sign k, and its colored light in front.
+// task 00084 R01 Fon, 00096 R02, 00132 R05
+func neonAdd(k i32, x f32, y f32, z f32, yaw f32, w f32, h f32, r f32, g f32, b f32, radius f32) {
+	global neonX, neonY, neonZ, neonYaw, neonW, neonH, neonR, neonG, neonB, neonCount
+	if neonCount >= NeonMax {
+		return
+	}
+	var n i32 = neonCount
+	neonX[n] = x
+	neonY[n] = y
+	neonZ[n] = z
+	neonYaw[n] = yaw
+	neonW[n] = w
+	neonH[n] = h
+	neonR[n] = r
+	neonG[n] = g
+	neonB[n] = b
+	neonCount++
+	power := 1.6
+	if k == 6 {
+		power = -1.6
+	}
+	lightAdd(x + f32.sin(yaw) * 1.8, y - h * 0.3, z + f32.cos(yaw) * 1.8, radius, r, g, b, power)
+}
+
+// nightBuild adds the lamps along the avenues and the neon signs. The
+// names on the signs are made up.
+// task 00084 R01 Fon, 00096 R02, 00132 R05
+func nightBuild() {
+	global neonCount
+	neonCount = 0
+	// the roof of the start tower: a caged bulb over the stairs door and
+	// a red beacon on the water tank
+	decorAdd(-33.98, -36.8, 0.14, 0.6, RoofHeight + 2.55, 0.16, 1.0, 0.8, 0.5, MaterialGlow)
+	lightAdd(-33.2, RoofHeight + 2.4, -36.5, 14.0, 1.0, 0.72, 0.42, 1.3)
+	decorAdd(-37.55, -24.55, 0.5, 0.5, RoofHeight + 4.6, 0.3, 1.0, 0.1, 0.06, MaterialGlow)
+	lightAdd(-37.3, RoofHeight + 5.2, -24.3, 10.0, 1.0, 0.12, 0.08, -1.2)
+	lampAdd(7.0, -30.0)
+	lampAdd(-7.0, 30.0)
+	lampAdd(-7.0, -48.0)
+	lampAdd(7.0, 48.0)
+	lampAdd(-50.0, 7.0)
+	lampAdd(-50.0, -7.0)
+	lampAdd(50.0, 7.0)
+	lampAdd(50.0, -7.0)
+	lampAdd(-18.0, -7.0)
+	lampAdd(18.0, 7.0)
+	lampAdd(-18.0, 7.0)
+	lampAdd(-7.0, 27.0)
+	lampAdd(7.0, -18.0)
+	lampAdd(51.0, 30.0)
+	lampAdd(51.0, -30.0)
+	lampAdd(-51.0, 30.0)
+	lampAdd(-30.0, 51.0)
+	lampAdd(30.0, 51.0)
+	lampAdd(30.0, -51.0)
+	lampAdd(-30.0, -51.0)
+	lampAdd(98.0, -7.0)
+	lampAdd(125.0, -7.0)
+	lampAdd(155.0, -7.0)
+	lampAdd(185.0, 7.0)
+	// the signs: on the hotel roof over the avenue, the bar, the liquor
+	// store, the lounge, the pawn shop, the cafe, the motel and a tower
+	neonAdd(0, -30.75, 31.0, 18.0, Pi * 0.5, 9.6, 4.0, 1.0, 0.22, 0.32, 24.0)
+	neonAdd(1, -7.85, 5.4, 40.0, Pi * 0.5, 4.8, 2.0, 0.3, 0.62, 1.0, 12.0)
+	neonAdd(2, 7.86, 4.0, 43.0, 0.0 - Pi * 0.5, 3.6, 1.5, 0.35, 1.0, 0.45, 10.0)
+	neonAdd(3, -7.85, 5.0, -20.0, Pi * 0.5, 4.2, 1.75, 1.0, 0.3, 0.85, 11.0)
+	neonAdd(4, 20.0, 4.6, -9.86, 0.0, 4.8, 2.0, 1.0, 0.82, 0.25, 11.0)
+	neonAdd(5, 7.86, 5.2, 18.0, 0.0 - Pi * 0.5, 4.2, 1.75, 1.0, 0.42, 0.14, 11.0)
+	neonAdd(6, 96.0, 7.1, -9.78, 0.0, 2.6, 1.1, 1.0, 0.35, 0.5, 10.0)
+	neonAdd(7, 38.0, 8.5, 35.86, Pi, 6.0, 2.5, 1.0, 0.72, 0.28, 14.0)
+}
+
+// neonsDraw draws the signs in view. Each is one draw with its own text,
+// so they are not in the world mesh.
+// task 00084 R01 Fon, 00096 R02, 00132 R05
+func neonsDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
+	global neonX, neonY, neonZ, neonYaw, neonW, neonH, neonR, neonG, neonB, neonCount
+	var n i32
+	for n = 0; n < neonCount; n++ {
+		var x f32 = neonX[n]
+		var z f32 = neonZ[n]
+		dx := x - cameraX
+		dz := z - cameraZ
+		if dx * dx + dz * dz < 110.0 * 110.0 && inView(x, z, neonW[n], cameraX, cameraZ, fx, fz) {
+			signSet(NeonSignFirst + n)
+			objectSet(x, neonY[n], z, neonYaw[n], 0.0, 0.0, false)
+			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, neonW[n], neonH[n], 0.12, 0.0, neonR[n], neonG[n], neonB[n], MaterialNeon)
+		}
+	}
+}
