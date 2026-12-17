@@ -2,7 +2,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func troopersUpdate(dt f32) {
-	global troopers, game, inventory, survivalState
+	global troopers, game, survivalState
 	var k i32
 	for k = 0; k < TrooperMax; k++ {
 		var s i32 = troopers[k].state
@@ -29,8 +29,8 @@ func troopersUpdate(dt f32) {
 						printf("@ev loot rifle %d\n", survivalState.shared.player.rifleAmmo)
 					}
 					if troopers[k].lootFood {
-						inventory[ItemFood] = inventory[ItemFood] + 1
-						printf("@ev loot food %d\n", inventory[ItemFood])
+						survivalState.shared.inventory[ItemFood] = survivalState.shared.inventory[ItemFood] + 1
+						printf("@ev loot food %d\n", survivalState.shared.inventory[ItemFood])
 					}
 				}
 			} else {

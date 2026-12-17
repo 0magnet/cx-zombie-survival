@@ -3,7 +3,7 @@ package main
 // sceneSetup puts the player where a test scene starts.
 // task 00082 R01 Fon, 00130 R05
 func sceneSetup() {
-	global game, glider, zombies, zombieCount, radio, survivors, inventory, story, boat, marchers, generator, farm, bus, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount, survivalState
+	global game, glider, zombies, zombieCount, radio, survivors, story, boat, marchers, generator, farm, bus, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount, survivalState
 	var scene i32 = game.scene
 	if scene == SceneGlider {
 		gliderMount()
@@ -101,19 +101,19 @@ func sceneSetup() {
 		zombiesKillNear(-25.0, -17.0, 26.0)
 		playerPlace(-25.0, 0.0, -16.5, Pi, -0.55)
 		survivalState.shared.player.hp = 60.0
-		inventory[ItemCloth] = 1
-		inventory[ItemBottle] = 1
-		inventory[ItemPan1] = 1
-		inventory[ItemBlades] = 1
-		inventory[ItemChain] = 1
-		inventory[ItemMotor] = 1
+		survivalState.shared.inventory[ItemCloth] = 1
+		survivalState.shared.inventory[ItemBottle] = 1
+		survivalState.shared.inventory[ItemPan1] = 1
+		survivalState.shared.inventory[ItemBlades] = 1
+		survivalState.shared.inventory[ItemChain] = 1
+		survivalState.shared.inventory[ItemMotor] = 1
 	}
 	if scene == ScenePans {
 		survivorPlace(1, GirlBossRedX - 6.0, GirlBossRedZ + 6.5, true)
 		survivorPlace(0, GirlBossRedX - 9.5, GirlBossRedZ + 8.0, true)
 		survivors[0].panTier = PanTierBladed
 		playerPlace(GirlBossRedX - 7.0, 0.0, GirlBossRedZ + 8.0, yawToward(1.0, -1.5), -0.1)
-		inventory[ItemPan3] = 1
+		survivalState.shared.inventory[ItemPan3] = 1
 		survivors[1].scanWait = 2.0
 		zombiesAlert(GirlBossRedX, GirlBossRedZ, 16.0)
 	}
@@ -296,7 +296,7 @@ func sceneSetup() {
 	}
 	if scene == SceneBusPlates || scene == SceneBusWindow {
 		if scene == SceneBusPlates {
-			inventory[ItemPlates] = 1
+			survivalState.shared.inventory[ItemPlates] = 1
 		}
 		zombieAdd(129.9, -73.6, 1)
 		zombies[zombieCount - 1].state = ZombieChase
@@ -309,14 +309,14 @@ func sceneSetup() {
 	}
 	if scene == SceneBaseBench {
 		playerPlace(111.0, 0.0, -65.3, Pi, -0.5)
-		inventory[ItemSteel] = 2
-		inventory[ItemBolts] = 1
+		survivalState.shared.inventory[ItemSteel] = 2
+		survivalState.shared.inventory[ItemBolts] = 1
 	}
 	if scene == SceneMetro || scene == SceneMetroDark {
 		zombiesKillNear(36.0, -8.0, 16.0)
 		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
 		if scene == SceneMetro {
-			inventory[ItemFlashlight] = 1
+			survivalState.shared.inventory[ItemFlashlight] = 1
 		}
 	}
 	if scene == SceneGenerator {
@@ -533,7 +533,7 @@ func sceneSetup() {
 		zombiesKillNear(36.0, -8.0, 16.0)
 		survivorPlace(0, 36.5, -3.5, true)
 		survivors[0].order = OrderFollow
-		inventory[ItemFlashlight] = 1
+		survivalState.shared.inventory[ItemFlashlight] = 1
 		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
 	}
 	if scene == SceneZombieWake {
@@ -679,7 +679,7 @@ func sceneSetup() {
 		survivors[0].order = OrderFollow
 		survivorPlace(1, 66.0, -6.0, true)
 		survivors[1].order = OrderFollow
-		inventory[ItemFlashlight] = 1
+		survivalState.shared.inventory[ItemFlashlight] = 1
 		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
 	}
 	if scene == SceneRigLeave {

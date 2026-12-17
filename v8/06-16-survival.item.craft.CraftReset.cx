@@ -2,13 +2,13 @@ package main
 
 // task 00080 R01 Fon, 00128 R05
 func craftReset() {
-	global pickupCount, inventory, recipeChoice
+	global pickupCount, survivalState
 	pickupCount = 0
 	var k i32
 	for k = 0; k < ItemCount; k++ {
-		inventory[k] = 0
+		survivalState.shared.inventory[k] = 0
 	}
-	recipeChoice = 0
+	survivalState.shared.recipeChoice = 0
 	// the city
 	pickupAdd(-35.0, RoofHeight, -23.5, ItemCloth)
 	pickupAdd(18.5, 0.0, 19.0, ItemBottle)

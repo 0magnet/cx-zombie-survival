@@ -171,8 +171,6 @@
 06-07-survival.item.craft.Pickup.cx
 06-08-survival.item.craft.Pickups.cx
 06-09-survival.item.craft.PickupCount.cx
-06-10-survival.item.craft.Inventory.cx
-06-11-survival.item.craft.RecipeChoice.cx
 06-12-survival.item.craft.BenchX.cx
 06-13-survival.item.craft.BenchZ.cx
 06-14-survival.item.craft.BenchY.cx

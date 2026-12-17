@@ -4,18 +4,18 @@ package main
 // way to heal. L switches the flashlight.
 // task 00077 R01 Fon, 00125 R05
 func foodUpdate(dt f32) {
-	global inventory, bus, survivalState
+	global bus, survivalState
 	if keyPressed(KeyEat) && survivalState.shared.player.state != StateDead {
-		if inventory[ItemFood] <= 0 {
+		if survivalState.shared.inventory[ItemFood] <= 0 {
 			printf("@say Nothing to eat.\n")
 		} else if survivalState.shared.player.hp + survivalState.shared.player.eatLeft >= 100.0 {
 			printf("@say Not hungry now.\n")
 		} else {
-			inventory[ItemFood] = inventory[ItemFood] - 1
+			survivalState.shared.inventory[ItemFood] = survivalState.shared.inventory[ItemFood] - 1
 			survivalState.shared.player.eatLeft = survivalState.shared.player.eatLeft + 30.0
 			printf("@sfx eat\n")
 			printf("@say Cold out of the can. +30 health, slowly.\n")
-			printf("@ev eat %d\n", inventory[ItemFood])
+			printf("@ev eat %d\n", survivalState.shared.inventory[ItemFood])
 		}
 	}
 	if survivalState.shared.player.eatLeft > 0.0 && survivalState.shared.player.state != StateDead {
@@ -24,7 +24,7 @@ func foodUpdate(dt f32) {
 		playerHeal(step)
 	}
 	if keyPressed(KeyLight) {
-		if inventory[ItemFlashlight] <= 0 {
+		if survivalState.shared.inventory[ItemFlashlight] <= 0 {
 			printf("@say No flashlight.\n")
 		} else {
 			survivalState.shared.player.flashlight = !survivalState.shared.player.flashlight
@@ -33,7 +33,7 @@ func foodUpdate(dt f32) {
 		}
 	}
 	survivalState.shared.renderer.beam = 0.0
-	if survivalState.shared.player.flashlight && inventory[ItemFlashlight] > 0 {
+	if survivalState.shared.player.flashlight && survivalState.shared.inventory[ItemFlashlight] > 0 {
 		survivalState.shared.renderer.beam = 1.0
 	}
 	if bus.mounted {

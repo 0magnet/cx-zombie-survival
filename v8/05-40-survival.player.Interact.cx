@@ -3,7 +3,7 @@ package main
 // interact handles E and the prompt of what E would do now.
 // task 00085 R01 Fon, 00133 R05, 00214 R15, 00268 R16
 func interact() {
-	global axeTaken, ammoTaken, glider, inventory, pickups, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, recipeChoice, survivorCount, boat, story, pickupCount, benchX, benchY, benchZ, zombies, zombieCount, survivalState
+	global axeTaken, ammoTaken, glider, pickups, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, survivorCount, boat, story, pickupCount, benchX, benchY, benchZ, zombies, zombieCount, survivalState
 	if survivalState.shared.player.state == StateDead || survivalState.shared.player.state == StateFinisher {
 		promptShow(PromptNone)
 		return
@@ -162,11 +162,11 @@ func interact() {
 	var companionForPan i32
 	// is the best pan the player carries, 0 for none.
 	var best i32
-	if inventory[ItemPan3] > 0 {
+	if survivalState.shared.inventory[ItemPan3] > 0 {
 		best = 3
-	} else if inventory[ItemPan2] > 0 {
+	} else if survivalState.shared.inventory[ItemPan2] > 0 {
 		best = 2
-	} else if inventory[ItemPan1] > 0 {
+	} else if survivalState.shared.inventory[ItemPan1] > 0 {
 		best = 1
 	} else {
 		best = 0
@@ -190,11 +190,11 @@ func interact() {
 	var companion i32 = companionForPan
 	if companion >= 0 {
 		var tier i32
-		if inventory[ItemPan3] > 0 {
+		if survivalState.shared.inventory[ItemPan3] > 0 {
 			tier = 3
-		} else if inventory[ItemPan2] > 0 {
+		} else if survivalState.shared.inventory[ItemPan2] > 0 {
 			tier = 2
-		} else if inventory[ItemPan1] > 0 {
+		} else if survivalState.shared.inventory[ItemPan1] > 0 {
 			tier = 1
 		} else {
 			tier = 0
@@ -202,11 +202,11 @@ func interact() {
 		promptShow(PromptGive + tier)
 		if pressed {
 			var i i32 = companion
-			inventory[ItemPan1 + tier - 1] = inventory[ItemPan1 + tier - 1] - 1
+			survivalState.shared.inventory[ItemPan1 + tier - 1] = survivalState.shared.inventory[ItemPan1 + tier - 1] - 1
 			var old i32 = survivors[i].panTier
 			survivors[i].panTier = tier
 			if old >= 1 {
-				inventory[ItemPan1 + old - 1] = inventory[ItemPan1 + old - 1] + 1
+				survivalState.shared.inventory[ItemPan1 + old - 1] = survivalState.shared.inventory[ItemPan1 + old - 1] + 1
 			}
 			printf("@sfx pickup\n")
 			printf("@ev give %d %d\n", i, tier)
@@ -242,7 +242,7 @@ func interact() {
 			var k i32 = item
 			pickups[k].taken = true
 			var pickedItem i32 = pickups[k].item
-			inventory[pickedItem] = inventory[pickedItem] + 1
+			survivalState.shared.inventory[pickedItem] = survivalState.shared.inventory[pickedItem] + 1
 			printf("@sfx pickup\n")
 			printf("@ev pickup %d\n", pickedItem)
 			if pickedItem == ItemCloth {
@@ -422,10 +422,10 @@ func interact() {
 		busDoorNear = nearPoint(dx, 0.0, dz, 1.7)
 	}
 	if !survivalState.shared.player.under && busDoorNear {
-		if inventory[ItemPlates] > 0 && !bus.plates {
+		if survivalState.shared.inventory[ItemPlates] > 0 && !bus.plates {
 			promptShow(PromptBusFit)
 			if pressed {
-				inventory[ItemPlates] = inventory[ItemPlates] - 1
+				survivalState.shared.inventory[ItemPlates] = survivalState.shared.inventory[ItemPlates] - 1
 				bus.plates = true
 				printf("@sfx craft\n")
 				printf("@ev bus upgrade 1\n")
@@ -517,7 +517,7 @@ func interact() {
 			survivalState.shared.player.radioOut = false
 			undergroundSet(true)
 			companionsBring(true)
-			if !survivalState.shared.player.flashlight && inventory[ItemFlashlight] > 0 {
+			if !survivalState.shared.player.flashlight && survivalState.shared.inventory[ItemFlashlight] > 0 {
 				survivalState.shared.player.flashlight = true
 				printf("@ev flashlight 1\n")
 			}
@@ -645,7 +645,7 @@ func interact() {
 		// handles E and T at a workbench and shows the prompt.
 		if keyPressed(KeyTune) {
 			// is the first recipe from start on that is ready, or -1.
-			var start i32 = recipeChoice + 1
+			var start i32 = survivalState.shared.recipeChoice + 1
 			var recipeNext i32
 			var recipeNextK i32
 			recipeNext = -1
@@ -653,13 +653,13 @@ func interact() {
 				var r i32 = (start + recipeNextK) % RecipeCount
 				var recipeReady bool
 				if r == RecipeBandage {
-					recipeReady = inventory[ItemCloth] > 0 && inventory[ItemBottle] > 0
+					recipeReady = survivalState.shared.inventory[ItemCloth] > 0 && survivalState.shared.inventory[ItemBottle] > 0
 				} else if r == RecipePanBladed {
-					recipeReady = inventory[ItemPan1] > 0 && inventory[ItemBlades] > 0
+					recipeReady = survivalState.shared.inventory[ItemPan1] > 0 && survivalState.shared.inventory[ItemBlades] > 0
 				} else if r == RecipePlates {
-					recipeReady = inventory[ItemSteel] > 1 && inventory[ItemBolts] > 0
+					recipeReady = survivalState.shared.inventory[ItemSteel] > 1 && survivalState.shared.inventory[ItemBolts] > 0
 				} else {
-					recipeReady = inventory[ItemPan2] > 0 && inventory[ItemChain] > 0 && inventory[ItemMotor] > 0
+					recipeReady = survivalState.shared.inventory[ItemPan2] > 0 && survivalState.shared.inventory[ItemChain] > 0 && survivalState.shared.inventory[ItemMotor] > 0
 				}
 				if recipeReady {
 					recipeNext = r
@@ -667,7 +667,7 @@ func interact() {
 			}
 			var other i32 = recipeNext
 			if other >= 0 {
-				recipeChoice = other
+				survivalState.shared.recipeChoice = other
 				printf("@sfx click\n")
 			}
 		}
@@ -675,16 +675,16 @@ func interact() {
 		var recipeNextK i32
 		recipeNext = -1
 		for recipeNextK = 0; recipeNext == -1 && recipeNextK < RecipeCount; recipeNextK++ {
-			var r i32 = (recipeChoice + recipeNextK) % RecipeCount
+			var r i32 = (survivalState.shared.recipeChoice + recipeNextK) % RecipeCount
 			var recipeReady bool
 			if r == RecipeBandage {
-				recipeReady = inventory[ItemCloth] > 0 && inventory[ItemBottle] > 0
+				recipeReady = survivalState.shared.inventory[ItemCloth] > 0 && survivalState.shared.inventory[ItemBottle] > 0
 			} else if r == RecipePanBladed {
-				recipeReady = inventory[ItemPan1] > 0 && inventory[ItemBlades] > 0
+				recipeReady = survivalState.shared.inventory[ItemPan1] > 0 && survivalState.shared.inventory[ItemBlades] > 0
 			} else if r == RecipePlates {
-				recipeReady = inventory[ItemSteel] > 1 && inventory[ItemBolts] > 0
+				recipeReady = survivalState.shared.inventory[ItemSteel] > 1 && survivalState.shared.inventory[ItemBolts] > 0
 			} else {
-				recipeReady = inventory[ItemPan2] > 0 && inventory[ItemChain] > 0 && inventory[ItemMotor] > 0
+				recipeReady = survivalState.shared.inventory[ItemPan2] > 0 && survivalState.shared.inventory[ItemChain] > 0 && survivalState.shared.inventory[ItemMotor] > 0
 			}
 			if recipeReady {
 				recipeNext = r
@@ -694,29 +694,29 @@ func interact() {
 		if r < 0 {
 			promptShow(PromptBenchEmpty)
 		} else {
-			recipeChoice = r
+			survivalState.shared.recipeChoice = r
 			promptShow(PromptCraft + r)
 			if pressed {
 				if r == RecipeBandage {
-					inventory[ItemCloth] = inventory[ItemCloth] - 1
-					inventory[ItemBottle] = inventory[ItemBottle] - 1
-					inventory[ItemBandage] = inventory[ItemBandage] + 1
+					survivalState.shared.inventory[ItemCloth] = survivalState.shared.inventory[ItemCloth] - 1
+					survivalState.shared.inventory[ItemBottle] = survivalState.shared.inventory[ItemBottle] - 1
+					survivalState.shared.inventory[ItemBandage] = survivalState.shared.inventory[ItemBandage] + 1
 					printf("@say Cloth and alcohol: a bandage. B to use it.\n")
 				} else if r == RecipePanBladed {
-					inventory[ItemPan1] = inventory[ItemPan1] - 1
-					inventory[ItemBlades] = inventory[ItemBlades] - 1
-					inventory[ItemPan2] = inventory[ItemPan2] + 1
+					survivalState.shared.inventory[ItemPan1] = survivalState.shared.inventory[ItemPan1] - 1
+					survivalState.shared.inventory[ItemBlades] = survivalState.shared.inventory[ItemBlades] - 1
+					survivalState.shared.inventory[ItemPan2] = survivalState.shared.inventory[ItemPan2] + 1
 					printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
 				} else if r == RecipePlates {
-					inventory[ItemSteel] = inventory[ItemSteel] - 2
-					inventory[ItemBolts] = inventory[ItemBolts] - 1
-					inventory[ItemPlates] = inventory[ItemPlates] + 1
+					survivalState.shared.inventory[ItemSteel] = survivalState.shared.inventory[ItemSteel] - 2
+					survivalState.shared.inventory[ItemBolts] = survivalState.shared.inventory[ItemBolts] - 1
+					survivalState.shared.inventory[ItemPlates] = survivalState.shared.inventory[ItemPlates] + 1
 					printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
 				} else {
-					inventory[ItemPan2] = inventory[ItemPan2] - 1
-					inventory[ItemChain] = inventory[ItemChain] - 1
-					inventory[ItemMotor] = inventory[ItemMotor] - 1
-					inventory[ItemPan3] = inventory[ItemPan3] + 1
+					survivalState.shared.inventory[ItemPan2] = survivalState.shared.inventory[ItemPan2] - 1
+					survivalState.shared.inventory[ItemChain] = survivalState.shared.inventory[ItemChain] - 1
+					survivalState.shared.inventory[ItemMotor] = survivalState.shared.inventory[ItemMotor] - 1
+					survivalState.shared.inventory[ItemPan3] = survivalState.shared.inventory[ItemPan3] + 1
 					printf("@say A motor and a saw chain on the bladed pan: a tier 3 chainsaw pan.\n")
 				}
 				printf("@sfx craft\n")
@@ -727,10 +727,10 @@ func interact() {
 		return
 	}
 	if nearPoint(glider.x, glider.y, glider.z, 2.6) {
-		if glider.fuel < 95.0 && inventory[ItemFuelCan] > 0 {
+		if glider.fuel < 95.0 && survivalState.shared.inventory[ItemFuelCan] > 0 {
 			promptShow(PromptRefuel)
 			if pressed {
-				inventory[ItemFuelCan] = inventory[ItemFuelCan] - 1
+				survivalState.shared.inventory[ItemFuelCan] = survivalState.shared.inventory[ItemFuelCan] - 1
 				glider.fuel = f32.min(100.0, glider.fuel + 45.0)
 				printf("@sfx pickup\n")
 				printf("@say Fuel in the tank.\n")

@@ -2,7 +2,7 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func sceneUpdate() {
-	global game, zombieCount, story, farmTankHp, farm, bus, boat, invasion, clueFound, inventory, generator, survivalState
+	global game, zombieCount, story, farmTankHp, farm, bus, boat, invasion, clueFound, generator, survivalState
 	if game.sceneDone {
 		return
 	}
@@ -121,7 +121,7 @@ func sceneUpdate() {
 		} else if step == 2 {
 			done = clueFound[ClueSeismograph]
 		} else if step == 3 {
-			done = inventory[ItemFlashlight] > 0
+			done = survivalState.shared.inventory[ItemFlashlight] > 0
 		} else if step == 4 {
 			done = survivalState.shared.player.under
 		} else if step == 5 {
