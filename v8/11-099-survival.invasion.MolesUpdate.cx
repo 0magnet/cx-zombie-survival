@@ -4,7 +4,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func molesUpdate(dt f32) {
-	global game, survivalState
+	global survivalState
 	var k i32
 	for k = 0; k < MoleMax; k++ {
 		var s i32 = survivalState.area.moles[k].state
@@ -14,7 +14,7 @@ func molesUpdate(dt f32) {
 			var moleDt f32 = 0.0
 			if far < 24.0 || s == MoleDig || s == MoleRise {
 				moleDt = dt
-			} else if (k + game.frame) % 2 == 0 {
+			} else if (k + survivalState.shared.game.frame) % 2 == 0 {
 				moleDt = dt * 2.0
 			}
 			if moleDt > 0.0 {

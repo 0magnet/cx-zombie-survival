@@ -2,7 +2,7 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func protestUpdate(dt f32) {
-	global game, survivalState
+	global survivalState
 	if survivalState.area.invasion.on && !survivalState.shared.player.under {
 		// the marchers scatter from the player and run home
 		var n i32
@@ -53,7 +53,7 @@ func protestUpdate(dt f32) {
 		var mdz f32 = survivalState.area.marchers[k].z - survivalState.shared.player.z
 		var step f32 = dt
 		if dt > 0.0 && mdx * mdx + mdz * mdz > 26.0 * 26.0 {
-			if (k + game.frame) % 4 != 0 {
+			if (k + survivalState.shared.game.frame) % 4 != 0 {
 				continue
 			}
 			step = dt * 4.0

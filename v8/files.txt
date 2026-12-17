@@ -540,8 +540,6 @@
 13-25-survival.Trail.cx
 13-26-survival.Game.cx
 13-27-survival.Perf.cx
-13-28-survival.GameInstance.cx
-13-29-survival.PerfInstance.cx
 13-30-survival.ArgumentNumber.cx
 13-31-survival.WorldReset.cx
 13-32-survival.ZombiesKillNear.cx

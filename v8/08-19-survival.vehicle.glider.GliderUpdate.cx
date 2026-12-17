@@ -2,7 +2,7 @@ package main
 
 // task 00078 R01 Fon, 00126 R05
 func gliderUpdate(dt f32) {
-	global game, survivalState
+	global survivalState
 	survivalState.area.glider.propeller = survivalState.area.glider.propeller + dt * (4.0 + survivalState.area.glider.throttle * 40.0)
 	if !survivalState.area.glider.mounted {
 		return
@@ -19,7 +19,7 @@ func gliderUpdate(dt f32) {
 	survivalState.area.glider.pitch = clampF(survivalState.area.glider.pitch - survivalState.shared.input.lookY * 0.0025, -0.6, 0.38)
 	survivalState.area.glider.pitch = mixF(survivalState.area.glider.pitch, -0.04, clampF(dt * 0.4, 0.0, 1.0))
 	survivalState.area.glider.throttle = 0.0
-	if (keyDown(KeyForward) || game.throttleHeld) && survivalState.area.glider.fuel > 0.0 {
+	if (keyDown(KeyForward) || survivalState.shared.game.throttleHeld) && survivalState.area.glider.fuel > 0.0 {
 		survivalState.area.glider.throttle = 1.0
 		survivalState.area.glider.fuel = f32.max(0.0, survivalState.area.glider.fuel - GliderFuelBurn * dt)
 		if survivalState.area.glider.fuel <= 0.0 {

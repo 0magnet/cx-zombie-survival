@@ -3,7 +3,7 @@ package main
 // attackStart starts the attack of the weapon in hand.
 // task 00079 R01 Fon, 00127 R05
 func attackStart() {
-	global game, survivalState
+	global survivalState
 	var pressed bool = survivalState.shared.input.attackPressed || keyPressed(KeyAttack)
 	survivalState.shared.input.attackPressed = false
 	if !pressed || survivalState.shared.player.swing >= 0.0 {
@@ -192,7 +192,7 @@ func attackStart() {
 			}
 			for j = 0; j < RallyRanks; j++ {
 				if !survivalState.area.rallyRankGone[j] {
-					var a f32 = game.time * 1.1 / RallyPathRadius + i32.f32(j) * 0.34
+					var a f32 = survivalState.shared.game.time * 1.1 / RallyPathRadius + i32.f32(j) * 0.34
 					var t f32 = raySphere(ox, oy, oz, dx, dy, dz, RallyX + f32.sin(a) * RallyPathRadius, 1.2, RallyZ + f32.cos(a) * RallyPathRadius, 1.0)
 					if t > 0.0 && t < rallyMarcherShotBestT {
 						rallyMarcherShotBest = 100 + j
@@ -212,7 +212,7 @@ func attackStart() {
 				} else {
 					var k i32 = rallyMarcherShotBest - 100
 					survivalState.area.rallyRankGone[k] = true
-					var b f32 = game.time * 1.1 / RallyPathRadius + i32.f32(k) * 0.34
+					var b f32 = survivalState.shared.game.time * 1.1 / RallyPathRadius + i32.f32(k) * 0.34
 					var x f32 = RallyX + f32.sin(b) * RallyPathRadius
 					var z f32 = RallyZ + f32.cos(b) * RallyPathRadius
 					rallyMarcherFight(x + f32.cos(b) * 0.65, z - f32.sin(b) * 0.65, rallyMarcherShotDamage, dx * 3.0, dz * 3.0)

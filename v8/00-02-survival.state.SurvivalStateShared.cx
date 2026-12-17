@@ -101,4 +101,6 @@ type SurvivalStateShared struct {
 	// (tasks/0017). One is picked in turn for each can the player takes.
 	// ===================================================================
 	foodNames [4]str
+	game Game
+	perf Perf
 }

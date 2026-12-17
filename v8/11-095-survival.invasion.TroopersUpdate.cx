@@ -2,7 +2,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func troopersUpdate(dt f32) {
-	global game, survivalState
+	global survivalState
 	var k i32
 	for k = 0; k < TrooperMax; k++ {
 		var s i32 = survivalState.area.troopers[k].state
@@ -40,10 +40,10 @@ func troopersUpdate(dt f32) {
 				if far < 14.0 {
 					trooperThink(k, dt)
 				} else if far < 40.0 {
-					if (k + game.frame) % 2 == 0 {
+					if (k + survivalState.shared.game.frame) % 2 == 0 {
 						trooperThink(k, dt * 2.0)
 					}
-				} else if (k + game.frame) % 4 == 0 {
+				} else if (k + survivalState.shared.game.frame) % 4 == 0 {
 					trooperThink(k, dt * 4.0)
 				}
 			}

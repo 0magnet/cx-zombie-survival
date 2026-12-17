@@ -2,7 +2,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func soldiersDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
-	global game, survivalState
+	global survivalState
 	if survivalState.shared.player.under {
 		return
 	}
@@ -11,7 +11,7 @@ func soldiersDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
 	if inView(TowerLightX, TowerLightZ, 40.0, cameraX, cameraZ, fx, fz) {
 		var beam i32
 		for beam = 0; beam < 2; beam++ {
-			var sweep f32 = game.time * 0.35 + i32.f32(beam) * Pi
+			var sweep f32 = survivalState.shared.game.time * 0.35 + i32.f32(beam) * Pi
 			objectSet(TowerLightX, TowerLightTop + 0.4, TowerLightZ, sweep, 0.0, 0.0, false)
 			partDraw(0.0, 0.0, 0.0, -0.45, 0.0, 0.0, 0.5, 90.0, 0.5, 0.5, 0.2, 0.21, 0.24, MaterialGlow)
 		}

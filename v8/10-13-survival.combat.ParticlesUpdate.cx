@@ -2,7 +2,7 @@ package main
 
 // task 00079 R01 Fon, 00127 R05, 00176 R11
 func particlesUpdate(dt f32) {
-	global game, survivalState
+	global survivalState
 	var i i32 = 0
 	for i < survivalState.area.particleLive {
 		var life f32 = survivalState.area.particles[i].life - dt
@@ -22,7 +22,7 @@ func particlesUpdate(dt f32) {
 			survivalState.area.particles[i].y = survivalState.area.particles[i].y + survivalState.area.particles[i].vy * dt
 			survivalState.area.particles[i].z = survivalState.area.particles[i].z + survivalState.area.particles[i].vz * dt
 			// the floor under it is looked up again every eighth frame only
-			if (i + game.frame) % 8 == 0 {
+			if (i + survivalState.shared.game.frame) % 8 == 0 {
 				survivalState.area.particles[i].floor = groundAt(survivalState.area.particles[i].x, survivalState.area.particles[i].z, 0.05, survivalState.area.particles[i].y + 0.3, 0.0)
 			}
 			var floor f32 = survivalState.area.particles[i].floor

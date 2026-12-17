@@ -4,7 +4,7 @@ package main
 // outskirts and back.
 // task 00082 R01 Fon, 00130 R05
 func regionUpdate() {
-	global game, survivalState
+	global survivalState
 	var region i32 = RegionCity
 	if survivalState.shared.player.x > OutskirtsStartX + 2.0 {
 		region = RegionOutskirts
@@ -15,9 +15,9 @@ func regionUpdate() {
 	if survivalState.shared.player.under {
 		region = RegionUnderground
 	}
-	if region != game.region {
-		var before i32 = game.region
-		game.region = region
+	if region != survivalState.shared.game.region {
+		var before i32 = survivalState.shared.game.region
+		survivalState.shared.game.region = region
 		if region == RegionOutskirts && before != RegionBase {
 			printf("@say The outskirts. Lawns, picket fences and a diner, and more of them.\n")
 		} else if region == RegionBase {

@@ -2,17 +2,17 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func hudSend(dt f32) {
-	global game, survivalState
-	game.hudWait = game.hudWait - dt
-	if game.hudWait > 0.0 {
+	global survivalState
+	survivalState.shared.game.hudWait = survivalState.shared.game.hudWait - dt
+	if survivalState.shared.game.hudWait > 0.0 {
 		return
 	}
-	game.hudWait = 0.1
+	survivalState.shared.game.hudWait = 0.1
 	gliding := 0
 	if survivalState.shared.player.state == StateGlide {
 		gliding = 1
 	}
-	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d yaw %d pitch %d rifle %d\n", f32.i32(survivalState.shared.player.hp + 0.5), survivalState.shared.player.weapon, survivalState.shared.player.ammo, gliding, f32.i32(survivalState.area.glider.fuel + 0.5), survivalState.shared.player.kills, survivalState.shared.player.state, roundI(survivalState.shared.player.x), roundI(survivalState.shared.player.y), roundI(survivalState.shared.player.z), f32.i32(game.time), game.frame, game.region, f32.i32(survivalState.shared.player.yaw * 1000.0), f32.i32(survivalState.shared.player.pitch * 1000.0), survivalState.shared.player.rifleAmmo)
+	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d yaw %d pitch %d rifle %d\n", f32.i32(survivalState.shared.player.hp + 0.5), survivalState.shared.player.weapon, survivalState.shared.player.ammo, gliding, f32.i32(survivalState.area.glider.fuel + 0.5), survivalState.shared.player.kills, survivalState.shared.player.state, roundI(survivalState.shared.player.x), roundI(survivalState.shared.player.y), roundI(survivalState.shared.player.z), f32.i32(survivalState.shared.game.time), survivalState.shared.game.frame, survivalState.shared.game.region, f32.i32(survivalState.shared.player.yaw * 1000.0), f32.i32(survivalState.shared.player.pitch * 1000.0), survivalState.shared.player.rifleAmmo)
 	var d0 f32 = lengthXZ(survivalState.area.survivors[0].x - survivalState.shared.player.x, survivalState.area.survivors[0].z - survivalState.shared.player.z)
 	var d1 f32 = lengthXZ(survivalState.area.survivors[1].x - survivalState.shared.player.x, survivalState.area.survivors[1].z - survivalState.shared.player.z)
 	var d2 f32 = lengthXZ(survivalState.area.survivors[2].x - survivalState.shared.player.x, survivalState.area.survivors[2].z - survivalState.shared.player.z)

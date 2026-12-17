@@ -2,7 +2,7 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func zombiesUpdate(dt f32) {
-	global game, survivalState
+	global survivalState
 	survivalState.area.groanWait = survivalState.area.groanWait - dt
 	// the survivors a zombie may go for, found once a frame, not per zombie
 	survivalState.area.preyCount = 0
@@ -35,10 +35,10 @@ func zombiesUpdate(dt f32) {
 		if !survivalState.area.zombies[i].far {
 			if survivalState.area.zombies[i].state != ZombieIdle {
 				zombieDt = dt
-			} else if (i + game.frame) % 2 == 0 {
+			} else if (i + survivalState.shared.game.frame) % 2 == 0 {
 				zombieDt = dt * 2.0
 			}
-		} else if (i + game.frame) % 4 == 0 {
+		} else if (i + survivalState.shared.game.frame) % 4 == 0 {
 			zombieDt = dt * 4.0
 		}
 		if zombieDt > 0.0 {
@@ -295,7 +295,7 @@ func zombiesUpdate(dt f32) {
 	// keep them from walking into each other, chasers near the player only,
 	// every other frame, from a list so the pairs loop does not visit the
 	// idle, the dead and the far (task 00005)
-	if game.frame % 2 == 1 {
+	if survivalState.shared.game.frame % 2 == 1 {
 		return
 	}
 	var chasers [64]i32

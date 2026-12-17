@@ -3,8 +3,8 @@ package main
 // sceneSetup puts the player where a test scene starts.
 // task 00082 R01 Fon, 00130 R05
 func sceneSetup() {
-	global game, survivalState
-	var scene i32 = game.scene
+	global survivalState
+	var scene i32 = survivalState.shared.game.scene
 	if scene == SceneGlider {
 		gliderMount()
 		survivalState.area.glider.x = -6.0
@@ -12,7 +12,7 @@ func sceneSetup() {
 		survivalState.area.glider.z = -8.0
 		survivalState.area.glider.fuel = 55.0
 		survivalState.area.glider.pitch = -0.05
-		game.throttleHeld = true
+		survivalState.shared.game.throttleHeld = true
 	}
 	if scene == SceneGliderNoFuel {
 		// over the avenue with a few seconds of fuel: it runs dry, glides
@@ -23,7 +23,7 @@ func sceneSetup() {
 		survivalState.area.glider.z = -40.0
 		survivalState.area.glider.yaw = 0.0
 		survivalState.area.glider.fuel = 1.5
-		game.throttleHeld = true
+		survivalState.shared.game.throttleHeld = true
 	}
 	if scene == SceneGliderCrash {
 		// low, at full throttle, into the side of the start tower
@@ -33,7 +33,7 @@ func sceneSetup() {
 		survivalState.area.glider.z = -30.0
 		survivalState.area.glider.yaw = 0.0 - Pi * 0.5
 		survivalState.area.glider.fuel = 50.0
-		game.throttleHeld = true
+		survivalState.shared.game.throttleHeld = true
 	}
 	if (scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw {
 		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
@@ -341,8 +341,8 @@ func sceneSetup() {
 		playerPlace(119.0, 0.0, -37.0, yawToward(0.15, -1.0), 0.02)
 	}
 	if scene == SceneClueTrail {
-		game.trailStep = -1
-		game.trailWait = 0.5
+		survivalState.shared.game.trailStep = -1
+		survivalState.shared.game.trailWait = 0.5
 		survivalState.shared.player.axe = true
 		survivalState.area.generator.spawnWait = 600.0
 		zombiesKillNear(3.0, -26.0, 20.0)
@@ -392,8 +392,8 @@ func sceneSetup() {
 		if scene == SceneFarm {
 			// at the first feed tank; the scene walks the player from tank to
 			// tank and to the shaft, the test swings the axe
-			game.trailStep = 0
-			game.trailWait = 0.0
+			survivalState.shared.game.trailStep = 0
+			survivalState.shared.game.trailWait = 0.0
 			sceneUnderPlace(160.0, 38.7, Pi)
 		} else {
 			survivalState.area.farm.spawnWait = 1.0
@@ -514,7 +514,7 @@ func sceneSetup() {
 		printf("@say The keys are in it. The engine catches on the second try.\n")
 		survivalState.area.bus.hp = 30.0
 		invasionSceneStart()
-		game.trailWait = 1.0
+		survivalState.shared.game.trailWait = 1.0
 	}
 	if scene == SceneTowerView {
 		// on the guard tower platform, looking out over the wire (00029)
@@ -578,7 +578,7 @@ func sceneSetup() {
 		zombiesKillNear(130.0, -2.0, 30.0)
 		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.05)
 		invasionSceneStart()
-		game.trailWait = 1.0
+		survivalState.shared.game.trailWait = 1.0
 	}
 	if scene == SceneZeppelinBelow {
 		// a zeppelin passes right over the player (00045)
@@ -594,7 +594,7 @@ func sceneSetup() {
 		var mz f32 = survivalState.area.marchers[7].z
 		zombiesKillNear(mx, mz, 30.0)
 		playerPlace(mx - 9.0, 0.0, mz, Pi * 0.5, 0.0)
-		game.trailWait = 1.5
+		survivalState.shared.game.trailWait = 1.5
 	}
 	if scene == SceneCoastView {
 		zombiesKillNear(10.0, 100.0, 40.0)
@@ -630,7 +630,7 @@ func sceneSetup() {
 	if scene == SceneDrillLog {
 		zombiesKillNear(40.0, 200.0, 20.0)
 		playerPlace(DrillLogX - 0.6, RigDeck, DrillLogZ - 1.2, 0.0, -0.3)
-		game.trailStep = 0
+		survivalState.shared.game.trailStep = 0
 	}
 	if scene == SceneSecretBaseView || scene == SceneLeninView || scene == SceneLeninFight {
 		invasionSceneStart()
@@ -657,8 +657,8 @@ func sceneSetup() {
 		playerPlace(2.5, 0.0, 6.0, yawToward(-0.3, 1.0), 0.2)
 		invasionSceneStart()
 		survivalState.area.story.surfaceTime = 86.0
-		game.trailStep = 0
-		game.trailWait = 0.0
+		survivalState.shared.game.trailStep = 0
+		survivalState.shared.game.trailWait = 0.0
 	}
 	if scene == SceneHallView || scene == SceneHallStatue {
 		invasionSceneStart()
