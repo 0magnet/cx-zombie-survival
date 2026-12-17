@@ -388,4 +388,7 @@ void main() {
 	"GOLDEN LANTERN",
 }
 	survivalState.shared.stationName = "LARKSPUR ST"
+	survivalState.area.benchY = [4]f32{0.0, 0.0, 28.0, 0.0}
+	survivalState.area.benchX = [4]f32{-25.0, 160.0, -36.0, 111.0}
+	survivalState.area.benchZ = [4]f32{-17.65, 8.25, 27.35, -66.35}
 }

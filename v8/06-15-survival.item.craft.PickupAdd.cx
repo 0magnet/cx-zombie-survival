@@ -2,10 +2,10 @@ package main
 
 // task 00080 R01 Fon, 00128 R05
 func pickupAdd(x f32, y f32, z f32, item i32) {
-	global pickups, pickupCount
-	if pickupCount >= PickupMax {
+	global survivalState
+	if survivalState.area.pickupCount >= PickupMax {
 		return
 	}
-	pickups[pickupCount] = Pickup{x: x, y: y, z: z, item: item}
-	pickupCount++
+	survivalState.area.pickups[survivalState.area.pickupCount] = Pickup{x: x, y: y, z: z, item: item}
+	survivalState.area.pickupCount++
 }

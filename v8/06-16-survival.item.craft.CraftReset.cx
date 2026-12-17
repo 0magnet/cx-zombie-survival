@@ -2,8 +2,8 @@ package main
 
 // task 00080 R01 Fon, 00128 R05
 func craftReset() {
-	global pickupCount, survivalState
-	pickupCount = 0
+	global survivalState
+	survivalState.area.pickupCount = 0
 	var k i32
 	for k = 0; k < ItemCount; k++ {
 		survivalState.shared.inventory[k] = 0

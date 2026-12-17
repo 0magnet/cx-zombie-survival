@@ -3,7 +3,7 @@ package main
 // interact handles E and the prompt of what E would do now.
 // task 00085 R01 Fon, 00133 R05, 00214 R15, 00268 R16
 func interact() {
-	global axeTaken, ammoTaken, glider, pickups, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, survivorCount, boat, story, pickupCount, benchX, benchY, benchZ, zombies, zombieCount, survivalState
+	global glider, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, survivorCount, boat, story, zombies, zombieCount, survivalState
 	if survivalState.shared.player.state == StateDead || survivalState.shared.player.state == StateFinisher {
 		promptShow(PromptNone)
 		return
@@ -225,11 +225,11 @@ func interact() {
 	var pickupNear i32
 	var pickupNearK i32
 	pickupNear = -1
-	for pickupNearK = 0; pickupNear == -1 && pickupNearK < pickupCount; pickupNearK++ {
-		if !pickups[pickupNearK].taken {
-			var x f32 = pickups[pickupNearK].x
-			var y f32 = pickups[pickupNearK].y
-			var z f32 = pickups[pickupNearK].z
+	for pickupNearK = 0; pickupNear == -1 && pickupNearK < survivalState.area.pickupCount; pickupNearK++ {
+		if !survivalState.area.pickups[pickupNearK].taken {
+			var x f32 = survivalState.area.pickups[pickupNearK].x
+			var y f32 = survivalState.area.pickups[pickupNearK].y
+			var z f32 = survivalState.area.pickups[pickupNearK].z
 			if nearPoint(x, y, z, 1.7) {
 				pickupNear = pickupNearK
 			}
@@ -237,11 +237,11 @@ func interact() {
 	}
 	var item i32 = pickupNear
 	if item >= 0 {
-		promptShow(PromptPickup + pickups[item].item)
+		promptShow(PromptPickup + survivalState.area.pickups[item].item)
 		if pressed {
 			var k i32 = item
-			pickups[k].taken = true
-			var pickedItem i32 = pickups[k].item
+			survivalState.area.pickups[k].taken = true
+			var pickedItem i32 = survivalState.area.pickups[k].item
 			survivalState.shared.inventory[pickedItem] = survivalState.shared.inventory[pickedItem] + 1
 			printf("@sfx pickup\n")
 			printf("@ev pickup %d\n", pickedItem)
@@ -281,10 +281,10 @@ func interact() {
 		}
 		return
 	}
-	if !axeTaken && nearPoint(AxeX, RoofHeight, AxeZ, 1.9) {
+	if !survivalState.area.axeTaken && nearPoint(AxeX, RoofHeight, AxeZ, 1.9) {
 		promptShow(PromptAxe)
 		if pressed {
-			axeTaken = true
+			survivalState.area.axeTaken = true
 			survivalState.shared.player.axe = true
 			survivalState.shared.player.weapon = WeaponAxe
 			survivalState.shared.player.radioOut = false
@@ -294,10 +294,10 @@ func interact() {
 		}
 		return
 	}
-	if !ammoTaken && nearPoint(AmmoX, 0.0, AmmoZ, 1.8) {
+	if !survivalState.area.ammoTaken && nearPoint(AmmoX, 0.0, AmmoZ, 1.8) {
 		promptShow(PromptAmmo)
 		if pressed {
-			ammoTaken = true
+			survivalState.area.ammoTaken = true
 			survivalState.shared.player.ammo = survivalState.shared.player.ammo + 10
 			printf("@sfx pickup\n")
 			printf("@say Ten pistol rounds.\n")
@@ -637,7 +637,7 @@ func interact() {
 	var b i32
 	benchNear = -1
 	for b = 0; benchNear == -1 && b < BenchCount; b++ {
-		if nearPoint(benchX[b], benchY[b], benchZ[b], 1.9) {
+		if nearPoint(survivalState.area.benchX[b], survivalState.area.benchY[b], survivalState.area.benchZ[b], 1.9) {
 			benchNear = b
 		}
 	}

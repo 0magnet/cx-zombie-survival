@@ -47,4 +47,17 @@ type SurvivalStateArea struct {
 	// slot of the newest, for the finishers that give it a shape.
 	particleLive i32
 	particles [120]Particle
+	benchY [4]f32
+	// The workbenches: one at the foot of the tower, one at the hardware
+	// store in the outskirts, one on the roof of the Hotel Meridian, up the
+	// catwalk and the ledge, and v4 adds one in the motor pool of the Army
+	// base. These are their centers; world.cx, outskirts.cx, vertical.cx and
+	// base.cx build them.
+	benchX [4]f32
+	benchZ [4]f32
+	pickups [48]Pickup
+	pickupCount i32
+	ammoTaken bool
+	// Things lying in the city that the player can take.
+	axeTaken bool
 }
