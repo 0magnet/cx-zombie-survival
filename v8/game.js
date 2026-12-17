@@ -806,7 +806,7 @@ async function gameStart() {
 		}
 	};
 	await Promise.all(Array.from({length: 24}, sourceWorker));
-	proc.registerURL("/bin/cx", "../runtime/cx/sha1-d6d4e8abd0/cx.wasm");
+	proc.registerURL("/bin/cx", "../runtime/cx/sha1-0c0c9010c4/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
 	// v3 and v4 draw at most 480 lines and the page scales them up without
 	// smoothing, for the chunky pixels of a late 1990s game.

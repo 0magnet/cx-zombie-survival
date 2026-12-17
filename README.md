@@ -94,7 +94,8 @@ v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v
 events the game prints.
 
 `cx.wasm` and the scripts that run it come from the CX playground and live
-in `runtime/cx/sha1-d6d4e8abd0/`, shared by every version. The game
+in `runtime/cx/`. v1 to v7 load `sha1-d6d4e8abd0/`, and v8 loads
+`sha1-0c0c9010c4/`, built with the CX fix of skycoin-cx #874. The game
 is the `.cx` files.
 
 ## Sign texts

@@ -14,7 +14,7 @@ sha1 of each file:
     fa201b3b8582bc35246eac23bd26b4960e26b463  fsbridge.js
     7d5f9e0a3dc8ca3ef04a811f186fa659f26e05dd  proc.js
 
-Every version, v1 to v8, loads these same files by a relative path from
+v1 to v7 load these files by a relative path from
 its index.html and game.js (R22 of docs/rules/RULES.md, Synth 6884). A
 new CX build goes in a new folder next to this one, and only the
 versions that move to it change their paths.

@@ -136,3 +136,6 @@ skycoin-cx as `runtime/cx/sha1-d6d4e8abd0/cx.wasm`) and in the browser with that
   instead of 20 ms, and v8 scene 0 fell from 39 to 14 fps (2026-12-17).
   Write `var x T = expr`. A read inside call arguments (`x := f(...)`) is
   not affected, and `var x = expr` without a type is just as slow.
+  skycoin-cx #874 (36fffdda) fixes it, and v8 runs on that build
+  (`runtime/cx/sha1-0c0c9010c4`), but `x := s.p` with a pointer field is
+  still broken there, so the game keeps writing `var x T = expr`.

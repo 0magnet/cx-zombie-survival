@@ -1,6 +1,7 @@
 Change list
 
 One line per completed task or version step, newest first.
+- 2026-12-17 v8 runs on runtime/cx/sha1-0c0c9010c4, cx.wasm built with the skycoin-cx #874 fix of the := whole struct copy; v1 to v7 stay on sha1-d6d4e8abd0
 - 2026-12-17 v8 step 5: survivalSay(table, line) is the one function that formats a text, survivors say lines by number, soldier warnings are global text, R16 9 to 0 and its task folders done
 - 2026-12-17 v8 scene table: sceneStartsInit holds where 75 test scenes put the player and with which weapon and health, and sceneLoad applies that row before the code of the scene, which keeps glider mounts, zombie adds and story flags; sceneSetup is gone (Synth default after step 4)
 - 2026-12-17 v8 step 4: every global is a field of survivalState.shared or survivalState.area (SurvivalStateGlobal, SurvivalStateArea), 145 globals to the one instance; initial values in survivalStateInit; draw functions point into the pools; R11 and R12 at 0, R13 down to the area load and unload and the save and load; found that CX copies the whole state on x := expr when expr reads it, so state reads use var x T (scene 0 had fallen to 14 fps)
