@@ -2,29 +2,29 @@ package main
 
 // task 00085 R01 Fon, 00133 R05
 func playerReset() {
-	global player
-	player.x = -33.0
-	player.y = RoofHeight
-	player.z = -31.0
-	player.vx = 0.0
-	player.vy = 0.0
-	player.vz = 0.0
-	player.yaw = yawToward(1.0, 1.0)
-	player.pitch = -0.08
-	player.roll = 0.0
-	player.hp = 100.0
-	player.state = StateWalk
-	player.stateTime = 0.0
-	player.swing = -1.0
-	player.eye = 1.65
-	player.radioOut = false
-	player.eatLeft = 0.0
-	player.shake = 0.0
+	global survivalState
+	survivalState.shared.player.x = -33.0
+	survivalState.shared.player.y = RoofHeight
+	survivalState.shared.player.z = -31.0
+	survivalState.shared.player.vx = 0.0
+	survivalState.shared.player.vy = 0.0
+	survivalState.shared.player.vz = 0.0
+	survivalState.shared.player.yaw = yawToward(1.0, 1.0)
+	survivalState.shared.player.pitch = -0.08
+	survivalState.shared.player.roll = 0.0
+	survivalState.shared.player.hp = 100.0
+	survivalState.shared.player.state = StateWalk
+	survivalState.shared.player.stateTime = 0.0
+	survivalState.shared.player.swing = -1.0
+	survivalState.shared.player.eye = 1.65
+	survivalState.shared.player.radioOut = false
+	survivalState.shared.player.eatLeft = 0.0
+	survivalState.shared.player.shake = 0.0
 	undergroundSet(false)
-	if player.ammo < 6 {
-		player.ammo = 6
+	if survivalState.shared.player.ammo < 6 {
+		survivalState.shared.player.ammo = 6
 	}
-	if player.weapon == WeaponAxe && !player.axe {
-		player.weapon = WeaponKnife
+	if survivalState.shared.player.weapon == WeaponAxe && !survivalState.shared.player.axe {
+		survivalState.shared.player.weapon = WeaponKnife
 	}
 }

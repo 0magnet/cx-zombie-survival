@@ -5,11 +5,11 @@ package main
 // on, more keep coming, for the frame rate under load.
 // task 00082 R01 Fon, 00130 R05
 func invasionStage(waves bool) {
-	global player, invasion
+	global invasion, survivalState
 	var fx f32 = forwardX()
 	var fz f32 = forwardZ()
-	var x f32 = player.x
-	var z f32 = player.z
+	var x f32 = survivalState.shared.player.x
+	var z f32 = survivalState.shared.player.z
 	trooperAdd(x + fx * 14.0 + fz * 2.0, z + fz * 14.0 - fx * 2.0)
 	trooperAdd(x + fx * 15.0 - fz * 1.0, z + fz * 15.0 + fx * 1.0)
 	trooperAdd(x + fx * 12.0 - fz * 4.0, z + fz * 12.0 + fx * 4.0)

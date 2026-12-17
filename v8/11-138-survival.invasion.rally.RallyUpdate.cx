@@ -4,7 +4,7 @@ package main
 // flicker, and tells the music when the player is near the rally.
 // task 00081 R01 Fon, 00129 R05
 func rallyUpdate(dt f32, time f32) {
-	global invasion, rallyLightOn, rallyNear, rallyLightY, rallyLightPower, rallyLightFirst, player, rallyTorchGone, rallyRankGone, survivalState
+	global invasion, rallyLightOn, rallyNear, rallyLightY, rallyLightPower, rallyLightFirst, rallyTorchGone, rallyRankGone, survivalState
 	if !invasion.on {
 		return
 	}
@@ -23,14 +23,14 @@ func rallyUpdate(dt f32, time f32) {
 	}
 	// turns the torch marchers near the player into
 	// troopers.
-	if !(lengthXZ(player.x - RallyX, player.z - RallyZ) > 30.0) {
+	if !(lengthXZ(survivalState.shared.player.x - RallyX, survivalState.shared.player.z - RallyZ) > 30.0) {
 		var rallyMarchersUpdateJ i32
 		for rallyMarchersUpdateJ = 0; rallyMarchersUpdateJ < 24; rallyMarchersUpdateJ++ {
 			if !rallyTorchGone[rallyMarchersUpdateJ] {
 				var a f32 = rallyOuterAngle(rallyMarchersUpdateJ)
 				var x f32 = RallyX + f32.sin(a) * 8.6
 				var z f32 = RallyZ + f32.cos(a) * 8.6
-				if lengthXZ(player.x - x, player.z - z) < RallyMarcherFightRange {
+				if lengthXZ(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < RallyMarcherFightRange {
 					rallyTorchGone[rallyMarchersUpdateJ] = true
 					rallyMarcherFight(x, z, 0.0, 0.0, 0.0)
 				}
@@ -41,7 +41,7 @@ func rallyUpdate(dt f32, time f32) {
 				var a f32 = time * 1.1 / RallyPathRadius + i32.f32(rallyMarchersUpdateJ) * 0.34
 				var x f32 = RallyX + f32.sin(a) * RallyPathRadius
 				var z f32 = RallyZ + f32.cos(a) * RallyPathRadius
-				if lengthXZ(player.x - x, player.z - z) < RallyMarcherFightRange {
+				if lengthXZ(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < RallyMarcherFightRange {
 					rallyRankGone[rallyMarchersUpdateJ] = true
 					rallyMarcherFight(x + f32.cos(a) * 0.65, z - f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
 					rallyMarcherFight(x - f32.cos(a) * 0.65, z + f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
@@ -49,7 +49,7 @@ func rallyUpdate(dt f32, time f32) {
 			}
 		}
 	}
-	var near bool = !player.under && lengthXZ(player.x - RallyX, player.z - RallyZ) < 40.0
+	var near bool = !survivalState.shared.player.under && lengthXZ(survivalState.shared.player.x - RallyX, survivalState.shared.player.z - RallyZ) < 40.0
 	if near != rallyNear {
 		rallyNear = near
 		printf("@music rally %d\n", boolNumber(near))

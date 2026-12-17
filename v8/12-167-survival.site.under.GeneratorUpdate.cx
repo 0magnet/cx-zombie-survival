@@ -4,13 +4,13 @@ package main
 // a zombie at its hatch every few seconds, up to three at a time.
 // task 00077 R01 Fon, 00125 R05
 func generatorUpdate(dt f32) {
-	global generator, player, zombies, zombieCount
+	global generator, zombies, zombieCount, survivalState
 	generator.hitFlash = f32.max(0.0, generator.hitFlash - dt)
 	if generator.broken {
 		return
 	}
 	generator.pump = generator.pump + dt
-	if !player.under || lengthXZ(player.x - GeneratorX, player.z - GeneratorZ) > 34.0 {
+	if !survivalState.shared.player.under || lengthXZ(survivalState.shared.player.x - GeneratorX, survivalState.shared.player.z - GeneratorZ) > 34.0 {
 		return
 	}
 	generator.spawnWait = generator.spawnWait - dt

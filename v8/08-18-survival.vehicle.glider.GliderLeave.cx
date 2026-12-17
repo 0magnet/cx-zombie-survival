@@ -4,25 +4,25 @@ package main
 // glider's speed when it lets go in the air. damage is from a hard landing.
 // task 00078 R01 Fon, 00126 R05
 func gliderLeave(damage f32) {
-	global glider, player
+	global glider, survivalState
 	if !glider.mounted {
 		return
 	}
 	glider.mounted = false
 	// a pilot who died in the air lets go here: a dead pilot stays dead.
-	if player.state != StateDead {
-		player.state = StateWalk
+	if survivalState.shared.player.state != StateDead {
+		survivalState.shared.player.state = StateWalk
 	}
-	player.x = glider.x
-	player.z = glider.z
-	player.y = glider.y
+	survivalState.shared.player.x = glider.x
+	survivalState.shared.player.z = glider.z
+	survivalState.shared.player.y = glider.y
 	var h f32 = glider.speed * f32.cos(glider.pitch)
-	player.vx = f32.sin(glider.yaw) * h * 0.5
-	player.vz = f32.cos(glider.yaw) * h * 0.5
-	player.vy = glider.climb
-	player.yaw = glider.yaw
-	player.pitch = 0.0
-	player.grounded = false
+	survivalState.shared.player.vx = f32.sin(glider.yaw) * h * 0.5
+	survivalState.shared.player.vz = f32.cos(glider.yaw) * h * 0.5
+	survivalState.shared.player.vy = glider.climb
+	survivalState.shared.player.yaw = glider.yaw
+	survivalState.shared.player.pitch = 0.0
+	survivalState.shared.player.grounded = false
 	glider.y = groundAt(glider.x, glider.z, 0.5, glider.y, 0.2)
 	glider.pitch = 0.0
 	glider.roll = 0.0

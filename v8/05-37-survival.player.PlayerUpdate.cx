@@ -2,22 +2,22 @@ package main
 
 // task 00085 R01 Fon, 00133 R05
 func playerUpdate(dt f32) {
-	global player, zombies, zombieCount, survivalState
-	player.hurt = f32.max(0.0, player.hurt - dt * 0.9)
-	player.dip = f32.max(0.0, player.dip - dt * 3.0)
-	player.muzzle = f32.max(0.0, player.muzzle - dt)
-	player.wallRunWait = f32.max(0.0, player.wallRunWait - dt)
-	player.grabWait = f32.max(0.0, player.grabWait - dt)
-	player.stateTime = player.stateTime + dt
-	if player.state == StateDead {
-		player.eye = mixF(player.eye, 0.3, clampF(dt * 3.0, 0.0, 1.0))
-		player.roll = mixF(player.roll, 0.9, clampF(dt * 2.0, 0.0, 1.0))
+	global zombies, zombieCount, survivalState
+	survivalState.shared.player.hurt = f32.max(0.0, survivalState.shared.player.hurt - dt * 0.9)
+	survivalState.shared.player.dip = f32.max(0.0, survivalState.shared.player.dip - dt * 3.0)
+	survivalState.shared.player.muzzle = f32.max(0.0, survivalState.shared.player.muzzle - dt)
+	survivalState.shared.player.wallRunWait = f32.max(0.0, survivalState.shared.player.wallRunWait - dt)
+	survivalState.shared.player.grabWait = f32.max(0.0, survivalState.shared.player.grabWait - dt)
+	survivalState.shared.player.stateTime = survivalState.shared.player.stateTime + dt
+	if survivalState.shared.player.state == StateDead {
+		survivalState.shared.player.eye = mixF(survivalState.shared.player.eye, 0.3, clampF(dt * 3.0, 0.0, 1.0))
+		survivalState.shared.player.roll = mixF(survivalState.shared.player.roll, 0.9, clampF(dt * 2.0, 0.0, 1.0))
 		return
 	}
 	// During a finisher the player still turns and walks; the finisher
 	// keeps the held zombie in front and animates the pitch.
-	if player.state == StateFinisher {
-		player.yaw = angleWrap(player.yaw - survivalState.shared.input.lookX * 0.0024)
+	if survivalState.shared.player.state == StateFinisher {
+		survivalState.shared.player.yaw = angleWrap(survivalState.shared.player.yaw - survivalState.shared.input.lookX * 0.0024)
 		fx := forwardX()
 		fz := forwardZ()
 		ahead := keyAxis(KeyForward, KeyBack)
@@ -34,92 +34,92 @@ func playerUpdate(dt f32) {
 			speed = 7.4
 		}
 		t := clampF(12.0 * dt, 0.0, 1.0)
-		player.vx = mixF(player.vx, wx * speed, t)
-		player.vz = mixF(player.vz, wz * speed, t)
+		survivalState.shared.player.vx = mixF(survivalState.shared.player.vx, wx * speed, t)
+		survivalState.shared.player.vz = mixF(survivalState.shared.player.vz, wz * speed, t)
 		bodyFall(dt, Gravity)
 		return
 	}
-	if player.state == StateGlide || player.state == StateBus || player.state == StateBoat {
+	if survivalState.shared.player.state == StateGlide || survivalState.shared.player.state == StateBus || survivalState.shared.player.state == StateBoat {
 		return
 	}
 	var scale f32 = 1.0
-	player.yaw = angleWrap(player.yaw - survivalState.shared.input.lookX * 0.0024 * scale)
-	player.pitch = clampF(player.pitch - survivalState.shared.input.lookY * 0.0024 * scale, -1.45, 1.45)
+	survivalState.shared.player.yaw = angleWrap(survivalState.shared.player.yaw - survivalState.shared.input.lookX * 0.0024 * scale)
+	survivalState.shared.player.pitch = clampF(survivalState.shared.player.pitch - survivalState.shared.input.lookY * 0.0024 * scale, -1.45, 1.45)
 	eyeTarget := 1.65
 	rollTarget := 0.0
-	if player.state == StateVault || player.state == StateClimb {
+	if survivalState.shared.player.state == StateVault || survivalState.shared.player.state == StateClimb {
 		duration := 0.45
-		if player.state == StateClimb {
+		if survivalState.shared.player.state == StateClimb {
 			duration = 0.75
 		}
-		s := clampF(player.stateTime / duration, 0.0, 1.0)
-		if player.state == StateVault {
-			player.x = mixF(player.fromX, player.toX, s)
-			player.z = mixF(player.fromZ, player.toZ, s)
+		s := clampF(survivalState.shared.player.stateTime / duration, 0.0, 1.0)
+		if survivalState.shared.player.state == StateVault {
+			survivalState.shared.player.x = mixF(survivalState.shared.player.fromX, survivalState.shared.player.toX, s)
+			survivalState.shared.player.z = mixF(survivalState.shared.player.fromZ, survivalState.shared.player.toZ, s)
 			if s < 0.5 {
-				player.y = mixF(player.fromY, player.peakY, easeF(s, 0.0, 0.5))
+				survivalState.shared.player.y = mixF(survivalState.shared.player.fromY, survivalState.shared.player.peakY, easeF(s, 0.0, 0.5))
 			} else {
-				player.y = mixF(player.peakY, player.toY, easeF(s, 0.5, 1.0))
+				survivalState.shared.player.y = mixF(survivalState.shared.player.peakY, survivalState.shared.player.toY, easeF(s, 0.5, 1.0))
 			}
-			player.roll = f32.sin(s * Pi) * 0.12
+			survivalState.shared.player.roll = f32.sin(s * Pi) * 0.12
 		} else {
-			player.y = mixF(player.fromY, player.toY + 0.05, easeF(s, 0.0, 0.6))
+			survivalState.shared.player.y = mixF(survivalState.shared.player.fromY, survivalState.shared.player.toY + 0.05, easeF(s, 0.0, 0.6))
 			h := easeF(s, 0.55, 1.0)
-			player.x = mixF(player.fromX, player.toX, h)
-			player.z = mixF(player.fromZ, player.toZ, h)
-			player.dip = f32.sin(s * Pi) * 0.25
+			survivalState.shared.player.x = mixF(survivalState.shared.player.fromX, survivalState.shared.player.toX, h)
+			survivalState.shared.player.z = mixF(survivalState.shared.player.fromZ, survivalState.shared.player.toZ, h)
+			survivalState.shared.player.dip = f32.sin(s * Pi) * 0.25
 		}
 		if s >= 1.0 {
-			player.state = StateWalk
-			player.vy = 0.0
-			player.vx = forwardX() * 3.0
-			player.vz = forwardZ() * 3.0
-			player.grounded = false
+			survivalState.shared.player.state = StateWalk
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vx = forwardX() * 3.0
+			survivalState.shared.player.vz = forwardZ() * 3.0
+			survivalState.shared.player.grounded = false
 		}
-	} else if player.state == StateSlide {
+	} else if survivalState.shared.player.state == StateSlide {
 		eyeTarget = 0.8
 		decay := clampF(1.0 - dt * 1.6, 0.0, 1.0)
-		player.vx = player.vx * decay
-		player.vz = player.vz * decay
+		survivalState.shared.player.vx = survivalState.shared.player.vx * decay
+		survivalState.shared.player.vz = survivalState.shared.player.vz * decay
 		// the slide kicks every zombie it runs into; v4: a wall between them
 		// stops the kick, as it stops a swing
 		var i i32
 		for i = 0; i < zombieCount; i++ {
 			if zombieHittable(i) && zombies[i].state != ZombieDown {
-				var dx f32 = zombies[i].x - player.x
-				var dz f32 = zombies[i].z - player.z
+				var dx f32 = zombies[i].x - survivalState.shared.player.x
+				var dz f32 = zombies[i].z - survivalState.shared.player.z
 				var d f32 = lengthXZ(dx, dz)
-				if d < 1.1 && f32.abs(zombies[i].y - player.y) < 1.2 {
+				if d < 1.1 && f32.abs(zombies[i].y - survivalState.shared.player.y) < 1.2 {
 					var reachClear bool = d < 0.05
 					if !reachClear {
-						var wallY f32 = f32.max(player.y, zombies[i].y) + 1.2
-						reachClear = rayHitDistance(player.x, wallY, player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
+						var wallY f32 = f32.max(survivalState.shared.player.y, zombies[i].y) + 1.2
+						reachClear = rayHitDistance(survivalState.shared.player.x, wallY, survivalState.shared.player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
 					}
 					if reachClear {
-						zombieDamage(i, 25.0, player.vx * 0.6, player.vz * 0.6, true)
+						zombieDamage(i, 25.0, survivalState.shared.player.vx * 0.6, survivalState.shared.player.vz * 0.6, true)
 						printf("@ev slidekick %d\n", i)
-						player.slideHits++
+						survivalState.shared.player.slideHits++
 					}
 				}
 			}
 		}
 		bodyFall(dt, Gravity)
-		if player.stateTime > 0.85 || !player.grounded {
-			player.state = StateWalk
+		if survivalState.shared.player.stateTime > 0.85 || !survivalState.shared.player.grounded {
+			survivalState.shared.player.state = StateWalk
 		}
-	} else if player.state == StateLadder {
+	} else if survivalState.shared.player.state == StateLadder {
 		// ladderMove: W climbs, S goes down, Space jumps off backwards. At the top
 		// the player steps off as in a climb, at the foot they stand.
-		var l i32 = player.ladder
+		var l i32 = survivalState.shared.player.ladder
 		var faceX f32 = survivalState.area.ladderFaceX[l]
 		var faceZ f32 = survivalState.area.ladderFaceZ[l]
 		if keyPressed(KeyJump) {
-			player.vx = 0.0 - faceX * 3.5
-			player.vz = 0.0 - faceZ * 3.5
-			player.vy = 5.0
-			player.state = StateWalk
-			player.grounded = false
-			player.grabWait = 0.5
+			survivalState.shared.player.vx = 0.0 - faceX * 3.5
+			survivalState.shared.player.vz = 0.0 - faceZ * 3.5
+			survivalState.shared.player.vy = 5.0
+			survivalState.shared.player.state = StateWalk
+			survivalState.shared.player.grounded = false
+			survivalState.shared.player.grabWait = 0.5
 			printf("@sfx jump\n")
 			printf("@ev ladder jump %d\n", l)
 		} else {
@@ -128,55 +128,55 @@ func playerUpdate(dt f32) {
 			if keyDown(KeyRun) {
 				speed = LadderClimbSpeed * 1.4
 			}
-			player.y = player.y + up * speed * dt
-			player.bob = player.bob + f32.abs(up) * dt * 7.0
+			survivalState.shared.player.y = survivalState.shared.player.y + up * speed * dt
+			survivalState.shared.player.bob = survivalState.shared.player.bob + f32.abs(up) * dt * 7.0
 			var top f32 = survivalState.area.ladderTop[l]
 			var bottom f32 = survivalState.area.ladderBottom[l]
-			if player.y >= top {
-				player.y = top
-				player.fromX = player.x
-				player.fromY = top - 0.4
-				player.fromZ = player.z
-				player.toX = survivalState.area.ladderExitX[l]
-				player.toY = top
-				player.toZ = survivalState.area.ladderExitZ[l]
-				player.state = StateClimb
-				player.stateTime = 0.3
+			if survivalState.shared.player.y >= top {
+				survivalState.shared.player.y = top
+				survivalState.shared.player.fromX = survivalState.shared.player.x
+				survivalState.shared.player.fromY = top - 0.4
+				survivalState.shared.player.fromZ = survivalState.shared.player.z
+				survivalState.shared.player.toX = survivalState.area.ladderExitX[l]
+				survivalState.shared.player.toY = top
+				survivalState.shared.player.toZ = survivalState.area.ladderExitZ[l]
+				survivalState.shared.player.state = StateClimb
+				survivalState.shared.player.stateTime = 0.3
 				printf("@ev ladder top %d\n", l)
-			} else if player.y <= bottom {
-				player.y = bottom
+			} else if survivalState.shared.player.y <= bottom {
+				survivalState.shared.player.y = bottom
 				if up < 0.0 {
-					player.state = StateWalk
-					player.grounded = true
-					player.grabWait = 0.5
+					survivalState.shared.player.state = StateWalk
+					survivalState.shared.player.grounded = true
+					survivalState.shared.player.grabWait = 0.5
 					printf("@ev ladder bottom %d\n", l)
 				}
 			}
 		}
-	} else if player.state == StateHang {
+	} else if survivalState.shared.player.state == StateHang {
 		eyeTarget = 1.75
 		// hangMove: A and D shimmy along the ledge while there is a hold, W or
 		// Space climbs up, S or C lets go.
 		var hangEnded bool
-		var normalX f32 = player.hangNormalX
-		var normalZ f32 = player.hangNormalZ
-		var top f32 = player.hangTop
+		var normalX f32 = survivalState.shared.player.hangNormalX
+		var normalZ f32 = survivalState.shared.player.hangNormalZ
+		var top f32 = survivalState.shared.player.hangTop
 		if keyPressed(KeyForward) || keyPressed(KeyJump) {
-			var inward f32 = player.hangInward
-			var toX f32 = player.x - normalX * (0.32 + inward)
-			var toZ f32 = player.z - normalZ * (0.32 + inward)
+			var inward f32 = survivalState.shared.player.hangInward
+			var toX f32 = survivalState.shared.player.x - normalX * (0.32 + inward)
+			var toZ f32 = survivalState.shared.player.z - normalZ * (0.32 + inward)
 			if solidAt(toX, toZ, 0.22, top + 0.05, top + 1.7) >= 0 {
 				hangEnded = true
 			}
 			if !hangEnded {
-				player.fromX = player.x
-				player.fromY = player.y
-				player.fromZ = player.z
-				player.toX = toX
-				player.toY = top
-				player.toZ = toZ
-				player.state = StateClimb
-				player.stateTime = 0.0
+				survivalState.shared.player.fromX = survivalState.shared.player.x
+				survivalState.shared.player.fromY = survivalState.shared.player.y
+				survivalState.shared.player.fromZ = survivalState.shared.player.z
+				survivalState.shared.player.toX = toX
+				survivalState.shared.player.toY = top
+				survivalState.shared.player.toZ = toZ
+				survivalState.shared.player.state = StateClimb
+				survivalState.shared.player.stateTime = 0.0
 				printf("@sfx jump\n")
 				printf("@ev ledge climb\n")
 				hangEnded = true
@@ -184,11 +184,11 @@ func playerUpdate(dt f32) {
 		}
 		if !hangEnded {
 			if keyPressed(KeyBack) || keyPressed(KeySlide) {
-				player.state = StateWalk
-				player.grounded = false
-				player.grabWait = 0.6
-				player.x = player.x + normalX * 0.1
-				player.z = player.z + normalZ * 0.1
+				survivalState.shared.player.state = StateWalk
+				survivalState.shared.player.grounded = false
+				survivalState.shared.player.grabWait = 0.6
+				survivalState.shared.player.x = survivalState.shared.player.x + normalX * 0.1
+				survivalState.shared.player.z = survivalState.shared.player.z + normalZ * 0.1
 				printf("@ev drop\n")
 				hangEnded = true
 			}
@@ -200,8 +200,8 @@ func playerUpdate(dt f32) {
 				if !hangEnded {
 					alongX := normalZ * side
 					alongZ := 0.0 - normalX * side
-					var nx f32 = player.x + alongX * 1.5 * dt
-					var nz f32 = player.z + alongZ * 1.5 * dt
+					var nx f32 = survivalState.shared.player.x + alongX * 1.5 * dt
+					var nz f32 = survivalState.shared.player.z + alongZ * 1.5 * dt
 					var holdX f32 = nx - normalX * 0.45 + alongX * 0.25
 					var holdZ f32 = nz - normalZ * 0.45 + alongZ * 0.25
 					k := solidAt(holdX, holdZ, 0.05, top - 0.15, top - 0.02)
@@ -213,16 +213,16 @@ func playerUpdate(dt f32) {
 							hangEnded = true
 						}
 						if !hangEnded {
-							if solidAt(nx, nz, 0.25, player.y + 0.1, player.y + 1.9) >= 0 {
+							if solidAt(nx, nz, 0.25, survivalState.shared.player.y + 0.1, survivalState.shared.player.y + 1.9) >= 0 {
 								hangEnded = true
 							}
 							if !hangEnded {
-								player.x = nx
-								player.z = nz
-								player.shimmy = player.shimmy + 1.5 * dt
-								player.bob = player.bob + dt * 6.0
-								if player.shimmy > 0.6 && !player.shimmyTold {
-									player.shimmyTold = true
+								survivalState.shared.player.x = nx
+								survivalState.shared.player.z = nz
+								survivalState.shared.player.shimmy = survivalState.shared.player.shimmy + 1.5 * dt
+								survivalState.shared.player.bob = survivalState.shared.player.bob + dt * 6.0
+								if survivalState.shared.player.shimmy > 0.6 && !survivalState.shared.player.shimmyTold {
+									survivalState.shared.player.shimmyTold = true
 									printf("@ev shimmy\n")
 								}
 							}
@@ -231,20 +231,20 @@ func playerUpdate(dt f32) {
 				}
 			}
 		}
-	} else if player.state == StateWallRun {
-		rollTarget = 0.0 - player.wallSide * 0.22
+	} else if survivalState.shared.player.state == StateWallRun {
+		rollTarget = 0.0 - survivalState.shared.player.wallSide * 0.22
 		fx := forwardX()
 		fz := forwardZ()
-		player.vx = fx * 7.6
-		player.vz = fz * 7.6
+		survivalState.shared.player.vx = fx * 7.6
+		survivalState.shared.player.vz = fz * 7.6
 		if keyPressed(KeyJump) {
 			rx := 0.0 - fz
 			rz := fx
-			player.vx = player.vx - rx * player.wallSide * 5.0
-			player.vz = player.vz - rz * player.wallSide * 5.0
-			player.vy = 7.0
-			player.state = StateWalk
-			player.wallRunWait = 0.35
+			survivalState.shared.player.vx = survivalState.shared.player.vx - rx * survivalState.shared.player.wallSide * 5.0
+			survivalState.shared.player.vz = survivalState.shared.player.vz - rz * survivalState.shared.player.wallSide * 5.0
+			survivalState.shared.player.vy = 7.0
+			survivalState.shared.player.state = StateWalk
+			survivalState.shared.player.wallRunWait = 0.35
 			printf("@sfx jump\n")
 			bodyFall(dt, Gravity)
 		} else {
@@ -252,22 +252,22 @@ func playerUpdate(dt f32) {
 			// is -1 for a tall wall on the left, 1 for one on the right and
 			// 0 for none.
 			var wallBeside f32
-			rx := 0.0 - f32.cos(player.yaw)
-			rz := f32.sin(player.yaw)
-			k := solidAt(player.x + rx * 0.7, player.z + rz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
+			rx := 0.0 - f32.cos(survivalState.shared.player.yaw)
+			rz := f32.sin(survivalState.shared.player.yaw)
+			k := solidAt(survivalState.shared.player.x + rx * 0.7, survivalState.shared.player.z + rz * 0.7, 0.2, survivalState.shared.player.y + 0.4, survivalState.shared.player.y + 1.6)
 			if k >= 0 {
 				wallBeside = 1.0
 			} else {
-				k = solidAt(player.x - rx * 0.7, player.z - rz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
+				k = solidAt(survivalState.shared.player.x - rx * 0.7, survivalState.shared.player.z - rz * 0.7, 0.2, survivalState.shared.player.y + 0.4, survivalState.shared.player.y + 1.6)
 				if k >= 0 {
 					wallBeside = -1.0
 				} else {
 					wallBeside = 0.0
 				}
 			}
-			if player.grounded || player.stateTime > 1.4 || !keyDown(KeyForward) || wallBeside == 0.0 {
-				player.state = StateWalk
-				player.wallRunWait = 0.5
+			if survivalState.shared.player.grounded || survivalState.shared.player.stateTime > 1.4 || !keyDown(KeyForward) || wallBeside == 0.0 {
+				survivalState.shared.player.state = StateWalk
+				survivalState.shared.player.wallRunWait = 0.5
 			}
 		}
 	} else {
@@ -289,14 +289,14 @@ func playerUpdate(dt f32) {
 			speed = 7.4
 		}
 		control := 3.0
-		if player.grounded {
+		if survivalState.shared.player.grounded {
 			control = 12.0
 		}
 		t := clampF(control * dt, 0.0, 1.0)
-		player.vx = mixF(player.vx, wx * speed, t)
-		player.vz = mixF(player.vz, wz * speed, t)
-		if wl > 0.001 && player.grounded {
-			player.bob = player.bob + dt * speed * 1.6
+		survivalState.shared.player.vx = mixF(survivalState.shared.player.vx, wx * speed, t)
+		survivalState.shared.player.vz = mixF(survivalState.shared.player.vz, wz * speed, t)
+		if wl > 0.001 && survivalState.shared.player.grounded {
+			survivalState.shared.player.bob = survivalState.shared.player.bob + dt * speed * 1.6
 		}
 		var moveEnded bool
 		// nested, not joined with &&, so the grabs only run while W is held
@@ -304,7 +304,7 @@ func playerUpdate(dt f32) {
 			// puts the player on a ladder they walk into, from its foot
 			// or from the air, and reports whether it did.
 			var ladderGrabTry bool
-			if player.grabWait > 0.0 {
+			if survivalState.shared.player.grabWait > 0.0 {
 				ladderGrabTry = false
 			} else {
 				ladderGrabTryFx := forwardX()
@@ -312,15 +312,15 @@ func playerUpdate(dt f32) {
 				var l i32
 				ladderGrabTry = false
 				for l = 0; !ladderGrabTry && l < survivalState.area.ladderCount; l++ {
-					if lengthXZ(player.x - survivalState.area.ladderX[l], player.z - survivalState.area.ladderZ[l]) < 0.6 && player.y > survivalState.area.ladderBottom[l] - 0.4 && player.y < survivalState.area.ladderTop[l] - 0.5 && ladderGrabTryFx * survivalState.area.ladderFaceX[l] + ladderGrabTryFz * survivalState.area.ladderFaceZ[l] > 0.5 {
-						player.state = StateLadder
-						player.stateTime = 0.0
-						player.ladder = l
-						player.x = survivalState.area.ladderX[l]
-						player.z = survivalState.area.ladderZ[l]
-						player.vx = 0.0
-						player.vy = 0.0
-						player.vz = 0.0
+					if lengthXZ(survivalState.shared.player.x - survivalState.area.ladderX[l], survivalState.shared.player.z - survivalState.area.ladderZ[l]) < 0.6 && survivalState.shared.player.y > survivalState.area.ladderBottom[l] - 0.4 && survivalState.shared.player.y < survivalState.area.ladderTop[l] - 0.5 && ladderGrabTryFx * survivalState.area.ladderFaceX[l] + ladderGrabTryFz * survivalState.area.ladderFaceZ[l] > 0.5 {
+						survivalState.shared.player.state = StateLadder
+						survivalState.shared.player.stateTime = 0.0
+						survivalState.shared.player.ladder = l
+						survivalState.shared.player.x = survivalState.area.ladderX[l]
+						survivalState.shared.player.z = survivalState.area.ladderZ[l]
+						survivalState.shared.player.vx = 0.0
+						survivalState.shared.player.vy = 0.0
+						survivalState.shared.player.vz = 0.0
 						printf("@sfx land\n")
 						printf("@ev ladder %d\n", l)
 						ladderGrabTry = true
@@ -328,23 +328,23 @@ func playerUpdate(dt f32) {
 				}
 			}
 			moveEnded = ladderGrabTry
-			if !moveEnded && !player.grounded {
+			if !moveEnded && !survivalState.shared.player.grounded {
 				// catches a ledge in front of the player's hands while in
 				// the air: a wall top 1.55 to 2.3 m over the feet with room on it.
 				var ledgeGrabTry bool
-				if player.grabWait > 0.0 {
+				if survivalState.shared.player.grabWait > 0.0 {
 					ledgeGrabTry = false
 				} else {
 					ledgeGrabTryFx := forwardX()
 					ledgeGrabTryFz := forwardZ()
-					var px f32 = player.x + ledgeGrabTryFx * 0.55
-					var pz f32 = player.z + ledgeGrabTryFz * 0.55
-					k := solidAt(px, pz, 0.1, player.y + 1.3, player.y + 2.3)
+					var px f32 = survivalState.shared.player.x + ledgeGrabTryFx * 0.55
+					var pz f32 = survivalState.shared.player.z + ledgeGrabTryFz * 0.55
+					k := solidAt(px, pz, 0.1, survivalState.shared.player.y + 1.3, survivalState.shared.player.y + 2.3)
 					if k < 0 {
 						ledgeGrabTry = false
 					} else {
 						var top f32 = survivalState.area.solids[k].y1
-						rise := top - player.y
+						rise := top - survivalState.shared.player.y
 						if rise < 1.55 || rise > 2.3 {
 							ledgeGrabTry = false
 						} else if solidAt(px, pz, 0.2, top + 0.05, top + 1.6) >= 0 {
@@ -354,43 +354,43 @@ func playerUpdate(dt f32) {
 							var x1 f32 = survivalState.area.solids[k].x1
 							var z0 f32 = survivalState.area.solids[k].z0
 							var z1 f32 = survivalState.area.solids[k].z1
-							ox := f32.max(x0 - player.x, player.x - x1)
-							oz := f32.max(z0 - player.z, player.z - z1)
+							ox := f32.max(x0 - survivalState.shared.player.x, survivalState.shared.player.x - x1)
+							oz := f32.max(z0 - survivalState.shared.player.z, survivalState.shared.player.z - z1)
 							normalX := 0.0
 							normalZ := 0.0
 							inward := 0.0
 							if ox >= oz {
-								if player.x < (x0 + x1) * 0.5 {
+								if survivalState.shared.player.x < (x0 + x1) * 0.5 {
 									normalX = -1.0
-									player.x = x0 - 0.32
+									survivalState.shared.player.x = x0 - 0.32
 								} else {
 									normalX = 1.0
-									player.x = x1 + 0.32
+									survivalState.shared.player.x = x1 + 0.32
 								}
 								inward = f32.min(0.6, (x1 - x0) * 0.5)
 							} else {
-								if player.z < (z0 + z1) * 0.5 {
+								if survivalState.shared.player.z < (z0 + z1) * 0.5 {
 									normalZ = -1.0
-									player.z = z0 - 0.32
+									survivalState.shared.player.z = z0 - 0.32
 								} else {
 									normalZ = 1.0
-									player.z = z1 + 0.32
+									survivalState.shared.player.z = z1 + 0.32
 								}
 								inward = f32.min(0.6, (z1 - z0) * 0.5)
 							}
-							player.hangNormalX = normalX
-							player.hangNormalZ = normalZ
-							player.hangInward = inward
-							player.hangTop = top
-							player.y = top - 1.95
-							player.vx = 0.0
-							player.vy = 0.0
-							player.vz = 0.0
-							player.yaw = yawToward(0.0 - normalX, 0.0 - normalZ)
-							player.state = StateHang
-							player.stateTime = 0.0
-							player.shimmy = 0.0
-							player.shimmyTold = false
+							survivalState.shared.player.hangNormalX = normalX
+							survivalState.shared.player.hangNormalZ = normalZ
+							survivalState.shared.player.hangInward = inward
+							survivalState.shared.player.hangTop = top
+							survivalState.shared.player.y = top - 1.95
+							survivalState.shared.player.vx = 0.0
+							survivalState.shared.player.vy = 0.0
+							survivalState.shared.player.vz = 0.0
+							survivalState.shared.player.yaw = yawToward(0.0 - normalX, 0.0 - normalZ)
+							survivalState.shared.player.state = StateHang
+							survivalState.shared.player.stateTime = 0.0
+							survivalState.shared.player.shimmy = 0.0
+							survivalState.shared.player.shimmyTold = false
 							printf("@sfx land\n")
 							printf("@ev hang %d\n", f32.i32(top * 10.0))
 							ledgeGrabTry = true
@@ -408,41 +408,41 @@ func playerUpdate(dt f32) {
 				// finds a solid in front of the player between knee and
 				// reach height and returns it, or -1.
 				var distance f32 = 0.75
-				var px f32 = player.x + forwardX() * distance
-				var pz f32 = player.z + forwardZ() * distance
-				var obstacleAhead i32 = solidAt(px, pz, 0.2, player.y + 0.3, player.y + 2.7)
+				var px f32 = survivalState.shared.player.x + forwardX() * distance
+				var pz f32 = survivalState.shared.player.z + forwardZ() * distance
+				var obstacleAhead i32 = solidAt(px, pz, 0.2, survivalState.shared.player.y + 0.3, survivalState.shared.player.y + 2.7)
 				k := obstacleAhead
 				if k < 0 {
 					parkourStart = false
 				} else {
 					var top f32 = survivalState.area.solids[k].y1
-					rise := top - player.y
+					rise := top - survivalState.shared.player.y
 					parkourStartFx := forwardX()
 					parkourStartFz := forwardZ()
-					if solidAt(player.x + parkourStartFx * 0.75, player.z + parkourStartFz * 0.75, 0.2, top + 0.05, top + 1.8) >= 0 {
+					if solidAt(survivalState.shared.player.x + parkourStartFx * 0.75, survivalState.shared.player.z + parkourStartFz * 0.75, 0.2, top + 0.05, top + 1.8) >= 0 {
 						parkourStart = false
 					} else {
-						player.fromX = player.x
-						player.fromY = player.y
-						player.fromZ = player.z
-						player.stateTime = 0.0
+						survivalState.shared.player.fromX = survivalState.shared.player.x
+						survivalState.shared.player.fromY = survivalState.shared.player.y
+						survivalState.shared.player.fromZ = survivalState.shared.player.z
+						survivalState.shared.player.stateTime = 0.0
 						if rise <= 1.35 {
-							player.state = StateVault
-							player.peakY = top + 0.3
+							survivalState.shared.player.state = StateVault
+							survivalState.shared.player.peakY = top + 0.3
 							// v1 only tried 2.1 m on, so a wall deeper than about 1 m left the
 							// player standing on it. Try further landing spots too.
-							player.toX = player.x + parkourStartFx * 1.0
-							player.toZ = player.z + parkourStartFz * 1.0
-							player.toY = top
+							survivalState.shared.player.toX = survivalState.shared.player.x + parkourStartFx * 1.0
+							survivalState.shared.player.toZ = survivalState.shared.player.z + parkourStartFz * 1.0
+							survivalState.shared.player.toY = top
 							var reach f32 = 2.1
 							for reach < 3.3 {
-								var lx f32 = player.x + parkourStartFx * reach
-								var lz f32 = player.z + parkourStartFz * reach
+								var lx f32 = survivalState.shared.player.x + parkourStartFx * reach
+								var lz f32 = survivalState.shared.player.z + parkourStartFz * reach
 								beyond := groundAt(lx, lz, BodyRadius, top + 0.1, 0.1)
 								if solidAt(lx, lz, BodyRadius, beyond + StepHeight, beyond + BodyHeight) < 0 && beyond < top - 0.05 {
-									player.toX = lx
-									player.toZ = lz
-									player.toY = beyond
+									survivalState.shared.player.toX = lx
+									survivalState.shared.player.toZ = lz
+									survivalState.shared.player.toY = beyond
 									reach = 10.0
 								}
 								reach = reach + 0.4
@@ -451,10 +451,10 @@ func playerUpdate(dt f32) {
 							printf("@ev vault\n")
 							parkourStart = true
 						} else if rise <= 2.6 {
-							player.state = StateClimb
-							player.toX = player.x + parkourStartFx * 0.95
-							player.toZ = player.z + parkourStartFz * 0.95
-							player.toY = top
+							survivalState.shared.player.state = StateClimb
+							survivalState.shared.player.toX = survivalState.shared.player.x + parkourStartFx * 0.95
+							survivalState.shared.player.toZ = survivalState.shared.player.z + parkourStartFz * 0.95
+							survivalState.shared.player.toY = top
 							printf("@sfx jump\n")
 							printf("@ev climb\n")
 							parkourStart = true
@@ -464,9 +464,9 @@ func playerUpdate(dt f32) {
 					}
 				}
 				if !parkourStart {
-					if player.grounded {
-						player.vy = 7.2
-						player.grounded = false
+					if survivalState.shared.player.grounded {
+						survivalState.shared.player.vy = 7.2
+						survivalState.shared.player.grounded = false
 						printf("@sfx jump\n")
 					}
 				} else {
@@ -474,27 +474,27 @@ func playerUpdate(dt f32) {
 				}
 			}
 			if !moveEnded {
-				horizontal := lengthXZ(player.vx, player.vz)
-				if player.grounded && keyPressed(KeySlide) && horizontal > 5.0 {
-					player.state = StateSlide
-					player.stateTime = 0.0
-					player.slideHits = 0
-					player.vx = fx * 10.0
-					player.vz = fz * 10.0
+				horizontal := lengthXZ(survivalState.shared.player.vx, survivalState.shared.player.vz)
+				if survivalState.shared.player.grounded && keyPressed(KeySlide) && horizontal > 5.0 {
+					survivalState.shared.player.state = StateSlide
+					survivalState.shared.player.stateTime = 0.0
+					survivalState.shared.player.slideHits = 0
+					survivalState.shared.player.vx = fx * 10.0
+					survivalState.shared.player.vz = fz * 10.0
 					printf("@sfx land\n")
 					printf("@ev slide\n")
 					moveEnded = true
 				}
 				if !moveEnded {
-					if !player.grounded && keyDown(KeyForward) && horizontal > 3.5 && player.wallRunWait <= 0.0 && player.vy < 3.0 {
+					if !survivalState.shared.player.grounded && keyDown(KeyForward) && horizontal > 3.5 && survivalState.shared.player.wallRunWait <= 0.0 && survivalState.shared.player.vy < 3.0 {
 						var wallBeside f32
-						wallBesideRx := 0.0 - f32.cos(player.yaw)
-						wallBesideRz := f32.sin(player.yaw)
-						k := solidAt(player.x + wallBesideRx * 0.7, player.z + wallBesideRz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
+						wallBesideRx := 0.0 - f32.cos(survivalState.shared.player.yaw)
+						wallBesideRz := f32.sin(survivalState.shared.player.yaw)
+						k := solidAt(survivalState.shared.player.x + wallBesideRx * 0.7, survivalState.shared.player.z + wallBesideRz * 0.7, 0.2, survivalState.shared.player.y + 0.4, survivalState.shared.player.y + 1.6)
 						if k >= 0 {
 							wallBeside = 1.0
 						} else {
-							k = solidAt(player.x - wallBesideRx * 0.7, player.z - wallBesideRz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
+							k = solidAt(survivalState.shared.player.x - wallBesideRx * 0.7, survivalState.shared.player.z - wallBesideRz * 0.7, 0.2, survivalState.shared.player.y + 0.4, survivalState.shared.player.y + 1.6)
 							if k >= 0 {
 								wallBeside = -1.0
 							} else {
@@ -503,10 +503,10 @@ func playerUpdate(dt f32) {
 						}
 						side2 := wallBeside
 						if side2 != 0.0 {
-							player.state = StateWallRun
-							player.stateTime = 0.0
-							player.wallSide = side2
-							player.vy = f32.max(player.vy, 2.2)
+							survivalState.shared.player.state = StateWallRun
+							survivalState.shared.player.stateTime = 0.0
+							survivalState.shared.player.wallSide = side2
+							survivalState.shared.player.vy = f32.max(survivalState.shared.player.vy, 2.2)
 							printf("@ev wallrun\n")
 							moveEnded = true
 						}
@@ -515,18 +515,18 @@ func playerUpdate(dt f32) {
 						bodyFall(dt, Gravity)
 						// tells when the player steps onto a walkway, a ledge or a
 						// fire escape.
-						if player.grounded {
+						if survivalState.shared.player.grounded {
 							var kind i32 = -1
 							// is the solid whose top the body at x y z stands on, or -1.
 							var solidUnder i32
-							cell := gridCellX(player.x) * GridCellsZ + gridCellZ(player.z)
+							cell := gridCellX(survivalState.shared.player.x) * GridCellsZ + gridCellZ(survivalState.shared.player.z)
 							last := survivalState.area.gridStart[cell + 1]
 							var solidUnderK i32
 							solidUnder = -1
 							for solidUnderK = survivalState.area.gridStart[cell]; solidUnder == -1 && solidUnderK < last; solidUnderK++ {
 								i := survivalState.area.gridItems[solidUnderK]
-								if player.x + 0.1 > survivalState.area.solids[i].x0 && player.x - 0.1 < survivalState.area.solids[i].x1 && player.z + 0.1 > survivalState.area.solids[i].z0 && player.z - 0.1 < survivalState.area.solids[i].z1 {
-									if f32.abs(survivalState.area.solids[i].y1 - player.y) < 0.05 {
+								if survivalState.shared.player.x + 0.1 > survivalState.area.solids[i].x0 && survivalState.shared.player.x - 0.1 < survivalState.area.solids[i].x1 && survivalState.shared.player.z + 0.1 > survivalState.area.solids[i].z0 && survivalState.shared.player.z - 0.1 < survivalState.area.solids[i].z1 {
+									if f32.abs(survivalState.area.solids[i].y1 - survivalState.shared.player.y) < 0.05 {
 										solidUnder = i
 									}
 								}
@@ -535,8 +535,8 @@ func playerUpdate(dt f32) {
 							if k >= 0 {
 								kind = survivalState.area.solids[k].kind
 							}
-							if !(kind == player.surface) {
-								player.surface = kind
+							if !(kind == survivalState.shared.player.surface) {
+								survivalState.shared.player.surface = kind
 								if kind == KindCatwalk {
 									printf("@ev walkway\n")
 								} else if kind == KindLedge {
@@ -546,14 +546,14 @@ func playerUpdate(dt f32) {
 								}
 							}
 						}
-						if player.surface == KindLedge {
-							player.roll = player.roll + f32.sin(player.bob * 0.5) * 0.004
+						if survivalState.shared.player.surface == KindLedge {
+							survivalState.shared.player.roll = survivalState.shared.player.roll + f32.sin(survivalState.shared.player.bob * 0.5) * 0.004
 						}
 					}
 				}
 			}
 		}
 	}
-	player.eye = mixF(player.eye, eyeTarget, clampF(dt * 10.0, 0.0, 1.0))
-	player.roll = mixF(player.roll, rollTarget, clampF(dt * 8.0, 0.0, 1.0))
+	survivalState.shared.player.eye = mixF(survivalState.shared.player.eye, eyeTarget, clampF(dt * 10.0, 0.0, 1.0))
+	survivalState.shared.player.roll = mixF(survivalState.shared.player.roll, rollTarget, clampF(dt * 8.0, 0.0, 1.0))
 }

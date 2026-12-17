@@ -144,7 +144,6 @@
 05-18-survival.player.Stairs.cx
 05-19-survival.player.Input.cx
 05-20-survival.player.Player.cx
-05-23-survival.player.PlayerInstance.cx
 05-24-survival.player.AxeTaken.cx
 05-25-survival.player.AmmoTaken.cx
 05-26-survival.player.MouseButtonEvent.cx

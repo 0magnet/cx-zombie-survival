@@ -2,11 +2,11 @@ package main
 
 // task 00085 R01 Fon, 00133 R05
 func promptShow(p i32) {
-	global player
-	if p == player.prompt {
+	global survivalState
+	if p == survivalState.shared.player.prompt {
 		return
 	}
-	player.prompt = p
+	survivalState.shared.player.prompt = p
 	if p == PromptFinisher {
 		printf("@prompt E  finisher\n")
 	} else if p == PromptAxe {

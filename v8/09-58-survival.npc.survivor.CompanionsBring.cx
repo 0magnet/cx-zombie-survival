@@ -5,7 +5,7 @@ package main
 // and says which came. Call it after the player is placed.
 // task 00086 R01 Fon, 00134 R05
 func companionsBring(under bool) {
-	global survivors, survivorCount, player
+	global survivors, survivorCount, survivalState
 	fx := forwardX()
 	fz := forwardZ()
 	var slot i32 = 0
@@ -17,9 +17,9 @@ func companionsBring(under bool) {
 				side = 0.0 - side
 			}
 			slot++
-			survivors[k].x = player.x - fz * side - fx * 0.3
-			survivors[k].y = player.y
-			survivors[k].z = player.z + fx * side - fz * 0.3
+			survivors[k].x = survivalState.shared.player.x - fz * side - fx * 0.3
+			survivors[k].y = survivalState.shared.player.y
+			survivors[k].z = survivalState.shared.player.z + fx * side - fz * 0.3
 			survivors[k].vy = 0.0
 			survivors[k].climb = false
 			if under {

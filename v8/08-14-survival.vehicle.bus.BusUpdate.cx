@@ -2,11 +2,11 @@ package main
 
 // task 00078 R01 Fon, 00126 R05
 func busUpdate(dt f32) {
-	global bus, player, zombies, zombieCount, survivalState
+	global bus, zombies, zombieCount, survivalState
 	bus.bumpWait = bus.bumpWait - dt
 	if !bus.mounted {
 		// keeps the player and nearby zombies out of the parked bus.
-		if !player.under && lengthXZ(player.x - bus.x, player.z - bus.z) <= 40.0 {
+		if !survivalState.shared.player.under && lengthXZ(survivalState.shared.player.x - bus.x, survivalState.shared.player.z - bus.z) <= 40.0 {
 			// knocks down and hurts the zombies the moving bus runs into, and
 			// puts every zombie it overlaps back outside its sides.
 			busRamFx := f32.sin(bus.yaw)
@@ -42,23 +42,23 @@ func busUpdate(dt f32) {
 			}
 			fx := f32.sin(bus.yaw)
 			fz := f32.cos(bus.yaw)
-			var dx f32 = player.x - bus.x
-			var dz f32 = player.z - bus.z
+			var dx f32 = survivalState.shared.player.x - bus.x
+			var dz f32 = survivalState.shared.player.z - bus.z
 			var along f32 = dx * fx + dz * fz
 			var left f32 = dx * fz - dz * fx
-			if player.y < 2.9 && f32.abs(left) < BusHalfWidth + BodyRadius && along > BusBack - BodyRadius && along < BusFront + BodyRadius {
+			if survivalState.shared.player.y < 2.9 && f32.abs(left) < BusHalfWidth + BodyRadius && along > BusBack - BodyRadius && along < BusFront + BodyRadius {
 				var side f32 = BusHalfWidth + BodyRadius + 0.02
 				if left < 0.0 {
 					side = 0.0 - side
 				}
-				player.x = bus.x + fx * along + fz * side
-				player.z = bus.z + fz * along - fx * side
+				survivalState.shared.player.x = bus.x + fx * along + fz * side
+				survivalState.shared.player.z = bus.z + fz * along - fx * side
 			}
 		}
 		return
 	}
 	bus.lookYaw = clampF(bus.lookYaw - survivalState.shared.input.lookX * 0.0024, -1.7, 1.7)
-	player.pitch = clampF(player.pitch - survivalState.shared.input.lookY * 0.0024, -0.9, 0.7)
+	survivalState.shared.player.pitch = clampF(survivalState.shared.player.pitch - survivalState.shared.input.lookY * 0.0024, -0.9, 0.7)
 	ahead := keyAxis(KeyForward, KeyBack)
 	if ahead > 0.0 {
 		bus.speed = f32.min(BusTopSpeed, bus.speed + 5.0 * dt)
@@ -191,11 +191,11 @@ func busUpdate(dt f32) {
 			}
 		}
 	}
-	player.x = busPointX(2.4, 0.6)
-	player.z = busPointZ(2.4, 0.6)
-	player.y = 0.35
-	player.yaw = angleWrap(bus.yaw + bus.lookYaw)
-	player.grounded = true
+	survivalState.shared.player.x = busPointX(2.4, 0.6)
+	survivalState.shared.player.z = busPointZ(2.4, 0.6)
+	survivalState.shared.player.y = 0.35
+	survivalState.shared.player.yaw = angleWrap(bus.yaw + bus.lookYaw)
+	survivalState.shared.player.grounded = true
 	bus.engineWait = bus.engineWait - dt
 	if bus.engineWait <= 0.0 {
 		bus.engineWait = 0.2

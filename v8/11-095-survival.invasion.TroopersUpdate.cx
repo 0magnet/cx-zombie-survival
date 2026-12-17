@@ -2,7 +2,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func troopersUpdate(dt f32) {
-	global troopers, player, game, inventory
+	global troopers, game, inventory, survivalState
 	var k i32
 	for k = 0; k < TrooperMax; k++ {
 		var s i32 = troopers[k].state
@@ -15,18 +15,18 @@ func troopersUpdate(dt f32) {
 					troopers[k].t = 0.0
 				}
 			} else if s == TrooperDead {
-				if troopers[k].loot && lengthXZ(player.x - troopers[k].x, player.z - troopers[k].z) < 1.6 && f32.abs(player.y - troopers[k].y) < 1.5 {
+				if troopers[k].loot && lengthXZ(survivalState.shared.player.x - troopers[k].x, survivalState.shared.player.z - troopers[k].z) < 1.6 && f32.abs(survivalState.shared.player.y - troopers[k].y) < 1.5 {
 					troopers[k].loot = false
-					player.ammo = player.ammo + TrooperAmmoDrop
+					survivalState.shared.player.ammo = survivalState.shared.player.ammo + TrooperAmmoDrop
 					printf("@sfx pickup\n")
-					printf("@ev loot ammo %d\n", player.ammo)
+					printf("@ev loot ammo %d\n", survivalState.shared.player.ammo)
 					if troopers[k].lootRifle {
-						player.rifleAmmo = player.rifleAmmo + TrooperRifleRounds
-						if !player.rifle {
-							player.rifle = true
+						survivalState.shared.player.rifleAmmo = survivalState.shared.player.rifleAmmo + TrooperRifleRounds
+						if !survivalState.shared.player.rifle {
+							survivalState.shared.player.rifle = true
 							printf("@say A rifle. 5 to carry it.\n")
 						}
-						printf("@ev loot rifle %d\n", player.rifleAmmo)
+						printf("@ev loot rifle %d\n", survivalState.shared.player.rifleAmmo)
 					}
 					if troopers[k].lootFood {
 						inventory[ItemFood] = inventory[ItemFood] + 1
@@ -36,7 +36,7 @@ func troopersUpdate(dt f32) {
 			} else {
 				// near soldiers think every frame, past 14 m every other frame
 				// and past 40 m every fourth (task 00043 follow up)
-				var far f32 = f32.abs(troopers[k].x - player.x) + f32.abs(troopers[k].z - player.z)
+				var far f32 = f32.abs(troopers[k].x - survivalState.shared.player.x) + f32.abs(troopers[k].z - survivalState.shared.player.z)
 				if far < 14.0 {
 					trooperThink(k, dt)
 				} else if far < 40.0 {

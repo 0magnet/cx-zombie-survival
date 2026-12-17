@@ -4,7 +4,7 @@ package main
 // shake, and damage that falls off to nothing at radius, to everyone.
 // task 00081 R01 Fon, 00129 R05
 func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
-	global invasion, player, zombies, zombieCount, troopers, moles, bus, survivalState
+	global invasion, zombies, zombieCount, troopers, moles, bus, survivalState
 	invasion.blasts++
 	var j i32
 	for j = 0; j < 6; j++ {
@@ -18,23 +18,23 @@ func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
 	survivalState.area.lightZ[invasion.blastLight] = z
 	// orange and short, and weaker the nearer the player is, so a near
 	// blast lights the street without flooding the view (task 00044)
-	var pdNear f32 = lengthXZ(player.x - x, player.z - z)
+	var pdNear f32 = lengthXZ(survivalState.shared.player.x - x, survivalState.shared.player.z - z)
 	invasion.blastPower = 1.1 * clampF(pdNear / 14.0, 0.3, 1.0)
 	survivalState.area.lightPower[invasion.blastLight] = invasion.blastPower
 	printf("@ev blast light %d\n", f32.i32(invasion.blastPower * 100.0 + 0.5))
 	invasion.blastGlow = BlastGlowTime
 	survivalState.area.lightPickWait = 0
-	var pd f32 = lengthXZ(player.x - x, player.z - z)
+	var pd f32 = lengthXZ(survivalState.shared.player.x - x, survivalState.shared.player.z - z)
 	printf("@ev blast %d %d %d\n", f32.i32(x), f32.i32(z), f32.i32(pd))
 	if pd < 90.0 {
 		printf("@sfx blast\n")
 	}
-	if pd < 40.0 && !player.under {
-		player.shake = f32.max(player.shake, 2.0 * (1.0 - pd / 40.0))
+	if pd < 40.0 && !survivalState.shared.player.under {
+		survivalState.shared.player.shake = f32.max(survivalState.shared.player.shake, 2.0 * (1.0 - pd / 40.0))
 	}
-	if pd < radius && f32.abs(player.y - y) < radius && !player.under {
+	if pd < radius && f32.abs(survivalState.shared.player.y - y) < radius && !survivalState.shared.player.under {
 		var hurt f32 = damage * (1.0 - pd / radius)
-		if player.state == StateBus {
+		if survivalState.shared.player.state == StateBus {
 			if !bus.wrecked {
 				var taken f32 = hurt
 				if bus.plates {

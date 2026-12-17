@@ -2,15 +2,15 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func protestUpdate(dt f32) {
-	global protestGroups, marchers, player, game, invasion, protestScattered
-	if invasion.on && !player.under {
+	global protestGroups, marchers, game, invasion, protestScattered, survivalState
+	if invasion.on && !survivalState.shared.player.under {
 		// the marchers scatter from the player and run home
 		var n i32
 		if !protestScattered {
 			protestScattered = true
 			for n = 0; n < MarcherMax; n++ {
-				var ax f32 = marchers[n].x - player.x
-				var az f32 = marchers[n].z - player.z
+				var ax f32 = marchers[n].x - survivalState.shared.player.x
+				var az f32 = marchers[n].z - survivalState.shared.player.z
 				marchers[n].flee = true
 				marchers[n].fleeTime = 7.0 + i32.f32(n % 3)
 				marchers[n].yaw = yawToward(ax, az) + randomBetween(-0.6, 0.6)
@@ -49,8 +49,8 @@ func protestUpdate(dt f32) {
 	for k = 0; k < MarcherMax; k++ {
 		// a marcher far off turns and steps every fourth frame; where it is
 		// comes from the lead of its group, so nothing drifts
-		var mdx f32 = marchers[k].x - player.x
-		var mdz f32 = marchers[k].z - player.z
+		var mdx f32 = marchers[k].x - survivalState.shared.player.x
+		var mdz f32 = marchers[k].z - survivalState.shared.player.z
 		var step f32 = dt
 		if dt > 0.0 && mdx * mdx + mdz * mdz > 26.0 * 26.0 {
 			if (k + game.frame) % 4 != 0 {
@@ -106,7 +106,7 @@ func protestUpdate(dt f32) {
 		var lead i32 = g * MarcherPerGroup
 		if protestGroups[g].chantWait <= 0.0 {
 			protestGroups[g].chantWait = 4.5
-			if lengthXZ(marchers[lead].x - player.x, marchers[lead].z - player.z) < 26.0 {
+			if lengthXZ(marchers[lead].x - survivalState.shared.player.x, marchers[lead].z - survivalState.shared.player.z) < 26.0 {
 				printf("@sfx chant\n")
 			}
 		}

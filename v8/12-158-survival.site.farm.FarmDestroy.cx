@@ -4,7 +4,7 @@ package main
 // the rock track starts and the invasion begins (6670).
 // task 00077 R01 Fon, 00125 R05
 func farmDestroy() {
-	global farm, player, zombies, zombieCount, invasion, survivalState
+	global farm, zombies, zombieCount, invasion, survivalState
 	farm.destroyed = true
 	farm.blastTime = 0.0
 	var k i32
@@ -21,7 +21,7 @@ func farmDestroy() {
 			zombieKill(k, 0.0, 0.0)
 		}
 	}
-	player.shake = 3.0
+	survivalState.shared.player.shake = 3.0
 	printf("@sfx blast\n")
 	printf("@ev farm destroyed\n")
 	printf("@say The last tank blows. Every vat goes dark, and the whole hall shakes from above.\n")

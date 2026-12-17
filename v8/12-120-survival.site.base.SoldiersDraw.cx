@@ -2,8 +2,8 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func soldiersDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
-	global soldiers, soldierCount, player, game
-	if player.under {
+	global soldiers, soldierCount, game, survivalState
+	if survivalState.shared.player.under {
 		return
 	}
 	// two searchlights sweep the sky over the base, seen from

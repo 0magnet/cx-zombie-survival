@@ -2,7 +2,7 @@ package main
 
 // task 00086 R01 Fon, 00134 R05, 00218 R16
 func survivorsUpdate(dt f32) {
-	global survivors, survivorCount, player, zombies, zombieCount, troopers, survivalState
+	global survivors, survivorCount, zombies, zombieCount, troopers, survivalState
 	if keyPressed(KeyFollow) {
 		// gives an order to every found survivor in earshot. The
 		// panicky type does as told, the girl boss the opposite.
@@ -10,7 +10,7 @@ func survivorsUpdate(dt f32) {
 		var anyHeard bool = false
 		var k i32
 		for k = 0; k < survivorCount; k++ {
-			if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - player.x, survivors[k].z - player.z) < 40.0 {
+			if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - survivalState.shared.player.x, survivors[k].z - survivalState.shared.player.z) < 40.0 {
 				var effective i32 = OrderFollow
 				if survivors[k].kind == SurvivorGirlBoss {
 					effective = 1 - OrderFollow
@@ -46,7 +46,7 @@ func survivorsUpdate(dt f32) {
 		var anyHeard bool = false
 		var k i32
 		for k = 0; k < survivorCount; k++ {
-			if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - player.x, survivors[k].z - player.z) < 40.0 {
+			if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - survivalState.shared.player.x, survivors[k].z - survivalState.shared.player.z) < 40.0 {
 				var effective i32 = OrderStay
 				if survivors[k].kind == SurvivorGirlBoss {
 					effective = 1 - OrderStay
@@ -98,7 +98,7 @@ func survivorsUpdate(dt f32) {
 				survivors[i].climb = false
 				printf("@ev survivor ladder top %d %d\n", i, l)
 			}
-		} else if survivors[i].hp > 0.0 && (survivors[i].found || (survivors[i].x - player.x) * (survivors[i].x - player.x) + (survivors[i].z - player.z) * (survivors[i].z - player.z) <= 35.0 * 35.0) {
+		} else if survivors[i].hp > 0.0 && (survivors[i].found || (survivors[i].x - survivalState.shared.player.x) * (survivors[i].x - survivalState.shared.player.x) + (survivors[i].z - survivalState.shared.player.z) * (survivors[i].z - survivalState.shared.player.z) <= 35.0 * 35.0) {
 			if survivors[i].kind == SurvivorGirlBoss {
 				survivors[i].moving = false
 				survivors[i].cryWait = survivors[i].cryWait - dt
@@ -110,13 +110,13 @@ func survivorsUpdate(dt f32) {
 				}
 				var sx f32 = survivors[i].x
 				var sz f32 = survivors[i].z
-				pd := lengthXZ(player.x - sx, player.z - sz)
+				pd := lengthXZ(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz)
 				var survivorFound bool
 				if survivors[i].found {
 					survivorFound = true
 				} else {
-					var dy f32 = player.y - survivors[i].y
-					if lengthXZ(player.x - survivors[i].x, player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && player.state != StateDead {
+					var dy f32 = survivalState.shared.player.y - survivors[i].y
+					if lengthXZ(survivalState.shared.player.x - survivors[i].x, survivalState.shared.player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && survivalState.shared.player.state != StateDead {
 						survivors[i].found = true
 						survivors[i].order = OrderFollow
 						printf("@sfx pickup\n")
@@ -161,8 +161,8 @@ func survivorsUpdate(dt f32) {
 							// 55 degrees either side, within 45 m, with no wall between (task 00026).
 							var playerSees bool
 							if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
-								var playerSeesDx f32 = zombies[k].x - player.x
-								var playerSeesDz f32 = zombies[k].z - player.z
+								var playerSeesDx f32 = zombies[k].x - survivalState.shared.player.x
+								var playerSeesDz f32 = zombies[k].z - survivalState.shared.player.z
 								var playerSeesD f32 = lengthXZ(playerSeesDx, playerSeesDz)
 								if playerSeesD > 45.0 {
 									playerSees = false
@@ -171,7 +171,7 @@ func survivorsUpdate(dt f32) {
 								} else if playerSeesDx * forwardX() + playerSeesDz * forwardZ() < playerSeesD * 0.57 {
 									playerSees = false
 								} else {
-									playerSees = lineClear(player.x, player.y + 1.5, player.z, zombies[k].x, zombies[k].z)
+									playerSees = lineClear(survivalState.shared.player.x, survivalState.shared.player.y + 1.5, survivalState.shared.player.z, zombies[k].x, zombies[k].z)
 								}
 							}
 							if d < bestDistance && (d < 5.0 || playerSees) {
@@ -193,8 +193,8 @@ func survivorsUpdate(dt f32) {
 							// 55 degrees either side, within 45 m, with no wall between (task 00026).
 							var playerSees bool
 							if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
-								var playerSeesDx f32 = troopers[k].x - player.x
-								var playerSeesDz f32 = troopers[k].z - player.z
+								var playerSeesDx f32 = troopers[k].x - survivalState.shared.player.x
+								var playerSeesDz f32 = troopers[k].z - survivalState.shared.player.z
 								var playerSeesD f32 = lengthXZ(playerSeesDx, playerSeesDz)
 								if playerSeesD > 45.0 {
 									playerSees = false
@@ -203,7 +203,7 @@ func survivorsUpdate(dt f32) {
 								} else if playerSeesDx * forwardX() + playerSeesDz * forwardZ() < playerSeesD * 0.57 {
 									playerSees = false
 								} else {
-									playerSees = lineClear(player.x, player.y + 1.5, player.z, troopers[k].x, troopers[k].z)
+									playerSees = lineClear(survivalState.shared.player.x, survivalState.shared.player.y + 1.5, survivalState.shared.player.z, troopers[k].x, troopers[k].z)
 								}
 							}
 							if d < bestDistance && (d < 5.0 || playerSees) {
@@ -256,15 +256,15 @@ func survivorsUpdate(dt f32) {
 				} else {
 					survivors[i].target = -1
 					survivors[i].burst = BurstStop
-					if joined && survivors[i].order == OrderFollow && player.state != StateGlide && pd < 60.0 {
+					if joined && survivors[i].order == OrderFollow && survivalState.shared.player.state != StateGlide && pd < 60.0 {
 						fx := forwardX()
 						fz := forwardZ()
 						side := i32.f32(i - 1) * 1.3
-						tx := player.x - fx * 2.0 - fz * side
-						tz := player.z - fz * 2.0 + fx * side
-						if lengthXZ(tx - sx, tz - sz) > 1.4 || player.y > survivors[i].y + 1.5 {
+						tx := survivalState.shared.player.x - fx * 2.0 - fz * side
+						tz := survivalState.shared.player.z - fz * 2.0 + fx * side
+						if lengthXZ(tx - sx, tz - sz) > 1.4 || survivalState.shared.player.y > survivors[i].y + 1.5 {
 							survivors[i].burst = BurstRun
-							survivorWalkTo(i, tx, player.y, tz, 6.0, dt)
+							survivorWalkTo(i, tx, survivalState.shared.player.y, tz, 6.0, dt)
 						}
 					} else {
 						var hx f32 = survivors[i].homeX
@@ -274,7 +274,7 @@ func survivorsUpdate(dt f32) {
 							var hy f32 = survivors[i].y
 							survivorWalkTo(i, hx, hy, hz, 4.0, dt)
 						} else {
-							survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(player.x - sx, player.z - sz), dt * 1.5)
+							survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz), dt * 1.5)
 						}
 					}
 				}
@@ -283,15 +283,15 @@ func survivorsUpdate(dt f32) {
 				survivors[i].moving = false
 				var sx f32 = survivors[i].x
 				var sz f32 = survivors[i].z
-				pd := lengthXZ(player.x - sx, player.z - sz)
+				pd := lengthXZ(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz)
 				if !survivors[i].found {
 					// checks whether the player has reached survivor i.
 					var survivorFound bool
 					if survivors[i].found {
 						survivorFound = true
 					} else {
-						var dy f32 = player.y - survivors[i].y
-						if lengthXZ(player.x - survivors[i].x, player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && player.state != StateDead {
+						var dy f32 = survivalState.shared.player.y - survivors[i].y
+						if lengthXZ(survivalState.shared.player.x - survivors[i].x, survivalState.shared.player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && survivalState.shared.player.state != StateDead {
 							survivors[i].found = true
 							survivors[i].order = OrderFollow
 							printf("@sfx pickup\n")
@@ -361,12 +361,12 @@ func survivorsUpdate(dt f32) {
 							zombiesAlert(x, z, 14.0)
 							survivors[i].sayWait = randomBetween(4.0, 7.0)
 						}
-						survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(player.x - sx, player.z - sz), dt * 1.5)
+						survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz), dt * 1.5)
 						survivors[i].walk = survivors[i].walk + dt * 6.0
 					}
 				} else {
 					var following bool = survivors[i].order == OrderFollow
-					if following && (pd > 45.0 || player.state == StateGlide) {
+					if following && (pd > 45.0 || survivalState.shared.player.state == StateGlide) {
 						if !survivors[i].leftBehind {
 							survivors[i].leftBehind = true
 							survivorSay(i, "Don't you leave me here!")
@@ -450,8 +450,8 @@ func survivorsUpdate(dt f32) {
 						fx := forwardX()
 						fz := forwardZ()
 						side := i32.f32(i - 1) * 1.3
-						tx := player.x - fx * 2.0 - fz * side
-						tz := player.z - fz * 2.0 + fx * side
+						tx := survivalState.shared.player.x - fx * 2.0 - fz * side
+						tz := survivalState.shared.player.z - fz * 2.0 + fx * side
 						if !following {
 							tx = survivors[i].homeX
 							tz = survivors[i].homeZ
@@ -460,10 +460,10 @@ func survivorsUpdate(dt f32) {
 							survivors[i].burst = BurstRun
 						}
 						if survivors[i].burst == BurstRun {
-							if lengthXZ(tx - sx, tz - sz) > 1.2 || player.y > survivors[i].y + 1.5 {
-								survivorWalkTo(i, tx, player.y, tz, 5.2, dt)
+							if lengthXZ(tx - sx, tz - sz) > 1.2 || survivalState.shared.player.y > survivors[i].y + 1.5 {
+								survivorWalkTo(i, tx, survivalState.shared.player.y, tz, 5.2, dt)
 							} else if following {
-								survivors[i].yaw = turnToward(survivors[i].yaw, player.yaw, dt * 3.0)
+								survivors[i].yaw = turnToward(survivors[i].yaw, survivalState.shared.player.yaw, dt * 3.0)
 							}
 						} else if survivors[i].burst == BurstAttack {
 							// runs survivor i at her target and swings when close.

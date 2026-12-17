@@ -3,7 +3,7 @@ package main
 // sceneSetup puts the player where a test scene starts.
 // task 00082 R01 Fon, 00130 R05
 func sceneSetup() {
-	global game, player, glider, zombies, zombieCount, radio, survivors, inventory, story, boat, marchers, generator, farm, bus, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount
+	global game, glider, zombies, zombieCount, radio, survivors, inventory, story, boat, marchers, generator, farm, bus, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount, survivalState
 	var scene i32 = game.scene
 	if scene == SceneGlider {
 		gliderMount()
@@ -37,15 +37,15 @@ func sceneSetup() {
 	}
 	if (scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw {
 		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
-		player.weapon = WeaponFists
-		player.finisherNext = scene - SceneFinisherHead
+		survivalState.shared.player.weapon = WeaponFists
+		survivalState.shared.player.finisherNext = scene - SceneFinisherHead
 		if scene == SceneFinisherStomp {
-			player.finisherNext = FinisherStomp
+			survivalState.shared.player.finisherNext = FinisherStomp
 		}
 		if scene == SceneFinisherJaw {
-			player.finisherNext = FinisherJaw
+			survivalState.shared.player.finisherNext = FinisherJaw
 		}
-		player.hp = 55.0
+		survivalState.shared.player.hp = 55.0
 		zombieAdd(2.5, 32.0, (scene + 2) % 8)
 		zombies[zombieCount - 1].hp = 30.0
 		zombies[zombieCount - 1].state = ZombieChase
@@ -56,10 +56,10 @@ func sceneSetup() {
 		zombiesAlert(2.5, 30.0, 12.0)
 	}
 	if scene == SceneRadio {
-		player.radioOut = true
+		survivalState.shared.player.radioOut = true
 		radio.channel = RadioSurvivorChannel
-		player.yaw = yawToward(SurvivorStartX - player.x, SurvivorStartZ - player.z)
-		player.pitch = -0.15
+		survivalState.shared.player.yaw = yawToward(SurvivorStartX - survivalState.shared.player.x, SurvivorStartZ - survivalState.shared.player.z)
+		survivalState.shared.player.pitch = -0.15
 	}
 	if scene == SceneSurvivor {
 		playerPlace(SurvivorStartX - 5.0, SurvivorStartY, SurvivorStartZ, Pi * 0.5, -0.1)
@@ -73,7 +73,7 @@ func sceneSetup() {
 	}
 	if scene == SceneSlide {
 		playerPlace(-4.0, 0.0, 27.0, 0.0, -0.15)
-		player.weapon = WeaponFists
+		survivalState.shared.player.weapon = WeaponFists
 		zombiesKillNear(-4.0, 27.0, 9.0)
 		zombieAdd(-4.0, 37.0, 2)
 		zombies[zombieCount - 1].state = ZombieChase
@@ -100,7 +100,7 @@ func sceneSetup() {
 	if scene == SceneCraft {
 		zombiesKillNear(-25.0, -17.0, 26.0)
 		playerPlace(-25.0, 0.0, -16.5, Pi, -0.55)
-		player.hp = 60.0
+		survivalState.shared.player.hp = 60.0
 		inventory[ItemCloth] = 1
 		inventory[ItemBottle] = 1
 		inventory[ItemPan1] = 1
@@ -185,9 +185,9 @@ func sceneSetup() {
 		// a finisher the player does not live through: a second zombie
 		// lands one killing hit about 1.3 s in, while the first is held
 		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
-		player.weapon = WeaponFists
-		player.finisherNext = FinisherHead
-		player.hp = 9.0
+		survivalState.shared.player.weapon = WeaponFists
+		survivalState.shared.player.finisherNext = FinisherHead
+		survivalState.shared.player.hp = 9.0
 		zombieAdd(2.5, 32.0, 1)
 		zombies[zombieCount - 1].hp = 30.0
 		zombies[zombieCount - 1].state = ZombieChase
@@ -204,9 +204,9 @@ func sceneSetup() {
 		// the same death, but after the finisher has already killed its
 		// target: the release must not revive a dying zombie
 		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
-		player.weapon = WeaponFists
-		player.finisherNext = FinisherHead
-		player.hp = 9.0
+		survivalState.shared.player.weapon = WeaponFists
+		survivalState.shared.player.finisherNext = FinisherHead
+		survivalState.shared.player.hp = 9.0
 		zombieAdd(2.5, 32.0, 1)
 		zombies[zombieCount - 1].hp = 30.0
 		zombies[zombieCount - 1].state = ZombieChase
@@ -224,7 +224,7 @@ func sceneSetup() {
 		// front, one behind, one to the right and one ahead out of reach
 		zombiesKillNear(23.0, 27.0, 14.0)
 		playerPlace(23.0, 0.0, 26.6, 0.0, -0.12)
-		player.axe = true
+		survivalState.shared.player.axe = true
 		meleeDummyAdd(23.0, 27.95, "front")
 		meleeDummyAdd(23.0, 25.2, "behind")
 		meleeDummyAdd(24.45, 26.6, "side")
@@ -240,8 +240,8 @@ func sceneSetup() {
 		// at the foot of the fire escape ladder with the axe
 		zombiesKillNear(-6.0, 20.0, 14.0)
 		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
-		player.axe = true
-		player.weapon = WeaponAxe
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = WeaponAxe
 	}
 	if scene == SceneCompanionPan {
 		// the red haired girl boss with a zombie in front of her, seen
@@ -265,7 +265,7 @@ func sceneSetup() {
 		zombies[zombieCount - 1].speed = 1.2
 	}
 	if scene == SceneFood {
-		player.hp = 50.0
+		survivalState.shared.player.hp = 50.0
 		playerPlace(105.5, 0.0, -57.6, Pi, -0.6)
 	}
 	if scene == SceneFlashlight {
@@ -322,14 +322,14 @@ func sceneSetup() {
 	if scene == SceneGenerator {
 		zombiesKillNear(186.0, 72.0, 30.0)
 		sceneUnderPlace(186.0, 75.2, 0.0)
-		player.axe = true
-		player.weapon = WeaponAxe
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = WeaponAxe
 		generator.spawnWait = 60.0
 	}
 	if scene == SceneGeneratorSpawn {
 		zombiesKillNear(186.0, 72.0, 30.0)
 		sceneUnderPlace(186.0, 71.4, 0.0)
-		player.pitch = 0.1
+		survivalState.shared.player.pitch = 0.1
 		generator.spawnWait = 1.0
 	}
 	if scene == SceneStationView {
@@ -343,7 +343,7 @@ func sceneSetup() {
 	if scene == SceneClueTrail {
 		game.trailStep = -1
 		game.trailWait = 0.5
-		player.axe = true
+		survivalState.shared.player.axe = true
 		generator.spawnWait = 600.0
 		zombiesKillNear(3.0, -26.0, 20.0)
 		zombiesKillNear(144.0, -26.0, 20.0)
@@ -355,15 +355,15 @@ func sceneSetup() {
 		// running at the alley wall, a zombie just behind it
 		zombiesKillNear(-28.0, 6.0, 16.0)
 		playerPlace(-28.6, 0.0, 3.0, 0.0, -0.1)
-		player.weapon = WeaponFists
+		survivalState.shared.player.weapon = WeaponFists
 		meleeDummyAdd(-28.6, 7.8, "beyond")
 	}
 	if scene == SceneFinisherWall {
 		// a weak zombie between the player and the alley wall
 		zombiesKillNear(-28.0, 6.0, 16.0)
 		playerPlace(-28.6, 0.0, 6.0, 0.0, -0.1)
-		player.weapon = WeaponFists
-		player.finisherNext = FinisherStomp
+		survivalState.shared.player.weapon = WeaponFists
+		survivalState.shared.player.finisherNext = FinisherStomp
 		zombieAdd(-28.6, 6.95, 2)
 		zombies[zombieCount - 1].hp = 30.0
 		zombies[zombieCount - 1].state = ZombieChase
@@ -386,8 +386,8 @@ func sceneSetup() {
 		zombiesKillNear(172.0, 50.0, 40.0)
 		generator.hp = 0.0
 		generator.broken = true
-		player.axe = true
-		player.weapon = WeaponAxe
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = WeaponAxe
 		farm.spawnWait = 600.0
 		if scene == SceneFarm {
 			// at the first feed tank; the scene walks the player from tank to
@@ -398,7 +398,7 @@ func sceneSetup() {
 		} else {
 			farm.spawnWait = 1.0
 			sceneUnderPlace(172.2, 55.8, Pi)
-			player.pitch = 0.02
+			survivalState.shared.player.pitch = 0.02
 			zombieAddAt(166.5, UnderFloor, 45.5, 3)
 			zombies[zombieCount - 1].state = ZombieChase
 			zombies[zombieCount - 1].fromBelow = true
@@ -422,7 +422,7 @@ func sceneSetup() {
 		invasionSceneStart()
 	}
 	if scene == SceneInvasion {
-		player.pitch = 0.2
+		survivalState.shared.player.pitch = 0.2
 		invasionStage(true)
 	}
 	if scene == SceneInvasionCity {
@@ -435,8 +435,8 @@ func sceneSetup() {
 		moleAt(0, 140.0, -2.0, 0.0 - Pi * 0.5, MoleDig)
 	}
 	if scene == SceneMoleKill {
-		player.axe = true
-		player.weapon = WeaponAxe
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = WeaponAxe
 		moleAt(0, 125.4, -2.0, 0.0 - Pi * 0.5, MoleDrive)
 		moles[0].hp = 100.0
 		moles[0].shotWait = 600.0
@@ -444,17 +444,17 @@ func sceneSetup() {
 	if scene == SceneZeppelin {
 		// one zeppelin ahead and low on health, in the sights; a second one
 		// coming from behind, which drops no bombs (task 00231)
-		player.weapon = WeaponPistol
-		player.ammo = 12
-		player.pitch = 0.9
+		survivalState.shared.player.weapon = WeaponPistol
+		survivalState.shared.player.ammo = 12
+		survivalState.shared.player.pitch = 0.9
 		zeppelinAt(0, 150.0, 32.0, -2.0, 0.0 - Pi * 0.5)
 		zeppelins[0].hp = 20.0
 		zeppelinAt(1, 70.0, 32.0, -2.0, Pi * 0.5)
 	}
 	if scene == SceneTroopers {
 		// a squad down the road, and one soldier right in front
-		player.axe = true
-		player.weapon = WeaponAxe
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = WeaponAxe
 		trooperAdd(136.0, -4.0)
 		trooperAdd(136.0, 0.0)
 		trooperAdd(123.3, -2.0)
@@ -480,20 +480,20 @@ func sceneSetup() {
 		bus.lookYaw = 0.0
 		bus.speed = 0.0
 		bus.windowWait = 1.0
-		player.state = StateBus
-		player.stateTime = 0.0
-		player.radioOut = false
-		player.swing = -1.0
-		player.pitch = -0.08
-		player.vx = 0.0
-		player.vz = 0.0
-		player.vy = 0.0
+		survivalState.shared.player.state = StateBus
+		survivalState.shared.player.stateTime = 0.0
+		survivalState.shared.player.radioOut = false
+		survivalState.shared.player.swing = -1.0
+		survivalState.shared.player.pitch = -0.08
+		survivalState.shared.player.vx = 0.0
+		survivalState.shared.player.vz = 0.0
+		survivalState.shared.player.vy = 0.0
 		// puts the player in the driver's seat.
-		player.x = busPointX(2.4, 0.6)
-		player.z = busPointZ(2.4, 0.6)
-		player.y = 0.35
-		player.yaw = angleWrap(bus.yaw + bus.lookYaw)
-		player.grounded = true
+		survivalState.shared.player.x = busPointX(2.4, 0.6)
+		survivalState.shared.player.z = busPointZ(2.4, 0.6)
+		survivalState.shared.player.y = 0.35
+		survivalState.shared.player.yaw = angleWrap(bus.yaw + bus.lookYaw)
+		survivalState.shared.player.grounded = true
 		// puts the following survivors near the bus in its rows.
 		var row i32 = 0
 		var k i32
@@ -519,7 +519,7 @@ func sceneSetup() {
 	if scene == SceneTowerView {
 		// on the guard tower platform, looking out over the wire (00029)
 		playerPlace(134.5, 4.0, -36.0, 0.0, 0.0)
-		printf("@ev tower light below eye %d\n", roundI((player.y + player.eye - TowerLightTop) * 10.0))
+		printf("@ev tower light below eye %d\n", roundI((survivalState.shared.player.y + survivalState.shared.player.eye - TowerLightTop) * 10.0))
 	}
 	if scene == SceneCompanionBus {
 		// the panicky survivor follows the player to the bus door (00028)
@@ -610,14 +610,14 @@ func sceneSetup() {
 		boat.lookYaw = 0.0
 		boat.speed = 0.0
 		boat.dock = boatNearDock()
-		player.state = StateBoat
-		player.stateTime = 0.0
-		player.radioOut = false
-		player.swing = -1.0
-		player.pitch = -0.05
-		player.vx = 0.0
-		player.vz = 0.0
-		player.vy = 0.0
+		survivalState.shared.player.state = StateBoat
+		survivalState.shared.player.stateTime = 0.0
+		survivalState.shared.player.radioOut = false
+		survivalState.shared.player.swing = -1.0
+		survivalState.shared.player.pitch = -0.05
+		survivalState.shared.player.vx = 0.0
+		survivalState.shared.player.vz = 0.0
+		survivalState.shared.player.vy = 0.0
 		boatSeat()
 		printf("@sfx land\n")
 		printf("@ev boat mount\n")
@@ -646,9 +646,9 @@ func sceneSetup() {
 	if scene == SceneLeninFight {
 		// in front of the podium with a rifle: Lenin and his guards hold fire
 		playerPlace(40.0, SecretFloor, 128.4, Pi, 0.45)
-		player.rifle = true
-		player.rifleAmmo = 30
-		player.weapon = WeaponRifle
+		survivalState.shared.player.rifle = true
+		survivalState.shared.player.rifleAmmo = 30
+		survivalState.shared.player.weapon = WeaponRifle
 	}
 	if scene == ScenePlayThrough {
 		// the invasion in the city, ninety seconds on the street but four,
@@ -703,8 +703,8 @@ func sceneSetup() {
 			troopers[t].state = TrooperAim
 			troopers[t].hp = 1.0
 		}
-		player.weapon = WeaponPistol
-		player.ammo = 12
+		survivalState.shared.player.weapon = WeaponPistol
+		survivalState.shared.player.ammo = 12
 	}
 	if scene == SceneRally {
 		// south of the march, a clear view of the torches over the lawn
@@ -764,8 +764,8 @@ func sceneSetup() {
 		invasionSceneStart()
 		var a f32 = rallyOuterAngle(0)
 		playerPlace(RallyX + f32.sin(a) * 13.6, 0.0, RallyZ + f32.cos(a) * 13.6, yawToward(0.0 - f32.sin(a), 0.0 - f32.cos(a)), -0.1)
-		player.weapon = WeaponPistol
-		player.ammo = 12
+		survivalState.shared.player.weapon = WeaponPistol
+		survivalState.shared.player.ammo = 12
 	}
 	if scene == SceneRallyGuard {
 		zombiesKillNear(176.0, 30.0, 40.0)
@@ -802,7 +802,7 @@ func sceneSetup() {
 			farmTankHp[j] = 0.0
 		}
 		sceneUnderPlace(172.2, 50.0, Pi)
-		player.pitch = 0.14
+		survivalState.shared.player.pitch = 0.14
 		farmDestroy()
 	}
 }

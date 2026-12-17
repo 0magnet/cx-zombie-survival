@@ -3,7 +3,7 @@ package main
 // meleeHit hits up to count zombies in front of the player within reach.
 // task 00079 R01 Fon, 00127 R05
 func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
-	global player, zombies, zombieCount, generator, farm, farmTankHp, farmTankX, farmTankZ, troopers, moles, survivalState
+	global zombies, zombieCount, generator, farm, farmTankHp, farmTankX, farmTankZ, troopers, moles, survivalState
 	fx := forwardX()
 	fz := forwardZ()
 	hits := 0
@@ -13,15 +13,15 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 		var i i32
 		for i = 0; i < zombieCount; i++ {
 			if zombieHittable(i) && !zombies[i].hitThisSwing {
-				var dx f32 = zombies[i].x - player.x
-				var dz f32 = zombies[i].z - player.z
+				var dx f32 = zombies[i].x - survivalState.shared.player.x
+				var dz f32 = zombies[i].z - survivalState.shared.player.z
 				d := lengthXZ(dx, dz)
-				if d < bestDistance && f32.abs(zombies[i].y - player.y) < 1.6 && (dx * fx + dz * fz) > d * 0.5 {
+				if d < bestDistance && f32.abs(zombies[i].y - survivalState.shared.player.y) < 1.6 && (dx * fx + dz * fz) > d * 0.5 {
 					// v4: no wall between them, or the swing stops at it
 					var reachClear bool = d < 0.05
 					if !reachClear {
-						var wallY f32 = f32.max(player.y, zombies[i].y) + 1.2
-						reachClear = rayHitDistance(player.x, wallY, player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
+						var wallY f32 = f32.max(survivalState.shared.player.y, zombies[i].y) + 1.2
+						reachClear = rayHitDistance(survivalState.shared.player.x, wallY, survivalState.shared.player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
 					}
 					if reachClear {
 						best = i
@@ -33,9 +33,9 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 		// the generator is in reach when it still runs, the player is below the
 		// street and it is ahead
 		var generatorNear bool = false
-		if !generator.broken && player.under {
-			var generatorDX f32 = GeneratorX - player.x
-			var generatorDZ f32 = GeneratorZ - player.z
+		if !generator.broken && survivalState.shared.player.under {
+			var generatorDX f32 = GeneratorX - survivalState.shared.player.x
+			var generatorDZ f32 = GeneratorZ - survivalState.shared.player.z
 			var generatorDistance f32 = lengthXZ(generatorDX, generatorDZ)
 			generatorNear = generatorDistance < reach + 1.5 && generatorDX * forwardX() + generatorDZ * forwardZ() > generatorDistance * 0.5
 		}
@@ -62,10 +62,10 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			for k = 0; k < TrooperMax; k++ {
 				var s i32 = troopers[k].state
 				if s == TrooperWalk || s == TrooperAim {
-					var dx f32 = troopers[k].x - player.x
-					var dz f32 = troopers[k].z - player.z
+					var dx f32 = troopers[k].x - survivalState.shared.player.x
+					var dz f32 = troopers[k].z - survivalState.shared.player.z
 					var d f32 = lengthXZ(dx, dz)
-					if d < bestD && f32.abs(troopers[k].y - player.y) < 1.6 && dx * trooperInReachFx + dz * trooperInReachFz > d * 0.5 {
+					if d < bestD && f32.abs(troopers[k].y - survivalState.shared.player.y) < 1.6 && dx * trooperInReachFx + dz * trooperInReachFz > d * 0.5 {
 						invasionMeleeBest = k
 						bestD = d
 					}
@@ -81,10 +81,10 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			var moleInReachK i32
 			for moleInReachK = 0; moleInReachK < MoleMax; moleInReachK++ {
 				if moles[moleInReachK].state == MoleDrive || moles[moleInReachK].state == MoleRise {
-					var dx f32 = moles[moleInReachK].x - player.x
-					var dz f32 = moles[moleInReachK].z - player.z
+					var dx f32 = moles[moleInReachK].x - survivalState.shared.player.x
+					var dz f32 = moles[moleInReachK].z - survivalState.shared.player.z
 					var d f32 = lengthXZ(dx, dz)
-					if d < moleInReachBestD && player.y < 3.0 && dx * moleInReachFx + dz * moleInReachFz > d * 0.4 {
+					if d < moleInReachBestD && survivalState.shared.player.y < 3.0 && dx * moleInReachFx + dz * moleInReachFz > d * 0.4 {
 						moleInReachBest = moleInReachK
 						moleInReachBestD = d
 					}
@@ -94,12 +94,12 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			md := moleInReachBestD - 2.2
 			// v5: the feed tank of the farm in reach and ahead, or -1
 			var ft i32 = -1
-			if !farm.destroyed && player.under {
+			if !farm.destroyed && survivalState.shared.player.under {
 				var tank i32
 				for tank = 0; tank < FarmTankCount; tank++ {
 					if ft < 0 && farmTankHp[tank] > 0.0 {
-						var tankDX f32 = farmTankX[tank] - player.x
-						var tankDZ f32 = farmTankZ[tank] - player.z
+						var tankDX f32 = farmTankX[tank] - survivalState.shared.player.x
+						var tankDZ f32 = farmTankZ[tank] - survivalState.shared.player.z
 						var tankDistance f32 = lengthXZ(tankDX, tankDZ)
 						if tankDistance < reach + 1.5 && tankDX * forwardX() + tankDZ * forwardZ() > tankDistance * 0.5 {
 							ft = tank
@@ -155,7 +155,7 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 		}
 		if best < 0 {
 			if hits == 0 && generatorNear {
-				printf("@ev melee hit generator %d\n", player.swingKind)
+				printf("@ev melee hit generator %d\n", survivalState.shared.player.swingKind)
 				// the generator takes the hit, sparks, and breaks at 0: its light dies
 				generator.hp = generator.hp - damage
 				generator.hitFlash = 0.15
@@ -178,7 +178,7 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			} else if hits == 0 {
 				// v5: an invader, a mole tank or a feed tank of the farm
 				if !invaderHit {
-					printf("@ev melee miss %d %d\n", player.swingKind, player.state)
+					printf("@ev melee miss %d %d\n", survivalState.shared.player.swingKind, survivalState.shared.player.state)
 				}
 			}
 			hits = count
@@ -186,7 +186,7 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			// v5: an invader nearer than the zombie takes the first hit
 			hits = count
 		} else {
-			printf("@ev melee hit %d %d %d\n", player.swingKind, best, player.state)
+			printf("@ev melee hit %d %d %d\n", survivalState.shared.player.swingKind, best, survivalState.shared.player.state)
 			zombies[best].hitThisSwing = true
 			zombieDamage(best, damage, fx * knock, fz * knock, knockDown)
 			hits++

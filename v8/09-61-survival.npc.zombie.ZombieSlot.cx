@@ -4,10 +4,10 @@ package main
 // sight of x z, or a new slot. -1 when there is none.
 // task 00086 R01 Fon, 00134 R05
 func zombieSlot(x f32, z f32) i32 {
-	global zombies, zombieCount, player
+	global zombies, zombieCount, survivalState
 	var i i32
 	for i = 0; i < zombieCount; i++ {
-		if zombies[i].state == ZombieDead && lengthXZ(zombies[i].x - player.x, zombies[i].z - player.z) > 30.0 {
+		if zombies[i].state == ZombieDead && lengthXZ(zombies[i].x - survivalState.shared.player.x, zombies[i].z - survivalState.shared.player.z) > 30.0 {
 			// makes a dead zombie whole again for zombieSlot.
 			var look i32 = zombies[i].look
 			var zombieReviveX f32 = zombies[i].x

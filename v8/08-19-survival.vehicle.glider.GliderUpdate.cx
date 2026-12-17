@@ -2,13 +2,13 @@ package main
 
 // task 00078 R01 Fon, 00126 R05
 func gliderUpdate(dt f32) {
-	global glider, player, game, survivalState
+	global glider, game, survivalState
 	glider.propeller = glider.propeller + dt * (4.0 + glider.throttle * 40.0)
 	if !glider.mounted {
 		return
 	}
 	// playerHurt only sets the dead state; the glider lets go here (R18: no call cycle)
-	if player.state == StateDead {
+	if survivalState.shared.player.state == StateDead {
 		gliderLeave(0.0)
 		return
 	}
@@ -85,10 +85,10 @@ func gliderUpdate(dt f32) {
 		gliderLeave(landing)
 		return
 	}
-	player.x = glider.x
-	player.y = glider.y
-	player.z = glider.z
-	player.yaw = glider.yaw
+	survivalState.shared.player.x = glider.x
+	survivalState.shared.player.y = glider.y
+	survivalState.shared.player.z = glider.z
+	survivalState.shared.player.yaw = glider.yaw
 	glider.engineWait = glider.engineWait - dt
 	if glider.engineWait <= 0.0 {
 		glider.engineWait = 0.2

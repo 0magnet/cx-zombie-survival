@@ -3,69 +3,69 @@ package main
 // attackStart starts the attack of the weapon in hand.
 // task 00079 R01 Fon, 00127 R05
 func attackStart() {
-	global player, zombies, zombieCount, generator, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone, survivalState
+	global zombies, zombieCount, generator, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone, survivalState
 	var pressed bool = survivalState.shared.input.attackPressed || keyPressed(KeyAttack)
 	survivalState.shared.input.attackPressed = false
-	if !pressed || player.swing >= 0.0 {
+	if !pressed || survivalState.shared.player.swing >= 0.0 {
 		return
 	}
-	if player.state != StateWalk && player.state != StateSlide && player.state != StateWallRun {
+	if survivalState.shared.player.state != StateWalk && survivalState.shared.player.state != StateSlide && survivalState.shared.player.state != StateWallRun {
 		return
 	}
-	if player.radioOut {
-		player.radioOut = false
+	if survivalState.shared.player.radioOut {
+		survivalState.shared.player.radioOut = false
 		return
 	}
-	player.swingHit = false
-	player.swing = 0.0
-	player.swingWeapon = player.weapon
-	if player.weapon == WeaponFists {
-		if player.state == StateSlide {
-			player.swingKind = SwingSlideKick
-		} else if !player.grounded || player.state == StateWallRun {
-			player.swingKind = SwingKick
+	survivalState.shared.player.swingHit = false
+	survivalState.shared.player.swing = 0.0
+	survivalState.shared.player.swingWeapon = survivalState.shared.player.weapon
+	if survivalState.shared.player.weapon == WeaponFists {
+		if survivalState.shared.player.state == StateSlide {
+			survivalState.shared.player.swingKind = SwingSlideKick
+		} else if !survivalState.shared.player.grounded || survivalState.shared.player.state == StateWallRun {
+			survivalState.shared.player.swingKind = SwingKick
 		} else {
-			player.swingKind = SwingPunch
-			player.punchSide = 1 - player.punchSide
+			survivalState.shared.player.swingKind = SwingPunch
+			survivalState.shared.player.punchSide = 1 - survivalState.shared.player.punchSide
 		}
-	} else if player.weapon == WeaponKnife {
-		player.swingKind = SwingKnife
-	} else if player.weapon == WeaponAxe {
-		player.swingKind = SwingAxe
+	} else if survivalState.shared.player.weapon == WeaponKnife {
+		survivalState.shared.player.swingKind = SwingKnife
+	} else if survivalState.shared.player.weapon == WeaponAxe {
+		survivalState.shared.player.swingKind = SwingAxe
 	} else {
 		// the rifle or the pistol: a round, the flash, then the shot from
 		// the eye along the view
-		player.swingKind = SwingShot
+		survivalState.shared.player.swingKind = SwingShot
 		var power f32 = 1.0
 		var alertRange f32 = 45.0
-		if player.weapon == WeaponRifle {
-			if player.rifleAmmo <= 0 {
+		if survivalState.shared.player.weapon == WeaponRifle {
+			if survivalState.shared.player.rifleAmmo <= 0 {
 				printf("@sfx empty\n")
-				player.swing = 0.15
+				survivalState.shared.player.swing = 0.15
 				return
 			}
-			player.rifleAmmo = player.rifleAmmo - 1
-			player.muzzle = 0.08
+			survivalState.shared.player.rifleAmmo = survivalState.shared.player.rifleAmmo - 1
+			survivalState.shared.player.muzzle = 0.08
 			printf("@sfx rifle\n")
 			power = RifleDamageScale
 			alertRange = 60.0
 		} else {
-			if player.ammo <= 0 {
+			if survivalState.shared.player.ammo <= 0 {
 				printf("@sfx empty\n")
-				player.swing = 0.15
+				survivalState.shared.player.swing = 0.15
 				return
 			}
-			player.ammo = player.ammo - 1
-			player.muzzle = 0.06
+			survivalState.shared.player.ammo = survivalState.shared.player.ammo - 1
+			survivalState.shared.player.muzzle = 0.06
 			printf("@sfx shot\n")
 		}
-		var ox f32 = player.x
-		var oy f32 = player.y + player.eye
-		var oz f32 = player.z
-		cp := f32.cos(player.pitch)
-		dx := f32.sin(player.yaw) * cp
-		dy := f32.sin(player.pitch)
-		dz := f32.cos(player.yaw) * cp
+		var ox f32 = survivalState.shared.player.x
+		var oy f32 = survivalState.shared.player.y + survivalState.shared.player.eye
+		var oz f32 = survivalState.shared.player.z
+		cp := f32.cos(survivalState.shared.player.pitch)
+		dx := f32.sin(survivalState.shared.player.yaw) * cp
+		dy := f32.sin(survivalState.shared.player.pitch)
+		dz := f32.cos(survivalState.shared.player.yaw) * cp
 		wall := rayHitDistance(ox, oy, oz, dx, dy, dz, 120.0)
 		best := -1
 		bestT := wall
@@ -156,7 +156,7 @@ func attackStart() {
 			}
 		}
 		// v5: the feed tanks of the farm, below the street
-		if !farm.destroyed && player.under {
+		if !farm.destroyed && survivalState.shared.player.under {
 			var tank i32
 			for tank = 0; tank < FarmTankCount; tank++ {
 				if farmTankHp[tank] > 0.0 {
@@ -285,9 +285,9 @@ func attackStart() {
 		// the generator is in reach when it still runs, the player is below the
 		// street and it is ahead
 		var generatorNear bool = false
-		if !generator.broken && player.under {
-			var generatorDX f32 = GeneratorX - player.x
-			var generatorDZ f32 = GeneratorZ - player.z
+		if !generator.broken && survivalState.shared.player.under {
+			var generatorDX f32 = GeneratorX - survivalState.shared.player.x
+			var generatorDZ f32 = GeneratorZ - survivalState.shared.player.z
 			var generatorDistance f32 = lengthXZ(generatorDX, generatorDZ)
 			generatorNear = generatorDistance < bestT + 1.5 && generatorDX * forwardX() + generatorDZ * forwardZ() > generatorDistance * 0.5
 		}
@@ -340,7 +340,7 @@ func attackStart() {
 				particleAdd(hx, hy, hz, randomBetween(-2.0, 2.0), randomBetween(0.0, 3.0), randomBetween(-2.0, 2.0), 0.4, 0.05, 1.0, 0.85, 0.5, MaterialGlow)
 			}
 		}
-		zombiesAlert(player.x, player.z, alertRange)
+		zombiesAlert(survivalState.shared.player.x, survivalState.shared.player.z, alertRange)
 		return
 	}
 	printf("@sfx swing\n")

@@ -4,12 +4,12 @@ package main
 // it damage, 0 when it only turns to fight.
 // task 00081 R01 Fon, 00129 R05
 func rallyMarcherFight(x f32, z f32, damage f32, pushX f32, pushZ f32) {
-	global troopers, player
+	global troopers, survivalState
 	var k i32 = trooperSlot()
 	if k < 0 {
 		return
 	}
-	troopers[k] = Trooper{x: x, y: 0.0, z: z, yaw: yawToward(player.x - x, player.z - z), hp: TrooperHealth, state: TrooperAim, t: 0.0, shotWait: randomBetween(1.0, 2.0), lookWait: 0.0, loot: true, see: true}
+	troopers[k] = Trooper{x: x, y: 0.0, z: z, yaw: yawToward(survivalState.shared.player.x - x, survivalState.shared.player.z - z), hp: TrooperHealth, state: TrooperAim, t: 0.0, shotWait: randomBetween(1.0, 2.0), lookWait: 0.0, loot: true, see: true}
 	printf("@ev rally fight %d\n", k)
 	if damage > 0.0 {
 		trooperDamage(k, damage, pushX, pushZ)

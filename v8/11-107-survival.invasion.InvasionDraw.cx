@@ -9,8 +9,8 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func invasionDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
-	global invasion, troopers, moles, zeppelins, bombs, player, story
-	if !invasion.on || (player.under && !story.inBase) {
+	global invasion, troopers, moles, zeppelins, bombs, story, survivalState
+	if !invasion.on || (survivalState.shared.player.under && !story.inBase) {
 		return
 	}
 	var k i32

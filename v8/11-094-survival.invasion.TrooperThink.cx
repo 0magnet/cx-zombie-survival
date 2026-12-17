@@ -4,11 +4,11 @@ package main
 // within range, then it stops and fires. It looks again twice a second.
 // task 00081 R01 Fon, 00129 R05, 00217 R16
 func trooperThink(k i32, dt f32) {
-	global troopers, player, invasion, invaderLines, story, bus
+	global troopers, invasion, invaderLines, story, bus, survivalState
 	var x f32 = troopers[k].x
 	var z f32 = troopers[k].z
-	var dx f32 = player.x - x
-	var dz f32 = player.z - z
+	var dx f32 = survivalState.shared.player.x - x
+	var dz f32 = survivalState.shared.player.z - z
 	var d f32 = lengthXZ(dx, dz)
 	if d > 90.0 && troopers[k].leader {
 		return
@@ -17,13 +17,13 @@ func trooperThink(k i32, dt f32) {
 		troopers[k].state = TrooperNone
 		return
 	}
-	if (player.under && !story.inBase) || player.state == StateDead {
+	if (survivalState.shared.player.under && !story.inBase) || survivalState.shared.player.state == StateDead {
 		return
 	}
 	troopers[k].lookWait = troopers[k].lookWait - dt
 	if troopers[k].lookWait <= 0.0 {
 		troopers[k].lookWait = 0.5
-		troopers[k].see = d < TrooperRange && f32.abs(player.y - troopers[k].y) < 4.0 && lineClear(x, troopers[k].y + 1.5, z, player.x, player.z)
+		troopers[k].see = d < TrooperRange && f32.abs(survivalState.shared.player.y - troopers[k].y) < 4.0 && lineClear(x, troopers[k].y + 1.5, z, survivalState.shared.player.x, survivalState.shared.player.z)
 	}
 	var want f32 = yawToward(dx, dz)
 	if troopers[k].leader {
@@ -65,7 +65,7 @@ func trooperThink(k i32, dt f32) {
 			var hit i32 = 0
 			if random01() < chance {
 				hit = 1
-				if player.state == StateBus {
+				if survivalState.shared.player.state == StateBus {
 					// takes health off the bus, from blasts and rifle rounds in the
 					// invasion; the plates take half of it. At none it is a wreck: the driver
 					// is thrown out and it does not drive again (task 00033, the damage half).

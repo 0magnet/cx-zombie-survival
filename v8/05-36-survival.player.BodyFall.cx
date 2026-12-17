@@ -4,33 +4,33 @@ package main
 // gravity, and lands it.
 // task 00085 R01 Fon, 00133 R05
 func bodyFall(dt f32, gravity f32) {
-	global player
-	nx, nz, blocked := bodyMove(player.x, player.z, player.vx * dt, player.vz * dt, BodyRadius, player.y, BodyHeight, StepHeight)
-	if blocked && player.state == StateSlide {
-		player.stateTime = 10.0
+	global survivalState
+	nx, nz, blocked := bodyMove(survivalState.shared.player.x, survivalState.shared.player.z, survivalState.shared.player.vx * dt, survivalState.shared.player.vz * dt, BodyRadius, survivalState.shared.player.y, BodyHeight, StepHeight)
+	if blocked && survivalState.shared.player.state == StateSlide {
+		survivalState.shared.player.stateTime = 10.0
 	}
-	player.x = nx
-	player.z = nz
-	player.vy = player.vy - gravity * dt
-	var ny f32 = player.y + player.vy * dt
-	if player.vy > 0.0 && solidAt(player.x, player.z, BodyRadius, ny + 1.5, ny + BodyHeight + 0.1) >= 0 {
-		player.vy = 0.0
-		ny = player.y
+	survivalState.shared.player.x = nx
+	survivalState.shared.player.z = nz
+	survivalState.shared.player.vy = survivalState.shared.player.vy - gravity * dt
+	var ny f32 = survivalState.shared.player.y + survivalState.shared.player.vy * dt
+	if survivalState.shared.player.vy > 0.0 && solidAt(survivalState.shared.player.x, survivalState.shared.player.z, BodyRadius, ny + 1.5, ny + BodyHeight + 0.1) >= 0 {
+		survivalState.shared.player.vy = 0.0
+		ny = survivalState.shared.player.y
 	}
-	ground := groundAt(player.x, player.z, BodyRadius, player.y, StepHeight)
+	ground := groundAt(survivalState.shared.player.x, survivalState.shared.player.z, BodyRadius, survivalState.shared.player.y, StepHeight)
 	if ny <= ground {
-		if !player.grounded && player.vy < -6.0 {
-			player.dip = clampF(0.0 - player.vy * 0.02, 0.0, 0.35)
+		if !survivalState.shared.player.grounded && survivalState.shared.player.vy < -6.0 {
+			survivalState.shared.player.dip = clampF(0.0 - survivalState.shared.player.vy * 0.02, 0.0, 0.35)
 			printf("@sfx land\n")
 		}
-		if player.vy < -14.0 {
-			playerHurt((0.0 - player.vy - 14.0) * 6.0)
+		if survivalState.shared.player.vy < -14.0 {
+			playerHurt((0.0 - survivalState.shared.player.vy - 14.0) * 6.0)
 		}
 		ny = ground
-		player.vy = 0.0
-		player.grounded = true
+		survivalState.shared.player.vy = 0.0
+		survivalState.shared.player.grounded = true
 	} else {
-		player.grounded = ny <= ground + 0.02
+		survivalState.shared.player.grounded = ny <= ground + 0.02
 	}
-	player.y = ny
+	survivalState.shared.player.y = ny
 }

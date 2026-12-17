@@ -2,29 +2,29 @@ package main
 
 // task 00085 R01 Fon, 00133 R05
 func weaponSelect() {
-	global player
+	global survivalState
 	if keyPressed(KeyFists) {
-		player.weapon = WeaponFists
+		survivalState.shared.player.weapon = WeaponFists
 	}
 	if keyPressed(KeyKnife) {
-		player.weapon = WeaponKnife
+		survivalState.shared.player.weapon = WeaponKnife
 	}
-	if keyPressed(KeyAxe) && player.axe {
-		player.weapon = WeaponAxe
+	if keyPressed(KeyAxe) && survivalState.shared.player.axe {
+		survivalState.shared.player.weapon = WeaponAxe
 	}
 	if keyPressed(KeyPistol) {
-		player.weapon = WeaponPistol
+		survivalState.shared.player.weapon = WeaponPistol
 	}
-	if keyPressed(KeyRifle) && player.rifle {
-		player.weapon = WeaponRifle
+	if keyPressed(KeyRifle) && survivalState.shared.player.rifle {
+		survivalState.shared.player.weapon = WeaponRifle
 	}
 	if keyPressed(KeyCycle) {
-		player.weapon = (player.weapon + 1) % 5
-		if player.weapon == WeaponAxe && !player.axe {
-			player.weapon = WeaponPistol
+		survivalState.shared.player.weapon = (survivalState.shared.player.weapon + 1) % 5
+		if survivalState.shared.player.weapon == WeaponAxe && !survivalState.shared.player.axe {
+			survivalState.shared.player.weapon = WeaponPistol
 		}
-		if player.weapon == WeaponRifle && !player.rifle {
-			player.weapon = WeaponFists
+		if survivalState.shared.player.weapon == WeaponRifle && !survivalState.shared.player.rifle {
+			survivalState.shared.player.weapon = WeaponFists
 		}
 	}
 }

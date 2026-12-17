@@ -3,10 +3,10 @@ package main
 // finisherDraw draws the hands of the finisher at its time.
 // task 00088 R01 Fon, 00136 R05
 func finisherDraw() {
-	global player
-	var t f32 = player.stateTime
-	var kind i32 = player.finisherKind
-	var i i32 = player.finisherTarget
+	global survivalState
+	var t f32 = survivalState.shared.player.stateTime
+	var kind i32 = survivalState.shared.player.finisherKind
+	var i i32 = survivalState.shared.player.finisherTarget
 	skinR := zombieSkinR(i)
 	skinG := zombieSkinG(i)
 	skinB := zombieSkinB(i)

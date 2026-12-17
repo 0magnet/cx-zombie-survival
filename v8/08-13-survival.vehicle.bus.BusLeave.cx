@@ -4,7 +4,7 @@ package main
 // something stands there.
 // task 00078 R01 Fon, 00126 R05
 func busLeave() {
-	global bus, player, survivors, survivorCount
+	global bus, survivors, survivorCount, survivalState
 	if !bus.mounted {
 		return
 	}
@@ -25,22 +25,22 @@ func busLeave() {
 	bus.speed = 0.0
 	printf("@engine 0\n")
 	bus.engineSent = 0.0
-	if player.state == StateDead {
+	if survivalState.shared.player.state == StateDead {
 		return
 	}
-	player.state = StateWalk
+	survivalState.shared.player.state = StateWalk
 	var ox f32 = busPointX(2.6, -2.0)
 	var oz f32 = busPointZ(2.6, -2.0)
 	if solidAt(ox, oz, BodyRadius, 0.4, 1.7) >= 0 {
 		ox = busPointX(2.6, 2.0)
 		oz = busPointZ(2.6, 2.0)
 	}
-	player.x = ox
-	player.z = oz
-	player.y = groundAt(ox, oz, BodyRadius, 0.5, StepHeight)
-	player.yaw = bus.yaw
-	player.vx = 0.0
-	player.vz = 0.0
-	player.vy = 0.0
+	survivalState.shared.player.x = ox
+	survivalState.shared.player.z = oz
+	survivalState.shared.player.y = groundAt(ox, oz, BodyRadius, 0.5, StepHeight)
+	survivalState.shared.player.yaw = bus.yaw
+	survivalState.shared.player.vx = 0.0
+	survivalState.shared.player.vz = 0.0
+	survivalState.shared.player.vy = 0.0
 	printf("@ev bus leave\n")
 }

@@ -2,9 +2,9 @@ package main
 
 // task 00077 R01 Fon, 00125 R05, 00216 R16
 func soldiersUpdate(dt f32) {
-	global soldiers, soldierCount, player, soldierLineWait, soldierCandidateWait, zombies, zombieCount, soldierCandidates, soldierCandidateCount, troopers, invasion, soldierLines, soldierLineLast, soldierWarnings, soldierWarningNext
+	global soldiers, soldierCount, soldierLineWait, soldierCandidateWait, zombies, zombieCount, soldierCandidates, soldierCandidateCount, troopers, invasion, soldierLines, soldierLineLast, soldierWarnings, soldierWarningNext, survivalState
 	soldierLineWait = soldierLineWait - dt
-	if player.under || lengthXZ(player.x - BaseCenterX, player.z - BaseCenterZ) > 90.0 {
+	if survivalState.shared.player.under || lengthXZ(survivalState.shared.player.x - BaseCenterX, survivalState.shared.player.z - BaseCenterZ) > 90.0 {
 		return
 	}
 	soldierCandidateWait = soldierCandidateWait - dt
@@ -36,7 +36,7 @@ func soldiersUpdate(dt f32) {
 			var sz f32 = soldiers[s].z
 			if soldiers[s].scanWait <= 0.0 {
 				soldiers[s].scanWait = 0.33
-				if f32.abs(player.x - sx) + f32.abs(player.z - sz) > 60.0 {
+				if f32.abs(survivalState.shared.player.x - sx) + f32.abs(survivalState.shared.player.z - sz) > 60.0 {
 					soldiers[s].scanWait = 1.0
 				}
 				var best i32 = -1
@@ -100,7 +100,7 @@ func soldiersUpdate(dt f32) {
 			if aim < 0 {
 				soldiers[s].yaw = turnToward(soldiers[s].yaw, soldiers[s].homeYaw, dt * 1.5)
 				// with nothing to shoot, a soldier warns a player close by
-				if soldierLineWait <= 0.0 && lengthXZ(player.x - sx, player.z - sz) < 6.0 && f32.abs(player.y - sy) < 2.0 {
+				if soldierLineWait <= 0.0 && lengthXZ(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz) < 6.0 && f32.abs(survivalState.shared.player.y - sy) < 2.0 {
 					soldierLineWait = 9.0
 					var warning str = soldierWarnings[soldierWarningNext]
 					printf("@say Soldier: \"%s\"\n", warning)
@@ -132,7 +132,7 @@ func soldiersUpdate(dt f32) {
 						printf("@ev soldier shot %d %d\n", s, aim)
 						zombieDamage(aim, 34.0, fx * 1.5, fz * 1.5, false)
 					}
-					if soldierLineWait <= 0.0 && lengthXZ(player.x - sx, player.z - sz) < 40.0 {
+					if soldierLineWait <= 0.0 && lengthXZ(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz) < 40.0 {
 						var n i32 = f32.i32(random01() * 4.0) % 4
 						if n == soldierLineLast {
 							n = (n + 1) % 4

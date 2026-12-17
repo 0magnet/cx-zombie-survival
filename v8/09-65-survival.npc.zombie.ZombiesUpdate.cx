@@ -2,7 +2,7 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func zombiesUpdate(dt f32) {
-	global player, zombies, zombieCount, groanWait, game, survivors, survivorCount, preyX, preyY, preyZ, preyIndex, preyCount, soldiers, soldierCount, survivalState
+	global zombies, zombieCount, groanWait, game, survivors, survivorCount, preyX, preyY, preyZ, preyIndex, preyCount, soldiers, soldierCount, survivalState
 	groanWait = groanWait - dt
 	// the survivors a zombie may go for, found once a frame, not per zombie
 	preyCount = 0
@@ -12,7 +12,7 @@ func zombiesUpdate(dt f32) {
 		// and the girl boss always, as she goes for them.
 		var survivorTargetable bool
 		// a survivor not yet found and over 35 m from the player sleeps
-		if !survivors[k].found && (survivors[k].x - player.x) * (survivors[k].x - player.x) + (survivors[k].z - player.z) * (survivors[k].z - player.z) > 35.0 * 35.0 {
+		if !survivors[k].found && (survivors[k].x - survivalState.shared.player.x) * (survivors[k].x - survivalState.shared.player.x) + (survivors[k].z - survivalState.shared.player.z) * (survivors[k].z - survivalState.shared.player.z) > 35.0 * 35.0 {
 			survivorTargetable = false
 		} else if survivors[k].hp <= 0.0 || survivors[k].riding {
 			survivorTargetable = false
@@ -54,8 +54,8 @@ func zombiesUpdate(dt f32) {
 					zombieSlide(i, zombieDt)
 				} else {
 					// far away zombies wait, which saves time each frame
-					var pdx f32 = player.x - zombies[i].x
-					var pdz f32 = player.z - zombies[i].z
+					var pdx f32 = survivalState.shared.player.x - zombies[i].x
+					var pdz f32 = survivalState.shared.player.z - zombies[i].z
 					pd := lengthXZ(pdx, pdz)
 					zombies[i].far = pd > 40.0
 					if pd > 60.0 && s == ZombieIdle {
@@ -112,10 +112,10 @@ func zombiesUpdate(dt f32) {
 						}
 					} else {
 						// the target: the player, or a survivor when she is closer
-						var tx f32 = player.x
-						var ty f32 = player.y
-						var tz f32 = player.z
-						var targetPlayer bool = player.state != StateDead
+						var tx f32 = survivalState.shared.player.x
+						var ty f32 = survivalState.shared.player.y
+						var tz f32 = survivalState.shared.player.z
+						var targetPlayer bool = survivalState.shared.player.state != StateDead
 						zombies[i].chaseTarget = -1
 						var zombieUpdateK i32
 						for zombieUpdateK = 0; zombieUpdateK < preyCount; zombieUpdateK++ {
@@ -165,9 +165,9 @@ func zombiesUpdate(dt f32) {
 							zombieWalk(i, 0.45, zombieDt)
 						} else {
 							// chase
-							if !targetPlayer || player.state == StateGlide {
+							if !targetPlayer || survivalState.shared.player.state == StateGlide {
 								zombies[i].yaw = turnToward(zombies[i].yaw, yawToward(tx - zombies[i].x, tz - zombies[i].z), zombieDt * 2.0)
-								if player.state == StateDead {
+								if survivalState.shared.player.state == StateDead {
 									zombies[i].state = ZombieIdle
 								}
 								zombieWalk(i, 0.2, zombieDt)

@@ -2,15 +2,15 @@ package main
 
 // task 00080 R01 Fon, 00128 R05
 func bandageUse() {
-	global inventory, player
-	if !keyPressed(KeyBandage) || player.state == StateDead {
+	global inventory, survivalState
+	if !keyPressed(KeyBandage) || survivalState.shared.player.state == StateDead {
 		return
 	}
 	if inventory[ItemBandage] <= 0 {
 		printf("@say No bandage. Cloth and a bottle make one at a workbench.\n")
 		return
 	}
-	if player.hp >= 100.0 {
+	if survivalState.shared.player.hp >= 100.0 {
 		return
 	}
 	inventory[ItemBandage] = inventory[ItemBandage] - 1

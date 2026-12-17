@@ -2,7 +2,7 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func sceneUpdate() {
-	global game, zombieCount, player, story, farmTankHp, farm, bus, boat, invasion, clueFound, inventory, generator
+	global game, zombieCount, story, farmTankHp, farm, bus, boat, invasion, clueFound, inventory, generator, survivalState
 	if game.sceneDone {
 		return
 	}
@@ -52,7 +52,7 @@ func sceneUpdate() {
 		game.trailWait = game.trailWait - game.frameTime
 		if game.trailWait <= 0.0 {
 			game.trailStep = 1
-			invasionBlast(player.x + 3.0, 0.0, player.z, 6.0, 10.0)
+			invasionBlast(survivalState.shared.player.x + 3.0, 0.0, survivalState.shared.player.z, 6.0, 10.0)
 		}
 	}
 	if scene == SceneProtestScatter && game.trailStep == 0 {
@@ -75,7 +75,7 @@ func sceneUpdate() {
 		var step i32 = game.trailStep
 		var next i32 = step
 		game.trailWait = game.trailWait + game.frameTime
-		player.hp = f32.max(player.hp, 60.0)
+		survivalState.shared.player.hp = f32.max(survivalState.shared.player.hp, 60.0)
 		if step == 0 && story.called && game.trailWait > 1.5 {
 			playerPlace(19.0, 0.0, 104.0, 0.0, 0.0)
 			next = 1
@@ -86,10 +86,10 @@ func sceneUpdate() {
 		} else if step == 2 && boat.mounted {
 			boat.yaw = yawToward(BoatRigX - boat.x, BoatRigZ - boat.z)
 			next = 3
-		} else if step == 3 && !boat.mounted && player.z > 183.0 && player.y < 2.0 {
+		} else if step == 3 && !boat.mounted && survivalState.shared.player.z > 183.0 && survivalState.shared.player.y < 2.0 {
 			zombiesKillNear(40.0, 200.0, 20.0)
 			next = 4
-		} else if step == 4 && player.y > RigDeck - 1.0 && game.trailWait > 0.8 {
+		} else if step == 4 && survivalState.shared.player.y > RigDeck - 1.0 && game.trailWait > 0.8 {
 			playerPlace(DrillLogX - 0.6, RigDeck, DrillLogZ - 1.2, 0.0, -0.3)
 			next = 5
 		} else if step == 5 && story.logRead && game.trailWait > 0.8 {
@@ -123,7 +123,7 @@ func sceneUpdate() {
 		} else if step == 3 {
 			done = inventory[ItemFlashlight] > 0
 		} else if step == 4 {
-			done = player.under
+			done = survivalState.shared.player.under
 		} else if step == 5 {
 			done = clueFound[ClueBoreHole]
 		} else if step == 6 {
@@ -153,7 +153,7 @@ func sceneUpdate() {
 				} else if step == 6 {
 					playerPlace(186.0, UnderFloor, 75.2, 0.0, 0.0)
 				} else if step == 7 {
-					player.weapon = WeaponAxe
+					survivalState.shared.player.weapon = WeaponAxe
 				} else {
 					printf("@ev trail done\n")
 					game.sceneDone = true

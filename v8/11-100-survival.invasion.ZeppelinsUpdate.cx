@@ -4,7 +4,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func zeppelinsUpdate(dt f32) {
-	global zeppelins, player
+	global zeppelins, survivalState
 	var k i32
 	for k = 0; k < ZeppelinMax; k++ {
 		var s i32 = zeppelins[k].state
@@ -16,8 +16,8 @@ func zeppelinsUpdate(dt f32) {
 				var fz f32 = f32.cos(zeppelins[k].yaw)
 				zeppelins[k].x = zeppelins[k].x + fx * zeppelins[k].speed * dt
 				zeppelins[k].z = zeppelins[k].z + fz * zeppelins[k].speed * dt
-				var dx f32 = player.x - zeppelins[k].x
-				var dz f32 = player.z - zeppelins[k].z
+				var dx f32 = survivalState.shared.player.x - zeppelins[k].x
+				var dz f32 = survivalState.shared.player.z - zeppelins[k].z
 				var d f32 = lengthXZ(dx, dz)
 				if zeppelins[k].t > 8.0 && d > 120.0 {
 					zeppelins[k].state = ZeppelinNone

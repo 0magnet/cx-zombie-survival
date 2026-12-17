@@ -2,6 +2,6 @@ package main
 
 // task 00085 R01 Fof, 00133 R05
 func forwardX() f32 {
-	global player
-	return f32.sin(player.yaw)
+	global survivalState
+	return f32.sin(survivalState.shared.player.yaw)
 }

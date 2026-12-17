@@ -2,13 +2,13 @@ package main
 
 // task 00087 R01 Fon, 00135 R05
 func radioUpdate(dt f32) {
-	global radio, player, survivors
-	if keyPressed(KeyRadio) && player.state != StateGlide && player.state != StateFinisher && player.state != StateDead {
-		player.radioOut = !player.radioOut
-		player.swing = -1.0
+	global radio, survivors, survivalState
+	if keyPressed(KeyRadio) && survivalState.shared.player.state != StateGlide && survivalState.shared.player.state != StateFinisher && survivalState.shared.player.state != StateDead {
+		survivalState.shared.player.radioOut = !survivalState.shared.player.radioOut
+		survivalState.shared.player.swing = -1.0
 		printf("@sfx click\n")
 	}
-	if player.radioOut && keyPressed(KeyTune) {
+	if survivalState.shared.player.radioOut && keyPressed(KeyTune) {
 		radio.channel = radio.channel % RadioChannels + 1
 		printf("@sfx click\n")
 	}
@@ -20,8 +20,8 @@ func radioUpdate(dt f32) {
 		voice = 0.7
 		noise = 0.35
 	} else if radio.channel == RadioSurvivorChannel && !survivors[0].found && survivors[0].hp > 0.0 {
-		var dx f32 = survivors[0].x - player.x
-		var dz f32 = survivors[0].z - player.z
+		var dx f32 = survivors[0].x - survivalState.shared.player.x
+		var dz f32 = survivors[0].z - survivalState.shared.player.z
 		var d f32 = lengthXZ(dx, dz)
 		var facing f32 = 1.0
 		if d > 0.5 {
@@ -36,7 +36,7 @@ func radioUpdate(dt f32) {
 	radio.voice = mixF(radio.voice, voice, clampF(dt * 6.0, 0.0, 1.0))
 	radio.noise = mixF(radio.noise, noise, clampF(dt * 6.0, 0.0, 1.0))
 	radio.sendWait = radio.sendWait - dt
-	if player.radioOut {
+	if survivalState.shared.player.radioOut {
 		if radio.sendWait <= 0.0 {
 			radio.sendWait = 0.1
 			radio.sentOn = true

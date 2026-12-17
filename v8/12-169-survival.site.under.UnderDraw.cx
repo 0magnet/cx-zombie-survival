@@ -4,8 +4,8 @@ package main
 // station name boards.
 // task 00077 R01 Fon, 00125 R05
 func underDraw(cameraX f32, cameraZ f32, time f32) {
-	global player
-	if !player.under {
+	global survivalState
+	if !survivalState.shared.player.under {
 		return
 	}
 	var f f32 = UnderFloor

@@ -50,4 +50,5 @@ type SurvivalStateShared struct {
 	neonTexts [8]str
 	// v4: the enamel name boards of the metro station, a made up name.
 	stationName str
+	player Player
 }

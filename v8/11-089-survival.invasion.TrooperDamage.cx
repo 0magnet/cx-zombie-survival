@@ -2,7 +2,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func trooperDamage(k i32, damage f32, pushX f32, pushZ f32) {
-	global troopers, invasion, player
+	global troopers, invasion, survivalState
 	var s i32 = troopers[k].state
 	if s != TrooperWalk && s != TrooperAim {
 		return
@@ -25,7 +25,7 @@ func trooperDamage(k i32, damage f32, pushX f32, pushZ f32) {
 	troopers[k].lootRifle = troopers[k].leader || random01() < TrooperRifleDropChance
 	troopers[k].t = 0.0
 	invasion.kills++
-	player.kills++
+	survivalState.shared.player.kills++
 	printf("@ev invader down %d\n", k)
 	if troopers[k].leader {
 		invasion.leaderAlive = false

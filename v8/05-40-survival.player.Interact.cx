@@ -3,22 +3,22 @@ package main
 // interact handles E and the prompt of what E would do now.
 // task 00085 R01 Fon, 00133 R05, 00214 R15, 00268 R16
 func interact() {
-	global player, axeTaken, ammoTaken, glider, inventory, pickups, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, recipeChoice, survivorCount, boat, story, pickupCount, benchX, benchY, benchZ, zombies, zombieCount, survivalState
-	if player.state == StateDead || player.state == StateFinisher {
+	global axeTaken, ammoTaken, glider, inventory, pickups, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, recipeChoice, survivorCount, boat, story, pickupCount, benchX, benchY, benchZ, zombies, zombieCount, survivalState
+	if survivalState.shared.player.state == StateDead || survivalState.shared.player.state == StateFinisher {
 		promptShow(PromptNone)
 		return
 	}
 	pressed := keyPressed(KeyUse)
-	if player.state == StateGlide {
+	if survivalState.shared.player.state == StateGlide {
 		promptShow(PromptLeave)
 		if pressed {
 			gliderLeave(0.0)
 		}
 		return
 	}
-	if player.state == StateBoat {
+	if survivalState.shared.player.state == StateBoat {
 		var coastInteract bool
-		if player.state == StateBoat {
+		if survivalState.shared.player.state == StateBoat {
 			if boatNearDock() > 0 {
 				promptShow(PromptBoatDock)
 				if pressed {
@@ -30,7 +30,7 @@ func interact() {
 						boat.speed = 0.0
 						printf("@engine 0\n")
 						boat.engineSent = 0.0
-						player.state = StateWalk
+						survivalState.shared.player.state = StateWalk
 						if dock == 1 {
 							boat.x = BoatPierX
 							boat.z = BoatPierZ
@@ -42,9 +42,9 @@ func interact() {
 							boat.yaw = Pi * 0.5
 							playerPlace(RigDockX, DockTop, RigDockZ, 0.0, 0.0)
 						}
-						player.vx = 0.0
-						player.vz = 0.0
-						player.vy = 0.0
+						survivalState.shared.player.vx = 0.0
+						survivalState.shared.player.vz = 0.0
+						survivalState.shared.player.vy = 0.0
 						printf("@ev boat leave %d\n", dock)
 					}
 				}
@@ -52,27 +52,27 @@ func interact() {
 				promptShow(PromptBoatDrive)
 			}
 			coastInteract = true
-		} else if !player.under && !boat.mounted && player.y > -0.5 && player.y < 1.0 && lengthXZ(player.x - boat.x, player.z - boat.z) < 4.2 {
+		} else if !survivalState.shared.player.under && !boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && lengthXZ(survivalState.shared.player.x - boat.x, survivalState.shared.player.z - boat.z) < 4.2 {
 			promptShow(PromptBoat)
 			if pressed {
 				boat.mounted = true
 				boat.lookYaw = 0.0
 				boat.speed = 0.0
 				boat.dock = boatNearDock()
-				player.state = StateBoat
-				player.stateTime = 0.0
-				player.radioOut = false
-				player.swing = -1.0
-				player.pitch = -0.05
-				player.vx = 0.0
-				player.vz = 0.0
-				player.vy = 0.0
+				survivalState.shared.player.state = StateBoat
+				survivalState.shared.player.stateTime = 0.0
+				survivalState.shared.player.radioOut = false
+				survivalState.shared.player.swing = -1.0
+				survivalState.shared.player.pitch = -0.05
+				survivalState.shared.player.vx = 0.0
+				survivalState.shared.player.vz = 0.0
+				survivalState.shared.player.vy = 0.0
 				boatSeat()
 				printf("@sfx land\n")
 				printf("@ev boat mount\n")
 			}
 			coastInteract = true
-		} else if !player.under && nearPoint(RigLiftX, DockTop, 186.6, 2.6) {
+		} else if !survivalState.shared.player.under && nearPoint(RigLiftX, DockTop, 186.6, 2.6) {
 			promptShow(PromptRigLiftUp)
 			if pressed {
 				playerPlace(RigLiftX, RigDeck, RigLiftZ + 1.4, 0.0, 0.0)
@@ -83,7 +83,7 @@ func interact() {
 		} else {
 			// the reach covers the cage at the rail and where the lift up leaves the
 			// player; the lift down leaves the player at the boat (task 00229)
-			if !player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 2.0) {
+			if !survivalState.shared.player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 2.0) {
 				promptShow(PromptRigLiftDown)
 				if pressed {
 					playerPlace(RigLiftX, DockTop, 184.4, Pi, 0.0)
@@ -91,7 +91,7 @@ func interact() {
 					printf("@ev rig lift down\n")
 				}
 				coastInteract = true
-			} else if !player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
+			} else if !survivalState.shared.player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
 				promptShow(PromptDrillLog)
 				if pressed && !story.logRead {
 					story.logRead = true
@@ -100,13 +100,13 @@ func interact() {
 					printf("@ev clue drill log\n")
 				}
 				coastInteract = true
-			} else if !player.under && nearPoint(ShaftLiftX, RigDeck, ShaftLiftZ, 2.0) {
+			} else if !survivalState.shared.player.under && nearPoint(ShaftLiftX, RigDeck, ShaftLiftZ, 2.0) {
 				promptShow(PromptShaftLift)
 				if pressed {
 					secretBaseEnter()
 				}
 				coastInteract = true
-			} else if player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
+			} else if survivalState.shared.player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
 				promptShow(PromptBaseLiftUp)
 				if pressed {
 					undergroundSet(false)
@@ -126,7 +126,7 @@ func interact() {
 		}
 		return
 	}
-	if player.state == StateBus {
+	if survivalState.shared.player.state == StateBus {
 		promptShow(PromptBusLeave)
 		if pressed {
 			busLeave()
@@ -141,10 +141,10 @@ func interact() {
 	zombieWeakInReach = -1
 	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < zombieCount; zombieWeakInReachI++ {
 		if zombieHittable(zombieWeakInReachI) && zombies[zombieWeakInReachI].hp <= ZombieWeakHealth {
-			var dx f32 = zombies[zombieWeakInReachI].x - player.x
-			var dz f32 = zombies[zombieWeakInReachI].z - player.z
+			var dx f32 = zombies[zombieWeakInReachI].x - survivalState.shared.player.x
+			var dz f32 = zombies[zombieWeakInReachI].z - survivalState.shared.player.z
 			d := lengthXZ(dx, dz)
-			if d < 2.0 && f32.abs(zombies[zombieWeakInReachI].y - player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
+			if d < 2.0 && f32.abs(zombies[zombieWeakInReachI].y - survivalState.shared.player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
 				zombieWeakInReach = zombieWeakInReachI
 			}
 		}
@@ -285,9 +285,9 @@ func interact() {
 		promptShow(PromptAxe)
 		if pressed {
 			axeTaken = true
-			player.axe = true
-			player.weapon = WeaponAxe
-			player.radioOut = false
+			survivalState.shared.player.axe = true
+			survivalState.shared.player.weapon = WeaponAxe
+			survivalState.shared.player.radioOut = false
 			printf("@sfx pickup\n")
 			printf("@say An axe. Better than a knife.\n")
 			printf("@ev pickup axe\n")
@@ -298,15 +298,15 @@ func interact() {
 		promptShow(PromptAmmo)
 		if pressed {
 			ammoTaken = true
-			player.ammo = player.ammo + 10
+			survivalState.shared.player.ammo = survivalState.shared.player.ammo + 10
 			printf("@sfx pickup\n")
 			printf("@say Ten pistol rounds.\n")
-			printf("@ev pickup ammo %d\n", player.ammo)
+			printf("@ev pickup ammo %d\n", survivalState.shared.player.ammo)
 		}
 		return
 	}
 	var coastInteract bool
-	if player.state == StateBoat {
+	if survivalState.shared.player.state == StateBoat {
 		if boatNearDock() > 0 {
 			promptShow(PromptBoatDock)
 			if pressed {
@@ -318,7 +318,7 @@ func interact() {
 					boat.speed = 0.0
 					printf("@engine 0\n")
 					boat.engineSent = 0.0
-					player.state = StateWalk
+					survivalState.shared.player.state = StateWalk
 					if dock == 1 {
 						boat.x = BoatPierX
 						boat.z = BoatPierZ
@@ -330,9 +330,9 @@ func interact() {
 						boat.yaw = Pi * 0.5
 						playerPlace(RigDockX, DockTop, RigDockZ, 0.0, 0.0)
 					}
-					player.vx = 0.0
-					player.vz = 0.0
-					player.vy = 0.0
+					survivalState.shared.player.vx = 0.0
+					survivalState.shared.player.vz = 0.0
+					survivalState.shared.player.vy = 0.0
 					printf("@ev boat leave %d\n", dock)
 				}
 			}
@@ -340,27 +340,27 @@ func interact() {
 			promptShow(PromptBoatDrive)
 		}
 		coastInteract = true
-	} else if !player.under && !boat.mounted && player.y > -0.5 && player.y < 1.0 && lengthXZ(player.x - boat.x, player.z - boat.z) < 4.2 {
+	} else if !survivalState.shared.player.under && !boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && lengthXZ(survivalState.shared.player.x - boat.x, survivalState.shared.player.z - boat.z) < 4.2 {
 		promptShow(PromptBoat)
 		if pressed {
 			boat.mounted = true
 			boat.lookYaw = 0.0
 			boat.speed = 0.0
 			boat.dock = boatNearDock()
-			player.state = StateBoat
-			player.stateTime = 0.0
-			player.radioOut = false
-			player.swing = -1.0
-			player.pitch = -0.05
-			player.vx = 0.0
-			player.vz = 0.0
-			player.vy = 0.0
+			survivalState.shared.player.state = StateBoat
+			survivalState.shared.player.stateTime = 0.0
+			survivalState.shared.player.radioOut = false
+			survivalState.shared.player.swing = -1.0
+			survivalState.shared.player.pitch = -0.05
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vz = 0.0
+			survivalState.shared.player.vy = 0.0
 			boatSeat()
 			printf("@sfx land\n")
 			printf("@ev boat mount\n")
 		}
 		coastInteract = true
-	} else if !player.under && nearPoint(RigLiftX, DockTop, 186.6, 2.6) {
+	} else if !survivalState.shared.player.under && nearPoint(RigLiftX, DockTop, 186.6, 2.6) {
 		promptShow(PromptRigLiftUp)
 		if pressed {
 			playerPlace(RigLiftX, RigDeck, RigLiftZ + 1.4, 0.0, 0.0)
@@ -371,7 +371,7 @@ func interact() {
 	} else {
 		// the reach covers the cage at the rail and where the lift up leaves the
 		// player; the lift down leaves the player at the boat (task 00229)
-		if !player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 2.0) {
+		if !survivalState.shared.player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 2.0) {
 			promptShow(PromptRigLiftDown)
 			if pressed {
 				playerPlace(RigLiftX, DockTop, 184.4, Pi, 0.0)
@@ -379,7 +379,7 @@ func interact() {
 				printf("@ev rig lift down\n")
 			}
 			coastInteract = true
-		} else if !player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
+		} else if !survivalState.shared.player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
 			promptShow(PromptDrillLog)
 			if pressed && !story.logRead {
 				story.logRead = true
@@ -388,13 +388,13 @@ func interact() {
 				printf("@ev clue drill log\n")
 			}
 			coastInteract = true
-		} else if !player.under && nearPoint(ShaftLiftX, RigDeck, ShaftLiftZ, 2.0) {
+		} else if !survivalState.shared.player.under && nearPoint(ShaftLiftX, RigDeck, ShaftLiftZ, 2.0) {
 			promptShow(PromptShaftLift)
 			if pressed {
 				secretBaseEnter()
 			}
 			coastInteract = true
-		} else if player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
+		} else if survivalState.shared.player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
 			promptShow(PromptBaseLiftUp)
 			if pressed {
 				undergroundSet(false)
@@ -421,7 +421,7 @@ func interact() {
 		var dz f32 = busPointZ(2.6, -2.0)
 		busDoorNear = nearPoint(dx, 0.0, dz, 1.7)
 	}
-	if !player.under && busDoorNear {
+	if !survivalState.shared.player.under && busDoorNear {
 		if inventory[ItemPlates] > 0 && !bus.plates {
 			promptShow(PromptBusFit)
 			if pressed {
@@ -439,20 +439,20 @@ func interact() {
 			bus.lookYaw = 0.0
 			bus.speed = 0.0
 			bus.windowWait = 1.0
-			player.state = StateBus
-			player.stateTime = 0.0
-			player.radioOut = false
-			player.swing = -1.0
-			player.pitch = -0.08
-			player.vx = 0.0
-			player.vz = 0.0
-			player.vy = 0.0
+			survivalState.shared.player.state = StateBus
+			survivalState.shared.player.stateTime = 0.0
+			survivalState.shared.player.radioOut = false
+			survivalState.shared.player.swing = -1.0
+			survivalState.shared.player.pitch = -0.08
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vz = 0.0
+			survivalState.shared.player.vy = 0.0
 			// puts the player in the driver's seat.
-			player.x = busPointX(2.4, 0.6)
-			player.z = busPointZ(2.4, 0.6)
-			player.y = 0.35
-			player.yaw = angleWrap(bus.yaw + bus.lookYaw)
-			player.grounded = true
+			survivalState.shared.player.x = busPointX(2.4, 0.6)
+			survivalState.shared.player.z = busPointZ(2.4, 0.6)
+			survivalState.shared.player.y = 0.35
+			survivalState.shared.player.yaw = angleWrap(bus.yaw + bus.lookYaw)
+			survivalState.shared.player.grounded = true
 			// puts the following survivors near the bus in its rows.
 			var row i32 = 0
 			var k i32
@@ -503,22 +503,22 @@ func interact() {
 		}
 		return
 	}
-	if !player.under && nearPoint(KioskX, 0.0, KioskZ, 2.4) {
+	if !survivalState.shared.player.under && nearPoint(KioskX, 0.0, KioskZ, 2.4) {
 		promptShow(PromptKiosk)
 		if pressed {
-			player.x = StationStairsX + 2.0
-			player.y = UnderFloor
-			player.z = StationStairsZ - 1.0
-			player.yaw = Pi * 0.5
-			player.pitch = 0.0
-			player.vx = 0.0
-			player.vy = 0.0
-			player.vz = 0.0
-			player.radioOut = false
+			survivalState.shared.player.x = StationStairsX + 2.0
+			survivalState.shared.player.y = UnderFloor
+			survivalState.shared.player.z = StationStairsZ - 1.0
+			survivalState.shared.player.yaw = Pi * 0.5
+			survivalState.shared.player.pitch = 0.0
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vz = 0.0
+			survivalState.shared.player.radioOut = false
 			undergroundSet(true)
 			companionsBring(true)
-			if !player.flashlight && inventory[ItemFlashlight] > 0 {
-				player.flashlight = true
+			if !survivalState.shared.player.flashlight && inventory[ItemFlashlight] > 0 {
+				survivalState.shared.player.flashlight = true
 				printf("@ev flashlight 1\n")
 			}
 			printf("@sfx land\n")
@@ -528,7 +528,7 @@ func interact() {
 		return
 	}
 	// v5: the blast door of the farm and the shaft up from it
-	if player.under && !farm.doorOpen && nearPoint(FarmDoorX + 1.2, UnderFloor, FarmDoorZ + 1.8, 2.2) {
+	if survivalState.shared.player.under && !farm.doorOpen && nearPoint(FarmDoorX + 1.2, UnderFloor, FarmDoorZ + 1.8, 2.2) {
 		promptShow(PromptFarmDoor)
 		if pressed {
 			printf("@ev farm door locked\n")
@@ -538,26 +538,26 @@ func interact() {
 	}
 	// the farm shaft: from below always, from the lawn once the hatch is open
 	var shaftNear bool = farm.hatchOpen && nearPoint(FarmShaftX, 0.0, FarmShaftZ, 2.0)
-	if player.under {
+	if survivalState.shared.player.under {
 		shaftNear = nearPoint(FarmShaftX, UnderFloor, FarmShaftZ, 2.0)
 	}
 	if shaftNear {
-		if player.under {
+		if survivalState.shared.player.under {
 			promptShow(PromptShaftUp)
 		} else {
 			promptShow(PromptShaftDown)
 		}
 		if pressed {
-			player.vx = 0.0
-			player.vy = 0.0
-			player.vz = 0.0
-			if player.under {
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vz = 0.0
+			if survivalState.shared.player.under {
 				farm.hatchOpen = true
-				player.x = FarmShaftX - 1.6
-				player.y = 0.0
-				player.z = FarmShaftZ
-				player.yaw = 0.0 - Pi * 0.5
-				player.pitch = 0.0
+				survivalState.shared.player.x = FarmShaftX - 1.6
+				survivalState.shared.player.y = 0.0
+				survivalState.shared.player.z = FarmShaftZ
+				survivalState.shared.player.yaw = 0.0 - Pi * 0.5
+				survivalState.shared.player.pitch = 0.0
 				undergroundSet(false)
 				companionsBring(false)
 				printf("@sfx clang\n")
@@ -569,15 +569,15 @@ func interact() {
 					printf("@say Up the shaft and out through a hatch in the lawn.\n")
 				}
 			} else {
-				player.x = FarmShaftX - 1.4
-				player.y = UnderFloor
-				player.z = FarmShaftZ + 0.6
-				player.yaw = 0.0 - Pi * 0.5
-				player.pitch = 0.0
+				survivalState.shared.player.x = FarmShaftX - 1.4
+				survivalState.shared.player.y = UnderFloor
+				survivalState.shared.player.z = FarmShaftZ + 0.6
+				survivalState.shared.player.yaw = 0.0 - Pi * 0.5
+				survivalState.shared.player.pitch = 0.0
 				undergroundSet(true)
 				companionsBring(true)
-				if !player.flashlight {
-					player.flashlight = true
+				if !survivalState.shared.player.flashlight {
+					survivalState.shared.player.flashlight = true
 					printf("@ev flashlight 1\n")
 				}
 				printf("@ev underground 1\n")
@@ -586,17 +586,17 @@ func interact() {
 		}
 		return
 	}
-	if player.under && nearPoint(StationStairsX, UnderFloor, StationStairsZ, 2.4) {
+	if survivalState.shared.player.under && nearPoint(StationStairsX, UnderFloor, StationStairsZ, 2.4) {
 		promptShow(PromptStationUp)
 		if pressed {
-			player.x = KioskX
-			player.y = 0.0
-			player.z = KioskZ + 0.6
-			player.yaw = 0.0
-			player.pitch = 0.0
-			player.vx = 0.0
-			player.vy = 0.0
-			player.vz = 0.0
+			survivalState.shared.player.x = KioskX
+			survivalState.shared.player.y = 0.0
+			survivalState.shared.player.z = KioskZ + 0.6
+			survivalState.shared.player.yaw = 0.0
+			survivalState.shared.player.pitch = 0.0
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vz = 0.0
 			undergroundSet(false)
 			companionsBring(false)
 			printf("@ev underground 0\n")
@@ -609,25 +609,25 @@ func interact() {
 	var ladderDownNearL i32
 	ladderDownNear = -1
 	for ladderDownNearL = 0; ladderDownNear == -1 && ladderDownNearL < survivalState.area.ladderCount; ladderDownNearL++ {
-		if lengthXZ(player.x - survivalState.area.ladderX[ladderDownNearL], player.z - survivalState.area.ladderZ[ladderDownNearL]) < 1.8 && f32.abs(player.y - survivalState.area.ladderTop[ladderDownNearL]) < 0.35 {
+		if lengthXZ(survivalState.shared.player.x - survivalState.area.ladderX[ladderDownNearL], survivalState.shared.player.z - survivalState.area.ladderZ[ladderDownNearL]) < 1.8 && f32.abs(survivalState.shared.player.y - survivalState.area.ladderTop[ladderDownNearL]) < 0.35 {
 			ladderDownNear = ladderDownNearL
 		}
 	}
 	var ladderDown i32 = ladderDownNear
-	if ladderDown >= 0 && player.grounded && player.state == StateWalk {
+	if ladderDown >= 0 && survivalState.shared.player.grounded && survivalState.shared.player.state == StateWalk {
 		promptShow(PromptLadderDown)
 		if pressed {
 			var l i32 = ladderDown
-			player.state = StateLadder
-			player.stateTime = 0.0
-			player.ladder = l
-			player.x = survivalState.area.ladderX[l]
-			player.z = survivalState.area.ladderZ[l]
-			player.y = survivalState.area.ladderTop[l] - 0.7
-			player.yaw = yawToward(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
-			player.vx = 0.0
-			player.vy = 0.0
-			player.vz = 0.0
+			survivalState.shared.player.state = StateLadder
+			survivalState.shared.player.stateTime = 0.0
+			survivalState.shared.player.ladder = l
+			survivalState.shared.player.x = survivalState.area.ladderX[l]
+			survivalState.shared.player.z = survivalState.area.ladderZ[l]
+			survivalState.shared.player.y = survivalState.area.ladderTop[l] - 0.7
+			survivalState.shared.player.yaw = yawToward(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vz = 0.0
 			printf("@ev ladder down %d\n", l)
 		}
 		return
@@ -721,7 +721,7 @@ func interact() {
 				}
 				printf("@sfx craft\n")
 				printf("@ev craft %d\n", r)
-				player.prompt = -1
+				survivalState.shared.player.prompt = -1
 			}
 		}
 		return
@@ -751,11 +751,11 @@ func interact() {
 	if nearPoint(StairsX, RoofHeight, StairsZ, 2.4) {
 		promptShow(PromptStairs)
 		if pressed {
-			player.x = -30.0
-			player.y = 0.0
-			player.z = -16.0
-			player.yaw = 0.0
-			player.vy = 0.0
+			survivalState.shared.player.x = -30.0
+			survivalState.shared.player.y = 0.0
+			survivalState.shared.player.z = -16.0
+			survivalState.shared.player.yaw = 0.0
+			survivalState.shared.player.vy = 0.0
 			printf("@say Down sixty floors of stairs. The street is quiet... for now.\n")
 		}
 		return

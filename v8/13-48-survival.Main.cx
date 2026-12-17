@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, player, glider, perf, story, invasion, rallyReady, zombies, zombieCount, survivalState
+	global game, glider, perf, story, invasion, rallyReady, zombies, zombieCount, survivalState
 	survivalStateInit()
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
@@ -89,7 +89,7 @@ func main() {
 		playerUpdate(dt)
 		// the player wakes 3.5 s after death and every chasing zombie near him
 		// goes back to shambling
-		if player.state == StateDead && player.stateTime > 3.5 {
+		if survivalState.shared.player.state == StateDead && survivalState.shared.player.stateTime > 3.5 {
 			playerReset()
 			var i i32
 			for i = 0; i < zombieCount; i++ {
@@ -132,7 +132,7 @@ func main() {
 		hudSend(dt)
 		// the farm, the hall and the rally draw baked props, so finish the bake
 		// before the first frame that can show one
-		if !rallyReady && (player.under || invasion.on) {
+		if !rallyReady && (survivalState.shared.player.under || invasion.on) {
 			for !rallyReady {
 				rallyBakeStep()
 			}
@@ -140,32 +140,32 @@ func main() {
 		drawStart := glfw.GetTime()
 
 		// camera
-		var cameraX f32 = player.x
-		var cameraY f32 = player.y + player.eye - player.dip * 0.4
-		var cameraZ f32 = player.z
-		var yaw f32 = player.yaw
-		var pitch f32 = player.pitch
-		var roll f32 = player.roll
-		if player.state == StateGlide {
+		var cameraX f32 = survivalState.shared.player.x
+		var cameraY f32 = survivalState.shared.player.y + survivalState.shared.player.eye - survivalState.shared.player.dip * 0.4
+		var cameraZ f32 = survivalState.shared.player.z
+		var yaw f32 = survivalState.shared.player.yaw
+		var pitch f32 = survivalState.shared.player.pitch
+		var roll f32 = survivalState.shared.player.roll
+		if survivalState.shared.player.state == StateGlide {
 			cameraY = glider.y + 0.45
 			yaw = glider.yaw
 			pitch = glider.pitch * 0.6 - 0.1
 			roll = glider.roll * 0.8
 		}
-		if player.state == StateWalk && player.grounded {
-			cameraY = cameraY + f32.abs(f32.sin(player.bob)) * 0.04
+		if survivalState.shared.player.state == StateWalk && survivalState.shared.player.grounded {
+			cameraY = cameraY + f32.abs(f32.sin(survivalState.shared.player.bob)) * 0.04
 		}
-		if player.shake > 0.0 {
-			var quake f32 = f32.min(player.shake, 1.0)
+		if survivalState.shared.player.shake > 0.0 {
+			var quake f32 = f32.min(survivalState.shared.player.shake, 1.0)
 			cameraY = cameraY + f32.sin(game.time * 43.0) * 0.035 * quake
 			roll = roll + f32.sin(game.time * 31.0) * 0.03 * quake
 		}
 		frameBegin(cameraX, cameraY, cameraZ, yaw, pitch, roll, aspect, 1.45)
-		effectSet(player.hurt * 0.5)
+		effectSet(survivalState.shared.player.hurt * 0.5)
 		fx := f32.sin(yaw)
 		fz := f32.cos(yaw)
 		worldDraw(cameraX, cameraY, cameraZ, fx, fz, game.time)
-		if player.under {
+		if survivalState.shared.player.under {
 			underDraw(cameraX, cameraZ, game.time)
 			farmDraw(cameraX, cameraZ, fx, fz, game.time)
 			if story.inBase {

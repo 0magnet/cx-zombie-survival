@@ -5,7 +5,7 @@ package main
 // plays out the blast.
 // task 00077 R01 Fon, 00125 R05
 func farmUpdate(dt f32) {
-	global farm, generator, player, zombies, zombieCount, farmVatX, farmVatZ, survivalState
+	global farm, generator, zombies, zombieCount, farmVatX, farmVatZ, survivalState
 	farm.hitFlash = f32.max(0.0, farm.hitFlash - dt)
 	farm.pump = farm.pump + dt
 	if generator.broken && !farm.doorOpen {
@@ -15,7 +15,7 @@ func farmUpdate(dt f32) {
 			survivalState.area.solids[farm.doorSolid].y1 = UnderFloor + 9.0
 		}
 		printf("@ev farm door open\n")
-		if player.under {
+		if survivalState.shared.player.under {
 			printf("@sfx clang\n")
 		}
 	}
@@ -26,7 +26,7 @@ func farmUpdate(dt f32) {
 		farm.blastTime = farm.blastTime + dt
 		return
 	}
-	if !player.under || !farmInside(player.x, player.z) {
+	if !survivalState.shared.player.under || !farmInside(survivalState.shared.player.x, survivalState.shared.player.z) {
 		return
 	}
 	if !farm.warned {
@@ -57,7 +57,7 @@ func farmUpdate(dt f32) {
 	zombies[i].x = farmVatX[v]
 	zombies[i].y = UnderFloor
 	zombies[i].z = farmVatZ[v] - 1.3
-	zombies[i].yaw = yawToward(player.x - zombies[i].x, player.z - zombies[i].z)
+	zombies[i].yaw = yawToward(survivalState.shared.player.x - zombies[i].x, survivalState.shared.player.z - zombies[i].z)
 	zombies[i].state = ZombieChase
 	zombies[i].fromBelow = true
 	printf("@sfx glass\n")

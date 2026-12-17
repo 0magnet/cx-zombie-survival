@@ -6,8 +6,8 @@ package main
 // cab instead of the body's outside, so the walls do not hide the road.
 // task 00078 R01 Fon, 00126 R05
 func busDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
-	global bus, player
-	if player.under {
+	global bus, survivalState
+	if survivalState.shared.player.under {
 		return
 	}
 	var dx f32 = bus.x - cameraX

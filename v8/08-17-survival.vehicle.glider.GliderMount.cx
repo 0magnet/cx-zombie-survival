@@ -2,7 +2,7 @@ package main
 
 // task 00078 R01 Fon, 00126 R05
 func gliderMount() {
-	global glider, player
+	global glider, survivalState
 	// launch along the clearest of eight headings. Where no
 	// heading has a 16 m climbing run, the pilot drags the glider to open
 	// ground in sight within 20 m; with none, it stays parked.
@@ -67,9 +67,9 @@ func gliderMount() {
 		glider.pitch = 0.3
 	}
 	glider.roll = 0.0
-	player.state = StateGlide
-	player.stateTime = 0.0
-	player.radioOut = false
-	player.swing = -1.0
+	survivalState.shared.player.state = StateGlide
+	survivalState.shared.player.stateTime = 0.0
+	survivalState.shared.player.radioOut = false
+	survivalState.shared.player.swing = -1.0
 	printf("@say Run, push, and you are off the edge. W opens the throttle.\n")
 }

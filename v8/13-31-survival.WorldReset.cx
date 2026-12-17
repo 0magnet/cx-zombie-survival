@@ -2,7 +2,7 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func worldReset() {
-	global axeTaken, ammoTaken, player, zombieCount, zombies
+	global axeTaken, ammoTaken, zombieCount, zombies, survivalState
 	zombieCount = 0
 	// around the gas station and the garage where the survivor waits
 	zombieAdd(30.0, 31.5, 0)
@@ -74,9 +74,9 @@ func worldReset() {
 		}
 	}
 	axeTaken = false
-	player.weapon = WeaponKnife
-	player.ammo = 12
-	player.rifle = false
-	player.rifleAmmo = 0
+	survivalState.shared.player.weapon = WeaponKnife
+	survivalState.shared.player.ammo = 12
+	survivalState.shared.player.rifle = false
+	survivalState.shared.player.rifleAmmo = 0
 	ammoTaken = false
 }
