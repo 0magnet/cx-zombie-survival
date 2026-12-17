@@ -131,3 +131,8 @@ skycoin-cx as `runtime/cx/sha1-d6d4e8abd0/cx.wasm`) and in the browser with that
   files in the browser. v8's `game.js` must switch to that (plan step 1).
 - 501 files print `warning: object model CXArgumentDebugMng grew from Cap
   4096 to 5121` on stderr; harmless, the page already ignores those lines.
+- `x := expr` copies the whole state when `expr` reads `survivalState`
+  directly, even a scalar field. 20000 such reads took 3.3 s natively
+  instead of 20 ms, and v8 scene 0 fell from 39 to 14 fps (2026-12-17).
+  Write `var x T = expr`. A read inside call arguments (`x := f(...)`) is
+  not affected, and `var x = expr` without a type is just as slow.

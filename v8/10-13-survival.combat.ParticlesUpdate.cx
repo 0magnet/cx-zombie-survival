@@ -1,6 +1,6 @@
 package main
 
-// task 00079 R01 Fon, 00127 R05, 00176 R11
+// task 00079 R01 Fon, 00127 R05
 func particlesUpdate(dt f32) {
 	global survivalState
 	var i i32 = 0

@@ -3,7 +3,7 @@ package main
 // zombieFarDraw draws a far zombie as three blocks, which is all the fog
 // lets through, so a crowd far off costs little. With its head on it is
 // one baked model (task 00043).
-// task 00086 R01 Fon, 00134 R05, 00183 R11
+// task 00086 R01 Fon, 00134 R05
 func zombieFarDraw(i i32) {
 	global survivalState
 	var zb *Zombie = &survivalState.area.zombies[i]

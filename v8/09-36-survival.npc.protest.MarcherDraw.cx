@@ -2,7 +2,7 @@ package main
 
 // marcherDraw draws a marcher in 1950s clothes, both hands up on the pole
 // of the sign.
-// task 00086 R01 Fon, 00134 R05, 00183 R11
+// task 00086 R01 Fon, 00134 R05
 func marcherDraw(k i32, time f32) {
 	global survivalState
 	var m *Marcher = &survivalState.area.marchers[k]

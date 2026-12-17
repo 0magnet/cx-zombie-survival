@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 12 (line numbers count without the // task comments)
+- Count: 10 (line numbers count without the // task comments)
 
 Fix
 
@@ -24,5 +24,3 @@ Violations
 - 08-05-survival.vehicle.glider.GliderFuel.cx:8 GliderFuelBurn: const lacks system prefix Vehicle
 - 08-06-survival.vehicle.bus.Bus.cx:3 Bus: type lacks system prefix Vehicle
 - 08-07-survival.vehicle.glider.Glider.cx:3 Glider: type lacks system prefix Vehicle
-- 08-08-survival.vehicle.bus.BusInstance.cx:3 bus: var lacks system prefix Vehicle
-- 08-09-survival.vehicle.glider.GliderInstance.cx:3 glider: var lacks system prefix Vehicle

@@ -35,6 +35,9 @@ inparen { if ($0 ~ /^\)/) { inparen = 0 } else if ($1 != "" && $1 !~ /^\/\//) { 
 	if (p ~ /\*/) flags = add(flags, "ptrparam")
 	infunc = 1; delete g; next
 }
+# the inside of a raw string (a shader source) is text, not code
+inraw { if (kind != "") end = FNR; if (index($0, "`")) inraw = 0; next }
+infunc && gsub(/`/, "`") % 2 == 1 { inraw = 1 }
 /^(type|var|const) / { flush(); kind = $1; start = end = FNR; name = $2; params = globals = writes = calls = flags = ""; infunc = 0; next }
 /^}/ { if (kind != "") { end = FNR }; if (infunc) { flush(); infunc = 0 }; next }
 /^\t*\/\// { if (kind != "") end = FNR; next }

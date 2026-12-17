@@ -1,6 +1,6 @@
 package main
 
-// task 00081 R01 Fon, 00129 R05, 00178 R11
+// task 00081 R01 Fon, 00129 R05
 func moleDraw(k i32, time f32) {
 	global survivalState
 	var m *Mole = &survivalState.area.moles[k]

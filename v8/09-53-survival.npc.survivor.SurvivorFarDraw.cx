@@ -2,7 +2,7 @@ package main
 
 // survivorFarDraw draws a far survivor as four blocks in her colours, as
 // zombieFarDraw does for zombies.
-// task 00086 R01 Fon, 00134 R05, 00183 R11
+// task 00086 R01 Fon, 00134 R05
 func survivorFarDraw(i i32) {
 	global survivalState
 	var sv *Survivor = &survivalState.area.survivors[i]

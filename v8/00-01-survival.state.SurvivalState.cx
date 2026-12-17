@@ -2,6 +2,7 @@ package main
 
 // SurvivalState holds every pool and singleton of the game. shared lives
 // across areas, area is loaded and unloaded with a map (R12, R13).
+// task 00271 R06
 type SurvivalState struct {
 	shared SurvivalStateGlobal
 	area SurvivalStateArea

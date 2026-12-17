@@ -132,7 +132,17 @@ Open, no scan counts them yet:
 
 Violations R08 37, R09 22, R10 6 to 0 (done).
 
-## Step 4: the state class (R11, R12, R13)
+## Step 4 (state done, area loads open): the state class (R11, R12, R13)
+
+Done: every global is a field of `survivalState.shared`
+(`SurvivalStateGlobal`) or `survivalState.area` (`SurvivalStateArea`),
+split by the G and A columns of `NAMING.md`. Initial values moved to
+`survivalStateInit`, which main calls first. The draw functions point
+into the pools instead of copying a slot. R11 and R12 at 0, R13 down to
+its two open items. The types stay in package main with file numbers
+00 until step 6. Reads of the state use `var x T =`, never `:=` (see
+the CX notes in `NAMING.md`). Open: the area loads that write the
+static tables, with the step 3 load and unload split.
 
 Add `SurvivalState`, `SurvivalStateGlobal` and `SurvivalStateArea`, and
 `var survivalState SurvivalState`, in package main until step 6 moves

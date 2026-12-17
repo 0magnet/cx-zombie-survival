@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 181 (line numbers count without the // task comments)
+- Count: 150 (line numbers count without the // task comments)
 
 Fix
 
@@ -164,34 +164,3 @@ Violations
 - 12-077-survival.site.coast.Boat.cx:3 Boat: type lacks system prefix Site
 - 12-078-survival.site.farm.Farm.cx:3 Farm: type lacks system prefix Site
 - 12-079-survival.site.under.Generator.cx:3 Generator: type lacks system prefix Site
-- 12-080-survival.site.base.Soldiers.cx:3 soldiers: var lacks system prefix Site
-- 12-081-survival.site.base.SoldierCount.cx:3 soldierCount: var lacks system prefix Site
-- 12-082-survival.site.base.SoldierLineWait.cx:3 soldierLineWait: var lacks system prefix Site
-- 12-083-survival.site.base.SoldierLineLast.cx:3 soldierLineLast: var lacks system prefix Site
-- 12-084-survival.site.base.SoldierLines.cx:6 soldierLines: var lacks system prefix Site
-- 12-085-survival.site.base.SoldierWarnings.cx:9 soldierWarnings: var lacks system prefix Site
-- 12-086-survival.site.base.SoldierWarningNext.cx:3 soldierWarningNext: var lacks system prefix Site
-- 12-087-survival.site.base.SoldierCandidates.cx:10 soldierCandidates: var lacks system prefix Site
-- 12-088-survival.site.base.SoldierCandidateCount.cx:3 soldierCandidateCount: var lacks system prefix Site
-- 12-089-survival.site.base.SoldierCandidateWait.cx:3 soldierCandidateWait: var lacks system prefix Site
-- 12-090-survival.site.clues.ClueFound.cx:3 clueFound: var lacks system prefix Site
-- 12-091-survival.site.clues.ClueX.cx:3 clueX: var lacks system prefix Site
-- 12-092-survival.site.clues.ClueY.cx:3 clueY: var lacks system prefix Site
-- 12-093-survival.site.clues.ClueZ.cx:3 clueZ: var lacks system prefix Site
-- 12-094-survival.site.clues.CluesFound.cx:3 cluesFound: var lacks system prefix Site
-- 12-095-survival.site.clues.TremorDone.cx:3 tremorDone: var lacks system prefix Site
-- 12-096-survival.site.clues.ManholeWait.cx:3 manholeWait: var lacks system prefix Site
-- 12-097-survival.site.clues.FoodNames.cx:7 foodNames: var lacks system prefix Site
-- 12-098-survival.site.clues.FoodNext.cx:4 foodNext: var lacks system prefix Site
-- 12-099-survival.site.coast.StoryLines.cx:23 storyLines: var lacks system prefix Site
-- 12-100-survival.site.coast.LeninLines.cx:3 leninLines: var lacks system prefix Site
-- 12-101-survival.site.coast.GoalLines.cx:3 goalLines: var lacks system prefix Site
-- 12-102-survival.site.coast.StoryInstance.cx:3 story: var lacks system prefix Site
-- 12-103-survival.site.coast.BoatInstance.cx:3 boat: var lacks system prefix Site
-- 12-104-survival.site.farm.FarmInstance.cx:3 farm: var lacks system prefix Site
-- 12-105-survival.site.farm.FarmTankHp.cx:3 farmTankHp: var lacks system prefix Site
-- 12-106-survival.site.farm.FarmTankX.cx:3 farmTankX: var lacks system prefix Site
-- 12-107-survival.site.farm.FarmTankZ.cx:3 farmTankZ: var lacks system prefix Site
-- 12-108-survival.site.farm.FarmVatX.cx:3 farmVatX: var lacks system prefix Site
-- 12-109-survival.site.farm.FarmVatZ.cx:3 farmVatZ: var lacks system prefix Site
-- 12-110-survival.site.under.GeneratorInstance.cx:3 generator: var lacks system prefix Site

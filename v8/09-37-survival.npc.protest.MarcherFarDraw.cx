@@ -1,6 +1,6 @@
 package main
 
-// task 00086 R01 Fon, 00134 R05, 00183 R11
+// task 00086 R01 Fon, 00134 R05
 func marcherFarDraw(k i32) {
 	global survivalState
 	var m *Marcher = &survivalState.area.marchers[k]

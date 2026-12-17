@@ -4,7 +4,7 @@ package main
 // bold colors with ink lines, a work shirt with rolled sleeves, high
 // waisted trousers and boots, and her hair, red or blue, in a rolled up
 // do. Shouting, she pumps her left fist in the air.
-// task 00086 R01 Fon, 00134 R05, 00183 R11
+// task 00086 R01 Fon, 00134 R05
 func girlBossDraw(i i32, time f32) {
 	global survivalState
 	var sv *Survivor = &survivalState.area.survivors[i]

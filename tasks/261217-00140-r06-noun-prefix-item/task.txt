@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 15 (line numbers count without the // task comments)
+- Count: 8 (line numbers count without the // task comments)
 
 Fix
 
@@ -22,10 +22,3 @@ Violations
 - 06-05-survival.item.craft.PickupConstants.cx:3 PickupMax: const lacks system prefix Item
 - 06-06-survival.item.craft.Bench.cx:3 BenchCount: const lacks system prefix Item
 - 06-07-survival.item.craft.Pickup.cx:3 Pickup: type lacks system prefix Item
-- 06-08-survival.item.craft.Pickups.cx:3 pickups: var lacks system prefix Item
-- 06-09-survival.item.craft.PickupCount.cx:3 pickupCount: var lacks system prefix Item
-- 06-10-survival.item.craft.Inventory.cx:3 inventory: var lacks system prefix Item
-- 06-11-survival.item.craft.RecipeChoice.cx:3 recipeChoice: var lacks system prefix Item
-- 06-12-survival.item.craft.BenchX.cx:8 benchX: var lacks system prefix Item
-- 06-13-survival.item.craft.BenchZ.cx:3 benchZ: var lacks system prefix Item
-- 06-14-survival.item.craft.BenchY.cx:3 benchY: var lacks system prefix Item

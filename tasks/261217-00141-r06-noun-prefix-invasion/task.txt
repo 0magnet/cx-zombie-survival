@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 132 (line numbers count without the // task comments)
+- Count: 102 (line numbers count without the // task comments)
 
 Fix
 
@@ -116,33 +116,3 @@ Violations
 - 11-054-survival.invasion.Mole.cx:3 Mole: type lacks system prefix Invasion
 - 11-055-survival.invasion.Zeppelin.cx:3 Zeppelin: type lacks system prefix Invasion
 - 11-056-survival.invasion.Bomb.cx:3 Bomb: type lacks system prefix Invasion
-- 11-057-survival.invasion.InvaderLines.cx:14 invaderLines: var lacks system prefix Invasion
-- 11-058-survival.invasion.InvasionInstance.cx:3 invasion: var lacks system prefix Invasion
-- 11-059-survival.invasion.Troopers.cx:3 troopers: var lacks system prefix Invasion
-- 11-060-survival.invasion.Moles.cx:3 moles: var lacks system prefix Invasion
-- 11-061-survival.invasion.Zeppelins.cx:3 zeppelins: var lacks system prefix Invasion
-- 11-062-survival.invasion.Bombs.cx:3 bombs: var lacks system prefix Invasion
-- 11-063-survival.invasion.rally.RallyLightFirst.cx:3 rallyLightFirst: var lacks system prefix Invasion
-- 11-064-survival.invasion.rally.RallyLightX.cx:3 rallyLightX: var lacks system prefix Invasion
-- 11-065-survival.invasion.rally.RallyLightY.cx:3 rallyLightY: var lacks system prefix Invasion
-- 11-066-survival.invasion.rally.RallyLightPower.cx:3 rallyLightPower: var lacks system prefix Invasion
-- 11-067-survival.invasion.rally.RallyLightOn.cx:3 rallyLightOn: var lacks system prefix Invasion
-- 11-068-survival.invasion.rally.RallyNear.cx:3 rallyNear: var lacks system prefix Invasion
-- 11-069-survival.invasion.rally.EmblemX.cx:7 emblemX: var lacks system prefix Invasion
-- 11-070-survival.invasion.rally.EmblemY.cx:3 emblemY: var lacks system prefix Invasion
-- 11-071-survival.invasion.rally.EmblemZ.cx:3 emblemZ: var lacks system prefix Invasion
-- 11-072-survival.invasion.rally.EmblemYaw.cx:3 emblemYaw: var lacks system prefix Invasion
-- 11-073-survival.invasion.rally.EmblemPitch.cx:3 emblemPitch: var lacks system prefix Invasion
-- 11-074-survival.invasion.rally.EmblemSize.cx:3 emblemSize: var lacks system prefix Invasion
-- 11-075-survival.invasion.rally.EmblemCp.cx:3 emblemCp: var lacks system prefix Invasion
-- 11-076-survival.invasion.rally.EmblemSp.cx:3 emblemSp: var lacks system prefix Invasion
-- 11-077-survival.invasion.rally.EmblemCy.cx:3 emblemCy: var lacks system prefix Invasion
-- 11-078-survival.invasion.rally.EmblemSy.cx:3 emblemSy: var lacks system prefix Invasion
-- 11-079-survival.invasion.rally.BannerSides.cx:5 bannerSides: var lacks system prefix Invasion
-- 11-080-survival.invasion.rally.BannerCheap.cx:3 bannerCheap: var lacks system prefix Invasion
-- 11-081-survival.invasion.rally.RallyBakeNext.cx:3 rallyBakeNext: var lacks system prefix Invasion
-- 11-082-survival.invasion.rally.RallyReady.cx:3 rallyReady: var lacks system prefix Invasion
-- 11-083-survival.invasion.rally.RallyArray.cx:3 rallyArray: var lacks system prefix Invasion
-- 11-084-survival.invasion.rally.RallyBuffer.cx:3 rallyBuffer: var lacks system prefix Invasion
-- 11-085-survival.invasion.rally.RallyTorchGone.cx:3 rallyTorchGone: var lacks system prefix Invasion
-- 11-086-survival.invasion.rally.RallyRankGone.cx:3 rallyRankGone: var lacks system prefix Invasion

@@ -1,7 +1,7 @@
 package main
 
 // trooperFarDraw is a soldier past 15 m: coat, head and hat.
-// task 00081 R01 Fon, 00129 R05, 00178 R11
+// task 00081 R01 Fon, 00129 R05
 func trooperFarDraw(k i32) {
 	global survivalState
 	var t *Trooper = &survivalState.area.troopers[k]

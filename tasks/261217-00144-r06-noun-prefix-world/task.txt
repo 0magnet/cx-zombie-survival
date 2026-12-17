@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 70 (line numbers count without the // task comments)
+- Count: 46 (line numbers count without the // task comments)
 
 Fix
 
@@ -60,27 +60,3 @@ Violations
 - 04-17-survival.world.Grid.cx:3 GridSize: const lacks system prefix World
 - 04-18-survival.world.GridItem.cx:3 GridItemMax: const lacks system prefix World
 - 04-19-survival.world.Solid.cx:3 Solid: type lacks system prefix World
-- 04-20-survival.world.night.NeonX.cx:3 neonX: var lacks system prefix World
-- 04-21-survival.world.night.NeonY.cx:3 neonY: var lacks system prefix World
-- 04-22-survival.world.night.NeonZ.cx:3 neonZ: var lacks system prefix World
-- 04-23-survival.world.night.NeonYaw.cx:3 neonYaw: var lacks system prefix World
-- 04-24-survival.world.night.NeonW.cx:3 neonW: var lacks system prefix World
-- 04-25-survival.world.night.NeonH.cx:3 neonH: var lacks system prefix World
-- 04-26-survival.world.night.NeonR.cx:3 neonR: var lacks system prefix World
-- 04-27-survival.world.night.NeonG.cx:3 neonG: var lacks system prefix World
-- 04-28-survival.world.night.NeonB.cx:3 neonB: var lacks system prefix World
-- 04-29-survival.world.night.NeonCount.cx:3 neonCount: var lacks system prefix World
-- 04-30-survival.world.vertical.LadderX.cx:5 ladderX: var lacks system prefix World
-- 04-31-survival.world.vertical.LadderZ.cx:3 ladderZ: var lacks system prefix World
-- 04-32-survival.world.vertical.LadderBottom.cx:3 ladderBottom: var lacks system prefix World
-- 04-33-survival.world.vertical.LadderTop.cx:3 ladderTop: var lacks system prefix World
-- 04-34-survival.world.vertical.LadderFaceX.cx:3 ladderFaceX: var lacks system prefix World
-- 04-35-survival.world.vertical.LadderFaceZ.cx:3 ladderFaceZ: var lacks system prefix World
-- 04-36-survival.world.vertical.LadderExitX.cx:3 ladderExitX: var lacks system prefix World
-- 04-37-survival.world.vertical.LadderExitZ.cx:3 ladderExitZ: var lacks system prefix World
-- 04-38-survival.world.vertical.LadderCount.cx:3 ladderCount: var lacks system prefix World
-- 04-39-survival.world.Solids.cx:3 solids: var lacks system prefix World
-- 04-40-survival.world.SolidCount.cx:3 solidCount: var lacks system prefix World
-- 04-41-survival.world.SolidAdded.cx:6 solidAdded: var lacks system prefix World
-- 04-42-survival.world.GridStart.cx:3 gridStart: var lacks system prefix World
-- 04-43-survival.world.GridItems.cx:3 gridItems: var lacks system prefix World

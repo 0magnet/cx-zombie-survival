@@ -2,6 +2,7 @@ package main
 
 // survivalStateInit gives the state fields that start other than zero
 // their first values. main calls it first.
+// task 00269 R01 Fon, 00270 R05
 func survivalStateInit() {
 	global survivalState
 	survivalState.shared.randomState = 20261215

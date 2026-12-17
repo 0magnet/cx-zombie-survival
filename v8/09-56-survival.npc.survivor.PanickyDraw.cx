@@ -3,7 +3,7 @@ package main
 // panickyDraw draws her in 1950s clothes: a teal swing dress, a white
 // collar, a yellow head scarf and saddle shoes, with a frying pan. The
 // proportions are cartoon, a big head and big eyes.
-// task 00086 R01 Fon, 00134 R05, 00183 R11
+// task 00086 R01 Fon, 00134 R05
 func panickyDraw(i i32, time f32) {
 	global survivalState
 	var sv *Survivor = &survivalState.area.survivors[i]

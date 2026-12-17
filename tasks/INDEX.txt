@@ -7,14 +7,12 @@ a fix deletes its folder.
 Count per rule
 
 rule    folders  violations
-R01          12         291
-R05          12         291
-R06          12         715
-R07           9          41
-R11          12         163
-R12           1           2
-R13          12         148
-R15           5           9
+R01          13         292
+R05          13         292
+R06          12         573
+R07           1           1
+R13           1           2
+R15           4           7
 R16           4           9
 
 Folders
@@ -43,61 +41,30 @@ Folders
 - 261217-00134-r05-verb-prefix-npc: R05, 37
 - 261217-00135-r05-verb-prefix-radio: R05, 2
 - 261217-00136-r05-verb-prefix-render: R05, 31
-- 261217-00137-r06-noun-prefix-site: R06, 181
-- 261217-00138-r06-noun-prefix-vehicle: R06, 12
-- 261217-00139-r06-noun-prefix-combat: R06, 19
-- 261217-00140-r06-noun-prefix-item: R06, 15
-- 261217-00141-r06-noun-prefix-invasion: R06, 132
-- 261217-00142-r06-noun-prefix-survival: R06, 80
-- 261217-00143-r06-noun-prefix-math: R06, 3
-- 261217-00144-r06-noun-prefix-world: R06, 70
-- 261217-00145-r06-noun-prefix-player: R06, 78
-- 261217-00146-r06-noun-prefix-npc: R06, 52
-- 261217-00147-r06-noun-prefix-radio: R06, 1
-- 261217-00148-r06-noun-prefix-render: R06, 72
-- 261217-00149-r07-owner-site: R07, 10
-- 261217-00150-r07-owner-vehicle: R07, 2
-- 261217-00151-r07-owner-item: R07, 3
-- 261217-00152-r07-owner-invasion: R07, 6
-- 261217-00154-r07-owner-player: R07, 4
-- 261217-00155-r07-owner-radio: R07, 1
-- 261217-00156-r07-owner-render: R07, 11
-- 261217-00157-r07-owner-npc: R07, 3
-- 261217-00158-r07-owner-world: R07, 1
-- 261217-00174-r11-pool-site: R11, 33
-- 261217-00175-r11-pool-vehicle: R11, 2
-- 261217-00176-r11-pool-combat: R11, 6
-- 261217-00177-r11-pool-item: R11, 7
-- 261217-00178-r11-pool-invasion: R11, 35
-- 261217-00179-r11-pool-survival: R11, 2
-- 261217-00180-r11-pool-math: R11, 1
-- 261217-00181-r11-pool-world: R11, 25
-- 261217-00182-r11-pool-player: R11, 5
-- 261217-00183-r11-pool-npc: R11, 20
-- 261217-00184-r11-pool-radio: R11, 1
-- 261217-00185-r11-pool-render: R11, 26
-- 261217-00186-r12-state-survival: R12, 2
-- 261217-00187-r13-global-area-site: R13, 31
-- 261217-00188-r13-global-area-vehicle: R13, 2
-- 261217-00189-r13-global-area-combat: R13, 4
-- 261217-00190-r13-global-area-item: R13, 7
-- 261217-00191-r13-global-area-invasion: R13, 30
-- 261217-00192-r13-global-area-survival: R13, 4
-- 261217-00193-r13-global-area-math: R13, 1
-- 261217-00194-r13-global-area-world: R13, 24
-- 261217-00195-r13-global-area-player: R13, 5
-- 261217-00196-r13-global-area-npc: R13, 13
-- 261217-00197-r13-global-area-radio: R13, 1
-- 261217-00198-r13-global-area-render: R13, 26
+- 261217-00137-r06-noun-prefix-site: R06, 150
+- 261217-00138-r06-noun-prefix-vehicle: R06, 10
+- 261217-00139-r06-noun-prefix-combat: R06, 15
+- 261217-00140-r06-noun-prefix-item: R06, 8
+- 261217-00141-r06-noun-prefix-invasion: R06, 102
+- 261217-00142-r06-noun-prefix-survival: R06, 78
+- 261217-00143-r06-noun-prefix-math: R06, 2
+- 261217-00144-r06-noun-prefix-world: R06, 46
+- 261217-00145-r06-noun-prefix-player: R06, 73
+- 261217-00146-r06-noun-prefix-npc: R06, 39
+- 261217-00148-r06-noun-prefix-render: R06, 46
+- 261217-00192-r13-global-area-survival: R13, 2
 - 261217-00211-r15-names-survival: R15, 1
 - 261217-00212-r15-names-math: R15, 4
-- 261217-00213-r15-names-world: R15, 2
 - 261217-00214-r15-names-player: R15, 1
 - 261217-00215-r15-names-render: R15, 1
 - 261217-00216-r16-hot-strings-site: R16, 4
 - 261217-00217-r16-hot-strings-invasion: R16, 1
 - 261217-00218-r16-hot-strings-npc: R16, 3
 - 261217-00268-r16-hot-strings-player: R16, 1
+- 261217-00269-r01-suffix-state: R01, 1
+- 261217-00270-r05-verb-prefix-state: R05, 1
+- 261217-00271-r06-noun-prefix-state: R06, 4
+- 261217-00272-r07-owner-state: R07, 1
 
 Other tasks (bugs, features)
 

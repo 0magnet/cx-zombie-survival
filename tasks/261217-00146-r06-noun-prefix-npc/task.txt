@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 52 (line numbers count without the // task comments)
+- Count: 39 (line numbers count without the // task comments)
 
 Fix
 
@@ -53,16 +53,3 @@ Violations
 - 09-18-survival.npc.protest.Marcher.cx:3 Marcher: type lacks system prefix Npc
 - 09-19-survival.npc.survivor.Survivor.cx:3 Survivor: type lacks system prefix Npc
 - 09-20-survival.npc.zombie.Zombie.cx:3 Zombie: type lacks system prefix Npc
-- 09-21-survival.npc.protest.ProtestGroups.cx:3 protestGroups: var lacks system prefix Npc
-- 09-22-survival.npc.protest.Marchers.cx:3 marchers: var lacks system prefix Npc
-- 09-23-survival.npc.protest.ProtestScattered.cx:3 protestScattered: var lacks system prefix Npc
-- 09-24-survival.npc.survivor.Survivors.cx:3 survivors: var lacks system prefix Npc
-- 09-25-survival.npc.survivor.SurvivorCount.cx:3 survivorCount: var lacks system prefix Npc
-- 09-26-survival.npc.zombie.Zombies.cx:3 zombies: var lacks system prefix Npc
-- 09-27-survival.npc.zombie.PreyX.cx:4 preyX: var lacks system prefix Npc
-- 09-28-survival.npc.zombie.PreyY.cx:3 preyY: var lacks system prefix Npc
-- 09-29-survival.npc.zombie.PreyZ.cx:3 preyZ: var lacks system prefix Npc
-- 09-30-survival.npc.zombie.PreyIndex.cx:3 preyIndex: var lacks system prefix Npc
-- 09-31-survival.npc.zombie.PreyCount.cx:3 preyCount: var lacks system prefix Npc
-- 09-32-survival.npc.zombie.ZombieCount.cx:3 zombieCount: var lacks system prefix Npc
-- 09-33-survival.npc.zombie.GroanWait.cx:3 groanWait: var lacks system prefix Npc

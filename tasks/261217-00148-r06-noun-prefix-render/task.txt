@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 72 (line numbers count without the // task comments)
+- Count: 46 (line numbers count without the // task comments)
 
 Fix
 
@@ -60,29 +60,3 @@ Violations
 - 03-14-survival.render.view.StompHip.cx:9 StompHipZ: const lacks system prefix Render
 - 03-15-survival.render.view.Leg.cx:3 LegLength: const lacks system prefix Render
 - 03-17-survival.render.Capture.cx:6 Capture: type lacks system prefix Render
-- 03-18-survival.render.RendererInstance.cx:3 renderer: var lacks system prefix Render
-- 03-19-survival.render.VertexShaderSource.cx:3 vertexShaderSource: var lacks system prefix Render
-- 03-20-survival.render.FragmentShaderSource.cx:9 fragmentShaderSource: var lacks system prefix Render
-- 03-21-survival.render.LightX.cx:3 lightX: var lacks system prefix Render
-- 03-22-survival.render.LightY.cx:3 lightY: var lacks system prefix Render
-- 03-23-survival.render.LightZ.cx:3 lightZ: var lacks system prefix Render
-- 03-24-survival.render.LightRadius.cx:3 lightRadius: var lacks system prefix Render
-- 03-25-survival.render.LightR.cx:3 lightR: var lacks system prefix Render
-- 03-26-survival.render.LightG.cx:3 lightG: var lacks system prefix Render
-- 03-27-survival.render.LightB.cx:3 lightB: var lacks system prefix Render
-- 03-28-survival.render.LightPower.cx:3 lightPower: var lacks system prefix Render
-- 03-29-survival.render.LightCount.cx:3 lightCount: var lacks system prefix Render
-- 03-30-survival.render.LightPickWait.cx:3 lightPickWait: var lacks system prefix Render
-- 03-31-survival.render.LightPositionLocations.cx:3 lightPositionLocations: var lacks system prefix Render
-- 03-32-survival.render.LightColorLocations.cx:3 lightColorLocations: var lacks system prefix Render
-- 03-33-survival.render.ModelFirst.cx:3 modelFirst: var lacks system prefix Render
-- 03-34-survival.render.ModelCount.cx:3 modelCount: var lacks system prefix Render
-- 03-35-survival.render.CaptureInstance.cx:3 capture: var lacks system prefix Render
-- 03-36-survival.render.CubeCorners.cx:5 cubeCorners: var lacks system prefix Render
-- 03-37-survival.render.CaptureFaceFirst.cx:6 captureFaceFirst: var lacks system prefix Render
-- 03-38-survival.render.CaptureFaceCount.cx:3 captureFaceCount: var lacks system prefix Render
-- 03-39-survival.render.CubeCornerPacked.cx:6 cubeCornerPacked: var lacks system prefix Render
-- 03-40-survival.render.signs.SignTexts.cx:12 signTexts: var lacks system prefix Render
-- 03-41-survival.render.signs.NeonTexts.cx:5 neonTexts: var lacks system prefix Render
-- 03-42-survival.render.signs.StationName.cx:4 stationName: var lacks system prefix Render
-- 03-43-survival.render.signs.SignFloats.cx:5 signFloats: var lacks system prefix Render

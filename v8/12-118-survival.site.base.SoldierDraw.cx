@@ -3,7 +3,7 @@ package main
 // soldierDraw draws a soldier in the poster style of the cast: olive drab
 // shirt and trousers, a webbing belt, boots, a round steel helmet and a
 // rifle at the shoulder, aimed when he fires.
-// task 00077 R01 Fon, 00125 R05, 00174 R11
+// task 00077 R01 Fon, 00125 R05
 func soldierDraw(s i32) {
 	global survivalState
 	var sd *Soldier = &survivalState.area.soldiers[s]

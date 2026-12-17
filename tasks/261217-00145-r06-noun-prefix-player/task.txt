@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 78 (line numbers count without the // task comments)
+- Count: 73 (line numbers count without the // task comments)
 
 Fix
 
@@ -87,8 +87,3 @@ Violations
 - 05-18-survival.player.Stairs.cx:3 StairsX: const lacks system prefix Player
 - 05-18-survival.player.Stairs.cx:4 StairsZ: const lacks system prefix Player
 - 05-19-survival.player.Input.cx:3 Input: type lacks system prefix Player
-- 05-21-survival.player.InputInstance.cx:3 input: var lacks system prefix Player
-- 05-22-survival.player.KeyCodes.cx:3 keyCodes: var lacks system prefix Player
-- 05-23-survival.player.PlayerInstance.cx:3 player: var lacks system prefix Player
-- 05-24-survival.player.AxeTaken.cx:4 axeTaken: var lacks system prefix Player
-- 05-25-survival.player.AmmoTaken.cx:3 ammoTaken: var lacks system prefix Player

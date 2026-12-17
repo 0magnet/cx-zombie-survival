@@ -1,5 +1,6 @@
 package main
 
+// task 00271 R06
 type SurvivalStateArea struct {
 	lightZ [160]f32
 	lightR [160]f32

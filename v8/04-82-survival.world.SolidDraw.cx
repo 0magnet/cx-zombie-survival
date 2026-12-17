@@ -1,6 +1,6 @@
 package main
 
-// task 00084 R01 Fon, 00132 R05, 00181 R11
+// task 00084 R01 Fon, 00132 R05
 func solidDraw(i i32, centerX f32, centerZ f32, time f32) {
 	global survivalState
 	var s *Solid = &survivalState.area.solids[i]

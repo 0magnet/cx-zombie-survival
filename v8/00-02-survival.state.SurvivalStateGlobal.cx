@@ -1,5 +1,6 @@
 package main
 
+// task 00271 R06
 type SurvivalStateGlobal struct {
 	// The game carries its own generator, seeded from the scene, so a run is
 	// the same each time.

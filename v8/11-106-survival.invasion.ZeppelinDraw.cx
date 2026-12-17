@@ -1,6 +1,6 @@
 package main
 
-// task 00081 R01 Fon, 00129 R05, 00178 R11
+// task 00081 R01 Fon, 00129 R05
 func zeppelinDraw(k i32, cameraX f32, cameraZ f32, time f32) {
 	global survivalState
 	var zp *Zeppelin = &survivalState.area.zeppelins[k]

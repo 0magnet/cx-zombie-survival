@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 19 (line numbers count without the // task comments)
+- Count: 15 (line numbers count without the // task comments)
 
 Fix
 
@@ -29,7 +29,3 @@ Violations
 - 10-04-survival.combat.Finisher.cx:9 FinisherJaw: const lacks system prefix Combat
 - 10-05-survival.combat.ParticleConstants.cx:3 ParticleMax: const lacks system prefix Combat
 - 10-06-survival.combat.Particle.cx:3 Particle: type lacks system prefix Combat
-- 10-07-survival.combat.Particles.cx:3 particles: var lacks system prefix Combat
-- 10-08-survival.combat.ParticleNext.cx:3 particleNext: var lacks system prefix Combat
-- 10-09-survival.combat.ParticleLive.cx:6 particleLive: var lacks system prefix Combat
-- 10-10-survival.combat.ParticleLast.cx:3 particleLast: var lacks system prefix Combat
