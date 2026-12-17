@@ -16,13 +16,13 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 - `combat.cx:107` `particlesDraw`: no suffix, wants Fon
 - `combat.cx:129` `attackStart`: no suffix, wants Fon
-- `combat.cx:287` `attackUpdate`: no suffix, wants Fon
-- `combat.cx:334` `meleeHit`: no suffix, wants Fon
-- `combat.cx:416` `raySphere`: no suffix, wants Fof
-- `combat.cx:432` `finisherStart`: no suffix, wants Fon
-- `combat.cx:465` `finisherUpdate`: no suffix, wants Fon
+- `combat.cx:473` `attackUpdate`: no suffix, wants Fon
 - `combat.cx:50` `particleAdd`: no suffix, wants Fon
-- `combat.cx:571` `finisherStompUpdate`: no suffix, wants Fon
-- `combat.cx:619` `jawDraw`: no suffix, wants Fon
+- `combat.cx:520` `meleeHit`: no suffix, wants Fon
 - `combat.cx:64` `bloodBurst`: no suffix, wants Fon
+- `combat.cx:716` `raySphere`: no suffix, wants Fof
 - `combat.cx:71` `particlesUpdate`: no suffix, wants Fon
+- `combat.cx:732` `finisherStart`: no suffix, wants Fon
+- `combat.cx:765` `finisherUpdate`: no suffix, wants Fon
+- `combat.cx:871` `finisherStompUpdate`: no suffix, wants Fon
+- `combat.cx:919` `jawDraw`: no suffix, wants Fon

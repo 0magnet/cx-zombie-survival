@@ -322,101 +322,9 @@ func playerHeal(amount f32) {
 	player.hp = clampF(player.hp + amount, 0.0, 100.0)
 }
 
-// obstacleAhead finds a solid in front of the player between knee and
-// reach height and returns it, or -1.
-// task 00085 R01 Fof, 00097 R02, 00133 R05, 00207 R14
-func obstacleAhead(distance f32) i32 {
-	global player
-	var px f32 = player.x + forwardX() * distance
-	var pz f32 = player.z + forwardZ() * distance
-	return solidAt(px, pz, 0.2, player.y + 0.3, player.y + 2.7)
-}
-
-// parkourStart starts a vault over a low wall or a climb onto a higher
-// one in front of the player, and reports whether it did.
-// task 00085 R01 Fon, 00097 R02, 00133 R05, 00207 R14
-func parkourStart() bool {
-	global player, solids
-	k := obstacleAhead(0.75)
-	if k < 0 {
-		return false
-	}
-	var top f32 = solids[k].y1
-	rise := top - player.y
-	fx := forwardX()
-	fz := forwardZ()
-	if solidAt(player.x + fx * 0.75, player.z + fz * 0.75, 0.2, top + 0.05, top + 1.8) >= 0 {
-		return false
-	}
-	player.fromX = player.x
-	player.fromY = player.y
-	player.fromZ = player.z
-	player.stateTime = 0.0
-	if rise <= 1.35 {
-		player.state = StateVault
-		player.peakY = top + 0.3
-		// v1 only tried 2.1 m on, so a wall deeper than about 1 m left the
-		// player standing on it. Try further landing spots too.
-		player.toX = player.x + fx * 1.0
-		player.toZ = player.z + fz * 1.0
-		player.toY = top
-		var reach f32 = 2.1
-		for reach < 3.3 {
-			var lx f32 = player.x + fx * reach
-			var lz f32 = player.z + fz * reach
-			beyond := groundAt(lx, lz, BodyRadius, top + 0.1, 0.1)
-			if solidAt(lx, lz, BodyRadius, beyond + StepHeight, beyond + BodyHeight) < 0 && beyond < top - 0.05 {
-				player.toX = lx
-				player.toZ = lz
-				player.toY = beyond
-				reach = 10.0
-			}
-			reach = reach + 0.4
-		}
-		printf("@sfx jump\n")
-		printf("@ev vault\n")
-		return true
-	}
-	if rise <= 2.6 {
-		player.state = StateClimb
-		player.toX = player.x + fx * 0.95
-		player.toZ = player.z + fz * 0.95
-		player.toY = top
-		printf("@sfx jump\n")
-		printf("@ev climb\n")
-		return true
-	}
-	return false
-}
-
-// wallBeside is -1 for a tall wall on the left, 1 for one on the right and
-// 0 for none.
-// task 00085 R01 Fof, 00097 R02, 00133 R05, 00207 R14
-func wallBeside() f32 {
-	global player
-	rx := 0.0 - f32.cos(player.yaw)
-	rz := f32.sin(player.yaw)
-	k := solidAt(player.x + rx * 0.7, player.z + rz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
-	if k >= 0 {
-		return 1.0
-	}
-	k = solidAt(player.x - rx * 0.7, player.z - rz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
-	if k >= 0 {
-		return -1.0
-	}
-	return 0.0
-}
-
-// task 00085 R01 Fon, 00097 R02, 00133 R05, 00207 R14
-func playerLook(scale f32) {
-	global player, input
-	player.yaw = angleWrap(player.yaw - input.lookX * 0.0024 * scale)
-	player.pitch = clampF(player.pitch - input.lookY * 0.0024 * scale, -1.45, 1.45)
-}
-
 // task 00085 R01 Fon, 00097 R02, 00133 R05, 00161 R08, 00169 R09
 func playerUpdate(dt f32) {
-	global player, input
+	global player, input, zombies, zombieCount, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, solids, ladderX, ladderZ, ladderCount, gridStart, gridItems
 	player.hurt = f32.max(0.0, player.hurt - dt * 0.9)
 	player.dip = f32.max(0.0, player.dip - dt * 3.0)
 	player.muzzle = f32.max(0.0, player.muzzle - dt)
@@ -428,7 +336,13 @@ func playerUpdate(dt f32) {
 		player.roll = mixF(player.roll, 0.9, clampF(dt * 2.0, 0.0, 1.0))
 		if player.stateTime > 3.5 {
 			playerReset()
-			zombiesCalm()
+			// sends every zombie back to shambling, after the player wakes.
+			var i i32
+			for i = 0; i < zombieCount; i++ {
+				if zombies[i].state == ZombieChase && !zombies[i].far {
+					zombies[i].state = ZombieIdle
+				}
+			}
 		}
 		return
 	}
@@ -460,141 +374,520 @@ func playerUpdate(dt f32) {
 	if player.state == StateGlide || player.state == StateBus || player.state == StateBoat {
 		return
 	}
-	playerLook(1.0)
+	var scale f32 = 1.0
+	player.yaw = angleWrap(player.yaw - input.lookX * 0.0024 * scale)
+	player.pitch = clampF(player.pitch - input.lookY * 0.0024 * scale, -1.45, 1.45)
 	eyeTarget := 1.65
 	rollTarget := 0.0
 	if player.state == StateVault || player.state == StateClimb {
-		parkourMove(dt)
+		duration := 0.45
+		if player.state == StateClimb {
+			duration = 0.75
+		}
+		s := clampF(player.stateTime / duration, 0.0, 1.0)
+		if player.state == StateVault {
+			player.x = mixF(player.fromX, player.toX, s)
+			player.z = mixF(player.fromZ, player.toZ, s)
+			if s < 0.5 {
+				player.y = mixF(player.fromY, player.peakY, easeF(s, 0.0, 0.5))
+			} else {
+				player.y = mixF(player.peakY, player.toY, easeF(s, 0.5, 1.0))
+			}
+			player.roll = f32.sin(s * Pi) * 0.12
+		} else {
+			player.y = mixF(player.fromY, player.toY + 0.05, easeF(s, 0.0, 0.6))
+			h := easeF(s, 0.55, 1.0)
+			player.x = mixF(player.fromX, player.toX, h)
+			player.z = mixF(player.fromZ, player.toZ, h)
+			player.dip = f32.sin(s * Pi) * 0.25
+		}
+		if s >= 1.0 {
+			player.state = StateWalk
+			player.vy = 0.0
+			player.vx = forwardX() * 3.0
+			player.vz = forwardZ() * 3.0
+			player.grounded = false
+		}
 	} else if player.state == StateSlide {
 		eyeTarget = 0.8
-		slideMove(dt)
+		decay := clampF(1.0 - dt * 1.6, 0.0, 1.0)
+		player.vx = player.vx * decay
+		player.vz = player.vz * decay
+		// the slide kicks every zombie it runs into; v4: a wall between them
+		// stops the kick, as it stops a swing
+		var i i32
+		for i = 0; i < zombieCount; i++ {
+			if zombieHittable(i) && zombies[i].state != ZombieDown {
+				var dx f32 = zombies[i].x - player.x
+				var dz f32 = zombies[i].z - player.z
+				var d f32 = lengthXZ(dx, dz)
+				if d < 1.1 && f32.abs(zombies[i].y - player.y) < 1.2 {
+					var reachClear bool = d < 0.05
+					if !reachClear {
+						var wallY f32 = f32.max(player.y, zombies[i].y) + 1.2
+						reachClear = rayHitDistance(player.x, wallY, player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
+					}
+					if reachClear {
+						zombieDamage(i, 25.0, player.vx * 0.6, player.vz * 0.6, true)
+						printf("@ev slidekick %d\n", i)
+						player.slideHits++
+					}
+				}
+			}
+		}
+		bodyStep(dt, Gravity)
+		if player.stateTime > 0.85 || !player.grounded {
+			player.state = StateWalk
+		}
 	} else if player.state == StateLadder {
-		ladderMove(dt)
+		// ladderMove: W climbs, S goes down, Space jumps off backwards. At the top
+		// the player steps off as in a climb, at the foot they stand.
+		var l i32 = player.ladder
+		var faceX f32 = ladderFaceX[l]
+		var faceZ f32 = ladderFaceZ[l]
+		if keyPressed(KeyJump) {
+			player.vx = 0.0 - faceX * 3.5
+			player.vz = 0.0 - faceZ * 3.5
+			player.vy = 5.0
+			player.state = StateWalk
+			player.grounded = false
+			player.grabWait = 0.5
+			printf("@sfx jump\n")
+			printf("@ev ladder jump %d\n", l)
+		} else {
+			up := keyAxis(KeyForward, KeyBack)
+			speed := LadderClimbSpeed
+			if keyDown(KeyRun) {
+				speed = LadderClimbSpeed * 1.4
+			}
+			player.y = player.y + up * speed * dt
+			player.bob = player.bob + f32.abs(up) * dt * 7.0
+			var top f32 = ladderTop[l]
+			var bottom f32 = ladderBottom[l]
+			if player.y >= top {
+				player.y = top
+				player.fromX = player.x
+				player.fromY = top - 0.4
+				player.fromZ = player.z
+				player.toX = ladderExitX[l]
+				player.toY = top
+				player.toZ = ladderExitZ[l]
+				player.state = StateClimb
+				player.stateTime = 0.3
+				printf("@ev ladder top %d\n", l)
+			} else if player.y <= bottom {
+				player.y = bottom
+				if up < 0.0 {
+					player.state = StateWalk
+					player.grounded = true
+					player.grabWait = 0.5
+					printf("@ev ladder bottom %d\n", l)
+				}
+			}
+		}
 	} else if player.state == StateHang {
 		eyeTarget = 1.75
-		hangMove(dt)
+		// hangMove: A and D shimmy along the ledge while there is a hold, W or
+		// Space climbs up, S or C lets go.
+		var hangEnded bool
+		var normalX f32 = player.hangNormalX
+		var normalZ f32 = player.hangNormalZ
+		var top f32 = player.hangTop
+		if keyPressed(KeyForward) || keyPressed(KeyJump) {
+			var inward f32 = player.hangInward
+			var toX f32 = player.x - normalX * (0.32 + inward)
+			var toZ f32 = player.z - normalZ * (0.32 + inward)
+			if solidAt(toX, toZ, 0.22, top + 0.05, top + 1.7) >= 0 {
+				hangEnded = true
+			}
+			if !hangEnded {
+				player.fromX = player.x
+				player.fromY = player.y
+				player.fromZ = player.z
+				player.toX = toX
+				player.toY = top
+				player.toZ = toZ
+				player.state = StateClimb
+				player.stateTime = 0.0
+				printf("@sfx jump\n")
+				printf("@ev ledge climb\n")
+				hangEnded = true
+			}
+		}
+		if !hangEnded {
+			if keyPressed(KeyBack) || keyPressed(KeySlide) {
+				player.state = StateWalk
+				player.grounded = false
+				player.grabWait = 0.6
+				player.x = player.x + normalX * 0.1
+				player.z = player.z + normalZ * 0.1
+				printf("@ev drop\n")
+				hangEnded = true
+			}
+			if !hangEnded {
+				side := keyAxis(KeyRight, KeyLeft)
+				if side == 0.0 {
+					hangEnded = true
+				}
+				if !hangEnded {
+					alongX := normalZ * side
+					alongZ := 0.0 - normalX * side
+					var nx f32 = player.x + alongX * 1.5 * dt
+					var nz f32 = player.z + alongZ * 1.5 * dt
+					var holdX f32 = nx - normalX * 0.45 + alongX * 0.25
+					var holdZ f32 = nz - normalZ * 0.45 + alongZ * 0.25
+					k := solidAt(holdX, holdZ, 0.05, top - 0.15, top - 0.02)
+					if k < 0 {
+						hangEnded = true
+					}
+					if !hangEnded {
+						if f32.abs(solids[k].y1 - top) > 0.12 {
+							hangEnded = true
+						}
+						if !hangEnded {
+							if solidAt(nx, nz, 0.25, player.y + 0.1, player.y + 1.9) >= 0 {
+								hangEnded = true
+							}
+							if !hangEnded {
+								player.x = nx
+								player.z = nz
+								player.shimmy = player.shimmy + 1.5 * dt
+								player.bob = player.bob + dt * 6.0
+								if player.shimmy > 0.6 && !player.shimmyTold {
+									player.shimmyTold = true
+									printf("@ev shimmy\n")
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 	} else if player.state == StateWallRun {
 		rollTarget = 0.0 - player.wallSide * 0.22
-		wallRunMove(dt)
+		fx := forwardX()
+		fz := forwardZ()
+		player.vx = fx * 7.6
+		player.vz = fz * 7.6
+		if keyPressed(KeyJump) {
+			rx := 0.0 - fz
+			rz := fx
+			player.vx = player.vx - rx * player.wallSide * 5.0
+			player.vz = player.vz - rz * player.wallSide * 5.0
+			player.vy = 7.0
+			player.state = StateWalk
+			player.wallRunWait = 0.35
+			printf("@sfx jump\n")
+			bodyStep(dt, Gravity)
+		} else {
+			bodyStep(dt, 5.0)
+			// is -1 for a tall wall on the left, 1 for one on the right and
+			// 0 for none.
+			var wallBeside f32
+			rx := 0.0 - f32.cos(player.yaw)
+			rz := f32.sin(player.yaw)
+			k := solidAt(player.x + rx * 0.7, player.z + rz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
+			if k >= 0 {
+				wallBeside = 1.0
+			} else {
+				k = solidAt(player.x - rx * 0.7, player.z - rz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
+				if k >= 0 {
+					wallBeside = -1.0
+				} else {
+					wallBeside = 0.0
+				}
+			}
+			if player.grounded || player.stateTime > 1.4 || !keyDown(KeyForward) || wallBeside == 0.0 {
+				player.state = StateWalk
+				player.wallRunWait = 0.5
+			}
+		}
 	} else {
-		walkMove(dt)
+		fx := forwardX()
+		fz := forwardZ()
+		rx := 0.0 - fz
+		rz := fx
+		ahead := keyAxis(KeyForward, KeyBack)
+		side := keyAxis(KeyRight, KeyLeft)
+		wx := fx * ahead + rx * side
+		wz := fz * ahead + rz * side
+		wl := lengthXZ(wx, wz)
+		if wl > 0.001 {
+			wx = wx / wl
+			wz = wz / wl
+		}
+		speed := 4.4
+		if keyDown(KeyRun) {
+			speed = 7.4
+		}
+		control := 3.0
+		if player.grounded {
+			control = 12.0
+		}
+		t := clampF(control * dt, 0.0, 1.0)
+		player.vx = mixF(player.vx, wx * speed, t)
+		player.vz = mixF(player.vz, wz * speed, t)
+		if wl > 0.001 && player.grounded {
+			player.bob = player.bob + dt * speed * 1.6
+		}
+		var moveEnded bool
+		// nested, not joined with &&, so the grabs only run while W is held
+		if keyDown(KeyForward) {
+			// puts the player on a ladder they walk into, from its foot
+			// or from the air, and reports whether it did.
+			var ladderGrabTry bool
+			if player.grabWait > 0.0 {
+				ladderGrabTry = false
+			} else {
+				ladderGrabTryFx := forwardX()
+				ladderGrabTryFz := forwardZ()
+				var l i32
+				ladderGrabTry = false
+				for l = 0; !ladderGrabTry && l < ladderCount; l++ {
+					if lengthXZ(player.x - ladderX[l], player.z - ladderZ[l]) < 0.6 && player.y > ladderBottom[l] - 0.4 && player.y < ladderTop[l] - 0.5 && ladderGrabTryFx * ladderFaceX[l] + ladderGrabTryFz * ladderFaceZ[l] > 0.5 {
+						player.state = StateLadder
+						player.stateTime = 0.0
+						player.ladder = l
+						player.x = ladderX[l]
+						player.z = ladderZ[l]
+						player.vx = 0.0
+						player.vy = 0.0
+						player.vz = 0.0
+						printf("@sfx land\n")
+						printf("@ev ladder %d\n", l)
+						ladderGrabTry = true
+					}
+				}
+			}
+			moveEnded = ladderGrabTry
+			if !moveEnded && !player.grounded {
+				// catches a ledge in front of the player's hands while in
+				// the air: a wall top 1.55 to 2.3 m over the feet with room on it.
+				var ledgeGrabTry bool
+				if player.grabWait > 0.0 {
+					ledgeGrabTry = false
+				} else {
+					ledgeGrabTryFx := forwardX()
+					ledgeGrabTryFz := forwardZ()
+					var px f32 = player.x + ledgeGrabTryFx * 0.55
+					var pz f32 = player.z + ledgeGrabTryFz * 0.55
+					k := solidAt(px, pz, 0.1, player.y + 1.3, player.y + 2.3)
+					if k < 0 {
+						ledgeGrabTry = false
+					} else {
+						var top f32 = solids[k].y1
+						rise := top - player.y
+						if rise < 1.55 || rise > 2.3 {
+							ledgeGrabTry = false
+						} else if solidAt(px, pz, 0.2, top + 0.05, top + 1.6) >= 0 {
+							ledgeGrabTry = false
+						} else {
+							var x0 f32 = solids[k].x0
+							var x1 f32 = solids[k].x1
+							var z0 f32 = solids[k].z0
+							var z1 f32 = solids[k].z1
+							ox := f32.max(x0 - player.x, player.x - x1)
+							oz := f32.max(z0 - player.z, player.z - z1)
+							normalX := 0.0
+							normalZ := 0.0
+							inward := 0.0
+							if ox >= oz {
+								if player.x < (x0 + x1) * 0.5 {
+									normalX = -1.0
+									player.x = x0 - 0.32
+								} else {
+									normalX = 1.0
+									player.x = x1 + 0.32
+								}
+								inward = f32.min(0.6, (x1 - x0) * 0.5)
+							} else {
+								if player.z < (z0 + z1) * 0.5 {
+									normalZ = -1.0
+									player.z = z0 - 0.32
+								} else {
+									normalZ = 1.0
+									player.z = z1 + 0.32
+								}
+								inward = f32.min(0.6, (z1 - z0) * 0.5)
+							}
+							player.hangNormalX = normalX
+							player.hangNormalZ = normalZ
+							player.hangInward = inward
+							player.hangTop = top
+							player.y = top - 1.95
+							player.vx = 0.0
+							player.vy = 0.0
+							player.vz = 0.0
+							player.yaw = yawToward(0.0 - normalX, 0.0 - normalZ)
+							player.state = StateHang
+							player.stateTime = 0.0
+							player.shimmy = 0.0
+							player.shimmyTold = false
+							printf("@sfx land\n")
+							printf("@ev hang %d\n", f32.i32(top * 10.0))
+							ledgeGrabTry = true
+						}
+					}
+				}
+				moveEnded = ledgeGrabTry
+			}
+		}
+		if !moveEnded {
+			if keyPressed(KeyJump) {
+				// starts a vault over a low wall or a climb onto a higher
+				// one in front of the player, and reports whether it did.
+				var parkourStart bool
+				// finds a solid in front of the player between knee and
+				// reach height and returns it, or -1.
+				var distance f32 = 0.75
+				var px f32 = player.x + forwardX() * distance
+				var pz f32 = player.z + forwardZ() * distance
+				var obstacleAhead i32 = solidAt(px, pz, 0.2, player.y + 0.3, player.y + 2.7)
+				k := obstacleAhead
+				if k < 0 {
+					parkourStart = false
+				} else {
+					var top f32 = solids[k].y1
+					rise := top - player.y
+					parkourStartFx := forwardX()
+					parkourStartFz := forwardZ()
+					if solidAt(player.x + parkourStartFx * 0.75, player.z + parkourStartFz * 0.75, 0.2, top + 0.05, top + 1.8) >= 0 {
+						parkourStart = false
+					} else {
+						player.fromX = player.x
+						player.fromY = player.y
+						player.fromZ = player.z
+						player.stateTime = 0.0
+						if rise <= 1.35 {
+							player.state = StateVault
+							player.peakY = top + 0.3
+							// v1 only tried 2.1 m on, so a wall deeper than about 1 m left the
+							// player standing on it. Try further landing spots too.
+							player.toX = player.x + parkourStartFx * 1.0
+							player.toZ = player.z + parkourStartFz * 1.0
+							player.toY = top
+							var reach f32 = 2.1
+							for reach < 3.3 {
+								var lx f32 = player.x + parkourStartFx * reach
+								var lz f32 = player.z + parkourStartFz * reach
+								beyond := groundAt(lx, lz, BodyRadius, top + 0.1, 0.1)
+								if solidAt(lx, lz, BodyRadius, beyond + StepHeight, beyond + BodyHeight) < 0 && beyond < top - 0.05 {
+									player.toX = lx
+									player.toZ = lz
+									player.toY = beyond
+									reach = 10.0
+								}
+								reach = reach + 0.4
+							}
+							printf("@sfx jump\n")
+							printf("@ev vault\n")
+							parkourStart = true
+						} else if rise <= 2.6 {
+							player.state = StateClimb
+							player.toX = player.x + parkourStartFx * 0.95
+							player.toZ = player.z + parkourStartFz * 0.95
+							player.toY = top
+							printf("@sfx jump\n")
+							printf("@ev climb\n")
+							parkourStart = true
+						} else {
+							parkourStart = false
+						}
+					}
+				}
+				if !parkourStart {
+					if player.grounded {
+						player.vy = 7.2
+						player.grounded = false
+						printf("@sfx jump\n")
+					}
+				} else {
+					moveEnded = true
+				}
+			}
+			if !moveEnded {
+				horizontal := lengthXZ(player.vx, player.vz)
+				if player.grounded && keyPressed(KeySlide) && horizontal > 5.0 {
+					player.state = StateSlide
+					player.stateTime = 0.0
+					player.slideHits = 0
+					player.vx = fx * 10.0
+					player.vz = fz * 10.0
+					printf("@sfx land\n")
+					printf("@ev slide\n")
+					moveEnded = true
+				}
+				if !moveEnded {
+					if !player.grounded && keyDown(KeyForward) && horizontal > 3.5 && player.wallRunWait <= 0.0 && player.vy < 3.0 {
+						var wallBeside f32
+						wallBesideRx := 0.0 - f32.cos(player.yaw)
+						wallBesideRz := f32.sin(player.yaw)
+						k := solidAt(player.x + wallBesideRx * 0.7, player.z + wallBesideRz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
+						if k >= 0 {
+							wallBeside = 1.0
+						} else {
+							k = solidAt(player.x - wallBesideRx * 0.7, player.z - wallBesideRz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
+							if k >= 0 {
+								wallBeside = -1.0
+							} else {
+								wallBeside = 0.0
+							}
+						}
+						side2 := wallBeside
+						if side2 != 0.0 {
+							player.state = StateWallRun
+							player.stateTime = 0.0
+							player.wallSide = side2
+							player.vy = f32.max(player.vy, 2.2)
+							printf("@ev wallrun\n")
+							moveEnded = true
+						}
+					}
+					if !moveEnded {
+						bodyStep(dt, Gravity)
+						// tells when the player steps onto a walkway, a ledge or a
+						// fire escape.
+						if player.grounded {
+							var kind i32 = -1
+							// is the solid whose top the body at x y z stands on, or -1.
+							var solidUnder i32
+							cell := gridCellX(player.x) * GridCellsZ + gridCellZ(player.z)
+							last := gridStart[cell + 1]
+							var solidUnderK i32
+							solidUnder = -1
+							for solidUnderK = gridStart[cell]; solidUnder == -1 && solidUnderK < last; solidUnderK++ {
+								i := gridItems[solidUnderK]
+								if player.x + 0.1 > solids[i].x0 && player.x - 0.1 < solids[i].x1 && player.z + 0.1 > solids[i].z0 && player.z - 0.1 < solids[i].z1 {
+									if f32.abs(solids[i].y1 - player.y) < 0.05 {
+										solidUnder = i
+									}
+								}
+							}
+							k := solidUnder
+							if k >= 0 {
+								kind = solids[k].kind
+							}
+							if !(kind == player.surface) {
+								player.surface = kind
+								if kind == KindCatwalk {
+									printf("@ev walkway\n")
+								} else if kind == KindLedge {
+									printf("@ev ledgewalk\n")
+								} else if kind == KindGrate {
+									printf("@ev fireescape\n")
+								}
+							}
+						}
+						if player.surface == KindLedge {
+							player.roll = player.roll + f32.sin(player.bob * 0.5) * 0.004
+						}
+					}
+				}
+			}
+		}
 	}
 	player.eye = mixF(player.eye, eyeTarget, clampF(dt * 10.0, 0.0, 1.0))
 	player.roll = mixF(player.roll, rollTarget, clampF(dt * 8.0, 0.0, 1.0))
-}
-
-// task 00085 R01 Fon, 00097 R02, 00133 R05, 00207 R14
-func parkourMove(dt f32) {
-	global player
-	duration := 0.45
-	if player.state == StateClimb {
-		duration = 0.75
-	}
-	s := clampF(player.stateTime / duration, 0.0, 1.0)
-	if player.state == StateVault {
-		player.x = mixF(player.fromX, player.toX, s)
-		player.z = mixF(player.fromZ, player.toZ, s)
-		if s < 0.5 {
-			player.y = mixF(player.fromY, player.peakY, easeF(s, 0.0, 0.5))
-		} else {
-			player.y = mixF(player.peakY, player.toY, easeF(s, 0.5, 1.0))
-		}
-		player.roll = f32.sin(s * Pi) * 0.12
-	} else {
-		player.y = mixF(player.fromY, player.toY + 0.05, easeF(s, 0.0, 0.6))
-		h := easeF(s, 0.55, 1.0)
-		player.x = mixF(player.fromX, player.toX, h)
-		player.z = mixF(player.fromZ, player.toZ, h)
-		player.dip = f32.sin(s * Pi) * 0.25
-	}
-	if s >= 1.0 {
-		player.state = StateWalk
-		player.vy = 0.0
-		player.vx = forwardX() * 3.0
-		player.vz = forwardZ() * 3.0
-		player.grounded = false
-	}
-}
-
-// task 00085 R01 Fon, 00097 R02, 00133 R05, 00169 R09, 00207 R14
-func walkMove(dt f32) {
-	global player
-	fx := forwardX()
-	fz := forwardZ()
-	rx := 0.0 - fz
-	rz := fx
-	ahead := keyAxis(KeyForward, KeyBack)
-	side := keyAxis(KeyRight, KeyLeft)
-	wx := fx * ahead + rx * side
-	wz := fz * ahead + rz * side
-	wl := lengthXZ(wx, wz)
-	if wl > 0.001 {
-		wx = wx / wl
-		wz = wz / wl
-	}
-	speed := 4.4
-	if keyDown(KeyRun) {
-		speed = 7.4
-	}
-	control := 3.0
-	if player.grounded {
-		control = 12.0
-	}
-	t := clampF(control * dt, 0.0, 1.0)
-	player.vx = mixF(player.vx, wx * speed, t)
-	player.vz = mixF(player.vz, wz * speed, t)
-	if wl > 0.001 && player.grounded {
-		player.bob = player.bob + dt * speed * 1.6
-	}
-	// nested, not joined with &&, so the grabs only run while W is held
-	if keyDown(KeyForward) {
-		if ladderGrabTry() {
-			return
-		}
-		if !player.grounded {
-			if ledgeGrabTry() {
-				return
-			}
-		}
-	}
-	if keyPressed(KeyJump) {
-		if !parkourStart() {
-			if player.grounded {
-				player.vy = 7.2
-				player.grounded = false
-				printf("@sfx jump\n")
-			}
-		} else {
-			return
-		}
-	}
-	horizontal := lengthXZ(player.vx, player.vz)
-	if player.grounded && keyPressed(KeySlide) && horizontal > 5.0 {
-		player.state = StateSlide
-		player.stateTime = 0.0
-		player.slideHits = 0
-		player.vx = fx * 10.0
-		player.vz = fz * 10.0
-		printf("@sfx land\n")
-		printf("@ev slide\n")
-		return
-	}
-	if !player.grounded && keyDown(KeyForward) && horizontal > 3.5 && player.wallRunWait <= 0.0 && player.vy < 3.0 {
-		side2 := wallBeside()
-		if side2 != 0.0 {
-			player.state = StateWallRun
-			player.stateTime = 0.0
-			player.wallSide = side2
-			player.vy = f32.max(player.vy, 2.2)
-			printf("@ev wallrun\n")
-			return
-		}
-	}
-	bodyStep(dt, Gravity)
-	surfaceCheck()
-	if player.surface == KindLedge {
-		player.roll = player.roll + f32.sin(player.bob * 0.5) * 0.004
-	}
 }
 
 // bodyStep moves the player by its velocity against the city, with
@@ -630,66 +923,6 @@ func bodyStep(dt f32, gravity f32) {
 		player.grounded = ny <= ground + 0.02
 	}
 	player.y = ny
-}
-
-// task 00085 R01 Fon, 00097 R02, 00133 R05, 00169 R09, 00207 R14
-func slideMove(dt f32) {
-	global player, zombies, zombieCount
-	decay := clampF(1.0 - dt * 1.6, 0.0, 1.0)
-	player.vx = player.vx * decay
-	player.vz = player.vz * decay
-	// the slide kicks every zombie it runs into; v4: a wall between them
-	// stops the kick, as it stops a swing
-	var i i32
-	for i = 0; i < zombieCount; i++ {
-		if zombieHittable(i) && zombies[i].state != ZombieDown {
-			var dx f32 = zombies[i].x - player.x
-			var dz f32 = zombies[i].z - player.z
-			var d f32 = lengthXZ(dx, dz)
-			if d < 1.1 && f32.abs(zombies[i].y - player.y) < 1.2 {
-				var reachClear bool = d < 0.05
-				if !reachClear {
-					var wallY f32 = f32.max(player.y, zombies[i].y) + 1.2
-					reachClear = rayHitDistance(player.x, wallY, player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
-				}
-				if reachClear {
-					zombieDamage(i, 25.0, player.vx * 0.6, player.vz * 0.6, true)
-					printf("@ev slidekick %d\n", i)
-					player.slideHits++
-				}
-			}
-		}
-	}
-	bodyStep(dt, Gravity)
-	if player.stateTime > 0.85 || !player.grounded {
-		player.state = StateWalk
-	}
-}
-
-// task 00085 R01 Fon, 00097 R02, 00133 R05, 00169 R09, 00207 R14
-func wallRunMove(dt f32) {
-	global player
-	fx := forwardX()
-	fz := forwardZ()
-	player.vx = fx * 7.6
-	player.vz = fz * 7.6
-	if keyPressed(KeyJump) {
-		rx := 0.0 - fz
-		rz := fx
-		player.vx = player.vx - rx * player.wallSide * 5.0
-		player.vz = player.vz - rz * player.wallSide * 5.0
-		player.vy = 7.0
-		player.state = StateWalk
-		player.wallRunWait = 0.35
-		printf("@sfx jump\n")
-		bodyStep(dt, Gravity)
-		return
-	}
-	bodyStep(dt, 5.0)
-	if player.grounded || player.stateTime > 1.4 || !keyDown(KeyForward) || wallBeside() == 0.0 {
-		player.state = StateWalk
-		player.wallRunWait = 0.5
-	}
 }
 
 // Prompts, printed when they change. A pickup prompt is PromptPickup plus
@@ -807,8 +1040,22 @@ func promptShow(p i32) {
 		printf("@prompt E  give her the tier 3 chainsaw pan\n")
 	} else if p >= PromptPickup && p < PromptPickup + ItemCount {
 		printf("@prompt E  take it\n")
-	} else if coastPromptText(p) {
-		return
+	} else if p == PromptBoat {
+		printf("@prompt E  take the speed boat\n")
+	} else if p == PromptBoatDrive {
+		printf("@prompt W S  throttle   A D  steer   E at a dock  tie up\n")
+	} else if p == PromptBoatDock {
+		printf("@prompt E  tie up and get out\n")
+	} else if p == PromptRigLiftUp {
+		printf("@prompt E  ride the cargo lift up to the deck\n")
+	} else if p == PromptRigLiftDown {
+		printf("@prompt E  ride the cargo lift down to the dock\n")
+	} else if p == PromptDrillLog {
+		printf("@prompt E  read the drill log\n")
+	} else if p == PromptShaftLift {
+		printf("@prompt E  ride the lift down the drill shaft\n")
+	} else if p == PromptBaseLiftUp {
+		printf("@prompt E  ride the lift back up to the rig\n")
 	} else {
 		printf("@prompt \n")
 	}
@@ -838,33 +1085,10 @@ func nearPoint(x f32, y f32, z f32, reach f32) bool {
 	return lengthXZ(player.x - x, player.z - z) < reach && f32.abs(player.y - y) < 1.5
 }
 
-// companionForPan is a found survivor beside the player whose pan is worse
-// than the best the player carries, or -1.
-// task 00085 R01 Fof, 00097 R02, 00133 R05, 00207 R14
-func companionForPan() i32 {
-	global survivors, survivorCount
-	var best i32 = panBest()
-	if best == 0 {
-		return -1
-	}
-	var k i32
-	for k = 0; k < survivorCount; k++ {
-		if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].panTier < best {
-			var x f32 = survivors[k].x
-			var y f32 = survivors[k].y
-			var z f32 = survivors[k].z
-			if nearPoint(x, y, z, 2.2) {
-				return k
-			}
-		}
-	}
-	return -1
-}
-
 // interact handles E and the prompt of what E would do now.
-// task 00085 R01 Fon, 00097 R02, 00133 R05, 00214 R15
+// task 00085 R01 Fon, 00097 R02, 00133 R05, 00214 R15, 00268 R16
 func interact() {
-	global player, axeTaken, ammoTaken, glider, inventory, pickups
+	global player, axeTaken, ammoTaken, glider, inventory, pickups, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, recipeChoice, ladderX, ladderZ, ladderTop, ladderFaceX, ladderFaceZ, survivorCount, boat, story, pickupCount, benchX, benchY, benchZ, ladderCount, zombies, zombieCount
 	if player.state == StateDead || player.state == StateFinisher {
 		promptShow(PromptNone)
 		return
@@ -878,7 +1102,111 @@ func interact() {
 		return
 	}
 	if player.state == StateBoat {
-		if coastInteract(pressed) {
+		var coastInteract bool
+		if player.state == StateBoat {
+			if boatNearDock() > 0 {
+				promptShow(PromptBoatDock)
+				if pressed {
+					// ties up at the dock the boat is beside and puts the player
+					// on it.
+					var dock i32 = boatNearDock()
+					if dock != 0 && f32.abs(boat.speed) <= 3.0 {
+						boat.mounted = false
+						boat.speed = 0.0
+						printf("@engine 0\n")
+						boat.engineSent = 0.0
+						player.state = StateWalk
+						if dock == 1 {
+							boat.x = BoatPierX
+							boat.z = BoatPierZ
+							boat.yaw = 0.0
+							playerPlace(PierDockX, PierTop, PierDockZ, 0.0 - Pi * 0.5, 0.0)
+						} else {
+							boat.x = BoatRigX
+							boat.z = BoatRigZ
+							boat.yaw = Pi * 0.5
+							playerPlace(RigDockX, DockTop, RigDockZ, 0.0, 0.0)
+						}
+						player.vx = 0.0
+						player.vz = 0.0
+						player.vy = 0.0
+						printf("@ev boat leave %d\n", dock)
+					}
+				}
+			} else {
+				promptShow(PromptBoatDrive)
+			}
+			coastInteract = true
+		} else if !player.under && !boat.mounted && player.y > -0.5 && player.y < 1.0 && lengthXZ(player.x - boat.x, player.z - boat.z) < 4.2 {
+			promptShow(PromptBoat)
+			if pressed {
+				boat.mounted = true
+				boat.lookYaw = 0.0
+				boat.speed = 0.0
+				boat.dock = boatNearDock()
+				player.state = StateBoat
+				player.stateTime = 0.0
+				player.radioOut = false
+				player.swing = -1.0
+				player.pitch = -0.05
+				player.vx = 0.0
+				player.vz = 0.0
+				player.vy = 0.0
+				boatSeat()
+				printf("@sfx land\n")
+				printf("@ev boat mount\n")
+			}
+			coastInteract = true
+		} else if !player.under && nearPoint(RigLiftX, DockTop, 186.6, 2.6) {
+			promptShow(PromptRigLiftUp)
+			if pressed {
+				playerPlace(RigLiftX, RigDeck, RigLiftZ + 1.4, 0.0, 0.0)
+				printf("@sfx rumble\n")
+				printf("@ev rig lift up\n")
+			}
+			coastInteract = true
+		} else {
+			// the reach covers the cage at the rail and where the lift up leaves the
+			// player; the lift down leaves the player at the boat (task 00229)
+			if !player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 2.0) {
+				promptShow(PromptRigLiftDown)
+				if pressed {
+					playerPlace(RigLiftX, DockTop, 184.4, Pi, 0.0)
+					printf("@sfx rumble\n")
+					printf("@ev rig lift down\n")
+				}
+				coastInteract = true
+			} else if !player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
+				promptShow(PromptDrillLog)
+				if pressed && !story.logRead {
+					story.logRead = true
+					printf("@sfx pickup\n")
+					storySay(3)
+					printf("@ev clue drill log\n")
+				}
+				coastInteract = true
+			} else if !player.under && nearPoint(ShaftLiftX, RigDeck, ShaftLiftZ, 2.0) {
+				promptShow(PromptShaftLift)
+				if pressed {
+					secretBaseEnter()
+				}
+				coastInteract = true
+			} else if player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
+				promptShow(PromptBaseLiftUp)
+				if pressed {
+					undergroundSet(false)
+					story.inBase = false
+					playerPlace(ShaftLiftX, RigDeck, ShaftLiftZ - 2.8, Pi, 0.0)
+					companionsBring(false)
+					printf("@sfx rumble\n")
+					printf("@ev base leave\n")
+				}
+				coastInteract = true
+			} else {
+				coastInteract = false
+			}
+		}
+		if coastInteract {
 			return
 		}
 		return
@@ -890,7 +1218,23 @@ func interact() {
 		}
 		return
 	}
-	weak := zombieWeakInReach()
+	// is a weak zombie close in front of the player, or -1.
+	var zombieWeakInReach i32
+	fx := forwardX()
+	fz := forwardZ()
+	var zombieWeakInReachI i32
+	zombieWeakInReach = -1
+	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < zombieCount; zombieWeakInReachI++ {
+		if zombieHittable(zombieWeakInReachI) && zombies[zombieWeakInReachI].hp <= ZombieWeakHealth {
+			var dx f32 = zombies[zombieWeakInReachI].x - player.x
+			var dz f32 = zombies[zombieWeakInReachI].z - player.z
+			d := lengthXZ(dx, dz)
+			if d < 2.0 && f32.abs(zombies[zombieWeakInReachI].y - player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
+				zombieWeakInReach = zombieWeakInReachI
+			}
+		}
+	}
+	weak := zombieWeakInReach
 	if weak >= 0 {
 		promptShow(PromptFinisher)
 		if pressed {
@@ -898,20 +1242,127 @@ func interact() {
 		}
 		return
 	}
-	var companion i32 = companionForPan()
+	// is a found survivor beside the player whose pan is worse
+	// than the best the player carries, or -1.
+	var companionForPan i32
+	// is the best pan the player carries, 0 for none.
+	var best i32
+	if inventory[ItemPan3] > 0 {
+		best = 3
+	} else if inventory[ItemPan2] > 0 {
+		best = 2
+	} else if inventory[ItemPan1] > 0 {
+		best = 1
+	} else {
+		best = 0
+	}
+	if best == 0 {
+		companionForPan = -1
+	} else {
+		var k i32
+		companionForPan = -1
+		for k = 0; companionForPan == -1 && k < survivorCount; k++ {
+			if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].panTier < best {
+				var x f32 = survivors[k].x
+				var y f32 = survivors[k].y
+				var z f32 = survivors[k].z
+				if nearPoint(x, y, z, 2.2) {
+					companionForPan = k
+				}
+			}
+		}
+	}
+	var companion i32 = companionForPan
 	if companion >= 0 {
-		var tier i32 = panBest()
+		var tier i32
+		if inventory[ItemPan3] > 0 {
+			tier = 3
+		} else if inventory[ItemPan2] > 0 {
+			tier = 2
+		} else if inventory[ItemPan1] > 0 {
+			tier = 1
+		} else {
+			tier = 0
+		}
 		promptShow(PromptGive + tier)
 		if pressed {
-			panGive(companion, tier)
+			var i i32 = companion
+			inventory[ItemPan1 + tier - 1] = inventory[ItemPan1 + tier - 1] - 1
+			var old i32 = survivors[i].panTier
+			survivors[i].panTier = tier
+			if old >= 1 {
+				inventory[ItemPan1 + old - 1] = inventory[ItemPan1 + old - 1] + 1
+			}
+			printf("@sfx pickup\n")
+			printf("@ev give %d %d\n", i, tier)
+			if tier == 3 {
+				printf("@say She takes the chainsaw pan and pulls the cord.\n")
+				printf("@sfx chainsaw\n")
+			} else if tier == 2 {
+				printf("@say She takes the bladed pan.\n")
+			} else {
+				printf("@say She takes the pan.\n")
+			}
 		}
 		return
 	}
-	var item i32 = pickupNear()
+	// is the pickup in reach of the player, or -1.
+	var pickupNear i32
+	var pickupNearK i32
+	pickupNear = -1
+	for pickupNearK = 0; pickupNear == -1 && pickupNearK < pickupCount; pickupNearK++ {
+		if !pickups[pickupNearK].taken {
+			var x f32 = pickups[pickupNearK].x
+			var y f32 = pickups[pickupNearK].y
+			var z f32 = pickups[pickupNearK].z
+			if nearPoint(x, y, z, 1.7) {
+				pickupNear = pickupNearK
+			}
+		}
+	}
+	var item i32 = pickupNear
 	if item >= 0 {
 		promptShow(PromptPickup + pickups[item].item)
 		if pressed {
-			pickupTake(item)
+			var k i32 = item
+			pickups[k].taken = true
+			var pickedItem i32 = pickups[k].item
+			inventory[pickedItem] = inventory[pickedItem] + 1
+			printf("@sfx pickup\n")
+			printf("@ev pickup %d\n", pickedItem)
+			if pickedItem == ItemCloth {
+				printf("@say Clean cloth.\n")
+			} else if pickedItem == ItemBottle {
+				printf("@say A bottle of rubbing alcohol.\n")
+			} else if pickedItem == ItemBlades {
+				printf("@say A box of mower blades.\n")
+			} else if pickedItem == ItemChain {
+				printf("@say A saw chain.\n")
+			} else if pickedItem == ItemMotor {
+				printf("@say A small two stroke motor.\n")
+			} else if pickedItem == ItemPan1 {
+				printf("@say A frying pan. A companion could use it.\n")
+			} else if pickedItem == ItemPan2 {
+				printf("@say A frying pan with blades and spikes on it.\n")
+			} else if pickedItem == ItemPan3 {
+				printf("@say A frying pan with a chainsaw on it.\n")
+			} else if pickedItem == ItemBandage {
+				printf("@say A bandage.\n")
+			} else if pickedItem == ItemSteel {
+				printf("@say A sheet of steel from the motor pool.\n")
+			} else if pickedItem == ItemBolts {
+				printf("@say A box of bolts.\n")
+			} else if pickedItem == ItemPlates {
+				printf("@say Window plates for the bus.\n")
+			} else if pickedItem == ItemFood {
+				var name str = foodNames[foodNext % 4]
+				foodNext++
+				printf("@say A can of %s. V to eat it.\n", name)
+			} else if pickedItem == ItemFlashlight {
+				printf("@say A flashlight. L switches it on and off.\n")
+			} else {
+				printf("@say A can of fuel for the glider.\n")
+			}
 		}
 		return
 	}
@@ -939,22 +1390,433 @@ func interact() {
 		}
 		return
 	}
-	if coastInteract(pressed) {
-		return
-	}
-	if interactV4(pressed) {
-		return
-	}
-	var ladderDown i32 = ladderDownNear()
-	if ladderDown >= 0 && player.grounded && player.state == StateWalk {
-		promptShow(PromptLadderDown)
+	var coastInteract bool
+	if player.state == StateBoat {
+		if boatNearDock() > 0 {
+			promptShow(PromptBoatDock)
+			if pressed {
+				// ties up at the dock the boat is beside and puts the player
+				// on it.
+				var dock i32 = boatNearDock()
+				if dock != 0 && f32.abs(boat.speed) <= 3.0 {
+					boat.mounted = false
+					boat.speed = 0.0
+					printf("@engine 0\n")
+					boat.engineSent = 0.0
+					player.state = StateWalk
+					if dock == 1 {
+						boat.x = BoatPierX
+						boat.z = BoatPierZ
+						boat.yaw = 0.0
+						playerPlace(PierDockX, PierTop, PierDockZ, 0.0 - Pi * 0.5, 0.0)
+					} else {
+						boat.x = BoatRigX
+						boat.z = BoatRigZ
+						boat.yaw = Pi * 0.5
+						playerPlace(RigDockX, DockTop, RigDockZ, 0.0, 0.0)
+					}
+					player.vx = 0.0
+					player.vz = 0.0
+					player.vy = 0.0
+					printf("@ev boat leave %d\n", dock)
+				}
+			}
+		} else {
+			promptShow(PromptBoatDrive)
+		}
+		coastInteract = true
+	} else if !player.under && !boat.mounted && player.y > -0.5 && player.y < 1.0 && lengthXZ(player.x - boat.x, player.z - boat.z) < 4.2 {
+		promptShow(PromptBoat)
 		if pressed {
-			ladderDownStart(ladderDown)
+			boat.mounted = true
+			boat.lookYaw = 0.0
+			boat.speed = 0.0
+			boat.dock = boatNearDock()
+			player.state = StateBoat
+			player.stateTime = 0.0
+			player.radioOut = false
+			player.swing = -1.0
+			player.pitch = -0.05
+			player.vx = 0.0
+			player.vz = 0.0
+			player.vy = 0.0
+			boatSeat()
+			printf("@sfx land\n")
+			printf("@ev boat mount\n")
+		}
+		coastInteract = true
+	} else if !player.under && nearPoint(RigLiftX, DockTop, 186.6, 2.6) {
+		promptShow(PromptRigLiftUp)
+		if pressed {
+			playerPlace(RigLiftX, RigDeck, RigLiftZ + 1.4, 0.0, 0.0)
+			printf("@sfx rumble\n")
+			printf("@ev rig lift up\n")
+		}
+		coastInteract = true
+	} else {
+		// the reach covers the cage at the rail and where the lift up leaves the
+		// player; the lift down leaves the player at the boat (task 00229)
+		if !player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 2.0) {
+			promptShow(PromptRigLiftDown)
+			if pressed {
+				playerPlace(RigLiftX, DockTop, 184.4, Pi, 0.0)
+				printf("@sfx rumble\n")
+				printf("@ev rig lift down\n")
+			}
+			coastInteract = true
+		} else if !player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
+			promptShow(PromptDrillLog)
+			if pressed && !story.logRead {
+				story.logRead = true
+				printf("@sfx pickup\n")
+				storySay(3)
+				printf("@ev clue drill log\n")
+			}
+			coastInteract = true
+		} else if !player.under && nearPoint(ShaftLiftX, RigDeck, ShaftLiftZ, 2.0) {
+			promptShow(PromptShaftLift)
+			if pressed {
+				secretBaseEnter()
+			}
+			coastInteract = true
+		} else if player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
+			promptShow(PromptBaseLiftUp)
+			if pressed {
+				undergroundSet(false)
+				story.inBase = false
+				playerPlace(ShaftLiftX, RigDeck, ShaftLiftZ - 2.8, Pi, 0.0)
+				companionsBring(false)
+				printf("@sfx rumble\n")
+				printf("@ev base leave\n")
+			}
+			coastInteract = true
+		} else {
+			coastInteract = false
+		}
+	}
+	if coastInteract {
+		return
+	}
+	// v4: the clues, the kiosk, the farm shaft, the station stairs and the bus
+	var busDoorNear bool
+	if bus.mounted || bus.wrecked {
+		busDoorNear = false
+	} else {
+		var dx f32 = busPointX(2.6, -2.0)
+		var dz f32 = busPointZ(2.6, -2.0)
+		busDoorNear = nearPoint(dx, 0.0, dz, 1.7)
+	}
+	if !player.under && busDoorNear {
+		if inventory[ItemPlates] > 0 && !bus.plates {
+			promptShow(PromptBusFit)
+			if pressed {
+				inventory[ItemPlates] = inventory[ItemPlates] - 1
+				bus.plates = true
+				printf("@sfx craft\n")
+				printf("@ev bus upgrade 1\n")
+				printf("@say Steel over every window and a grille on the windshield. Let them knock.\n")
+			}
+			return
+		}
+		promptShow(PromptBus)
+		if pressed {
+			bus.mounted = true
+			bus.lookYaw = 0.0
+			bus.speed = 0.0
+			bus.windowWait = 1.0
+			player.state = StateBus
+			player.stateTime = 0.0
+			player.radioOut = false
+			player.swing = -1.0
+			player.pitch = -0.08
+			player.vx = 0.0
+			player.vz = 0.0
+			player.vy = 0.0
+			// puts the player in the driver's seat.
+			player.x = busPointX(2.4, 0.6)
+			player.z = busPointZ(2.4, 0.6)
+			player.y = 0.35
+			player.yaw = angleWrap(bus.yaw + bus.lookYaw)
+			player.grounded = true
+			// puts the following survivors near the bus in its rows.
+			var row i32 = 0
+			var k i32
+			for k = 0; k < survivorCount; k++ {
+				if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].order == OrderFollow {
+					if lengthXZ(survivors[k].x - bus.x, survivors[k].z - bus.z) < 16.0 {
+						survivors[k].riding = true
+						survivors[k].climb = false
+						survivors[k].row = row
+						row++
+						printf("@ev companion seat %d\n", k)
+					}
+				}
+			}
+			companionsRide()
+			printf("@sfx land\n")
+			printf("@ev bus mount %d\n", boolNumber(bus.plates))
+			printf("@say The keys are in it. The engine catches on the second try.\n")
 		}
 		return
 	}
-	if benchNear() >= 0 {
-		benchUse(pressed)
+	// the clue in reach that is not found yet, or -1
+	var k i32 = -1
+	var c i32
+	for c = 0; c < ClueCount; c++ {
+		if k < 0 && !clueFound[c] && nearPoint(clueX[c], clueY[c], clueZ[c], 2.2) {
+			k = c
+		}
+	}
+	if k >= 0 {
+		promptShow(PromptClue)
+		if pressed {
+			clueFound[k] = true
+			cluesFound++
+			printf("@sfx pickup\n")
+			printf("@ev clue %d %d\n", k + 1, cluesFound)
+			if k == ClueManhole {
+				printf("@say The cover was pushed up from below, not pried from above. Claw marks, and grey grit like from a drill. Out past the motel the ground is said to shake.\n")
+			} else if k == ClueLawn {
+				printf("@say The lawn has dropped a foot into a round hole. The ground hums under it. The Army base south of here would have felt this.\n")
+			} else if k == ClueSeismograph {
+				printf("@say The seismograph trace jumps every few minutes. Pencilled on the paper: epicenter under the Larkspur St metro line, see the kiosk at the park.\n")
+			} else if k == ClueBoreHole {
+				printf("@say A round hole bored clean through the tiles, smooth as glass. Tracks in the grit lead to the sewer door.\n")
+			} else {
+				printf("@say A machine that makes them. The plate on it is stamped with a red star and letters you cannot read.\n")
+			}
+		}
+		return
+	}
+	if !player.under && nearPoint(KioskX, 0.0, KioskZ, 2.4) {
+		if inventory[ItemFlashlight] <= 0 {
+			promptShow(PromptKioskDark)
+			if pressed {
+				printf("@say It is pitch black down there. Not without a light.\n")
+				printf("@ev kiosk dark\n")
+			}
+			return
+		}
+		promptShow(PromptKiosk)
+		if pressed {
+			player.x = StationStairsX + 2.0
+			player.y = UnderFloor
+			player.z = StationStairsZ - 1.0
+			player.yaw = Pi * 0.5
+			player.pitch = 0.0
+			player.vx = 0.0
+			player.vy = 0.0
+			player.vz = 0.0
+			player.radioOut = false
+			undergroundSet(true)
+			companionsBring(true)
+			if !player.flashlight {
+				player.flashlight = true
+				printf("@ev flashlight 1\n")
+			}
+			printf("@sfx land\n")
+			printf("@ev underground 1\n")
+			printf("@say Down the stairs into Larkspur St station. The power is out.\n")
+		}
+		return
+	}
+	// v5: the blast door of the farm and the shaft up from it
+	if player.under && !farm.doorOpen && nearPoint(FarmDoorX + 1.2, UnderFloor, FarmDoorZ + 1.8, 2.2) {
+		promptShow(PromptFarmDoor)
+		if pressed {
+			printf("@ev farm door locked\n")
+			printf("@say A blast door with a red star. A cable runs from its lock back toward the pumping in the chamber.\n")
+		}
+		return
+	}
+	// the farm shaft: from below always, from the lawn once the hatch is open
+	var shaftNear bool = farm.hatchOpen && nearPoint(FarmShaftX, 0.0, FarmShaftZ, 2.0)
+	if player.under {
+		shaftNear = nearPoint(FarmShaftX, UnderFloor, FarmShaftZ, 2.0)
+	}
+	if shaftNear {
+		if player.under {
+			promptShow(PromptShaftUp)
+		} else {
+			promptShow(PromptShaftDown)
+		}
+		if pressed {
+			player.vx = 0.0
+			player.vy = 0.0
+			player.vz = 0.0
+			if player.under {
+				farm.hatchOpen = true
+				player.x = FarmShaftX - 1.6
+				player.y = 0.0
+				player.z = FarmShaftZ
+				player.yaw = 0.0 - Pi * 0.5
+				player.pitch = 0.0
+				undergroundSet(false)
+				companionsBring(false)
+				printf("@sfx clang\n")
+				printf("@ev underground 0\n")
+				printf("@ev farm shaft up\n")
+				if farm.destroyed {
+					printf("@say Up the shaft and out through a hatch in the lawn. The sky is full of them.\n")
+				} else {
+					printf("@say Up the shaft and out through a hatch in the lawn.\n")
+				}
+			} else {
+				player.x = FarmShaftX - 1.4
+				player.y = UnderFloor
+				player.z = FarmShaftZ + 0.6
+				player.yaw = 0.0 - Pi * 0.5
+				player.pitch = 0.0
+				undergroundSet(true)
+				companionsBring(true)
+				if !player.flashlight {
+					player.flashlight = true
+					printf("@ev flashlight 1\n")
+				}
+				printf("@ev underground 1\n")
+				printf("@ev farm shaft down\n")
+			}
+		}
+		return
+	}
+	if player.under && nearPoint(StationStairsX, UnderFloor, StationStairsZ, 2.4) {
+		promptShow(PromptStationUp)
+		if pressed {
+			player.x = KioskX
+			player.y = 0.0
+			player.z = KioskZ + 0.6
+			player.yaw = 0.0
+			player.pitch = 0.0
+			player.vx = 0.0
+			player.vy = 0.0
+			player.vz = 0.0
+			undergroundSet(false)
+			companionsBring(false)
+			printf("@ev underground 0\n")
+			printf("@say Back up into the night air.\n")
+		}
+		return
+	}
+	// is the ladder whose top the player stands at, or -1.
+	var ladderDownNear i32
+	var ladderDownNearL i32
+	ladderDownNear = -1
+	for ladderDownNearL = 0; ladderDownNear == -1 && ladderDownNearL < ladderCount; ladderDownNearL++ {
+		if lengthXZ(player.x - ladderX[ladderDownNearL], player.z - ladderZ[ladderDownNearL]) < 1.8 && f32.abs(player.y - ladderTop[ladderDownNearL]) < 0.35 {
+			ladderDownNear = ladderDownNearL
+		}
+	}
+	var ladderDown i32 = ladderDownNear
+	if ladderDown >= 0 && player.grounded && player.state == StateWalk {
+		promptShow(PromptLadderDown)
+		if pressed {
+			var l i32 = ladderDown
+			player.state = StateLadder
+			player.stateTime = 0.0
+			player.ladder = l
+			player.x = ladderX[l]
+			player.z = ladderZ[l]
+			player.y = ladderTop[l] - 0.7
+			player.yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+			player.vx = 0.0
+			player.vy = 0.0
+			player.vz = 0.0
+			printf("@ev ladder down %d\n", l)
+		}
+		return
+	}
+	// is the workbench in reach of the player, or -1.
+	var benchNear i32
+	var b i32
+	benchNear = -1
+	for b = 0; benchNear == -1 && b < BenchCount; b++ {
+		if nearPoint(benchX[b], benchY[b], benchZ[b], 1.9) {
+			benchNear = b
+		}
+	}
+	if benchNear >= 0 {
+		// handles E and T at a workbench and shows the prompt.
+		if keyPressed(KeyTune) {
+			// is the first recipe from start on that is ready, or -1.
+			var start i32 = recipeChoice + 1
+			var recipeNext i32
+			var recipeNextK i32
+			recipeNext = -1
+			for recipeNextK = 0; recipeNext == -1 && recipeNextK < RecipeCount; recipeNextK++ {
+				var r i32 = (start + recipeNextK) % RecipeCount
+				var recipeReady bool
+				if r == RecipeBandage {
+					recipeReady = inventory[ItemCloth] > 0 && inventory[ItemBottle] > 0
+				} else if r == RecipePanBladed {
+					recipeReady = inventory[ItemPan1] > 0 && inventory[ItemBlades] > 0
+				} else if r == RecipePlates {
+					recipeReady = inventory[ItemSteel] > 1 && inventory[ItemBolts] > 0
+				} else {
+					recipeReady = inventory[ItemPan2] > 0 && inventory[ItemChain] > 0 && inventory[ItemMotor] > 0
+				}
+				if recipeReady {
+					recipeNext = r
+				}
+			}
+			var other i32 = recipeNext
+			if other >= 0 {
+				recipeChoice = other
+				printf("@sfx click\n")
+			}
+		}
+		var recipeNext i32
+		var recipeNextK i32
+		recipeNext = -1
+		for recipeNextK = 0; recipeNext == -1 && recipeNextK < RecipeCount; recipeNextK++ {
+			var r i32 = (recipeChoice + recipeNextK) % RecipeCount
+			var recipeReady bool
+			if r == RecipeBandage {
+				recipeReady = inventory[ItemCloth] > 0 && inventory[ItemBottle] > 0
+			} else if r == RecipePanBladed {
+				recipeReady = inventory[ItemPan1] > 0 && inventory[ItemBlades] > 0
+			} else if r == RecipePlates {
+				recipeReady = inventory[ItemSteel] > 1 && inventory[ItemBolts] > 0
+			} else {
+				recipeReady = inventory[ItemPan2] > 0 && inventory[ItemChain] > 0 && inventory[ItemMotor] > 0
+			}
+			if recipeReady {
+				recipeNext = r
+			}
+		}
+		var r i32 = recipeNext
+		if r < 0 {
+			promptShow(PromptBenchEmpty)
+		} else {
+			recipeChoice = r
+			promptShow(PromptCraft + r)
+			if pressed {
+				if r == RecipeBandage {
+					inventory[ItemCloth] = inventory[ItemCloth] - 1
+					inventory[ItemBottle] = inventory[ItemBottle] - 1
+					inventory[ItemBandage] = inventory[ItemBandage] + 1
+					printf("@say Cloth and alcohol: a bandage. B to use it.\n")
+				} else if r == RecipePanBladed {
+					inventory[ItemPan1] = inventory[ItemPan1] - 1
+					inventory[ItemBlades] = inventory[ItemBlades] - 1
+					inventory[ItemPan2] = inventory[ItemPan2] + 1
+					printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
+				} else if r == RecipePlates {
+					inventory[ItemSteel] = inventory[ItemSteel] - 2
+					inventory[ItemBolts] = inventory[ItemBolts] - 1
+					inventory[ItemPlates] = inventory[ItemPlates] + 1
+					printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
+				} else {
+					inventory[ItemPan2] = inventory[ItemPan2] - 1
+					inventory[ItemChain] = inventory[ItemChain] - 1
+					inventory[ItemMotor] = inventory[ItemMotor] - 1
+					inventory[ItemPan3] = inventory[ItemPan3] + 1
+					printf("@say A motor and a saw chain on the bladed pan: a tier 3 chainsaw pan.\n")
+				}
+				printf("@sfx craft\n")
+				printf("@ev craft %d\n", r)
+				player.prompt = -1
+			}
+		}
 		return
 	}
 	if nearPoint(glider.x, glider.y, glider.z, 2.6) {

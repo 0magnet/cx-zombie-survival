@@ -170,7 +170,13 @@ func hallParts(part i32) {
 		partDraw(-2.2, 10.6, 0.0, -0.9, 0.0, 0.0, 1.0, 4.0, 1.1, -0.5, BronzeR, BronzeG, BronzeB, MaterialMetal)
 		emblemPlace(-2.3, 7.6, 3.3, 0.0, 0.0, 1.6)
 		emblemDisc(1.05, 0.0, BronzeR * 0.8, BronzeG * 0.8, BronzeB * 0.8, MaterialMetal)
-		emblemRing(1.0, 0.12, 12, 1.0, GoldR, GoldG, GoldB, MaterialMetal)
+		// draws a ring of radius in n strokes.
+		var emblemRingJ i32
+		for emblemRingJ = 0; emblemRingJ < 12; emblemRingJ++ {
+			var a0 f32 = i32.f32(emblemRingJ) / i32.f32(12) * Pi * 2.0
+			var a1 f32 = i32.f32(emblemRingJ + 1) / i32.f32(12) * Pi * 2.0
+			emblemBar(f32.cos(a0) * 1.0, f32.sin(a0) * 1.0, f32.cos(a1) * 1.0, f32.sin(a1) * 1.0, 0.12, 1.0, GoldR, GoldG, GoldB, MaterialMetal)
+		}
 		hammerSickleDraw(1.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
 		// a gold sunburst behind the statue's head on the apse wall
 		emblemPlace(40.0, f + 19.0, 104.1, 0.0, 0.0, 3.2)

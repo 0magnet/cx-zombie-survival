@@ -65,60 +65,28 @@ func busPointZ(forward f32, left f32) f32 {
 	return bus.z + f32.cos(bus.yaw) * forward - f32.sin(bus.yaw) * left
 }
 
-// task 00078 R01 Fof, 00090 R02, 00126 R05, 00200 R14
-func busDoorNear() bool {
-	global bus
-	if bus.mounted || bus.wrecked {
-		return false
-	}
-	var dx f32 = busPointX(2.6, -2.0)
-	var dz f32 = busPointZ(2.6, -2.0)
-	return nearPoint(dx, 0.0, dz, 1.7)
-}
-
-// task 00078 R01 Fon, 00090 R02, 00126 R05, 00200 R14
-func busMount() {
-	global bus, player
-	bus.mounted = true
-	bus.lookYaw = 0.0
-	bus.speed = 0.0
-	bus.windowWait = 1.0
-	player.state = StateBus
-	player.stateTime = 0.0
-	player.radioOut = false
-	player.swing = -1.0
-	player.pitch = -0.08
-	player.vx = 0.0
-	player.vz = 0.0
-	player.vy = 0.0
-	busSeat()
-	companionsSeat()
-	printf("@sfx land\n")
-	printf("@ev bus mount %d\n", boolNumber(bus.plates))
-	printf("@say The keys are in it. The engine catches on the second try.\n")
-}
-
-// busSeat puts the player in the driver's seat.
-// task 00078 R01 Fon, 00090 R02, 00126 R05, 00200 R14
-func busSeat() {
-	global bus, player
-	player.x = busPointX(2.4, 0.6)
-	player.z = busPointZ(2.4, 0.6)
-	player.y = 0.35
-	player.yaw = angleWrap(bus.yaw + bus.lookYaw)
-	player.grounded = true
-}
-
 // busLeave lets the player out by the door, or by the other side when
 // something stands there.
 // task 00078 R01 Fon, 00090 R02, 00126 R05
 func busLeave() {
-	global bus, player
+	global bus, player, survivors, survivorCount
 	if !bus.mounted {
 		return
 	}
 	bus.mounted = false
-	companionsUnseat()
+	// lets them out of the door after the player.
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].riding {
+			survivors[k].riding = false
+			var ox f32 = busPointX(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
+			var oz f32 = busPointZ(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
+			survivors[k].x = ox
+			survivors[k].z = oz
+			survivors[k].y = groundAt(ox, oz, 0.3, 0.5, StepHeight)
+			printf("@ev companion unseat %d\n", k)
+		}
+	}
 	bus.speed = 0.0
 	printf("@engine 0\n")
 	bus.engineSent = 0.0
@@ -142,46 +110,61 @@ func busLeave() {
 	printf("@ev bus leave\n")
 }
 
-// task 00078 R01 Fon, 00090 R02, 00126 R05, 00200 R14
-func busPlatesFit() {
-	global bus, inventory
-	inventory[ItemPlates] = inventory[ItemPlates] - 1
-	bus.plates = true
-	printf("@sfx craft\n")
-	printf("@ev bus upgrade 1\n")
-	printf("@say Steel over every window and a grille on the windshield. Let them knock.\n")
-}
-
-// busBlocked is whether the bus at x z facing yaw would stand in a solid:
-// five points down each side at wheel to roof height.
-// task 00078 R01 Fof, 00090 R02, 00126 R05, 00200 R14
-func busBlocked(x f32, z f32, yaw f32) bool {
-	fx := f32.sin(yaw)
-	fz := f32.cos(yaw)
-	if x < MapMinX + 3.0 || x > MapMaxX - 3.0 || z < MapMinZ + 3.0 || z > MapMaxZ - 3.0 {
-		return true
-	}
-	var a i32
-	for a = 0; a < 5; a++ {
-		var along f32 = BusBack + 0.4 + i32.f32(a) * (BusLength - 0.8) / 4.0
-		var cx f32 = x + fx * along
-		var cz f32 = z + fz * along
-		if solidAt(cx + fz * 0.9, cz - fx * 0.9, 0.35, 0.6, 3.0) >= 0 {
-			return true
-		}
-		if solidAt(cx - fz * 0.9, cz + fx * 0.9, 0.35, 0.6, 3.0) >= 0 {
-			return true
-		}
-	}
-	return false
-}
-
 // task 00078 R01 Fon, 00090 R02, 00126 R05
 func busUpdate(dt f32) {
-	global bus, input, player
+	global bus, input, player, zombies, zombieCount
 	bus.bumpWait = bus.bumpWait - dt
 	if !bus.mounted {
-		busPushOut()
+		// keeps the player and nearby zombies out of the parked bus.
+		if !player.under && lengthXZ(player.x - bus.x, player.z - bus.z) <= 40.0 {
+			// knocks down and hurts the zombies the moving bus runs into, and
+			// puts every zombie it overlaps back outside its sides.
+			busRamFx := f32.sin(bus.yaw)
+			busRamFz := f32.cos(bus.yaw)
+			var i i32
+			for i = 0; i < zombieCount; i++ {
+				var dx f32 = zombies[i].x - bus.x
+				var dz f32 = zombies[i].z - bus.z
+				if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && zombieHittable(i) && zombies[i].y > -1.0 {
+					var along f32 = dx * busRamFx + dz * busRamFz
+					var left f32 = dx * busRamFz - dz * busRamFx
+					if f32.abs(left) < BusHalfWidth + 0.3 && along > BusBack - 0.3 && along < BusFront + 0.3 {
+						var side f32 = 1.0
+						if left < 0.0 {
+							side = -1.0
+						}
+						var speed f32 = f32.abs(bus.speed)
+						if speed > 3.0 {
+							zombieDamage(i, speed * 7.0, busRamFx * bus.speed * 0.5 + busRamFz * side * 3.0, busRamFz * bus.speed * 0.5 - busRamFx * side * 3.0, true)
+							printf("@ev bus hit %d %d\n", i, f32.i32(speed))
+						}
+						var outLeft f32 = side * (BusHalfWidth + 0.45)
+						var ox f32 = bus.x + busRamFx * along + busRamFz * outLeft
+						var oz f32 = bus.z + busRamFz * along - busRamFx * outLeft
+						if solidAt(ox, oz, 0.28, zombies[i].y + 0.45, zombies[i].y + 1.7) >= 0 {
+							ox = bus.x + busRamFx * (BusFront + 0.6)
+							oz = bus.z + busRamFz * (BusFront + 0.6)
+						}
+						zombies[i].x = ox
+						zombies[i].z = oz
+					}
+				}
+			}
+			fx := f32.sin(bus.yaw)
+			fz := f32.cos(bus.yaw)
+			var dx f32 = player.x - bus.x
+			var dz f32 = player.z - bus.z
+			var along f32 = dx * fx + dz * fz
+			var left f32 = dx * fz - dz * fx
+			if player.y < 2.9 && f32.abs(left) < BusHalfWidth + BodyRadius && along > BusBack - BodyRadius && along < BusFront + BodyRadius {
+				var side f32 = BusHalfWidth + BodyRadius + 0.02
+				if left < 0.0 {
+					side = 0.0 - side
+				}
+				player.x = bus.x + fx * along + fz * side
+				player.z = bus.z + fz * along - fx * side
+			}
+		}
 		return
 	}
 	bus.lookYaw = clampF(bus.lookYaw - input.lookX * 0.0024, -1.7, 1.7)
@@ -206,7 +189,38 @@ func busUpdate(dt f32) {
 	var nx f32 = bus.x + f32.sin(yaw) * bus.speed * dt
 	var nz f32 = bus.z + f32.cos(yaw) * bus.speed * dt
 	if bus.speed != 0.0 || steer != 0.0 {
-		if busBlocked(nx, nz, yaw) {
+		// is whether the bus at x z facing yaw would stand in a solid:
+		// five points down each side at wheel to roof height.
+		var busBlockedKnown bool
+		var busBlocked bool
+		fx := f32.sin(yaw)
+		fz := f32.cos(yaw)
+		if nx < MapMinX + 3.0 || nx > MapMaxX - 3.0 || nz < MapMinZ + 3.0 || nz > MapMaxZ - 3.0 {
+			busBlocked = true
+			busBlockedKnown = true
+		}
+		if !busBlockedKnown {
+			var a i32
+			for a = 0; !busBlockedKnown && a < 5; a++ {
+				var along f32 = BusBack + 0.4 + i32.f32(a) * (BusLength - 0.8) / 4.0
+				var cx f32 = nx + fx * along
+				var cz f32 = nz + fz * along
+				if solidAt(cx + fz * 0.9, cz - fx * 0.9, 0.35, 0.6, 3.0) >= 0 {
+					busBlocked = true
+					busBlockedKnown = true
+				}
+				if !busBlockedKnown {
+					if solidAt(cx - fz * 0.9, cz + fx * 0.9, 0.35, 0.6, 3.0) >= 0 {
+						busBlocked = true
+						busBlockedKnown = true
+					}
+				}
+			}
+			if !busBlockedKnown {
+				busBlocked = false
+			}
+		}
+		if busBlocked {
 			if f32.abs(bus.speed) > 2.0 && bus.bumpWait <= 0.0 {
 				bus.bumpWait = 0.5
 				printf("@sfx hit\n")
@@ -219,25 +233,6 @@ func busUpdate(dt f32) {
 			bus.yaw = yaw
 		}
 	}
-	busRam()
-	busWindows(dt)
-	busSeat()
-	bus.engineWait = bus.engineWait - dt
-	if bus.engineWait <= 0.0 {
-		bus.engineWait = 0.2
-		level := 0.2 + f32.abs(bus.speed) / BusTopSpeed * 0.6
-		if level != bus.engineSent {
-			bus.engineSent = level
-			printf("@engine %f\n", level)
-		}
-	}
-}
-
-// busRam knocks down and hurts the zombies the moving bus runs into, and
-// puts every zombie it overlaps back outside its sides.
-// task 00078 R01 Fon, 00090 R02, 00126 R05, 00200 R14
-func busRam() {
-	global bus, zombies, zombieCount
 	fx := f32.sin(bus.yaw)
 	fz := f32.cos(bus.yaw)
 	var i i32
@@ -269,75 +264,57 @@ func busRam() {
 			}
 		}
 	}
-}
-
-// busPushOut keeps the player and nearby zombies out of the parked bus.
-// task 00078 R01 Fon, 00090 R02, 00126 R05, 00200 R14
-func busPushOut() {
-	global bus, player
-	if player.under || lengthXZ(player.x - bus.x, player.z - bus.z) > 40.0 {
-		return
-	}
-	busRam()
-	fx := f32.sin(bus.yaw)
-	fz := f32.cos(bus.yaw)
-	var dx f32 = player.x - bus.x
-	var dz f32 = player.z - bus.z
-	var along f32 = dx * fx + dz * fz
-	var left f32 = dx * fz - dz * fx
-	if player.y < 2.9 && f32.abs(left) < BusHalfWidth + BodyRadius && along > BusBack - BodyRadius && along < BusFront + BodyRadius {
-		var side f32 = BusHalfWidth + BodyRadius + 0.02
-		if left < 0.0 {
-			side = 0.0 - side
-		}
-		player.x = bus.x + fx * along + fz * side
-		player.z = bus.z + fz * along - fx * side
-	}
-}
-
-// busWindows: while the bus stands or crawls, chasing zombies at its
-// sides reach in through the windows. With the plates they only bang on
-// steel.
-// task 00078 R01 Fon, 00090 R02, 00126 R05, 00200 R14
-func busWindows(dt f32) {
-	global bus, zombies, zombieCount
+	// busWindows: while the bus stands or crawls, chasing zombies at its
+	// sides reach in through the windows. With the plates they only bang on
+	// steel.
 	bus.windowWait = bus.windowWait - dt
-	if bus.windowWait > 0.0 {
-		return
-	}
-	bus.windowWait = 0.3
-	if f32.abs(bus.speed) > 2.5 {
-		return
-	}
-	fx := f32.sin(bus.yaw)
-	fz := f32.cos(bus.yaw)
-	var reaching i32 = -1
-	var i i32
-	for i = 0; i < zombieCount; i++ {
-		if zombies[i].state == ZombieChase && zombies[i].y > -1.0 {
-			var dx f32 = zombies[i].x - bus.x
-			var dz f32 = zombies[i].z - bus.z
-			if f32.abs(dx) < 7.0 && f32.abs(dz) < 7.0 {
-				var along f32 = dx * fx + dz * fz
-				var left f32 = dx * fz - dz * fx
-				if f32.abs(left) < BusHalfWidth + 0.9 && along > BusBack && along < BusFront - 1.0 {
-					reaching = i
+	if !(bus.windowWait > 0.0) {
+		bus.windowWait = 0.3
+		if !(f32.abs(bus.speed) > 2.5) {
+			busWindowsFx := f32.sin(bus.yaw)
+			busWindowsFz := f32.cos(bus.yaw)
+			var reaching i32 = -1
+			var busWindowsI i32
+			for busWindowsI = 0; busWindowsI < zombieCount; busWindowsI++ {
+				if zombies[busWindowsI].state == ZombieChase && zombies[busWindowsI].y > -1.0 {
+					var dx f32 = zombies[busWindowsI].x - bus.x
+					var dz f32 = zombies[busWindowsI].z - bus.z
+					if f32.abs(dx) < 7.0 && f32.abs(dz) < 7.0 {
+						var along f32 = dx * busWindowsFx + dz * busWindowsFz
+						var left f32 = dx * busWindowsFz - dz * busWindowsFx
+						if f32.abs(left) < BusHalfWidth + 0.9 && along > BusBack && along < BusFront - 1.0 {
+							reaching = busWindowsI
+						}
+					}
+				}
+			}
+			if !(reaching < 0) {
+				bus.windowWait = 1.4
+				if bus.plates {
+					printf("@sfx clang\n")
+					printf("@ev bus plate %d\n", reaching)
+				} else {
+					printf("@sfx glass\n")
+					printf("@ev bus window %d\n", reaching)
+					playerHurt(6.0)
 				}
 			}
 		}
 	}
-	if reaching < 0 {
-		return
+	player.x = busPointX(2.4, 0.6)
+	player.z = busPointZ(2.4, 0.6)
+	player.y = 0.35
+	player.yaw = angleWrap(bus.yaw + bus.lookYaw)
+	player.grounded = true
+	bus.engineWait = bus.engineWait - dt
+	if bus.engineWait <= 0.0 {
+		bus.engineWait = 0.2
+		level := 0.2 + f32.abs(bus.speed) / BusTopSpeed * 0.6
+		if level != bus.engineSent {
+			bus.engineSent = level
+			printf("@engine %f\n", level)
+		}
 	}
-	bus.windowWait = 1.4
-	if bus.plates {
-		printf("@sfx clang\n")
-		printf("@ev bus plate %d\n", reaching)
-		return
-	}
-	printf("@sfx glass\n")
-	printf("@ev bus window %d\n", reaching)
-	playerHurt(6.0)
 }
 
 // busDraw draws the school bus: yellow body, black rub rails, a row of
@@ -429,31 +406,4 @@ func busDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
 		}
 		partDraw(0.0, 1.9, 3.28, 0.0, 0.0, 0.0, 0.05, 0.8, 0.05, 0.5, 0.35, 0.36, 0.38, MaterialMetal)
 	}
-}
-
-// busHurt takes health off the bus, from blasts and rifle rounds in the
-// invasion; the plates take half of it. At none it is a wreck: the driver
-// is thrown out and it does not drive again (task 0033, the damage half).
-// task 00078 R01 Fon, 00090 R02, 00126 R05, 00200 R14
-func busHurt(amount f32) {
-	global bus
-	if bus.wrecked {
-		return
-	}
-	var taken f32 = amount
-	if bus.plates {
-		taken = amount * 0.5
-	}
-	bus.hp = bus.hp - taken
-	printf("@sfx clang\n")
-	printf("@ev bus hurt %d\n", roundI(f32.max(0.0, bus.hp)))
-	if bus.hp > 0.0 {
-		return
-	}
-	bus.hp = 0.0
-	bus.wrecked = true
-	printf("@ev bus wrecked\n")
-	printf("@say The bus is done for. Out, now!\n")
-	busLeave()
-	playerHurt(8.0)
 }

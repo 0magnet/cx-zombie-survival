@@ -14,6 +14,6 @@ Pass a table index instead of a str; format text only in SurvivalSayFon. Delete 
 
 ## Violations
 
-- `survivor.cx:178` `survivorsOrder`: str value formatted on the frame path
 - `survivor.cx:92` `survivorSay`: str parameter on the frame path
 - `survivor.cx:92` `survivorSay`: str value formatted on the frame path
+- `survivor.cx:98` `survivorsUpdate`: str value formatted on the frame path

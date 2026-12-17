@@ -7,50 +7,49 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 
 | rule | folders | violations |
 |---|---|---|
-| R01 | 12 | 440 |
-| R02 | 12 | 819 |
+| R01 | 12 | 298 |
+| R02 | 12 | 677 |
 | R03 | 12 | 26 |
 | R04 | 12 | 26 |
-| R05 | 12 | 440 |
+| R05 | 12 | 298 |
 | R06 | 12 | 704 |
-| R07 | 10 | 33 |
-| R08 | 6 | 37 |
-| R09 | 6 | 24 |
-| R10 | 3 | 6 |
+| R07 | 10 | 42 |
+| R08 | 5 | 37 |
+| R09 | 7 | 20 |
+| R10 | 2 | 2 |
 | R11 | 12 | 161 |
 | R12 | 1 | 2 |
 | R13 | 12 | 146 |
-| R14 | 9 | 143 |
 | R15 | 5 | 9 |
-| R16 | 3 | 9 |
+| R16 | 4 | 9 |
 | R18 | 12 | 30 |
 
 ## Folders
 
-- [00077-r01-suffix-site](00077-r01-suffix-site/README.md): R01, 90
-- [00078-r01-suffix-vehicle](00078-r01-suffix-vehicle/README.md): R01, 20
+- [00077-r01-suffix-site](00077-r01-suffix-site/README.md): R01, 59
+- [00078-r01-suffix-vehicle](00078-r01-suffix-vehicle/README.md): R01, 11
 - [00079-r01-suffix-combat](00079-r01-suffix-combat/README.md): R01, 12
-- [00080-r01-suffix-item](00080-r01-suffix-item/README.md): R01, 16
-- [00081-r01-suffix-invasion](00081-r01-suffix-invasion/README.md): R01, 85
-- [00082-r01-suffix-survival](00082-r01-suffix-survival/README.md): R01, 21
+- [00080-r01-suffix-item](00080-r01-suffix-item/README.md): R01, 6
+- [00081-r01-suffix-invasion](00081-r01-suffix-invasion/README.md): R01, 53
+- [00082-r01-suffix-survival](00082-r01-suffix-survival/README.md): R01, 18
 - [00083-r01-suffix-math](00083-r01-suffix-math/README.md): R01, 11
-- [00084-r01-suffix-world](00084-r01-suffix-world/README.md): R01, 53
-- [00085-r01-suffix-player](00085-r01-suffix-player/README.md): R01, 25
-- [00086-r01-suffix-npc](00086-r01-suffix-npc/README.md): R01, 64
+- [00084-r01-suffix-world](00084-r01-suffix-world/README.md): R01, 41
+- [00085-r01-suffix-player](00085-r01-suffix-player/README.md): R01, 16
+- [00086-r01-suffix-npc](00086-r01-suffix-npc/README.md): R01, 39
 - [00087-r01-suffix-radio](00087-r01-suffix-radio/README.md): R01, 2
-- [00088-r01-suffix-render](00088-r01-suffix-render/README.md): R01, 41
-- [00089-r02-one-per-file-site](00089-r02-one-per-file-site/README.md): R02, 191
-- [00090-r02-one-per-file-vehicle](00090-r02-one-per-file-vehicle/README.md): R02, 27
+- [00088-r01-suffix-render](00088-r01-suffix-render/README.md): R01, 30
+- [00089-r02-one-per-file-site](00089-r02-one-per-file-site/README.md): R02, 160
+- [00090-r02-one-per-file-vehicle](00090-r02-one-per-file-vehicle/README.md): R02, 18
 - [00091-r02-one-per-file-combat](00091-r02-one-per-file-combat/README.md): R02, 21
-- [00092-r02-one-per-file-item](00092-r02-one-per-file-item/README.md): R02, 29
-- [00093-r02-one-per-file-invasion](00093-r02-one-per-file-invasion/README.md): R02, 166
-- [00094-r02-one-per-file-survival](00094-r02-one-per-file-survival/README.md): R02, 50
+- [00092-r02-one-per-file-item](00092-r02-one-per-file-item/README.md): R02, 19
+- [00093-r02-one-per-file-invasion](00093-r02-one-per-file-invasion/README.md): R02, 134
+- [00094-r02-one-per-file-survival](00094-r02-one-per-file-survival/README.md): R02, 47
 - [00095-r02-one-per-file-math](00095-r02-one-per-file-math/README.md): R02, 13
-- [00096-r02-one-per-file-world](00096-r02-one-per-file-world/README.md): R02, 92
-- [00097-r02-one-per-file-player](00097-r02-one-per-file-player/README.md): R02, 50
-- [00098-r02-one-per-file-npc](00098-r02-one-per-file-npc/README.md): R02, 94
+- [00096-r02-one-per-file-world](00096-r02-one-per-file-world/README.md): R02, 80
+- [00097-r02-one-per-file-player](00097-r02-one-per-file-player/README.md): R02, 41
+- [00098-r02-one-per-file-npc](00098-r02-one-per-file-npc/README.md): R02, 69
 - [00099-r02-one-per-file-radio](00099-r02-one-per-file-radio/README.md): R02, 5
-- [00100-r02-one-per-file-render](00100-r02-one-per-file-render/README.md): R02, 81
+- [00100-r02-one-per-file-render](00100-r02-one-per-file-render/README.md): R02, 70
 - [00101-r03-file-name-site](00101-r03-file-name-site/README.md): R03, 6
 - [00102-r03-file-name-vehicle](00102-r03-file-name-vehicle/README.md): R03, 2
 - [00103-r03-file-name-combat](00103-r03-file-name-combat/README.md): R03, 1
@@ -75,18 +74,18 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00122-r04-noun-verb-npc](00122-r04-noun-verb-npc/README.md): R04, 3
 - [00123-r04-noun-verb-radio](00123-r04-noun-verb-radio/README.md): R04, 1
 - [00124-r04-noun-verb-render](00124-r04-noun-verb-render/README.md): R04, 3
-- [00125-r05-verb-prefix-site](00125-r05-verb-prefix-site/README.md): R05, 90
-- [00126-r05-verb-prefix-vehicle](00126-r05-verb-prefix-vehicle/README.md): R05, 20
+- [00125-r05-verb-prefix-site](00125-r05-verb-prefix-site/README.md): R05, 59
+- [00126-r05-verb-prefix-vehicle](00126-r05-verb-prefix-vehicle/README.md): R05, 11
 - [00127-r05-verb-prefix-combat](00127-r05-verb-prefix-combat/README.md): R05, 12
-- [00128-r05-verb-prefix-item](00128-r05-verb-prefix-item/README.md): R05, 16
-- [00129-r05-verb-prefix-invasion](00129-r05-verb-prefix-invasion/README.md): R05, 85
-- [00130-r05-verb-prefix-survival](00130-r05-verb-prefix-survival/README.md): R05, 21
+- [00128-r05-verb-prefix-item](00128-r05-verb-prefix-item/README.md): R05, 6
+- [00129-r05-verb-prefix-invasion](00129-r05-verb-prefix-invasion/README.md): R05, 53
+- [00130-r05-verb-prefix-survival](00130-r05-verb-prefix-survival/README.md): R05, 18
 - [00131-r05-verb-prefix-math](00131-r05-verb-prefix-math/README.md): R05, 11
-- [00132-r05-verb-prefix-world](00132-r05-verb-prefix-world/README.md): R05, 53
-- [00133-r05-verb-prefix-player](00133-r05-verb-prefix-player/README.md): R05, 25
-- [00134-r05-verb-prefix-npc](00134-r05-verb-prefix-npc/README.md): R05, 64
+- [00132-r05-verb-prefix-world](00132-r05-verb-prefix-world/README.md): R05, 41
+- [00133-r05-verb-prefix-player](00133-r05-verb-prefix-player/README.md): R05, 16
+- [00134-r05-verb-prefix-npc](00134-r05-verb-prefix-npc/README.md): R05, 39
 - [00135-r05-verb-prefix-radio](00135-r05-verb-prefix-radio/README.md): R05, 2
-- [00136-r05-verb-prefix-render](00136-r05-verb-prefix-render/README.md): R05, 41
+- [00136-r05-verb-prefix-render](00136-r05-verb-prefix-render/README.md): R05, 30
 - [00137-r06-noun-prefix-site](00137-r06-noun-prefix-site/README.md): R06, 177
 - [00138-r06-noun-prefix-vehicle](00138-r06-noun-prefix-vehicle/README.md): R06, 12
 - [00139-r06-noun-prefix-combat](00139-r06-noun-prefix-combat/README.md): R06, 19
@@ -99,31 +98,29 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00146-r06-noun-prefix-npc](00146-r06-noun-prefix-npc/README.md): R06, 52
 - [00147-r06-noun-prefix-radio](00147-r06-noun-prefix-radio/README.md): R06, 1
 - [00148-r06-noun-prefix-render](00148-r06-noun-prefix-render/README.md): R06, 72
-- [00149-r07-owner-site](00149-r07-owner-site/README.md): R07, 6
+- [00149-r07-owner-site](00149-r07-owner-site/README.md): R07, 10
 - [00150-r07-owner-vehicle](00150-r07-owner-vehicle/README.md): R07, 2
-- [00151-r07-owner-item](00151-r07-owner-item/README.md): R07, 1
-- [00152-r07-owner-invasion](00152-r07-owner-invasion/README.md): R07, 4
+- [00151-r07-owner-item](00151-r07-owner-item/README.md): R07, 3
+- [00152-r07-owner-invasion](00152-r07-owner-invasion/README.md): R07, 6
 - [00153-r07-owner-survival](00153-r07-owner-survival/README.md): R07, 1
 - [00154-r07-owner-player](00154-r07-owner-player/README.md): R07, 4
 - [00155-r07-owner-radio](00155-r07-owner-radio/README.md): R07, 1
 - [00156-r07-owner-render](00156-r07-owner-render/README.md): R07, 11
-- [00157-r07-owner-npc](00157-r07-owner-npc/README.md): R07, 2
+- [00157-r07-owner-npc](00157-r07-owner-npc/README.md): R07, 3
 - [00158-r07-owner-world](00158-r07-owner-world/README.md): R07, 1
 - [00159-r08-init-chain-site](00159-r08-init-chain-site/README.md): R08, 6
-- [00160-r08-init-chain-survival](00160-r08-init-chain-survival/README.md): R08, 16
+- [00160-r08-init-chain-survival](00160-r08-init-chain-survival/README.md): R08, 17
 - [00161-r08-init-chain-player](00161-r08-init-chain-player/README.md): R08, 1
-- [00162-r08-init-chain-invasion](00162-r08-init-chain-invasion/README.md): R08, 1
 - [00163-r08-init-chain-render](00163-r08-init-chain-render/README.md): R08, 5
 - [00164-r08-init-chain-world](00164-r08-init-chain-world/README.md): R08, 8
-- [00165-r09-update-chain-site](00165-r09-update-chain-site/README.md): R09, 2
+- [00165-r09-update-chain-site](00165-r09-update-chain-site/README.md): R09, 1
 - [00166-r09-update-chain-combat](00166-r09-update-chain-combat/README.md): R09, 1
-- [00167-r09-update-chain-invasion](00167-r09-update-chain-invasion/README.md): R09, 8
-- [00168-r09-update-chain-survival](00168-r09-update-chain-survival/README.md): R09, 1
-- [00169-r09-update-chain-player](00169-r09-update-chain-player/README.md): R09, 4
-- [00170-r09-update-chain-npc](00170-r09-update-chain-npc/README.md): R09, 8
-- [00171-r10-teardown-chain-site](00171-r10-teardown-chain-site/README.md): R10, 2
-- [00172-r10-teardown-chain-survival](00172-r10-teardown-chain-survival/README.md): R10, 3
-- [00173-r10-teardown-chain-invasion](00173-r10-teardown-chain-invasion/README.md): R10, 1
+- [00167-r09-update-chain-invasion](00167-r09-update-chain-invasion/README.md): R09, 7
+- [00168-r09-update-chain-survival](00168-r09-update-chain-survival/README.md): R09, 2
+- [00169-r09-update-chain-player](00169-r09-update-chain-player/README.md): R09, 1
+- [00170-r09-update-chain-npc](00170-r09-update-chain-npc/README.md): R09, 7
+- [00171-r10-teardown-chain-site](00171-r10-teardown-chain-site/README.md): R10, 1
+- [00172-r10-teardown-chain-survival](00172-r10-teardown-chain-survival/README.md): R10, 1
 - [00174-r11-pool-site](00174-r11-pool-site/README.md): R11, 31
 - [00175-r11-pool-vehicle](00175-r11-pool-vehicle/README.md): R11, 2
 - [00176-r11-pool-combat](00176-r11-pool-combat/README.md): R11, 6
@@ -149,21 +146,12 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00196-r13-global-area-npc](00196-r13-global-area-npc/README.md): R13, 13
 - [00197-r13-global-area-radio](00197-r13-global-area-radio/README.md): R13, 1
 - [00198-r13-global-area-render](00198-r13-global-area-render/README.md): R13, 26
-- [00199-r14-inline-site](00199-r14-inline-site/README.md): R14, 31
-- [00200-r14-inline-vehicle](00200-r14-inline-vehicle/README.md): R14, 9
-- [00202-r14-inline-item](00202-r14-inline-item/README.md): R14, 10
-- [00203-r14-inline-invasion](00203-r14-inline-invasion/README.md): R14, 32
-- [00204-r14-inline-survival](00204-r14-inline-survival/README.md): R14, 3
-- [00206-r14-inline-world](00206-r14-inline-world/README.md): R14, 12
-- [00207-r14-inline-player](00207-r14-inline-player/README.md): R14, 9
-- [00208-r14-inline-npc](00208-r14-inline-npc/README.md): R14, 26
-- [00210-r14-inline-render](00210-r14-inline-render/README.md): R14, 11
 - [00211-r15-names-survival](00211-r15-names-survival/README.md): R15, 1
 - [00212-r15-names-math](00212-r15-names-math/README.md): R15, 4
 - [00213-r15-names-world](00213-r15-names-world/README.md): R15, 2
 - [00214-r15-names-player](00214-r15-names-player/README.md): R15, 1
 - [00215-r15-names-render](00215-r15-names-render/README.md): R15, 1
-- [00216-r16-hot-strings-site](00216-r16-hot-strings-site/README.md): R16, 5
+- [00216-r16-hot-strings-site](00216-r16-hot-strings-site/README.md): R16, 4
 - [00217-r16-hot-strings-invasion](00217-r16-hot-strings-invasion/README.md): R16, 1
 - [00218-r16-hot-strings-npc](00218-r16-hot-strings-npc/README.md): R16, 3
 - [00235-r18-numbered-no-cycles-site](00235-r18-numbered-no-cycles-site/README.md): R18, 6
@@ -178,6 +166,8 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00244-r18-numbered-no-cycles-npc](00244-r18-numbered-no-cycles-npc/README.md): R18, 3
 - [00245-r18-numbered-no-cycles-radio](00245-r18-numbered-no-cycles-radio/README.md): R18, 1
 - [00246-r18-numbered-no-cycles-render](00246-r18-numbered-no-cycles-render/README.md): R18, 3
+- [00267-r09-update-chain-render](00267-r09-update-chain-render/README.md): R09, 1
+- [00268-r16-hot-strings-player](00268-r16-hot-strings-player/README.md): R16, 1
 
 ## Other tasks (bugs, features)
 

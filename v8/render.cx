@@ -463,17 +463,6 @@ void main() {
 }
 `
 
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func shaderCompile(kind i32, source str) i32 {
-	shader := gl.CreateShader(kind)
-	gl.ShaderSource(shader, 1, source)
-	gl.CompileShader(shader)
-	if gl.GetShaderiv(shader, gl.COMPILE_STATUS) == 0 {
-		printf("@log shader error: %s\n", gl.GetShaderInfoLog(shader, 1024))
-	}
-	return shader
-}
-
 // vertexAppend appends a vertex of the shared mesh: its position, a color
 // the parts do not use, and the position again as its place in the unit
 // cube, 40 bytes.
@@ -504,38 +493,25 @@ func corner(x f32, y f32, z f32) [3]f32 {
 	return [3]f32{x, y, z}
 }
 
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func meshBytes() []ui8 {
-	var bytes []ui8
-	h := 0.5
-	n := -0.5
-	// cube
-	bytes = quadAppend(bytes, corner(h, n, n), corner(h, h, n), corner(h, h, h), corner(h, n, h))
-	bytes = quadAppend(bytes, corner(n, n, n), corner(n, h, n), corner(n, h, h), corner(n, n, h))
-	bytes = quadAppend(bytes, corner(n, h, n), corner(h, h, n), corner(h, h, h), corner(n, h, h))
-	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, n, h), corner(n, n, h))
-	bytes = quadAppend(bytes, corner(n, n, h), corner(h, n, h), corner(h, h, h), corner(n, h, h))
-	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
-	// wedge: a triangle in x z with its point at +z, extruded along y
-	bytes = vertexAppend(bytes, 0.0, h, h)
-	bytes = vertexAppend(bytes, n, h, n)
-	bytes = vertexAppend(bytes, h, h, n)
-	bytes = vertexAppend(bytes, 0.0, n, h)
-	bytes = vertexAppend(bytes, n, n, n)
-	bytes = vertexAppend(bytes, h, n, n)
-	bytes = quadAppend(bytes, corner(0.0, n, h), corner(n, n, n), corner(n, h, n), corner(0.0, h, h))
-	bytes = quadAppend(bytes, corner(0.0, n, h), corner(h, n, n), corner(h, h, n), corner(0.0, h, h))
-	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
-	return bytes
-}
-
 // task 00088 R01 Fon, 00100 R02, 00136 R05
 func rendererInit() {
-	global renderer, vertexShaderSource, fragmentShaderSource
+	global renderer, vertexShaderSource, fragmentShaderSource, lightPositionLocations, lightColorLocations
 	gl.Init()
 	program := gl.CreateProgram()
-	gl.AttachShader(program, shaderCompile(gl.VERTEX_SHADER, vertexShaderSource))
-	gl.AttachShader(program, shaderCompile(gl.FRAGMENT_SHADER, fragmentShaderSource))
+	vertexShader := gl.CreateShader(gl.VERTEX_SHADER)
+	gl.ShaderSource(vertexShader, 1, vertexShaderSource)
+	gl.CompileShader(vertexShader)
+	if gl.GetShaderiv(vertexShader, gl.COMPILE_STATUS) == 0 {
+		printf("@log shader error: %s\n", gl.GetShaderInfoLog(vertexShader, 1024))
+	}
+	gl.AttachShader(program, vertexShader)
+	fragmentShader := gl.CreateShader(gl.FRAGMENT_SHADER)
+	gl.ShaderSource(fragmentShader, 1, fragmentShaderSource)
+	gl.CompileShader(fragmentShader)
+	if gl.GetShaderiv(fragmentShader, gl.COMPILE_STATUS) == 0 {
+		printf("@log shader error: %s\n", gl.GetShaderInfoLog(fragmentShader, 1024))
+	}
+	gl.AttachShader(program, fragmentShader)
 	gl.LinkProgram(program)
 	if gl.GetProgramiv(program, gl.LINK_STATUS) == 0 {
 		printf("@log link error: %s\n", gl.GetProgramInfoLog(program, 1024))
@@ -555,7 +531,11 @@ func rendererInit() {
 	renderer.locationSign0 = gl.GetUniformLocation(program, "signLine0")
 	renderer.locationSign1 = gl.GetUniformLocation(program, "signLine1")
 	renderer.locationSign2 = gl.GetUniformLocation(program, "signLine2")
-	lightLocationsFind(program)
+	var k i32
+	for k = 0; k < LightShaderCount; k++ {
+		lightPositionLocations[k] = gl.GetUniformLocation(program, sprintf("lights[%d]", k))
+		lightColorLocations[k] = gl.GetUniformLocation(program, sprintf("lightColors[%d]", k))
+	}
 
 	renderer.vertexArray = gl.GenVertexArrays(1, 0)
 	gl.BindVertexArray(renderer.vertexArray)
@@ -568,7 +548,7 @@ func rendererInit() {
 
 // task 00088 R01 Fon, 00100 R02, 00136 R05
 func frameBegin(cameraX f32, cameraY f32, cameraZ f32, yaw f32, pitch f32, roll f32, aspect f32, zoom f32) {
-	global renderer
+	global renderer, lightX, lightY, lightZ, lightRadius, lightR, lightG, lightB, lightPower, lightCount, lightPickWait, lightPositionLocations, lightColorLocations
 	if renderer.dark > 0.5 {
 		// underground: no moon and a close, near black haze
 		gl.ClearColor(0.012, 0.012, 0.01, 1.0)
@@ -582,7 +562,50 @@ func frameBegin(cameraX f32, cameraY f32, cameraZ f32, yaw f32, pitch f32, roll 
 	gl.Uniform4f(renderer.locationCamera, cameraX, cameraY, cameraZ, roll)
 	gl.Uniform4f(renderer.locationCameraTurn, yaw, pitch, aspect, zoom)
 	gl.Uniform4f(renderer.locationEffect, 0.0, renderer.time, renderer.dark, renderer.beam)
-	lightsPick(cameraX, cameraY, cameraZ)
+	// sends the lights nearest the camera to the shader. A light
+	// counts nearer by its radius, so a big neon sign wins over a far lamp.
+	lightPickWait = lightPickWait - 1
+	if lightPickWait <= 0 {
+		lightPickWait = 12
+		var best [12]i32
+		var bestScore [12]f32
+		var used i32 = 0
+		var k i32
+		for k = 0; k < lightCount; k++ {
+			var dx f32 = lightX[k] - cameraX
+			var dy f32 = lightY[k] - cameraY
+			var dz f32 = lightZ[k] - cameraZ
+			var score f32 = dx * dx + dy * dy + dz * dz - lightRadius[k] * lightRadius[k] * 4.0
+			var worst f32 = 1000000000.0
+			if used == LightShaderCount {
+				worst = bestScore[LightShaderCount - 1]
+			}
+			if score < worst {
+				var at i32 = used
+				if used == LightShaderCount {
+					at = used - 1
+				} else {
+					used++
+				}
+				for at > 0 && bestScore[at - 1] > score {
+					best[at] = best[at - 1]
+					bestScore[at] = bestScore[at - 1]
+					at--
+				}
+				best[at] = k
+				bestScore[at] = score
+			}
+		}
+		for k = 0; k < LightShaderCount; k++ {
+			if k < used {
+				var i i32 = best[k]
+				gl.Uniform4f(lightPositionLocations[k], lightX[i], lightY[i], lightZ[i], lightRadius[i])
+				gl.Uniform4f(lightColorLocations[k], lightR[i], lightG[i], lightB[i], lightPower[i])
+			} else {
+				gl.Uniform4f(lightPositionLocations[k], 0.0, 0.0, 0.0, 0.0)
+			}
+		}
+	}
 }
 
 // effectSet sets the red flash of a hurt player. The shader also reads
@@ -645,73 +668,21 @@ func lightAdd(x f32, y f32, z f32, radius f32, r f32, g f32, b f32, power f32) {
 	lightCount++
 }
 
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func lightLocationsFind(program i32) {
-	global lightPositionLocations, lightColorLocations
-	var k i32
-	for k = 0; k < LightShaderCount; k++ {
-		lightPositionLocations[k] = gl.GetUniformLocation(program, sprintf("lights[%d]", k))
-		lightColorLocations[k] = gl.GetUniformLocation(program, sprintf("lightColors[%d]", k))
-	}
-}
-
-// lightsPick sends the lights nearest the camera to the shader. A light
-// counts nearer by its radius, so a big neon sign wins over a far lamp.
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func lightsPick(cameraX f32, cameraY f32, cameraZ f32) {
-	global lightX, lightY, lightZ, lightRadius, lightR, lightG, lightB, lightPower, lightCount, lightPickWait, lightPositionLocations, lightColorLocations
-	lightPickWait = lightPickWait - 1
-	if lightPickWait > 0 {
-		return
-	}
-	lightPickWait = 12
-	var best [12]i32
-	var bestScore [12]f32
-	var used i32 = 0
-	var k i32
-	for k = 0; k < lightCount; k++ {
-		var dx f32 = lightX[k] - cameraX
-		var dy f32 = lightY[k] - cameraY
-		var dz f32 = lightZ[k] - cameraZ
-		var score f32 = dx * dx + dy * dy + dz * dz - lightRadius[k] * lightRadius[k] * 4.0
-		var worst f32 = 1000000000.0
-		if used == LightShaderCount {
-			worst = bestScore[LightShaderCount - 1]
-		}
-		if score < worst {
-			var at i32 = used
-			if used == LightShaderCount {
-				at = used - 1
-			} else {
-				used++
-			}
-			for at > 0 && bestScore[at - 1] > score {
-				best[at] = best[at - 1]
-				bestScore[at] = bestScore[at - 1]
-				at--
-			}
-			best[at] = k
-			bestScore[at] = score
-		}
-	}
-	for k = 0; k < LightShaderCount; k++ {
-		if k < used {
-			var i i32 = best[k]
-			gl.Uniform4f(lightPositionLocations[k], lightX[i], lightY[i], lightZ[i], lightRadius[i])
-			gl.Uniform4f(lightColorLocations[k], lightR[i], lightG[i], lightB[i], lightPower[i])
-		} else {
-			gl.Uniform4f(lightPositionLocations[k], 0.0, 0.0, 0.0, 0.0)
-		}
-	}
-}
-
 // objectSet places the next parts: position, yaw, pitch and roll. view
 // true draws in camera space, for what the player holds.
 // task 00088 R01 Fon, 00100 R02, 00136 R05
 func objectSet(x f32, y f32, z f32, yaw f32, pitch f32, roll f32, view bool) {
 	global renderer, capture
 	if capture.on {
-		captureObjectSet(x, y, z, yaw, pitch, roll)
+		capture.x = x
+		capture.y = y
+		capture.z = z
+		capture.yawCos = f32.cos(yaw)
+		capture.yawSin = f32.sin(yaw)
+		capture.pitchCos = f32.cos(pitch)
+		capture.pitchSin = f32.sin(pitch)
+		capture.rollCos = f32.cos(roll)
+		capture.rollSin = f32.sin(roll)
 		return
 	}
 	viewFlag := 0.0
@@ -735,13 +706,15 @@ var modelCount [96]i32
 
 // modelDraw draws model id at x y z turned by yaw pitch roll. flash is
 // added to every color, for the white flash of a hit.
-// task 00088 R01 Fon, 00100 R02, 00136 R05
+// task 00088 R01 Fon, 00100 R02, 00136 R05, 00267 R09
 func modelDraw(id i32, x f32, y f32, z f32, yaw f32, pitch f32, roll f32, flash f32) {
 	global renderer, modelFirst, modelCount, rallyArray, rallyReady
 	var lazy bool = id >= ModelRallyGround
 	if lazy {
 		if !rallyReady {
-			rallyBakeFinish()
+			for !rallyReady {
+				rallyBakeStep()
+			}
 		}
 		gl.BindVertexArray(rallyArray)
 	}
@@ -761,7 +734,15 @@ func modelDraw(id i32, x f32, y f32, z f32, yaw f32, pitch f32, roll f32, flash 
 func modelBegin(id i32) {
 	global capture, modelFirst
 	modelFirst[id] = capture.vertices
-	captureObjectSet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	capture.x = 0.0
+	capture.y = 0.0
+	capture.z = 0.0
+	capture.yawCos = f32.cos(0.0)
+	capture.yawSin = f32.sin(0.0)
+	capture.pitchCos = f32.cos(0.0)
+	capture.pitchSin = f32.sin(0.0)
+	capture.rollCos = f32.cos(0.0)
+	capture.rollSin = f32.sin(0.0)
 }
 
 // task 00088 R01 Fon, 00100 R02, 00136 R05
@@ -770,34 +751,52 @@ func modelEnd(id i32) {
 	modelCount[id] = capture.vertices - modelFirst[id]
 }
 
-// meshUpload sends the unit cube, the wedge and the baked models to the
-// shared vertex buffer. modelsBake calls it once the models are captured.
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func meshUpload() {
-	global capture, renderer
-	gl.BindVertexArray(renderer.vertexArray)
-	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.vertexBuffer)
-	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
-	gl.EnableVertexAttribArray(0)
-	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
-	gl.EnableVertexAttribArray(1)
-	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
-	gl.EnableVertexAttribArray(2)
-	gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
-	var empty []ui8
-	capture.bytes = empty
-	capture.on = false
-	capture.local = false
-}
-
 // partDraw draws a cube of size sx sy sz whose pivot is at px py pz of the
 // object. anchor moves the cube on its pivot: 0 centered, -0.5 hanging
 // below the pivot, 0.5 standing on it. tx ty tz turn the cube on its pivot.
 // task 00088 R01 Fon, 00100 R02, 00136 R05
 func partDraw(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
-	global renderer, capture
+	global renderer, capture, cubeCorners, cubeCornerPacked, captureFaceFirst, captureFaceCount
 	if capture.on {
-		capturePart(px, py, pz, tx, ty, tz, sx, sy, sz, anchor, r, g, b, material)
+		ptc := f32.cos(tz)
+		pts := f32.sin(tz)
+		pxc := f32.cos(tx)
+		pxs := f32.sin(tx)
+		pyc := f32.cos(ty)
+		pys := f32.sin(ty)
+		var xs [8]f32
+		var ys [8]f32
+		var zs [8]f32
+		var k i32
+		for k = 0; k < 8; k++ {
+			cornerX := (i32.f32(k % 2) - 0.5) * sx
+			cornerY := (i32.f32((k / 2) % 2) - 0.5 + anchor) * sy
+			cornerZ := (i32.f32(k / 4) - 0.5) * sz
+			ax, ay, az := pointTurn(cornerX, cornerY, cornerZ, ptc, pts, pxc, pxs, pyc, pys)
+			bx, by, bz := pointTurn(ax + px, ay + py, az + pz, capture.rollCos, capture.rollSin, capture.pitchCos, capture.pitchSin, capture.yawCos, capture.yawSin)
+			xs[k] = bx + capture.x
+			ys[k] = by + capture.y
+			zs[k] = bz + capture.z
+		}
+		var ri i32 = f32.i32(clampF(r, 0.0, 1.0) * 255.0 + 0.5)
+		var gi i32 = f32.i32(clampF(g, 0.0, 1.0) * 255.0 + 0.5)
+		var bi i32 = f32.i32(clampF(b, 0.0, 1.0) * 255.0 + 0.5)
+		var mi i32 = f32.i32(material + 0.5)
+		var colorPack ui32 = i32.ui32(ri + gi * 256 + bi * 65536 + mi * 16777216)
+		var packed ui32 = colorPack
+		for k = captureFaceFirst; k < captureFaceFirst + captureFaceCount; k++ {
+			var c i32 = cubeCorners[k]
+			capture.bytes = gl.AppendF32(capture.bytes, xs[c])
+			capture.bytes = gl.AppendF32(capture.bytes, ys[c])
+			capture.bytes = gl.AppendF32(capture.bytes, zs[c])
+			capture.bytes = gl.AppendUI32(capture.bytes, packed)
+			if capture.local {
+				// a model vertex also keeps its corner of the unit cube, for
+				// the ink edge and the lettering of the poster style
+				capture.bytes = gl.AppendUI32(capture.bytes, cubeCornerPacked[c])
+			}
+		}
+		capture.vertices = capture.vertices + captureFaceCount
 		return
 	}
 	gl.Uniform4f(renderer.locationPart, px, py, pz, 0.0)
@@ -823,11 +822,6 @@ func wedgeDraw(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, s
 func boxDraw(x f32, y f32, z f32, sx f32, sy f32, sz f32, r f32, g f32, b f32, material f32) {
 	objectSet(x + sx * 0.5, y, z + sz * 0.5, 0.0, 0.0, 0.0, false)
 	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, sx, sy, sz, 0.5, r, g, b, material)
-}
-
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func viewSpaceBegin() {
-	gl.Clear(gl.DEPTH_BUFFER_BIT)
 }
 
 // Capture records parts into one vertex buffer instead of drawing them, so
@@ -858,29 +852,6 @@ var capture Capture
 // task 00100 R02, 00148 R06, 00185 R11, 00198 R13
 var cubeCorners [36]i32 = [36]i32{1, 3, 7, 1, 7, 5, 0, 2, 6, 0, 6, 4, 2, 3, 7, 2, 7, 6, 0, 1, 5, 0, 5, 4, 4, 5, 7, 4, 7, 6, 0, 1, 3, 0, 3, 2}
 
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func captureBegin() {
-	global capture
-	var empty []ui8
-	capture.bytes = empty
-	capture.vertices = 0
-	capture.on = true
-}
-
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func captureObjectSet(x f32, y f32, z f32, yaw f32, pitch f32, roll f32) {
-	global capture
-	capture.x = x
-	capture.y = y
-	capture.z = z
-	capture.yawCos = f32.cos(yaw)
-	capture.yawSin = f32.sin(yaw)
-	capture.pitchCos = f32.cos(pitch)
-	capture.pitchSin = f32.sin(pitch)
-	capture.rollCos = f32.cos(roll)
-	capture.rollSin = f32.sin(roll)
-}
-
 // pointTurn turns a point as the shader does: on z by roll, then on x by
 // pitch, then on y by yaw.
 // task 00088 R01 Fof, 00100 R02, 00136 R05
@@ -907,65 +878,6 @@ func captureFacesSet(first i32, count i32) {
 	captureFaceCount = count
 }
 
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func capturePart(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
-	global capture, cubeCorners, cubeCornerPacked, captureFaceFirst, captureFaceCount
-	ptc := f32.cos(tz)
-	pts := f32.sin(tz)
-	pxc := f32.cos(tx)
-	pxs := f32.sin(tx)
-	pyc := f32.cos(ty)
-	pys := f32.sin(ty)
-	var xs [8]f32
-	var ys [8]f32
-	var zs [8]f32
-	var k i32
-	for k = 0; k < 8; k++ {
-		cornerX := (i32.f32(k % 2) - 0.5) * sx
-		cornerY := (i32.f32((k / 2) % 2) - 0.5 + anchor) * sy
-		cornerZ := (i32.f32(k / 4) - 0.5) * sz
-		ax, ay, az := pointTurn(cornerX, cornerY, cornerZ, ptc, pts, pxc, pxs, pyc, pys)
-		bx, by, bz := pointTurn(ax + px, ay + py, az + pz, capture.rollCos, capture.rollSin, capture.pitchCos, capture.pitchSin, capture.yawCos, capture.yawSin)
-		xs[k] = bx + capture.x
-		ys[k] = by + capture.y
-		zs[k] = bz + capture.z
-	}
-	var packed ui32 = colorPack(r, g, b, material)
-	for k = captureFaceFirst; k < captureFaceFirst + captureFaceCount; k++ {
-		var c i32 = cubeCorners[k]
-		capture.bytes = gl.AppendF32(capture.bytes, xs[c])
-		capture.bytes = gl.AppendF32(capture.bytes, ys[c])
-		capture.bytes = gl.AppendF32(capture.bytes, zs[c])
-		capture.bytes = gl.AppendUI32(capture.bytes, packed)
-		if capture.local {
-			// a model vertex also keeps its corner of the unit cube, for
-			// the ink edge and the lettering of the poster style
-			capture.bytes = gl.AppendUI32(capture.bytes, cubeCornerPacked[c])
-		}
-	}
-	capture.vertices = capture.vertices + captureFaceCount
-}
-
-// captureEnd uploads what was captured as the world mesh.
-// task 00088 R01 Fon, 00100 R02, 00136 R05, 00210 R14
-func captureEnd() {
-	global capture, renderer
-	capture.on = false
-	renderer.worldArray = gl.GenVertexArrays(1, 0)
-	gl.BindVertexArray(renderer.worldArray)
-	renderer.worldBuffer = gl.GenBuffers(1, 0)
-	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.worldBuffer)
-	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
-	gl.EnableVertexAttribArray(0)
-	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 16, 0)
-	gl.EnableVertexAttribArray(1)
-	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 16, 12)
-	renderer.worldVertices = capture.vertices
-	var empty []ui8
-	capture.bytes = empty
-	gl.BindVertexArray(renderer.vertexArray)
-}
-
 // worldMeshDraw draws the captured world in one call.
 // task 00088 R01 Fon, 00100 R02, 00136 R05
 func worldMeshDraw() {
@@ -985,17 +897,55 @@ func worldMeshDraw() {
 // and uploads them together, once at startup (task 0043).
 // task 00088 R01 Fon, 00100 R02, 00136 R05, 00163 R08
 func modelsBake() {
-	global capture
-	captureBegin()
+	global capture, renderer
+	var captureBeginEmpty []ui8
+	capture.bytes = captureBeginEmpty
+	capture.vertices = 0
+	capture.on = true
 	capture.local = true
-	capture.bytes = meshBytes()
+	var bytes []ui8
+	h := 0.5
+	n := -0.5
+	// cube
+	bytes = quadAppend(bytes, corner(h, n, n), corner(h, h, n), corner(h, h, h), corner(h, n, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(n, h, n), corner(n, h, h), corner(n, n, h))
+	bytes = quadAppend(bytes, corner(n, h, n), corner(h, h, n), corner(h, h, h), corner(n, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, n, h), corner(n, n, h))
+	bytes = quadAppend(bytes, corner(n, n, h), corner(h, n, h), corner(h, h, h), corner(n, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
+	// wedge: a triangle in x z with its point at +z, extruded along y
+	bytes = vertexAppend(bytes, 0.0, h, h)
+	bytes = vertexAppend(bytes, n, h, n)
+	bytes = vertexAppend(bytes, h, h, n)
+	bytes = vertexAppend(bytes, 0.0, n, h)
+	bytes = vertexAppend(bytes, n, n, n)
+	bytes = vertexAppend(bytes, h, n, n)
+	bytes = quadAppend(bytes, corner(0.0, n, h), corner(n, n, n), corner(n, h, n), corner(0.0, h, h))
+	bytes = quadAppend(bytes, corner(0.0, n, h), corner(h, n, n), corner(h, h, n), corner(0.0, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
+	var meshBytes []ui8 = bytes
+	capture.bytes = meshBytes
 	capture.vertices = MeshWedgeFirst + MeshWedgeCount
 	invadersBake()
 	zombiesBake()
 	soldiersBake()
 	v6Bake()
 	rallyBake()
-	meshUpload()
+	// sends the unit cube, the wedge and the baked models to the
+	// shared vertex buffer. modelsBake calls it once the models are captured.
+	gl.BindVertexArray(renderer.vertexArray)
+	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.vertexBuffer)
+	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
+	gl.EnableVertexAttribArray(0)
+	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
+	gl.EnableVertexAttribArray(1)
+	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
+	gl.EnableVertexAttribArray(2)
+	gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
+	var empty []ui8
+	capture.bytes = empty
+	capture.on = false
+	capture.local = false
 }
 
 // Vertices keep their color as four bytes, red, green, blue and the
@@ -1003,12 +953,3 @@ func modelsBake() {
 // instead of ten and the bake at startup takes half the time (task 0073).
 // task 00100 R02, 00148 R06, 00185 R11, 00198 R13
 var cubeCornerPacked [8]ui32 = [8]ui32{0, 255, 65280, 65535, 16711680, 16711935, 16776960, 16777215}
-
-// task 00088 R01 Fof, 00100 R02, 00136 R05, 00210 R14
-func colorPack(r f32, g f32, b f32, material f32) ui32 {
-	var ri i32 = f32.i32(clampF(r, 0.0, 1.0) * 255.0 + 0.5)
-	var gi i32 = f32.i32(clampF(g, 0.0, 1.0) * 255.0 + 0.5)
-	var bi i32 = f32.i32(clampF(b, 0.0, 1.0) * 255.0 + 0.5)
-	var mi i32 = f32.i32(material + 0.5)
-	return i32.ui32(ri + gi * 256 + bi * 65536 + mi * 16777216)
-}

@@ -54,13 +54,13 @@ type Pickup struct {
 	taken bool
 }
 
-// task 00092 R02, 00140 R06, 00177 R11, 00190 R13
+// task 00092 R02, 00140 R06, 00151 R07, 00177 R11, 00190 R13
 var pickups [48]Pickup
 // task 00092 R02, 00140 R06, 00177 R11, 00190 R13
 var pickupCount i32
 // task 00092 R02, 00140 R06, 00151 R07, 00177 R11, 00190 R13
 var inventory [15]i32
-// task 00092 R02, 00140 R06, 00177 R11, 00190 R13
+// task 00092 R02, 00140 R06, 00151 R07, 00177 R11, 00190 R13
 var recipeChoice i32
 
 // The workbenches: one at the foot of the tower, one at the hardware
@@ -131,164 +131,6 @@ func craftReset() {
 	pickupAdd(118.6, 0.0, -79.0, ItemSteel)
 }
 
-// task 00080 R01 Fon, 00092 R02, 00128 R05, 00202 R14
-func itemSay(item i32) {
-	if item == ItemCloth {
-		printf("@say Clean cloth.\n")
-	} else if item == ItemBottle {
-		printf("@say A bottle of rubbing alcohol.\n")
-	} else if item == ItemBlades {
-		printf("@say A box of mower blades.\n")
-	} else if item == ItemChain {
-		printf("@say A saw chain.\n")
-	} else if item == ItemMotor {
-		printf("@say A small two stroke motor.\n")
-	} else if item == ItemPan1 {
-		printf("@say A frying pan. A companion could use it.\n")
-	} else if item == ItemPan2 {
-		printf("@say A frying pan with blades and spikes on it.\n")
-	} else if item == ItemPan3 {
-		printf("@say A frying pan with a chainsaw on it.\n")
-	} else if item == ItemBandage {
-		printf("@say A bandage.\n")
-	} else if item == ItemSteel {
-		printf("@say A sheet of steel from the motor pool.\n")
-	} else if item == ItemBolts {
-		printf("@say A box of bolts.\n")
-	} else if item == ItemPlates {
-		printf("@say Window plates for the bus.\n")
-	} else if item == ItemFood {
-		foodSay()
-	} else if item == ItemFlashlight {
-		printf("@say A flashlight. L switches it on and off.\n")
-	} else {
-		printf("@say A can of fuel for the glider.\n")
-	}
-}
-
-// pickupNear is the pickup in reach of the player, or -1.
-// task 00080 R01 Fof, 00092 R02, 00128 R05, 00202 R14
-func pickupNear() i32 {
-	global pickups, pickupCount
-	var k i32
-	for k = 0; k < pickupCount; k++ {
-		if !pickups[k].taken {
-			var x f32 = pickups[k].x
-			var y f32 = pickups[k].y
-			var z f32 = pickups[k].z
-			if nearPoint(x, y, z, 1.7) {
-				return k
-			}
-		}
-	}
-	return -1
-}
-
-// task 00080 R01 Fon, 00092 R02, 00128 R05, 00202 R14
-func pickupTake(k i32) {
-	global pickups, inventory
-	pickups[k].taken = true
-	var item i32 = pickups[k].item
-	inventory[item] = inventory[item] + 1
-	printf("@sfx pickup\n")
-	printf("@ev pickup %d\n", item)
-	itemSay(item)
-}
-
-// benchNear is the workbench in reach of the player, or -1.
-// task 00080 R01 Fof, 00092 R02, 00128 R05, 00202 R14
-func benchNear() i32 {
-	global benchX, benchY, benchZ
-	var b i32
-	for b = 0; b < BenchCount; b++ {
-		if nearPoint(benchX[b], benchY[b], benchZ[b], 1.9) {
-			return b
-		}
-	}
-	return -1
-}
-
-// task 00080 R01 Fof, 00092 R02, 00128 R05, 00202 R14
-func recipeReady(r i32) bool {
-	global inventory
-	if r == RecipeBandage {
-		return inventory[ItemCloth] > 0 && inventory[ItemBottle] > 0
-	}
-	if r == RecipePanBladed {
-		return inventory[ItemPan1] > 0 && inventory[ItemBlades] > 0
-	}
-	if r == RecipePlates {
-		return inventory[ItemSteel] > 1 && inventory[ItemBolts] > 0
-	}
-	return inventory[ItemPan2] > 0 && inventory[ItemChain] > 0 && inventory[ItemMotor] > 0
-}
-
-// recipeNext is the first recipe from start on that is ready, or -1.
-// task 00080 R01 Fof, 00092 R02, 00128 R05, 00202 R14
-func recipeNext(start i32) i32 {
-	var k i32
-	for k = 0; k < RecipeCount; k++ {
-		var r i32 = (start + k) % RecipeCount
-		if recipeReady(r) {
-			return r
-		}
-	}
-	return -1
-}
-
-// task 00080 R01 Fon, 00092 R02, 00128 R05, 00202 R14
-func recipeCraft(r i32) {
-	global inventory
-	if r == RecipeBandage {
-		inventory[ItemCloth] = inventory[ItemCloth] - 1
-		inventory[ItemBottle] = inventory[ItemBottle] - 1
-		inventory[ItemBandage] = inventory[ItemBandage] + 1
-		printf("@say Cloth and alcohol: a bandage. B to use it.\n")
-	} else if r == RecipePanBladed {
-		inventory[ItemPan1] = inventory[ItemPan1] - 1
-		inventory[ItemBlades] = inventory[ItemBlades] - 1
-		inventory[ItemPan2] = inventory[ItemPan2] + 1
-		printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
-	} else if r == RecipePlates {
-		inventory[ItemSteel] = inventory[ItemSteel] - 2
-		inventory[ItemBolts] = inventory[ItemBolts] - 1
-		inventory[ItemPlates] = inventory[ItemPlates] + 1
-		printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
-	} else {
-		inventory[ItemPan2] = inventory[ItemPan2] - 1
-		inventory[ItemChain] = inventory[ItemChain] - 1
-		inventory[ItemMotor] = inventory[ItemMotor] - 1
-		inventory[ItemPan3] = inventory[ItemPan3] + 1
-		printf("@say A motor and a saw chain on the bladed pan: a tier 3 chainsaw pan.\n")
-	}
-	printf("@sfx craft\n")
-	printf("@ev craft %d\n", r)
-}
-
-// benchUse handles E and T at a workbench and shows the prompt.
-// task 00080 R01 Fon, 00092 R02, 00128 R05, 00202 R14
-func benchUse(pressed bool) {
-	global recipeChoice, player
-	if keyPressed(KeyTune) {
-		var other i32 = recipeNext(recipeChoice + 1)
-		if other >= 0 {
-			recipeChoice = other
-			printf("@sfx click\n")
-		}
-	}
-	var r i32 = recipeNext(recipeChoice)
-	if r < 0 {
-		promptShow(PromptBenchEmpty)
-		return
-	}
-	recipeChoice = r
-	promptShow(PromptCraft + r)
-	if pressed {
-		recipeCraft(r)
-		player.prompt = -1
-	}
-}
-
 // task 00080 R01 Fon, 00092 R02, 00128 R05
 func bandageUse() {
 	global inventory, player
@@ -307,43 +149,6 @@ func bandageUse() {
 	printf("@sfx bandage\n")
 	printf("@say +40 health\n")
 	printf("@ev bandage\n")
-}
-
-// panBest is the best pan the player carries, 0 for none.
-// task 00080 R01 Fof, 00092 R02, 00128 R05, 00202 R14
-func panBest() i32 {
-	global inventory
-	if inventory[ItemPan3] > 0 {
-		return 3
-	}
-	if inventory[ItemPan2] > 0 {
-		return 2
-	}
-	if inventory[ItemPan1] > 0 {
-		return 1
-	}
-	return 0
-}
-
-// task 00080 R01 Fon, 00092 R02, 00128 R05, 00202 R14
-func panGive(i i32, tier i32) {
-	global inventory, survivors
-	inventory[ItemPan1 + tier - 1] = inventory[ItemPan1 + tier - 1] - 1
-	var old i32 = survivors[i].panTier
-	survivors[i].panTier = tier
-	if old >= 1 {
-		inventory[ItemPan1 + old - 1] = inventory[ItemPan1 + old - 1] + 1
-	}
-	printf("@sfx pickup\n")
-	printf("@ev give %d %d\n", i, tier)
-	if tier == 3 {
-		printf("@say She takes the chainsaw pan and pulls the cord.\n")
-		printf("@sfx chainsaw\n")
-	} else if tier == 2 {
-		printf("@say She takes the bladed pan.\n")
-	} else {
-		printf("@say She takes the pan.\n")
-	}
 }
 
 // task 00080 R01 Fon, 00092 R02, 00128 R05

@@ -123,137 +123,82 @@ func survivorSay(i i32, text str) {
 	survivors[i].sayWait = 3.5
 }
 
-// survivorTargetable reports whether zombies go for survivor i: once found,
-// and the girl boss always, as she goes for them.
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func survivorTargetable(i i32) bool {
-	global survivors
-	if survivorDormant(i) {
-		return false
-	}
-	if survivors[i].hp <= 0.0 || survivors[i].riding {
-		return false
-	}
-	return survivors[i].found || survivors[i].kind == SurvivorGirlBoss
-}
-
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func survivorScream(i i32) {
-	global survivors
-	survivors[i].line = (survivors[i].line + 1) % 5
-	var line i32 = survivors[i].line
-	if line == 0 {
-		survivorSay(i, "Eeeeek!")
-	} else if line == 1 {
-		survivorSay(i, "Goodness gracious, they're everywhere!")
-	} else if line == 2 {
-		survivorSay(i, "Oh my stars, oh my stars!")
-	} else if line == 3 {
-		survivorSay(i, "I set my hair this morning and now THIS!")
-	} else {
-		survivorSay(i, "Don't just stand there, do something!")
-	}
-	printf("@sfx scream\n")
-	var x f32 = survivors[i].x
-	var z f32 = survivors[i].z
-	zombiesAlert(x, z, 14.0)
-}
-
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func survivorHurt(i i32, amount f32) {
-	global survivors
-	if survivors[i].hp <= 0.0 {
-		return
-	}
-	survivors[i].hp = survivors[i].hp - amount
-	survivors[i].hurtWait = 3.0
-	// before she is found she holds on, so there is someone to rescue
-	if !survivors[i].found && survivors[i].hp < 25.0 {
-		survivors[i].hp = 25.0
-	}
-	if survivors[i].hp <= 0.0 {
-		survivors[i].hp = 0.0
-		printf("@say A survivor is down.\n")
-		printf("@ev survivordown %d\n", i)
-		return
-	}
-	if survivors[i].kind == SurvivorPanicky && survivors[i].sayWait <= 0.0 {
-		survivorSay(i, "Ow! Help me!")
-	}
-}
-
-// survivorNearestZombie is the closest zombie survivor i could fight, and
-// how far it is.
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func survivorNearestZombie(i i32) (i32, f32) {
-	global survivors, zombies, zombieCount
-	best := -1
-	bestDistance := 1000.0
-	var sx f32 = survivors[i].x
-	var sy f32 = survivors[i].y
-	var sz f32 = survivors[i].z
-	var k i32
-	for k = 0; k < zombieCount; k++ {
-		if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 1.5 {
-			d := lengthXZ(zombies[k].x - sx, zombies[k].z - sz)
-			if d < bestDistance {
-				best = k
-				bestDistance = d
-			}
-		}
-	}
-	return best, bestDistance
-}
-
-// survivorsOrder gives an order to every found survivor in earshot. The
-// panicky type does as told, the girl boss the opposite.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14, 00218 R16
-func survivorsOrder(order i32) {
-	global survivors, survivorCount, player
-	var girlBossHeard bool = false
-	var anyHeard bool = false
-	var k i32
-	for k = 0; k < survivorCount; k++ {
-		if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - player.x, survivors[k].z - player.z) < 40.0 {
-			var effective i32 = order
-			if survivors[k].kind == SurvivorGirlBoss {
-				effective = 1 - order
-				girlBossHeard = true
-			}
-			anyHeard = true
-			survivors[k].order = effective
-			if effective == OrderStay {
-				survivors[k].homeX = survivors[k].x
-				survivors[k].homeZ = survivors[k].z
-			}
-			printf("@ev order %d %d\n", k, effective)
-		}
-	}
-	var said str = "\"Follow me!\""
-	if order == OrderStay {
-		said = "\"Stay here!\""
-	}
-	if !anyHeard {
-		printf("@say %s  (Nobody is with you to hear it.)\n", said)
-	} else if girlBossHeard && order == OrderFollow {
-		printf("@say %s  (The girl boss plants her feet and stays.)\n", said)
-	} else if girlBossHeard {
-		printf("@say %s  (The girl boss comes right after you.)\n", said)
-	} else if order == OrderFollow {
-		printf("@say %s  (She follows you.)\n", said)
-	} else {
-		printf("@say %s  (She stays put.)\n", said)
-	}
-}
-
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00170 R09
+// task 00086 R01 Fon, 00098 R02, 00134 R05, 00170 R09, 00218 R16
 func survivorsUpdate(dt f32) {
-	global survivors, survivorCount
+	global survivors, survivorCount, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, player
 	if keyPressed(KeyFollow) {
-		survivorsOrder(OrderFollow)
+		// gives an order to every found survivor in earshot. The
+		// panicky type does as told, the girl boss the opposite.
+		var girlBossHeard bool = false
+		var anyHeard bool = false
+		var k i32
+		for k = 0; k < survivorCount; k++ {
+			if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - player.x, survivors[k].z - player.z) < 40.0 {
+				var effective i32 = OrderFollow
+				if survivors[k].kind == SurvivorGirlBoss {
+					effective = 1 - OrderFollow
+					girlBossHeard = true
+				}
+				anyHeard = true
+				survivors[k].order = effective
+				if effective == OrderStay {
+					survivors[k].homeX = survivors[k].x
+					survivors[k].homeZ = survivors[k].z
+				}
+				printf("@ev order %d %d\n", k, effective)
+			}
+		}
+		var said str = "\"Follow me!\""
+		if OrderFollow == OrderStay {
+			said = "\"Stay here!\""
+		}
+		if !anyHeard {
+			printf("@say %s  (Nobody is with you to hear it.)\n", said)
+		} else if girlBossHeard && OrderFollow == OrderFollow {
+			printf("@say %s  (The girl boss plants her feet and stays.)\n", said)
+		} else if girlBossHeard {
+			printf("@say %s  (The girl boss comes right after you.)\n", said)
+		} else if OrderFollow == OrderFollow {
+			printf("@say %s  (She follows you.)\n", said)
+		} else {
+			printf("@say %s  (She stays put.)\n", said)
+		}
 	}
 	if keyPressed(KeyStay) {
-		survivorsOrder(OrderStay)
+		var girlBossHeard bool = false
+		var anyHeard bool = false
+		var k i32
+		for k = 0; k < survivorCount; k++ {
+			if survivors[k].found && survivors[k].hp > 0.0 && lengthXZ(survivors[k].x - player.x, survivors[k].z - player.z) < 40.0 {
+				var effective i32 = OrderStay
+				if survivors[k].kind == SurvivorGirlBoss {
+					effective = 1 - OrderStay
+					girlBossHeard = true
+				}
+				anyHeard = true
+				survivors[k].order = effective
+				if effective == OrderStay {
+					survivors[k].homeX = survivors[k].x
+					survivors[k].homeZ = survivors[k].z
+				}
+				printf("@ev order %d %d\n", k, effective)
+			}
+		}
+		var said str = "\"Follow me!\""
+		if OrderStay == OrderStay {
+			said = "\"Stay here!\""
+		}
+		if !anyHeard {
+			printf("@say %s  (Nobody is with you to hear it.)\n", said)
+		} else if girlBossHeard && OrderStay == OrderFollow {
+			printf("@say %s  (The girl boss plants her feet and stays.)\n", said)
+		} else if girlBossHeard {
+			printf("@say %s  (The girl boss comes right after you.)\n", said)
+		} else if OrderStay == OrderFollow {
+			printf("@say %s  (She follows you.)\n", said)
+		} else {
+			printf("@say %s  (She stays put.)\n", said)
+		}
 	}
 	companionsRide()
 	var i i32
@@ -262,69 +207,113 @@ func survivorsUpdate(dt f32) {
 		if survivors[i].riding {
 			survivors[i].moving = false
 		} else if survivors[i].climb {
-			survivorLadderClimb(i, dt)
-		} else if survivors[i].hp > 0.0 && !survivorDormant(i) {
+			// moves a companion up her ladder and off the top.
+			var l i32 = survivors[i].ladder
+			survivors[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+			survivors[i].y = survivors[i].y + LadderSurvivorSpeed * dt
+			survivors[i].walk = survivors[i].walk + dt * 4.0
+			survivors[i].vy = 0.0
+			survivors[i].moving = true
+			if survivors[i].y >= ladderTop[l] {
+				survivors[i].y = ladderTop[l]
+				survivors[i].x = ladderExitX[l]
+				survivors[i].z = ladderExitZ[l]
+				survivors[i].climb = false
+				printf("@ev survivor ladder top %d %d\n", i, l)
+			}
+		} else if survivors[i].hp > 0.0 && (survivors[i].found || (survivors[i].x - player.x) * (survivors[i].x - player.x) + (survivors[i].z - player.z) * (survivors[i].z - player.z) <= 35.0 * 35.0) {
 			if survivors[i].kind == SurvivorGirlBoss {
 				girlBossUpdate(i, dt)
 			} else {
 				panickyUpdate(i, dt)
 			}
 			survivorPanUpdate(i, dt)
-			survivorFall(i, dt)
+			var sx f32 = survivors[i].x
+			var sy f32 = survivors[i].y
+			var sz f32 = survivors[i].z
+			ground := groundAt(sx, sz, 0.25, sy, StepHeight)
+			if sy > ground {
+				survivors[i].vy = survivors[i].vy - Gravity * dt
+				survivors[i].y = f32.max(ground, sy + survivors[i].vy * dt)
+			} else {
+				survivors[i].y = ground
+				survivors[i].vy = 0.0
+			}
 		}
 	}
-}
-
-// survivorFound checks whether the player has reached survivor i.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func survivorFound(i i32) bool {
-	global survivors, player
-	if survivors[i].found {
-		return true
-	}
-	var dy f32 = player.y - survivors[i].y
-	if lengthXZ(player.x - survivors[i].x, player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && player.state != StateDead {
-		survivors[i].found = true
-		survivors[i].order = OrderFollow
-		printf("@sfx pickup\n")
-		printf("@ev found %d\n", i)
-		if survivors[i].kind == SurvivorPanicky {
-			survivors[i].burst = BurstRun
-			survivors[i].burstTime = 2.0
-			survivorSay(i, "Oh, thank heavens! I'll stay right behind you, I promise!")
-		} else {
-			printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
-		}
-		return true
-	}
-	return false
-}
-
-// survivorFollowPoint is where a following survivor heads: two meters
-// behind the player, to the side by her number.
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func survivorFollowPoint(i i32) (f32, f32) {
-	global player
-	fx := forwardX()
-	fz := forwardZ()
-	side := i32.f32(i - 1) * 1.3
-	return player.x - fx * 2.0 - fz * side, player.z - fz * 2.0 + fx * side
 }
 
 // task 00086 R01 Fon, 00098 R02, 00134 R05, 00170 R09
 func panickyUpdate(i i32, dt f32) {
-	global survivors, player
+	global survivors, player, zombies, zombieCount
 	survivors[i].moving = false
 	var sx f32 = survivors[i].x
 	var sz f32 = survivors[i].z
 	pd := lengthXZ(player.x - sx, player.z - sz)
 	if !survivors[i].found {
-		if survivorFound(i) {
+		// checks whether the player has reached survivor i.
+		var survivorFound bool
+		if survivors[i].found {
+			survivorFound = true
+		} else {
+			var dy f32 = player.y - survivors[i].y
+			if lengthXZ(player.x - survivors[i].x, player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && player.state != StateDead {
+				survivors[i].found = true
+				survivors[i].order = OrderFollow
+				printf("@sfx pickup\n")
+				printf("@ev found %d\n", i)
+				if survivors[i].kind == SurvivorPanicky {
+					survivors[i].burst = BurstRun
+					survivors[i].burstTime = 2.0
+					survivorSay(i, "Oh, thank heavens! I'll stay right behind you, I promise!")
+				} else {
+					printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
+				}
+				survivorFound = true
+			} else {
+				survivorFound = false
+			}
+		}
+		if survivorFound {
 			return
 		}
-		nearest, nd := survivorNearestZombie(i)
+		// is the closest zombie survivor i could fight, and
+		// how far it is.
+		best := -1
+		bestDistance := 1000.0
+		var survivorNearestZombieSx f32 = survivors[i].x
+		var sy f32 = survivors[i].y
+		var survivorNearestZombieSz f32 = survivors[i].z
+		var k i32
+		for k = 0; k < zombieCount; k++ {
+			if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 1.5 {
+				d := lengthXZ(zombies[k].x - survivorNearestZombieSx, zombies[k].z - survivorNearestZombieSz)
+				if d < bestDistance {
+					best = k
+					bestDistance = d
+				}
+			}
+		}
+		nearest := best
+		nd := bestDistance
 		if nearest >= 0 && survivors[i].sayWait <= 0.0 && pd < 30.0 && nd < 12.0 {
-			survivorScream(i)
+			survivors[i].line = (survivors[i].line + 1) % 5
+			var line i32 = survivors[i].line
+			if line == 0 {
+				survivorSay(i, "Eeeeek!")
+			} else if line == 1 {
+				survivorSay(i, "Goodness gracious, they're everywhere!")
+			} else if line == 2 {
+				survivorSay(i, "Oh my stars, oh my stars!")
+			} else if line == 3 {
+				survivorSay(i, "I set my hair this morning and now THIS!")
+			} else {
+				survivorSay(i, "Don't just stand there, do something!")
+			}
+			printf("@sfx scream\n")
+			var x f32 = survivors[i].x
+			var z f32 = survivors[i].z
+			zombiesAlert(x, z, 14.0)
 			survivors[i].sayWait = randomBetween(4.0, 7.0)
 		}
 		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(player.x - sx, player.z - sz), dt * 1.5)
@@ -342,7 +331,23 @@ func panickyUpdate(i i32, dt f32) {
 	}
 	survivors[i].leftBehind = false
 	survivors[i].burstTime = survivors[i].burstTime - dt
-	nearest, nd := survivorNearestZombie(i)
+	best := -1
+	bestDistance := 1000.0
+	var survivorNearestZombieSx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var survivorNearestZombieSz f32 = survivors[i].z
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 1.5 {
+			d := lengthXZ(zombies[k].x - survivorNearestZombieSx, zombies[k].z - survivorNearestZombieSz)
+			if d < bestDistance {
+				best = k
+				bestDistance = d
+			}
+		}
+	}
+	nearest := best
+	nd := bestDistance
 	if survivors[i].burstTime <= 0.0 {
 		r := random01()
 		var next i32 = BurstRun
@@ -361,7 +366,23 @@ func panickyUpdate(i i32, dt f32) {
 		survivors[i].burstTime = randomBetween(1.0, 2.6)
 		if next == BurstScream {
 			if survivors[i].sayWait <= 0.0 {
-				survivorScream(i)
+				survivors[i].line = (survivors[i].line + 1) % 5
+				var line i32 = survivors[i].line
+				if line == 0 {
+					survivorSay(i, "Eeeeek!")
+				} else if line == 1 {
+					survivorSay(i, "Goodness gracious, they're everywhere!")
+				} else if line == 2 {
+					survivorSay(i, "Oh my stars, oh my stars!")
+				} else if line == 3 {
+					survivorSay(i, "I set my hair this morning and now THIS!")
+				} else {
+					survivorSay(i, "Don't just stand there, do something!")
+				}
+				printf("@sfx scream\n")
+				var x f32 = survivors[i].x
+				var z f32 = survivors[i].z
+				zombiesAlert(x, z, 14.0)
 			} else {
 				survivors[i].burst = BurstStop
 			}
@@ -370,7 +391,13 @@ func panickyUpdate(i i32, dt f32) {
 			survivors[i].target = nearest
 		}
 	}
-	tx, tz := survivorFollowPoint(i)
+	// is where a following survivor heads: two meters
+	// behind the player, to the side by her number.
+	fx := forwardX()
+	fz := forwardZ()
+	side := i32.f32(i - 1) * 1.3
+	tx := player.x - fx * 2.0 - fz * side
+	tz := player.z - fz * 2.0 + fx * side
 	if !following {
 		tx = survivors[i].homeX
 		tz = survivors[i].homeZ
@@ -385,47 +412,29 @@ func panickyUpdate(i i32, dt f32) {
 			survivors[i].yaw = turnToward(survivors[i].yaw, player.yaw, dt * 3.0)
 		}
 	} else if survivors[i].burst == BurstAttack {
-		survivorCharge(i, 4.6, dt)
-	}
-}
-
-// survivorCharge runs survivor i at her target and swings when close.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00170 R09, 00208 R14
-func survivorCharge(i i32, speed f32, dt f32) {
-	global survivors, zombies
-	var t i32 = survivors[i].target
-	if t < 0 || !zombieHittable(t) {
-		survivors[i].target = -1
-		survivors[i].burst = BurstStop
-		return
-	}
-	var zx f32 = zombies[t].x
-	var zy f32 = zombies[t].y
-	var zz f32 = zombies[t].z
-	var sx f32 = survivors[i].x
-	var sz f32 = survivors[i].z
-	zd := lengthXZ(zx - sx, zz - sz)
-	if zd > 1.25 {
-		survivorStep(i, zx, zy, zz, speed, dt)
-	} else {
-		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(zx - sx, zz - sz), dt * 8.0)
-		if survivors[i].panSwing < 0.0 {
-			survivors[i].panSwing = 0.0
-			survivors[i].panHit = false
+		// runs survivor i at her target and swings when close.
+		var t i32 = survivors[i].target
+		if t < 0 || !zombieHittable(t) {
+			survivors[i].target = -1
+			survivors[i].burst = BurstStop
+		} else {
+			var zx f32 = zombies[t].x
+			var zy f32 = zombies[t].y
+			var zz f32 = zombies[t].z
+			var survivorChargeSx f32 = survivors[i].x
+			var survivorChargeSz f32 = survivors[i].z
+			zd := lengthXZ(zx - survivorChargeSx, zz - survivorChargeSz)
+			if zd > 1.25 {
+				survivorStep(i, zx, zy, zz, 4.6, dt)
+			} else {
+				survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(zx - survivorChargeSx, zz - survivorChargeSz), dt * 8.0)
+				if survivors[i].panSwing < 0.0 {
+					survivors[i].panSwing = 0.0
+					survivors[i].panHit = false
+				}
+			}
 		}
 	}
-}
-
-// panDamage is the damage of a pan hit by tier.
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func panDamage(tier i32) f32 {
-	if tier >= PanTierChainsaw {
-		return 70.0
-	}
-	if tier == PanTierBladed {
-		return 40.0
-	}
-	return 22.0
 }
 
 // task 00086 R01 Fon, 00098 R02, 00134 R05
@@ -461,7 +470,16 @@ func survivorPanUpdate(i i32, dt f32) {
 				printf("@sfx pan\n")
 			}
 			printf("@ev panhit %d %d\n", i, tier)
-			zombieDamage(t, panDamage(tier), f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0, false)
+			// is the damage of a pan hit by tier.
+			var panDamage f32
+			if tier >= PanTierChainsaw {
+				panDamage = 70.0
+			} else if tier == PanTierBladed {
+				panDamage = 40.0
+			} else {
+				panDamage = 22.0
+			}
+			zombieDamage(t, panDamage, f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0, false)
 		}
 	}
 	if survivors[i].panSwing > 0.55 {
@@ -469,40 +487,9 @@ func survivorPanUpdate(i i32, dt f32) {
 	}
 }
 
-// girlBossSpot is the nearest zombie in her view: ahead of her within 24
-// meters with nothing in the way, or any within 5 meters. -1 for none.
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func girlBossSpot(i i32) i32 {
-	global survivors, zombies, zombieCount
-	var sx f32 = survivors[i].x
-	var sy f32 = survivors[i].y
-	var sz f32 = survivors[i].z
-	var yaw f32 = survivors[i].yaw
-	ax := f32.sin(yaw)
-	az := f32.cos(yaw)
-	best := -1
-	bestDistance := 24.0
-	var k i32
-	for k = 0; k < zombieCount; k++ {
-		if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 3.0 {
-			var dx f32 = zombies[k].x - sx
-			var dz f32 = zombies[k].z - sz
-			d := lengthXZ(dx, dz)
-			// v5: past arm's length only a zombie the player sees too (6620, task 0026)
-			if d < bestDistance && (d < 5.0 || (dx * ax + dz * az > d * 0.35 && playerSees(zombies[k].x, zombies[k].z))) {
-				if lineClear(sx, sy + 1.4, sz, zombies[k].x, zombies[k].z) {
-					best = k
-					bestDistance = d
-				}
-			}
-		}
-	}
-	return best
-}
-
 // task 00086 R01 Fon, 00098 R02, 00134 R05, 00170 R09
 func girlBossUpdate(i i32, dt f32) {
-	global survivors, player
+	global survivors, player, zombies, zombieCount
 	survivors[i].moving = false
 	survivors[i].cryWait = survivors[i].cryWait - dt
 	survivors[i].scanWait = survivors[i].scanWait - dt
@@ -514,14 +501,79 @@ func girlBossUpdate(i i32, dt f32) {
 	var sx f32 = survivors[i].x
 	var sz f32 = survivors[i].z
 	pd := lengthXZ(player.x - sx, player.z - sz)
-	var joined bool = survivorFound(i)
+	var survivorFound bool
+	if survivors[i].found {
+		survivorFound = true
+	} else {
+		var dy f32 = player.y - survivors[i].y
+		if lengthXZ(player.x - survivors[i].x, player.z - survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && player.state != StateDead {
+			survivors[i].found = true
+			survivors[i].order = OrderFollow
+			printf("@sfx pickup\n")
+			printf("@ev found %d\n", i)
+			if survivors[i].kind == SurvivorPanicky {
+				survivors[i].burst = BurstRun
+				survivors[i].burstTime = 2.0
+				survivorSay(i, "Oh, thank heavens! I'll stay right behind you, I promise!")
+			} else {
+				printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
+			}
+			survivorFound = true
+		} else {
+			survivorFound = false
+		}
+	}
+	var joined bool = survivorFound
 	// she looks around a few times a second, seldom when far from the player
 	if survivors[i].scanWait <= 0.0 {
 		survivors[i].scanWait = 0.35
 		if pd > 70.0 {
 			survivors[i].scanWait = 1.5
 		}
-		var spotted i32 = girlBossSpot(i)
+		// is the nearest zombie in her view: ahead of her within 24
+		// meters with nothing in the way, or any within 5 meters. -1 for none.
+		var girlBossSpotSx f32 = survivors[i].x
+		var sy f32 = survivors[i].y
+		var girlBossSpotSz f32 = survivors[i].z
+		var yaw f32 = survivors[i].yaw
+		ax := f32.sin(yaw)
+		az := f32.cos(yaw)
+		best := -1
+		bestDistance := 24.0
+		var k i32
+		for k = 0; k < zombieCount; k++ {
+			if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 3.0 {
+				var dx f32 = zombies[k].x - girlBossSpotSx
+				var dz f32 = zombies[k].z - girlBossSpotSz
+				d := lengthXZ(dx, dz)
+				// v5: past arm's length only a zombie the player sees too (6620, task 0026)
+				// is whether x z is in the player's view: ahead within about
+				// 55 degrees either side, within 45 m, with no wall between (task 0026).
+				var playerSees bool
+				if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
+					var playerSeesDx f32 = zombies[k].x - player.x
+					var playerSeesDz f32 = zombies[k].z - player.z
+					var playerSeesD f32 = lengthXZ(playerSeesDx, playerSeesDz)
+					if playerSeesD > 45.0 {
+						playerSees = false
+					} else if playerSeesD < 1.0 {
+						playerSees = true
+					} else if playerSeesDx * forwardX() + playerSeesDz * forwardZ() < playerSeesD * 0.57 {
+						playerSees = false
+					} else {
+						playerSees = lineClear(player.x, player.y + 1.5, player.z, zombies[k].x, zombies[k].z)
+					}
+				}
+				if d < bestDistance && (d < 5.0 || playerSees) {
+					if lineClear(girlBossSpotSx, sy + 1.4, girlBossSpotSz, zombies[k].x, zombies[k].z) {
+						best = k
+						bestDistance = d
+					}
+				}
+			}
+		}
+		var girlBossSpot i32 = best
+		var spotted i32 = girlBossSpot
 		if spotted >= 0 && spotted != survivors[i].target {
 			if survivors[i].cryWait <= 0.0 {
 				survivors[i].cryWait = 7.0
@@ -540,13 +592,37 @@ func girlBossUpdate(i i32, dt f32) {
 	var t i32 = survivors[i].target
 	if t >= 0 && zombieHittable(t) {
 		survivors[i].burst = BurstAttack
-		survivorCharge(i, 6.4, dt)
+		var survivorChargeT i32 = survivors[i].target
+		if survivorChargeT < 0 || !zombieHittable(survivorChargeT) {
+			survivors[i].target = -1
+			survivors[i].burst = BurstStop
+		} else {
+			var zx f32 = zombies[survivorChargeT].x
+			var zy f32 = zombies[survivorChargeT].y
+			var zz f32 = zombies[survivorChargeT].z
+			var survivorChargeSx f32 = survivors[i].x
+			var survivorChargeSz f32 = survivors[i].z
+			zd := lengthXZ(zx - survivorChargeSx, zz - survivorChargeSz)
+			if zd > 1.25 {
+				survivorStep(i, zx, zy, zz, 6.4, dt)
+			} else {
+				survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(zx - survivorChargeSx, zz - survivorChargeSz), dt * 8.0)
+				if survivors[i].panSwing < 0.0 {
+					survivors[i].panSwing = 0.0
+					survivors[i].panHit = false
+				}
+			}
+		}
 		return
 	}
 	survivors[i].target = -1
 	survivors[i].burst = BurstStop
 	if joined && survivors[i].order == OrderFollow && player.state != StateGlide && pd < 60.0 {
-		tx, tz := survivorFollowPoint(i)
+		fx := forwardX()
+		fz := forwardZ()
+		side := i32.f32(i - 1) * 1.3
+		tx := player.x - fx * 2.0 - fz * side
+		tz := player.z - fz * 2.0 + fx * side
 		if lengthXZ(tx - sx, tz - sz) > 1.4 || player.y > survivors[i].y + 1.5 {
 			survivors[i].burst = BurstRun
 			survivorStep(i, tx, player.y, tz, 6.0, dt)
@@ -568,66 +644,114 @@ func girlBossUpdate(i i32, dt f32) {
 // she heads for a ladder up, and with none in reach she says she waits.
 // task 00086 R01 Fon, 00098 R02, 00134 R05
 func survivorStep(i i32, x f32, y f32, z f32, speed f32, dt f32) {
-	global survivors
+	global survivors, solids, ladderX, ladderZ, ladderBottom, ladderTop, ladderCount
 	var sy f32 = survivors[i].y
 	if y > sy + 1.5 && survivors[i].found {
-		if survivorUpward(i, y, dt) {
+		// steers a companion whose target is above her to a
+		// ladder and onto it. It reports false when there is no ladder, and she
+		// waits below and says so once.
+		var survivorUpward bool
+		var sx f32 = survivors[i].x
+		var survivorUpwardSy f32 = survivors[i].y
+		var sz f32 = survivors[i].z
+		// is the ladder whose foot is at the height y of a body at x z,
+		// within reach, that climbs toward y without going past it, or -1.
+		var best i32 = -1
+		var bestDistance f32 = 30.0
+		var ladderForL i32
+		for ladderForL = 0; ladderForL < ladderCount; ladderForL++ {
+			if f32.abs(ladderBottom[ladderForL] - survivorUpwardSy) < 0.7 && ladderTop[ladderForL] <= y + 0.7 {
+				d := lengthXZ(ladderX[ladderForL] - sx, ladderZ[ladderForL] - sz)
+				if d < bestDistance {
+					best = ladderForL
+					bestDistance = d
+				}
+			}
+		}
+		var ladderFor i32 = best
+		var l i32 = ladderFor
+		if l < 0 {
+			if !survivors[i].waitTold {
+				survivors[i].waitTold = true
+				survivorSay(i, "I can't get up there! I'll wait right here.")
+				printf("@ev survivor waits %d\n", i)
+			}
+			survivorUpward = false
+		} else {
+			var lx f32 = ladderX[l]
+			var lz f32 = ladderZ[l]
+			if lengthXZ(lx - sx, lz - sz) < 0.5 {
+				survivors[i].climb = true
+				survivors[i].ladder = l
+				survivors[i].x = lx
+				survivors[i].z = lz
+				printf("@ev survivor ladder %d %d\n", i, l)
+				survivorUpward = true
+			} else {
+				var survivorWalkSx f32 = survivors[i].x
+				var survivorWalkSy f32 = survivors[i].y
+				var survivorWalkSz f32 = survivors[i].z
+				dx := lx - survivorWalkSx
+				dz := lz - survivorWalkSz
+				d := lengthXZ(dx, dz)
+				if !(d < 0.01) {
+					survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(dx, dz), dt * 6.0)
+					stepX := dx / d * 4.2 * dt
+					stepZ := dz / d * 4.2 * dt
+					nx, nz, blocked := bodyMove(survivorWalkSx, survivorWalkSz, stepX, stepZ, 0.25, survivorWalkSy, 1.6, StepHeight)
+					if blocked && survivorUpwardSy > survivorWalkSy + 0.5 {
+						k := solidAt(survivorWalkSx + dx / d * 0.6, survivorWalkSz + dz / d * 0.6, 0.2, survivorWalkSy + 0.3, survivorWalkSy + 2.7)
+						if k >= 0 {
+							var top f32 = solids[k].y1
+							if top - survivorWalkSy < 2.7 && solidAt(survivorWalkSx + dx / d * 0.8, survivorWalkSz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
+								survivors[i].y = top
+								nx = survivorWalkSx + dx / d * 0.8
+								nz = survivorWalkSz + dz / d * 0.8
+							}
+						}
+					}
+					survivors[i].x = nx
+					survivors[i].z = nz
+					survivors[i].walk = survivors[i].walk + dt * 4.2 * 2.4
+					survivors[i].moving = true
+				}
+				survivorUpward = true
+			}
+		}
+		if survivorUpward {
 			return
 		}
 	} else {
 		survivors[i].waitTold = false
 	}
-	survivorWalk(i, x, y, z, speed, dt)
-}
-
-// survivorWalk moves survivor i toward x z. She follows drops, and climbs
-// a ledge as the player did when the player is above her.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func survivorWalk(i i32, x f32, y f32, z f32, speed f32, dt f32) {
-	global survivors, solids
+	// moves survivor i toward x z. She follows drops, and climbs
+	// a ledge as the player did when the player is above her.
 	var sx f32 = survivors[i].x
-	var sy f32 = survivors[i].y
+	var survivorWalkSy f32 = survivors[i].y
 	var sz f32 = survivors[i].z
 	dx := x - sx
 	dz := z - sz
 	d := lengthXZ(dx, dz)
-	if d < 0.01 {
-		return
-	}
-	survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(dx, dz), dt * 6.0)
-	stepX := dx / d * speed * dt
-	stepZ := dz / d * speed * dt
-	nx, nz, blocked := bodyMove(sx, sz, stepX, stepZ, 0.25, sy, 1.6, StepHeight)
-	if blocked && y > sy + 0.5 {
-		k := solidAt(sx + dx / d * 0.6, sz + dz / d * 0.6, 0.2, sy + 0.3, sy + 2.7)
-		if k >= 0 {
-			var top f32 = solids[k].y1
-			if top - sy < 2.7 && solidAt(sx + dx / d * 0.8, sz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
-				survivors[i].y = top
-				nx = sx + dx / d * 0.8
-				nz = sz + dz / d * 0.8
+	if !(d < 0.01) {
+		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(dx, dz), dt * 6.0)
+		stepX := dx / d * speed * dt
+		stepZ := dz / d * speed * dt
+		nx, nz, blocked := bodyMove(sx, sz, stepX, stepZ, 0.25, survivorWalkSy, 1.6, StepHeight)
+		if blocked && y > survivorWalkSy + 0.5 {
+			k := solidAt(sx + dx / d * 0.6, sz + dz / d * 0.6, 0.2, survivorWalkSy + 0.3, survivorWalkSy + 2.7)
+			if k >= 0 {
+				var top f32 = solids[k].y1
+				if top - survivorWalkSy < 2.7 && solidAt(sx + dx / d * 0.8, sz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
+					survivors[i].y = top
+					nx = sx + dx / d * 0.8
+					nz = sz + dz / d * 0.8
+				}
 			}
 		}
-	}
-	survivors[i].x = nx
-	survivors[i].z = nz
-	survivors[i].walk = survivors[i].walk + dt * speed * 2.4
-	survivors[i].moving = true
-}
-
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func survivorFall(i i32, dt f32) {
-	global survivors
-	var sx f32 = survivors[i].x
-	var sy f32 = survivors[i].y
-	var sz f32 = survivors[i].z
-	ground := groundAt(sx, sz, 0.25, sy, StepHeight)
-	if sy > ground {
-		survivors[i].vy = survivors[i].vy - Gravity * dt
-		survivors[i].y = f32.max(ground, sy + survivors[i].vy * dt)
-	} else {
-		survivors[i].y = ground
-		survivors[i].vy = 0.0
+		survivors[i].x = nx
+		survivors[i].z = nz
+		survivors[i].walk = survivors[i].walk + dt * speed * 2.4
+		survivors[i].moving = true
 	}
 }
 
@@ -844,20 +968,6 @@ func girlBossDraw(i i32, time f32) {
 	}
 }
 
-// survivorDormant is true for a girl boss not yet found while the player is
-// far off. Like an idle zombie far away she waits, which saves time each
-// frame and keeps her fights where the player can see them.
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func survivorDormant(i i32) bool {
-	global survivors, player
-	if survivors[i].found {
-		return false
-	}
-	var dx f32 = survivors[i].x - player.x
-	var dz f32 = survivors[i].z - player.z
-	return dx * dx + dz * dz > 35.0 * 35.0
-}
-
 // survivorFarDraw draws a far survivor as four blocks in her colours, as
 // zombieFarDraw does for zombies.
 // task 00086 R01 Fon, 00098 R02, 00134 R05, 00183 R11
@@ -934,29 +1044,9 @@ func companionsBring(under bool) {
 	}
 }
 
-// companionsSeat puts the following survivors near the bus in its rows.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func companionsSeat() {
-	global survivors, survivorCount, bus
-	var row i32 = 0
-	var k i32
-	for k = 0; k < survivorCount; k++ {
-		if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].order == OrderFollow {
-			if lengthXZ(survivors[k].x - bus.x, survivors[k].z - bus.z) < 16.0 {
-				survivors[k].riding = true
-				survivors[k].climb = false
-				survivors[k].row = row
-				row++
-				printf("@ev companion seat %d\n", k)
-			}
-		}
-	}
-	companionsRide()
-}
-
 // companionsRide keeps the seated survivors in their rows as the bus
 // moves: one behind the other on the left, behind the driver.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
+// task 00086 R01 Fon, 00098 R02, 00134 R05
 func companionsRide() {
 	global survivors, survivorCount, bus
 	var k i32
@@ -969,42 +1059,4 @@ func companionsRide() {
 			survivors[k].yaw = bus.yaw
 		}
 	}
-}
-
-// companionsUnseat lets them out of the door after the player.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func companionsUnseat() {
-	global survivors, survivorCount
-	var k i32
-	for k = 0; k < survivorCount; k++ {
-		if survivors[k].riding {
-			survivors[k].riding = false
-			var ox f32 = busPointX(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
-			var oz f32 = busPointZ(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
-			survivors[k].x = ox
-			survivors[k].z = oz
-			survivors[k].y = groundAt(ox, oz, 0.3, 0.5, StepHeight)
-			printf("@ev companion unseat %d\n", k)
-		}
-	}
-}
-
-// playerSees is whether x z is in the player's view: ahead within about
-// 55 degrees either side, within 45 m, with no wall between (task 0026).
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func playerSees(x f32, z f32) bool {
-	global player
-	var dx f32 = x - player.x
-	var dz f32 = z - player.z
-	var d f32 = lengthXZ(dx, dz)
-	if d > 45.0 {
-		return false
-	}
-	if d < 1.0 {
-		return true
-	}
-	if dx * forwardX() + dz * forwardZ() < d * 0.57 {
-		return false
-	}
-	return lineClear(player.x, player.y + 1.5, player.z, x, z)
 }

@@ -15,4 +15,4 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 ## Violations
 
 - `main.cx:107` `game`: global outside the state pools
-- `main.cx:889` `perf`: global outside the state pools
+- `main.cx:1409` `perf`: global outside the state pools

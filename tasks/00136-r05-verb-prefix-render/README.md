@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 41 (line numbers count without the `// task` comments)
+- Count: 30 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,35 +14,24 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 ## Violations
 
-- `render.cx:434` `shaderCompile`: verb lacks system prefix Render
-- `render.cx:447` `vertexAppend`: verb lacks system prefix Render
-- `render.cx:457` `quadAppend`: verb lacks system prefix Render
-- `render.cx:467` `corner`: verb lacks system prefix Render
-- `render.cx:471` `meshBytes`: verb lacks system prefix Render
-- `render.cx:495` `rendererInit`: verb lacks system prefix Render
-- `render.cx:531` `frameBegin`: verb lacks system prefix Render
-- `render.cx:552` `effectSet`: verb lacks system prefix Render
-- `render.cx:576` `lightAdd`: verb lacks system prefix Render
-- `render.cx:593` `lightLocationsFind`: verb lacks system prefix Render
-- `render.cx:604` `lightsPick`: verb lacks system prefix Render
-- `render.cx:653` `objectSet`: verb lacks system prefix Render
-- `render.cx:677` `modelDraw`: verb lacks system prefix Render
-- `render.cx:698` `modelBegin`: verb lacks system prefix Render
-- `render.cx:704` `modelEnd`: verb lacks system prefix Render
-- `render.cx:711` `meshUpload`: verb lacks system prefix Render
-- `render.cx:731` `partDraw`: verb lacks system prefix Render
-- `render.cx:745` `wedgeDraw`: verb lacks system prefix Render
-- `render.cx:755` `boxDraw`: verb lacks system prefix Render
-- `render.cx:760` `viewSpaceBegin`: verb lacks system prefix Render
-- `render.cx:789` `captureBegin`: verb lacks system prefix Render
-- `render.cx:797` `captureObjectSet`: verb lacks system prefix Render
-- `render.cx:812` `pointTurn`: verb lacks system prefix Render
-- `render.cx:826` `captureFacesSet`: verb lacks system prefix Render
-- `render.cx:832` `capturePart`: verb lacks system prefix Render
-- `render.cx:871` `captureEnd`: verb lacks system prefix Render
-- `render.cx:890` `worldMeshDraw`: verb lacks system prefix Render
-- `render.cx:905` `modelsBake`: verb lacks system prefix Render
-- `render.cx:924` `colorPack`: verb lacks system prefix Render
+- `render.cx:437` `vertexAppend`: verb lacks system prefix Render
+- `render.cx:447` `quadAppend`: verb lacks system prefix Render
+- `render.cx:457` `corner`: verb lacks system prefix Render
+- `render.cx:461` `rendererInit`: verb lacks system prefix Render
+- `render.cx:513` `frameBegin`: verb lacks system prefix Render
+- `render.cx:577` `effectSet`: verb lacks system prefix Render
+- `render.cx:601` `lightAdd`: verb lacks system prefix Render
+- `render.cx:620` `objectSet`: verb lacks system prefix Render
+- `render.cx:652` `modelDraw`: verb lacks system prefix Render
+- `render.cx:675` `modelBegin`: verb lacks system prefix Render
+- `render.cx:689` `modelEnd`: verb lacks system prefix Render
+- `render.cx:697` `partDraw`: verb lacks system prefix Render
+- `render.cx:749` `wedgeDraw`: verb lacks system prefix Render
+- `render.cx:759` `boxDraw`: verb lacks system prefix Render
+- `render.cx:791` `pointTurn`: verb lacks system prefix Render
+- `render.cx:805` `captureFacesSet`: verb lacks system prefix Render
+- `render.cx:812` `worldMeshDraw`: verb lacks system prefix Render
+- `render.cx:827` `modelsBake`: verb lacks system prefix Render
 - `signs.cx:156` `signsPrepare`: verb lacks system prefix Render
 - `signs.cx:172` `signSet`: verb lacks system prefix Render
 - `signs.cx:59` `signPack`: verb lacks system prefix Render

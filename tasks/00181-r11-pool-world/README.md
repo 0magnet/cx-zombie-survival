@@ -35,7 +35,7 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `vertical.cx:30` `ladderCount`: global outside the state pools
 - `world.cx:248` `gridStart`: global outside the state pools
 - `world.cx:249` `gridItems`: global outside the state pools
-- `world.cx:495` `solidDraw`: local struct instance outside a pool
+- `world.cx:512` `solidDraw`: local struct instance outside a pool
 - `world.cx:63` `solids`: global outside the state pools
 - `world.cx:64` `solidCount`: global outside the state pools
 - `world.cx:69` `solidAdded`: global outside the state pools

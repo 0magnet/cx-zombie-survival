@@ -14,4 +14,4 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 
 ## Violations
 
-- `craft.cx:1` `craft.cx`: 31 nouns and 16 verbs in one file
+- `craft.cx:1` `craft.cx`: 31 nouns and 6 verbs in one file

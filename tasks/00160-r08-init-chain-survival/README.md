@@ -6,7 +6,7 @@
 - Rule: R08, init verbs called only from main, no init chaining. See docs/rules/RULES.md.
 - Plan step: 3 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R08`
-- Count: 16 (line numbers count without the `// task` comments)
+- Count: 17 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -30,3 +30,4 @@ Main calls the init verb directly; the caller no longer chains it. Delete this f
 - `main.cx:123` `worldReset`: calls soldiersReset
 - `main.cx:123` `worldReset`: calls survivorsReset
 - `main.cx:123` `worldReset`: calls worldMeshBuild
+- `main.cx:253` `sceneSetup`: calls hallSceneSetup

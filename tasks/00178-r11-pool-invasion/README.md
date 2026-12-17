@@ -14,27 +14,27 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 ## Violations
 
-- `invasion.cx:1256` `trooperDraw`: local struct instance outside a pool
-- `invasion.cx:1286` `trooperFarDraw`: local struct instance outside a pool
-- `invasion.cx:1371` `moleDraw`: local struct instance outside a pool
-- `invasion.cx:1392` `moleFarDraw`: local struct instance outside a pool
-- `invasion.cx:1467` `zeppelinDraw`: local struct instance outside a pool
+- `invasion.cx:1361` `trooperDraw`: local struct instance outside a pool
+- `invasion.cx:1391` `trooperFarDraw`: local struct instance outside a pool
+- `invasion.cx:1409` `moleDraw`: local struct instance outside a pool
+- `invasion.cx:1430` `moleFarDraw`: local struct instance outside a pool
+- `invasion.cx:1439` `zeppelinDraw`: local struct instance outside a pool
 - `invasion.cx:14` `invaderLines`: global outside the state pools
 - `invasion.cx:159` `invasion`: global outside the state pools
 - `invasion.cx:160` `troopers`: global outside the state pools
 - `invasion.cx:161` `moles`: global outside the state pools
 - `invasion.cx:162` `zeppelins`: global outside the state pools
 - `invasion.cx:163` `bombs`: global outside the state pools
-- `rally.cx:237` `bannerSides`: global outside the state pools
-- `rally.cx:238` `bannerCheap`: global outside the state pools
+- `rally.cx:233` `bannerSides`: global outside the state pools
+- `rally.cx:234` `bannerCheap`: global outside the state pools
 - `rally.cx:37` `rallyLightFirst`: global outside the state pools
 - `rally.cx:38` `rallyLightX`: global outside the state pools
 - `rally.cx:39` `rallyLightY`: global outside the state pools
+- `rally.cx:407` `rallyBakeNext`: global outside the state pools
+- `rally.cx:408` `rallyReady`: global outside the state pools
+- `rally.cx:409` `rallyArray`: global outside the state pools
 - `rally.cx:40` `rallyLightPower`: global outside the state pools
-- `rally.cx:411` `rallyBakeNext`: global outside the state pools
-- `rally.cx:412` `rallyReady`: global outside the state pools
-- `rally.cx:413` `rallyArray`: global outside the state pools
-- `rally.cx:414` `rallyBuffer`: global outside the state pools
+- `rally.cx:410` `rallyBuffer`: global outside the state pools
 - `rally.cx:41` `rallyLightOn`: global outside the state pools
 - `rally.cx:42` `rallyNear`: global outside the state pools
 - `rally.cx:48` `emblemX`: global outside the state pools
@@ -47,5 +47,5 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `rally.cx:55` `emblemSp`: global outside the state pools
 - `rally.cx:56` `emblemCy`: global outside the state pools
 - `rally.cx:57` `emblemSy`: global outside the state pools
-- `rally.cx:990` `rallyTorchGone`: global outside the state pools
-- `rally.cx:991` `rallyRankGone`: global outside the state pools
+- `rally.cx:917` `rallyTorchGone`: global outside the state pools
+- `rally.cx:918` `rallyRankGone`: global outside the state pools

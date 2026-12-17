@@ -16,13 +16,13 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 - `combat.cx:107` `particlesDraw`: verb lacks system prefix Combat
 - `combat.cx:129` `attackStart`: verb lacks system prefix Combat
-- `combat.cx:287` `attackUpdate`: verb lacks system prefix Combat
-- `combat.cx:334` `meleeHit`: verb lacks system prefix Combat
-- `combat.cx:416` `raySphere`: verb lacks system prefix Combat
-- `combat.cx:432` `finisherStart`: verb lacks system prefix Combat
-- `combat.cx:465` `finisherUpdate`: verb lacks system prefix Combat
+- `combat.cx:473` `attackUpdate`: verb lacks system prefix Combat
 - `combat.cx:50` `particleAdd`: verb lacks system prefix Combat
-- `combat.cx:571` `finisherStompUpdate`: verb lacks system prefix Combat
-- `combat.cx:619` `jawDraw`: verb lacks system prefix Combat
+- `combat.cx:520` `meleeHit`: verb lacks system prefix Combat
 - `combat.cx:64` `bloodBurst`: verb lacks system prefix Combat
+- `combat.cx:716` `raySphere`: verb lacks system prefix Combat
 - `combat.cx:71` `particlesUpdate`: verb lacks system prefix Combat
+- `combat.cx:732` `finisherStart`: verb lacks system prefix Combat
+- `combat.cx:765` `finisherUpdate`: verb lacks system prefix Combat
+- `combat.cx:871` `finisherStompUpdate`: verb lacks system prefix Combat
+- `combat.cx:919` `jawDraw`: verb lacks system prefix Combat

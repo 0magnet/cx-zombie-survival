@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 25 (line numbers count without the `// task` comments)
+- Count: 16 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -17,6 +17,7 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `player.cx:135` `mouseButtonEvent`: no suffix, wants Fon
 - `player.cx:147` `inputRead`: no suffix, wants Fon
 - `player.cx:173` `keyDown`: no suffix, wants Fof
+- `player.cx:1762` `weaponSelect`: no suffix, wants Fon
 - `player.cx:178` `keyPressed`: no suffix, wants Fof
 - `player.cx:183` `keyAxis`: no suffix, wants Fof
 - `player.cx:194` `playerReset`: no suffix, wants Fon
@@ -24,18 +25,8 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `player.cx:227` `forwardZ`: no suffix, wants Fof
 - `player.cx:232` `playerHurt`: no suffix, wants Fon
 - `player.cx:260` `playerHeal`: no suffix, wants Fon
-- `player.cx:267` `obstacleAhead`: no suffix, wants Fof
-- `player.cx:276` `parkourStart`: no suffix, wants Fon
-- `player.cx:332` `wallBeside`: no suffix, wants Fof
-- `player.cx:347` `playerLook`: no suffix, wants Fon
-- `player.cx:353` `playerUpdate`: no suffix, wants Fon
-- `player.cx:421` `parkourMove`: no suffix, wants Fon
-- `player.cx:453` `walkMove`: no suffix, wants Fon
-- `player.cx:535` `bodyStep`: no suffix, wants Fon
-- `player.cx:567` `slideMove`: no suffix, wants Fon
-- `player.cx:600` `wallRunMove`: no suffix, wants Fon
-- `player.cx:653` `promptShow`: no suffix, wants Fon
-- `player.cx:732` `nearPoint`: no suffix, wants Fof
-- `player.cx:739` `companionForPan`: no suffix, wants Fof
-- `player.cx:760` `interact`: no suffix, wants Fon
-- `player.cx:891` `weaponSelect`: no suffix, wants Fon
+- `player.cx:265` `playerUpdate`: no suffix, wants Fon
+- `player.cx:834` `bodyStep`: no suffix, wants Fon
+- `player.cx:894` `promptShow`: no suffix, wants Fon
+- `player.cx:987` `nearPoint`: no suffix, wants Fof
+- `player.cx:993` `interact`: no suffix, wants Fon

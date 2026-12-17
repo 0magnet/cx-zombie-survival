@@ -6,7 +6,7 @@
 - Rule: R07, each noun owned and written by one system. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R07`
-- Count: 2 (line numbers count without the `// task` comments)
+- Count: 3 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,5 +14,6 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 ## Violations
 
-- `survivor.cx:81` `survivors`: written by systems item survival invasion npc world
-- `zombie.cx:49` `zombies`: written by systems vehicle site combat survival player npc world
+- `survivor.cx:81` `survivors`: written by systems vehicle survival player npc
+- `zombie.cx:49` `zombies`: written by systems vehicle site combat survival player npc
+- `zombie.cx:57` `zombieCount`: written by systems survival npc

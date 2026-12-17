@@ -72,7 +72,7 @@ var preyZ [3]f32
 var preyIndex [3]i32
 // task 00098 R02, 00146 R06, 00183 R11, 00196 R13
 var preyCount i32
-// task 00098 R02, 00146 R06, 00183 R11, 00196 R13
+// task 00098 R02, 00146 R06, 00157 R07, 00183 R11, 00196 R13
 var zombieCount i32
 // task 00098 R02, 00146 R06, 00183 R11, 00196 R13
 var groanWait f32
@@ -86,67 +86,6 @@ func zombieAdd(x f32, z f32, look i32) {
 	i := zombieCount
 	zombies[i] = Zombie{x: x, y: 0.0, z: z, yaw: randomBetween(0.0 - Pi, Pi), hp: 100.0, state: ZombieIdle, speed: randomBetween(1.3, 2.3), look: look, head: true, armLeft: true, armRight: true, heart: true, jaw: true, chaseTarget: -1, walk: random01() * 6.0, wanderYaw: randomBetween(0.0 - Pi, Pi)}
 	zombieCount++
-}
-
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func zombiesSpawn() {
-	global zombieCount
-	zombieCount = 0
-	// around the gas station and the garage where the survivor waits
-	zombieAdd(30.0, 31.5, 0)
-	zombieAdd(36.0, 32.0, 3)
-	zombieAdd(41.0, 32.5, 6)
-	zombieAdd(46.0, 31.8, 1)
-	zombieAdd(49.5, 22.0, 4)
-	zombieAdd(33.0, 12.0, 2)
-	zombieAdd(42.0, 12.0, 7)
-	zombieAdd(24.0, 19.0, 5)
-	zombieAdd(19.0, 25.5, 3)
-	// the crossing and the avenues
-	zombieAdd(1.0, 2.0, 0)
-	zombieAdd(-3.0, -4.0, 4)
-	zombieAdd(4.0, -9.0, 1)
-	zombieAdd(-2.0, 24.0, 5)
-	zombieAdd(2.5, 40.0, 2)
-	zombieAdd(-20.0, 1.0, 6)
-	zombieAdd(-40.0, -3.0, 7)
-	zombieAdd(18.0, 2.0, 3)
-	zombieAdd(40.0, -2.0, 0)
-	// at the foot of the tower
-	zombieAdd(-36.0, -16.6, 1)
-	zombieAdd(-21.0, -16.4, 4)
-	zombieAdd(-12.0, -7.6, 5)
-	// the ring road and the park
-	zombieAdd(58.0, 0.0, 2)
-	zombieAdd(56.0, 34.0, 6)
-	zombieAdd(-58.0, 12.0, 3)
-	zombieAdd(-20.0, 58.0, 7)
-	zombieAdd(24.0, 58.0, 0)
-	zombieAdd(40.0, -18.0, 1)
-	zombieAdd(46.0, -24.0, 4)
-	zombieAdd(20.0, -58.0, 5)
-	zombieAdd(-30.0, -58.0, 2)
-	// the outskirts
-	zombieAdd(104.0, -4.0, 6)
-	zombieAdd(111.0, 14.0, 3)
-	zombieAdd(118.0, 4.0, 0)
-	zombieAdd(127.0, 3.0, 7)
-	zombieAdd(138.0, -7.0, 4)
-	zombieAdd(150.0, 4.0, 1)
-	zombieAdd(158.0, -18.0, 5)
-	zombieAdd(180.0, -24.0, 2)
-	zombieAdd(188.5, -32.0, 6)
-	zombieAdd(170.0, 30.0, 3)
-	zombieAdd(195.0, 0.0, 0)
-	// v4: the Army base and below the street
-	zombiesBaseSpawn()
-	// the sewer and the tunnels below the street
-	zombieAddAt(116.0, UnderFloor, 66.0, 5)
-	zombieAddAt(128.0, UnderFloor, 69.0, 2)
-	zombieAddAt(160.0, UnderFloor, 68.3, 7)
-	zombieAddAt(176.0, UnderFloor, 59.3, 1)
-	zombieAddAt(190.0, UnderFloor, 74.0, 6)
-	zombiesStuckCheck()
 }
 
 // zombieAddAt adds a zombie standing at height y, on a floor above or
@@ -166,7 +105,12 @@ func zombieSlot(x f32, z f32) i32 {
 	var i i32
 	for i = 0; i < zombieCount; i++ {
 		if zombies[i].state == ZombieDead && lengthXZ(zombies[i].x - player.x, zombies[i].z - player.z) > 30.0 {
-			zombieRevive(i)
+			// makes a dead zombie whole again for zombieSlot.
+			var look i32 = zombies[i].look
+			var zombieReviveX f32 = zombies[i].x
+			var y f32 = zombies[i].y
+			var zombieReviveZ f32 = zombies[i].z
+			zombies[i] = Zombie{x: zombieReviveX, y: y, z: zombieReviveZ, yaw: 0.0, hp: 100.0, state: ZombieIdle, speed: randomBetween(1.3, 2.3), look: (look + 3) % 8, head: true, armLeft: true, armRight: true, heart: true, jaw: true, chaseTarget: -1, walk: 0.0, wanderYaw: 0.0}
 			return i
 		}
 	}
@@ -175,29 +119,6 @@ func zombieSlot(x f32, z f32) i32 {
 	}
 	zombieAdd(x, z, zombieCount % 8)
 	return zombieCount - 1
-}
-
-// zombieRevive makes a dead zombie whole again for zombieSlot.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func zombieRevive(i i32) {
-	global zombies
-	var look i32 = zombies[i].look
-	var x f32 = zombies[i].x
-	var y f32 = zombies[i].y
-	var z f32 = zombies[i].z
-	zombies[i] = Zombie{x: x, y: y, z: z, yaw: 0.0, hp: 100.0, state: ZombieIdle, speed: randomBetween(1.3, 2.3), look: (look + 3) % 8, head: true, armLeft: true, armRight: true, heart: true, jaw: true, chaseTarget: -1, walk: 0.0, wanderYaw: 0.0}
-}
-
-// zombiesCalm sends every zombie back to shambling, after the player wakes.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func zombiesCalm() {
-	global zombies, zombieCount
-	var i i32
-	for i = 0; i < zombieCount; i++ {
-		if zombies[i].state == ZombieChase && !zombies[i].far {
-			zombies[i].state = ZombieIdle
-		}
-	}
 }
 
 // zombiesAlert makes the zombies within radius of a noise chase.
@@ -255,35 +176,26 @@ func zombieKill(i i32, pushX f32, pushZ f32) {
 	player.kills++
 }
 
-// zombieWeakInReach is a weak zombie close in front of the player, or -1.
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func zombieWeakInReach() i32 {
-	global zombies, zombieCount, player
-	fx := forwardX()
-	fz := forwardZ()
-	var i i32
-	for i = 0; i < zombieCount; i++ {
-		if zombieHittable(i) && zombies[i].hp <= ZombieWeakHealth {
-			var dx f32 = zombies[i].x - player.x
-			var dz f32 = zombies[i].z - player.z
-			d := lengthXZ(dx, dz)
-			if d < 2.0 && f32.abs(zombies[i].y - player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
-				return i
-			}
-		}
-	}
-	return -1
-}
-
 // task 00086 R01 Fon, 00098 R02, 00134 R05, 00170 R09
 func zombiesUpdate(dt f32) {
-	global zombies, zombieCount, groanWait, game, survivors, survivorCount, preyX, preyY, preyZ, preyIndex, preyCount
+	global player, zombies, zombieCount, groanWait, game, survivors, survivorCount, preyX, preyY, preyZ, preyIndex, preyCount
 	groanWait = groanWait - dt
 	// the survivors a zombie may go for, found once a frame, not per zombie
 	preyCount = 0
 	var k i32
 	for k = 0; k < survivorCount; k++ {
-		if survivorTargetable(k) {
+		// reports whether zombies go for survivor i: once found,
+		// and the girl boss always, as she goes for them.
+		var survivorTargetable bool
+		// a survivor not yet found and over 35 m from the player sleeps
+		if !survivors[k].found && (survivors[k].x - player.x) * (survivors[k].x - player.x) + (survivors[k].z - player.z) * (survivors[k].z - player.z) > 35.0 * 35.0 {
+			survivorTargetable = false
+		} else if survivors[k].hp <= 0.0 || survivors[k].riding {
+			survivorTargetable = false
+		} else {
+			survivorTargetable = survivors[k].found || survivors[k].kind == SurvivorGirlBoss
+		}
+		if survivorTargetable {
 			preyX[preyCount] = survivors[k].x
 			preyY[preyCount] = survivors[k].y
 			preyZ[preyCount] = survivors[k].z
@@ -356,7 +268,7 @@ func zombiesUpdate(dt f32) {
 
 // task 00086 R01 Fon, 00098 R02, 00134 R05
 func zombieUpdate(i i32, dt f32) {
-	global zombies, player, survivors, preyX, preyY, preyZ, preyIndex, preyCount, groanWait, ladderX, ladderZ, soldiers, soldierCount
+	global zombies, player, survivors, preyX, preyY, preyZ, preyIndex, preyCount, groanWait, ladderX, ladderZ, soldiers, soldierCount, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, ladderBottom, ladderCount
 	var s i32 = zombies[i].state
 	if s == ZombieDead || s == ZombieHeld {
 		return
@@ -378,7 +290,33 @@ func zombieUpdate(i i32, dt f32) {
 	if pd > 60.0 && s == ZombieIdle {
 		// v5: a sleeper still wakes for a survivor or a soldier close by
 		// (task 0024). Far zombies come here every fourth frame only.
-		if !zombieWakeNear(i) {
+		// is whether a sleeping zombie has a survivor the zombies
+		// go for, or a soldier on his feet, within 14 meters (task 0024).
+		var zombieWakeNearKnown bool
+		var zombieWakeNear bool
+		var zx f32 = zombies[i].x
+		var zz f32 = zombies[i].z
+		var k i32
+		for k = 0; !zombieWakeNearKnown && k < preyCount; k++ {
+			if f32.abs(preyX[k] - zx) < 14.0 && f32.abs(preyZ[k] - zz) < 14.0 && f32.abs(preyY[k] - zombies[i].y) < 4.0 {
+				zombieWakeNear = true
+				zombieWakeNearKnown = true
+			}
+		}
+		if !zombieWakeNearKnown {
+			if zx > BaseMinX - 14.0 && zx < BaseMaxX + 14.0 && zz > BaseMinZ - 14.0 && zz < BaseMaxZ + 14.0 {
+				for k = 0; !zombieWakeNearKnown && k < soldierCount; k++ {
+					if !soldiers[k].down && f32.abs(soldiers[k].x - zx) < 14.0 && f32.abs(soldiers[k].z - zz) < 14.0 {
+						zombieWakeNear = true
+						zombieWakeNearKnown = true
+					}
+				}
+			}
+			if !zombieWakeNearKnown {
+				zombieWakeNear = false
+			}
+		}
+		if !zombieWakeNear {
 			return
 		}
 		zombies[i].state = ZombieChase
@@ -471,11 +409,36 @@ func zombieUpdate(i i32, dt f32) {
 	// a target up a ladder: walk to its foot and climb, slowly. With no
 	// ladder near they gather below.
 	if zombies[i].climb {
-		zombieLadderClimb(i, dt)
+		// moves a zombie up its ladder, slowly, and off the top.
+		var l i32 = zombies[i].ladder
+		zombies[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+		zombies[i].y = zombies[i].y + LadderZombieSpeed * dt
+		zombies[i].walk = zombies[i].walk + dt * 2.0
+		zombies[i].vy = 0.0
+		if zombies[i].y >= ladderTop[l] {
+			zombies[i].y = ladderTop[l]
+			zombies[i].x = ladderExitX[l]
+			zombies[i].z = ladderExitZ[l]
+			zombies[i].climb = false
+			printf("@ev zombie ladder top %d\n", l)
+		}
 		return
 	}
 	if ty > zombies[i].y + 2.0 && !zombies[i].far {
-		var l i32 = ladderFor(zombies[i].x, zombies[i].y, zombies[i].z, ty, 18.0)
+		var best i32 = -1
+		var bestDistance f32 = 18.0
+		var ladderForL i32
+		for ladderForL = 0; ladderForL < ladderCount; ladderForL++ {
+			if f32.abs(ladderBottom[ladderForL] - zombies[i].y) < 0.7 && ladderTop[ladderForL] <= ty + 0.7 {
+				d := lengthXZ(ladderX[ladderForL] - zombies[i].x, ladderZ[ladderForL] - zombies[i].z)
+				if d < bestDistance {
+					best = ladderForL
+					bestDistance = d
+				}
+			}
+		}
+		var ladderFor i32 = best
+		var l i32 = ladderFor
 		if l >= 0 {
 			var lx f32 = ladderX[l]
 			var lz f32 = ladderZ[l]
@@ -504,13 +467,37 @@ func zombieUpdate(i i32, dt f32) {
 		if zombies[i].attackWind <= 0.0 && pd < 1.8 && f32.abs(ty - zombies[i].y) < 1.4 {
 			var victim i32 = zombies[i].chaseTarget
 			if victim >= 100 {
-				soldierHurt(victim - 100, 10.0)
+				// is a zombie's blow on soldier s. At no health the soldier
+				// is down and fights no more.
+				var soldierHurtS i32 = victim - 100
+				if !soldiers[soldierHurtS].down {
+					soldiers[soldierHurtS].hp = soldiers[soldierHurtS].hp - 10.0
+					printf("@ev soldier hurt %d %d\n", soldierHurtS, roundI(f32.max(0.0, soldiers[soldierHurtS].hp)))
+					if soldiers[soldierHurtS].hp <= 0.0 {
+						soldiers[soldierHurtS].down = true
+						printf("@ev soldier down %d\n", soldierHurtS)
+					}
+				}
 			} else if victim >= 0 {
 				var hurt f32 = 10.0
 				if survivors[victim].kind == SurvivorGirlBoss {
 					hurt = 7.0
 				}
-				survivorHurt(victim, hurt)
+				if !(survivors[victim].hp <= 0.0) {
+					survivors[victim].hp = survivors[victim].hp - hurt
+					survivors[victim].hurtWait = 3.0
+					// before she is found she holds on, so there is someone to rescue
+					if !survivors[victim].found && survivors[victim].hp < 25.0 {
+						survivors[victim].hp = 25.0
+					}
+					if survivors[victim].hp <= 0.0 {
+						survivors[victim].hp = 0.0
+						printf("@say A survivor is down.\n")
+						printf("@ev survivordown %d\n", victim)
+					} else if survivors[victim].kind == SurvivorPanicky && survivors[victim].sayWait <= 0.0 {
+						survivorSay(victim, "Ow! Help me!")
+					}
+				}
 			} else {
 				playerHurt(9.0)
 			}
@@ -543,7 +530,14 @@ func zombieWalk(i i32, speed f32, dt f32) {
 	zombies[i].x = nx
 	zombies[i].z = nz
 	zombies[i].walk = zombies[i].walk + dt * speed * 2.6
-	zombieFall(i, dt)
+	ground := groundAt(zombies[i].x, zombies[i].z, 0.28, zombies[i].y, StepHeight)
+	if zombies[i].y > ground {
+		zombies[i].vy = zombies[i].vy - Gravity * dt
+		zombies[i].y = f32.max(ground, zombies[i].y + zombies[i].vy * dt)
+	} else {
+		zombies[i].y = ground
+		zombies[i].vy = 0.0
+	}
 	decay := clampF(1.0 - dt * 5.0, 0.0, 1.0)
 	zombies[i].vx = zombies[i].vx * decay
 	zombies[i].vz = zombies[i].vz * decay
@@ -563,12 +557,6 @@ func zombieSlide(i i32, dt f32) {
 	decay := clampF(1.0 - dt * 5.0, 0.0, 1.0)
 	zombies[i].vx = zombies[i].vx * decay
 	zombies[i].vz = zombies[i].vz * decay
-	zombieFall(i, dt)
-}
-
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func zombieFall(i i32, dt f32) {
-	global zombies
 	ground := groundAt(zombies[i].x, zombies[i].z, 0.28, zombies[i].y, StepHeight)
 	if zombies[i].y > ground {
 		zombies[i].vy = zombies[i].vy - Gravity * dt
@@ -708,44 +696,34 @@ func zombiesBake() {
 			partDraw(-0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, MaterialSkin)
 			partDraw(0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, MaterialSkin)
 		}
-		zombieBodyParts(look, shirtR, shirtG, shirtB, skinR, skinG, skinB)
-		zombieHeadParts(look, skinR, skinG, skinB, 0.6)
+		// zombieBodyParts: the torso, torn at the hem, and what goes with a look.
+		partDraw(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.52, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, MaterialPlain)
+		partDraw(0.12, 0.86, 0.12, 0.0, 0.0, 0.3, 0.18, 0.12, 0.08, 0.5, skinR * 0.8, skinG * 0.7, skinB * 0.7, MaterialSkin)
+		if look == 7 {
+			partDraw(0.0, 0.7, 0.15, 0.0, 0.0, 0.0, 0.4, 0.6, 0.04, 0.5, 0.95, 0.95, 0.92, MaterialPlain)
+		}
+		if look == 1 {
+			partDraw(0.0, 1.3, 0.155, 0.0, 0.0, 0.0, 0.1, 0.1, 0.02, 0.5, 0.1, 0.1, 0.1, MaterialPlain)
+		}
+		// zombieHeadParts: the head with the hat of the look and its hair.
+		hat := 0
+		if look == 0 || look == 5 {
+			hat = 1
+		} else if look == 6 {
+			hat = 2
+		} else if look == 3 {
+			hat = 3
+		}
+		headDraw(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, 0.6)
+		if look == 3 || look == 4 {
+			partDraw(0.0, 1.66, -0.1, 0.0, 0.0, 0.0, 0.34, 0.3, 0.18, 0.5, 0.35, 0.25, 0.15, MaterialPlain)
+		}
 		modelEnd(ModelZombie + look)
 		modelBegin(ModelZombieFar + look)
 		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.46, 0.9, 0.24, 0.5, legR, legG, legB, MaterialPlain)
 		partDraw(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.56, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, MaterialPlain)
 		partDraw(0.0, 1.56, 0.0, 0.0, 0.0, 0.0, 0.3, 0.32, 0.3, 0.5, skinR, skinG, skinB, MaterialPlain)
 		modelEnd(ModelZombieFar + look)
-	}
-}
-
-// zombieBodyParts: the torso, torn at the hem, and what goes with a look.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func zombieBodyParts(look i32, shirtR f32, shirtG f32, shirtB f32, skinR f32, skinG f32, skinB f32) {
-	partDraw(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.52, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, MaterialPlain)
-	partDraw(0.12, 0.86, 0.12, 0.0, 0.0, 0.3, 0.18, 0.12, 0.08, 0.5, skinR * 0.8, skinG * 0.7, skinB * 0.7, MaterialSkin)
-	if look == 7 {
-		partDraw(0.0, 0.7, 0.15, 0.0, 0.0, 0.0, 0.4, 0.6, 0.04, 0.5, 0.95, 0.95, 0.92, MaterialPlain)
-	}
-	if look == 1 {
-		partDraw(0.0, 1.3, 0.155, 0.0, 0.0, 0.0, 0.1, 0.1, 0.02, 0.5, 0.1, 0.1, 0.1, MaterialPlain)
-	}
-}
-
-// zombieHeadParts: the head with the hat of the look and its hair.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func zombieHeadParts(look i32, skinR f32, skinG f32, skinB f32, glow f32) {
-	hat := 0
-	if look == 0 || look == 5 {
-		hat = 1
-	} else if look == 6 {
-		hat = 2
-	} else if look == 3 {
-		hat = 3
-	}
-	headDraw(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, glow)
-	if look == 3 || look == 4 {
-		partDraw(0.0, 1.66, -0.1, 0.0, 0.0, 0.0, 0.34, 0.3, 0.18, 0.5, 0.35, 0.25, 0.15, MaterialPlain)
 	}
 }
 
@@ -786,7 +764,14 @@ func zombieDraw(i i32, time f32) {
 			partDraw(-0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, MaterialSkin)
 			partDraw(0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, MaterialSkin)
 		}
-		zombieBodyParts(zb.look, shirtR, shirtG, shirtB, skinR, skinG, skinB)
+		partDraw(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.52, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, MaterialPlain)
+		partDraw(0.12, 0.86, 0.12, 0.0, 0.0, 0.3, 0.18, 0.12, 0.08, 0.5, skinR * 0.8, skinG * 0.7, skinB * 0.7, MaterialSkin)
+		if zb.look == 7 {
+			partDraw(0.0, 0.7, 0.15, 0.0, 0.0, 0.0, 0.4, 0.6, 0.04, 0.5, 0.95, 0.95, 0.92, MaterialPlain)
+		}
+		if zb.look == 1 {
+			partDraw(0.0, 1.3, 0.155, 0.0, 0.0, 0.0, 0.1, 0.1, 0.02, 0.5, 0.1, 0.1, 0.1, MaterialPlain)
+		}
 	}
 	if !zb.heart {
 		partDraw(-0.08, 1.15, 0.15, 0.0, 0.0, 0.0, 0.18, 0.18, 0.04, 0.5, 0.4, 0.02, 0.03, MaterialBlood)
@@ -818,7 +803,18 @@ func zombieDraw(i i32, time f32) {
 			partDraw(0.0, 1.53, 0.16, 0.0, 0.0, 0.0, 0.27, 0.12, 0.1, 0.0, 0.42, 0.02, 0.03, MaterialBlood)
 		}
 		if !baked {
-			zombieHeadParts(zb.look, skinR, skinG, skinB, 0.0)
+			hat := 0
+			if zb.look == 0 || zb.look == 5 {
+				hat = 1
+			} else if zb.look == 6 {
+				hat = 2
+			} else if zb.look == 3 {
+				hat = 3
+			}
+			headDraw(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, 0.0)
+			if zb.look == 3 || zb.look == 4 {
+				partDraw(0.0, 1.66, -0.1, 0.0, 0.0, 0.0, 0.34, 0.3, 0.18, 0.5, 0.35, 0.25, 0.15, MaterialPlain)
+			}
 		}
 	} else {
 		partDraw(0.0, 1.54, 0.02, 0.0, 0.0, 0.0, 0.16, 0.08, 0.16, 0.5, 0.42, 0.02, 0.03, MaterialBlood)
@@ -826,42 +822,4 @@ func zombieDraw(i i32, time f32) {
 	if baked {
 		modelDraw(ModelZombie + zb.look % 8, zb.x, zb.y - zb.kneel * 0.45, zb.z, zb.yaw, lean, 0.0, 0.0)
 	}
-}
-
-// zombiesStuckCheck reports any zombie that starts inside a solid, where
-// it could never move. v1 had three such at the foot of the tower.
-// task 00086 R01 Fon, 00098 R02, 00134 R05, 00208 R14
-func zombiesStuckCheck() {
-	global zombies, zombieCount
-	var i i32
-	for i = 0; i < zombieCount; i++ {
-		var x f32 = zombies[i].x
-		var z f32 = zombies[i].z
-		if solidAt(x, z, 0.28, 0.45, 1.7) >= 0 {
-			printf("@ev stuck %d\n", i)
-		}
-	}
-}
-
-// zombieWakeNear is whether a sleeping zombie has a survivor the zombies
-// go for, or a soldier on his feet, within 14 meters (task 0024).
-// task 00086 R01 Fof, 00098 R02, 00134 R05, 00208 R14
-func zombieWakeNear(i i32) bool {
-	global zombies, preyX, preyY, preyZ, preyCount, soldiers, soldierCount
-	var zx f32 = zombies[i].x
-	var zz f32 = zombies[i].z
-	var k i32
-	for k = 0; k < preyCount; k++ {
-		if f32.abs(preyX[k] - zx) < 14.0 && f32.abs(preyZ[k] - zz) < 14.0 && f32.abs(preyY[k] - zombies[i].y) < 4.0 {
-			return true
-		}
-	}
-	if zx > BaseMinX - 14.0 && zx < BaseMaxX + 14.0 && zz > BaseMinZ - 14.0 && zz < BaseMaxZ + 14.0 {
-		for k = 0; k < soldierCount; k++ {
-			if !soldiers[k].down && f32.abs(soldiers[k].x - zx) < 14.0 && f32.abs(soldiers[k].z - zz) < 14.0 {
-				return true
-			}
-		}
-	}
-	return false
 }

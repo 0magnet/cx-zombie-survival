@@ -6,7 +6,7 @@
 - Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R02`
-- Count: 92 (line numbers count without the `// task` comments)
+- Count: 80 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -37,38 +37,26 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `outskirts.cx:231` `func waterTowerDraw`: declaration 9 of 10 in the file
 - `outskirts.cx:247` `func sawhorseDraw`: declaration 10 of 10 in the file
 - `outskirts.cx:38` `func outskirtsBuild`: declaration 4 of 10 in the file
-- `vertical.cx:155` `func ladderFor`: declaration 21 of 33 in the file
-- `vertical.cx:15` `enum Ladder`: declaration 2 of 33 in the file
-- `vertical.cx:16` `enum LadderClimb`: declaration 3 of 33 in the file
-- `vertical.cx:174` `func ladderGrabTry`: declaration 22 of 33 in the file
-- `vertical.cx:17` `enum LadderZombie`: declaration 4 of 33 in the file
-- `vertical.cx:18` `enum LadderSurvivor`: declaration 5 of 33 in the file
-- `vertical.cx:201` `func ladderDownNear`: declaration 23 of 33 in the file
-- `vertical.cx:212` `func ladderDownStart`: declaration 24 of 33 in the file
-- `vertical.cx:229` `func ladderMove`: declaration 25 of 33 in the file
-- `vertical.cx:22` `var ladderX`: declaration 6 of 33 in the file
-- `vertical.cx:23` `var ladderZ`: declaration 7 of 33 in the file
-- `vertical.cx:24` `var ladderBottom`: declaration 8 of 33 in the file
-- `vertical.cx:25` `var ladderTop`: declaration 9 of 33 in the file
-- `vertical.cx:26` `var ladderFaceX`: declaration 10 of 33 in the file
-- `vertical.cx:27` `var ladderFaceZ`: declaration 11 of 33 in the file
-- `vertical.cx:280` `func ledgeGrabTry`: declaration 26 of 33 in the file
-- `vertical.cx:28` `var ladderExitX`: declaration 12 of 33 in the file
-- `vertical.cx:29` `var ladderExitZ`: declaration 13 of 33 in the file
-- `vertical.cx:30` `var ladderCount`: declaration 14 of 33 in the file
-- `vertical.cx:33` `func ladderAdd`: declaration 15 of 33 in the file
-- `vertical.cx:349` `func hangMove`: declaration 27 of 33 in the file
-- `vertical.cx:413` `func solidUnder`: declaration 28 of 33 in the file
-- `vertical.cx:431` `func surfaceCheck`: declaration 29 of 33 in the file
-- `vertical.cx:455` `func zombieLadderClimb`: declaration 30 of 33 in the file
-- `vertical.cx:472` `func survivorLadderClimb`: declaration 31 of 33 in the file
-- `vertical.cx:492` `func survivorUpward`: declaration 32 of 33 in the file
-- `vertical.cx:521` `func verticalDraw`: declaration 33 of 33 in the file
-- `vertical.cx:60` `func gratingAdd`: declaration 16 of 33 in the file
-- `vertical.cx:65` `func planksAdd`: declaration 17 of 33 in the file
-- `vertical.cx:70` `func railAdd`: declaration 18 of 33 in the file
-- `vertical.cx:74` `func poleAdd`: declaration 19 of 33 in the file
-- `vertical.cx:84` `func verticalBuild`: declaration 20 of 33 in the file
+- `vertical.cx:154` `func verticalDraw`: declaration 21 of 21 in the file
+- `vertical.cx:15` `enum Ladder`: declaration 2 of 21 in the file
+- `vertical.cx:16` `enum LadderClimb`: declaration 3 of 21 in the file
+- `vertical.cx:17` `enum LadderZombie`: declaration 4 of 21 in the file
+- `vertical.cx:18` `enum LadderSurvivor`: declaration 5 of 21 in the file
+- `vertical.cx:22` `var ladderX`: declaration 6 of 21 in the file
+- `vertical.cx:23` `var ladderZ`: declaration 7 of 21 in the file
+- `vertical.cx:24` `var ladderBottom`: declaration 8 of 21 in the file
+- `vertical.cx:25` `var ladderTop`: declaration 9 of 21 in the file
+- `vertical.cx:26` `var ladderFaceX`: declaration 10 of 21 in the file
+- `vertical.cx:27` `var ladderFaceZ`: declaration 11 of 21 in the file
+- `vertical.cx:28` `var ladderExitX`: declaration 12 of 21 in the file
+- `vertical.cx:29` `var ladderExitZ`: declaration 13 of 21 in the file
+- `vertical.cx:30` `var ladderCount`: declaration 14 of 21 in the file
+- `vertical.cx:33` `func ladderAdd`: declaration 15 of 21 in the file
+- `vertical.cx:60` `func gratingAdd`: declaration 16 of 21 in the file
+- `vertical.cx:65` `func planksAdd`: declaration 17 of 21 in the file
+- `vertical.cx:70` `func railAdd`: declaration 18 of 21 in the file
+- `vertical.cx:74` `func poleAdd`: declaration 19 of 21 in the file
+- `vertical.cx:84` `func verticalBuild`: declaration 20 of 21 in the file
 - `world.cx:103` `func buildingAdd`: declaration 16 of 38 in the file
 - `world.cx:108` `func carAdd`: declaration 17 of 38 in the file
 - `world.cx:117` `func treeAdd`: declaration 18 of 38 in the file
@@ -97,9 +85,9 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `world.cx:453` `func inView`: declaration 34 of 38 in the file
 - `world.cx:465` `func worldMeshBuild`: declaration 35 of 38 in the file
 - `world.cx:47` `type Solid`: declaration 9 of 38 in the file
-- `world.cx:487` `func worldDraw`: declaration 36 of 38 in the file
-- `world.cx:495` `func solidDraw`: declaration 37 of 38 in the file
-- `world.cx:588` `func carDraw`: declaration 38 of 38 in the file
+- `world.cx:504` `func worldDraw`: declaration 36 of 38 in the file
+- `world.cx:512` `func solidDraw`: declaration 37 of 38 in the file
+- `world.cx:605` `func carDraw`: declaration 38 of 38 in the file
 - `world.cx:63` `var solids`: declaration 10 of 38 in the file
 - `world.cx:64` `var solidCount`: declaration 11 of 38 in the file
 - `world.cx:69` `var solidAdded`: declaration 12 of 38 in the file

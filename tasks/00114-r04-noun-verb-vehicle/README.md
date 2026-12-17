@@ -14,5 +14,5 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 
 ## Violations
 
-- `bus.cx:1` `bus.cx`: 8 nouns and 15 verbs in one file
+- `bus.cx:1` `bus.cx`: 8 nouns and 6 verbs in one file
 - `glider.cx:1` `glider.cx`: 4 nouns and 5 verbs in one file

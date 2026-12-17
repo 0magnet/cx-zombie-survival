@@ -6,7 +6,7 @@
 - Rule: R09, update verbs called only from main, no update chaining. See docs/rules/RULES.md.
 - Plan step: 3 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R09`
-- Count: 8 (line numbers count without the `// task` comments)
+- Count: 7 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -15,10 +15,9 @@ Main calls the update verb directly, or the per object update is inlined into it
 ## Violations
 
 - `protest.cx:42` `protestReset`: calls protestUpdate
-- `survivor.cx:216` `survivorsUpdate`: calls girlBossUpdate
-- `survivor.cx:216` `survivorsUpdate`: calls panickyUpdate
-- `survivor.cx:216` `survivorsUpdate`: calls survivorPanUpdate
-- `survivor.cx:278` `panickyUpdate`: calls survivorStep
-- `survivor.cx:356` `survivorCharge`: calls survivorStep
-- `survivor.cx:462` `girlBossUpdate`: calls survivorStep
-- `zombie.cx:247` `zombiesUpdate`: calls zombieUpdate
+- `survivor.cx:217` `panickyUpdate`: calls survivorStep
+- `survivor.cx:459` `girlBossUpdate`: calls survivorStep
+- `survivor.cx:98` `survivorsUpdate`: calls girlBossUpdate
+- `survivor.cx:98` `survivorsUpdate`: calls panickyUpdate
+- `survivor.cx:98` `survivorsUpdate`: calls survivorPanUpdate
+- `zombie.cx:152` `zombiesUpdate`: calls zombieUpdate

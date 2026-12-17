@@ -14,24 +14,24 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 ## Violations
 
-- `base.cx:205` `soldierCandidates`: global outside the state pools
-- `base.cx:206` `soldierCandidateCount`: global outside the state pools
-- `base.cx:207` `soldierCandidateWait`: global outside the state pools
-- `base.cx:404` `soldierDraw`: local struct instance outside a pool
+- `base.cx:194` `soldierCandidates`: global outside the state pools
+- `base.cx:195` `soldierCandidateCount`: global outside the state pools
+- `base.cx:196` `soldierCandidateWait`: global outside the state pools
+- `base.cx:363` `soldierDraw`: local struct instance outside a pool
 - `base.cx:50` `soldiers`: global outside the state pools
 - `base.cx:51` `soldierCount`: global outside the state pools
 - `base.cx:52` `soldierLineWait`: global outside the state pools
 - `base.cx:53` `soldierLineLast`: global outside the state pools
+- `base.cx:560` `soldierFarDraw`: local struct instance outside a pool
 - `base.cx:58` `soldierLines`: global outside the state pools
-- `base.cx:605` `soldierFarDraw`: local struct instance outside a pool
+- `clues.cx:115` `foodNames`: global outside the state pools
+- `clues.cx:122` `foodNext`: global outside the state pools
 - `clues.cx:17` `clueFound`: global outside the state pools
 - `clues.cx:18` `clueX`: global outside the state pools
 - `clues.cx:19` `clueY`: global outside the state pools
 - `clues.cx:20` `clueZ`: global outside the state pools
 - `clues.cx:21` `cluesFound`: global outside the state pools
 - `clues.cx:22` `tremorDone`: global outside the state pools
-- `clues.cx:260` `foodNames`: global outside the state pools
-- `clues.cx:267` `foodNext`: global outside the state pools
 - `clues.cx:28` `manholeWait`: global outside the state pools
 - `coast.cx:131` `story`: global outside the state pools
 - `coast.cx:147` `boat`: global outside the state pools

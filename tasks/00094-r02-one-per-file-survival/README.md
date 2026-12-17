@@ -6,7 +6,7 @@
 - Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R02`
-- Count: 50 (line numbers count without the `// task` comments)
+- Count: 47 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,53 +14,50 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 
 ## Violations
 
-- `main.cx:107` `var game`: declaration 26 of 51 in the file
-- `main.cx:1092` `func invasionSceneStart`: declaration 49 of 51 in the file
-- `main.cx:109` `func argumentNumber`: declaration 27 of 51 in the file
-- `main.cx:1104` `func invasionStage`: declaration 50 of 51 in the file
-- `main.cx:1126` `func sceneUpdateV5`: declaration 51 of 51 in the file
-- `main.cx:123` `func worldReset`: declaration 28 of 51 in the file
-- `main.cx:14` `enum SceneFinisher`: declaration 2 of 51 in the file
-- `main.cx:152` `func zombiesClear`: declaration 29 of 51 in the file
-- `main.cx:164` `func playerPlace`: declaration 30 of 51 in the file
-- `main.cx:173` `func survivorPlace`: declaration 31 of 51 in the file
-- `main.cx:184` `func sceneSetup`: declaration 32 of 51 in the file
-- `main.cx:19` `enum SceneGliderNo`: declaration 3 of 51 in the file
-- `main.cx:20` `enum SceneGlider`: declaration 4 of 51 in the file
-- `main.cx:22` `enum SceneWall`: declaration 5 of 51 in the file
-- `main.cx:25` `enum SceneGirl`: declaration 6 of 51 in the file
-- `main.cx:33` `enum SceneGirlBoss`: declaration 7 of 51 in the file
-- `main.cx:34` `enum ScenePan`: declaration 8 of 51 in the file
-- `main.cx:38` `enum SceneZombie`: declaration 9 of 51 in the file
-- `main.cx:39` `enum SceneCompanion`: declaration 10 of 51 in the file
-- `main.cx:40` `enum SceneNight`: declaration 11 of 51 in the file
-- `main.cx:43` `enum SceneFinisherLate`: declaration 12 of 51 in the file
-- `main.cx:443` `func sceneUnderPlace`: declaration 33 of 51 in the file
-- `main.cx:452` `func sceneSetupV4`: declaration 34 of 51 in the file
-- `main.cx:45` `enum SceneMelee`: declaration 13 of 51 in the file
-- `main.cx:49` `enum SceneBase`: declaration 14 of 51 in the file
-- `main.cx:56` `enum SceneBus`: declaration 15 of 51 in the file
-- `main.cx:575` `enum Trail`: declaration 35 of 51 in the file
-- `main.cx:577` `func trailUpdate`: declaration 36 of 51 in the file
-- `main.cx:60` `enum SceneMetro`: declaration 16 of 51 in the file
-- `main.cx:62` `enum SceneClue`: declaration 17 of 51 in the file
-- `main.cx:635` `func meleeDummyAdd`: declaration 37 of 51 in the file
-- `main.cx:63` `enum SceneSlide`: declaration 18 of 51 in the file
-- `main.cx:646` `func sceneUpdate`: declaration 38 of 51 in the file
-- `main.cx:66` `enum SceneStation`: declaration 19 of 51 in the file
-- `main.cx:670` `func regionUpdate`: declaration 39 of 51 in the file
-- `main.cx:67` `enum SceneGenerator`: declaration 20 of 51 in the file
-- `main.cx:696` `func boolNumber`: declaration 40 of 51 in the file
-- `main.cx:703` `func hudSend`: declaration 41 of 51 in the file
-- `main.cx:70` `enum SceneFarm`: declaration 21 of 51 in the file
-- `main.cx:726` `func main`: declaration 42 of 51 in the file
-- `main.cx:78` `enum SceneTower`: declaration 22 of 51 in the file
-- `main.cx:81` `enum SceneInvasion`: declaration 23 of 51 in the file
-- `main.cx:855` `func pickupsDraw`: declaration 43 of 51 in the file
-- `main.cx:879` `type Perf`: declaration 44 of 51 in the file
-- `main.cx:87` `enum SceneMole`: declaration 24 of 51 in the file
-- `main.cx:889` `var perf`: declaration 45 of 51 in the file
-- `main.cx:891` `func perfAdd`: declaration 46 of 51 in the file
-- `main.cx:915` `func roundI`: declaration 47 of 51 in the file
-- `main.cx:91` `type Game`: declaration 25 of 51 in the file
-- `main.cx:924` `func sceneSetupV5`: declaration 48 of 51 in the file
+- `main.cx:1007` `func sceneUnderPlace`: declaration 33 of 48 in the file
+- `main.cx:1019` `enum Trail`: declaration 34 of 48 in the file
+- `main.cx:1021` `func trailUpdate`: declaration 35 of 48 in the file
+- `main.cx:1079` `func meleeDummyAdd`: declaration 36 of 48 in the file
+- `main.cx:107` `var game`: declaration 26 of 48 in the file
+- `main.cx:1090` `func sceneUpdate`: declaration 37 of 48 in the file
+- `main.cx:109` `func argumentNumber`: declaration 27 of 48 in the file
+- `main.cx:1166` `func regionUpdate`: declaration 38 of 48 in the file
+- `main.cx:1192` `func boolNumber`: declaration 39 of 48 in the file
+- `main.cx:1199` `func hudSend`: declaration 40 of 48 in the file
+- `main.cx:123` `func worldReset`: declaration 28 of 48 in the file
+- `main.cx:1246` `func main`: declaration 41 of 48 in the file
+- `main.cx:1375` `func pickupsDraw`: declaration 42 of 48 in the file
+- `main.cx:1399` `type Perf`: declaration 43 of 48 in the file
+- `main.cx:1409` `var perf`: declaration 44 of 48 in the file
+- `main.cx:1411` `func perfAdd`: declaration 45 of 48 in the file
+- `main.cx:1435` `func roundI`: declaration 46 of 48 in the file
+- `main.cx:1444` `func invasionSceneStart`: declaration 47 of 48 in the file
+- `main.cx:1466` `func invasionStage`: declaration 48 of 48 in the file
+- `main.cx:14` `enum SceneFinisher`: declaration 2 of 48 in the file
+- `main.cx:19` `enum SceneGliderNo`: declaration 3 of 48 in the file
+- `main.cx:20` `enum SceneGlider`: declaration 4 of 48 in the file
+- `main.cx:221` `func zombiesClear`: declaration 29 of 48 in the file
+- `main.cx:22` `enum SceneWall`: declaration 5 of 48 in the file
+- `main.cx:233` `func playerPlace`: declaration 30 of 48 in the file
+- `main.cx:242` `func survivorPlace`: declaration 31 of 48 in the file
+- `main.cx:253` `func sceneSetup`: declaration 32 of 48 in the file
+- `main.cx:25` `enum SceneGirl`: declaration 6 of 48 in the file
+- `main.cx:33` `enum SceneGirlBoss`: declaration 7 of 48 in the file
+- `main.cx:34` `enum ScenePan`: declaration 8 of 48 in the file
+- `main.cx:38` `enum SceneZombie`: declaration 9 of 48 in the file
+- `main.cx:39` `enum SceneCompanion`: declaration 10 of 48 in the file
+- `main.cx:40` `enum SceneNight`: declaration 11 of 48 in the file
+- `main.cx:43` `enum SceneFinisherLate`: declaration 12 of 48 in the file
+- `main.cx:45` `enum SceneMelee`: declaration 13 of 48 in the file
+- `main.cx:49` `enum SceneBase`: declaration 14 of 48 in the file
+- `main.cx:56` `enum SceneBus`: declaration 15 of 48 in the file
+- `main.cx:60` `enum SceneMetro`: declaration 16 of 48 in the file
+- `main.cx:62` `enum SceneClue`: declaration 17 of 48 in the file
+- `main.cx:63` `enum SceneSlide`: declaration 18 of 48 in the file
+- `main.cx:66` `enum SceneStation`: declaration 19 of 48 in the file
+- `main.cx:67` `enum SceneGenerator`: declaration 20 of 48 in the file
+- `main.cx:70` `enum SceneFarm`: declaration 21 of 48 in the file
+- `main.cx:78` `enum SceneTower`: declaration 22 of 48 in the file
+- `main.cx:81` `enum SceneInvasion`: declaration 23 of 48 in the file
+- `main.cx:87` `enum SceneMole`: declaration 24 of 48 in the file
+- `main.cx:91` `type Game`: declaration 25 of 48 in the file

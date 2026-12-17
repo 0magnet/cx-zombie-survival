@@ -147,19 +147,6 @@ func farmInside(x f32, z f32) bool {
 	return x > FarmMinX && x < FarmMaxX && z > FarmMinZ && z < FarmMaxZ
 }
 
-// task 00077 R01 Fof, 00089 R02, 00125 R05, 00199 R14
-func farmTanksLeft() i32 {
-	global farmTankHp
-	var n i32 = 0
-	var k i32
-	for k = 0; k < FarmTankCount; k++ {
-		if farmTankHp[k] > 0.0 {
-			n++
-		}
-	}
-	return n
-}
-
 // farmUpdate opens the door once the generator is broken, makes zombies
 // in the vats while the farm runs and the player is in the hall, and
 // plays out the blast.
@@ -224,86 +211,11 @@ func farmUpdate(dt f32) {
 	printf("@ev farm spawn %d\n", i)
 }
 
-// farmTankInReach is the feed tank in front of the player within reach,
-// or -1, for a melee hit.
-// task 00077 R01 Fof, 00089 R02, 00125 R05, 00199 R14
-func farmTankInReach(reach f32) i32 {
-	global player, farm, farmTankHp, farmTankX, farmTankZ
-	if farm.destroyed || !player.under {
-		return -1
-	}
-	var k i32
-	for k = 0; k < FarmTankCount; k++ {
-		if farmTankHp[k] > 0.0 {
-			var dx f32 = farmTankX[k] - player.x
-			var dz f32 = farmTankZ[k] - player.z
-			d := lengthXZ(dx, dz)
-			if d < reach + 1.5 && dx * forwardX() + dz * forwardZ() > d * 0.5 {
-				return k
-			}
-		}
-	}
-	return -1
-}
-
-// farmTankShot is the feed tank a pistol round from o along d hits before
-// limit, and how far, or -1.
-// task 00077 R01 Fof, 00089 R02, 00125 R05, 00199 R14
-func farmTankShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) (i32, f32) {
-	global player, farm, farmTankHp, farmTankX, farmTankZ
-	if farm.destroyed || !player.under {
-		return -1, limit
-	}
-	var best i32 = -1
-	var bestT f32 = limit
-	var k i32
-	for k = 0; k < FarmTankCount; k++ {
-		if farmTankHp[k] > 0.0 {
-			var t f32 = raySphere(ox, oy, oz, dx, dy, dz, farmTankX[k], UnderFloor + 2.0, farmTankZ[k], 1.5)
-			if t > 0.0 && t < bestT {
-				best = k
-				bestT = t
-			}
-		}
-	}
-	return best, bestT
-}
-
-// task 00077 R01 Fon, 00089 R02, 00125 R05, 00199 R14
-func farmTankDamage(k i32, damage f32) {
-	global farm, farmTankHp, farmTankX, farmTankZ
-	if farm.destroyed || farmTankHp[k] <= 0.0 {
-		return
-	}
-	farmTankHp[k] = farmTankHp[k] - damage
-	farm.hitFlash = 0.15
-	printf("@sfx clang\n")
-	printf("@ev farm tank hit %d %d\n", k, f32.i32(f32.max(0.0, farmTankHp[k])))
-	var j i32
-	for j = 0; j < 5; j++ {
-		particleAdd(farmTankX[k] + randomBetween(-0.6, 0.6), UnderFloor + 2.2, farmTankZ[k] + 1.2, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(0.0, 2.5), 0.5, 0.05, 1.0, 0.8, 0.4, MaterialGlow)
-	}
-	if farmTankHp[k] > 0.0 {
-		return
-	}
-	printf("@sfx tear\n")
-	printf("@ev farm tank broken %d\n", k)
-	for j = 0; j < 14; j++ {
-		particleAdd(farmTankX[k] + randomBetween(-1.0, 1.0), UnderFloor + 2.5, farmTankZ[k] + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.0, 0.09, 0.35, 1.0, 0.3, MaterialGlow)
-	}
-	var left i32 = farmTanksLeft()
-	if left > 0 {
-		printf("@say One feed tank down, %d to go.\n", left)
-		return
-	}
-	farmDestroy()
-}
-
 // farmDestroy is the trigger: the vats die, the lights turn to alarm red,
 // the rock track starts and the invasion begins (6670).
 // task 00077 R01 Fon, 00089 R02, 00125 R05
 func farmDestroy() {
-	global farm, player, lightR, lightG, lightB, lightPower, lightPickWait, zombies, zombieCount
+	global farm, player, lightR, lightG, lightB, lightPower, lightPickWait, zombies, zombieCount, invasion
 	farm.destroyed = true
 	farm.blastTime = 0.0
 	var k i32
@@ -324,57 +236,19 @@ func farmDestroy() {
 	printf("@sfx blast\n")
 	printf("@ev farm destroyed\n")
 	printf("@say The last tank blows. Every vat goes dark, and the whole hall shakes from above.\n")
-	invasionStart()
-}
-
-// farmShaftUse climbs the service shaft up to the lawn, or back down.
-// task 00077 R01 Fof, 00089 R02, 00125 R05, 00199 R14
-func farmShaftNear() bool {
-	global player, farm
-	if player.under {
-		return nearPoint(FarmShaftX, UnderFloor, FarmShaftZ, 2.0)
-	}
-	return farm.hatchOpen && nearPoint(FarmShaftX, 0.0, FarmShaftZ, 2.0)
-}
-
-// task 00077 R01 Fon, 00089 R02, 00125 R05, 00199 R14
-func farmShaftUse() {
-	global player, farm
-	player.vx = 0.0
-	player.vy = 0.0
-	player.vz = 0.0
-	if player.under {
-		farm.hatchOpen = true
-		player.x = FarmShaftX - 1.6
-		player.y = 0.0
-		player.z = FarmShaftZ
-		player.yaw = 0.0 - Pi * 0.5
-		player.pitch = 0.0
-		undergroundSet(false)
-		companionsBring(false)
-		printf("@sfx clang\n")
-		printf("@ev underground 0\n")
-		printf("@ev farm shaft up\n")
-		if farm.destroyed {
-			printf("@say Up the shaft and out through a hatch in the lawn. The sky is full of them.\n")
-		} else {
-			printf("@say Up the shaft and out through a hatch in the lawn.\n")
-		}
-		return
-	}
-	player.x = FarmShaftX - 1.4
-	player.y = UnderFloor
-	player.z = FarmShaftZ + 0.6
-	player.yaw = 0.0 - Pi * 0.5
-	player.pitch = 0.0
-	undergroundSet(true)
-	companionsBring(true)
-	if !player.flashlight {
-		player.flashlight = true
-		printf("@ev flashlight 1\n")
-	}
-	printf("@ev underground 1\n")
-	printf("@ev farm shaft down\n")
+	// is the trigger's second half: the music and the first
+	// waves. Below the street the waves wait until the player comes up.
+	invasion.on = true
+	invasion.time = 0.0
+	invasion.squadWait = 2.0
+	invasion.moleWait = 6.0
+	invasion.zeppelinWait = 3.0
+	invasion.tremorWait = 4.0
+	invasion.lineWait = 4.0
+	invasion.musicNear = 1
+	invasion.musicWait = 1.0
+	printf("@music battle\n")
+	printf("@ev invasion start\n")
 }
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05

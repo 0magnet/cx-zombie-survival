@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 21 (line numbers count without the `// task` comments)
+- Count: 18 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,24 +14,21 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 ## Violations
 
-- `main.cx:1092` `invasionSceneStart`: no suffix, wants Fon
+- `main.cx:1007` `sceneUnderPlace`: no suffix, wants Fon
+- `main.cx:1021` `trailUpdate`: no suffix, wants Fon
+- `main.cx:1079` `meleeDummyAdd`: no suffix, wants Fon
+- `main.cx:1090` `sceneUpdate`: no suffix, wants Fon
 - `main.cx:109` `argumentNumber`: no suffix, wants Fof
-- `main.cx:1104` `invasionStage`: no suffix, wants Fon
-- `main.cx:1126` `sceneUpdateV5`: no suffix, wants Fon
+- `main.cx:1166` `regionUpdate`: no suffix, wants Fon
+- `main.cx:1192` `boolNumber`: no suffix, wants Fof
+- `main.cx:1199` `hudSend`: no suffix, wants Fon
 - `main.cx:123` `worldReset`: no suffix, wants Fon
-- `main.cx:152` `zombiesClear`: no suffix, wants Fon
-- `main.cx:164` `playerPlace`: no suffix, wants Fon
-- `main.cx:173` `survivorPlace`: no suffix, wants Fon
-- `main.cx:184` `sceneSetup`: no suffix, wants Fon
-- `main.cx:443` `sceneUnderPlace`: no suffix, wants Fon
-- `main.cx:452` `sceneSetupV4`: no suffix, wants Fon
-- `main.cx:577` `trailUpdate`: no suffix, wants Fon
-- `main.cx:635` `meleeDummyAdd`: no suffix, wants Fon
-- `main.cx:646` `sceneUpdate`: no suffix, wants Fon
-- `main.cx:670` `regionUpdate`: no suffix, wants Fon
-- `main.cx:696` `boolNumber`: no suffix, wants Fof
-- `main.cx:703` `hudSend`: no suffix, wants Fon
-- `main.cx:855` `pickupsDraw`: no suffix, wants Fon
-- `main.cx:891` `perfAdd`: no suffix, wants Fon
-- `main.cx:915` `roundI`: no suffix, wants Fof
-- `main.cx:924` `sceneSetupV5`: no suffix, wants Fon
+- `main.cx:1375` `pickupsDraw`: no suffix, wants Fon
+- `main.cx:1411` `perfAdd`: no suffix, wants Fon
+- `main.cx:1435` `roundI`: no suffix, wants Fof
+- `main.cx:1444` `invasionSceneStart`: no suffix, wants Fon
+- `main.cx:1466` `invasionStage`: no suffix, wants Fon
+- `main.cx:221` `zombiesClear`: no suffix, wants Fon
+- `main.cx:233` `playerPlace`: no suffix, wants Fon
+- `main.cx:242` `survivorPlace`: no suffix, wants Fon
+- `main.cx:253` `sceneSetup`: no suffix, wants Fon

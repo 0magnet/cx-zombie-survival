@@ -142,17 +142,6 @@ func emblemDisc(radius f32, layer f32, r f32, g f32, b f32, material f32) {
 	}
 }
 
-// emblemRing draws a ring of radius in n strokes.
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func emblemRing(radius f32, width f32, n i32, layer f32, r f32, g f32, b f32, material f32) {
-	var j i32
-	for j = 0; j < n; j++ {
-		var a0 f32 = i32.f32(j) / i32.f32(n) * Pi * 2.0
-		var a1 f32 = i32.f32(j + 1) / i32.f32(n) * Pi * 2.0
-		emblemBar(f32.cos(a0) * radius, f32.sin(a0) * radius, f32.cos(a1) * radius, f32.sin(a1) * radius, width, layer, r, g, b, material)
-	}
-}
-
 // hammerSickleDraw draws the hammer and sickle in the placed plane:
 // the sickle's blade curves from its point at the right over the top and
 // down to the handle at the lower left, the hammer crosses it with its
@@ -216,7 +205,13 @@ func wolfHeadDraw(layer f32, furR f32, furG f32, furB f32) {
 // task 00081 R01 Fon, 00093 R02, 00129 R05
 func wolfInsigniaDraw(layer f32) {
 	emblemDisc(1.08, layer, 0.04, 0.035, 0.035, MaterialPlain)
-	emblemRing(1.0, 0.16, 10, layer + 1.0, 0.75, 0.05, 0.04, MaterialPlain)
+	var emblemRingLayer f32 = layer + 1.0
+	var j i32
+	for j = 0; j < 10; j++ {
+		var a0 f32 = i32.f32(j) / i32.f32(10) * Pi * 2.0
+		var a1 f32 = i32.f32(j + 1) / i32.f32(10) * Pi * 2.0
+		emblemBar(f32.cos(a0) * 1.0, f32.sin(a0) * 1.0, f32.cos(a1) * 1.0, f32.sin(a1) * 1.0, 0.16, emblemRingLayer, 0.75, 0.05, 0.04, MaterialPlain)
+	}
 	wolfHeadDraw(layer + 1.0, 0.66, 0.66, 0.7)
 }
 
@@ -482,7 +477,7 @@ var rallyBuffer i32
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05
 func rallyBakeStep() {
-	global rallyBakeNext, rallyReady, capture
+	global rallyBakeNext, rallyReady, capture, renderer, rallyArray, rallyBuffer
 	if rallyReady {
 		return
 	}
@@ -497,24 +492,196 @@ func rallyBakeStep() {
 	capture.local = true
 	if u == 0 {
 		modelBegin(ModelRallyGround)
-		rallyGroundParts(0)
+		// rallyGroundParts: the stepped plinth and its fire, the torch posts, the
+		// banner masts round the circle, the standard and backdrop of the Order
+		// of the Wolf and the banner down the water tower.
+		var j i32
+		if 0 == 0 {
+		objectSet(RallyX, 0.0, RallyZ, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.4, 0.45, 6.4, 0.5, 0.2, 0.19, 0.18, MaterialPavement)
+		partDraw(0.0, 0.45, 0.0, 0.0, 0.0, 0.0, 4.6, 0.45, 4.6, 0.5, 0.17, 0.16, 0.15, MaterialPavement)
+		partDraw(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 3.0, 0.45, 3.0, 0.5, 0.15, 0.14, 0.13, MaterialPavement)
+		// red cloth over each face of the lower steps, with a gold edge
+		for j = 0; j < 4; j++ {
+			var a f32 = i32.f32(j) * Pi * 0.5
+			objectSet(RallyX + f32.sin(a) * 3.22, 0.0, RallyZ + f32.cos(a) * 3.22, a, 0.0, 0.0, false)
+			partDraw(0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 4.0, 0.4, 0.04, 0.5, RedR, RedG, RedB, MaterialCanvas)
+			emblemPlace(0.0, 0.25, 0.03, 0.0, 0.0, 0.17)
+			hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 0)
+		}
+		brazierParts(RallyX, RallyZ, 2.4)
+		objectSet(RallyX, 0.0, RallyZ, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, MaterialMetal)
+		partDraw(0.0, 1.35, 0.0, 0.0, Pi * 0.25, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, MaterialMetal)
+		for j = 0; j < 10; j++ {
+			var a f32 = i32.f32(j) * Pi * 0.2 + 0.31
+			torchPostParts(RallyX + f32.sin(a) * 11.5, RallyZ + f32.cos(a) * 11.5, 3.6)
+		}
+		// four masts on the corners, facing the fire
+		for j = 0; j < 4; j++ {
+			var a f32 = Pi * 0.25 + i32.f32(j) * Pi * 0.5
+			bannerMastParts(RallyX + f32.sin(a) * 19.0, RallyZ + f32.cos(a) * 19.0, a + Pi, 12.0, 3.4, j % 2)
+		}
+		}
+		if 0 == 1 {
+		// the backdrop north of the fire: a frame with three tall banners
+		var bz f32 = RallyZ + 11.0
+		objectSet(RallyX, 0.0, bz, Pi, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 15.0, 1.2, 3.0, 0.5, 0.18, 0.17, 0.16, MaterialPavement)
+		partDraw(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		partDraw(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		partDraw(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		emblemPlace(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
+		hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
+		emblemPlace(0.0, 17.2, 0.0, Pi, 0.0, 1.8)
+		hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
+		for j = 0; j < 3; j++ {
+			var kind i32 = 0
+			if j == 1 {
+				kind = 1
+			}
+			objectSet(RallyX + (i32.f32(j) - 1.0) * 4.6, 14.6, bz, Pi, 0.0, 0.0, false)
+			bannerParts(3.8, 13.0, kind)
+		}
+		// searchlight beams rise from a ring round the rally into the night
+		for j = 0; j < 8; j++ {
+			var a f32 = i32.f32(j) * Pi * 0.25 + Pi * 0.125
+			objectSet(RallyX + f32.sin(a) * 24.0, 0.0, RallyZ + f32.cos(a) * 24.0, a, 0.0, 0.0, false)
+			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 0.8, 1.2, 0.5, 0.12, 0.11, 0.1, MaterialMetal)
+			partDraw(0.0, 0.8, 0.0, -0.16, 0.0, 0.0, 0.45, 70.0, 0.45, 0.5, 0.22, 0.2, 0.17, MaterialGlow)
+		}
+		// the standard of the Order of the Wolf in front of the backdrop
+		objectSet(RallyX, 0.0, RallyZ + 4.4, Pi, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 5.4, 0.12, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		emblemPlace(0.0, 5.9, 0.0, 0.0, 0.0, 0.5)
+		wolfInsigniaDraw(0.0)
+		emblemPlace(0.0, 5.9, 0.0, Pi, 0.0, 0.5)
+		wolfInsigniaDraw(0.0)
+		objectSet(RallyX, 5.2, RallyZ + 4.4, Pi, 0.0, 0.0, false)
+		bannerParts(1.4, 2.6, 1)
+		// down the water tower's tank, facing the avenue
+		objectSet(179.5 + 0.5, 15.6, 21.5 + 0.5 - 3.35, Pi, 0.0, 0.0, false)
+		bannerParts(3.0, 10.5, 0)
+		}
 	} else if u == 1 {
-		rallyGroundParts(1)
+		var j i32
+		if 1 == 0 {
+		objectSet(RallyX, 0.0, RallyZ, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.4, 0.45, 6.4, 0.5, 0.2, 0.19, 0.18, MaterialPavement)
+		partDraw(0.0, 0.45, 0.0, 0.0, 0.0, 0.0, 4.6, 0.45, 4.6, 0.5, 0.17, 0.16, 0.15, MaterialPavement)
+		partDraw(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 3.0, 0.45, 3.0, 0.5, 0.15, 0.14, 0.13, MaterialPavement)
+		// red cloth over each face of the lower steps, with a gold edge
+		for j = 0; j < 4; j++ {
+			var a f32 = i32.f32(j) * Pi * 0.5
+			objectSet(RallyX + f32.sin(a) * 3.22, 0.0, RallyZ + f32.cos(a) * 3.22, a, 0.0, 0.0, false)
+			partDraw(0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 4.0, 0.4, 0.04, 0.5, RedR, RedG, RedB, MaterialCanvas)
+			emblemPlace(0.0, 0.25, 0.03, 0.0, 0.0, 0.17)
+			hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 0)
+		}
+		brazierParts(RallyX, RallyZ, 2.4)
+		objectSet(RallyX, 0.0, RallyZ, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, MaterialMetal)
+		partDraw(0.0, 1.35, 0.0, 0.0, Pi * 0.25, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, MaterialMetal)
+		for j = 0; j < 10; j++ {
+			var a f32 = i32.f32(j) * Pi * 0.2 + 0.31
+			torchPostParts(RallyX + f32.sin(a) * 11.5, RallyZ + f32.cos(a) * 11.5, 3.6)
+		}
+		// four masts on the corners, facing the fire
+		for j = 0; j < 4; j++ {
+			var a f32 = Pi * 0.25 + i32.f32(j) * Pi * 0.5
+			bannerMastParts(RallyX + f32.sin(a) * 19.0, RallyZ + f32.cos(a) * 19.0, a + Pi, 12.0, 3.4, j % 2)
+		}
+		}
+		if 1 == 1 {
+		// the backdrop north of the fire: a frame with three tall banners
+		var bz f32 = RallyZ + 11.0
+		objectSet(RallyX, 0.0, bz, Pi, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 15.0, 1.2, 3.0, 0.5, 0.18, 0.17, 0.16, MaterialPavement)
+		partDraw(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		partDraw(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		partDraw(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		emblemPlace(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
+		hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
+		emblemPlace(0.0, 17.2, 0.0, Pi, 0.0, 1.8)
+		hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
+		for j = 0; j < 3; j++ {
+			var kind i32 = 0
+			if j == 1 {
+				kind = 1
+			}
+			objectSet(RallyX + (i32.f32(j) - 1.0) * 4.6, 14.6, bz, Pi, 0.0, 0.0, false)
+			bannerParts(3.8, 13.0, kind)
+		}
+		// searchlight beams rise from a ring round the rally into the night
+		for j = 0; j < 8; j++ {
+			var a f32 = i32.f32(j) * Pi * 0.25 + Pi * 0.125
+			objectSet(RallyX + f32.sin(a) * 24.0, 0.0, RallyZ + f32.cos(a) * 24.0, a, 0.0, 0.0, false)
+			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 0.8, 1.2, 0.5, 0.12, 0.11, 0.1, MaterialMetal)
+			partDraw(0.0, 0.8, 0.0, -0.16, 0.0, 0.0, 0.45, 70.0, 0.45, 0.5, 0.22, 0.2, 0.17, MaterialGlow)
+		}
+		// the standard of the Order of the Wolf in front of the backdrop
+		objectSet(RallyX, 0.0, RallyZ + 4.4, Pi, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 5.4, 0.12, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		emblemPlace(0.0, 5.9, 0.0, 0.0, 0.0, 0.5)
+		wolfInsigniaDraw(0.0)
+		emblemPlace(0.0, 5.9, 0.0, Pi, 0.0, 0.5)
+		wolfInsigniaDraw(0.0)
+		objectSet(RallyX, 5.2, RallyZ + 4.4, Pi, 0.0, 0.0, false)
+		bannerParts(1.4, 2.6, 1)
+		// down the water tower's tank, facing the avenue
+		objectSet(179.5 + 0.5, 15.6, 21.5 + 0.5 - 3.35, Pi, 0.0, 0.0, false)
+		bannerParts(3.0, 10.5, 0)
+		}
 		modelEnd(ModelRallyGround)
 	} else if u < 4 {
 		modelBegin(ModelRallyCrowd + u - 2)
-		rallyCrowdParts(u - 2)
+		// rallyCrowdParts: eighteen brown shirts in a circle round the fire, all
+		// facing it, fists raised in frame 1, and four wolf officers guarding the
+		// standard, facing out.
+		// The crowd is drawn one figure at a time from four small models, so the
+		// bake stays short: a man with his arm down, one with his fist raised,
+		// and a torch bearer in two flicker frames. The guards of the standard
+		// are wolf officers.
+		var frame i32 = u - 2
+		brownShirtParts(0.0, frame, false)
 		modelEnd(ModelRallyCrowd + u - 2)
 	} else if u < 6 {
 		modelBegin(ModelRallyArms + u - 4)
-		rallyTorchParts(u - 4)
+		var frame i32 = u - 4
+		brownShirtParts(0.0, 2, false)
+		flameParts(0.36, 2.3, 0.48, 0.34, frame * 2)
 		modelEnd(ModelRallyArms + u - 4)
 	} else if u < 10 {
 		modelBegin(ModelRallyFlames + u - 6)
-		rallyFlamesParts(u - 6)
+		var frame i32 = u - 6
+		flameParts(RallyX, 2.4, RallyZ, 1.6, frame)
+		var j i32
+		for j = 0; j < 10; j++ {
+			var a f32 = i32.f32(j) * Pi * 0.2 + 0.31
+			flameParts(RallyX + f32.sin(a) * 11.5, 3.75, RallyZ + f32.cos(a) * 11.5, 0.55, (frame + j) % RallyFlameFrames)
+		}
+		for j = 0; j < 4; j++ {
+			flameParts(106.0 + i32.f32(j) * 20.0, 1.25, -7.4, 0.8, (frame + j) % RallyFlameFrames)
+			flameParts(116.0 + i32.f32(j) * 20.0, 1.25, 7.4, 0.8, (frame + j + 1) % RallyFlameFrames)
+		}
+		flameParts(-7.3, 1.25, 20.0, 0.8, frame)
+		flameParts(7.3, 1.25, 20.0, 0.8, (frame + 1) % RallyFlameFrames)
+		flameParts(-7.3, 1.25, 44.0, 0.8, (frame + 2) % RallyFlameFrames)
+		flameParts(7.3, 1.25, 44.0, 0.8, (frame + 3) % RallyFlameFrames)
 		modelEnd(ModelRallyFlames + u - 6)
 	} else if u < 14 {
-		rallyRankParts(u - 10)
+		// rallyRankParts: a rank of the torch procession, two men side by side.
+		var f i32 = u - 10
+		var swing f32 = f32.sin((i32.f32(f) + 0.5) / i32.f32(RallyRankFrames) * Pi * 2.0) * 0.5
+		modelBegin(ModelRallyRank + f)
+		var j i32
+		for j = 0; j < 2; j++ {
+			var x f32 = (i32.f32(j) - 0.5) * 1.3
+			objectSet(x, 0.0, 0.0, 0.0, 0.0, 0.0, false)
+			brownShirtParts(swing, 2, false)
+			flameParts(x + 0.36, 2.3, 0.48, 0.34, f % RallyFlameFrames)
+		}
+		modelEnd(ModelRallyRank + f)
 	} else if u == 14 {
 		modelBegin(ModelStreetDressing)
 		streetDressingParts(0)
@@ -525,7 +692,28 @@ func rallyBakeStep() {
 		modelEnd(ModelStreetDressing)
 	} else if u == 17 {
 		modelBegin(ModelFarmDressing)
-		farmDressingParts()
+		// farmDressingParts: the hall of the farm shows who built it, banners on
+		// the wall behind the feed tanks and on the ends of the hall.
+		var f f32 = UnderFloor
+		var j i32
+		// four banners hang from the ceiling over the aisle, in front of the
+		// feed main, so the tanks are seen under them
+		for j = 0; j < 4; j++ {
+			var kind i32 = 0
+			if j == 1 || j == 2 {
+				kind = 1
+			}
+			var x f32 = 158.0 + i32.f32(j) * 9.4
+			if j > 1 {
+				x = x + 1.4
+			}
+			objectSet(x, f + 9.0, 42.4, 0.0, 0.0, 0.0, false)
+			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.0, 0.06, 0.055, 0.05, MaterialMetal)
+			objectSet(x, f + 8.6, 42.4, 0.0, 0.0, 0.0, false)
+			bannerParts(2.8, 4.6, kind)
+		}
+		facadeBannerParts(FarmMinX + 0.3, f + 8.7, 46.0, Pi * 0.5, 2.8, 4.2, 0)
+		facadeBannerParts(FarmMaxX - 0.3, f + 8.7, 46.0, 0.0 - Pi * 0.5, 2.8, 4.2, 1)
 		modelEnd(ModelFarmDressing)
 	} else if u == 18 {
 		modelBegin(ModelHall)
@@ -562,150 +750,23 @@ func rallyBakeStep() {
 	capture.on = false
 	capture.local = false
 	if u == RallyBakeUnits - 1 {
-		rallyUpload()
+		rallyArray = gl.GenVertexArrays(1, 0)
+		gl.BindVertexArray(rallyArray)
+		rallyBuffer = gl.GenBuffers(1, 0)
+		gl.BindBuffer(gl.ARRAY_BUFFER, rallyBuffer)
+		gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
+		gl.EnableVertexAttribArray(0)
+		gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
+		gl.EnableVertexAttribArray(1)
+		gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
+		gl.EnableVertexAttribArray(2)
+		gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
+		gl.BindVertexArray(renderer.vertexArray)
+		var empty []ui8
+		capture.bytes = empty
+		rallyReady = true
+		printf("@ev rally baked models %d vertices %d\n", ModelRallyArms + RallyCrowdFrames, capture.vertices)
 	}
-}
-
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00167 R09, 00203 R14
-func rallyBakeFinish() {
-	global rallyReady
-	for !rallyReady {
-		rallyBakeStep()
-	}
-}
-
-// rallyRankParts: a rank of the torch procession, two men side by side.
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func rallyRankParts(f i32) {
-	var swing f32 = f32.sin((i32.f32(f) + 0.5) / i32.f32(RallyRankFrames) * Pi * 2.0) * 0.5
-	modelBegin(ModelRallyRank + f)
-	var j i32
-	for j = 0; j < 2; j++ {
-		var x f32 = (i32.f32(j) - 0.5) * 1.3
-		objectSet(x, 0.0, 0.0, 0.0, 0.0, 0.0, false)
-		brownShirtParts(swing, 2, false)
-		flameParts(x + 0.36, 2.3, 0.48, 0.34, f % RallyFlameFrames)
-	}
-	modelEnd(ModelRallyRank + f)
-}
-
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func rallyUpload() {
-	global capture, renderer, rallyArray, rallyBuffer, rallyReady
-	rallyArray = gl.GenVertexArrays(1, 0)
-	gl.BindVertexArray(rallyArray)
-	rallyBuffer = gl.GenBuffers(1, 0)
-	gl.BindBuffer(gl.ARRAY_BUFFER, rallyBuffer)
-	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
-	gl.EnableVertexAttribArray(0)
-	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
-	gl.EnableVertexAttribArray(1)
-	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
-	gl.EnableVertexAttribArray(2)
-	gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
-	gl.BindVertexArray(renderer.vertexArray)
-	var empty []ui8
-	capture.bytes = empty
-	rallyReady = true
-	printf("@ev rally baked models %d vertices %d\n", ModelRallyArms + RallyCrowdFrames, capture.vertices)
-}
-
-// rallyGroundParts: the stepped plinth and its fire, the torch posts, the
-// banner masts round the circle, the standard and backdrop of the Order
-// of the Wolf and the banner down the water tower.
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func rallyGroundParts(part i32) {
-	var j i32
-	if part == 0 {
-	objectSet(RallyX, 0.0, RallyZ, 0.0, 0.0, 0.0, false)
-	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.4, 0.45, 6.4, 0.5, 0.2, 0.19, 0.18, MaterialPavement)
-	partDraw(0.0, 0.45, 0.0, 0.0, 0.0, 0.0, 4.6, 0.45, 4.6, 0.5, 0.17, 0.16, 0.15, MaterialPavement)
-	partDraw(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 3.0, 0.45, 3.0, 0.5, 0.15, 0.14, 0.13, MaterialPavement)
-	// red cloth over each face of the lower steps, with a gold edge
-	for j = 0; j < 4; j++ {
-		var a f32 = i32.f32(j) * Pi * 0.5
-		objectSet(RallyX + f32.sin(a) * 3.22, 0.0, RallyZ + f32.cos(a) * 3.22, a, 0.0, 0.0, false)
-		partDraw(0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 4.0, 0.4, 0.04, 0.5, RedR, RedG, RedB, MaterialCanvas)
-		emblemPlace(0.0, 0.25, 0.03, 0.0, 0.0, 0.17)
-		hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 0)
-	}
-	brazierParts(RallyX, RallyZ, 2.4)
-	objectSet(RallyX, 0.0, RallyZ, 0.0, 0.0, 0.0, false)
-	partDraw(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, MaterialMetal)
-	partDraw(0.0, 1.35, 0.0, 0.0, Pi * 0.25, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, MaterialMetal)
-	for j = 0; j < 10; j++ {
-		var a f32 = i32.f32(j) * Pi * 0.2 + 0.31
-		torchPostParts(RallyX + f32.sin(a) * 11.5, RallyZ + f32.cos(a) * 11.5, 3.6)
-	}
-	// four masts on the corners, facing the fire
-	for j = 0; j < 4; j++ {
-		var a f32 = Pi * 0.25 + i32.f32(j) * Pi * 0.5
-		bannerMastParts(RallyX + f32.sin(a) * 19.0, RallyZ + f32.cos(a) * 19.0, a + Pi, 12.0, 3.4, j % 2)
-	}
-	}
-	if part == 1 {
-	// the backdrop north of the fire: a frame with three tall banners
-	var bz f32 = RallyZ + 11.0
-	objectSet(RallyX, 0.0, bz, Pi, 0.0, 0.0, false)
-	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 15.0, 1.2, 3.0, 0.5, 0.18, 0.17, 0.16, MaterialPavement)
-	partDraw(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
-	partDraw(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
-	partDraw(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
-	emblemPlace(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
-	hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
-	emblemPlace(0.0, 17.2, 0.0, Pi, 0.0, 1.8)
-	hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
-	for j = 0; j < 3; j++ {
-		var kind i32 = 0
-		if j == 1 {
-			kind = 1
-		}
-		objectSet(RallyX + (i32.f32(j) - 1.0) * 4.6, 14.6, bz, Pi, 0.0, 0.0, false)
-		bannerParts(3.8, 13.0, kind)
-	}
-	// searchlight beams rise from a ring round the rally into the night
-	for j = 0; j < 8; j++ {
-		var a f32 = i32.f32(j) * Pi * 0.25 + Pi * 0.125
-		objectSet(RallyX + f32.sin(a) * 24.0, 0.0, RallyZ + f32.cos(a) * 24.0, a, 0.0, 0.0, false)
-		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 0.8, 1.2, 0.5, 0.12, 0.11, 0.1, MaterialMetal)
-		partDraw(0.0, 0.8, 0.0, -0.16, 0.0, 0.0, 0.45, 70.0, 0.45, 0.5, 0.22, 0.2, 0.17, MaterialGlow)
-	}
-	// the standard of the Order of the Wolf in front of the backdrop
-	objectSet(RallyX, 0.0, RallyZ + 4.4, Pi, 0.0, 0.0, false)
-	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 5.4, 0.12, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
-	emblemPlace(0.0, 5.9, 0.0, 0.0, 0.0, 0.5)
-	wolfInsigniaDraw(0.0)
-	emblemPlace(0.0, 5.9, 0.0, Pi, 0.0, 0.5)
-	wolfInsigniaDraw(0.0)
-	objectSet(RallyX, 5.2, RallyZ + 4.4, Pi, 0.0, 0.0, false)
-	bannerParts(1.4, 2.6, 1)
-	// down the water tower's tank, facing the avenue
-	objectSet(179.5 + 0.5, 15.6, 21.5 + 0.5 - 3.35, Pi, 0.0, 0.0, false)
-	bannerParts(3.0, 10.5, 0)
-	}
-}
-
-// rallyCrowdParts: eighteen brown shirts in a circle round the fire, all
-// facing it, fists raised in frame 1, and four wolf officers guarding the
-// standard, facing out.
-// The crowd is drawn one figure at a time from four small models, so the
-// bake stays short: a man with his arm down, one with his fist raised,
-// and a torch bearer in two flicker frames. The guards of the standard
-// are wolf officers.
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func rallyCrowdParts(frame i32) {
-	brownShirtParts(0.0, frame, false)
-}
-
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func rallyTorchParts(frame i32) {
-	brownShirtParts(0.0, 2, false)
-	flameParts(0.36, 2.3, 0.48, 0.34, frame * 2)
-}
-
-// task 00081 R01 Fof, 00093 R02, 00129 R05, 00203 R14
-func rallyInnerAngle(j i32) f32 {
-	return Pi * 0.18 + i32.f32(j) * (Pi * 1.64 / 17.0)
 }
 
 // task 00081 R01 Fof, 00093 R02, 00129 R05
@@ -721,7 +782,8 @@ func rallyCrowdDraw(beat i32, flicker i32) {
 	global rallyTorchGone
 	var j i32
 	for j = 0; j < 18; j++ {
-		var a f32 = rallyInnerAngle(j)
+		var rallyInnerAngle f32 = Pi * 0.18 + i32.f32(j) * (Pi * 1.64 / 17.0)
+		var a f32 = rallyInnerAngle
 		modelDraw(ModelRallyCrowd + beat, RallyX + f32.sin(a) * 6.2, 0.0, RallyZ + f32.cos(a) * 6.2, a + Pi, 0.0, 0.0, 0.0)
 	}
 	for j = 0; j < 24; j++ {
@@ -737,24 +799,6 @@ func rallyCrowdDraw(beat i32, flicker i32) {
 		}
 		modelDraw(ModelTrooperWolfDown, RallyX + side * (1.3 + i32.f32(j % 2) * 1.3), 0.0, RallyZ + 4.2, Pi, 0.0, 0.0, 0.0)
 	}
-}
-
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func rallyFlamesParts(frame i32) {
-	flameParts(RallyX, 2.4, RallyZ, 1.6, frame)
-	var j i32
-	for j = 0; j < 10; j++ {
-		var a f32 = i32.f32(j) * Pi * 0.2 + 0.31
-		flameParts(RallyX + f32.sin(a) * 11.5, 3.75, RallyZ + f32.cos(a) * 11.5, 0.55, (frame + j) % RallyFlameFrames)
-	}
-	for j = 0; j < 4; j++ {
-		flameParts(106.0 + i32.f32(j) * 20.0, 1.25, -7.4, 0.8, (frame + j) % RallyFlameFrames)
-		flameParts(116.0 + i32.f32(j) * 20.0, 1.25, 7.4, 0.8, (frame + j + 1) % RallyFlameFrames)
-	}
-	flameParts(-7.3, 1.25, 20.0, 0.8, frame)
-	flameParts(7.3, 1.25, 20.0, 0.8, (frame + 1) % RallyFlameFrames)
-	flameParts(-7.3, 1.25, 44.0, 0.8, (frame + 2) % RallyFlameFrames)
-	flameParts(7.3, 1.25, 44.0, 0.8, (frame + 3) % RallyFlameFrames)
 }
 
 // streetDressingParts: the banners the invaders hang over the city and
@@ -811,32 +855,6 @@ func streetDressingParts(part i32) {
 		bannerParts(4.4, 6.5, j)
 	}
 	}
-}
-
-// farmDressingParts: the hall of the farm shows who built it, banners on
-// the wall behind the feed tanks and on the ends of the hall.
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func farmDressingParts() {
-	var f f32 = UnderFloor
-	var j i32
-	// four banners hang from the ceiling over the aisle, in front of the
-	// feed main, so the tanks are seen under them
-	for j = 0; j < 4; j++ {
-		var kind i32 = 0
-		if j == 1 || j == 2 {
-			kind = 1
-		}
-		var x f32 = 158.0 + i32.f32(j) * 9.4
-		if j > 1 {
-			x = x + 1.4
-		}
-		objectSet(x, f + 9.0, 42.4, 0.0, 0.0, 0.0, false)
-		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.0, 0.06, 0.055, 0.05, MaterialMetal)
-		objectSet(x, f + 8.6, 42.4, 0.0, 0.0, 0.0, false)
-		bannerParts(2.8, 4.6, kind)
-	}
-	facadeBannerParts(FarmMinX + 0.3, f + 8.7, 46.0, Pi * 0.5, 2.8, 4.2, 0)
-	facadeBannerParts(FarmMaxX - 0.3, f + 8.7, 46.0, 0.0 - Pi * 0.5, 2.8, 4.2, 1)
 }
 
 // ---------------------------------------------------------------- runtime
@@ -976,116 +994,14 @@ const SceneRallyFight i32 = 98
 // task 00093 R02, 00141 R06
 const SceneMoleView i32 = 99
 
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00162 R08, 00173 R10, 00203 R14
-func sceneSetupV7(scene i32) {
-	global player, generator, farm, farmTankHp, troopers, survivors, inventory, boat, moles
-	hallSceneSetup(scene)
-	if scene == SceneCompanionsStairs {
-		// the red haired girl boss follows from 30 m off, the panicky
-		// survivor from close by, and the player is at the metro stairs
-		zombiesClear(50.0, -6.0, 40.0)
-		survivorPlace(0, 36.5, -3.5, true)
-		survivors[0].order = OrderFollow
-		survivorPlace(1, 66.0, -6.0, true)
-		survivors[1].order = OrderFollow
-		inventory[ItemFlashlight] = 1
-		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
-	}
-	if scene == SceneRigLeave {
-		// on the rig deck at the cargo lift, the boat tied up at the rig dock
-		boat.x = BoatRigX
-		boat.z = BoatRigZ
-		boat.yaw = Pi * 0.5
-		playerPlace(RigLiftX, RigDeck, 195.0, Pi, 0.0)
-	}
-	if scene == SceneTrooperLoot {
-		// three invaders close in front, holding fire, one shot from dying
-		zombiesClear(124.0, -2.0, 30.0)
-		invasionSceneStart()
-		playerPlace(121.0, 0.0, -2.0, Pi * 0.5, 0.0)
-		trooperAdd(124.5, -2.0)
-		trooperAdd(124.5, -3.2)
-		trooperAdd(124.5, -0.8)
-		var t i32
-		for t = 0; t < 3; t++ {
-			troopers[t].shotWait = 600.0
-			troopers[t].state = TrooperAim
-			troopers[t].hp = 1.0
-		}
-		player.weapon = WeaponPistol
-		player.ammo = 12
-	}
-	if scene == SceneRally {
-		// on the lawn south of the rally, looking at the fire
-		zombiesClear(176.0, 30.0, 40.0)
-		invasionSceneStart()
-		playerPlace(170.0, 0.0, 16.0, yawToward(8.0, 24.0), 0.1)
-	}
-	if scene == SceneMoleView {
-		zombiesClear(125.0, -2.0, 30.0)
-		invasionSceneStart()
-		playerPlace(112.0, 0.0, -2.0, Pi * 0.5, -0.12)
-		moleAt(0, 125.0, -0.5, 0.0, MoleDrive)
-		moles[0].y = 0.0
-		moles[0].pitch = 0.0
-		moles[0].shotWait = 600.0
-	}
-	if scene == SceneRallyFight {
-		zombiesClear(176.0, 30.0, 40.0)
-		invasionSceneStart()
-		var a f32 = rallyOuterAngle(0)
-		playerPlace(RallyX + f32.sin(a) * 13.6, 0.0, RallyZ + f32.cos(a) * 13.6, yawToward(0.0 - f32.sin(a), 0.0 - f32.cos(a)), -0.1)
-		player.weapon = WeaponPistol
-		player.ammo = 12
-	}
-	if scene == SceneRallyGuard {
-		zombiesClear(176.0, 30.0, 40.0)
-		invasionSceneStart()
-		playerPlace(185.0, 0.0, 34.0, yawToward(-7.0, 11.0), 0.16)
-	}
-	if scene == SceneStreetBanners {
-		zombiesClear(0.0, 10.0, 30.0)
-		invasionSceneStart()
-		playerPlace(0.0, 0.0, -4.0, 0.0, 0.2)
-	}
-	if scene == SceneWolfSquad {
-		// a squad close in front, its wolf officer in the middle, holding fire
-		zombiesClear(132.0, -2.0, 30.0)
-		invasionSceneStart()
-		playerPlace(129.0, 0.0, -2.0, Pi * 0.5, 0.0)
-		trooperAdd(134.0, -2.0)
-		trooperAdd(134.6, -3.6)
-		trooperAdd(134.6, -0.4)
-		var k i32
-		for k = 0; k < 3; k++ {
-			troopers[k].shotWait = 600.0
-			troopers[k].state = TrooperAim
-		}
-	}
-	if scene == SceneFarmTrigger {
-		// the last tank has just blown under the banners
-		zombiesClear(172.0, 50.0, 40.0)
-		generator.hp = 0.0
-		generator.broken = true
-		farm.spawnWait = 600.0
-		var j i32
-		for j = 0; j < FarmTankCount; j++ {
-			farmTankHp[j] = 0.0
-		}
-		sceneUnderPlace(172.2, 50.0, Pi)
-		player.pitch = 0.14
-		farmDestroy()
-	}
-}
-
 // The torch marchers of the rally are baked figures until the player
 // shoots one or comes within RallyMarcherFightRange: then it leaves the
 // baked rally and fights as a trooper, so it can be killed like one.
 // task 00093 R02, 00141 R06
 const RallyMarcherFightRange f32 = 4.0
-// task 00093 R02, 00141 R06, 00178 R11, 00191 R13
+// task 00093 R02, 00141 R06, 00152 R07, 00178 R11, 00191 R13
 var rallyTorchGone [24]bool
-// task 00093 R02, 00141 R06, 00178 R11, 00191 R13
+// task 00093 R02, 00141 R06, 00152 R07, 00178 R11, 00191 R13
 var rallyRankGone [6]bool
 
 // rallyMarcherFight puts a trooper where a torch marcher stood and gives
@@ -1136,56 +1052,4 @@ func rallyMarchersUpdate(time f32) {
 			}
 		}
 	}
-}
-
-// rallyMarcherShot finds the torch marcher a shot hits first before
-// limit, breaks it out to fight with the damage, and says whether one was
-// hit.
-// task 00081 R01 Fon, 00093 R02, 00129 R05, 00203 R14
-func rallyMarcherShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32, damage f32, time f32) bool {
-	global invasion, rallyTorchGone, rallyRankGone
-	if !invasion.on {
-		return false
-	}
-	var best i32 = -1
-	var bestT f32 = limit
-	var j i32
-	for j = 0; j < 24; j++ {
-		if !rallyTorchGone[j] {
-			var a f32 = rallyOuterAngle(j)
-			var t f32 = raySphere(ox, oy, oz, dx, dy, dz, RallyX + f32.sin(a) * 8.6, 1.2, RallyZ + f32.cos(a) * 8.6, 0.45)
-			if t > 0.0 && t < bestT {
-				best = j
-				bestT = t
-			}
-		}
-	}
-	for j = 0; j < RallyRanks; j++ {
-		if !rallyRankGone[j] {
-			var a f32 = time * 1.1 / RallyPathRadius + i32.f32(j) * 0.34
-			var t f32 = raySphere(ox, oy, oz, dx, dy, dz, RallyX + f32.sin(a) * RallyPathRadius, 1.2, RallyZ + f32.cos(a) * RallyPathRadius, 1.0)
-			if t > 0.0 && t < bestT {
-				best = 100 + j
-				bestT = t
-			}
-		}
-	}
-	if best < 0 {
-		return false
-	}
-	printf("@ev shot rally %d\n", best)
-	if best < 100 {
-		rallyTorchGone[best] = true
-		var a f32 = rallyOuterAngle(best)
-		rallyMarcherFight(RallyX + f32.sin(a) * 8.6, RallyZ + f32.cos(a) * 8.6, damage, dx * 3.0, dz * 3.0)
-		return true
-	}
-	var k i32 = best - 100
-	rallyRankGone[k] = true
-	var b f32 = time * 1.1 / RallyPathRadius + i32.f32(k) * 0.34
-	var x f32 = RallyX + f32.sin(b) * RallyPathRadius
-	var z f32 = RallyZ + f32.cos(b) * RallyPathRadius
-	rallyMarcherFight(x + f32.cos(b) * 0.65, z - f32.sin(b) * 0.65, damage, dx * 3.0, dz * 3.0)
-	rallyMarcherFight(x - f32.cos(b) * 0.65, z + f32.sin(b) * 0.65, 0.0, 0.0, 0.0)
-	return true
 }

@@ -75,7 +75,7 @@ func legDraw(x f32, y f32, z f32, raise f32) {
 // task 00088 R01 Fon, 00100 R02, 00136 R05
 func viewDraw(time f32) {
 	global player
-	viewSpaceBegin()
+	gl.Clear(gl.DEPTH_BUFFER_BIT)
 	if player.state == StateDead {
 		return
 	}

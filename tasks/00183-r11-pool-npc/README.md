@@ -19,11 +19,11 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `protest.cx:38` `protestGroups`: global outside the state pools
 - `protest.cx:39` `marchers`: global outside the state pools
 - `protest.cx:40` `protestScattered`: global outside the state pools
-- `survivor.cx:631` `panickyDraw`: local struct instance outside a pool
-- `survivor.cx:718` `girlBossDraw`: local struct instance outside a pool
-- `survivor.cx:813` `survivorFarDraw`: local struct instance outside a pool
+- `survivor.cx:767` `panickyDraw`: local struct instance outside a pool
 - `survivor.cx:81` `survivors`: global outside the state pools
 - `survivor.cx:82` `survivorCount`: global outside the state pools
+- `survivor.cx:854` `girlBossDraw`: local struct instance outside a pool
+- `survivor.cx:936` `survivorFarDraw`: local struct instance outside a pool
 - `zombie.cx:49` `zombies`: global outside the state pools
 - `zombie.cx:52` `preyX`: global outside the state pools
 - `zombie.cx:53` `preyY`: global outside the state pools
@@ -32,5 +32,5 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `zombie.cx:56` `preyCount`: global outside the state pools
 - `zombie.cx:57` `zombieCount`: global outside the state pools
 - `zombie.cx:58` `groanWait`: global outside the state pools
-- `zombie.cx:628` `zombieFarDraw`: local struct instance outside a pool
-- `zombie.cx:704` `zombieDraw`: local struct instance outside a pool
+- `zombie.cx:621` `zombieFarDraw`: local struct instance outside a pool
+- `zombie.cx:689` `zombieDraw`: local struct instance outside a pool

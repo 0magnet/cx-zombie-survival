@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 20 (line numbers count without the `// task` comments)
+- Count: 11 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,21 +14,12 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 ## Violations
 
-- `bus.cx:128` `busPlatesFit`: no suffix, wants Fon
-- `bus.cx:139` `busBlocked`: no suffix, wants Fof
-- `bus.cx:160` `busUpdate`: no suffix, wants Fon
-- `bus.cx:218` `busRam`: no suffix, wants Fon
-- `bus.cx:254` `busPushOut`: no suffix, wants Fon
-- `bus.cx:279` `busWindows`: no suffix, wants Fon
-- `bus.cx:324` `busDraw`: no suffix, wants Fon
+- `bus.cx:309` `busDraw`: no suffix, wants Fon
 - `bus.cx:38` `busReset`: no suffix, wants Fon
-- `bus.cx:413` `busHurt`: no suffix, wants Fon
 - `bus.cx:45` `busPointX`: no suffix, wants Fof
 - `bus.cx:50` `busPointZ`: no suffix, wants Fof
-- `bus.cx:55` `busDoorNear`: no suffix, wants Fof
-- `bus.cx:65` `busMount`: no suffix, wants Fon
-- `bus.cx:87` `busSeat`: no suffix, wants Fon
-- `bus.cx:98` `busLeave`: no suffix, wants Fon
+- `bus.cx:57` `busLeave`: no suffix, wants Fon
+- `bus.cx:99` `busUpdate`: no suffix, wants Fon
 - `glider.cx:177` `gliderDraw`: no suffix, wants Fon
 - `glider.cx:29` `gliderReset`: no suffix, wants Fon
 - `glider.cx:34` `gliderMount`: no suffix, wants Fon

@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 16 (line numbers count without the `// task` comments)
+- Count: 6 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,19 +14,9 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 ## Violations
 
-- `craft.cx:114` `itemSay`: verb lacks system prefix Item
-- `craft.cx:149` `pickupNear`: verb lacks system prefix Item
-- `craft.cx:165` `pickupTake`: verb lacks system prefix Item
-- `craft.cx:176` `benchNear`: verb lacks system prefix Item
-- `craft.cx:187` `recipeReady`: verb lacks system prefix Item
-- `craft.cx:202` `recipeNext`: verb lacks system prefix Item
-- `craft.cx:213` `recipeCraft`: verb lacks system prefix Item
-- `craft.cx:242` `benchUse`: verb lacks system prefix Item
-- `craft.cx:264` `bandageUse`: verb lacks system prefix Item
-- `craft.cx:284` `panBest`: verb lacks system prefix Item
-- `craft.cx:298` `panGive`: verb lacks system prefix Item
-- `craft.cx:318` `pickupsDrawAll`: verb lacks system prefix Item
-- `craft.cx:339` `itemDraw`: verb lacks system prefix Item
-- `craft.cx:393` `panDraw`: verb lacks system prefix Item
+- `craft.cx:114` `bandageUse`: verb lacks system prefix Item
+- `craft.cx:133` `pickupsDrawAll`: verb lacks system prefix Item
+- `craft.cx:154` `itemDraw`: verb lacks system prefix Item
+- `craft.cx:208` `panDraw`: verb lacks system prefix Item
 - `craft.cx:60` `pickupAdd`: verb lacks system prefix Item
 - `craft.cx:69` `craftReset`: verb lacks system prefix Item

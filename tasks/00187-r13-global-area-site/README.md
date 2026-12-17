@@ -14,22 +14,22 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 
 ## Violations
 
-- `base.cx:205` `soldierCandidates`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `base.cx:206` `soldierCandidateCount`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `base.cx:207` `soldierCandidateWait`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `base.cx:194` `soldierCandidates`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `base.cx:195` `soldierCandidateCount`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `base.cx:196` `soldierCandidateWait`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `base.cx:50` `soldiers`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `base.cx:51` `soldierCount`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `base.cx:52` `soldierLineWait`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `base.cx:53` `soldierLineLast`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `base.cx:58` `soldierLines`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `clues.cx:115` `foodNames`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `clues.cx:122` `foodNext`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:17` `clueFound`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:18` `clueX`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:19` `clueY`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:20` `clueZ`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:21` `cluesFound`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:22` `tremorDone`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `clues.cx:260` `foodNames`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `clues.cx:267` `foodNext`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:28` `manholeWait`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `coast.cx:131` `story`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `coast.cx:147` `boat`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

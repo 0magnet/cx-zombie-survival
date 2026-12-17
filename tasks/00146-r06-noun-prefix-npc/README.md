@@ -60,8 +60,8 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 - `zombie.cx:57` `zombieCount`: var lacks system prefix Npc
 - `zombie.cx:58` `groanWait`: var lacks system prefix Npc
 - `zombie.cx:5` `ZombieStagger`: const lacks system prefix Npc
-- `zombie.cx:645` `ModelZombie`: const lacks system prefix Npc
-- `zombie.cx:646` `ModelZombieFar`: const lacks system prefix Npc
+- `zombie.cx:638` `ModelZombie`: const lacks system prefix Npc
+- `zombie.cx:639` `ModelZombieFar`: const lacks system prefix Npc
 - `zombie.cx:6` `ZombieDown`: const lacks system prefix Npc
 - `zombie.cx:7` `ZombieDying`: const lacks system prefix Npc
 - `zombie.cx:8` `ZombieDead`: const lacks system prefix Npc

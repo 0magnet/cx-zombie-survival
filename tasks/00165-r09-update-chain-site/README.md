@@ -6,7 +6,7 @@
 - Rule: R09, update verbs called only from main, no update chaining. See docs/rules/RULES.md.
 - Plan step: 3 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R09`
-- Count: 2 (line numbers count without the `// task` comments)
+- Count: 1 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,5 +14,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 ## Violations
 
-- `coast.cx:445` `coastUpdate`: calls boatUpdate
-- `coast.cx:951` `sceneUpdateV6`: calls playThroughUpdate
+- `coast.cx:437` `coastUpdate`: calls boatUpdate

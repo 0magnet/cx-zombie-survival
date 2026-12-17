@@ -6,7 +6,7 @@
 - Rule: R10, teardown verbs called only from main, no teardown chaining. See docs/rules/RULES.md.
 - Plan step: 3 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R10`
-- Count: 3 (line numbers count without the `// task` comments)
+- Count: 1 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,6 +14,4 @@ Main calls the teardown or unload verb directly; split a Reset into an unload an
 
 ## Violations
 
-- `main.cx:184` `sceneSetup`: calls zombiesClear
-- `main.cx:452` `sceneSetupV4`: calls zombiesClear
-- `main.cx:924` `sceneSetupV5`: calls zombiesClear
+- `main.cx:253` `sceneSetup`: calls zombiesClear

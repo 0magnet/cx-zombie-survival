@@ -14,5 +14,5 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 ## Violations
 
-- `bus.cx:36` `bus`: written by systems vehicle survival
+- `bus.cx:36` `bus`: written by systems vehicle invasion survival player
 - `glider.cx:27` `glider`: written by systems vehicle survival player

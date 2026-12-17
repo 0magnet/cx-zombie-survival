@@ -6,7 +6,7 @@
 - Rule: R16, no string passing on the frame path. See docs/rules/RULES.md.
 - Plan step: 5 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R16`
-- Count: 5 (line numbers count without the `// task` comments)
+- Count: 4 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,8 +14,7 @@ Pass a table index instead of a str; format text only in SurvivalSayFon. Delete 
 
 ## Violations
 
-- `base.cx:366` `soldierSay`: str value formatted on the frame path
-- `clues.cx:269` `foodSay`: str value formatted on the frame path
-- `coast.cx:445` `coastUpdate`: str value formatted on the frame path
-- `coast.cx:513` `storySay`: str value formatted on the frame path
-- `coast.cx:519` `goalSet`: str value formatted on the frame path
+- `base.cx:198` `soldiersUpdate`: str value formatted on the frame path
+- `coast.cx:437` `coastUpdate`: str value formatted on the frame path
+- `coast.cx:505` `storySay`: str value formatted on the frame path
+- `coast.cx:511` `goalSet`: str value formatted on the frame path
