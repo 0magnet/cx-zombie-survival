@@ -432,7 +432,7 @@ void main() {
 	"ATOMIC ANDY'S LUNCHEON LOAF",
 	"CAPTAIN KETTLE TOMATO SOUP",
 }
-	survivalState.area.soldierWarnings = [6]str{
+	survivalState.shared.soldierWarnings = [6]str{
 	"watch out for communists",
 	"i know the communists are behind this",
 	"keep your eyes out for communists",
@@ -447,4 +447,5 @@ void main() {
 	survivalState.area.farmVatZ = [12]f32{50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 43.0, 43.0, 43.0, 43.0, 43.0, 43.0}
 	survivalState.area.farmTankZ = [3]f32{36.0, 35.0, 36.0}
 	survivalState.area.farmTankX = [3]f32{160.0, 172.0, 184.0}
+	survivalState.shared.survivorLines = [10]str{"Eeeeek!", "Goodness gracious, they're everywhere!", "Oh my stars, oh my stars!", "I set my hair this morning and now THIS!", "Don't just stand there, do something!", "Oh, thank heavens! I'll stay right behind you, I promise!", "You won't oppress me!", "Don't you leave me here!", "I can't get up there! I'll wait right here.", "Ow! Help me!"}
 }

@@ -1,0 +1,25 @@
+package main
+
+// survivalSay sends line of a text table to the page. It is the one
+// function on the frame path that formats a str (R16).
+// task 00082 R01 Fon, 00130 R05
+func survivalSay(table i32, line i32) {
+	global survivalState
+	if table == SayStory {
+		printf("@say %s\n", survivalState.shared.storyLines[line])
+	} else if table == SayGoal {
+		printf("@goal %s\n", survivalState.shared.goalLines[line])
+	} else if table == SaySoldier {
+		printf("@say Soldier: \"%s\"\n", survivalState.shared.soldierLines[line])
+	} else if table == SayWarning {
+		printf("@say Soldier: \"%s\"\n", survivalState.shared.soldierWarnings[line])
+	} else if table == SayInvader {
+		printf("@say Invader: \"%s\"\n", survivalState.shared.invaderLines[line])
+	} else if table == SayLenin {
+		printf("@say Lenin: \"%s\"\n", survivalState.shared.leninLines[line])
+	} else if table == SayFood {
+		printf("@say A can of %s. V to eat it.\n", survivalState.shared.foodNames[line])
+	} else if table == SaySurvivor {
+		printf("@say \"%s\"\n", survivalState.shared.survivorLines[line])
+	}
+}

@@ -121,7 +121,6 @@ type SurvivalStateArea struct {
 	// THE SOLDIERS' WARNINGS to a player close by, the first five word for
 	// word as Synth wrote them; the last sends the player on.
 	// ===================================================================
-	soldierWarnings [6]str
 	soldierLineLast i32
 	soldierCandidateCount i32
 	soldierCount i32

@@ -2,7 +2,7 @@ package main
 
 // ---------------------------------------------------------------- playing
 
-// task 00077 R01 Fon, 00125 R05, 00216 R16
+// task 00077 R01 Fon, 00125 R05
 func coastUpdate(dt f32) {
 	global survivalState
 	survivalState.area.boat.bob = survivalState.area.boat.bob + dt * 2.2
@@ -117,8 +117,7 @@ func coastUpdate(dt f32) {
 			if survivalState.area.story.lineWait <= 0.0 {
 				survivalState.area.story.lineWait = 7.0
 				var n i32 = survivalState.area.story.lineNext % 3
-				var line str = survivalState.shared.leninLines[n]
-				printf("@say Lenin: \"%s\"\n", line)
+				survivalSay(SayLenin, n)
 				printf("@sfx invader\n")
 				printf("@ev lenin line %d\n", n)
 				survivalState.area.story.lineNext = survivalState.area.story.lineNext + 1

@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 79 (line numbers count without the // task comments)
+- Count: 87 (line numbers count without the // task comments)
 
 Fix
 
@@ -93,3 +93,11 @@ Violations
 - 13-26-survival.Game.cx:3 Game: type lacks system prefix Survival
 - 13-27-survival.Perf.cx:7 Perf: type lacks system prefix Survival
 - 13-50-survival.SceneStart.cx:5 SceneStart: type lacks system prefix Survival
+- 13-51-survival.SayTable.cx:10 SayFood: const lacks system prefix Survival
+- 13-51-survival.SayTable.cx:11 SaySurvivor: const lacks system prefix Survival
+- 13-51-survival.SayTable.cx:4 SayStory: const lacks system prefix Survival
+- 13-51-survival.SayTable.cx:5 SayGoal: const lacks system prefix Survival
+- 13-51-survival.SayTable.cx:6 SaySoldier: const lacks system prefix Survival
+- 13-51-survival.SayTable.cx:7 SayWarning: const lacks system prefix Survival
+- 13-51-survival.SayTable.cx:8 SayInvader: const lacks system prefix Survival
+- 13-51-survival.SayTable.cx:9 SayLenin: const lacks system prefix Survival

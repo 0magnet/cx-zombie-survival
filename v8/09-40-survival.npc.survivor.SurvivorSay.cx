@@ -1,8 +1,8 @@
 package main
 
-// task 00086 R01 Fon, 00134 R05, 00218 R16
-func survivorSay(i i32, text str) {
+// task 00086 R01 Fon, 00134 R05
+func survivorSay(i i32, line i32) {
 	global survivalState
-	printf("@say \"%s\"\n", text)
+	survivalSay(SaySurvivor, line)
 	survivalState.area.survivors[i].sayWait = 3.5
 }

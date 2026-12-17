@@ -93,14 +93,14 @@ R14) # a function called once or twice is inlined, except main level entry verbs
 R15) # names are whole words: no one letter tail, no bare short names
 	awk -F'\t' '{ n = $4; w = gsub(/[A-Z]/, "&", n) }
 	($4 ~ /[a-z][A-Z]$/ && $4 !~ /[a-z][XYZRGB]$/ || $4 ~ /(^|[a-z])(Tmp|Temp|Misc|Util|Helper|Data|Info|Do|Num|Cnt|Idx|Pos|Dir|Vec)([A-Z]|$)/ || ($1 == "func" && w == 0 && $4 != "main")) { printf "R15\t%s:%s\t%s\tunclear or abbreviated name\n", $2, $3, $4 }' "$inv" | sort ;;
-R16) # no str parameter in a function reached from the frame loop
+R16) # no str parameter in a function reached from the frame loop; survivalSay is the one formatter
 	awk -F'\t' '
 	$1 == "func" { calls[$4] = $9; flags[$4] = $10; def[$4] = $2 ":" $3; strres[$4] = ($6 ~ /str/ || $0 ~ /\) str/) }
 	END {
 		m = split(calls["main"], c, ","); for (i = 1; i <= m; i++) if (c[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)$/) { hot[c[i]] = 1; q[++qn] = c[i] }
 		for (h = 1; h <= qn; h++) { k = split(calls[q[h]], d, ","); for (i = 1; i <= k; i++) if (!(d[i] in hot) && (d[i] in def) && d[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)$/) { hot[d[i]] = 1; q[++qn] = d[i] } }
 		for (f in hot) if (flags[f] ~ /strparam/) printf "R16\t%s\t%s\tstr parameter on the frame path\n", def[f], f
-		for (f in hot) if (flags[f] ~ /strformat/) printf "R16\t%s\t%s\tstr value formatted on the frame path\n", def[f], f
+		for (f in hot) if (flags[f] ~ /strformat/ && f !~ /^([sS]urvivalSay|SurvivalSayFon)$/) printf "R16\t%s\t%s\tstr value formatted on the frame path\n", def[f], f
 	}' "$inv" | sort ;;
 R18) # SS-FF numbered files; no import cycles; no call cycles
 	for f in "$dir"/*.cx; do b=$(basename "$f")

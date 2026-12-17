@@ -1,6 +1,6 @@
 package main
 
-// task 00086 R01 Fon, 00134 R05, 00218 R16
+// task 00086 R01 Fon, 00134 R05
 func survivorsUpdate(dt f32) {
 	global survivalState
 	if keyPressed(KeyFollow) {
@@ -25,20 +25,16 @@ func survivorsUpdate(dt f32) {
 				printf("@ev order %d %d\n", k, effective)
 			}
 		}
-		var said str = "\"Follow me!\""
-		if OrderFollow == OrderStay {
-			said = "\"Stay here!\""
-		}
 		if !anyHeard {
-			printf("@say %s  (Nobody is with you to hear it.)\n", said)
+			printf("@say \"Follow me!\"  (Nobody is with you to hear it.)\n")
 		} else if girlBossHeard && OrderFollow == OrderFollow {
-			printf("@say %s  (The girl boss plants her feet and stays.)\n", said)
+			printf("@say \"Follow me!\"  (The girl boss plants her feet and stays.)\n")
 		} else if girlBossHeard {
-			printf("@say %s  (The girl boss comes right after you.)\n", said)
+			printf("@say \"Follow me!\"  (The girl boss comes right after you.)\n")
 		} else if OrderFollow == OrderFollow {
-			printf("@say %s  (She follows you.)\n", said)
+			printf("@say \"Follow me!\"  (She follows you.)\n")
 		} else {
-			printf("@say %s  (She stays put.)\n", said)
+			printf("@say \"Follow me!\"  (She stays put.)\n")
 		}
 	}
 	if keyPressed(KeyStay) {
@@ -61,20 +57,16 @@ func survivorsUpdate(dt f32) {
 				printf("@ev order %d %d\n", k, effective)
 			}
 		}
-		var said str = "\"Follow me!\""
-		if OrderStay == OrderStay {
-			said = "\"Stay here!\""
-		}
 		if !anyHeard {
-			printf("@say %s  (Nobody is with you to hear it.)\n", said)
+			printf("@say \"Stay here!\"  (Nobody is with you to hear it.)\n")
 		} else if girlBossHeard && OrderStay == OrderFollow {
-			printf("@say %s  (The girl boss plants her feet and stays.)\n", said)
+			printf("@say \"Stay here!\"  (The girl boss plants her feet and stays.)\n")
 		} else if girlBossHeard {
-			printf("@say %s  (The girl boss comes right after you.)\n", said)
+			printf("@say \"Stay here!\"  (The girl boss comes right after you.)\n")
 		} else if OrderStay == OrderFollow {
-			printf("@say %s  (She follows you.)\n", said)
+			printf("@say \"Stay here!\"  (She follows you.)\n")
 		} else {
-			printf("@say %s  (She stays put.)\n", said)
+			printf("@say \"Stay here!\"  (She stays put.)\n")
 		}
 	}
 	companionsRide()
@@ -124,7 +116,7 @@ func survivorsUpdate(dt f32) {
 						if survivalState.area.survivors[i].kind == SurvivorPanicky {
 							survivalState.area.survivors[i].burst = BurstRun
 							survivalState.area.survivors[i].burstTime = 2.0
-							survivorSay(i, "Oh, thank heavens! I'll stay right behind you, I promise!")
+							survivorSay(i, SurvivorLineThanks)
 						} else {
 							printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
 						}
@@ -221,7 +213,7 @@ func survivorsUpdate(dt f32) {
 							survivalState.area.survivors[i].cryWait = 7.0
 							survivalState.area.survivors[i].shout = 1.4
 							if pd < 60.0 {
-								survivorSay(i, "You won't oppress me!")
+								survivorSay(i, SurvivorLineOppress)
 								printf("@sfx battlecry\n")
 							}
 						}
@@ -299,7 +291,7 @@ func survivorsUpdate(dt f32) {
 							if survivalState.area.survivors[i].kind == SurvivorPanicky {
 								survivalState.area.survivors[i].burst = BurstRun
 								survivalState.area.survivors[i].burstTime = 2.0
-								survivorSay(i, "Oh, thank heavens! I'll stay right behind you, I promise!")
+								survivorSay(i, SurvivorLineThanks)
 							} else {
 								printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
 							}
@@ -345,15 +337,15 @@ func survivorsUpdate(dt f32) {
 							survivalState.area.survivors[i].line = (survivalState.area.survivors[i].line + 1) % 5
 							var line i32 = survivalState.area.survivors[i].line
 							if line == 0 {
-								survivorSay(i, "Eeeeek!")
+								survivorSay(i, SurvivorLineScream)
 							} else if line == 1 {
-								survivorSay(i, "Goodness gracious, they're everywhere!")
+								survivorSay(i, SurvivorLineEverywhere)
 							} else if line == 2 {
-								survivorSay(i, "Oh my stars, oh my stars!")
+								survivorSay(i, SurvivorLineStars)
 							} else if line == 3 {
-								survivorSay(i, "I set my hair this morning and now THIS!")
+								survivorSay(i, SurvivorLineHair)
 							} else {
-								survivorSay(i, "Don't just stand there, do something!")
+								survivorSay(i, SurvivorLineNag)
 							}
 							printf("@sfx scream\n")
 							var x f32 = survivalState.area.survivors[i].x
@@ -369,7 +361,7 @@ func survivorsUpdate(dt f32) {
 					if following && (pd > 45.0 || survivalState.shared.player.state == StateGlide) {
 						if !survivalState.area.survivors[i].leftBehind {
 							survivalState.area.survivors[i].leftBehind = true
-							survivorSay(i, "Don't you leave me here!")
+							survivorSay(i, SurvivorLinePlea)
 						}
 						survivalState.area.survivors[i].burst = BurstStop
 					} else {
@@ -423,15 +415,15 @@ func survivorsUpdate(dt f32) {
 									survivalState.area.survivors[i].line = (survivalState.area.survivors[i].line + 1) % 5
 									var line i32 = survivalState.area.survivors[i].line
 									if line == 0 {
-										survivorSay(i, "Eeeeek!")
+										survivorSay(i, SurvivorLineScream)
 									} else if line == 1 {
-										survivorSay(i, "Goodness gracious, they're everywhere!")
+										survivorSay(i, SurvivorLineEverywhere)
 									} else if line == 2 {
-										survivorSay(i, "Oh my stars, oh my stars!")
+										survivorSay(i, SurvivorLineStars)
 									} else if line == 3 {
-										survivorSay(i, "I set my hair this morning and now THIS!")
+										survivorSay(i, SurvivorLineHair)
 									} else {
-										survivorSay(i, "Don't just stand there, do something!")
+										survivorSay(i, SurvivorLineNag)
 									}
 									printf("@sfx scream\n")
 									var x f32 = survivalState.area.survivors[i].x

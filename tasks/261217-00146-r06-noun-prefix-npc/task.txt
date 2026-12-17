@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 39 (line numbers count without the // task comments)
+- Count: 49 (line numbers count without the // task comments)
 
 Fix
 
@@ -53,3 +53,13 @@ Violations
 - 09-18-survival.npc.protest.Marcher.cx:3 Marcher: type lacks system prefix Npc
 - 09-19-survival.npc.survivor.Survivor.cx:3 Survivor: type lacks system prefix Npc
 - 09-20-survival.npc.zombie.Zombie.cx:3 Zombie: type lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:10 SurvivorLineThanks: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:11 SurvivorLineOppress: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:12 SurvivorLinePlea: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:13 SurvivorLineStuck: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:14 SurvivorLineHurt: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:5 SurvivorLineScream: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:6 SurvivorLineEverywhere: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:7 SurvivorLineStars: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:8 SurvivorLineHair: const lacks system prefix Npc
+- 09-75-survival.npc.survivor.SurvivorLine.cx:9 SurvivorLineNag: const lacks system prefix Npc

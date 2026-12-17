@@ -263,7 +263,7 @@ func zombiesUpdate(dt f32) {
 															printf("@say A survivor is down.\n")
 															printf("@ev survivordown %d\n", victim)
 														} else if survivalState.area.survivors[victim].kind == SurvivorPanicky && survivalState.area.survivors[victim].sayWait <= 0.0 {
-															survivorSay(victim, "Ow! Help me!")
+															survivorSay(victim, SurvivorLineHurt)
 														}
 													}
 												} else {

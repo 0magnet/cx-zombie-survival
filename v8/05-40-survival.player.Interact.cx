@@ -1,7 +1,7 @@
 package main
 
 // interact handles E and the prompt of what E would do now.
-// task 00085 R01 Fon, 00133 R05, 00214 R15, 00268 R16
+// task 00085 R01 Fon, 00133 R05, 00214 R15
 func interact() {
 	global survivalState
 	if survivalState.shared.player.state == StateDead || survivalState.shared.player.state == StateFinisher {
@@ -270,9 +270,8 @@ func interact() {
 			} else if pickedItem == ItemPlates {
 				printf("@say Window plates for the bus.\n")
 			} else if pickedItem == ItemFood {
-				var name str = survivalState.shared.foodNames[survivalState.area.foodNext % 4]
+				survivalSay(SayFood, survivalState.area.foodNext % 4)
 				survivalState.area.foodNext++
-				printf("@say A can of %s. V to eat it.\n", name)
 			} else if pickedItem == ItemFlashlight {
 				printf("@say A flashlight. L switches it on and off.\n")
 			} else {

@@ -2,7 +2,7 @@ package main
 
 // trooperThink walks a soldier toward the player until it sees the player
 // within range, then it stops and fires. It looks again twice a second.
-// task 00081 R01 Fon, 00129 R05, 00217 R16
+// task 00081 R01 Fon, 00129 R05
 func trooperThink(k i32, dt f32) {
 	global survivalState
 	var x f32 = survivalState.area.troopers[k].x
@@ -96,8 +96,7 @@ func trooperThink(k i32, dt f32) {
 			if survivalState.area.invasion.lineWait <= 0.0 && d < 30.0 {
 				survivalState.area.invasion.lineWait = 7.0
 				var n i32 = f32.i32(random01() * 3.99)
-				var line str = survivalState.shared.invaderLines[n]
-				printf("@say Invader: \"%s\"\n", line)
+				survivalSay(SayInvader, n)
 				printf("@sfx invader\n")
 				printf("@ev invader line %d\n", n)
 			}

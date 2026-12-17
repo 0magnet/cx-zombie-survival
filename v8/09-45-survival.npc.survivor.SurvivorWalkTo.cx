@@ -33,7 +33,7 @@ func survivorWalkTo(i i32, x f32, y f32, z f32, speed f32, dt f32) {
 		if l < 0 {
 			if !survivalState.area.survivors[i].waitTold {
 				survivalState.area.survivors[i].waitTold = true
-				survivorSay(i, "I can't get up there! I'll wait right here.")
+				survivorSay(i, SurvivorLineStuck)
 				printf("@ev survivor waits %d\n", i)
 			}
 			survivorUpward = false

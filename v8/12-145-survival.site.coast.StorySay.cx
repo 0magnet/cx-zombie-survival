@@ -1,8 +1,6 @@
 package main
 
-// task 00077 R01 Fon, 00125 R05, 00216 R16
+// task 00077 R01 Fon, 00125 R05
 func storySay(k i32) {
-	global survivalState
-	var line str = survivalState.shared.storyLines[k]
-	printf("@say %s\n", line)
+	survivalSay(SayStory, k)
 }

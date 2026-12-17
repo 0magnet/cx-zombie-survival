@@ -106,4 +106,7 @@ type SurvivalStateGlobal struct {
 	perf Perf
 	// the start of each test scene, from sceneStartsInit
 	sceneStarts [108]SceneStart
+	soldierWarnings [6]str
+	// what survivors say, indexed by the SurvivorLine constants
+	survivorLines [10]str
 }

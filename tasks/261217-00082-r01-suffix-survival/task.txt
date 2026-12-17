@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R01
-- Count: 18 (line numbers count without the // task comments)
+- Count: 19 (line numbers count without the // task comments)
 
 Fix
 
@@ -32,3 +32,4 @@ Violations
 - 13-46-survival.PickupsDraw.cx:5 pickupsDraw: no suffix, wants Fon
 - 13-47-survival.PerfAdd.cx:3 perfAdd: no suffix, wants Fon
 - 13-49-survival.SceneStartsInit.cx:6 sceneStartsInit: no suffix, wants Fon
+- 13-52-survival.SurvivalSay.cx:5 survivalSay: no suffix, wants Fon

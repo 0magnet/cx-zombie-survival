@@ -253,6 +253,7 @@
 09-72-survival.npc.zombie.ZombieFarDraw.cx
 09-73-survival.npc.zombie.ZombiesDraw.cx
 09-74-survival.npc.zombie.ZombiesBake.cx
+09-75-survival.npc.survivor.SurvivorLine.cx
 10-01-survival.combat.Swing.cx
 10-02-survival.combat.RifleDamage.cx
 10-03-survival.combat.SwingSlide.cx
@@ -560,3 +561,5 @@
 13-48-survival.Main.cx
 13-49-survival.SceneStartsInit.cx
 13-50-survival.SceneStart.cx
+13-51-survival.SayTable.cx
+13-52-survival.SurvivalSay.cx

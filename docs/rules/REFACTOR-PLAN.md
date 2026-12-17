@@ -156,7 +156,14 @@ becomes a field of a pool or a singleton (the G and A columns of
 noun instances become pool slots. Globals 142 to 1; R11 159, R12 2 and
 R13 144 to 0 except the save and load, which is step 7.
 
-## Step 5: no strings on the frame path (R16)
+## Step 5 (done): no strings on the frame path (R16)
+
+Done: `survivalSay(table, line)` is the one function that formats a
+table text, with the `Say` table constants. The survivor lines are a
+table indexed by the `SurvivorLine` constants, the soldier warnings
+moved to the global part of the state, and the "Follow me!" and "Stay
+here!" lines are fixed text in their formats. R16 9 to 0. The scan
+exempts `survivalSay` and its step 6 name `SurvivalSayFon`.
 
 Text tables go to `SurvivalStateGlobal`; `SurvivalSayFon(table, line)`
 is the one place that formats them. `survivorSay` and the other say

@@ -7,13 +7,12 @@ a fix deletes its folder.
 Count per rule
 
 rule    folders  violations
-R01          13         293
-R05          13         293
-R06          12         574
+R01          13         294
+R05          13         294
+R06          12         592
 R07           1           1
 R13           1           2
 R15           4           7
-R16           4           9
 
 Folders
 
@@ -22,7 +21,7 @@ Folders
 - 261217-00079-r01-suffix-combat: R01, 11
 - 261217-00080-r01-suffix-item: R01, 6
 - 261217-00081-r01-suffix-invasion: R01, 52
-- 261217-00082-r01-suffix-survival: R01, 18
+- 261217-00082-r01-suffix-survival: R01, 19
 - 261217-00083-r01-suffix-math: R01, 11
 - 261217-00084-r01-suffix-world: R01, 41
 - 261217-00085-r01-suffix-player: R01, 16
@@ -34,7 +33,7 @@ Folders
 - 261217-00127-r05-verb-prefix-combat: R05, 11
 - 261217-00128-r05-verb-prefix-item: R05, 6
 - 261217-00129-r05-verb-prefix-invasion: R05, 52
-- 261217-00130-r05-verb-prefix-survival: R05, 18
+- 261217-00130-r05-verb-prefix-survival: R05, 19
 - 261217-00131-r05-verb-prefix-math: R05, 11
 - 261217-00132-r05-verb-prefix-world: R05, 41
 - 261217-00133-r05-verb-prefix-player: R05, 16
@@ -46,21 +45,17 @@ Folders
 - 261217-00139-r06-noun-prefix-combat: R06, 15
 - 261217-00140-r06-noun-prefix-item: R06, 8
 - 261217-00141-r06-noun-prefix-invasion: R06, 102
-- 261217-00142-r06-noun-prefix-survival: R06, 79
+- 261217-00142-r06-noun-prefix-survival: R06, 87
 - 261217-00143-r06-noun-prefix-math: R06, 2
 - 261217-00144-r06-noun-prefix-world: R06, 46
 - 261217-00145-r06-noun-prefix-player: R06, 73
-- 261217-00146-r06-noun-prefix-npc: R06, 39
+- 261217-00146-r06-noun-prefix-npc: R06, 49
 - 261217-00148-r06-noun-prefix-render: R06, 46
 - 261217-00192-r13-global-area-survival: R13, 2
 - 261217-00211-r15-names-survival: R15, 1
 - 261217-00212-r15-names-math: R15, 4
 - 261217-00214-r15-names-player: R15, 1
 - 261217-00215-r15-names-render: R15, 1
-- 261217-00216-r16-hot-strings-site: R16, 4
-- 261217-00217-r16-hot-strings-invasion: R16, 1
-- 261217-00218-r16-hot-strings-npc: R16, 3
-- 261217-00268-r16-hot-strings-player: R16, 1
 - 261217-00269-r01-suffix-state: R01, 1
 - 261217-00270-r05-verb-prefix-state: R05, 1
 - 261217-00271-r06-noun-prefix-state: R06, 4
