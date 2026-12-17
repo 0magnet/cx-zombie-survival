@@ -105,4 +105,43 @@ type SurvivalStateArea struct {
 	emblemY f32
 	emblemSize f32
 	emblemSy f32
+	soldierLineWait f32
+	// soldiersUpdate: each soldier looks for a target every third of a
+	// second, a chasing zombie within range, any zombie close, or an invader,
+	// turns to it and fires. A round takes a third of a zombie's health. They
+	// only fight while the player is near the base, so far away they cost
+	// nothing. v5: the zombies near the base are listed once for all five
+	// soldiers (task 00032), the soldiers take on invaders, and zombies can
+	// bring a soldier down (task 00024).
+	soldierCandidates [64]i32
+	soldiers [5]Soldier
+	// ===================================================================
+	// ===================================================================
+	// THE SOLDIERS' WARNINGS to a player close by, the first five word for
+	// word as Synth wrote them; the last sends the player on.
+	// ===================================================================
+	soldierWarnings [6]str
+	soldierLineLast i32
+	soldierCandidateCount i32
+	soldierCount i32
+	soldierWarningNext i32
+	soldierCandidateWait f32
+	tremorDone bool
+	clueX [5]f32
+	clueY [5]f32
+	manholeWait f32
+	cluesFound i32
+	clueZ [5]f32
+	clueFound [5]bool
+	// ===================================================================
+	foodNext i32
+	boat Boat
+	story Story
+	farmVatX [12]f32
+	farm Farm
+	farmVatZ [12]f32
+	farmTankZ [3]f32
+	farmTankX [3]f32
+	farmTankHp [3]f32
+	generator Generator
 }

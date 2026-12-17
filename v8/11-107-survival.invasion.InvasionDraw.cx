@@ -9,8 +9,8 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func invasionDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
-	global story, survivalState
-	if !survivalState.area.invasion.on || (survivalState.shared.player.under && !story.inBase) {
+	global survivalState
+	if !survivalState.area.invasion.on || (survivalState.shared.player.under && !survivalState.area.story.inBase) {
 		return
 	}
 	var k i32

@@ -3,7 +3,7 @@ package main
 // meleeHit hits up to count zombies in front of the player within reach.
 // task 00079 R01 Fon, 00127 R05
 func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
-	global generator, farm, farmTankHp, farmTankX, farmTankZ, survivalState
+	global survivalState
 	fx := forwardX()
 	fz := forwardZ()
 	hits := 0
@@ -33,7 +33,7 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 		// the generator is in reach when it still runs, the player is below the
 		// street and it is ahead
 		var generatorNear bool = false
-		if !generator.broken && survivalState.shared.player.under {
+		if !survivalState.area.generator.broken && survivalState.shared.player.under {
 			var generatorDX f32 = GeneratorX - survivalState.shared.player.x
 			var generatorDZ f32 = GeneratorZ - survivalState.shared.player.z
 			var generatorDistance f32 = lengthXZ(generatorDX, generatorDZ)
@@ -94,12 +94,12 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			md := moleInReachBestD - 2.2
 			// v5: the feed tank of the farm in reach and ahead, or -1
 			var ft i32 = -1
-			if !farm.destroyed && survivalState.shared.player.under {
+			if !survivalState.area.farm.destroyed && survivalState.shared.player.under {
 				var tank i32
 				for tank = 0; tank < FarmTankCount; tank++ {
-					if ft < 0 && farmTankHp[tank] > 0.0 {
-						var tankDX f32 = farmTankX[tank] - survivalState.shared.player.x
-						var tankDZ f32 = farmTankZ[tank] - survivalState.shared.player.z
+					if ft < 0 && survivalState.area.farmTankHp[tank] > 0.0 {
+						var tankDX f32 = survivalState.area.farmTankX[tank] - survivalState.shared.player.x
+						var tankDZ f32 = survivalState.area.farmTankZ[tank] - survivalState.shared.player.z
 						var tankDistance f32 = lengthXZ(tankDX, tankDZ)
 						if tankDistance < reach + 1.5 && tankDX * forwardX() + tankDZ * forwardZ() > tankDistance * 0.5 {
 							ft = tank
@@ -118,25 +118,25 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			} else if ft >= 0 && invaderLimit >= reach {
 				printf("@ev melee hit farm tank %d\n", ft)
 				// the feed tank takes the hit; the last one down blows the farm
-				if !farm.destroyed && farmTankHp[ft] > 0.0 {
-					farmTankHp[ft] = farmTankHp[ft] - damage
-					farm.hitFlash = 0.15
+				if !survivalState.area.farm.destroyed && survivalState.area.farmTankHp[ft] > 0.0 {
+					survivalState.area.farmTankHp[ft] = survivalState.area.farmTankHp[ft] - damage
+					survivalState.area.farm.hitFlash = 0.15
 					printf("@sfx clang\n")
-					printf("@ev farm tank hit %d %d\n", ft, f32.i32(f32.max(0.0, farmTankHp[ft])))
+					printf("@ev farm tank hit %d %d\n", ft, f32.i32(f32.max(0.0, survivalState.area.farmTankHp[ft])))
 					var tankSpark i32
 					for tankSpark = 0; tankSpark < 5; tankSpark++ {
-						particleAdd(farmTankX[ft] + randomBetween(-0.6, 0.6), UnderFloor + 2.2, farmTankZ[ft] + 1.2, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(0.0, 2.5), 0.5, 0.05, 1.0, 0.8, 0.4, MaterialGlow)
+						particleAdd(survivalState.area.farmTankX[ft] + randomBetween(-0.6, 0.6), UnderFloor + 2.2, survivalState.area.farmTankZ[ft] + 1.2, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(0.0, 2.5), 0.5, 0.05, 1.0, 0.8, 0.4, MaterialGlow)
 					}
-					if farmTankHp[ft] <= 0.0 {
+					if survivalState.area.farmTankHp[ft] <= 0.0 {
 						printf("@sfx tear\n")
 						printf("@ev farm tank broken %d\n", ft)
 						for tankSpark = 0; tankSpark < 14; tankSpark++ {
-							particleAdd(farmTankX[ft] + randomBetween(-1.0, 1.0), UnderFloor + 2.5, farmTankZ[ft] + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.0, 0.09, 0.35, 1.0, 0.3, MaterialGlow)
+							particleAdd(survivalState.area.farmTankX[ft] + randomBetween(-1.0, 1.0), UnderFloor + 2.5, survivalState.area.farmTankZ[ft] + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.0, 0.09, 0.35, 1.0, 0.3, MaterialGlow)
 						}
 						var tanksLeft i32 = 0
 						var tank i32
 						for tank = 0; tank < FarmTankCount; tank++ {
-							if farmTankHp[tank] > 0.0 {
+							if survivalState.area.farmTankHp[tank] > 0.0 {
 								tanksLeft++
 							}
 						}
@@ -157,17 +157,17 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			if hits == 0 && generatorNear {
 				printf("@ev melee hit generator %d\n", survivalState.shared.player.swingKind)
 				// the generator takes the hit, sparks, and breaks at 0: its light dies
-				generator.hp = generator.hp - damage
-				generator.hitFlash = 0.15
+				survivalState.area.generator.hp = survivalState.area.generator.hp - damage
+				survivalState.area.generator.hitFlash = 0.15
 				printf("@sfx clang\n")
-				printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, generator.hp)))
+				printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, survivalState.area.generator.hp)))
 				var spark i32
 				for spark = 0; spark < 6; spark++ {
 					particleAdd(GeneratorX + randomBetween(-0.8, 0.8), UnderFloor + 2.0, GeneratorZ - 1.4, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(-2.5, 0.0), 0.5, 0.05, 1.0, 0.9, 0.5, MaterialGlow)
 				}
-				if generator.hp <= 0.0 {
-					generator.broken = true
-					survivalState.area.lightPower[generator.light] = 0.0
+				if survivalState.area.generator.hp <= 0.0 {
+					survivalState.area.generator.broken = true
+					survivalState.area.lightPower[survivalState.area.generator.light] = 0.0
 					printf("@sfx tear\n")
 					printf("@ev generator broken\n")
 					printf("@say The vat cracks and the pumps die. No more of them from this one.\n")

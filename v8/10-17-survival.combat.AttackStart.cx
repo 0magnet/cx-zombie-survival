@@ -3,7 +3,7 @@ package main
 // attackStart starts the attack of the weapon in hand.
 // task 00079 R01 Fon, 00127 R05
 func attackStart() {
-	global generator, game, farm, farmTankHp, farmTankX, farmTankZ, survivalState
+	global game, survivalState
 	var pressed bool = survivalState.shared.input.attackPressed || keyPressed(KeyAttack)
 	survivalState.shared.input.attackPressed = false
 	if !pressed || survivalState.shared.player.swing >= 0.0 {
@@ -156,11 +156,11 @@ func attackStart() {
 			}
 		}
 		// v5: the feed tanks of the farm, below the street
-		if !farm.destroyed && survivalState.shared.player.under {
+		if !survivalState.area.farm.destroyed && survivalState.shared.player.under {
 			var tank i32
 			for tank = 0; tank < FarmTankCount; tank++ {
-				if farmTankHp[tank] > 0.0 {
-					var tankT f32 = raySphere(ox, oy, oz, dx, dy, dz, farmTankX[tank], UnderFloor + 2.0, farmTankZ[tank], 1.5)
+				if survivalState.area.farmTankHp[tank] > 0.0 {
+					var tankT f32 = raySphere(ox, oy, oz, dx, dy, dz, survivalState.area.farmTankX[tank], UnderFloor + 2.0, survivalState.area.farmTankZ[tank], 1.5)
 					if tankT > 0.0 && tankT < invasionShotBestT {
 						bestKind = 3
 						invasionShotBest = tank
@@ -249,25 +249,25 @@ func attackStart() {
 			} else if bestKind == 3 {
 				printf("@ev shot farm tank %d\n", invasionShotBest)
 				// the feed tank takes the hit; the last one down blows the farm
-				if !farm.destroyed && farmTankHp[invasionShotBest] > 0.0 {
-					farmTankHp[invasionShotBest] = farmTankHp[invasionShotBest] - 30.0 * power
-					farm.hitFlash = 0.15
+				if !survivalState.area.farm.destroyed && survivalState.area.farmTankHp[invasionShotBest] > 0.0 {
+					survivalState.area.farmTankHp[invasionShotBest] = survivalState.area.farmTankHp[invasionShotBest] - 30.0 * power
+					survivalState.area.farm.hitFlash = 0.15
 					printf("@sfx clang\n")
-					printf("@ev farm tank hit %d %d\n", invasionShotBest, f32.i32(f32.max(0.0, farmTankHp[invasionShotBest])))
+					printf("@ev farm tank hit %d %d\n", invasionShotBest, f32.i32(f32.max(0.0, survivalState.area.farmTankHp[invasionShotBest])))
 					var tankSpark i32
 					for tankSpark = 0; tankSpark < 5; tankSpark++ {
-						particleAdd(farmTankX[invasionShotBest] + randomBetween(-0.6, 0.6), UnderFloor + 2.2, farmTankZ[invasionShotBest] + 1.2, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(0.0, 2.5), 0.5, 0.05, 1.0, 0.8, 0.4, MaterialGlow)
+						particleAdd(survivalState.area.farmTankX[invasionShotBest] + randomBetween(-0.6, 0.6), UnderFloor + 2.2, survivalState.area.farmTankZ[invasionShotBest] + 1.2, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(0.0, 2.5), 0.5, 0.05, 1.0, 0.8, 0.4, MaterialGlow)
 					}
-					if farmTankHp[invasionShotBest] <= 0.0 {
+					if survivalState.area.farmTankHp[invasionShotBest] <= 0.0 {
 						printf("@sfx tear\n")
 						printf("@ev farm tank broken %d\n", invasionShotBest)
 						for tankSpark = 0; tankSpark < 14; tankSpark++ {
-							particleAdd(farmTankX[invasionShotBest] + randomBetween(-1.0, 1.0), UnderFloor + 2.5, farmTankZ[invasionShotBest] + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.0, 0.09, 0.35, 1.0, 0.3, MaterialGlow)
+							particleAdd(survivalState.area.farmTankX[invasionShotBest] + randomBetween(-1.0, 1.0), UnderFloor + 2.5, survivalState.area.farmTankZ[invasionShotBest] + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.0, 0.09, 0.35, 1.0, 0.3, MaterialGlow)
 						}
 						var tanksLeft i32 = 0
 						var tank i32
 						for tank = 0; tank < FarmTankCount; tank++ {
-							if farmTankHp[tank] > 0.0 {
+							if survivalState.area.farmTankHp[tank] > 0.0 {
 								tanksLeft++
 							}
 						}
@@ -285,7 +285,7 @@ func attackStart() {
 		// the generator is in reach when it still runs, the player is below the
 		// street and it is ahead
 		var generatorNear bool = false
-		if !generator.broken && survivalState.shared.player.under {
+		if !survivalState.area.generator.broken && survivalState.shared.player.under {
 			var generatorDX f32 = GeneratorX - survivalState.shared.player.x
 			var generatorDZ f32 = GeneratorZ - survivalState.shared.player.z
 			var generatorDistance f32 = lengthXZ(generatorDX, generatorDZ)
@@ -296,17 +296,17 @@ func attackStart() {
 			if tg > 0.0 && tg < bestT {
 				printf("@ev shot generator\n")
 				// the generator takes the hit, sparks, and breaks at 0: its light dies
-				generator.hp = generator.hp - 30.0
-				generator.hitFlash = 0.15
+				survivalState.area.generator.hp = survivalState.area.generator.hp - 30.0
+				survivalState.area.generator.hitFlash = 0.15
 				printf("@sfx clang\n")
-				printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, generator.hp)))
+				printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, survivalState.area.generator.hp)))
 				var spark i32
 				for spark = 0; spark < 6; spark++ {
 					particleAdd(GeneratorX + randomBetween(-0.8, 0.8), UnderFloor + 2.0, GeneratorZ - 1.4, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(-2.5, 0.0), 0.5, 0.05, 1.0, 0.9, 0.5, MaterialGlow)
 				}
-				if generator.hp <= 0.0 {
-					generator.broken = true
-					survivalState.area.lightPower[generator.light] = 0.0
+				if survivalState.area.generator.hp <= 0.0 {
+					survivalState.area.generator.broken = true
+					survivalState.area.lightPower[survivalState.area.generator.light] = 0.0
 					printf("@sfx tear\n")
 					printf("@ev generator broken\n")
 					printf("@say The vat cracks and the pumps die. No more of them from this one.\n")

@@ -5,11 +5,11 @@ package main
 // pistons, pipes into the floor, a dial panel and the hatch in front.
 // task 00077 R01 Fon, 00125 R05
 func generatorDraw(time f32) {
-	global generator
+	global survivalState
 	var f f32 = UnderFloor
-	var broken bool = generator.broken
+	var broken bool = survivalState.area.generator.broken
 	objectSet(GeneratorX, f, GeneratorZ, Pi, 0.0, 0.0, false)
-	var flash f32 = generator.hitFlash * 3.0
+	var flash f32 = survivalState.area.generator.hitFlash * 3.0
 	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.5, 3.0, 0.5, 0.22 + flash, 0.22 + flash, 0.2 + flash, MaterialMetal)
 	partDraw(0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 2.4, 2.6, 2.4, 0.5, 0.36 + flash, 0.3 + flash, 0.24, MaterialMetal)
 	partDraw(0.0, 0.5, 0.0, 0.0, Pi * 0.25, 0.0, 2.4, 2.6, 2.4, 0.5, 0.36 + flash, 0.3 + flash, 0.24, MaterialMetal)
@@ -35,7 +35,7 @@ func generatorDraw(time f32) {
 	// the pistons pump while it runs
 	var stroke f32 = 0.0
 	if !broken {
-		stroke = f32.sin(generator.pump * 5.0) * 0.35
+		stroke = f32.sin(survivalState.area.generator.pump * 5.0) * 0.35
 	}
 	partDraw(-1.0, 3.1, -0.5, 0.0, 0.0, 0.0, 0.3, 0.9, 0.3, 0.5, 0.25, 0.25, 0.27, MaterialMetal)
 	partDraw(-1.0, 3.6 + stroke, -0.5, 0.0, 0.0, 0.0, 0.14, 1.0, 0.14, 0.5, 0.7, 0.7, 0.72, MaterialMetal)

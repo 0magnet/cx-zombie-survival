@@ -2,12 +2,12 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func generatorReset() {
-	global generator, survivalState
-	generator.hp = GeneratorHealth
-	generator.broken = false
-	generator.spawnWait = 6.0
-	generator.hitFlash = 0.0
-	if generator.light >= 0 {
-		survivalState.area.lightPower[generator.light] = -1.4
+	global survivalState
+	survivalState.area.generator.hp = GeneratorHealth
+	survivalState.area.generator.broken = false
+	survivalState.area.generator.spawnWait = 6.0
+	survivalState.area.generator.hitFlash = 0.0
+	if survivalState.area.generator.light >= 0 {
+		survivalState.area.lightPower[survivalState.area.generator.light] = -1.4
 	}
 }

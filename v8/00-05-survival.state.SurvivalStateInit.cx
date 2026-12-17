@@ -431,4 +431,19 @@ void main() {
 	"ATOMIC ANDY'S LUNCHEON LOAF",
 	"CAPTAIN KETTLE TOMATO SOUP",
 }
+	survivalState.area.soldierWarnings = [6]str{
+	"watch out for communists",
+	"i know the communists are behind this",
+	"keep your eyes out for communists",
+	"i cant prove the zombies are communists but I know they are behind this somehow",
+	"if i were communist. I would be poisoning our precious bodily fluids",
+	"check the water plant and the sewers for communists",
+}
+	survivalState.area.clueX = [5]f32{3.2, 144.5, 105.0, 135.5, 186.0}
+	survivalState.area.clueY = [5]f32{0.0, 0.0, 0.0, -14.0, -14.0}
+	survivalState.area.clueZ = [5]f32{-26.0, -26.0, -44.6, 71.2, 75.3}
+	survivalState.area.farmVatX = [12]f32{156.0, 161.0, 166.0, 178.0, 183.0, 188.0, 156.0, 161.0, 166.0, 178.0, 183.0, 188.0}
+	survivalState.area.farmVatZ = [12]f32{50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 43.0, 43.0, 43.0, 43.0, 43.0, 43.0}
+	survivalState.area.farmTankZ = [3]f32{36.0, 35.0, 36.0}
+	survivalState.area.farmTankX = [3]f32{160.0, 172.0, 184.0}
 }

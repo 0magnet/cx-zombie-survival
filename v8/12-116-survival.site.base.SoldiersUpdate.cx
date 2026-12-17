@@ -2,48 +2,48 @@ package main
 
 // task 00077 R01 Fon, 00125 R05, 00216 R16
 func soldiersUpdate(dt f32) {
-	global soldiers, soldierCount, soldierLineWait, soldierCandidateWait, soldierCandidates, soldierCandidateCount, soldierLineLast, soldierWarnings, soldierWarningNext, survivalState
-	soldierLineWait = soldierLineWait - dt
+	global survivalState
+	survivalState.area.soldierLineWait = survivalState.area.soldierLineWait - dt
 	if survivalState.shared.player.under || lengthXZ(survivalState.shared.player.x - BaseCenterX, survivalState.shared.player.z - BaseCenterZ) > 90.0 {
 		return
 	}
-	soldierCandidateWait = soldierCandidateWait - dt
-	if soldierCandidateWait <= 0.0 {
-		soldierCandidateWait = 0.3
-		soldierCandidateCount = 0
+	survivalState.area.soldierCandidateWait = survivalState.area.soldierCandidateWait - dt
+	if survivalState.area.soldierCandidateWait <= 0.0 {
+		survivalState.area.soldierCandidateWait = 0.3
+		survivalState.area.soldierCandidateCount = 0
 		var k i32
 		for k = 0; k < survivalState.area.zombieCount; k++ {
 			var x f32 = survivalState.area.zombies[k].x
 			var z f32 = survivalState.area.zombies[k].z
 			if x > BaseMinX - SoldierRange && x < BaseMaxX + SoldierRange && z > BaseMinZ - SoldierRange && z < BaseMaxZ + SoldierRange {
 				if zombieHittable(k) && survivalState.area.zombies[k].y > -1.0 {
-					soldierCandidates[soldierCandidateCount] = k
-					soldierCandidateCount++
+					survivalState.area.soldierCandidates[survivalState.area.soldierCandidateCount] = k
+					survivalState.area.soldierCandidateCount++
 				}
 			}
 		}
 	}
 	var s i32
-	for s = 0; s < soldierCount; s++ {
-		if !soldiers[s].down {
+	for s = 0; s < survivalState.area.soldierCount; s++ {
+		if !survivalState.area.soldiers[s].down {
 			// is one soldier's turn. aim is a zombie, or 100 plus an
 			// invader's slot.
-			soldiers[s].shotWait = soldiers[s].shotWait - dt
-			soldiers[s].flash = f32.max(0.0, soldiers[s].flash - dt)
-			soldiers[s].scanWait = soldiers[s].scanWait - dt
-			var sx f32 = soldiers[s].x
-			var sy f32 = soldiers[s].y
-			var sz f32 = soldiers[s].z
-			if soldiers[s].scanWait <= 0.0 {
-				soldiers[s].scanWait = 0.33
+			survivalState.area.soldiers[s].shotWait = survivalState.area.soldiers[s].shotWait - dt
+			survivalState.area.soldiers[s].flash = f32.max(0.0, survivalState.area.soldiers[s].flash - dt)
+			survivalState.area.soldiers[s].scanWait = survivalState.area.soldiers[s].scanWait - dt
+			var sx f32 = survivalState.area.soldiers[s].x
+			var sy f32 = survivalState.area.soldiers[s].y
+			var sz f32 = survivalState.area.soldiers[s].z
+			if survivalState.area.soldiers[s].scanWait <= 0.0 {
+				survivalState.area.soldiers[s].scanWait = 0.33
 				if f32.abs(survivalState.shared.player.x - sx) + f32.abs(survivalState.shared.player.z - sz) > 60.0 {
-					soldiers[s].scanWait = 1.0
+					survivalState.area.soldiers[s].scanWait = 1.0
 				}
 				var best i32 = -1
 				var bestDistance f32 = SoldierRange
 				var c i32
-				for c = 0; c < soldierCandidateCount; c++ {
-					var k i32 = soldierCandidates[c]
+				for c = 0; c < survivalState.area.soldierCandidateCount; c++ {
+					var k i32 = survivalState.area.soldierCandidates[c]
 					var dx f32 = survivalState.area.zombies[k].x - sx
 					var dz f32 = survivalState.area.zombies[k].z - sz
 					if f32.abs(dx) < SoldierRange && f32.abs(dz) < SoldierRange && zombieHittable(k) {
@@ -84,28 +84,28 @@ func soldiersUpdate(dt f32) {
 						best = -1
 					}
 				}
-				soldiers[s].aim = best
+				survivalState.area.soldiers[s].aim = best
 			}
-			var aim i32 = soldiers[s].aim
+			var aim i32 = survivalState.area.soldiers[s].aim
 			if aim >= 100 {
 				var ts i32 = survivalState.area.troopers[aim - 100].state
 				if ts != TrooperWalk && ts != TrooperAim {
-					soldiers[s].aim = -1
+					survivalState.area.soldiers[s].aim = -1
 					aim = -1
 				}
 			} else if aim >= 0 && !zombieHittable(aim) {
-				soldiers[s].aim = -1
+				survivalState.area.soldiers[s].aim = -1
 				aim = -1
 			}
 			if aim < 0 {
-				soldiers[s].yaw = turnToward(soldiers[s].yaw, soldiers[s].homeYaw, dt * 1.5)
+				survivalState.area.soldiers[s].yaw = turnToward(survivalState.area.soldiers[s].yaw, survivalState.area.soldiers[s].homeYaw, dt * 1.5)
 				// with nothing to shoot, a soldier warns a player close by
-				if soldierLineWait <= 0.0 && lengthXZ(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz) < 6.0 && f32.abs(survivalState.shared.player.y - sy) < 2.0 {
-					soldierLineWait = 9.0
-					var warning str = soldierWarnings[soldierWarningNext]
+				if survivalState.area.soldierLineWait <= 0.0 && lengthXZ(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz) < 6.0 && f32.abs(survivalState.shared.player.y - sy) < 2.0 {
+					survivalState.area.soldierLineWait = 9.0
+					var warning str = survivalState.area.soldierWarnings[survivalState.area.soldierWarningNext]
 					printf("@say Soldier: \"%s\"\n", warning)
-					printf("@ev soldier warning %d\n", soldierWarningNext)
-					soldierWarningNext = (soldierWarningNext + 1) % 6
+					printf("@ev soldier warning %d\n", survivalState.area.soldierWarningNext)
+					survivalState.area.soldierWarningNext = (survivalState.area.soldierWarningNext + 1) % 6
 				}
 			} else {
 				var ax f32 = 0.0
@@ -118,10 +118,10 @@ func soldiersUpdate(dt f32) {
 					az = survivalState.area.zombies[aim].z
 				}
 				var want f32 = yawToward(ax - sx, az - sz)
-				soldiers[s].yaw = turnToward(soldiers[s].yaw, want, dt * 4.0)
-				if soldiers[s].shotWait <= 0.0 && f32.abs(angleWrap(want - soldiers[s].yaw)) < 0.25 {
-					soldiers[s].shotWait = randomBetween(0.9, 1.4)
-					soldiers[s].flash = 0.07
+				survivalState.area.soldiers[s].yaw = turnToward(survivalState.area.soldiers[s].yaw, want, dt * 4.0)
+				if survivalState.area.soldiers[s].shotWait <= 0.0 && f32.abs(angleWrap(want - survivalState.area.soldiers[s].yaw)) < 0.25 {
+					survivalState.area.soldiers[s].shotWait = randomBetween(0.9, 1.4)
+					survivalState.area.soldiers[s].flash = 0.07
 					printf("@sfx rifle\n")
 					var fx f32 = f32.sin(want)
 					var fz f32 = f32.cos(want)
@@ -132,13 +132,13 @@ func soldiersUpdate(dt f32) {
 						printf("@ev soldier shot %d %d\n", s, aim)
 						zombieDamage(aim, 34.0, fx * 1.5, fz * 1.5, false)
 					}
-					if soldierLineWait <= 0.0 && lengthXZ(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz) < 40.0 {
+					if survivalState.area.soldierLineWait <= 0.0 && lengthXZ(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz) < 40.0 {
 						var n i32 = f32.i32(random01() * 4.0) % 4
-						if n == soldierLineLast {
+						if n == survivalState.area.soldierLineLast {
 							n = (n + 1) % 4
 						}
-						soldierLineLast = n
-						soldierLineWait = 6.5
+						survivalState.area.soldierLineLast = n
+						survivalState.area.soldierLineWait = 6.5
 						var line str = survivalState.shared.soldierLines[n]
 						printf("@say Soldier: \"%s\"\n", line)
 						printf("@sfx soldier\n")

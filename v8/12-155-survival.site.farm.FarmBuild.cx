@@ -4,7 +4,7 @@ package main
 // The vats, the tanks and the door change, so they are drawn each frame.
 // task 00077 R01 Fon, 00125 R05
 func farmBuild() {
-	global farm, farmVatX, farmVatZ, farmTankX, farmTankZ, survivalState
+	global survivalState
 	var f f32 = UnderFloor
 	solidAdd(FarmMinX, FarmMinZ, 42.0, 25.0, f - 1.0, 1.0, 0.27, 0.27, 0.25, MaterialPavement, KindBox)
 	solidAdd(FarmMinX - 0.6, FarmMinZ - 0.6, 43.2, 0.6, f - 1.0, 11.0, 0.42, 0.4, 0.36, MaterialTile, KindBox)
@@ -25,21 +25,21 @@ func farmBuild() {
 	decorAdd(171.8, 39.4, 0.4, 14.4, f + 4.6, 0.4, 0.34, 0.2, 0.12, MaterialMetal)
 	var k i32
 	for k = 0; k < FarmVatCount; k++ {
-		var vx f32 = farmVatX[k]
-		var vz f32 = farmVatZ[k]
+		var vx f32 = survivalState.area.farmVatX[k]
+		var vz f32 = survivalState.area.farmVatZ[k]
 		solidAdd(vx - 0.9, vz - 0.9, 1.8, 1.8, f, 3.6, 0.0, 0.0, 0.0, MaterialPlain, KindHidden)
 		decorAdd(vx - 0.1, vz - 0.1, 0.2, 0.2, f + 3.6, 1.0, 0.34, 0.2, 0.12, MaterialMetal)
 	}
 	for k = 0; k < FarmTankCount; k++ {
-		solidAdd(farmTankX[k] - 1.4, farmTankZ[k] - 1.4, 2.8, 2.8, f, 4.0, 0.0, 0.0, 0.0, MaterialPlain, KindHidden)
-		decorAdd(farmTankX[k] - 0.2, farmTankZ[k] + 1.2, 0.4, 3.8, f + 3.6, 0.4, 0.34, 0.2, 0.12, MaterialMetal)
+		solidAdd(survivalState.area.farmTankX[k] - 1.4, survivalState.area.farmTankZ[k] - 1.4, 2.8, 2.8, f, 4.0, 0.0, 0.0, 0.0, MaterialPlain, KindHidden)
+		decorAdd(survivalState.area.farmTankX[k] - 0.2, survivalState.area.farmTankZ[k] + 1.2, 0.4, 3.8, f + 3.6, 0.4, 0.34, 0.2, 0.12, MaterialMetal)
 	}
 	// the blast door in the sewer wall, and the shaft up to the lawns
 	solidAdd(FarmDoorX, FarmMaxZ, 2.4, 0.6, f - 1.0, 1.0, 0.27, 0.27, 0.25, MaterialPavement, KindBox)
-	farm.doorSolid = survivalState.area.solidCount
+	survivalState.area.farm.doorSolid = survivalState.area.solidCount
 	solidAdd(FarmDoorX, FarmDoorZ, 2.4, 0.8, f, 4.6, 0.0, 0.0, 0.0, MaterialPlain, KindHidden)
 	if !survivalState.area.solidAdded {
-		farm.doorSolid = -1
+		survivalState.area.farm.doorSolid = -1
 	}
 	decorAdd(FarmShaftX - 0.9, FarmShaftZ - 0.9, 1.8, 0.1, f, 9.0, 0.2, 0.2, 0.19, MaterialMetal)
 	for k = 0; k < 12; k++ {
@@ -47,7 +47,7 @@ func farmBuild() {
 	}
 	// the hatch on the lawn above, a round steel lid
 	decorAdd(FarmShaftX - 0.6, FarmShaftZ - 0.6, 1.2, 1.2, 0.0, 0.06, 0.25, 0.25, 0.24, MaterialMetal)
-	farm.lightFirst = survivalState.area.lightCount
+	survivalState.area.farm.lightFirst = survivalState.area.lightCount
 	lightAdd(160.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
 	lightAdd(184.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
 	lightAdd(166.0, f + 6.5, 37.0, 12.0, 0.45, 1.0, 0.4, 0.9)

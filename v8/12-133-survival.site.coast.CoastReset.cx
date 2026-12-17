@@ -2,9 +2,9 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func coastReset() {
-	global story, boat, survivalState
-	story = Story{goal: -1}
-	boat = Boat{x: BoatPierX, z: BoatPierZ, yaw: 0.0, engineSent: -1.0}
+	global survivalState
+	survivalState.area.story = Story{goal: -1}
+	survivalState.area.boat = Boat{x: BoatPierX, z: BoatPierZ, yaw: 0.0, engineSent: -1.0}
 	// three rig hands on the deck, turned (placeholder, 00051)
 	if survivalState.area.zombieCount < ZombieMax - 3 {
 		zombieAddAt(33.5, RigDeck, 193.0, 2)

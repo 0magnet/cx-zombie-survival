@@ -1,4 +1,0 @@
-package main
-
-// task 00137 R06, 00149 R07, 00174 R11, 00187 R13
-var generator Generator

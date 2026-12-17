@@ -2,7 +2,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func underBuild() {
-	global generator, survivalState
+	global survivalState
 	var f f32 = UnderFloor
 	// the station: platform, track bed, walls and ceiling
 	solidAdd(100.0, 60.0, 42.0, 12.0, f - 1.0, 1.0, 0.7, 0.68, 0.6, MaterialTile, KindBox)
@@ -98,6 +98,6 @@ func underBuild() {
 	solidAdd(191.0, 80.6, 3.0, 2.8, f, 1.6, 0.45, 0.34, 0.2, MaterialWood, KindBox)
 	decorAdd(186.0, 79.0, 0.3, 5.0, f, 0.2, 0.08, 0.08, 0.08, MaterialPlain)
 	decorAdd(181.0, 77.4, 5.0, 0.3, f, 0.2, 0.08, 0.08, 0.08, MaterialPlain)
-	generator.light = survivalState.area.lightCount
+	survivalState.area.generator.light = survivalState.area.lightCount
 	lightAdd(GeneratorX, f + 3.2, GeneratorZ - 1.6, 14.0, 0.4, 1.0, 0.35, -1.4)
 }

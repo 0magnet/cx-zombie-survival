@@ -2,17 +2,17 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func farmDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
-	global farm, farmVatX, farmVatZ
+	global survivalState
 	var f f32 = UnderFloor
 	// the blast door, a riveted slab that slides up into the wall
-	if lengthXZ(FarmDoorX + 1.2 - cameraX, FarmDoorZ - cameraZ) < 40.0 && farm.doorLift < 1.0 {
-		objectSet(FarmDoorX + 1.2, f + farm.doorLift * 4.4, FarmDoorZ + 0.4, 0.0, 0.0, 0.0, false)
+	if lengthXZ(FarmDoorX + 1.2 - cameraX, FarmDoorZ - cameraZ) < 40.0 && survivalState.area.farm.doorLift < 1.0 {
+		objectSet(FarmDoorX + 1.2, f + survivalState.area.farm.doorLift * 4.4, FarmDoorZ + 0.4, 0.0, 0.0, 0.0, false)
 		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.4, 4.6, 0.6, 0.5, 0.3, 0.3, 0.28, MaterialMetal)
 		partDraw(0.0, 0.6, 0.32, 0.0, 0.0, 0.0, 2.2, 0.3, 0.06, 0.5, 0.75, 0.62, 0.15, MaterialPlain)
 		partDraw(0.0, 3.6, 0.32, 0.0, 0.0, 0.0, 2.2, 0.3, 0.06, 0.5, 0.75, 0.62, 0.15, MaterialPlain)
 		partDraw(0.0, 2.1, 0.33, 0.0, 0.0, Pi * 0.25, 0.5, 0.5, 0.05, 0.5, 0.85, 0.1, 0.08, MaterialPlain)
 		var lamp f32 = 0.2
-		if !farm.doorOpen && f32.sin(time * 4.0) > 0.0 {
+		if !survivalState.area.farm.doorOpen && f32.sin(time * 4.0) > 0.0 {
 			lamp = 1.0
 		}
 		partDraw(0.0, 4.75, 0.3, 0.0, 0.0, 0.0, 0.3, 0.2, 0.2, 0.5, lamp, 0.1, 0.05, MaterialGlow)
@@ -24,11 +24,11 @@ func farmDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
 		return
 	}
 	modelDraw(ModelFarmDressing, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
-	var dead bool = farm.destroyed
+	var dead bool = survivalState.area.farm.destroyed
 	var k i32
 	for k = 0; k < FarmVatCount; k++ {
-		var vx f32 = farmVatX[k]
-		var vz f32 = farmVatZ[k]
+		var vx f32 = survivalState.area.farmVatX[k]
+		var vz f32 = survivalState.area.farmVatZ[k]
 		if (vx - cameraX) * fx + (vz - cameraZ) * fz > -3.0 {
 			objectSet(vx, f, vz, 0.0, 0.0, 0.0, false)
 			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.8, 0.5, 1.8, 0.5, 0.25, 0.24, 0.22, MaterialMetal)

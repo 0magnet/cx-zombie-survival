@@ -2,7 +2,7 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func zombiesUpdate(dt f32) {
-	global game, soldiers, soldierCount, survivalState
+	global game, survivalState
 	survivalState.area.groanWait = survivalState.area.groanWait - dt
 	// the survivors a zombie may go for, found once a frame, not per zombie
 	survivalState.area.preyCount = 0
@@ -76,8 +76,8 @@ func zombiesUpdate(dt f32) {
 						}
 						if !zombieWakeNearKnown {
 							if zx > BaseMinX - 14.0 && zx < BaseMaxX + 14.0 && zz > BaseMinZ - 14.0 && zz < BaseMaxZ + 14.0 {
-								for zombieUpdateK = 0; !zombieWakeNearKnown && zombieUpdateK < soldierCount; zombieUpdateK++ {
-									if !soldiers[zombieUpdateK].down && f32.abs(soldiers[zombieUpdateK].x - zx) < 14.0 && f32.abs(soldiers[zombieUpdateK].z - zz) < 14.0 {
+								for zombieUpdateK = 0; !zombieWakeNearKnown && zombieUpdateK < survivalState.area.soldierCount; zombieUpdateK++ {
+									if !survivalState.area.soldiers[zombieUpdateK].down && f32.abs(survivalState.area.soldiers[zombieUpdateK].x - zx) < 14.0 && f32.abs(survivalState.area.soldiers[zombieUpdateK].z - zz) < 14.0 {
 										zombieWakeNear = true
 										zombieWakeNearKnown = true
 									}
@@ -137,13 +137,13 @@ func zombiesUpdate(dt f32) {
 						var zz f32 = survivalState.area.zombies[i].z
 						if zx > BaseMinX - 12.0 && zx < BaseMaxX + 12.0 && zz > BaseMinZ - 12.0 && zz < BaseMaxZ + 12.0 {
 							var so i32
-							for so = 0; so < soldierCount; so++ {
-								if !soldiers[so].down {
-									var od f32 = lengthXZ(soldiers[so].x - zx, soldiers[so].z - zz)
+							for so = 0; so < survivalState.area.soldierCount; so++ {
+								if !survivalState.area.soldiers[so].down {
+									var od f32 = lengthXZ(survivalState.area.soldiers[so].x - zx, survivalState.area.soldiers[so].z - zz)
 									if od < pd || !targetPlayer {
-										tx = soldiers[so].x
-										ty = soldiers[so].y
-										tz = soldiers[so].z
+										tx = survivalState.area.soldiers[so].x
+										ty = survivalState.area.soldiers[so].y
+										tz = survivalState.area.soldiers[so].z
 										pd = od
 										targetPlayer = true
 										survivalState.area.zombies[i].chaseTarget = 100 + so
@@ -238,11 +238,11 @@ func zombiesUpdate(dt f32) {
 													// is a zombie's blow on soldier s. At no health the soldier
 													// is down and fights no more.
 													var soldierHurtS i32 = victim - 100
-													if !soldiers[soldierHurtS].down {
-														soldiers[soldierHurtS].hp = soldiers[soldierHurtS].hp - 10.0
-														printf("@ev soldier hurt %d %d\n", soldierHurtS, roundI(f32.max(0.0, soldiers[soldierHurtS].hp)))
-														if soldiers[soldierHurtS].hp <= 0.0 {
-															soldiers[soldierHurtS].down = true
+													if !survivalState.area.soldiers[soldierHurtS].down {
+														survivalState.area.soldiers[soldierHurtS].hp = survivalState.area.soldiers[soldierHurtS].hp - 10.0
+														printf("@ev soldier hurt %d %d\n", soldierHurtS, roundI(f32.max(0.0, survivalState.area.soldiers[soldierHurtS].hp)))
+														if survivalState.area.soldiers[soldierHurtS].hp <= 0.0 {
+															survivalState.area.soldiers[soldierHurtS].down = true
 															printf("@ev soldier down %d\n", soldierHurtS)
 														}
 													}

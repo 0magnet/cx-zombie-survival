@@ -2,11 +2,11 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func soldiersReset() {
-	global soldierCount, soldierLineWait, soldierLineLast, soldierWarningNext
-	soldierCount = 0
-	soldierLineWait = 0.0
-	soldierLineLast = -1
-	soldierWarningNext = 0
+	global survivalState
+	survivalState.area.soldierCount = 0
+	survivalState.area.soldierLineWait = 0.0
+	survivalState.area.soldierLineLast = -1
+	survivalState.area.soldierWarningNext = 0
 	soldierAdd(123.4, 0.0, -36.4, 0.0)
 	soldierAdd(132.4, 0.0, -36.8, 0.2)
 	soldierAdd(134.5, 4.0, -36.5, 0.0)

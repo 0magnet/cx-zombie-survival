@@ -3,7 +3,7 @@ package main
 // interact handles E and the prompt of what E would do now.
 // task 00085 R01 Fon, 00133 R05, 00214 R15, 00268 R16
 func interact() {
-	global farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNext, boat, story, survivalState
+	global survivalState
 	if survivalState.shared.player.state == StateDead || survivalState.shared.player.state == StateFinisher {
 		promptShow(PromptNone)
 		return
@@ -25,21 +25,21 @@ func interact() {
 					// ties up at the dock the boat is beside and puts the player
 					// on it.
 					var dock i32 = boatNearDock()
-					if dock != 0 && f32.abs(boat.speed) <= 3.0 {
-						boat.mounted = false
-						boat.speed = 0.0
+					if dock != 0 && f32.abs(survivalState.area.boat.speed) <= 3.0 {
+						survivalState.area.boat.mounted = false
+						survivalState.area.boat.speed = 0.0
 						printf("@engine 0\n")
-						boat.engineSent = 0.0
+						survivalState.area.boat.engineSent = 0.0
 						survivalState.shared.player.state = StateWalk
 						if dock == 1 {
-							boat.x = BoatPierX
-							boat.z = BoatPierZ
-							boat.yaw = 0.0
+							survivalState.area.boat.x = BoatPierX
+							survivalState.area.boat.z = BoatPierZ
+							survivalState.area.boat.yaw = 0.0
 							playerPlace(PierDockX, PierTop, PierDockZ, 0.0 - Pi * 0.5, 0.0)
 						} else {
-							boat.x = BoatRigX
-							boat.z = BoatRigZ
-							boat.yaw = Pi * 0.5
+							survivalState.area.boat.x = BoatRigX
+							survivalState.area.boat.z = BoatRigZ
+							survivalState.area.boat.yaw = Pi * 0.5
 							playerPlace(RigDockX, DockTop, RigDockZ, 0.0, 0.0)
 						}
 						survivalState.shared.player.vx = 0.0
@@ -52,13 +52,13 @@ func interact() {
 				promptShow(PromptBoatDrive)
 			}
 			coastInteract = true
-		} else if !survivalState.shared.player.under && !boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && lengthXZ(survivalState.shared.player.x - boat.x, survivalState.shared.player.z - boat.z) < 4.2 {
+		} else if !survivalState.shared.player.under && !survivalState.area.boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && lengthXZ(survivalState.shared.player.x - survivalState.area.boat.x, survivalState.shared.player.z - survivalState.area.boat.z) < 4.2 {
 			promptShow(PromptBoat)
 			if pressed {
-				boat.mounted = true
-				boat.lookYaw = 0.0
-				boat.speed = 0.0
-				boat.dock = boatNearDock()
+				survivalState.area.boat.mounted = true
+				survivalState.area.boat.lookYaw = 0.0
+				survivalState.area.boat.speed = 0.0
+				survivalState.area.boat.dock = boatNearDock()
 				survivalState.shared.player.state = StateBoat
 				survivalState.shared.player.stateTime = 0.0
 				survivalState.shared.player.radioOut = false
@@ -93,8 +93,8 @@ func interact() {
 				coastInteract = true
 			} else if !survivalState.shared.player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
 				promptShow(PromptDrillLog)
-				if pressed && !story.logRead {
-					story.logRead = true
+				if pressed && !survivalState.area.story.logRead {
+					survivalState.area.story.logRead = true
 					printf("@sfx pickup\n")
 					storySay(3)
 					printf("@ev clue drill log\n")
@@ -106,11 +106,11 @@ func interact() {
 					secretBaseEnter()
 				}
 				coastInteract = true
-			} else if survivalState.shared.player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
+			} else if survivalState.shared.player.under && survivalState.area.story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
 				promptShow(PromptBaseLiftUp)
 				if pressed {
 					undergroundSet(false)
-					story.inBase = false
+					survivalState.area.story.inBase = false
 					playerPlace(ShaftLiftX, RigDeck, ShaftLiftZ - 2.8, Pi, 0.0)
 					companionsBring(false)
 					printf("@sfx rumble\n")
@@ -270,8 +270,8 @@ func interact() {
 			} else if pickedItem == ItemPlates {
 				printf("@say Window plates for the bus.\n")
 			} else if pickedItem == ItemFood {
-				var name str = survivalState.shared.foodNames[foodNext % 4]
-				foodNext++
+				var name str = survivalState.shared.foodNames[survivalState.area.foodNext % 4]
+				survivalState.area.foodNext++
 				printf("@say A can of %s. V to eat it.\n", name)
 			} else if pickedItem == ItemFlashlight {
 				printf("@say A flashlight. L switches it on and off.\n")
@@ -313,21 +313,21 @@ func interact() {
 				// ties up at the dock the boat is beside and puts the player
 				// on it.
 				var dock i32 = boatNearDock()
-				if dock != 0 && f32.abs(boat.speed) <= 3.0 {
-					boat.mounted = false
-					boat.speed = 0.0
+				if dock != 0 && f32.abs(survivalState.area.boat.speed) <= 3.0 {
+					survivalState.area.boat.mounted = false
+					survivalState.area.boat.speed = 0.0
 					printf("@engine 0\n")
-					boat.engineSent = 0.0
+					survivalState.area.boat.engineSent = 0.0
 					survivalState.shared.player.state = StateWalk
 					if dock == 1 {
-						boat.x = BoatPierX
-						boat.z = BoatPierZ
-						boat.yaw = 0.0
+						survivalState.area.boat.x = BoatPierX
+						survivalState.area.boat.z = BoatPierZ
+						survivalState.area.boat.yaw = 0.0
 						playerPlace(PierDockX, PierTop, PierDockZ, 0.0 - Pi * 0.5, 0.0)
 					} else {
-						boat.x = BoatRigX
-						boat.z = BoatRigZ
-						boat.yaw = Pi * 0.5
+						survivalState.area.boat.x = BoatRigX
+						survivalState.area.boat.z = BoatRigZ
+						survivalState.area.boat.yaw = Pi * 0.5
 						playerPlace(RigDockX, DockTop, RigDockZ, 0.0, 0.0)
 					}
 					survivalState.shared.player.vx = 0.0
@@ -340,13 +340,13 @@ func interact() {
 			promptShow(PromptBoatDrive)
 		}
 		coastInteract = true
-	} else if !survivalState.shared.player.under && !boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && lengthXZ(survivalState.shared.player.x - boat.x, survivalState.shared.player.z - boat.z) < 4.2 {
+	} else if !survivalState.shared.player.under && !survivalState.area.boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && lengthXZ(survivalState.shared.player.x - survivalState.area.boat.x, survivalState.shared.player.z - survivalState.area.boat.z) < 4.2 {
 		promptShow(PromptBoat)
 		if pressed {
-			boat.mounted = true
-			boat.lookYaw = 0.0
-			boat.speed = 0.0
-			boat.dock = boatNearDock()
+			survivalState.area.boat.mounted = true
+			survivalState.area.boat.lookYaw = 0.0
+			survivalState.area.boat.speed = 0.0
+			survivalState.area.boat.dock = boatNearDock()
 			survivalState.shared.player.state = StateBoat
 			survivalState.shared.player.stateTime = 0.0
 			survivalState.shared.player.radioOut = false
@@ -381,8 +381,8 @@ func interact() {
 			coastInteract = true
 		} else if !survivalState.shared.player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
 			promptShow(PromptDrillLog)
-			if pressed && !story.logRead {
-				story.logRead = true
+			if pressed && !survivalState.area.story.logRead {
+				survivalState.area.story.logRead = true
 				printf("@sfx pickup\n")
 				storySay(3)
 				printf("@ev clue drill log\n")
@@ -394,11 +394,11 @@ func interact() {
 				secretBaseEnter()
 			}
 			coastInteract = true
-		} else if survivalState.shared.player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
+		} else if survivalState.shared.player.under && survivalState.area.story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
 			promptShow(PromptBaseLiftUp)
 			if pressed {
 				undergroundSet(false)
-				story.inBase = false
+				survivalState.area.story.inBase = false
 				playerPlace(ShaftLiftX, RigDeck, ShaftLiftZ - 2.8, Pi, 0.0)
 				companionsBring(false)
 				printf("@sfx rumble\n")
@@ -478,17 +478,17 @@ func interact() {
 	var k i32 = -1
 	var c i32
 	for c = 0; c < ClueCount; c++ {
-		if k < 0 && !clueFound[c] && nearPoint(clueX[c], clueY[c], clueZ[c], 2.2) {
+		if k < 0 && !survivalState.area.clueFound[c] && nearPoint(survivalState.area.clueX[c], survivalState.area.clueY[c], survivalState.area.clueZ[c], 2.2) {
 			k = c
 		}
 	}
 	if k >= 0 {
 		promptShow(PromptClue)
 		if pressed {
-			clueFound[k] = true
-			cluesFound++
+			survivalState.area.clueFound[k] = true
+			survivalState.area.cluesFound++
 			printf("@sfx pickup\n")
-			printf("@ev clue %d %d\n", k + 1, cluesFound)
+			printf("@ev clue %d %d\n", k + 1, survivalState.area.cluesFound)
 			if k == ClueManhole {
 				printf("@say The cover was pushed up from below, not pried from above. Claw marks, and grey grit like from a drill. Out past the motel the ground is said to shake.\n")
 			} else if k == ClueLawn {
@@ -528,7 +528,7 @@ func interact() {
 		return
 	}
 	// v5: the blast door of the farm and the shaft up from it
-	if survivalState.shared.player.under && !farm.doorOpen && nearPoint(FarmDoorX + 1.2, UnderFloor, FarmDoorZ + 1.8, 2.2) {
+	if survivalState.shared.player.under && !survivalState.area.farm.doorOpen && nearPoint(FarmDoorX + 1.2, UnderFloor, FarmDoorZ + 1.8, 2.2) {
 		promptShow(PromptFarmDoor)
 		if pressed {
 			printf("@ev farm door locked\n")
@@ -537,7 +537,7 @@ func interact() {
 		return
 	}
 	// the farm shaft: from below always, from the lawn once the hatch is open
-	var shaftNear bool = farm.hatchOpen && nearPoint(FarmShaftX, 0.0, FarmShaftZ, 2.0)
+	var shaftNear bool = survivalState.area.farm.hatchOpen && nearPoint(FarmShaftX, 0.0, FarmShaftZ, 2.0)
 	if survivalState.shared.player.under {
 		shaftNear = nearPoint(FarmShaftX, UnderFloor, FarmShaftZ, 2.0)
 	}
@@ -552,7 +552,7 @@ func interact() {
 			survivalState.shared.player.vy = 0.0
 			survivalState.shared.player.vz = 0.0
 			if survivalState.shared.player.under {
-				farm.hatchOpen = true
+				survivalState.area.farm.hatchOpen = true
 				survivalState.shared.player.x = FarmShaftX - 1.6
 				survivalState.shared.player.y = 0.0
 				survivalState.shared.player.z = FarmShaftZ
@@ -563,7 +563,7 @@ func interact() {
 				printf("@sfx clang\n")
 				printf("@ev underground 0\n")
 				printf("@ev farm shaft up\n")
-				if farm.destroyed {
+				if survivalState.area.farm.destroyed {
 					printf("@say Up the shaft and out through a hatch in the lawn. The sky is full of them.\n")
 				} else {
 					printf("@say Up the shaft and out through a hatch in the lawn.\n")

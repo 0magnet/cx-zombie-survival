@@ -1,4 +1,0 @@
-package main
-
-// task 00137 R06, 00174 R11, 00187 R13
-var farmTankX [3]f32 = [3]f32{160.0, 172.0, 184.0}

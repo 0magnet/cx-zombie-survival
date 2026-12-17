@@ -4,15 +4,15 @@ package main
 // the rock track starts and the invasion begins (6670).
 // task 00077 R01 Fon, 00125 R05
 func farmDestroy() {
-	global farm, survivalState
-	farm.destroyed = true
-	farm.blastTime = 0.0
+	global survivalState
+	survivalState.area.farm.destroyed = true
+	survivalState.area.farm.blastTime = 0.0
 	var k i32
 	for k = 0; k < 4; k++ {
-		survivalState.area.lightR[farm.lightFirst + k] = 1.0
-		survivalState.area.lightG[farm.lightFirst + k] = 0.12
-		survivalState.area.lightB[farm.lightFirst + k] = 0.08
-		survivalState.area.lightPower[farm.lightFirst + k] = -1.2
+		survivalState.area.lightR[survivalState.area.farm.lightFirst + k] = 1.0
+		survivalState.area.lightG[survivalState.area.farm.lightFirst + k] = 0.12
+		survivalState.area.lightB[survivalState.area.farm.lightFirst + k] = 0.08
+		survivalState.area.lightPower[survivalState.area.farm.lightFirst + k] = -1.2
 	}
 	survivalState.area.lightPickWait = 0
 	// the zombies still in the vats' care fall where they stand

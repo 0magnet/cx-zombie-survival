@@ -4,7 +4,7 @@ package main
 // within range, then it stops and fires. It looks again twice a second.
 // task 00081 R01 Fon, 00129 R05, 00217 R16
 func trooperThink(k i32, dt f32) {
-	global story, survivalState
+	global survivalState
 	var x f32 = survivalState.area.troopers[k].x
 	var z f32 = survivalState.area.troopers[k].z
 	var dx f32 = survivalState.shared.player.x - x
@@ -17,7 +17,7 @@ func trooperThink(k i32, dt f32) {
 		survivalState.area.troopers[k].state = TrooperNone
 		return
 	}
-	if (survivalState.shared.player.under && !story.inBase) || survivalState.shared.player.state == StateDead {
+	if (survivalState.shared.player.under && !survivalState.area.story.inBase) || survivalState.shared.player.state == StateDead {
 		return
 	}
 	survivalState.area.troopers[k].lookWait = survivalState.area.troopers[k].lookWait - dt

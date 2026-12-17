@@ -4,10 +4,10 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func boatSeat() {
-	global boat, survivalState
-	survivalState.shared.player.x = boat.x - f32.sin(boat.yaw) * 1.2
-	survivalState.shared.player.z = boat.z - f32.cos(boat.yaw) * 1.2
-	survivalState.shared.player.y = WaterY + 0.15 + f32.sin(boat.bob) * 0.05
-	survivalState.shared.player.yaw = angleWrap(boat.yaw + boat.lookYaw)
+	global survivalState
+	survivalState.shared.player.x = survivalState.area.boat.x - f32.sin(survivalState.area.boat.yaw) * 1.2
+	survivalState.shared.player.z = survivalState.area.boat.z - f32.cos(survivalState.area.boat.yaw) * 1.2
+	survivalState.shared.player.y = WaterY + 0.15 + f32.sin(survivalState.area.boat.bob) * 0.05
+	survivalState.shared.player.yaw = angleWrap(survivalState.area.boat.yaw + survivalState.area.boat.lookYaw)
 	survivalState.shared.player.grounded = true
 }

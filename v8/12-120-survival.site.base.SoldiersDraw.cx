@@ -2,7 +2,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func soldiersDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
-	global soldiers, soldierCount, game, survivalState
+	global game, survivalState
 	if survivalState.shared.player.under {
 		return
 	}
@@ -28,9 +28,9 @@ func soldiersDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
 		signBoardDraw(SignBaseEast, 40.0, 3.4, -4.0, Pi * 0.5, 2.6, 1.0, 0.2, 0.45, 0.25, MaterialSign)
 	}
 	var s i32
-	for s = 0; s < soldierCount; s++ {
-		var x f32 = soldiers[s].x
-		var z f32 = soldiers[s].z
+	for s = 0; s < survivalState.area.soldierCount; s++ {
+		var x f32 = survivalState.area.soldiers[s].x
+		var z f32 = survivalState.area.soldiers[s].z
 		dx := x - cameraX
 		dz := z - cameraZ
 		if dx * dx + dz * dz < 70.0 * 70.0 && inView(x, z, 1.0, cameraX, cameraZ, fx, fz) {
