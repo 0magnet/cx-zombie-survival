@@ -2,35 +2,35 @@ package main
 
 // task 00079 R01 Fon, 00127 R05, 00176 R11
 func particlesUpdate(dt f32) {
-	global particles, particleLive, particleLast, game
+	global game, survivalState
 	var i i32 = 0
-	for i < particleLive {
-		var life f32 = particles[i].life - dt
+	for i < survivalState.area.particleLive {
+		var life f32 = survivalState.area.particles[i].life - dt
 		if life <= 0.0 {
 			// the last live one moves into the slot
-			particleLive--
-			var moved Particle = particles[particleLive]
-			particles[i] = moved
-			particles[particleLive].life = 0.0
-			if particleLast == particleLive {
-				particleLast = i
+			survivalState.area.particleLive--
+			var moved Particle = survivalState.area.particles[survivalState.area.particleLive]
+			survivalState.area.particles[i] = moved
+			survivalState.area.particles[survivalState.area.particleLive].life = 0.0
+			if survivalState.area.particleLast == survivalState.area.particleLive {
+				survivalState.area.particleLast = i
 			}
 		} else {
-			particles[i].life = life
-			particles[i].vy = particles[i].vy - Gravity * dt
-			particles[i].x = particles[i].x + particles[i].vx * dt
-			particles[i].y = particles[i].y + particles[i].vy * dt
-			particles[i].z = particles[i].z + particles[i].vz * dt
+			survivalState.area.particles[i].life = life
+			survivalState.area.particles[i].vy = survivalState.area.particles[i].vy - Gravity * dt
+			survivalState.area.particles[i].x = survivalState.area.particles[i].x + survivalState.area.particles[i].vx * dt
+			survivalState.area.particles[i].y = survivalState.area.particles[i].y + survivalState.area.particles[i].vy * dt
+			survivalState.area.particles[i].z = survivalState.area.particles[i].z + survivalState.area.particles[i].vz * dt
 			// the floor under it is looked up again every eighth frame only
 			if (i + game.frame) % 8 == 0 {
-				particles[i].floor = groundAt(particles[i].x, particles[i].z, 0.05, particles[i].y + 0.3, 0.0)
+				survivalState.area.particles[i].floor = groundAt(survivalState.area.particles[i].x, survivalState.area.particles[i].z, 0.05, survivalState.area.particles[i].y + 0.3, 0.0)
 			}
-			var floor f32 = particles[i].floor
-			if particles[i].y < floor + particles[i].size * 0.5 {
-				particles[i].y = floor + particles[i].size * 0.5
-				particles[i].vx = particles[i].vx * 0.3
-				particles[i].vz = particles[i].vz * 0.3
-				particles[i].vy = 0.0
+			var floor f32 = survivalState.area.particles[i].floor
+			if survivalState.area.particles[i].y < floor + survivalState.area.particles[i].size * 0.5 {
+				survivalState.area.particles[i].y = floor + survivalState.area.particles[i].size * 0.5
+				survivalState.area.particles[i].vx = survivalState.area.particles[i].vx * 0.3
+				survivalState.area.particles[i].vz = survivalState.area.particles[i].vz * 0.3
+				survivalState.area.particles[i].vy = 0.0
 			}
 			i++
 		}

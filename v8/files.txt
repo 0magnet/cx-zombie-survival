@@ -284,10 +284,6 @@
 10-04-survival.combat.Finisher.cx
 10-05-survival.combat.ParticleConstants.cx
 10-06-survival.combat.Particle.cx
-10-07-survival.combat.Particles.cx
-10-08-survival.combat.ParticleNext.cx
-10-09-survival.combat.ParticleLive.cx
-10-10-survival.combat.ParticleLast.cx
 10-11-survival.combat.ParticleAdd.cx
 10-12-survival.combat.BloodBurst.cx
 10-13-survival.combat.ParticlesUpdate.cx

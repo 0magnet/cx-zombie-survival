@@ -40,4 +40,11 @@ type SurvivalStateArea struct {
 	ladderExitZ [16]f32
 	ladderZ [16]f32
 	ladderCount i32
+	particleLast i32
+	particleNext i32
+	// The live particles sit packed at the front of the array, particleLive
+	// of them, so the loops walk only those (task 00049). particleLast is the
+	// slot of the newest, for the finishers that give it a shape.
+	particleLive i32
+	particles [120]Particle
 }

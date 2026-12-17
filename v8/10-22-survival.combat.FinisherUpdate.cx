@@ -4,7 +4,7 @@ package main
 // view.cx from the same time, here the zombie and the blood follow it.
 // task 00079 R01 Fon, 00127 R05
 func finisherUpdate(dt f32) {
-	global zombies, particles, particleLast, survivalState
+	global zombies, survivalState
 	if survivalState.shared.player.state != StateFinisher {
 		return
 	}
@@ -35,7 +35,7 @@ func finisherUpdate(dt f32) {
 		}
 		if before < 1.3 && t >= 1.3 {
 			particleAdd(zx + 0.3, zy + 1.7, zz, fx * 1.0 + 2.0, 3.0, fz * 1.0, 6.0, 0.3, zombieSkinR(i), zombieSkinG(i), zombieSkinB(i), MaterialSkin)
-			particles[particleLast].shape = 1
+			survivalState.area.particles[survivalState.area.particleLast].shape = 1
 		}
 		if t >= 1.1 && zombies[i].state == ZombieHeld {
 			zombieKill(i, fx, fz)
@@ -111,7 +111,7 @@ func finisherUpdate(dt f32) {
 		}
 		if before < 1.45 && t >= 1.45 {
 			particleAdd(survivalState.shared.player.x + fx * 0.5 - fz * 0.3, survivalState.shared.player.y + 1.3, survivalState.shared.player.z + fz * 0.5 + fx * 0.3, fx * 1.5 - fz * 2.5, 2.5, fz * 1.5 + fx * 2.5, 8.0, 0.2, zombieSkinR(i), zombieSkinG(i), zombieSkinB(i), MaterialSkin)
-			particles[particleLast].shape = 3
+			survivalState.area.particles[survivalState.area.particleLast].shape = 3
 		}
 	} else {
 		if before < 0.55 && t >= 0.55 {
@@ -129,7 +129,7 @@ func finisherUpdate(dt f32) {
 		}
 		if before < 1.75 && t >= 1.75 {
 			particleAdd(survivalState.shared.player.x + fx * 0.6, survivalState.shared.player.y + 1.2, survivalState.shared.player.z + fz * 0.6, fx * 2.0 - fz, 2.0, fz * 2.0 + fx, 8.0, 0.3, zombieSkinR(i), zombieSkinG(i), zombieSkinB(i), MaterialSkin)
-			particles[particleLast].shape = 2
+			survivalState.area.particles[survivalState.area.particleLast].shape = 2
 		}
 	}
 	// how long the finisher of this kind lasts

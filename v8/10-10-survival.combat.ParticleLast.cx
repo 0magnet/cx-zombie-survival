@@ -1,4 +1,0 @@
-package main
-
-// task 00139 R06, 00176 R11, 00189 R13
-var particleLast i32
