@@ -6,31 +6,63 @@ skycoin-cx v0.9.0-alpha2 at 3d38910d7c32), see "What CX allows" below.
 
 ## Files
 
-    survival.<Name>.cx                     project level, package main
-    survival.<system>.<Name>.cx            system level, package <system>
-    survival.<system>.<object>.<Name>.cx   object level, package <system>
+    SS-FF-survival.<Name>.cx                     project level, package main
+    SS-FF-survival.<system>.<Name>.cx            system level, package <system>
+    SS-FF-survival.<system>.<object>.<Name>.cx   object level, package <system>
 
-`<system>` and `<object>` are lower case single words. `<Name>` is the
-rest of the identifier the file declares, so the identifier is
-`<System><Name>` and, at object level, `<Name>` starts with `<Object>`.
-One file, one declaration (R02).
+`SS` is the system number (import order, R18) and `FF` the file's place
+in its system (dependency order). `<system>` and `<object>` are lower
+case single words. `<Name>` is the rest of the identifier the file
+declares, so the identifier is `<System><Name>` and, at object level,
+`<Name>` starts with `<Object>`. One file, one declaration (R02).
+
+Every noun lives in system 00 `state` (R18), with its owner's name after
+`state`: `00-31-survival.state.npc.zombie.Zombie.cx` declares
+`type NpcZombie` in package state, owned by npc.
 
 | file | declares |
 |---|---|
-| `survival.main.cx` | `func main` |
-| `survival.State.cx` | `type SurvivalState` |
-| `survival.StateInstance.cx` | `var survivalState SurvivalState` |
-| `survival.SayFon.cx` | `func SurvivalSayFon` |
-| `survival.npc.AreaLoadFon.cx` | `func NpcAreaLoadFon` |
-| `survival.npc.zombie.Zombie.cx` | `type NpcZombie` |
-| `survival.npc.zombie.ZombiePool.cx` | `type NpcZombiePool` |
-| `survival.npc.zombie.ZombieStateEnum.cx` | `const NpcZombieStateIdle` and the rest of the enum |
-| `survival.npc.zombie.ZombieTuning.cx` | `const NpcZombieWeakHealth` and the other zombie constants |
-| `survival.npc.zombie.ZombiesUpdateFon.cx` | `func NpcZombiesUpdateFon` |
-| `survival.npc.zombie.ZombieSlotFreeFof.cx` | `func NpcZombieSlotFreeFof` |
+| `00-01-survival.state.State.cx` | `type SurvivalState` |
+| `00-02-survival.state.StateInstance.cx` | `var survivalState SurvivalState` |
+| `00-31-survival.state.npc.zombie.Zombie.cx` | `type NpcZombie` |
+| `00-32-survival.state.npc.zombie.ZombiePool.cx` | `type NpcZombiePool` |
+| `00-33-survival.state.npc.zombie.ZombieStateEnum.cx` | `const NpcZombieStateIdle` and the rest of the enum |
+| `00-34-survival.state.npc.zombie.ZombieTuning.cx` | `const NpcZombieWeakHealth` and the other zombie constants |
+| `09-02-survival.npc.AreaLoadFon.cx` | `func NpcAreaLoadFon` |
+| `09-05-survival.npc.zombie.ZombieSlotFreeFof.cx` | `func NpcZombieSlotFreeFof` |
+| `09-14-survival.npc.zombie.ZombiesUpdateFon.cx` | `func NpcZombiesUpdateFon` |
+| `13-01-survival.SayFon.cx` | `func SurvivalSayFon` |
+| `13-40-survival.main.cx` | `func main` |
 
-All files of a version sit flat in one folder, so `ls` lists them
-grouped by project, system and object.
+(The numbers in the table are examples; the split step gives the real
+ones.) All files of a version sit flat in one folder, so `ls` lists them
+in import and dependency order.
+
+## System numbers
+
+| SS | system | imports |
+|---|---|---|
+| 00 | state | nothing (every noun, the state type and its instance) |
+| 01 | math | state |
+| 02 | input | state |
+| 03 | render | state, math |
+| 04 | world | 00 to 03 |
+| 05 | player | 00 to 04 |
+| 06 | item | 00 to 05 |
+| 07 | radio | 00 to 06 |
+| 08 | vehicle | 00 to 07 |
+| 09 | npc | 00 to 08 |
+| 10 | combat | 00 to 09 |
+| 11 | invasion | 00 to 10 |
+| 12 | site | 00 to 11 |
+| 13 | survival (main) | all |
+
+The order follows the direction most v8 calls already take (scan of
+2026-12-17: for example 140 calls from npc to render against 5 back).
+Every call that goes the other way today is listed in task 00234 and is
+removed in the split step: a read becomes a field read of the state, a
+write goes to the owner through an outbox pool (R18), and model building
+moves to the system that owns the model.
 
 ## Identifiers
 
@@ -40,7 +72,7 @@ grouped by project, system and object.
   `VehicleBusDoorOpen` (a field reads `bus.doorOpen` inside the type).
 - Enum values: `<System><Object><Enum><Value>`: `NpcZombieStateChase`.
 - The state: `SurvivalState`, `SurvivalStateGlobal`, `SurvivalStateArea`,
-  and the one instance `survivalState` in package main.
+  and the one instance `survivalState`, all in system 00 `state`.
 - Struct fields stay short lower case words; the type already carries the
   prefix.
 - Calls from another package read `npc.NpcZombiesUpdateFon(dt)`. The
@@ -52,7 +84,7 @@ grouped by project, system and object.
 One owner per noun (R07). G is global data (singleton, kept across
 areas), A is area data (loaded and unloaded with a map or area, R13).
 
-| system (package) | v7 source | nouns owned | G/A |
+| owning system (verbs in this package, nouns in state) | v7 source | nouns owned | G/A |
 |---|---|---|---|
 | survival (main) | main.cx | `SurvivalState`, `SurvivalStateGlobal`, `SurvivalStateArea`, `SurvivalSettings` (was `game`), `SurvivalPerf` (`perf`), `SurvivalScene` (scene number and timers), say tables (`soldierLines`, `storyLines`, `leninLines`, `goalLines`, `invaderLines`, `foodNames`) | G |
 | input | player.cx | `InputKeys` (`input`, `keyCodes`) | G |
@@ -82,7 +114,8 @@ skycoin-cx as `v7/cx.wasm`) and in the browser with `v7/cx.wasm`:
   name prefix.
 - Several packages, each over many files, with imports between them:
   works, including cyclic imports (`pa` imports `pb` imports `pa`) and a
-  system package importing `main` to reach `main.survivalState`.
+  system package importing `main` (which R18 now bans as a cycle; the
+  state goes in system 00 instead).
 - Cross package struct types, pools of them in the state, consts used as
   enums from another package, and `&state.pool.items[i]` into a verb of
   another package: all work.

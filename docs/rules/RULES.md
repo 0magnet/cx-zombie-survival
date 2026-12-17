@@ -51,6 +51,11 @@ and later the same day:
 
 > delete tasks when done
 
+> name all files NN-NN, where the first NN is the system number and the
+> second NN is the file within the system. System number is import
+> order. File NN is in order within the system. Cycles banned, between
+> systems/modules and within systems.
+
 ## R01 Fof and Fon suffix
 
 "add VerbFof, VerbFon post fix to files with functions ... Fof are
@@ -78,7 +83,8 @@ object as one group. A pool type is its own file.
 The project is `survival`. File names are `survival.<Name>.cx` for the
 project level, `survival.<system>.<Name>.cx` for a system and
 `survival.<system>.<object>.<Name>.cx` for an object, so a plain sort of
-the folder groups them. CX allows dots in file names but not in package
+the folder groups them, with the `SS-FF-` prefix of R18 in front. CX
+allows dots in file names but not in package
 names, so the system is a CX package named `<system>` (see `NAMING.md`).
 
 ## R04 Nouns and verbs apart
@@ -158,9 +164,12 @@ noun type ("no new"), no `append` growth of a noun slice.
 "all pools/managers held by a state class. state class instance held by
 main".
 
-The type `SurvivalState` holds every pool and singleton. Package `main`
-declares its only instance, `survivalState`. Systems reach it with
-`global main.survivalState`, which CX makes every function declare, so
+The type `SurvivalState` holds every pool and singleton, and its one
+instance is `survivalState`. Both are declared in the lowest system,
+00 `state` (see R18 for why not in `main`). Main owns the instance: only
+main initializes, loads, unloads, saves and tears it down, through the
+systems' main level verbs. Systems reach it with
+`global state.survivalState`, which CX makes every function declare, so
 the global statement lists exactly what a verb touches.
 
 ## R13 Global data apart from instance data
@@ -221,6 +230,35 @@ The code it covers carries a one line comment above each declaration,
 task folder and its comments in the same commit and updates
 `tasks/INDEX.md`. New violations found later get new folders.
 
+## R18 Numbered files, import order, no cycles
+
+Synth: "name all files NN-NN, where the first NN is the system number and
+the second NN is the file within the system. System number is import
+order. File NN is in order within the system. Cycles banned, between
+systems/modules and within systems."
+
+- Every file name starts with `SS-FF-`:
+  `09-14-survival.npc.zombie.ZombiesUpdateFon.cx`. `SS` is the system
+  number, `FF` the file's place in its system.
+- A system imports only systems with a lower number, so the numbers are
+  the import order and the systems form no cycle.
+- Inside a system a file uses only files with a lower `FF`: types before
+  the verbs that use them, a verb after every verb it calls. So no
+  function calls itself or a later one, and there is no recursion.
+- When a lower system needs something done by a higher one, it does not
+  call it. It writes a request into a pool it owns (an outbox), and the
+  higher system reads that pool in its own update, called from main.
+
+The state goes in system 00 `state`, with every noun of the game, not in
+`main`. Main imports every system, so a state held in `main` and reached
+as `main.survivalState` is a cycle (main imports npc, npc imports main).
+In system 00 every system imports it and it imports nothing. A noun still
+belongs to one system (R07): its name says which (`NpcZombie` belongs to
+npc) and only that system's verbs write it. Reaching the state in another
+package costs nothing measurable: 20000 updates of a 64 slot pool took
+61 to 67 ms through a global of an imported package and 65 to 77 ms
+through a global of the same package.
+
 ## Where the rules conflict, and the choice made
 
 - One function per file (R02) and inlining (R14) agree: inlining removes
@@ -230,7 +268,7 @@ task folder and its comments in the same commit and updates
   page: `printf` with a literal format and numbers is not string
   passing. Said lines go through `SurvivalSayFon` by table and index.
 - No state outside a pool (R11) and CX's `global` statement: the state
-  is the only global, held by main (R12). Passing a pointer to the state
+  is the only global, owned by main and declared in system 00 (R12, R18). Passing a pointer to the state
   into every verb was measured and is about twice as slow in the CX VM
   (20000 updates of a 64 slot pool: 65 to 77 ms through the global,
   132 to 137 ms through a pointer parameter), so verbs use the global.

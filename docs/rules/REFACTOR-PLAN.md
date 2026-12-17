@@ -45,6 +45,19 @@ the tests then guard the refactor against bringing them back:
 - 00223 invaders drop too little ammo and never a rifle: more rounds per
   dead trooper, and a new rifle weapon that troopers drop now and then.
   The rifle is new code, so it follows the rules from the start.
+- 00224 Lenin, the leader of the invaders, is a live boss in the command
+  room under the rig (15 times a trooper's health, his guards, harder
+  shots, calls more guards); defeating him stops the invasion's waves and
+  does not end the game (task 0074).
+- 00225 the torch marchers of the rally turn into troopers when shot or
+  approached, so they can be killed.
+- 00226 a dead invader leaves a can of food 25 percent of the time.
+- 00227 companions come along at every above and below ground transition.
+- 00228 the metro door draw bug, found on screenshots.
+- 00229 leaving the oil rig.
+- 00231 zeppelins drop no bombs. 00232 mole tanks with a fuel tank that
+  burns and explodes when hit.
+- 00230 (what the rig is for) waits for Synth's pick.
 
 ## Step 2: inline the one and two use functions (R14)
 
@@ -69,7 +82,8 @@ load and one unload per area system, less the resets).
 ## Step 4: the state class (R11, R12, R13)
 
 Add `SurvivalState`, `SurvivalStateGlobal` and `SurvivalStateArea`, and
-`var survivalState SurvivalState` in main. Move the globals into them,
+`var survivalState SurvivalState`, in package main until step 6 moves
+them to system 00 `state` (R18). Move the globals into them,
 one system per commit in the order math, input, render, world, player,
 combat, item, radio, vehicle, npc, invasion, site, survival. Each global
 becomes a field of a pool or a singleton (the G and A columns of
@@ -84,19 +98,22 @@ Text tables go to `SurvivalStateGlobal`; `SurvivalSayFon(table, line)`
 is the one place that formats them. `survivorSay` and the other say
 verbs pass indexes. R16 9 to 0.
 
-## Step 6: packages, names and one thing per file (R01 to R07, R15)
+## Step 6: packages, names, numbers and one thing per file (R01 to R07, R15, R18)
 
 One system per commit, same order as step 4:
 
-1. move its functions and nouns to `package <system>`,
+1. move its functions to `package <system>` and its nouns to `package state`,
 2. rename them to the `NAMING.md` scheme with the Fof or Fon suffix,
-3. split them into one file each, `survival.<system>[.<object>].<Name>.cx`,
+3. split them into one file each, `SS-FF-survival.<system>[.<object>].<Name>.cx`,
+   numbered in import and dependency order, and break the call cycles
+   (task 00234 and the r18 tasks),
 4. update every caller and `files.txt`.
 
 After the last system the 26 v7 files are gone. Target: about 300 verb
 files, 55 type files (26 types, about 25 pools, the 3 state types) and
 about 80 enum and constant group files, so about 435 files in all.
-R01 467, R02 827, R03 26, R04 26, R05 467, R06 672, R07 32, R15 10 to 0.
+R01 467, R02 827, R03 26, R04 26, R05 467, R06 672, R07 32, R15 10 and
+R18 30 (26 file names, 4 functions in call cycles) to 0.
 
 ## Step 7: save and load (R13)
 

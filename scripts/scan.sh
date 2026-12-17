@@ -5,7 +5,7 @@
 set -eu
 dir=$1
 shift
-rules=${*:-R01 R02 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R13 R14 R15 R16}
+rules=${*:-R01 R02 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R13 R14 R15 R16 R18}
 here=$(cd "$(dirname "$0")" && pwd)
 inv=$(mktemp)
 trap 'rm -f "$inv"' EXIT
@@ -99,6 +99,28 @@ R16) # no str parameter in a function reached from the frame loop
 		for (h = 1; h <= qn; h++) { k = split(calls[q[h]], d, ","); for (i = 1; i <= k; i++) if (!(d[i] in hot) && (d[i] in def) && d[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)$/) { hot[d[i]] = 1; q[++qn] = d[i] } }
 		for (f in hot) if (flags[f] ~ /strparam/) printf "R16\t%s\t%s\tstr parameter on the frame path\n", def[f], f
 		for (f in hot) if (flags[f] ~ /strformat/) printf "R16\t%s\t%s\tstr value formatted on the frame path\n", def[f], f
+	}' "$inv" | sort ;;
+R18) # SS-FF numbered files; no import cycles; no call cycles
+	for f in "$dir"/*.cx; do b=$(basename "$f")
+		echo "$b" | grep -Eq '^[0-9]{2}-[0-9]{2}-survival\.' || printf 'R18\t%s:1\t%s\tnot numbered SS-FF-\n' "$b" "$b"
+	done
+	# a system imports only systems with a lower number
+	awk '
+	FNR == 1 { split(FILENAME, p, "/"); b = p[length(p)]; ss = substr(b, 1, 2); pkg = "" }
+	/^package / { pkg = $2; num[pkg] = ss }
+	/^import "[a-z_]+"/ { i = $2; gsub(/"/, "", i); if (i !~ /^sys\//) imp[pkg, i] = b ":" FNR }
+	END { for (k in imp) { split(k, a, SUBSEP); if ((a[2] in num) && num[a[2]] >= num[a[1]]) printf "R18\t%s\t%s\timports %s, not of a lower system number\n", imp[k], a[1], a[2] } }
+	' "$dir"/*.cx | sort
+	# call cycles: a function that reaches itself through calls
+	awk -F'\t' '
+	$1 == "func" { def[$4] = $2 ":" $3; calls[$4] = $9 }
+	END {
+		for (f in def) { m = split(calls[f], c, ","); for (i = 1; i <= m; i++) if (c[i] in def) edge[f, c[i]] = 1 }
+		for (f in def) {
+			delete seen; qn = 0; q[++qn] = f; found = 0
+			for (h = 1; h <= qn && !found; h++) { m = split(calls[q[h]], c, ","); for (i = 1; i <= m; i++) { g = c[i]; if (!(g in def)) continue; if (g == f) { found = 1; break }; if (!(g in seen)) { seen[g] = 1; q[++qn] = g } } }
+			if (found) printf "R18\t%s\t%s\tin a call cycle\n", def[f], f
+		}
 	}' "$inv" | sort ;;
 *) echo "scan.sh: unknown rule $rule" >&2; exit 2 ;;
 esac

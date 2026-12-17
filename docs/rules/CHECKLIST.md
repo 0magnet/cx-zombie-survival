@@ -10,7 +10,7 @@ flags.
 
 The scans are progressive: each step of `REFACTOR-PLAN.md` runs them all
 and its own rules must reach zero before the step is done. Until the
-files are split (plan step 4), the system of a declaration comes from a
+files are split (plan step 6), the system of a declaration comes from a
 table of v1 to v8 file names in `scan.sh`, which puts a whole file in
 one system; after the split it comes from the file name.
 
@@ -51,3 +51,7 @@ one system; after the split it comes from the file name.
 - [ ] Every step: the browser tests pass,
   `browsertest -site . -tests v8/tests` from the playground, and the frame
   rate of scenes 0, 60 and 75 is within 5% of v7 (`?fps`)
+- [ ] R18 files numbered `SS-FF-`, every import goes to a lower system,
+  no function in a call cycle: `scripts/scan.sh v8 R18` (the order of
+  calls between files inside a system is checked by the split step's
+  build: a file only uses lower `FF`)
