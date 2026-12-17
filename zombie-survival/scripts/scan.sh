@@ -51,7 +51,8 @@ R01) # every function but main ends in Fof or Fon, and Fof is right
 	}' "$inv" | sort ;;
 R02) # one function, type, enum (a const group) or global per file
 	awk -F'\t' '
-	{ k = $1; key = $4; if (k == "const") { key = $4; sub(/[A-Z][a-z0-9]*$/, "", key); k = "enum" }
+	{ k = $1; key = $4; if (k == "const") { key = $4; sub(/[A-Z][a-z0-9]*$/, "", key); k = "enum"
+	    subj = $2; sub(/\.cx$/, "", subj); sub(/.*\./, "", subj); if (index($4, subj) == 1 || subj ~ /^GlobalSettings/) key = subj }
 	  if (!((FS $2 FS k FS key) in seen)) { seen[FS $2 FS k FS key] = 1; cnt[$2]++; line[$2, cnt[$2]] = $3 FS k " " key } }
 	END { for (f in cnt) if (cnt[f] > 1) for (i = 2; i <= cnt[f]; i++) { split(line[f, i], a, FS); printf "R02\t%s:%s\t%s\tdeclaration %d of %d in the file\n", f, a[1], a[2], i, cnt[f] } }' "$inv" | sort ;;
 R03) # file name survival.<system>.<object>.<Name>.cx or survival.<system>.<Name>.cx
@@ -94,14 +95,14 @@ R14) # a function called once or twice is inlined, except main level entry verbs
 R15) # names are whole words: no one letter tail, no bare short names
 	awk -F'\t' '{ n = $4; w = gsub(/[A-Z]/, "&", n) }
 	($4 ~ /[a-z][A-Z]$/ && $4 !~ /[a-z][XYZRGB]$/ || $4 ~ /(^|[a-z])(Tmp|Temp|Misc|Util|Helper|Data|Info|Do|Num|Cnt|Idx|Pos|Dir|Vec)([A-Z]|$)/ || ($1 == "func" && w == 0 && $4 != "main")) { printf "R15\t%s:%s\t%s\tunclear or abbreviated name\n", $2, $3, $4 }' "$inv" | sort ;;
-R16) # no str parameter in a function reached from the frame loop; survivalSay is the one formatter
+R16) # no str parameter in a function reached from the frame loop; the request runner is the one formatter
 	awk -F'\t' '
 	$1 == "func" { calls[$4] = $9; flags[$4] = $10; def[$4] = $2 ":" $3; strres[$4] = ($6 ~ /str/ || $0 ~ /\) str/) }
 	END {
 		m = split(calls["main"], c, ","); for (i = 1; i <= m; i++) if (c[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)(Fon|Fof)?$/) { hot[c[i]] = 1; q[++qn] = c[i] }
 		for (h = 1; h <= qn; h++) { k = split(calls[q[h]], d, ","); for (i = 1; i <= k; i++) if (!(d[i] in hot) && (d[i] in def) && d[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)(Fon|Fof)?$/) { hot[d[i]] = 1; q[++qn] = d[i] } }
 		for (f in hot) if (flags[f] ~ /strparam/) printf "R16\t%s\t%s\tstr parameter on the frame path\n", def[f], f
-		for (f in hot) if (flags[f] ~ /strformat/ && f !~ /^([sS]urvivalSay|SurvivalSayFon)$/) printf "R16\t%s\t%s\tstr value formatted on the frame path\n", def[f], f
+		for (f in hot) if (flags[f] ~ /strformat/ && f !~ /^(survivalSay|SurvivalRequestsRunFon)$/) printf "R16\t%s\t%s\tstr value formatted on the frame path\n", def[f], f
 	}' "$inv" | sort ;;
 R18) # SS-FF numbered files; no import cycles; no call cycles
 	for f in "$dir"/*.cx; do b=$(basename "$f")

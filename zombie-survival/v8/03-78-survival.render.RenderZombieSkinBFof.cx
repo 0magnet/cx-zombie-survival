@@ -1,0 +1,5 @@
+package main
+
+func RenderZombieSkinBFof(i i32) f32 {
+	return 0.44
+}

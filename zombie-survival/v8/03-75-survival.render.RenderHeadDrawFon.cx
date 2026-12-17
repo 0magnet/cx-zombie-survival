@@ -3,7 +3,7 @@ package main
 // headDraw draws a head at the pivot px py pz of the current object, its
 // bottom at the pivot. hat 1 is a hat brim and crown, 2 a cap. glow is the
 // light of the eyes.
-func NpcZombieHeadDrawFon(px f32, py f32, pz f32, r f32, g f32, b f32, hat i32, glow f32) {
+func RenderHeadDrawFon(px f32, py f32, pz f32, r f32, g f32, b f32, hat i32, glow f32) {
 	RenderPartDrawFon(px, py, pz, 0.0, 0.0, 0.0, 0.3, 0.32, 0.3, 0.5, r, g, b, RenderMaterialSkin)
 	RenderPartDrawFon(px - 0.07, py + 0.19, pz + 0.15, 0.0, 0.0, 0.0, 0.07, 0.045, 0.02, 0.0, 0.95 * glow + 0.1, 0.9 * glow + 0.1, 0.5 * glow, RenderMaterialGlow)
 	RenderPartDrawFon(px + 0.07, py + 0.19, pz + 0.15, 0.0, 0.0, 0.0, 0.07, 0.045, 0.02, 0.0, 0.95 * glow + 0.1, 0.9 * glow + 0.1, 0.5 * glow, RenderMaterialGlow)

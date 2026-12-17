@@ -28,7 +28,7 @@ func SiteCluesFoodUpdateFon(dt f32) {
 		} else {
 			survivalState.shared.player.flashlight = !survivalState.shared.player.flashlight
 			printf("@sfx click\n")
-			printf("@ev flashlight %d\n", SurvivalBoolNumberFof(survivalState.shared.player.flashlight))
+			printf("@ev flashlight %d\n", MathBoolNumberFof(survivalState.shared.player.flashlight))
 		}
 	}
 	survivalState.shared.renderer.beam = 0.0

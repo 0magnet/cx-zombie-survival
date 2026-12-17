@@ -14,9 +14,9 @@ func NpcZombieDrawFon(i i32, time f32) {
 	kneelLegs := zb.kneel * 1.3
 	RenderObjectSetFon(zb.x, zb.y - zb.kneel * 0.45, zb.z, zb.yaw, lean, 0.0, false)
 	shirtR, shirtG, shirtB, legR, legG, legB := NpcZombieClothesFof(zb.look)
-	skinR := NpcZombieSkinRFof(i)
-	skinG := NpcZombieSkinGFof(i)
-	skinB := NpcZombieSkinBFof(i)
+	skinR := RenderZombieSkinRFof(i)
+	skinG := RenderZombieSkinGFof(i)
+	skinB := RenderZombieSkinBFof(i)
 	moving := zb.state == NpcZombieChase || zb.state == NpcZombieIdle
 	swing := 0.0
 	if moving {
@@ -83,7 +83,7 @@ func NpcZombieDrawFon(i i32, time f32) {
 			} else if zb.look == 3 {
 				hat = 3
 			}
-			NpcZombieHeadDrawFon(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, 0.0)
+			RenderHeadDrawFon(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, 0.0)
 			if zb.look == 3 || zb.look == 4 {
 				RenderPartDrawFon(0.0, 1.66, -0.1, 0.0, 0.0, 0.0, 0.34, 0.3, 0.18, 0.5, 0.35, 0.25, 0.15, RenderMaterialPlain)
 			}

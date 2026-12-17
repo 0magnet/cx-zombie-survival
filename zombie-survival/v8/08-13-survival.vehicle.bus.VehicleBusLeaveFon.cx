@@ -13,8 +13,8 @@ func VehicleBusLeaveFon() {
 	for k = 0; k < survivalState.area.survivorCount; k++ {
 		if survivalState.area.survivors[k].riding {
 			survivalState.area.survivors[k].riding = false
-			var ox f32 = VehicleBusPointXFof(1.2 - i32.f32(survivalState.area.survivors[k].row) * 1.2, -2.2)
-			var oz f32 = VehicleBusPointZFof(1.2 - i32.f32(survivalState.area.survivors[k].row) * 1.2, -2.2)
+			var ox f32 = PlayerBusPointXFof(1.2 - i32.f32(survivalState.area.survivors[k].row) * 1.2, -2.2)
+			var oz f32 = PlayerBusPointZFof(1.2 - i32.f32(survivalState.area.survivors[k].row) * 1.2, -2.2)
 			survivalState.area.survivors[k].x = ox
 			survivalState.area.survivors[k].z = oz
 			survivalState.area.survivors[k].y = WorldGroundAtFof(ox, oz, 0.3, 0.5, PlayerStepHeight)
@@ -28,11 +28,11 @@ func VehicleBusLeaveFon() {
 		return
 	}
 	survivalState.shared.player.state = PlayerStateWalk
-	var ox f32 = VehicleBusPointXFof(2.6, -2.0)
-	var oz f32 = VehicleBusPointZFof(2.6, -2.0)
+	var ox f32 = PlayerBusPointXFof(2.6, -2.0)
+	var oz f32 = PlayerBusPointZFof(2.6, -2.0)
 	if WorldSolidAtFof(ox, oz, PlayerBodyRadius, 0.4, 1.7) >= 0 {
-		ox = VehicleBusPointXFof(2.6, 2.0)
-		oz = VehicleBusPointZFof(2.6, 2.0)
+		ox = PlayerBusPointXFof(2.6, 2.0)
+		oz = PlayerBusPointZFof(2.6, 2.0)
 	}
 	survivalState.shared.player.x = ox
 	survivalState.shared.player.z = oz

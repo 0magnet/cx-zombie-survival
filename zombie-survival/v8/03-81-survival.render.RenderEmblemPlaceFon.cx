@@ -1,6 +1,6 @@
 package main
 
-func InvasionRallyEmblemPlaceFon(x f32, y f32, z f32, yaw f32, pitch f32, size f32) {
+func RenderEmblemPlaceFon(x f32, y f32, z f32, yaw f32, pitch f32, size f32) {
 	global survivalState
 	survivalState.area.emblemX = x
 	survivalState.area.emblemY = y

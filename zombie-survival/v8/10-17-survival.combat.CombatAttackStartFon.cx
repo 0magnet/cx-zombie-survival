@@ -71,7 +71,7 @@ func CombatAttackStartFon() {
 		headshot := false
 		var i i32
 		for i = 0; i < survivalState.area.zombieCount; i++ {
-			if NpcZombieHittableFof(i) {
+			if PlayerZombieHittableFof(i) {
 				th := CombatRaySphereFof(ox, oy, oz, dx, dy, dz, survivalState.area.zombies[i].x, survivalState.area.zombies[i].y + 1.68, survivalState.area.zombies[i].z, 0.2)
 				tb := CombatRaySphereFof(ox, oy, oz, dx, dy, dz, survivalState.area.zombies[i].x, survivalState.area.zombies[i].y + 1.1, survivalState.area.zombies[i].z, 0.38)
 				if survivalState.area.zombies[i].state == NpcZombieDown {
@@ -181,7 +181,7 @@ func CombatAttackStartFon() {
 			var j i32
 			for j = 0; j < 24; j++ {
 				if !survivalState.area.rallyTorchGone[j] {
-					var a f32 = InvasionRallyOuterAngleFof(j)
+					var a f32 = CombatRallyOuterAngleFof(j)
 					var t f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, InvasionRallyX + f32.sin(a) * 8.6, 1.2, InvasionRallyZ + f32.cos(a) * 8.6, 0.45)
 					if t > 0.0 && t < rallyMarcherShotBestT {
 						rallyMarcherShotBest = j
@@ -205,8 +205,8 @@ func CombatAttackStartFon() {
 				printf("@ev shot rally %d\n", rallyMarcherShotBest)
 				if rallyMarcherShotBest < 100 {
 					survivalState.area.rallyTorchGone[rallyMarcherShotBest] = true
-					var a f32 = InvasionRallyOuterAngleFof(rallyMarcherShotBest)
-					InvasionRallyMarcherFightFon(InvasionRallyX + f32.sin(a) * 8.6, InvasionRallyZ + f32.cos(a) * 8.6, rallyMarcherShotDamage, dx * 3.0, dz * 3.0)
+					var a f32 = CombatRallyOuterAngleFof(rallyMarcherShotBest)
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindMarcherFight, 0, false, InvasionRallyX + f32.sin(a) * 8.6, InvasionRallyZ + f32.cos(a) * 8.6, rallyMarcherShotDamage, dx * 3.0, dz * 3.0, 0)
 					rallyMarcherShot = true
 				} else {
 					var k i32 = rallyMarcherShotBest - 100
@@ -214,8 +214,8 @@ func CombatAttackStartFon() {
 					var b f32 = survivalState.shared.game.time * 1.1 / InvasionRallyPathRadius + i32.f32(k) * 0.34
 					var x f32 = InvasionRallyX + f32.sin(b) * InvasionRallyPathRadius
 					var z f32 = InvasionRallyZ + f32.cos(b) * InvasionRallyPathRadius
-					InvasionRallyMarcherFightFon(x + f32.cos(b) * 0.65, z - f32.sin(b) * 0.65, rallyMarcherShotDamage, dx * 3.0, dz * 3.0)
-					InvasionRallyMarcherFightFon(x - f32.cos(b) * 0.65, z + f32.sin(b) * 0.65, 0.0, 0.0, 0.0)
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindMarcherFight, 0, false, x + f32.cos(b) * 0.65, z - f32.sin(b) * 0.65, rallyMarcherShotDamage, dx * 3.0, dz * 3.0, 0)
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindMarcherFight, 0, false, x - f32.cos(b) * 0.65, z + f32.sin(b) * 0.65, 0.0, 0.0, 0.0, 0)
 					rallyMarcherShot = true
 				}
 			}
@@ -225,10 +225,10 @@ func CombatAttackStartFon() {
 		} else {
 			if bestKind == 0 {
 				printf("@ev shot invader %d\n", invasionShotBest)
-				InvasionTrooperDamageFon(invasionShotBest, 45.0 * power, dx * 3.0, dz * 3.0)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindTrooperDamage, invasionShotBest, false, 45.0 * power, dx * 3.0, dz * 3.0, 0.0, 0.0, 0)
 			} else if bestKind == 1 {
 				printf("@ev shot mole %d\n", invasionShotBest)
-				InvasionMoleDamageFon(invasionShotBest, 30.0 * power)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindMoleDamage, invasionShotBest, false, 30.0 * power, 0.0, 0.0, 0.0, 0.0, 0)
 			} else if bestKind == 2 {
 				printf("@ev shot zeppelin %d\n", invasionShotBest)
 				var damage f32 = 25.0 * power
@@ -273,7 +273,7 @@ func CombatAttackStartFon() {
 						if tanksLeft > 0 {
 							printf("@say One feed tank down, %d to go.\n", tanksLeft)
 						} else {
-							SiteFarmDestroyFon()
+							SurvivalStateRequestPushFon(SurvivalStateRequestKindFarmDestroy, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 						}
 					}
 				}

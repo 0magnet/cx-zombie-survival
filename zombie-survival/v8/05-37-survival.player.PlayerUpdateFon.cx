@@ -84,7 +84,7 @@ func PlayerUpdateFon(dt f32) {
 		// stops the kick, as it stops a swing
 		var i i32
 		for i = 0; i < survivalState.area.zombieCount; i++ {
-			if NpcZombieHittableFof(i) && survivalState.area.zombies[i].state != NpcZombieDown {
+			if PlayerZombieHittableFof(i) && survivalState.area.zombies[i].state != NpcZombieDown {
 				var dx f32 = survivalState.area.zombies[i].x - survivalState.shared.player.x
 				var dz f32 = survivalState.area.zombies[i].z - survivalState.shared.player.z
 				var d f32 = MathLengthXZFof(dx, dz)
@@ -95,7 +95,7 @@ func PlayerUpdateFon(dt f32) {
 						reachClear = WorldRayHitDistanceFof(survivalState.shared.player.x, wallY, survivalState.shared.player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
 					}
 					if reachClear {
-						NpcZombieDamageFon(i, 25.0, survivalState.shared.player.vx * 0.6, survivalState.shared.player.vz * 0.6, true)
+						SurvivalStateRequestPushFon(SurvivalStateRequestKindZombieDamage, i, true, 25.0, survivalState.shared.player.vx * 0.6, survivalState.shared.player.vz * 0.6, 0.0, 0.0, 0)
 						printf("@ev slidekick %d\n", i)
 						survivalState.shared.player.slideHits++
 					}

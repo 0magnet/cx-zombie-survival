@@ -2,6 +2,6 @@ package main
 
 func NpcSurvivorSayFon(i i32, line i32) {
 	global survivalState
-	SurvivalSayFon(SurvivalSaySurvivor, line)
+	SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSaySurvivor, false, 0.0, 0.0, 0.0, 0.0, 0.0, line)
 	survivalState.area.survivors[i].sayWait = 3.5
 }

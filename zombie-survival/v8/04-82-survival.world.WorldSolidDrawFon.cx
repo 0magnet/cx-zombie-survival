@@ -30,11 +30,11 @@ func WorldSolidDrawFon(i i32, centerX f32, centerZ f32, time f32) {
 	}
 	RenderObjectSetFon(centerX, s.y0, centerZ, 0.0, 0.0, 0.0, false)
 	if s.kind >= SiteCoastKindLattice {
-		SiteCoastV6KindDrawFon(s.kind, w, h, d, s.alongX, s.r, s.g, s.b)
+		WorldV6KindDrawFon(s.kind, w, h, d, s.alongX, s.r, s.g, s.b)
 		return
 	}
 	if s.kind >= SiteBaseKindTent {
-		SiteBaseV4KindDrawFon(s.kind, w, h, d, s.alongX, s.r, s.g, s.b)
+		WorldV4KindDrawFon(s.kind, w, h, d, s.alongX, s.r, s.g, s.b)
 		return
 	}
 	if s.kind >= WorldVerticalKindLadder && s.kind <= WorldVerticalKindPole {

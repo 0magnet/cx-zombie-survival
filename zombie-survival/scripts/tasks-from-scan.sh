@@ -60,7 +60,7 @@ BEGIN {
 	fix["R13"] = "Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalStateGlobal or SurvivalStateArea; add area load and unload and state save and load."
 	fix["R14"] = "Write the function into its callers and delete it."
 	fix["R15"] = "Rename with whole words."
-	fix["R16"] = "Pass a table index instead of a str; format text only in SurvivalSayFon."
+	fix["R16"] = "Pass a table index instead of a str; format text only in SurvivalRequestsRunFon."
 	fix["R18"] = "Number the files SS-FF in import and dependency order; break each call cycle (a lower system writes a request to its own outbox pool, the higher one reads it in its update)."
 	fix["R19"] = "Delete the unit test, or turn it into a play test that opens the game (tests/<name>/steps.txt with an open line) and checks what the player sees or the @ev lines."
 	fix["R22"] = "Move the file to runtime/cx/<version or sha1>/ and load it from there in index.html and game.js."

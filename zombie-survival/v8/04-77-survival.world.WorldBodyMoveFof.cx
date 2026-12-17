@@ -16,10 +16,10 @@ func WorldBodyMoveFof(x f32, z f32, dx f32, dz f32, radius f32, feet f32, height
 		nz = z
 		blocked = true
 	}
-	if nz > SiteCoastShoreZ && SiteCoastSeaBlockedFof(nx, nz, feet) {
-		if !SiteCoastSeaBlockedFof(x, nz, feet) {
+	if nz > SiteCoastShoreZ && WorldSeaBlockedFof(nx, nz, feet) {
+		if !WorldSeaBlockedFof(x, nz, feet) {
 			nx = x
-		} else if !SiteCoastSeaBlockedFof(nx, z, feet) {
+		} else if !WorldSeaBlockedFof(nx, z, feet) {
 			nz = z
 		} else {
 			nx = x

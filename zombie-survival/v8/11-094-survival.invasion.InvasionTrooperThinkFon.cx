@@ -33,8 +33,8 @@ func InvasionTrooperThinkFon(k i32, dt f32) {
 		if survivalState.area.invasion.leaderCallWait <= 0.0 {
 			survivalState.area.invasion.leaderCallWait = InvasionLeninGuardCallTime
 			if InvasionTroopersActiveFof() <= InvasionTrooperMax - 2 {
-				SiteCoastTrooperAddAtFon(31.0, SiteCoastSecretFloor, 142.0)
-				SiteCoastTrooperAddAtFon(49.0, SiteCoastSecretFloor, 142.0)
+				InvasionTrooperAddAtFon(31.0, SiteCoastSecretFloor, 142.0)
+				InvasionTrooperAddAtFon(49.0, SiteCoastSecretFloor, 142.0)
 				printf("@say Lenin: \"Guards! To me!\"\n")
 				printf("@ev lenin guards\n")
 			}
@@ -75,7 +75,7 @@ func InvasionTrooperThinkFon(k i32, dt f32) {
 						}
 						survivalState.area.bus.hp = survivalState.area.bus.hp - taken
 						printf("@sfx clang\n")
-						printf("@ev bus hurt %d\n", SurvivalRoundFof(f32.max(0.0, survivalState.area.bus.hp)))
+						printf("@ev bus hurt %d\n", MathRoundFof(f32.max(0.0, survivalState.area.bus.hp)))
 						if !(survivalState.area.bus.hp > 0.0) {
 							survivalState.area.bus.hp = 0.0
 							survivalState.area.bus.wrecked = true
@@ -95,7 +95,7 @@ func InvasionTrooperThinkFon(k i32, dt f32) {
 			if survivalState.area.invasion.lineWait <= 0.0 && d < 30.0 {
 				survivalState.area.invasion.lineWait = 7.0
 				var n i32 = f32.i32(MathRandomUnitFon() * 3.99)
-				SurvivalSayFon(SurvivalSayInvader, n)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayInvader, false, 0.0, 0.0, 0.0, 0.0, 0.0, n)
 				printf("@sfx invader\n")
 				printf("@ev invader line %d\n", n)
 			}

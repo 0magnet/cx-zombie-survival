@@ -43,7 +43,7 @@ one system; after the split it comes from the file name.
 - [ ] R15 no abbreviated or one word names: `scripts/scan.sh v8 R15`
   (catches one letter tails and banned words; a reviewer reads the rest)
 - [ ] R16 no `str` parameter and no `%s` on the frame path but
-  `SurvivalSayFon`: `scripts/scan.sh v8 R16`
+  `SurvivalRequestsRunFon`: `scripts/scan.sh v8 R16`
 - [ ] R17 every open violation has a task folder and a `// task` comment,
   and no folder is left for a fixed one: `ls tasks/ | grep -E '^[0-9]{6}-[0-9]{5}-'`
   against `tasks/INDEX.txt`, and

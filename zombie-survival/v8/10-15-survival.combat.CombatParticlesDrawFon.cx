@@ -8,12 +8,12 @@ func CombatParticlesDrawFon(cameraX f32, cameraZ f32, fx f32, fz f32) {
 			var p *CombatParticle = &survivalState.area.particles[i]
 			RenderObjectSetFon(p.x, p.y, p.z, p.spin, p.spin * 0.7, 0.0, false)
 			if p.shape == 1 {
-				NpcZombieHeadDrawFon(0.0, 0.0, 0.0, p.r, p.g, p.b, 0, 0.0)
+				RenderHeadDrawFon(0.0, 0.0, 0.0, p.r, p.g, p.b, 0, 0.0)
 			} else if p.shape == 2 {
 				RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.14, 0.68, 0.14, 0.0, p.r, p.g, p.b, RenderMaterialSkin)
 				RenderPartDrawFon(0.0, 0.36, 0.0, 0.0, 0.0, 0.0, 0.16, 0.06, 0.16, 0.0, 0.45, 0.03, 0.03, RenderMaterialBlood)
 			} else if p.shape == 3 {
-				CombatJawDrawFon(p.r, p.g, p.b)
+				RenderJawDrawFon(p.r, p.g, p.b)
 			} else {
 				RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, p.size, p.size, p.size, 0.0, p.r, p.g, p.b, p.material)
 			}

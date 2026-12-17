@@ -1,7 +1,7 @@
 package main
 
 // trooperAddAt puts an invading soldier at x y z, for the guards below.
-func SiteCoastTrooperAddAtFon(x f32, y f32, z f32) {
+func InvasionTrooperAddAtFon(x f32, y f32, z f32) {
 	global survivalState
 	var k i32 = InvasionTrooperSlotFof()
 	if k < 0 {

@@ -1,0 +1,15 @@
+package main
+
+// SurvivalStateRequest asks the system that owns a noun to change it, for
+// a caller in a lower system that may not call it (R18, task 00234).
+type SurvivalStateRequest struct {
+	kind i32
+	index i32
+	flag bool
+	a f32
+	b f32
+	c f32
+	d f32
+	e f32
+	count i32
+}

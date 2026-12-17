@@ -15,7 +15,7 @@ func SiteBaseSoldiersUpdateFon(dt f32) {
 			var x f32 = survivalState.area.zombies[k].x
 			var z f32 = survivalState.area.zombies[k].z
 			if x > SiteBaseMinX - SiteBaseSoldierRange && x < SiteBaseMaxX + SiteBaseSoldierRange && z > SiteBaseMinZ - SiteBaseSoldierRange && z < SiteBaseMaxZ + SiteBaseSoldierRange {
-				if NpcZombieHittableFof(k) && survivalState.area.zombies[k].y > -1.0 {
+				if PlayerZombieHittableFof(k) && survivalState.area.zombies[k].y > -1.0 {
 					survivalState.area.soldierCandidates[survivalState.area.soldierCandidateCount] = k
 					survivalState.area.soldierCandidateCount++
 				}
@@ -45,7 +45,7 @@ func SiteBaseSoldiersUpdateFon(dt f32) {
 					var k i32 = survivalState.area.soldierCandidates[c]
 					var dx f32 = survivalState.area.zombies[k].x - sx
 					var dz f32 = survivalState.area.zombies[k].z - sz
-					if f32.abs(dx) < SiteBaseSoldierRange && f32.abs(dz) < SiteBaseSoldierRange && NpcZombieHittableFof(k) {
+					if f32.abs(dx) < SiteBaseSoldierRange && f32.abs(dz) < SiteBaseSoldierRange && PlayerZombieHittableFof(k) {
 						d := MathLengthXZFof(dx, dz)
 						if d < bestDistance && (survivalState.area.zombies[k].state == NpcZombieChase || d < SiteBaseSoldierCloseRange) {
 							best = k
@@ -92,7 +92,7 @@ func SiteBaseSoldiersUpdateFon(dt f32) {
 					survivalState.area.soldiers[s].aim = -1
 					aim = -1
 				}
-			} else if aim >= 0 && !NpcZombieHittableFof(aim) {
+			} else if aim >= 0 && !PlayerZombieHittableFof(aim) {
 				survivalState.area.soldiers[s].aim = -1
 				aim = -1
 			}
@@ -101,7 +101,7 @@ func SiteBaseSoldiersUpdateFon(dt f32) {
 				// with nothing to shoot, a soldier warns a player close by
 				if survivalState.area.soldierLineWait <= 0.0 && MathLengthXZFof(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz) < 6.0 && f32.abs(survivalState.shared.player.y - sy) < 2.0 {
 					survivalState.area.soldierLineWait = 9.0
-					SurvivalSayFon(SurvivalSayWarning, survivalState.area.soldierWarningNext)
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayWarning, false, 0.0, 0.0, 0.0, 0.0, 0.0, survivalState.area.soldierWarningNext)
 					printf("@ev soldier warning %d\n", survivalState.area.soldierWarningNext)
 					survivalState.area.soldierWarningNext = (survivalState.area.soldierWarningNext + 1) % 6
 				}
@@ -137,7 +137,7 @@ func SiteBaseSoldiersUpdateFon(dt f32) {
 						}
 						survivalState.area.soldierLineLast = n
 						survivalState.area.soldierLineWait = 6.5
-						SurvivalSayFon(SurvivalSaySoldier, n)
+						SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSaySoldier, false, 0.0, 0.0, 0.0, 0.0, 0.0, n)
 						printf("@sfx soldier\n")
 						printf("@ev soldier line %d\n", n)
 					}

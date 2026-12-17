@@ -33,7 +33,7 @@ func CombatFinisherUpdateFon(dt f32) {
 			CombatBloodBurstFon(zx, zy + 1.5, zz, 26, 2.4)
 		}
 		if before < 1.3 && t >= 1.3 {
-			CombatParticleAddFon(zx + 0.3, zy + 1.7, zz, fx * 1.0 + 2.0, 3.0, fz * 1.0, 6.0, 0.3, NpcZombieSkinRFof(i), NpcZombieSkinGFof(i), NpcZombieSkinBFof(i), RenderMaterialSkin)
+			CombatParticleAddFon(zx + 0.3, zy + 1.7, zz, fx * 1.0 + 2.0, 3.0, fz * 1.0, 6.0, 0.3, RenderZombieSkinRFof(i), RenderZombieSkinGFof(i), RenderZombieSkinBFof(i), RenderMaterialSkin)
 			survivalState.area.particles[survivalState.area.particleLast].shape = 1
 		}
 		if t >= 1.1 && survivalState.area.zombies[i].state == NpcZombieHeld {
@@ -74,7 +74,7 @@ func CombatFinisherUpdateFon(dt f32) {
 			var footZ f32 = RenderViewStompHipZ + RenderViewLegLength * f32.sin(raise)
 			// the foot is in view when it is in front and inside the view cone
 			var footShown bool = footZ > 0.05 && f32.abs(footY / footZ * 1.45) < 0.98
-			printf("@ev stomp kick foot %d\n", SurvivalBoolNumberFof(footShown))
+			printf("@ev stomp kick foot %d\n", MathBoolNumberFof(footShown))
 		}
 		look := MathMixFof(-0.12, -0.5, MathEaseFof(t, 0.0, 0.2))
 		look = MathMixFof(look, -0.4, MathEaseFof(t, 0.45, 0.7))
@@ -109,7 +109,7 @@ func CombatFinisherUpdateFon(dt f32) {
 			NpcZombieKillFon(i, fx, fz)
 		}
 		if before < 1.45 && t >= 1.45 {
-			CombatParticleAddFon(survivalState.shared.player.x + fx * 0.5 - fz * 0.3, survivalState.shared.player.y + 1.3, survivalState.shared.player.z + fz * 0.5 + fx * 0.3, fx * 1.5 - fz * 2.5, 2.5, fz * 1.5 + fx * 2.5, 8.0, 0.2, NpcZombieSkinRFof(i), NpcZombieSkinGFof(i), NpcZombieSkinBFof(i), RenderMaterialSkin)
+			CombatParticleAddFon(survivalState.shared.player.x + fx * 0.5 - fz * 0.3, survivalState.shared.player.y + 1.3, survivalState.shared.player.z + fz * 0.5 + fx * 0.3, fx * 1.5 - fz * 2.5, 2.5, fz * 1.5 + fx * 2.5, 8.0, 0.2, RenderZombieSkinRFof(i), RenderZombieSkinGFof(i), RenderZombieSkinBFof(i), RenderMaterialSkin)
 			survivalState.area.particles[survivalState.area.particleLast].shape = 3
 		}
 	} else {
@@ -127,7 +127,7 @@ func CombatFinisherUpdateFon(dt f32) {
 			NpcZombieKillFon(i, fx, fz)
 		}
 		if before < 1.75 && t >= 1.75 {
-			CombatParticleAddFon(survivalState.shared.player.x + fx * 0.6, survivalState.shared.player.y + 1.2, survivalState.shared.player.z + fz * 0.6, fx * 2.0 - fz, 2.0, fz * 2.0 + fx, 8.0, 0.3, NpcZombieSkinRFof(i), NpcZombieSkinGFof(i), NpcZombieSkinBFof(i), RenderMaterialSkin)
+			CombatParticleAddFon(survivalState.shared.player.x + fx * 0.6, survivalState.shared.player.y + 1.2, survivalState.shared.player.z + fz * 0.6, fx * 2.0 - fz, 2.0, fz * 2.0 + fx, 8.0, 0.3, RenderZombieSkinRFof(i), RenderZombieSkinGFof(i), RenderZombieSkinBFof(i), RenderMaterialSkin)
 			survivalState.area.particles[survivalState.area.particleLast].shape = 2
 		}
 	}
@@ -146,6 +146,6 @@ func CombatFinisherUpdateFon(dt f32) {
 		PlayerHealFon(35.0)
 		printf("@say +35 health\n")
 		// v4: whether the finisher left the player standing inside a wall
-		printf("@ev finisher done %d room %f\n", SurvivalBoolNumberFof(WorldSolidAtFof(survivalState.shared.player.x, survivalState.shared.player.z, PlayerBodyRadius - 0.05, survivalState.shared.player.y + 0.4, survivalState.shared.player.y + 1.7) >= 0), survivalState.shared.player.finisherRoom)
+		printf("@ev finisher done %d room %f\n", MathBoolNumberFof(WorldSolidAtFof(survivalState.shared.player.x, survivalState.shared.player.z, PlayerBodyRadius - 0.05, survivalState.shared.player.y + 0.4, survivalState.shared.player.y + 1.7) >= 0), survivalState.shared.player.finisherRoom)
 	}
 }

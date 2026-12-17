@@ -26,7 +26,7 @@ func InvasionRallyUpdateFon(dt f32, time f32) {
 		var rallyMarchersUpdateJ i32
 		for rallyMarchersUpdateJ = 0; rallyMarchersUpdateJ < 24; rallyMarchersUpdateJ++ {
 			if !survivalState.area.rallyTorchGone[rallyMarchersUpdateJ] {
-				var a f32 = InvasionRallyOuterAngleFof(rallyMarchersUpdateJ)
+				var a f32 = CombatRallyOuterAngleFof(rallyMarchersUpdateJ)
 				var x f32 = InvasionRallyX + f32.sin(a) * 8.6
 				var z f32 = InvasionRallyZ + f32.cos(a) * 8.6
 				if MathLengthXZFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < InvasionRallyMarcherFightRange {
@@ -51,6 +51,6 @@ func InvasionRallyUpdateFon(dt f32, time f32) {
 	var near bool = !survivalState.shared.player.under && MathLengthXZFof(survivalState.shared.player.x - InvasionRallyX, survivalState.shared.player.z - InvasionRallyZ) < 40.0
 	if near != survivalState.area.rallyNear {
 		survivalState.area.rallyNear = near
-		printf("@music rally %d\n", SurvivalBoolNumberFof(near))
+		printf("@music rally %d\n", MathBoolNumberFof(near))
 	}
 }

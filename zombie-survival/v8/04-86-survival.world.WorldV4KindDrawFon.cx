@@ -1,12 +1,12 @@
 package main
 
 // v4KindDraw draws the props v4 adds to the world mesh.
-func SiteBaseV4KindDrawFon(kind i32, w f32, h f32, d f32, alongX bool, r f32, g f32, b f32) {
+func WorldV4KindDrawFon(kind i32, w f32, h f32, d f32, alongX bool, r f32, g f32, b f32) {
 	if kind == SiteBaseKindHidden {
 		return
 	}
 	if kind == SiteBaseKindWire {
-		SiteBaseWireDrawFon(w, h, d, alongX)
+		WorldWireDrawFon(w, h, d, alongX)
 	} else if kind == SiteBaseKindTent {
 		// two canvas slopes over the ridge along x, short end walls and
 		// the side walls rolled up at the eaves
@@ -28,9 +28,9 @@ func SiteBaseV4KindDrawFon(kind i32, w f32, h f32, d f32, alongX bool, r f32, g 
 		RenderPartDrawFon(0.0 - w * 0.2, 0.0, d * 0.5 + 0.02, 0.0, 0.0, 0.0, 1.2, 2.1, 0.06, 0.5, 0.2, 0.22, 0.16, RenderMaterialPlain)
 		RenderPartDrawFon(0.0 - w * 0.2, 2.25, d * 0.5 + 0.08, 0.0, 0.0, 0.0, 0.3, 0.2, 0.12, 0.5, 1.0, 0.8, 0.5, RenderMaterialGlow)
 	} else if kind == SiteBaseKindTruck {
-		SiteBaseTruckDrawFon(r, g, b)
+		WorldTruckDrawFon(r, g, b)
 	} else if kind == SiteBaseKindJeep {
-		SiteBaseJeepDrawFon(r, g, b)
+		WorldJeepDrawFon(r, g, b)
 	} else if kind == SiteBaseKindSeismograph {
 		// a drum of paper with its trace, a pen arm and a dial
 		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, 0.12, d, 0.5, r, g, b, RenderMaterialMetal)
@@ -40,7 +40,7 @@ func SiteBaseV4KindDrawFon(kind i32, w f32, h f32, d f32, alongX bool, r f32, g 
 		RenderPartDrawFon(0.1, 0.28, 0.08, 0.0, 0.0, 0.5, 0.02, 0.14, 0.02, 0.0, 0.12, 0.12, 0.12, RenderMaterialPlain)
 		RenderPartDrawFon(0.0 - w * 0.35, 0.12, d * 0.3, 0.0, 0.0, 0.0, 0.14, 0.14, 0.04, 0.5, 0.9, 0.85, 0.7, RenderMaterialPlain)
 	} else if kind == SiteBaseKindTrainCar {
-		SiteBaseTrainCarDrawFon(w, h, d, r, g, b)
+		WorldTrainCarDrawFon(w, h, d, r, g, b)
 	} else if kind == SiteBaseKindBoreHole {
 		// a round dark hole on the wall, ringed by cracked tiles
 		var k i32

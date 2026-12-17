@@ -14,7 +14,7 @@ func VehicleBusUpdateFon(dt f32) {
 			for i = 0; i < survivalState.area.zombieCount; i++ {
 				var dx f32 = survivalState.area.zombies[i].x - survivalState.area.bus.x
 				var dz f32 = survivalState.area.zombies[i].z - survivalState.area.bus.z
-				if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && NpcZombieHittableFof(i) && survivalState.area.zombies[i].y > -1.0 {
+				if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && PlayerZombieHittableFof(i) && survivalState.area.zombies[i].y > -1.0 {
 					var along f32 = dx * busRamFx + dz * busRamFz
 					var left f32 = dx * busRamFz - dz * busRamFx
 					if f32.abs(left) < VehicleBusHalfWidth + 0.3 && along > VehicleBusBack - 0.3 && along < VehicleBusFront + 0.3 {
@@ -24,7 +24,7 @@ func VehicleBusUpdateFon(dt f32) {
 						}
 						var speed f32 = f32.abs(survivalState.area.bus.speed)
 						if speed > 3.0 {
-							NpcZombieDamageFon(i, speed * 7.0, busRamFx * survivalState.area.bus.speed * 0.5 + busRamFz * side * 3.0, busRamFz * survivalState.area.bus.speed * 0.5 - busRamFx * side * 3.0, true)
+							SurvivalStateRequestPushFon(SurvivalStateRequestKindZombieDamage, i, true, speed * 7.0, busRamFx * survivalState.area.bus.speed * 0.5 + busRamFz * side * 3.0, busRamFz * survivalState.area.bus.speed * 0.5 - busRamFx * side * 3.0, 0.0, 0.0, 0)
 							printf("@ev bus hit %d %d\n", i, f32.i32(speed))
 						}
 						var outLeft f32 = side * (VehicleBusHalfWidth + 0.45)
@@ -128,7 +128,7 @@ func VehicleBusUpdateFon(dt f32) {
 	for i = 0; i < survivalState.area.zombieCount; i++ {
 		var dx f32 = survivalState.area.zombies[i].x - survivalState.area.bus.x
 		var dz f32 = survivalState.area.zombies[i].z - survivalState.area.bus.z
-		if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && NpcZombieHittableFof(i) && survivalState.area.zombies[i].y > -1.0 {
+		if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && PlayerZombieHittableFof(i) && survivalState.area.zombies[i].y > -1.0 {
 			var along f32 = dx * fx + dz * fz
 			var left f32 = dx * fz - dz * fx
 			if f32.abs(left) < VehicleBusHalfWidth + 0.3 && along > VehicleBusBack - 0.3 && along < VehicleBusFront + 0.3 {
@@ -138,7 +138,7 @@ func VehicleBusUpdateFon(dt f32) {
 				}
 				var speed f32 = f32.abs(survivalState.area.bus.speed)
 				if speed > 3.0 {
-					NpcZombieDamageFon(i, speed * 7.0, fx * survivalState.area.bus.speed * 0.5 + fz * side * 3.0, fz * survivalState.area.bus.speed * 0.5 - fx * side * 3.0, true)
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindZombieDamage, i, true, speed * 7.0, fx * survivalState.area.bus.speed * 0.5 + fz * side * 3.0, fz * survivalState.area.bus.speed * 0.5 - fx * side * 3.0, 0.0, 0.0, 0)
 					printf("@ev bus hit %d %d\n", i, f32.i32(speed))
 				}
 				var outLeft f32 = side * (VehicleBusHalfWidth + 0.45)
@@ -190,8 +190,8 @@ func VehicleBusUpdateFon(dt f32) {
 			}
 		}
 	}
-	survivalState.shared.player.x = VehicleBusPointXFof(2.4, 0.6)
-	survivalState.shared.player.z = VehicleBusPointZFof(2.4, 0.6)
+	survivalState.shared.player.x = PlayerBusPointXFof(2.4, 0.6)
+	survivalState.shared.player.z = PlayerBusPointZFof(2.4, 0.6)
 	survivalState.shared.player.y = 0.35
 	survivalState.shared.player.yaw = MathAngleWrapFof(survivalState.area.bus.yaw + survivalState.area.bus.lookYaw)
 	survivalState.shared.player.grounded = true

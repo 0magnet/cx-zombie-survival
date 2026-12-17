@@ -7,7 +7,7 @@ func NpcZombieDamageFon(i i32, damage f32, pushX f32, pushZ f32, knockDown bool)
 	survivalState.area.zombies[i].vx = survivalState.area.zombies[i].vx + pushX
 	survivalState.area.zombies[i].vz = survivalState.area.zombies[i].vz + pushZ
 	printf("@sfx hit\n")
-	CombatBloodBurstFon(survivalState.area.zombies[i].x, survivalState.area.zombies[i].y + 1.3, survivalState.area.zombies[i].z, 6, 1.4)
+	SurvivalStateRequestPushFon(SurvivalStateRequestKindBloodBurst, 0, false, survivalState.area.zombies[i].x, survivalState.area.zombies[i].y + 1.3, survivalState.area.zombies[i].z, 1.4, 0.0, 6)
 	if survivalState.area.zombies[i].hp <= 0.0 {
 		NpcZombieKillFon(i, pushX, pushZ)
 		return

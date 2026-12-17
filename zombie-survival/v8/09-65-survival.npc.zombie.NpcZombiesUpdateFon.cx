@@ -239,7 +239,7 @@ func NpcZombiesUpdateFon(dt f32) {
 													var soldierHurtS i32 = victim - 100
 													if !survivalState.area.soldiers[soldierHurtS].down {
 														survivalState.area.soldiers[soldierHurtS].hp = survivalState.area.soldiers[soldierHurtS].hp - 10.0
-														printf("@ev soldier hurt %d %d\n", soldierHurtS, SurvivalRoundFof(f32.max(0.0, survivalState.area.soldiers[soldierHurtS].hp)))
+														printf("@ev soldier hurt %d %d\n", soldierHurtS, MathRoundFof(f32.max(0.0, survivalState.area.soldiers[soldierHurtS].hp)))
 														if survivalState.area.soldiers[soldierHurtS].hp <= 0.0 {
 															survivalState.area.soldiers[soldierHurtS].down = true
 															printf("@ev soldier down %d\n", soldierHurtS)

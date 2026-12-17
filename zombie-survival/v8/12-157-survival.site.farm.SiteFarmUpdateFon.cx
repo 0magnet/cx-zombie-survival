@@ -41,7 +41,7 @@ func SiteFarmUpdateFon(dt f32) {
 	var alive i32 = 0
 	var k i32
 	for k = 0; k < survivalState.area.zombieCount; k++ {
-		if survivalState.area.zombies[k].fromBelow && NpcZombieHittableFof(k) && SiteFarmInsideFof(survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) && survivalState.area.zombies[k].y < -1.0 {
+		if survivalState.area.zombies[k].fromBelow && PlayerZombieHittableFof(k) && SiteFarmInsideFof(survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) && survivalState.area.zombies[k].y < -1.0 {
 			alive++
 		}
 	}

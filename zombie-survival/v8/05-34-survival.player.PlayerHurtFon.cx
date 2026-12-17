@@ -22,7 +22,7 @@ func PlayerHurtFon(amount f32) {
 		survivalState.shared.player.state = PlayerStateDead
 		survivalState.shared.player.stateTime = 0.0
 		survivalState.shared.player.radioOut = false
-		VehicleBusLeaveFon()
+		SurvivalStateRequestPushFon(SurvivalStateRequestKindBusLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		printf("@say You were overrun. Waking up on the roof...\n")
 	}
 }

@@ -213,8 +213,8 @@ Whole words, no abbreviations but the usual ones (`X`, `Y`, `Z` and `R`,
 
 A function reached from the frame loop takes and returns no `str` and
 formats no `str` value. Text the game shows is kept in tables in the
-global state and sent by one project level verb, `SurvivalSayFon(table
-i32, line i32)`, which is the only place that formats a table text with
+global state and sent by a Say request, which `SurvivalRequestsRunFon`
+runs; it is the only place that formats a table text with
 `%s`. The `@hud` and `@ev` lines carry numbers only.
 
 ## R17 Rule work goes through tasks
@@ -328,7 +328,8 @@ version folder, and `scripts/sweep.sh` fails on one.
   verbs main calls once each are kept, see R14.
 - No strings in the hot loop (R16) and the `printf` line protocol to the
   page: `printf` with a literal format and numbers is not string
-  passing. Said lines go through `SurvivalSayFon` by table and index.
+  passing. Said lines go through a Say request by table and index,
+  formatted only in `SurvivalRequestsRunFon`.
 - No state outside a pool (R11) and CX's `global` statement: the state
   is the only global, owned by main and declared in system 00 (R12, R18). Passing a pointer to the state
   into every verb was measured and is about twice as slow in the CX VM

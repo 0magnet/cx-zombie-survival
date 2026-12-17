@@ -108,4 +108,7 @@ type SurvivalStateGlobal struct {
 	soldierWarnings [6]str
 	// what survivors say, indexed by the SurvivorLine constants
 	survivorLines [10]str
+	// the outbox of SurvivalStateRequestPushFon, run by SurvivalRequestsRunFon
+	requests [256]SurvivalStateRequest
+	requestCount i32
 }

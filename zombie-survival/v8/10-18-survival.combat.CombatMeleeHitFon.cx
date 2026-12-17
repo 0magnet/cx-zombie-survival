@@ -11,7 +11,7 @@ func CombatMeleeHitFon(reach f32, damage f32, knock f32, count i32, knockDown bo
 		bestDistance := reach
 		var i i32
 		for i = 0; i < survivalState.area.zombieCount; i++ {
-			if NpcZombieHittableFof(i) && !survivalState.area.zombies[i].hitThisSwing {
+			if PlayerZombieHittableFof(i) && !survivalState.area.zombies[i].hitThisSwing {
 				var dx f32 = survivalState.area.zombies[i].x - survivalState.shared.player.x
 				var dz f32 = survivalState.area.zombies[i].z - survivalState.shared.player.z
 				d := MathLengthXZFof(dx, dz)
@@ -108,11 +108,11 @@ func CombatMeleeHitFon(reach f32, damage f32, knock f32, count i32, knockDown bo
 			}
 			if tk >= 0 && td < invaderLimit && (mk < 0 || td <= md) {
 				printf("@ev melee hit invader %d\n", tk)
-				InvasionTrooperDamageFon(tk, damage, invasionMeleeFx * 4.0, invasionMeleeFz * 4.0)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindTrooperDamage, tk, false, damage, invasionMeleeFx * 4.0, invasionMeleeFz * 4.0, 0.0, 0.0, 0)
 				invasionMelee = true
 			} else if mk >= 0 && md < invaderLimit {
 				printf("@ev melee hit mole %d\n", mk)
-				InvasionMoleDamageFon(mk, damage)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindMoleDamage, mk, false, damage, 0.0, 0.0, 0.0, 0.0, 0)
 				invasionMelee = true
 			} else if ft >= 0 && invaderLimit >= reach {
 				printf("@ev melee hit farm tank %d\n", ft)
@@ -142,7 +142,7 @@ func CombatMeleeHitFon(reach f32, damage f32, knock f32, count i32, knockDown bo
 						if tanksLeft > 0 {
 							printf("@say One feed tank down, %d to go.\n", tanksLeft)
 						} else {
-							SiteFarmDestroyFon()
+							SurvivalStateRequestPushFon(SurvivalStateRequestKindFarmDestroy, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 						}
 					}
 				}

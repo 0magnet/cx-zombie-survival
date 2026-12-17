@@ -41,7 +41,7 @@ func InvasionBlastFon(x f32, y f32, z f32, radius f32, damage f32) {
 				}
 				survivalState.area.bus.hp = survivalState.area.bus.hp - taken
 				printf("@sfx clang\n")
-				printf("@ev bus hurt %d\n", SurvivalRoundFof(f32.max(0.0, survivalState.area.bus.hp)))
+				printf("@ev bus hurt %d\n", MathRoundFof(f32.max(0.0, survivalState.area.bus.hp)))
 				if !(survivalState.area.bus.hp > 0.0) {
 					survivalState.area.bus.hp = 0.0
 					survivalState.area.bus.wrecked = true
@@ -57,7 +57,7 @@ func InvasionBlastFon(x f32, y f32, z f32, radius f32, damage f32) {
 	}
 	var k i32
 	for k = 0; k < survivalState.area.zombieCount; k++ {
-		if NpcZombieHittableFof(k) && survivalState.area.zombies[k].y > -1.0 {
+		if PlayerZombieHittableFof(k) && survivalState.area.zombies[k].y > -1.0 {
 			var dx f32 = survivalState.area.zombies[k].x - x
 			var dz f32 = survivalState.area.zombies[k].z - z
 			if f32.abs(dx) < radius && f32.abs(dz) < radius {

@@ -54,7 +54,7 @@ func SiteCoastUpdateFon(dt f32) {
 				survivalState.area.boat.yaw = yaw
 			}
 			SiteCoastBoatSeatFon()
-			var dock i32 = SiteCoastBoatNearDockFof()
+			var dock i32 = PlayerBoatNearDockFof()
 			if dock != survivalState.area.boat.dock {
 				survivalState.area.boat.dock = dock
 				printf("@ev boat dock %d\n", dock)
@@ -116,7 +116,7 @@ func SiteCoastUpdateFon(dt f32) {
 			if survivalState.area.story.lineWait <= 0.0 {
 				survivalState.area.story.lineWait = 7.0
 				var n i32 = survivalState.area.story.lineNext % 3
-				SurvivalSayFon(SurvivalSayLenin, n)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayLenin, false, 0.0, 0.0, 0.0, 0.0, 0.0, n)
 				printf("@sfx invader\n")
 				printf("@ev lenin line %d\n", n)
 				survivalState.area.story.lineNext = survivalState.area.story.lineNext + 1
@@ -125,9 +125,9 @@ func SiteCoastUpdateFon(dt f32) {
 	}
 	// the player came down in the bay, from the glider: back on the shore
 	survivalState.area.story.waterWait = survivalState.area.story.waterWait - dt
-	if !survivalState.shared.player.under && survivalState.shared.player.state == PlayerStateWalk && survivalState.shared.player.grounded && survivalState.shared.player.z > SiteCoastShoreZ && survivalState.area.story.waterWait <= 0.0 && SiteCoastSeaBlockedFof(survivalState.shared.player.x, survivalState.shared.player.z, survivalState.shared.player.y) {
+	if !survivalState.shared.player.under && survivalState.shared.player.state == PlayerStateWalk && survivalState.shared.player.grounded && survivalState.shared.player.z > SiteCoastShoreZ && survivalState.area.story.waterWait <= 0.0 && WorldSeaBlockedFof(survivalState.shared.player.x, survivalState.shared.player.z, survivalState.shared.player.y) {
 		survivalState.area.story.waterWait = 1.0
-		SurvivalPlayerPlaceFon(19.0, 0.0, 112.0, MathPi, 0.0)
+		PlayerPlaceFon(19.0, 0.0, 112.0, MathPi, 0.0)
 		survivalState.shared.player.vy = 0.0
 		printf("@say You haul yourself out of the cold water.\n")
 		printf("@ev water out\n")

@@ -2,7 +2,7 @@ package main
 
 // hallGalleryParts: a gallery along a side wall at height y, 3 m deep,
 // with a balustrade and red cloth over its front. side is -1 west, 1 east.
-func SiteHallGalleryPartsFon(side f32, y f32) {
+func InvasionRallyHallGalleryPartsFon(side f32, y f32) {
 	var f f32 = SiteCoastSecretFloor
 	var wx f32 = 40.0 + side * 16.5
 	RenderObjectSetFon(wx, f + y, 134.0, 0.0, 0.0, 0.0, false)

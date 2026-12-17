@@ -1,6 +1,6 @@
 package main
 
-// the text tables survivalSay reads, one constant per table
+// the text tables a Say request reads, one constant per table
 const SurvivalSayStory i32 = 0
 const SurvivalSayGoal i32 = 1
 const SurvivalSaySoldier i32 = 2

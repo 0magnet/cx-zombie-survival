@@ -1,5 +1,5 @@
 package main
 
 func SiteCoastStorySayFon(k i32) {
-	SurvivalSayFon(SurvivalSayStory, k)
+	SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayStory, false, 0.0, 0.0, 0.0, 0.0, 0.0, k)
 }

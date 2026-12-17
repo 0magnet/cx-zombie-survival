@@ -8,7 +8,7 @@ func SurvivalSceneLoadFon() {
 	var scene i32 = survivalState.shared.game.scene
 	var start *SurvivalSceneStart = &survivalState.shared.sceneStarts[scene]
 	if start.placed {
-		SurvivalPlayerPlaceFon(start.x, start.y, start.z, start.yaw, start.pitch)
+		PlayerPlaceFon(start.x, start.y, start.z, start.yaw, start.pitch)
 	}
 	if start.weaponSet {
 		survivalState.shared.player.weapon = start.weapon
@@ -47,7 +47,7 @@ func SurvivalSceneLoadFon() {
 		survivalState.shared.game.throttleHeld = true
 	}
 	if (scene >= SurvivalSceneFinisherHead && scene <= SurvivalSceneFinisherArm) || scene == SurvivalSceneFinisherStomp || scene == SurvivalSceneFinisherJaw {
-		SurvivalPlayerPlaceFon(2.5, 0.0, 30.0, 0.0, -0.1)
+		PlayerPlaceFon(2.5, 0.0, 30.0, 0.0, -0.1)
 		survivalState.shared.player.weapon = PlayerWeaponFists
 		survivalState.shared.player.finisherNext = scene - SurvivalSceneFinisherHead
 		if scene == SurvivalSceneFinisherStomp {
@@ -262,7 +262,7 @@ func SurvivalSceneLoadFon() {
 	}
 	if scene == SurvivalSceneBusView {
 		survivalState.area.bus.plates = true
-		SurvivalPlayerPlaceFon(121.0, 0.0, -66.0, MathYawTowardFof(7.0, -7.0), -0.08)
+		PlayerPlaceFon(121.0, 0.0, -66.0, MathYawTowardFof(7.0, -7.0), -0.08)
 	}
 	if scene == SurvivalSceneBaseBench {
 		survivalState.shared.inventory[ItemCraftSteel] = 2
@@ -432,8 +432,8 @@ func SurvivalSceneLoadFon() {
 		survivalState.shared.player.vz = 0.0
 		survivalState.shared.player.vy = 0.0
 		// puts the player in the driver's seat.
-		survivalState.shared.player.x = VehicleBusPointXFof(2.4, 0.6)
-		survivalState.shared.player.z = VehicleBusPointZFof(2.4, 0.6)
+		survivalState.shared.player.x = PlayerBusPointXFof(2.4, 0.6)
+		survivalState.shared.player.z = PlayerBusPointZFof(2.4, 0.6)
 		survivalState.shared.player.y = 0.35
 		survivalState.shared.player.yaw = MathAngleWrapFof(survivalState.area.bus.yaw + survivalState.area.bus.lookYaw)
 		survivalState.shared.player.grounded = true
@@ -453,7 +453,7 @@ func SurvivalSceneLoadFon() {
 		}
 		NpcSurvivorCompanionsRideFon()
 		printf("@sfx land\n")
-		printf("@ev bus mount %d\n", SurvivalBoolNumberFof(survivalState.area.bus.plates))
+		printf("@ev bus mount %d\n", MathBoolNumberFof(survivalState.area.bus.plates))
 		printf("@say The keys are in it. The engine catches on the second try.\n")
 		survivalState.area.bus.hp = 30.0
 		SurvivalInvasionSceneStartFon()
@@ -461,7 +461,7 @@ func SurvivalSceneLoadFon() {
 	}
 	if scene == SurvivalSceneTowerView {
 		// on the guard tower platform, looking out over the wire (00029)
-		printf("@ev tower light below eye %d\n", SurvivalRoundFof((survivalState.shared.player.y + survivalState.shared.player.eye - SiteBaseTowerLightTop) * 10.0))
+		printf("@ev tower light below eye %d\n", MathRoundFof((survivalState.shared.player.y + survivalState.shared.player.eye - SiteBaseTowerLightTop) * 10.0))
 	}
 	if scene == SurvivalSceneCompanionBus {
 		// the panicky survivor follows the player to the bus door (00028)
@@ -528,7 +528,7 @@ func SurvivalSceneLoadFon() {
 		var mx f32 = survivalState.area.marchers[7].x
 		var mz f32 = survivalState.area.marchers[7].z
 		SurvivalZombiesKillNearFon(mx, mz, 30.0)
-		SurvivalPlayerPlaceFon(mx - 9.0, 0.0, mz, MathPi * 0.5, 0.0)
+		PlayerPlaceFon(mx - 9.0, 0.0, mz, MathPi * 0.5, 0.0)
 		survivalState.shared.game.trailWait = 1.5
 	}
 	if scene == SiteCoastSceneCoastView {
@@ -542,7 +542,7 @@ func SurvivalSceneLoadFon() {
 		survivalState.area.boat.mounted = true
 		survivalState.area.boat.lookYaw = 0.0
 		survivalState.area.boat.speed = 0.0
-		survivalState.area.boat.dock = SiteCoastBoatNearDockFof()
+		survivalState.area.boat.dock = PlayerBoatNearDockFof()
 		survivalState.shared.player.state = SiteCoastStateBoat
 		survivalState.shared.player.stateTime = 0.0
 		survivalState.shared.player.radioOut = false
@@ -567,14 +567,14 @@ func SurvivalSceneLoadFon() {
 		SiteCoastGuardsHoldFon()
 	}
 	if scene == SiteCoastSceneSecretBaseView {
-		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 166.0, MathPi, 0.04)
+		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 166.0, MathPi, 0.04)
 	}
 	if scene == SiteCoastSceneLeninView {
-		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 139.0, MathPi, 0.14)
+		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 139.0, MathPi, 0.14)
 	}
 	if scene == SiteCoastSceneLeninFight {
 		// in front of the podium with a rifle: Lenin and his guards hold fire
-		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 128.4, MathPi, 0.45)
+		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 128.4, MathPi, 0.45)
 		survivalState.shared.player.rifle = true
 		survivalState.shared.player.rifleAmmo = 30
 		survivalState.shared.player.weapon = PlayerWeaponRifle
@@ -594,10 +594,10 @@ func SurvivalSceneLoadFon() {
 		SiteCoastGuardsHoldFon()
 	}
 	if scene == SiteHallSceneHallView {
-		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 148.5, MathPi, 0.32)
+		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 148.5, MathPi, 0.32)
 	}
 	if scene == SiteHallSceneHallStatue {
-		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 137.0, MathPi, 0.4)
+		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 137.0, MathPi, 0.4)
 	}
 	if scene == InvasionRallySceneCompanionsStairs {
 		// the red haired girl boss follows from 30 m off, the panicky
@@ -647,11 +647,11 @@ func SurvivalSceneLoadFon() {
 			survivalState.area.glider.pitch = -0.3
 			survivalState.area.glider.fuel = 50.0
 		} else if scene == InvasionRallySceneRallyWide {
-			SurvivalPlayerPlaceFon(InvasionRallyX - 7.0, 0.0, InvasionRallyZ - 30.0, MathYawTowardFof(0.25, 1.0), 0.08)
+			PlayerPlaceFon(InvasionRallyX - 7.0, 0.0, InvasionRallyZ - 30.0, MathYawTowardFof(0.25, 1.0), 0.08)
 		} else if scene == InvasionRallySceneRallySide {
-			SurvivalPlayerPlaceFon(InvasionRallyX + 19.0, 0.0, InvasionRallyZ + 2.0, MathYawTowardFof(-1.0, -0.1), 0.08)
+			PlayerPlaceFon(InvasionRallyX + 19.0, 0.0, InvasionRallyZ + 2.0, MathYawTowardFof(-1.0, -0.1), 0.08)
 		} else {
-			SurvivalPlayerPlaceFon(InvasionRallyX - 2.0, 0.0, InvasionRallyZ - 16.8, MathYawTowardFof(0.2, 1.0), 0.16)
+			PlayerPlaceFon(InvasionRallyX - 2.0, 0.0, InvasionRallyZ - 16.8, MathYawTowardFof(0.2, 1.0), 0.16)
 		}
 	}
 	if scene == InvasionRallySceneCompanionInvader {
@@ -676,8 +676,8 @@ func SurvivalSceneLoadFon() {
 	if scene == InvasionRallySceneRallyFight {
 		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
 		SurvivalInvasionSceneStartFon()
-		var a f32 = InvasionRallyOuterAngleFof(0)
-		SurvivalPlayerPlaceFon(InvasionRallyX + f32.sin(a) * 13.6, 0.0, InvasionRallyZ + f32.cos(a) * 13.6, MathYawTowardFof(0.0 - f32.sin(a), 0.0 - f32.cos(a)), -0.1)
+		var a f32 = CombatRallyOuterAngleFof(0)
+		PlayerPlaceFon(InvasionRallyX + f32.sin(a) * 13.6, 0.0, InvasionRallyZ + f32.cos(a) * 13.6, MathYawTowardFof(0.0 - f32.sin(a), 0.0 - f32.cos(a)), -0.1)
 		survivalState.shared.player.weapon = PlayerWeaponPistol
 		survivalState.shared.player.ammo = 12
 	}

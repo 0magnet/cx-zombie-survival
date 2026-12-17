@@ -1,6 +1,6 @@
 package main
 
-func VehicleBusPointZFof(forward f32, left f32) f32 {
+func PlayerBusPointZFof(forward f32, left f32) f32 {
 	global survivalState
 	return survivalState.area.bus.z + f32.cos(survivalState.area.bus.yaw) * forward - f32.sin(survivalState.area.bus.yaw) * left
 }

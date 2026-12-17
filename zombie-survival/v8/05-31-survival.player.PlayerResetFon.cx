@@ -19,7 +19,7 @@ func PlayerResetFon() {
 	survivalState.shared.player.radioOut = false
 	survivalState.shared.player.eatLeft = 0.0
 	survivalState.shared.player.shake = 0.0
-	SiteCluesUndergroundSetFon(false)
+	SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 	if survivalState.shared.player.ammo < 6 {
 		survivalState.shared.player.ammo = 6
 	}

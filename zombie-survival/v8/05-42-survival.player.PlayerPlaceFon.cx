@@ -1,6 +1,6 @@
 package main
 
-func SurvivalPlayerPlaceFon(x f32, y f32, z f32, yaw f32, pitch f32) {
+func PlayerPlaceFon(x f32, y f32, z f32, yaw f32, pitch f32) {
 	global survivalState
 	survivalState.shared.player.x = x
 	survivalState.shared.player.y = y

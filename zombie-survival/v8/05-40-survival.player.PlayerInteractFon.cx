@@ -11,19 +11,19 @@ func PlayerInteractFon() {
 	if survivalState.shared.player.state == PlayerStateGlide {
 		PlayerPromptShowFon(PlayerPromptLeave)
 		if pressed {
-			VehicleGliderLeaveFon(0.0)
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindGliderLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}
 	if survivalState.shared.player.state == SiteCoastStateBoat {
 		var coastInteract bool
 		if survivalState.shared.player.state == SiteCoastStateBoat {
-			if SiteCoastBoatNearDockFof() > 0 {
+			if PlayerBoatNearDockFof() > 0 {
 				PlayerPromptShowFon(SiteCoastPromptBoatDock)
 				if pressed {
 					// ties up at the dock the boat is beside and puts the player
 					// on it.
-					var dock i32 = SiteCoastBoatNearDockFof()
+					var dock i32 = PlayerBoatNearDockFof()
 					if dock != 0 && f32.abs(survivalState.area.boat.speed) <= 3.0 {
 						survivalState.area.boat.mounted = false
 						survivalState.area.boat.speed = 0.0
@@ -34,12 +34,12 @@ func PlayerInteractFon() {
 							survivalState.area.boat.x = SiteCoastBoatPierX
 							survivalState.area.boat.z = SiteCoastBoatPierZ
 							survivalState.area.boat.yaw = 0.0
-							SurvivalPlayerPlaceFon(SiteCoastPierDockX, SiteCoastPierTop, SiteCoastPierDockZ, 0.0 - MathPi * 0.5, 0.0)
+							PlayerPlaceFon(SiteCoastPierDockX, SiteCoastPierTop, SiteCoastPierDockZ, 0.0 - MathPi * 0.5, 0.0)
 						} else {
 							survivalState.area.boat.x = SiteCoastBoatRigX
 							survivalState.area.boat.z = SiteCoastBoatRigZ
 							survivalState.area.boat.yaw = MathPi * 0.5
-							SurvivalPlayerPlaceFon(SiteCoastRigDockX, SiteCoastDockTop, SiteCoastRigDockZ, 0.0, 0.0)
+							PlayerPlaceFon(SiteCoastRigDockX, SiteCoastDockTop, SiteCoastRigDockZ, 0.0, 0.0)
 						}
 						survivalState.shared.player.vx = 0.0
 						survivalState.shared.player.vz = 0.0
@@ -57,7 +57,7 @@ func PlayerInteractFon() {
 				survivalState.area.boat.mounted = true
 				survivalState.area.boat.lookYaw = 0.0
 				survivalState.area.boat.speed = 0.0
-				survivalState.area.boat.dock = SiteCoastBoatNearDockFof()
+				survivalState.area.boat.dock = PlayerBoatNearDockFof()
 				survivalState.shared.player.state = SiteCoastStateBoat
 				survivalState.shared.player.stateTime = 0.0
 				survivalState.shared.player.radioOut = false
@@ -66,7 +66,7 @@ func PlayerInteractFon() {
 				survivalState.shared.player.vx = 0.0
 				survivalState.shared.player.vz = 0.0
 				survivalState.shared.player.vy = 0.0
-				SiteCoastBoatSeatFon()
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindBoatSeat, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx land\n")
 				printf("@ev boat mount\n")
 			}
@@ -74,7 +74,7 @@ func PlayerInteractFon() {
 		} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastDockTop, 186.6, 2.6) {
 			PlayerPromptShowFon(SiteCoastPromptRigLiftUp)
 			if pressed {
-				SurvivalPlayerPlaceFon(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
+				PlayerPlaceFon(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
 				printf("@sfx rumble\n")
 				printf("@ev rig lift up\n")
 			}
@@ -85,7 +85,7 @@ func PlayerInteractFon() {
 			if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ, 2.0) {
 				PlayerPromptShowFon(SiteCoastPromptRigLiftDown)
 				if pressed {
-					SurvivalPlayerPlaceFon(SiteCoastRigLiftX, SiteCoastDockTop, 184.4, MathPi, 0.0)
+					PlayerPlaceFon(SiteCoastRigLiftX, SiteCoastDockTop, 184.4, MathPi, 0.0)
 					printf("@sfx rumble\n")
 					printf("@ev rig lift down\n")
 				}
@@ -95,23 +95,23 @@ func PlayerInteractFon() {
 				if pressed && !survivalState.area.story.logRead {
 					survivalState.area.story.logRead = true
 					printf("@sfx pickup\n")
-					SiteCoastStorySayFon(3)
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindStorySay, 3, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					printf("@ev clue drill log\n")
 				}
 				coastInteract = true
 			} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ, 2.0) {
 				PlayerPromptShowFon(SiteCoastPromptShaftLift)
 				if pressed {
-					SiteCoastSecretBaseEnterFon()
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindBaseEnter, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				}
 				coastInteract = true
 			} else if survivalState.shared.player.under && survivalState.area.story.inBase && PlayerNearPointFof(40.0, SiteCoastSecretFloor, SiteCoastBaseLiftZ + 1.6, 1.6) {
 				PlayerPromptShowFon(SiteCoastPromptBaseLiftUp)
 				if pressed {
-					SiteCluesUndergroundSetFon(false)
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					survivalState.area.story.inBase = false
-					SurvivalPlayerPlaceFon(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ - 2.8, MathPi, 0.0)
-					NpcSurvivorCompanionsBringFon(false)
+					PlayerPlaceFon(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ - 2.8, MathPi, 0.0)
+					SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					printf("@sfx rumble\n")
 					printf("@ev base leave\n")
 				}
@@ -128,7 +128,7 @@ func PlayerInteractFon() {
 	if survivalState.shared.player.state == PlayerStateBus {
 		PlayerPromptShowFon(PlayerPromptBusLeave)
 		if pressed {
-			VehicleBusLeaveFon()
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindBusLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}
@@ -139,7 +139,7 @@ func PlayerInteractFon() {
 	var zombieWeakInReachI i32
 	zombieWeakInReach = -1
 	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < survivalState.area.zombieCount; zombieWeakInReachI++ {
-		if NpcZombieHittableFof(zombieWeakInReachI) && survivalState.area.zombies[zombieWeakInReachI].hp <= NpcZombieWeakHealth {
+		if PlayerZombieHittableFof(zombieWeakInReachI) && survivalState.area.zombies[zombieWeakInReachI].hp <= NpcZombieWeakHealth {
 			var dx f32 = survivalState.area.zombies[zombieWeakInReachI].x - survivalState.shared.player.x
 			var dz f32 = survivalState.area.zombies[zombieWeakInReachI].z - survivalState.shared.player.z
 			d := MathLengthXZFof(dx, dz)
@@ -152,7 +152,7 @@ func PlayerInteractFon() {
 	if weak >= 0 {
 		PlayerPromptShowFon(PlayerPromptFinisher)
 		if pressed {
-			CombatFinisherStartFon(weak)
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindFinisherStart, weak, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}
@@ -269,7 +269,7 @@ func PlayerInteractFon() {
 			} else if pickedItem == ItemCraftPlates {
 				printf("@say Window plates for the bus.\n")
 			} else if pickedItem == ItemCraftFood {
-				SurvivalSayFon(SurvivalSayFood, survivalState.area.foodNext % 4)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayFood, false, 0.0, 0.0, 0.0, 0.0, 0.0, survivalState.area.foodNext % 4)
 				survivalState.area.foodNext++
 			} else if pickedItem == ItemCraftFlashlight {
 				printf("@say A flashlight. L switches it on and off.\n")
@@ -305,12 +305,12 @@ func PlayerInteractFon() {
 	}
 	var coastInteract bool
 	if survivalState.shared.player.state == SiteCoastStateBoat {
-		if SiteCoastBoatNearDockFof() > 0 {
+		if PlayerBoatNearDockFof() > 0 {
 			PlayerPromptShowFon(SiteCoastPromptBoatDock)
 			if pressed {
 				// ties up at the dock the boat is beside and puts the player
 				// on it.
-				var dock i32 = SiteCoastBoatNearDockFof()
+				var dock i32 = PlayerBoatNearDockFof()
 				if dock != 0 && f32.abs(survivalState.area.boat.speed) <= 3.0 {
 					survivalState.area.boat.mounted = false
 					survivalState.area.boat.speed = 0.0
@@ -321,12 +321,12 @@ func PlayerInteractFon() {
 						survivalState.area.boat.x = SiteCoastBoatPierX
 						survivalState.area.boat.z = SiteCoastBoatPierZ
 						survivalState.area.boat.yaw = 0.0
-						SurvivalPlayerPlaceFon(SiteCoastPierDockX, SiteCoastPierTop, SiteCoastPierDockZ, 0.0 - MathPi * 0.5, 0.0)
+						PlayerPlaceFon(SiteCoastPierDockX, SiteCoastPierTop, SiteCoastPierDockZ, 0.0 - MathPi * 0.5, 0.0)
 					} else {
 						survivalState.area.boat.x = SiteCoastBoatRigX
 						survivalState.area.boat.z = SiteCoastBoatRigZ
 						survivalState.area.boat.yaw = MathPi * 0.5
-						SurvivalPlayerPlaceFon(SiteCoastRigDockX, SiteCoastDockTop, SiteCoastRigDockZ, 0.0, 0.0)
+						PlayerPlaceFon(SiteCoastRigDockX, SiteCoastDockTop, SiteCoastRigDockZ, 0.0, 0.0)
 					}
 					survivalState.shared.player.vx = 0.0
 					survivalState.shared.player.vz = 0.0
@@ -344,7 +344,7 @@ func PlayerInteractFon() {
 			survivalState.area.boat.mounted = true
 			survivalState.area.boat.lookYaw = 0.0
 			survivalState.area.boat.speed = 0.0
-			survivalState.area.boat.dock = SiteCoastBoatNearDockFof()
+			survivalState.area.boat.dock = PlayerBoatNearDockFof()
 			survivalState.shared.player.state = SiteCoastStateBoat
 			survivalState.shared.player.stateTime = 0.0
 			survivalState.shared.player.radioOut = false
@@ -353,7 +353,7 @@ func PlayerInteractFon() {
 			survivalState.shared.player.vx = 0.0
 			survivalState.shared.player.vz = 0.0
 			survivalState.shared.player.vy = 0.0
-			SiteCoastBoatSeatFon()
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindBoatSeat, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			printf("@sfx land\n")
 			printf("@ev boat mount\n")
 		}
@@ -361,7 +361,7 @@ func PlayerInteractFon() {
 	} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastDockTop, 186.6, 2.6) {
 		PlayerPromptShowFon(SiteCoastPromptRigLiftUp)
 		if pressed {
-			SurvivalPlayerPlaceFon(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
+			PlayerPlaceFon(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
 			printf("@sfx rumble\n")
 			printf("@ev rig lift up\n")
 		}
@@ -372,7 +372,7 @@ func PlayerInteractFon() {
 		if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ, 2.0) {
 			PlayerPromptShowFon(SiteCoastPromptRigLiftDown)
 			if pressed {
-				SurvivalPlayerPlaceFon(SiteCoastRigLiftX, SiteCoastDockTop, 184.4, MathPi, 0.0)
+				PlayerPlaceFon(SiteCoastRigLiftX, SiteCoastDockTop, 184.4, MathPi, 0.0)
 				printf("@sfx rumble\n")
 				printf("@ev rig lift down\n")
 			}
@@ -382,23 +382,23 @@ func PlayerInteractFon() {
 			if pressed && !survivalState.area.story.logRead {
 				survivalState.area.story.logRead = true
 				printf("@sfx pickup\n")
-				SiteCoastStorySayFon(3)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindStorySay, 3, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@ev clue drill log\n")
 			}
 			coastInteract = true
 		} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ, 2.0) {
 			PlayerPromptShowFon(SiteCoastPromptShaftLift)
 			if pressed {
-				SiteCoastSecretBaseEnterFon()
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindBaseEnter, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			}
 			coastInteract = true
 		} else if survivalState.shared.player.under && survivalState.area.story.inBase && PlayerNearPointFof(40.0, SiteCoastSecretFloor, SiteCoastBaseLiftZ + 1.6, 1.6) {
 			PlayerPromptShowFon(SiteCoastPromptBaseLiftUp)
 			if pressed {
-				SiteCluesUndergroundSetFon(false)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				survivalState.area.story.inBase = false
-				SurvivalPlayerPlaceFon(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ - 2.8, MathPi, 0.0)
-				NpcSurvivorCompanionsBringFon(false)
+				PlayerPlaceFon(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ - 2.8, MathPi, 0.0)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx rumble\n")
 				printf("@ev base leave\n")
 			}
@@ -415,8 +415,8 @@ func PlayerInteractFon() {
 	if survivalState.area.bus.mounted || survivalState.area.bus.wrecked {
 		busDoorNear = false
 	} else {
-		var dx f32 = VehicleBusPointXFof(2.6, -2.0)
-		var dz f32 = VehicleBusPointZFof(2.6, -2.0)
+		var dx f32 = PlayerBusPointXFof(2.6, -2.0)
+		var dz f32 = PlayerBusPointZFof(2.6, -2.0)
 		busDoorNear = PlayerNearPointFof(dx, 0.0, dz, 1.7)
 	}
 	if !survivalState.shared.player.under && busDoorNear {
@@ -446,8 +446,8 @@ func PlayerInteractFon() {
 			survivalState.shared.player.vz = 0.0
 			survivalState.shared.player.vy = 0.0
 			// puts the player in the driver's seat.
-			survivalState.shared.player.x = VehicleBusPointXFof(2.4, 0.6)
-			survivalState.shared.player.z = VehicleBusPointZFof(2.4, 0.6)
+			survivalState.shared.player.x = PlayerBusPointXFof(2.4, 0.6)
+			survivalState.shared.player.z = PlayerBusPointZFof(2.4, 0.6)
 			survivalState.shared.player.y = 0.35
 			survivalState.shared.player.yaw = MathAngleWrapFof(survivalState.area.bus.yaw + survivalState.area.bus.lookYaw)
 			survivalState.shared.player.grounded = true
@@ -465,9 +465,9 @@ func PlayerInteractFon() {
 					}
 				}
 			}
-			NpcSurvivorCompanionsRideFon()
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsRide, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			printf("@sfx land\n")
-			printf("@ev bus mount %d\n", SurvivalBoolNumberFof(survivalState.area.bus.plates))
+			printf("@ev bus mount %d\n", MathBoolNumberFof(survivalState.area.bus.plates))
 			printf("@say The keys are in it. The engine catches on the second try.\n")
 		}
 		return
@@ -513,8 +513,8 @@ func PlayerInteractFon() {
 			survivalState.shared.player.vy = 0.0
 			survivalState.shared.player.vz = 0.0
 			survivalState.shared.player.radioOut = false
-			SiteCluesUndergroundSetFon(true)
-			NpcSurvivorCompanionsBringFon(true)
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			if !survivalState.shared.player.flashlight && survivalState.shared.inventory[ItemCraftFlashlight] > 0 {
 				survivalState.shared.player.flashlight = true
 				printf("@ev flashlight 1\n")
@@ -556,8 +556,8 @@ func PlayerInteractFon() {
 				survivalState.shared.player.z = SiteFarmShaftZ
 				survivalState.shared.player.yaw = 0.0 - MathPi * 0.5
 				survivalState.shared.player.pitch = 0.0
-				SiteCluesUndergroundSetFon(false)
-				NpcSurvivorCompanionsBringFon(false)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx clang\n")
 				printf("@ev underground 0\n")
 				printf("@ev farm shaft up\n")
@@ -572,8 +572,8 @@ func PlayerInteractFon() {
 				survivalState.shared.player.z = SiteFarmShaftZ + 0.6
 				survivalState.shared.player.yaw = 0.0 - MathPi * 0.5
 				survivalState.shared.player.pitch = 0.0
-				SiteCluesUndergroundSetFon(true)
-				NpcSurvivorCompanionsBringFon(true)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				if !survivalState.shared.player.flashlight {
 					survivalState.shared.player.flashlight = true
 					printf("@ev flashlight 1\n")
@@ -595,8 +595,8 @@ func PlayerInteractFon() {
 			survivalState.shared.player.vx = 0.0
 			survivalState.shared.player.vy = 0.0
 			survivalState.shared.player.vz = 0.0
-			SiteCluesUndergroundSetFon(false)
-			NpcSurvivorCompanionsBringFon(false)
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			printf("@ev underground 0\n")
 			printf("@say Back up into the night air.\n")
 		}
@@ -742,7 +742,7 @@ func PlayerInteractFon() {
 		}
 		PlayerPromptShowFon(PlayerPromptGlider)
 		if pressed {
-			VehicleGliderMountFon()
+			SurvivalStateRequestPushFon(SurvivalStateRequestKindGliderMount, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}

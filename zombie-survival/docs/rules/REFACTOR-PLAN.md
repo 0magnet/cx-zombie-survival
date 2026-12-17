@@ -185,6 +185,16 @@ about 25 pools, the 3 state types) and about 80 enum and constant
 group files, so about 435 files in all.
 Step 6 takes R01, R04 to R07 and R15 to 0.
 
+Step 6b (done): 28 helpers that a lower system called moved down to
+that system, and every other call up the system order became a request
+in an outbox in the state (`SurvivalStateRequestPushFon`, 17 kinds).
+Main runs the outbox after each update with `SurvivalRequestsRunFon`,
+which applies each request with the verb of the system that owns what it
+changes. An effect now lands after the function that asked for it
+returns, in the same frame. The say formatter and the companions move
+had one caller left, the runner, so they live in it (R14), and the
+runner is the one place that formats a text (R16).
+
 ## Step 7: save and load (R13)
 
 `SurvivalStateSaveFon` writes `survivalState` to the browser's local

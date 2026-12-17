@@ -47,7 +47,7 @@ func InvasionRallyBannerPartsFon(w f32, h f32, kind i32) {
 			face = -0.04
 			yaw = MathPi
 		}
-		InvasionRallyEmblemPlaceFon(0.0, cy, face, yaw, 0.0, size)
+		RenderEmblemPlaceFon(0.0, cy, face, yaw, 0.0, size)
 		if kind == 1 {
 			if survivalState.shared.bannerCheap {
 				InvasionRallyWolfHeadDrawFon(0.0, 0.66, 0.66, 0.7)
@@ -55,10 +55,10 @@ func InvasionRallyBannerPartsFon(w f32, h f32, kind i32) {
 				InvasionRallyWolfInsigniaDrawFon(0.0)
 			}
 		} else if survivalState.shared.bannerCheap {
-			InvasionRallyHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 0)
+			RenderHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 0)
 		} else {
-			InvasionRallyEmblemDiscFon(1.1, 0.0, 0.04, 0.035, 0.035, RenderMaterialPlain)
-			InvasionRallyHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
+			RenderEmblemDiscFon(1.1, 0.0, 0.04, 0.035, 0.035, RenderMaterialPlain)
+			RenderHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
 		}
 	}
 }

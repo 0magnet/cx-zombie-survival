@@ -1,0 +1,4 @@
+package main
+
+// the size of the request pool
+const SurvivalStateRequestMax i32 = 256

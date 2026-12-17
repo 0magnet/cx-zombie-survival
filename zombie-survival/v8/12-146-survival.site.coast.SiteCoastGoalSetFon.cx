@@ -6,6 +6,6 @@ func SiteCoastGoalSetFon(k i32) {
 		return
 	}
 	survivalState.area.story.goal = k
-	SurvivalSayFon(SurvivalSayGoal, k)
+	SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayGoal, false, 0.0, 0.0, 0.0, 0.0, 0.0, k)
 	printf("@ev goal %d\n", k)
 }

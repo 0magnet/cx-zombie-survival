@@ -1,0 +1,93 @@
+package main
+
+// SurvivalRequestsRunFon runs every request in the outbox in the order
+// they came, with the verb of the system that owns what it changes, and
+// empties it. A verb may add requests; they run in the same pass.
+func SurvivalRequestsRunFon() {
+	global survivalState
+	var k i32
+	for k = 0; k < survivalState.shared.requestCount; k++ {
+		var r *SurvivalStateRequest = &survivalState.shared.requests[k]
+		var kind i32 = r.kind
+		if kind == SurvivalStateRequestKindBusLeave {
+			VehicleBusLeaveFon()
+		} else if kind == SurvivalStateRequestKindGliderLeave {
+			VehicleGliderLeaveFon(r.a)
+		} else if kind == SurvivalStateRequestKindGliderMount {
+			VehicleGliderMountFon()
+		} else if kind == SurvivalStateRequestKindCompanionsBring {
+			// every found survivor who follows comes along beside the
+			// player, who was placed first; flag says down (true) or up
+			var fx f32 = PlayerForwardXFof()
+			var fz f32 = PlayerForwardZFof()
+			var slot i32 = 0
+			var j i32
+			for j = 0; j < survivalState.area.survivorCount; j++ {
+				if survivalState.area.survivors[j].found && survivalState.area.survivors[j].hp > 0.0 && survivalState.area.survivors[j].order == NpcSurvivorOrderFollow && !survivalState.area.survivors[j].riding {
+					var side f32 = 1.2 * i32.f32(1 + slot / 2)
+					if slot % 2 == 1 {
+						side = 0.0 - side
+					}
+					slot++
+					survivalState.area.survivors[j].x = survivalState.shared.player.x - fz * side - fx * 0.3
+					survivalState.area.survivors[j].y = survivalState.shared.player.y
+					survivalState.area.survivors[j].z = survivalState.shared.player.z + fx * side - fz * 0.3
+					survivalState.area.survivors[j].vy = 0.0
+					survivalState.area.survivors[j].climb = false
+					if r.flag {
+						printf("@ev companion under %d\n", j)
+					} else {
+						printf("@ev companion up %d\n", j)
+					}
+				}
+			}
+		} else if kind == SurvivalStateRequestKindCompanionsRide {
+			NpcSurvivorCompanionsRideFon()
+		} else if kind == SurvivalStateRequestKindZombieDamage {
+			NpcZombieDamageFon(r.index, r.a, r.b, r.c, r.flag)
+		} else if kind == SurvivalStateRequestKindFinisherStart {
+			CombatFinisherStartFon(r.index)
+		} else if kind == SurvivalStateRequestKindUndergroundSet {
+			SiteCluesUndergroundSetFon(r.flag)
+		} else if kind == SurvivalStateRequestKindBoatSeat {
+			SiteCoastBoatSeatFon()
+		} else if kind == SurvivalStateRequestKindBaseEnter {
+			SiteCoastSecretBaseEnterFon()
+		} else if kind == SurvivalStateRequestKindStorySay {
+			SiteCoastStorySayFon(r.index)
+		} else if kind == SurvivalStateRequestKindSay {
+			// line count of text table index; the one place on the frame
+			// path that formats a str (R16)
+			var table i32 = r.index
+			var line i32 = r.count
+			if table == SurvivalSayStory {
+				printf("@say %s\n", survivalState.shared.storyLines[line])
+			} else if table == SurvivalSayGoal {
+				printf("@goal %s\n", survivalState.shared.goalLines[line])
+			} else if table == SurvivalSaySoldier {
+				printf("@say Soldier: \"%s\"\n", survivalState.shared.soldierLines[line])
+			} else if table == SurvivalSayWarning {
+				printf("@say Soldier: \"%s\"\n", survivalState.shared.soldierWarnings[line])
+			} else if table == SurvivalSayInvader {
+				printf("@say Invader: \"%s\"\n", survivalState.shared.invaderLines[line])
+			} else if table == SurvivalSayLenin {
+				printf("@say Lenin: \"%s\"\n", survivalState.shared.leninLines[line])
+			} else if table == SurvivalSayFood {
+				printf("@say A can of %s. V to eat it.\n", survivalState.shared.foodNames[line])
+			} else if table == SurvivalSaySurvivor {
+				printf("@say \"%s\"\n", survivalState.shared.survivorLines[line])
+			}
+		} else if kind == SurvivalStateRequestKindBloodBurst {
+			CombatBloodBurstFon(r.a, r.b, r.c, r.count, r.d)
+		} else if kind == SurvivalStateRequestKindTrooperDamage {
+			InvasionTrooperDamageFon(r.index, r.a, r.b, r.c)
+		} else if kind == SurvivalStateRequestKindMoleDamage {
+			InvasionMoleDamageFon(r.index, r.a)
+		} else if kind == SurvivalStateRequestKindMarcherFight {
+			InvasionRallyMarcherFightFon(r.a, r.b, r.c, r.d, r.e)
+		} else if kind == SurvivalStateRequestKindFarmDestroy {
+			SiteFarmDestroyFon()
+		}
+	}
+	survivalState.shared.requestCount = 0
+}

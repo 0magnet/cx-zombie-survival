@@ -9,7 +9,7 @@ func NpcSurvivorCompanionTargetAliveFof(t i32) bool {
 		var state i32 = survivalState.area.troopers[t - 100].state
 		alive = state == InvasionTrooperWalk || state == InvasionTrooperAim
 	} else if t >= 0 {
-		alive = NpcZombieHittableFof(t)
+		alive = PlayerZombieHittableFof(t)
 	}
 	return alive
 }

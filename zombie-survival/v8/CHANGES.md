@@ -17,3 +17,4 @@ bug tasks; the code stayed v7 code until step 1.
 - 2026-12-17 v8 step 5: survivalSay(table, line) is the one function that formats a text, survivors say lines by number, soldier warnings are global text, R16 9 to 0 and its task folders done
 - 2026-12-17 v8 runs on runtime/cx/sha1-0c0c9010c4, cx.wasm built with the skycoin-cx #874 fix of the := whole struct copy; v1 to v7 stay on sha1-d6d4e8abd0
 - 2026-12-17 v8 step 6a: every function, type and constant renamed to System[Object]Name, functions with Fof or Fon (898 names, 554 files), made by a name map from each file system and object; R01, R05, R06 and R15 at 0
+- 2026-12-17 v8 step 6b: helpers that lower systems call moved down to them (28 functions), calls up the system order go through an outbox of requests (SurvivalStateRequestPushFon, 17 kinds) that main runs after each update with SurvivalRequestsRunFon; the say formatter and the companions move live in the runner; R18 cycles 0

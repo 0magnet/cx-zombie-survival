@@ -2,7 +2,7 @@ package main
 
 // truckDraw draws an army cargo truck along z, cab forward: a long nose,
 // a cab, a canvas cover over the bed and six wheels.
-func SiteBaseTruckDrawFon(r f32, g f32, b f32) {
+func WorldTruckDrawFon(r f32, g f32, b f32) {
 	RenderPartDrawFon(0.0, 0.5, 2.8, 0.0, 0.0, 0.0, 1.8, 0.9, 1.8, 0.5, r, g, b, RenderMaterialPlain)
 	RenderPartDrawFon(0.0, 0.5, 1.4, 0.0, 0.0, 0.0, 2.3, 1.7, 1.2, 0.5, r, g, b, RenderMaterialPlain)
 	RenderPartDrawFon(0.0, 1.55, 1.98, 0.0, 0.0, 0.0, 2.0, 0.5, 0.05, 0.0, 0.1, 0.12, 0.14, RenderMaterialPlain)

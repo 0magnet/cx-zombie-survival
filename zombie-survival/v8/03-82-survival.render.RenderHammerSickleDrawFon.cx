@@ -4,7 +4,7 @@ package main
 // the sickle's blade curves from its point at the right over the top and
 // down to the handle at the lower left, the hammer crosses it with its
 // head at the upper left. detail 0 is a cheap six stroke version.
-func InvasionRallyHammerSickleDrawFon(layer f32, r f32, g f32, b f32, material f32, detail i32) {
+func RenderHammerSickleDrawFon(layer f32, r f32, g f32, b f32, material f32, detail i32) {
 	var n i32 = 10
 	if detail == 0 {
 		n = 4
@@ -18,11 +18,11 @@ func InvasionRallyHammerSickleDrawFon(layer f32, r f32, g f32, b f32, material f
 		var t0 f32 = a0 + (a1 - a0) * i32.f32(j) / i32.f32(n)
 		var t1 f32 = a0 + (a1 - a0) * i32.f32(j + 1) / i32.f32(n)
 		var w f32 = 0.24 - 0.17 * i32.f32(j) / i32.f32(n)
-		InvasionRallyEmblemBarFon(0.08 + f32.cos(t0) * 0.7, 0.08 + f32.sin(t0) * 0.7, 0.08 + f32.cos(t1) * 0.7, 0.08 + f32.sin(t1) * 0.7, w, layer, r, g, b, material)
+		RenderEmblemBarFon(0.08 + f32.cos(t0) * 0.7, 0.08 + f32.sin(t0) * 0.7, 0.08 + f32.cos(t1) * 0.7, 0.08 + f32.sin(t1) * 0.7, w, layer, r, g, b, material)
 	}
 	// the sickle's handle down to the left
-	InvasionRallyEmblemBarFon(-0.17, -0.57, -0.6, -0.92, 0.2, layer, r, g, b, material)
+	RenderEmblemBarFon(-0.17, -0.57, -0.6, -0.92, 0.2, layer, r, g, b, material)
 	// the hammer: handle from the lower right, head at the upper left
-	InvasionRallyEmblemBarFon(0.74, -0.8, -0.38, 0.26, 0.15, layer + 1.0, r, g, b, material)
-	InvasionRallyEmblemBoxFon(-0.42, 0.3, 0.8, 0.32, 0.76, layer + 1.0, r, g, b, material)
+	RenderEmblemBarFon(0.74, -0.8, -0.38, 0.26, 0.15, layer + 1.0, r, g, b, material)
+	RenderEmblemBoxFon(-0.42, 0.3, 0.8, 0.32, 0.76, layer + 1.0, r, g, b, material)
 }

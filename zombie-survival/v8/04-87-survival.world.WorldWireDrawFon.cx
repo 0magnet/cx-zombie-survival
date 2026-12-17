@@ -2,7 +2,7 @@ package main
 
 // wireDraw draws a wire fence along its long side: posts every 3 m, nine
 // strands and a coil of barbed wire on top.
-func SiteBaseWireDrawFon(w f32, h f32, d f32, alongX bool) {
+func WorldWireDrawFon(w f32, h f32, d f32, alongX bool) {
 	length := w
 	if !alongX {
 		length = d

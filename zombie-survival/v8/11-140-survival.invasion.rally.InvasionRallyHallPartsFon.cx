@@ -1,7 +1,7 @@
 package main
 
 // hallParts bakes the hall in three units.
-func SiteHallPartsFon(part i32) {
+func InvasionRallyHallPartsFon(part i32) {
 	var f f32 = SiteCoastSecretFloor
 	var j i32
 	if part == 0 {
@@ -28,10 +28,10 @@ func SiteHallPartsFon(part i32) {
 			RenderPartDrawFon(0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 3.3, 0.6, 32.1, 0.5, InvasionRallyRedR, InvasionRallyRedG, InvasionRallyRedB, RenderMaterialPlain)
 			RenderPartDrawFon(0.0, 1.6, 0.0, 0.0, 0.0, 0.0, 3.6, 0.4, 32.4, 0.5, InvasionRallyGoldR * 0.8, InvasionRallyGoldG * 0.8, InvasionRallyGoldB, RenderMaterialMetal)
 		}
-		SiteHallGalleryPartsFon(-1.0, 8.0)
-		SiteHallGalleryPartsFon(1.0, 8.0)
-		SiteHallGalleryPartsFon(-1.0, 15.0)
-		SiteHallGalleryPartsFon(1.0, 15.0)
+		InvasionRallyHallGalleryPartsFon(-1.0, 8.0)
+		InvasionRallyHallGalleryPartsFon(1.0, 8.0)
+		InvasionRallyHallGalleryPartsFon(-1.0, 15.0)
+		InvasionRallyHallGalleryPartsFon(1.0, 15.0)
 	} else if part == 1 {
 		// the coffered ceiling round the dome and the dome in five rings
 		RenderObjectSetFon(40.0, f + SiteHallHeight, 134.0, 0.0, 0.0, 0.0, false)
@@ -66,8 +66,8 @@ func SiteHallPartsFon(part i32) {
 		// the oculus: a red glowing field with the gold emblem, seen from below
 		RenderObjectSetFon(40.0, f + SiteHallHeight + 8.4, 134.0, 0.0, 0.0, 0.0, false)
 		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 4.4, 0.3, 4.4, 0.5, 0.75, 0.04, 0.03, RenderMaterialGlow)
-		InvasionRallyEmblemPlaceFon(0.0, -0.05, 0.0, 0.0, MathPi * 0.5, 1.8)
-		InvasionRallyHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
+		RenderEmblemPlaceFon(0.0, -0.05, 0.0, 0.0, MathPi * 0.5, 1.8)
+		RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
 		// banners the full height of the side walls and the back wall
 		for j = 0; j < 3; j++ {
 			RenderObjectSetFon(21.85, f + SiteHallHeight - 0.8, 127.75 + i32.f32(j) * 7.5, MathPi * 0.5, 0.0, 0.0, false)
@@ -87,8 +87,8 @@ func SiteHallPartsFon(part i32) {
 		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 9.0, 1.0, 7.0, 0.5, SiteHallGraniteR * 0.8, SiteHallGraniteG, SiteHallGraniteB, RenderMaterialTile)
 		RenderPartDrawFon(0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 7.0, 4.0, 5.0, 0.5, SiteHallGraniteR, SiteHallGraniteG, SiteHallGraniteB, RenderMaterialTile)
 		RenderPartDrawFon(0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 7.6, 0.5, 5.6, 0.5, InvasionRallyGoldR * 0.8, InvasionRallyGoldG * 0.8, InvasionRallyGoldB, RenderMaterialMetal)
-		InvasionRallyEmblemPlaceFon(0.0, 3.0, 2.52, 0.0, 0.0, 1.5)
-		InvasionRallyHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
+		RenderEmblemPlaceFon(0.0, 3.0, 2.52, 0.0, 0.0, 1.5)
+		RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
 		RenderObjectSetFon(40.0, f + 5.5, 110.0, 0.0, 0.0, 0.0, false)
 		// the legs mid stride under the coat, the boots
 		RenderPartDrawFon(-0.9, 5.2, 0.6, 0.3, 0.0, 0.0, 1.3, 5.4, 1.5, -0.5, SiteHallBronzeR, SiteHallBronzeG, SiteHallBronzeB, RenderMaterialMetal)
@@ -107,32 +107,32 @@ func SiteHallPartsFon(part i32) {
 		RenderPartDrawFon(3.7, 16.4, 0.0, 0.0, MathPi * 0.25, 0.0, 1.1, 0.8, 1.1, 0.5, InvasionRallyGoldR * 0.8, InvasionRallyGoldG * 0.8, InvasionRallyGoldB, RenderMaterialMetal)
 		// the left arm holding the shield
 		RenderPartDrawFon(-2.2, 10.6, 0.0, -0.9, 0.0, 0.0, 1.0, 4.0, 1.1, -0.5, SiteHallBronzeR, SiteHallBronzeG, SiteHallBronzeB, RenderMaterialMetal)
-		InvasionRallyEmblemPlaceFon(-2.3, 7.6, 3.3, 0.0, 0.0, 1.6)
-		InvasionRallyEmblemDiscFon(1.05, 0.0, SiteHallBronzeR * 0.8, SiteHallBronzeG * 0.8, SiteHallBronzeB * 0.8, RenderMaterialMetal)
+		RenderEmblemPlaceFon(-2.3, 7.6, 3.3, 0.0, 0.0, 1.6)
+		RenderEmblemDiscFon(1.05, 0.0, SiteHallBronzeR * 0.8, SiteHallBronzeG * 0.8, SiteHallBronzeB * 0.8, RenderMaterialMetal)
 		// draws a ring of radius in n strokes.
 		var emblemRingJ i32
 		for emblemRingJ = 0; emblemRingJ < 12; emblemRingJ++ {
 			var a0 f32 = i32.f32(emblemRingJ) / i32.f32(12) * MathPi * 2.0
 			var a1 f32 = i32.f32(emblemRingJ + 1) / i32.f32(12) * MathPi * 2.0
-			InvasionRallyEmblemBarFon(f32.cos(a0) * 1.0, f32.sin(a0) * 1.0, f32.cos(a1) * 1.0, f32.sin(a1) * 1.0, 0.12, 1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialMetal)
+			RenderEmblemBarFon(f32.cos(a0) * 1.0, f32.sin(a0) * 1.0, f32.cos(a1) * 1.0, f32.sin(a1) * 1.0, 0.12, 1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialMetal)
 		}
-		InvasionRallyHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
+		RenderHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
 		// a gold sunburst behind the statue's head on the apse wall
-		InvasionRallyEmblemPlaceFon(40.0, f + 19.0, 104.1, 0.0, 0.0, 3.2)
-		InvasionRallyEmblemDiscFon(1.0, 0.0, InvasionRallyRedR, InvasionRallyRedG, InvasionRallyRedB, RenderMaterialPlain)
+		RenderEmblemPlaceFon(40.0, f + 19.0, 104.1, 0.0, 0.0, 3.2)
+		RenderEmblemDiscFon(1.0, 0.0, InvasionRallyRedR, InvasionRallyRedG, InvasionRallyRedB, RenderMaterialPlain)
 		for j = 0; j < 16; j++ {
 			var a f32 = i32.f32(j) * MathPi * 0.125
-			InvasionRallyEmblemBoxFon(f32.cos(a) * 1.9, f32.sin(a) * 1.9, 1.6, 0.12, a, 0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow)
+			RenderEmblemBoxFon(f32.cos(a) * 1.9, f32.sin(a) * 1.9, 1.6, 0.12, a, 0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow)
 		}
-		InvasionRallyEmblemPlaceFon(40.0, f + 19.0, 104.15, 0.0, 0.0, 2.4)
-		InvasionRallyHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
+		RenderEmblemPlaceFon(40.0, f + 19.0, 104.15, 0.0, 0.0, 2.4)
+		RenderHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
 		// the rostrum: its front clad in red, a gold band, the emblem
 		RenderObjectSetFon(40.0, f, 123.65, 0.0, 0.0, 0.0, false)
 		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 10.2, SiteCoastPodiumTop + 0.05, 0.1, 0.5, InvasionRallyRedR, InvasionRallyRedG, InvasionRallyRedB, RenderMaterialCanvas)
 		RenderPartDrawFon(0.0, SiteCoastPodiumTop - 0.3, 0.06, 0.0, 0.0, 0.0, 10.2, 0.2, 0.06, 0.5, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialMetal)
-		InvasionRallyEmblemPlaceFon(-3.0, 1.2, 0.08, 0.0, 0.0, 0.8)
+		RenderEmblemPlaceFon(-3.0, 1.2, 0.08, 0.0, 0.0, 0.8)
 		InvasionRallyWolfInsigniaDrawFon(0.0)
-		InvasionRallyEmblemPlaceFon(3.0, 1.2, 0.08, 0.0, 0.0, 0.8)
+		RenderEmblemPlaceFon(3.0, 1.2, 0.08, 0.0, 0.0, 0.8)
 		InvasionRallyWolfInsigniaDrawFon(0.0)
 		// two great braziers beside the rostrum and the torch lines
 		InvasionRallyBrazierPartsFon(32.0, 124.5, 2.6)

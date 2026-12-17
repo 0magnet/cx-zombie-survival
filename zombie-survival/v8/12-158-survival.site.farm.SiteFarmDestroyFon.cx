@@ -16,7 +16,7 @@ func SiteFarmDestroyFon() {
 	survivalState.area.lightPickWait = 0
 	// the zombies still in the vats' care fall where they stand
 	for k = 0; k < survivalState.area.zombieCount; k++ {
-		if NpcZombieHittableFof(k) && survivalState.area.zombies[k].fromBelow && SiteFarmInsideFof(survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) && survivalState.area.zombies[k].y < -1.0 {
+		if PlayerZombieHittableFof(k) && survivalState.area.zombies[k].fromBelow && SiteFarmInsideFof(survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) && survivalState.area.zombies[k].y < -1.0 {
 			NpcZombieKillFon(k, 0.0, 0.0)
 		}
 	}

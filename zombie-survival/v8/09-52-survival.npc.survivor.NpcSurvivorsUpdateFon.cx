@@ -143,7 +143,7 @@ func NpcSurvivorsUpdateFon(dt f32) {
 					bestDistance := 24.0
 					var k i32
 					for k = 0; k < survivalState.area.zombieCount; k++ {
-						if NpcZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 3.0 {
+						if PlayerZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 3.0 {
 							var dx f32 = survivalState.area.zombies[k].x - girlBossSpotSx
 							var dz f32 = survivalState.area.zombies[k].z - girlBossSpotSz
 							d := MathLengthXZFof(dx, dz)
@@ -312,7 +312,7 @@ func NpcSurvivorsUpdateFon(dt f32) {
 						var survivorNearestZombieSz f32 = survivalState.area.survivors[i].z
 						var k i32
 						for k = 0; k < survivalState.area.zombieCount; k++ {
-							if NpcZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 1.5 {
+							if PlayerZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 1.5 {
 								d := MathLengthXZFof(survivalState.area.zombies[k].x - survivorNearestZombieSx, survivalState.area.zombies[k].z - survivorNearestZombieSz)
 								if d < bestDistance {
 									best = k
@@ -373,7 +373,7 @@ func NpcSurvivorsUpdateFon(dt f32) {
 						var survivorNearestZombieSz f32 = survivalState.area.survivors[i].z
 						var k i32
 						for k = 0; k < survivalState.area.zombieCount; k++ {
-							if NpcZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 1.5 {
+							if PlayerZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 1.5 {
 								d := MathLengthXZFof(survivalState.area.zombies[k].x - survivorNearestZombieSx, survivalState.area.zombies[k].z - survivorNearestZombieSz)
 								if d < bestDistance {
 									best = k
@@ -494,7 +494,7 @@ func NpcSurvivorsUpdateFon(dt f32) {
 						var tier i32 = survivalState.area.survivors[i].panTier
 						if tier >= NpcSurvivorPanTierChainsaw {
 							printf("@sfx chainsaw\n")
-							CombatBloodBurstFon(zx, zy + 1.3, zz, 24, 3.2)
+							SurvivalStateRequestPushFon(SurvivalStateRequestKindBloodBurst, 0, false, zx, zy + 1.3, zz, 3.2, 0.0, 24)
 							if t < 100 && MathRandomUnitFon() < 0.5 {
 								survivalState.area.zombies[t].armLeft = false
 							} else if t < 100 {
@@ -502,7 +502,7 @@ func NpcSurvivorsUpdateFon(dt f32) {
 							}
 						} else if tier == NpcSurvivorPanTierBladed {
 							printf("@sfx pan2\n")
-							CombatBloodBurstFon(zx, zy + 1.3, zz, 12, 2.2)
+							SurvivalStateRequestPushFon(SurvivalStateRequestKindBloodBurst, 0, false, zx, zy + 1.3, zz, 2.2, 0.0, 12)
 						} else {
 							printf("@sfx pan\n")
 						}
@@ -517,7 +517,7 @@ func NpcSurvivorsUpdateFon(dt f32) {
 							panDamage = 22.0
 						}
 						if t >= 100 {
-							InvasionTrooperDamageFon(t - 100, panDamage, f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0)
+							SurvivalStateRequestPushFon(SurvivalStateRequestKindTrooperDamage, t - 100, false, panDamage, f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0, 0.0, 0.0, 0)
 						} else {
 							NpcZombieDamageFon(t, panDamage, f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0, false)
 						}

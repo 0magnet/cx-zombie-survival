@@ -1,6 +1,6 @@
 package main
 
-func SiteCoastBoatNearDockFof() i32 {
+func PlayerBoatNearDockFof() i32 {
 	global survivalState
 	if MathLengthXZFof(survivalState.area.boat.x - SiteCoastBoatPierX, survivalState.area.boat.z - SiteCoastBoatPierZ) < 5.0 {
 		return 1
