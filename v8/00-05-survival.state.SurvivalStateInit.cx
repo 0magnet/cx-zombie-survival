@@ -399,4 +399,36 @@ void main() {
 	"INVADER LINE 4",
 }
 	survivalState.area.bannerSides = 2
+	survivalState.shared.soldierLines = [4]str{
+	"damn communists",
+	"i know its the communists",
+	"zombies dont just attack by themselves",
+	"i know this is a trap",
+}
+	survivalState.shared.storyLines = [6]str{
+	"[PLACEHOLDER 0046] A radio call: head for the marina on the north shore.",
+	"[PLACEHOLDER 0053] A speed boat at the end of the pier, the key in it.",
+	"[PLACEHOLDER 0051] The rig is empty. Nobody guards it now.",
+	"[PLACEHOLDER 0016] The drill log: a hollow layer under the bay floor.",
+	"[PLACEHOLDER 0054] The drill shaft lift goes down a long way.",
+	"[PLACEHOLDER 0012] The command room. The Lenin figure stands on his podium.",
+}
+	survivalState.shared.goalLines = [5]str{
+	"Goal (placeholder 0046): reach the marina on the north shore",
+	"Goal (placeholder 0053): take the speed boat out to the oil rig",
+	"Goal (placeholder 0054): find the way down from the rig",
+	"Goal: find Lenin in the command room under the rig and defeat him",
+	"",
+}
+	survivalState.shared.leninLines = [3]str{
+	"[LENIN LINE 1, NEEDS SYNTH 00012]",
+	"[LENIN LINE 2, NEEDS SYNTH 00012]",
+	"[LENIN LINE 3, NEEDS SYNTH 00012]",
+}
+	survivalState.shared.foodNames = [4]str{
+	"MERRIWELL PORK AND BEANS",
+	"GLEE-KIST CLING PEACHES",
+	"ATOMIC ANDY'S LUNCHEON LOAF",
+	"CAPTAIN KETTLE TOMATO SOUP",
+}
 }

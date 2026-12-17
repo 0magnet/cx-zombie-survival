@@ -2,7 +2,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05, 00216 R16
 func soldiersUpdate(dt f32) {
-	global soldiers, soldierCount, soldierLineWait, soldierCandidateWait, soldierCandidates, soldierCandidateCount, soldierLines, soldierLineLast, soldierWarnings, soldierWarningNext, survivalState
+	global soldiers, soldierCount, soldierLineWait, soldierCandidateWait, soldierCandidates, soldierCandidateCount, soldierLineLast, soldierWarnings, soldierWarningNext, survivalState
 	soldierLineWait = soldierLineWait - dt
 	if survivalState.shared.player.under || lengthXZ(survivalState.shared.player.x - BaseCenterX, survivalState.shared.player.z - BaseCenterZ) > 90.0 {
 		return
@@ -139,7 +139,7 @@ func soldiersUpdate(dt f32) {
 						}
 						soldierLineLast = n
 						soldierLineWait = 6.5
-						var line str = soldierLines[n]
+						var line str = survivalState.shared.soldierLines[n]
 						printf("@say Soldier: \"%s\"\n", line)
 						printf("@sfx soldier\n")
 						printf("@ev soldier line %d\n", n)

@@ -461,7 +461,6 @@
 12-081-survival.site.base.SoldierCount.cx
 12-082-survival.site.base.SoldierLineWait.cx
 12-083-survival.site.base.SoldierLineLast.cx
-12-084-survival.site.base.SoldierLines.cx
 12-085-survival.site.base.SoldierWarnings.cx
 12-086-survival.site.base.SoldierWarningNext.cx
 12-087-survival.site.base.SoldierCandidates.cx
@@ -474,11 +473,7 @@
 12-094-survival.site.clues.CluesFound.cx
 12-095-survival.site.clues.TremorDone.cx
 12-096-survival.site.clues.ManholeWait.cx
-12-097-survival.site.clues.FoodNames.cx
 12-098-survival.site.clues.FoodNext.cx
-12-099-survival.site.coast.StoryLines.cx
-12-100-survival.site.coast.LeninLines.cx
-12-101-survival.site.coast.GoalLines.cx
 12-102-survival.site.coast.StoryInstance.cx
 12-103-survival.site.coast.BoatInstance.cx
 12-104-survival.site.farm.FarmInstance.cx

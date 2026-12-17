@@ -1,8 +1,0 @@
-package main
-
-// task 00137 R06, 00174 R11, 00187 R13
-var leninLines [3]str = [3]str{
-	"[LENIN LINE 1, NEEDS SYNTH 00012]",
-	"[LENIN LINE 2, NEEDS SYNTH 00012]",
-	"[LENIN LINE 3, NEEDS SYNTH 00012]",
-}
