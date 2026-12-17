@@ -16,9 +16,9 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 - `invasion.cx:1254` `trooperDraw`: local struct instance outside a pool
 - `invasion.cx:1284` `trooperFarDraw`: local struct instance outside a pool
-- `invasion.cx:1355` `moleDraw`: local struct instance outside a pool
-- `invasion.cx:1376` `moleFarDraw`: local struct instance outside a pool
-- `invasion.cx:1451` `zeppelinDraw`: local struct instance outside a pool
+- `invasion.cx:1369` `moleDraw`: local struct instance outside a pool
+- `invasion.cx:1390` `moleFarDraw`: local struct instance outside a pool
+- `invasion.cx:1465` `zeppelinDraw`: local struct instance outside a pool
 - `invasion.cx:14` `invaderLines`: global outside the state pools
 - `invasion.cx:159` `invasion`: global outside the state pools
 - `invasion.cx:160` `troopers`: global outside the state pools
@@ -47,5 +47,5 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `rally.cx:55` `emblemSp`: global outside the state pools
 - `rally.cx:56` `emblemCy`: global outside the state pools
 - `rally.cx:57` `emblemSy`: global outside the state pools
-- `rally.cx:964` `rallyTorchGone`: global outside the state pools
-- `rally.cx:965` `rallyRankGone`: global outside the state pools
+- `rally.cx:975` `rallyTorchGone`: global outside the state pools
+- `rally.cx:976` `rallyRankGone`: global outside the state pools

@@ -31,8 +31,8 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 - `clues.cx:260` `foodNames`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:267` `foodNext`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `clues.cx:28` `manholeWait`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `coast.cx:133` `story`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `coast.cx:149` `boat`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `coast.cx:131` `story`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `coast.cx:147` `boat`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `coast.cx:23` `storyLines`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `coast.cx:32` `leninLines`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `coast.cx:38` `goalLines`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

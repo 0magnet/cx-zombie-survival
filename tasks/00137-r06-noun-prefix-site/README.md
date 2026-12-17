@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R06`
-- Count: 179 (line numbers count without the `// task` comments)
+- Count: 177 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -83,14 +83,12 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 - `coast.cx:107` `ModelBoat`: const lacks system prefix Site
 - `coast.cx:108` `ModelLenin`: const lacks system prefix Site
 - `coast.cx:111` `SignMarina`: const lacks system prefix Site
-- `coast.cx:112` `SignLeninPlaceholder`: const lacks system prefix Site
-- `coast.cx:113` `SignLeninNeedsSynth`: const lacks system prefix Site
-- `coast.cx:114` `SignCove`: const lacks system prefix Site
-- `coast.cx:115` `SignRig`: const lacks system prefix Site
-- `coast.cx:117` `Story`: type lacks system prefix Site
-- `coast.cx:133` `story`: var lacks system prefix Site
-- `coast.cx:135` `Boat`: type lacks system prefix Site
-- `coast.cx:149` `boat`: var lacks system prefix Site
+- `coast.cx:112` `SignCove`: const lacks system prefix Site
+- `coast.cx:113` `SignRig`: const lacks system prefix Site
+- `coast.cx:115` `Story`: type lacks system prefix Site
+- `coast.cx:131` `story`: var lacks system prefix Site
+- `coast.cx:133` `Boat`: type lacks system prefix Site
+- `coast.cx:147` `boat`: var lacks system prefix Site
 - `coast.cx:23` `storyLines`: var lacks system prefix Site
 - `coast.cx:32` `leninLines`: var lacks system prefix Site
 - `coast.cx:38` `goalLines`: var lacks system prefix Site
@@ -125,20 +123,20 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 - `coast.cx:81` `RigLiftX`: const lacks system prefix Site
 - `coast.cx:82` `RigLiftZ`: const lacks system prefix Site
 - `coast.cx:83` `DrillLogX`: const lacks system prefix Site
+- `coast.cx:845` `SceneBlastNear`: const lacks system prefix Site
+- `coast.cx:846` `SceneZeppelinBelow`: const lacks system prefix Site
+- `coast.cx:847` `SceneProtestScatter`: const lacks system prefix Site
+- `coast.cx:848` `SceneCoastView`: const lacks system prefix Site
+- `coast.cx:849` `SceneMarina`: const lacks system prefix Site
 - `coast.cx:84` `DrillLogZ`: const lacks system prefix Site
-- `coast.cx:853` `SceneBlastNear`: const lacks system prefix Site
-- `coast.cx:854` `SceneZeppelinBelow`: const lacks system prefix Site
-- `coast.cx:855` `SceneProtestScatter`: const lacks system prefix Site
-- `coast.cx:856` `SceneCoastView`: const lacks system prefix Site
-- `coast.cx:857` `SceneMarina`: const lacks system prefix Site
-- `coast.cx:858` `SceneBoatRide`: const lacks system prefix Site
-- `coast.cx:859` `SceneRigView`: const lacks system prefix Site
+- `coast.cx:850` `SceneBoatRide`: const lacks system prefix Site
+- `coast.cx:851` `SceneRigView`: const lacks system prefix Site
+- `coast.cx:852` `SceneDrillLog`: const lacks system prefix Site
+- `coast.cx:853` `SceneSecretBaseView`: const lacks system prefix Site
+- `coast.cx:854` `SceneLeninView`: const lacks system prefix Site
+- `coast.cx:855` `SceneLeninFight`: const lacks system prefix Site
+- `coast.cx:856` `ScenePlayThrough`: const lacks system prefix Site
 - `coast.cx:85` `ShaftLiftX`: const lacks system prefix Site
-- `coast.cx:860` `SceneDrillLog`: const lacks system prefix Site
-- `coast.cx:861` `SceneSecretBaseView`: const lacks system prefix Site
-- `coast.cx:862` `SceneLeninView`: const lacks system prefix Site
-- `coast.cx:863` `SceneLeninFight`: const lacks system prefix Site
-- `coast.cx:864` `ScenePlayThrough`: const lacks system prefix Site
 - `coast.cx:86` `ShaftLiftZ`: const lacks system prefix Site
 - `coast.cx:87` `BaseLiftZ`: const lacks system prefix Site
 - `coast.cx:89` `StateBoat`: const lacks system prefix Site

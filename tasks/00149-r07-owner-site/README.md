@@ -16,7 +16,7 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 - `base.cx:51` `soldierCount`: written by systems site survival
 - `clues.cx:28` `manholeWait`: written by systems site survival
-- `coast.cx:149` `boat`: written by systems site invasion
+- `coast.cx:147` `boat`: written by systems site invasion
 - `farm.cx:35` `farm`: written by systems site survival invasion
 - `farm.cx:36` `farmTankHp`: written by systems site invasion
 - `under.cx:24` `generator`: written by systems survival invasion site

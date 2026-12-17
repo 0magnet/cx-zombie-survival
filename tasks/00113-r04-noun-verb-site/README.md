@@ -16,7 +16,7 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 
 - `base.cx:1` `base.cx`: 33 nouns and 23 verbs in one file
 - `clues.cx:1` `clues.cx`: 29 nouns and 13 verbs in one file
-- `coast.cx:1` `coast.cx`: 74 nouns and 32 verbs in one file
+- `coast.cx:1` `coast.cx`: 72 nouns and 32 verbs in one file
 - `farm.cx:1` `farm.cx`: 19 nouns and 13 verbs in one file
 - `hall.cx:1` `hall.cx`: 15 nouns and 8 verbs in one file
 - `under.cx:1` `under.cx`: 9 nouns and 8 verbs in one file

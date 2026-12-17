@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R06`
-- Count: 123 (line numbers count without the `// task` comments)
+- Count: 124 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -132,8 +132,9 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 - `rally.cx:863` `SceneRigLeave`: const lacks system prefix Invasion
 - `rally.cx:864` `SceneTrooperLoot`: const lacks system prefix Invasion
 - `rally.cx:866` `SceneRallyFight`: const lacks system prefix Invasion
+- `rally.cx:868` `SceneMoleView`: const lacks system prefix Invasion
 - `rally.cx:8` `ModelTrooperWolf`: const lacks system prefix Invasion
-- `rally.cx:963` `RallyMarcherFightRange`: const lacks system prefix Invasion
-- `rally.cx:964` `rallyTorchGone`: var lacks system prefix Invasion
-- `rally.cx:965` `rallyRankGone`: var lacks system prefix Invasion
+- `rally.cx:974` `RallyMarcherFightRange`: const lacks system prefix Invasion
+- `rally.cx:975` `rallyTorchGone`: var lacks system prefix Invasion
+- `rally.cx:976` `rallyRankGone`: var lacks system prefix Invasion
 - `rally.cx:9` `ModelTrooperWolfAim`: const lacks system prefix Invasion

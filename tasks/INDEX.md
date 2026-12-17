@@ -8,11 +8,11 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 | rule | folders | violations |
 |---|---|---|
 | R01 | 12 | 467 |
-| R02 | 12 | 847 |
+| R02 | 12 | 846 |
 | R03 | 12 | 26 |
 | R04 | 12 | 26 |
 | R05 | 12 | 467 |
-| R06 | 12 | 705 |
+| R06 | 12 | 704 |
 | R07 | 10 | 33 |
 | R08 | 6 | 37 |
 | R09 | 6 | 24 |
@@ -39,11 +39,11 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00086-r01-suffix-npc](00086-r01-suffix-npc/README.md): R01, 68
 - [00087-r01-suffix-radio](00087-r01-suffix-radio/README.md): R01, 3
 - [00088-r01-suffix-render](00088-r01-suffix-render/README.md): R01, 44
-- [00089-r02-one-per-file-site](00089-r02-one-per-file-site/README.md): R02, 200
+- [00089-r02-one-per-file-site](00089-r02-one-per-file-site/README.md): R02, 198
 - [00090-r02-one-per-file-vehicle](00090-r02-one-per-file-vehicle/README.md): R02, 27
 - [00091-r02-one-per-file-combat](00091-r02-one-per-file-combat/README.md): R02, 26
 - [00092-r02-one-per-file-item](00092-r02-one-per-file-item/README.md): R02, 29
-- [00093-r02-one-per-file-invasion](00093-r02-one-per-file-invasion/README.md): R02, 165
+- [00093-r02-one-per-file-invasion](00093-r02-one-per-file-invasion/README.md): R02, 166
 - [00094-r02-one-per-file-survival](00094-r02-one-per-file-survival/README.md): R02, 52
 - [00095-r02-one-per-file-math](00095-r02-one-per-file-math/README.md): R02, 15
 - [00096-r02-one-per-file-world](00096-r02-one-per-file-world/README.md): R02, 95
@@ -87,11 +87,11 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00134-r05-verb-prefix-npc](00134-r05-verb-prefix-npc/README.md): R05, 68
 - [00135-r05-verb-prefix-radio](00135-r05-verb-prefix-radio/README.md): R05, 3
 - [00136-r05-verb-prefix-render](00136-r05-verb-prefix-render/README.md): R05, 44
-- [00137-r06-noun-prefix-site](00137-r06-noun-prefix-site/README.md): R06, 179
+- [00137-r06-noun-prefix-site](00137-r06-noun-prefix-site/README.md): R06, 177
 - [00138-r06-noun-prefix-vehicle](00138-r06-noun-prefix-vehicle/README.md): R06, 12
 - [00139-r06-noun-prefix-combat](00139-r06-noun-prefix-combat/README.md): R06, 19
 - [00140-r06-noun-prefix-item](00140-r06-noun-prefix-item/README.md): R06, 15
-- [00141-r06-noun-prefix-invasion](00141-r06-noun-prefix-invasion/README.md): R06, 123
+- [00141-r06-noun-prefix-invasion](00141-r06-noun-prefix-invasion/README.md): R06, 124
 - [00142-r06-noun-prefix-survival](00142-r06-noun-prefix-survival/README.md): R06, 80
 - [00143-r06-noun-prefix-math](00143-r06-noun-prefix-math/README.md): R06, 3
 - [00144-r06-noun-prefix-world](00144-r06-noun-prefix-world/README.md): R06, 70

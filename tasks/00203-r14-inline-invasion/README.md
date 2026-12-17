@@ -17,10 +17,10 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `invasion.cx:1012` `invasionMelee`: 2 use(s), inline
 - `invasion.cx:1038` `invasionShot`: 1 use(s), inline
 - `invasion.cx:1304` `moleParts`: 2 use(s), inline
-- `invasion.cx:1389` `zeppelinParts`: 2 use(s), inline
-- `invasion.cx:1505` `molesActive`: 1 use(s), inline
-- `invasion.cx:1517` `zeppelinsActive`: 1 use(s), inline
-- `invasion.cx:1551` `invasionMusicNear`: 1 use(s), inline
+- `invasion.cx:1403` `zeppelinParts`: 2 use(s), inline
+- `invasion.cx:1519` `molesActive`: 1 use(s), inline
+- `invasion.cx:1531` `zeppelinsActive`: 1 use(s), inline
+- `invasion.cx:1565` `invasionMusicNear`: 1 use(s), inline
 - `invasion.cx:202` `invasionStart`: 2 use(s), inline
 - `invasion.cx:219` `invasionSpot`: 2 use(s), inline
 - `invasion.cx:338` `squadSpawn`: 1 use(s), inline
@@ -34,7 +34,7 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `invasion.cx:868` `zeppelinDamage`: 1 use(s), inline
 - `invasion.cx:889` `bombSlot`: 1 use(s), inline
 - `invasion.cx:900` `shellFire`: 1 use(s), inline
-- `rally.cx:1018` `rallyMarcherShot`: 1 use(s), inline
+- `rally.cx:1029` `rallyMarcherShot`: 1 use(s), inline
 - `rally.cx:486` `rallyBakeFinish`: 1 use(s), inline
 - `rally.cx:494` `rallyRankParts`: 1 use(s), inline
 - `rally.cx:507` `rallyUpload`: 1 use(s), inline
@@ -44,5 +44,5 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `rally.cx:617` `rallyInnerAngle`: 1 use(s), inline
 - `rally.cx:650` `rallyFlamesParts`: 1 use(s), inline
 - `rally.cx:724` `farmDressingParts`: 1 use(s), inline
-- `rally.cx:868` `sceneSetupV7`: 1 use(s), inline
+- `rally.cx:870` `sceneSetupV7`: 1 use(s), inline
 - `rally.cx:99` `emblemRing`: 2 use(s), inline

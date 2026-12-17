@@ -14,5 +14,5 @@ Main calls the update verb directly, or the per object update is inlined into it
 
 ## Violations
 
-- `coast.cx:447` `coastUpdate`: calls boatUpdate
-- `coast.cx:959` `sceneUpdateV6`: calls playThroughUpdate
+- `coast.cx:445` `coastUpdate`: calls boatUpdate
+- `coast.cx:951` `sceneUpdateV6`: calls playThroughUpdate

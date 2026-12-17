@@ -42,5 +42,5 @@ Classify the global as G or A (docs/rules/NAMING.md) and move it into SurvivalSt
 - `rally.cx:55` `emblemSp`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `rally.cx:56` `emblemCy`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - `rally.cx:57` `emblemSy`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `rally.cx:964` `rallyTorchGone`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- `rally.cx:965` `rallyRankGone`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `rally.cx:975` `rallyTorchGone`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- `rally.cx:976` `rallyRankGone`: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
