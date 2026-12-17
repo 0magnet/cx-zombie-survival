@@ -1088,7 +1088,7 @@ func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
 }
 
 // ---------------------------------------------------------------- the
-// player's hits. meleeHit and pistolFire call these.
+// player's hits. meleeHit and the shot in attackStart call these.
 
 // invasionMelee hits the nearest invader or feed tank in reach that is
 // nearer than limit, and reports whether it hit one.

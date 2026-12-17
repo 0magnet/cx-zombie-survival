@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 68 (line numbers count without the `// task` comments)
+- Count: 64 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,15 +14,11 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 ## Violations
 
-- `protest.cx:147` `marcherClothes`: no suffix, wants Fof
-- `protest.cx:163` `marcherSkin`: no suffix, wants Fof
 - `protest.cx:176` `marchersDraw`: no suffix, wants Fon
 - `protest.cx:195` `marcherFarDraw`: no suffix, wants Fon
-- `protest.cx:212` `marcherDraw`: no suffix, wants Fon
-- `protest.cx:282` `marchersFlee`: no suffix, wants Fon
+- `protest.cx:266` `marcherDraw`: no suffix, wants Fon
 - `protest.cx:42` `protestReset`: no suffix, wants Fon
-- `protest.cx:66` `loopPoint`: no suffix, wants Fof
-- `protest.cx:96` `protestUpdate`: no suffix, wants Fon
+- `protest.cx:64` `protestUpdate`: no suffix, wants Fon
 - `survivor.cx:100` `survivorTargetable`: no suffix, wants Fof
 - `survivor.cx:111` `survivorScream`: no suffix, wants Fon
 - `survivor.cx:132` `survivorHurt`: no suffix, wants Fon
@@ -53,32 +49,32 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `survivor.cx:921` `companionsUnseat`: no suffix, wants Fon
 - `survivor.cx:92` `survivorSay`: no suffix, wants Fon
 - `survivor.cx:939` `playerSees`: no suffix, wants Fof
-- `zombie.cx:127` `zombieAddAt`: no suffix, wants Fon
-- `zombie.cx:135` `zombieSlot`: no suffix, wants Fon
-- `zombie.cx:152` `zombieRevive`: no suffix, wants Fon
-- `zombie.cx:162` `zombiesCalm`: no suffix, wants Fon
-- `zombie.cx:173` `zombiesAlert`: no suffix, wants Fon
-- `zombie.cx:183` `zombieHittable`: no suffix, wants Fof
-- `zombie.cx:189` `zombieDamage`: no suffix, wants Fon
-- `zombie.cx:211` `zombieKill`: no suffix, wants Fon
-- `zombie.cx:224` `zombieWeakInReach`: no suffix, wants Fof
-- `zombie.cx:242` `zombiesUpdate`: no suffix, wants Fon
-- `zombie.cx:320` `zombieUpdate`: no suffix, wants Fon
-- `zombie.cx:496` `zombieWalk`: no suffix, wants Fon
-- `zombie.cx:514` `zombieSlide`: no suffix, wants Fon
-- `zombie.cx:529` `zombieFall`: no suffix, wants Fon
-- `zombie.cx:542` `zombieClothes`: no suffix, wants Fof
-- `zombie.cx:567` `zombieSkinR`: no suffix, wants Fof
-- `zombie.cx:572` `zombieSkinG`: no suffix, wants Fof
-- `zombie.cx:576` `zombieSkinB`: no suffix, wants Fof
-- `zombie.cx:583` `headDraw`: no suffix, wants Fon
-- `zombie.cx:600` `zombiesDraw`: no suffix, wants Fon
+- `zombie.cx:132` `zombieAddAt`: no suffix, wants Fon
+- `zombie.cx:140` `zombieSlot`: no suffix, wants Fon
+- `zombie.cx:157` `zombieRevive`: no suffix, wants Fon
+- `zombie.cx:167` `zombiesCalm`: no suffix, wants Fon
+- `zombie.cx:178` `zombiesAlert`: no suffix, wants Fon
+- `zombie.cx:188` `zombieHittable`: no suffix, wants Fof
+- `zombie.cx:194` `zombieDamage`: no suffix, wants Fon
+- `zombie.cx:216` `zombieKill`: no suffix, wants Fon
+- `zombie.cx:229` `zombieWeakInReach`: no suffix, wants Fof
+- `zombie.cx:247` `zombiesUpdate`: no suffix, wants Fon
+- `zombie.cx:325` `zombieUpdate`: no suffix, wants Fon
+- `zombie.cx:501` `zombieWalk`: no suffix, wants Fon
+- `zombie.cx:519` `zombieSlide`: no suffix, wants Fon
+- `zombie.cx:534` `zombieFall`: no suffix, wants Fon
+- `zombie.cx:547` `zombieClothes`: no suffix, wants Fof
+- `zombie.cx:572` `zombieSkinR`: no suffix, wants Fof
+- `zombie.cx:577` `zombieSkinG`: no suffix, wants Fof
+- `zombie.cx:581` `zombieSkinB`: no suffix, wants Fof
+- `zombie.cx:588` `headDraw`: no suffix, wants Fon
+- `zombie.cx:605` `zombiesDraw`: no suffix, wants Fon
 - `zombie.cx:60` `zombieAdd`: no suffix, wants Fon
-- `zombie.cx:623` `zombieFarDraw`: no suffix, wants Fon
-- `zombie.cx:647` `zombiesBake`: no suffix, wants Fon
-- `zombie.cx:672` `zombieBodyParts`: no suffix, wants Fon
-- `zombie.cx:684` `zombieHeadParts`: no suffix, wants Fon
-- `zombie.cx:699` `zombieDraw`: no suffix, wants Fon
+- `zombie.cx:628` `zombieFarDraw`: no suffix, wants Fon
+- `zombie.cx:652` `zombiesBake`: no suffix, wants Fon
+- `zombie.cx:677` `zombieBodyParts`: no suffix, wants Fon
+- `zombie.cx:689` `zombieHeadParts`: no suffix, wants Fon
+- `zombie.cx:704` `zombieDraw`: no suffix, wants Fon
 - `zombie.cx:70` `zombiesSpawn`: no suffix, wants Fon
-- `zombie.cx:779` `zombiesStuckCheck`: no suffix, wants Fon
-- `zombie.cx:793` `zombieWakeNear`: no suffix, wants Fof
+- `zombie.cx:784` `zombiesStuckCheck`: no suffix, wants Fon
+- `zombie.cx:798` `zombieWakeNear`: no suffix, wants Fof

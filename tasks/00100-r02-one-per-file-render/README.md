@@ -85,9 +85,9 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `signs.cx:59` `func signPack`: declaration 8 of 10 in the file
 - `view.cx:15` `func viewObject`: declaration 3 of 13 in the file
 - `view.cx:20` `func handDraw`: declaration 4 of 13 in the file
-- `view.cx:213` `func radioDraw`: declaration 11 of 13 in the file
-- `view.cx:228` `func gliderBarDraw`: declaration 12 of 13 in the file
-- `view.cx:246` `func finisherDraw`: declaration 13 of 13 in the file
+- `view.cx:224` `func radioDraw`: declaration 11 of 13 in the file
+- `view.cx:239` `func gliderBarDraw`: declaration 12 of 13 in the file
+- `view.cx:257` `func finisherDraw`: declaration 13 of 13 in the file
 - `view.cx:28` `func handPunchDraw`: declaration 5 of 13 in the file
 - `view.cx:37` `func swingPose`: declaration 6 of 13 in the file
 - `view.cx:47` `enum StompHip`: declaration 7 of 13 in the file

@@ -16,4 +16,4 @@ Main calls the teardown or unload verb directly; split a Reset into an unload an
 
 - `main.cx:184` `sceneSetup`: calls zombiesClear
 - `main.cx:452` `sceneSetupV4`: calls zombiesClear
-- `main.cx:939` `sceneSetupV5`: calls zombiesClear
+- `main.cx:924` `sceneSetupV5`: calls zombiesClear

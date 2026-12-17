@@ -634,11 +634,32 @@ func bodyStep(dt f32, gravity f32) {
 
 // task 00085 R01 Fon, 00097 R02, 00133 R05, 00169 R09, 00207 R14
 func slideMove(dt f32) {
-	global player
+	global player, zombies, zombieCount
 	decay := clampF(1.0 - dt * 1.6, 0.0, 1.0)
 	player.vx = player.vx * decay
 	player.vz = player.vz * decay
-	slideKicks()
+	// the slide kicks every zombie it runs into; v4: a wall between them
+	// stops the kick, as it stops a swing
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		if zombieHittable(i) && zombies[i].state != ZombieDown {
+			var dx f32 = zombies[i].x - player.x
+			var dz f32 = zombies[i].z - player.z
+			var d f32 = lengthXZ(dx, dz)
+			if d < 1.1 && f32.abs(zombies[i].y - player.y) < 1.2 {
+				var reachClear bool = d < 0.05
+				if !reachClear {
+					var wallY f32 = f32.max(player.y, zombies[i].y) + 1.2
+					reachClear = rayHitDistance(player.x, wallY, player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
+				}
+				if reachClear {
+					zombieDamage(i, 25.0, player.vx * 0.6, player.vz * 0.6, true)
+					printf("@ev slidekick %d\n", i)
+					player.slideHits++
+				}
+			}
+		}
+	}
 	bodyStep(dt, Gravity)
 	if player.stateTime > 0.85 || !player.grounded {
 		player.state = StateWalk

@@ -48,9 +48,9 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `signs.cx:59` `signPack`: no suffix, wants Fon
 - `view.cx:15` `viewObject`: no suffix, wants Fon
 - `view.cx:20` `handDraw`: no suffix, wants Fon
-- `view.cx:213` `radioDraw`: no suffix, wants Fon
-- `view.cx:228` `gliderBarDraw`: no suffix, wants Fon
-- `view.cx:246` `finisherDraw`: no suffix, wants Fon
+- `view.cx:224` `radioDraw`: no suffix, wants Fon
+- `view.cx:239` `gliderBarDraw`: no suffix, wants Fon
+- `view.cx:257` `finisherDraw`: no suffix, wants Fon
 - `view.cx:28` `handPunchDraw`: no suffix, wants Fon
 - `view.cx:37` `swingPose`: no suffix, wants Fof
 - `view.cx:52` `legDraw`: no suffix, wants Fon

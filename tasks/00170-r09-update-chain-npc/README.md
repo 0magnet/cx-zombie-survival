@@ -21,4 +21,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 - `survivor.cx:278` `panickyUpdate`: calls survivorStep
 - `survivor.cx:356` `survivorCharge`: calls survivorStep
 - `survivor.cx:462` `girlBossUpdate`: calls survivorStep
-- `zombie.cx:242` `zombiesUpdate`: calls zombieUpdate
+- `zombie.cx:247` `zombiesUpdate`: calls zombieUpdate

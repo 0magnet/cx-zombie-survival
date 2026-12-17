@@ -153,7 +153,7 @@ func particlesDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
 // attackStart starts the attack of the weapon in hand.
 // task 00079 R01 Fon, 00091 R02, 00127 R05
 func attackStart() {
-	global player, input
+	global player, input, zombies, zombieCount, generator, lightPower
 	var pressed bool = input.attackPressed || keyPressed(KeyAttack)
 	input.attackPressed = false
 	if !pressed || player.swing >= 0.0 {
@@ -182,51 +182,132 @@ func attackStart() {
 		player.swingKind = SwingKnife
 	} else if player.weapon == WeaponAxe {
 		player.swingKind = SwingAxe
-	} else if player.weapon == WeaponRifle {
-		player.swingKind = SwingShot
-		if player.rifleAmmo <= 0 {
-			printf("@sfx empty\n")
-			player.swing = 0.15
-			return
-		}
-		player.rifleAmmo = player.rifleAmmo - 1
-		player.muzzle = 0.08
-		printf("@sfx rifle\n")
-		pistolFire(RifleDamageScale)
-		zombiesAlert(player.x, player.z, 60.0)
-		return
 	} else {
+		// the rifle or the pistol: a round, the flash, then the shot from
+		// the eye along the view
 		player.swingKind = SwingShot
-		if player.ammo <= 0 {
-			printf("@sfx empty\n")
-			player.swing = 0.15
-			return
+		var power f32 = 1.0
+		var alertRange f32 = 45.0
+		if player.weapon == WeaponRifle {
+			if player.rifleAmmo <= 0 {
+				printf("@sfx empty\n")
+				player.swing = 0.15
+				return
+			}
+			player.rifleAmmo = player.rifleAmmo - 1
+			player.muzzle = 0.08
+			printf("@sfx rifle\n")
+			power = RifleDamageScale
+			alertRange = 60.0
+		} else {
+			if player.ammo <= 0 {
+				printf("@sfx empty\n")
+				player.swing = 0.15
+				return
+			}
+			player.ammo = player.ammo - 1
+			player.muzzle = 0.06
+			printf("@sfx shot\n")
 		}
-		player.ammo = player.ammo - 1
-		player.muzzle = 0.06
-		printf("@sfx shot\n")
-		pistolFire(1.0)
-		zombiesAlert(player.x, player.z, 45.0)
+		var ox f32 = player.x
+		var oy f32 = player.y + player.eye
+		var oz f32 = player.z
+		cp := f32.cos(player.pitch)
+		dx := f32.sin(player.yaw) * cp
+		dy := f32.sin(player.pitch)
+		dz := f32.cos(player.yaw) * cp
+		wall := rayHitDistance(ox, oy, oz, dx, dy, dz, 120.0)
+		best := -1
+		bestT := wall
+		headshot := false
+		var i i32
+		for i = 0; i < zombieCount; i++ {
+			if zombieHittable(i) {
+				th := raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 1.68, zombies[i].z, 0.2)
+				tb := raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 1.1, zombies[i].z, 0.38)
+				if zombies[i].state == ZombieDown {
+					th = -1.0
+					tb = raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 0.3, zombies[i].z, 0.6)
+				}
+				if !zombies[i].head {
+					th = -1.0
+				}
+				if th > 0.0 && th < bestT {
+					best = i
+					bestT = th
+					headshot = true
+				}
+				if tb > 0.0 && tb < bestT {
+					best = i
+					bestT = tb
+					headshot = false
+				}
+			}
+		}
+		// v5: the shot hits an invader, a mole tank, a zeppelin or a feed tank first
+		shotDone := invasionShot(ox, oy, oz, dx, dy, dz, bestT, power)
+		// the generator is in reach when it still runs, the player is below the
+		// street and it is ahead
+		var generatorNear bool = false
+		if !generator.broken && player.under {
+			var generatorDX f32 = GeneratorX - player.x
+			var generatorDZ f32 = GeneratorZ - player.z
+			var generatorDistance f32 = lengthXZ(generatorDX, generatorDZ)
+			generatorNear = generatorDistance < bestT + 1.5 && generatorDX * forwardX() + generatorDZ * forwardZ() > generatorDistance * 0.5
+		}
+		if !shotDone && generatorNear {
+			var tg f32 = raySphere(ox, oy, oz, dx, dy, dz, GeneratorX, UnderFloor + 1.8, GeneratorZ, 1.5)
+			if tg > 0.0 && tg < bestT {
+				printf("@ev shot generator\n")
+				// the generator takes the hit, sparks, and breaks at 0: its light dies
+				generator.hp = generator.hp - 30.0
+				generator.hitFlash = 0.15
+				printf("@sfx clang\n")
+				printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, generator.hp)))
+				var spark i32
+				for spark = 0; spark < 6; spark++ {
+					particleAdd(GeneratorX + randomBetween(-0.8, 0.8), UnderFloor + 2.0, GeneratorZ - 1.4, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(-2.5, 0.0), 0.5, 0.05, 1.0, 0.9, 0.5, MaterialGlow)
+				}
+				if generator.hp <= 0.0 {
+					generator.broken = true
+					lightPower[generator.light] = 0.0
+					printf("@sfx tear\n")
+					printf("@ev generator broken\n")
+					printf("@say The vat cracks and the pumps die. No more of them from this one.\n")
+					for spark = 0; spark < 30; spark++ {
+						particleAdd(GeneratorX + randomBetween(-1.0, 1.0), UnderFloor + 2.5, GeneratorZ + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.2, 0.08, 0.35, 1.0, 0.3, MaterialGlow)
+					}
+				}
+				shotDone = true
+			}
+		}
+		if !shotDone && best >= 0 {
+			damage := 45.0 * power
+			if headshot {
+				damage = 120.0 * power
+			}
+			if headshot {
+				printf("@ev shot head %d\n", best)
+			} else {
+				printf("@ev shot body %d\n", best)
+			}
+			zombieDamage(best, damage, dx * 2.0, dz * 2.0, false)
+			shotDone = true
+		}
+		if !shotDone {
+			printf("@ev shot miss\n")
+			hx := ox + dx * wall
+			hy := oy + dy * wall
+			hz := oz + dz * wall
+			var k i32
+			for k = 0; k < 5; k++ {
+				particleAdd(hx, hy, hz, randomBetween(-2.0, 2.0), randomBetween(0.0, 3.0), randomBetween(-2.0, 2.0), 0.4, 0.05, 1.0, 0.85, 0.5, MaterialGlow)
+			}
+		}
+		zombiesAlert(player.x, player.z, alertRange)
 		return
 	}
 	printf("@sfx swing\n")
-}
-
-// task 00079 R01 Fof, 00091 R02, 00127 R05, 00201 R14
-func swingDuration(kind i32) f32 {
-	if kind == SwingPunch {
-		return 0.32
-	}
-	if kind == SwingKick || kind == SwingSlideKick {
-		return 0.5
-	}
-	if kind == SwingKnife {
-		return 0.34
-	}
-	if kind == SwingAxe {
-		return 0.62
-	}
-	return 0.3
 }
 
 // task 00079 R01 Fon, 00091 R02, 00127 R05
@@ -260,7 +341,18 @@ func attackUpdate(dt f32) {
 			meleeHit(2.4, 62.0, 4.0, 2, false)
 		}
 	}
-	if player.swing > swingDuration(kind) {
+	// how long a swing of this kind takes
+	var swingTime f32 = 0.3
+	if kind == SwingPunch {
+		swingTime = 0.32
+	} else if kind == SwingKick || kind == SwingSlideKick {
+		swingTime = 0.5
+	} else if kind == SwingKnife {
+		swingTime = 0.34
+	} else if kind == SwingAxe {
+		swingTime = 0.62
+	}
+	if player.swing > swingTime {
 		player.swing = -1.0
 	}
 }
@@ -268,7 +360,7 @@ func attackUpdate(dt f32) {
 // meleeHit hits up to count zombies in front of the player within reach.
 // task 00079 R01 Fon, 00091 R02, 00127 R05
 func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
-	global player, zombies, zombieCount
+	global player, zombies, zombieCount, generator, lightPower
 	fx := forwardX()
 	fz := forwardZ()
 	hits := 0
@@ -282,17 +374,50 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 				var dz f32 = zombies[i].z - player.z
 				d := lengthXZ(dx, dz)
 				if d < bestDistance && f32.abs(zombies[i].y - player.y) < 1.6 && (dx * fx + dz * fz) > d * 0.5 {
-					if meleeReachClear(i, d) {
+					// v4: no wall between them, or the swing stops at it
+					var reachClear bool = d < 0.05
+					if !reachClear {
+						var wallY f32 = f32.max(player.y, zombies[i].y) + 1.2
+						reachClear = rayHitDistance(player.x, wallY, player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
+					}
+					if reachClear {
 						best = i
 						bestDistance = d
 					}
 				}
 			}
 		}
+		// the generator is in reach when it still runs, the player is below the
+		// street and it is ahead
+		var generatorNear bool = false
+		if !generator.broken && player.under {
+			var generatorDX f32 = GeneratorX - player.x
+			var generatorDZ f32 = GeneratorZ - player.z
+			var generatorDistance f32 = lengthXZ(generatorDX, generatorDZ)
+			generatorNear = generatorDistance < reach + 1.5 && generatorDX * forwardX() + generatorDZ * forwardZ() > generatorDistance * 0.5
+		}
 		if best < 0 {
-			if hits == 0 && generatorInReach(reach) {
+			if hits == 0 && generatorNear {
 				printf("@ev melee hit generator %d\n", player.swingKind)
-				generatorDamage(damage)
+				// the generator takes the hit, sparks, and breaks at 0: its light dies
+				generator.hp = generator.hp - damage
+				generator.hitFlash = 0.15
+				printf("@sfx clang\n")
+				printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, generator.hp)))
+				var spark i32
+				for spark = 0; spark < 6; spark++ {
+					particleAdd(GeneratorX + randomBetween(-0.8, 0.8), UnderFloor + 2.0, GeneratorZ - 1.4, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(-2.5, 0.0), 0.5, 0.05, 1.0, 0.9, 0.5, MaterialGlow)
+				}
+				if generator.hp <= 0.0 {
+					generator.broken = true
+					lightPower[generator.light] = 0.0
+					printf("@sfx tear\n")
+					printf("@ev generator broken\n")
+					printf("@say The vat cracks and the pumps die. No more of them from this one.\n")
+					for spark = 0; spark < 30; spark++ {
+						particleAdd(GeneratorX + randomBetween(-1.0, 1.0), UnderFloor + 2.5, GeneratorZ + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.2, 0.08, 0.35, 1.0, 0.3, MaterialGlow)
+					}
+				}
 			} else if hits == 0 {
 				// v5: an invader, a mole tank or a feed tank of the farm
 				if !invasionMelee(reach, damage, reach) {
@@ -313,112 +438,6 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 	var j i32
 	for j = 0; j < zombieCount; j++ {
 		zombies[j].hitThisSwing = false
-	}
-}
-
-// meleeReachClear is true when no wall stands between the player and
-// zombie i, d away, at chest height of the higher of the two.
-// task 00079 R01 Fof, 00091 R02, 00127 R05, 00201 R14
-func meleeReachClear(i i32, d f32) bool {
-	global player, zombies
-	if d < 0.05 {
-		return true
-	}
-	var dx f32 = (zombies[i].x - player.x) / d
-	var dz f32 = (zombies[i].z - player.z) / d
-	var y f32 = f32.max(player.y, zombies[i].y) + 1.2
-	return rayHitDistance(player.x, y, player.z, dx, 0.0, dz, d) >= d - 0.25
-}
-
-// task 00079 R01 Fon, 00091 R02, 00127 R05, 00201 R14
-func slideKicks() {
-	global player, zombies, zombieCount
-	var i i32
-	for i = 0; i < zombieCount; i++ {
-		if zombieHittable(i) && zombies[i].state != ZombieDown {
-			d := lengthXZ(zombies[i].x - player.x, zombies[i].z - player.z)
-			// v4: a wall between them stops the kick, as it stops a swing
-			if d < 1.1 && f32.abs(zombies[i].y - player.y) < 1.2 && meleeReachClear(i, d) {
-				zombieDamage(i, 25.0, player.vx * 0.6, player.vz * 0.6, true)
-				printf("@ev slidekick %d\n", i)
-				player.slideHits++
-			}
-		}
-	}
-}
-
-// pistolFire traces the shot from the eye: the head takes a killing hit,
-// the body less. A wall stops the round.
-// task 00079 R01 Fon, 00091 R02, 00127 R05, 00201 R14
-func pistolFire(power f32) {
-	global player, zombies, zombieCount
-	var ox f32 = player.x
-	var oy f32 = player.y + player.eye
-	var oz f32 = player.z
-	cp := f32.cos(player.pitch)
-	dx := f32.sin(player.yaw) * cp
-	dy := f32.sin(player.pitch)
-	dz := f32.cos(player.yaw) * cp
-	wall := rayHitDistance(ox, oy, oz, dx, dy, dz, 120.0)
-	best := -1
-	bestT := wall
-	headshot := false
-	var i i32
-	for i = 0; i < zombieCount; i++ {
-		if zombieHittable(i) {
-			th := raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 1.68, zombies[i].z, 0.2)
-			tb := raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 1.1, zombies[i].z, 0.38)
-			if zombies[i].state == ZombieDown {
-				th = -1.0
-				tb = raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 0.3, zombies[i].z, 0.6)
-			}
-			if !zombies[i].head {
-				th = -1.0
-			}
-			if th > 0.0 && th < bestT {
-				best = i
-				bestT = th
-				headshot = true
-			}
-			if tb > 0.0 && tb < bestT {
-				best = i
-				bestT = tb
-				headshot = false
-			}
-		}
-	}
-	// v5: invaders, mole tanks, zeppelins and the farm's feed tanks
-	if invasionShot(ox, oy, oz, dx, dy, dz, bestT, power) {
-		return
-	}
-	if generatorInReach(bestT) {
-		var tg f32 = raySphere(ox, oy, oz, dx, dy, dz, GeneratorX, UnderFloor + 1.8, GeneratorZ, 1.5)
-		if tg > 0.0 && tg < bestT {
-			printf("@ev shot generator\n")
-			generatorDamage(30.0)
-			return
-		}
-	}
-	if best >= 0 {
-		damage := 45.0 * power
-		if headshot {
-			damage = 120.0 * power
-		}
-		if headshot {
-			printf("@ev shot head %d\n", best)
-		} else {
-			printf("@ev shot body %d\n", best)
-		}
-		zombieDamage(best, damage, dx * 2.0, dz * 2.0, false)
-		return
-	}
-	printf("@ev shot miss\n")
-	hx := ox + dx * wall
-	hy := oy + dy * wall
-	hz := oz + dz * wall
-	var k i32
-	for k = 0; k < 5; k++ {
-		particleAdd(hx, hy, hz, randomBetween(-2.0, 2.0), randomBetween(0.0, 3.0), randomBetween(-2.0, 2.0), 0.4, 0.05, 1.0, 0.85, 0.5, MaterialGlow)
 	}
 }
 
@@ -469,23 +488,6 @@ func finisherStart(i i32) {
 	player.fromX = player.x
 	player.fromZ = player.z
 	printf("@sfx groan\n")
-}
-
-// task 00079 R01 Fof, 00091 R02, 00127 R05, 00201 R14
-func finisherDuration(kind i32) f32 {
-	if kind == FinisherStomp {
-		return 2.0
-	}
-	if kind == FinisherJaw {
-		return 1.8
-	}
-	if kind == FinisherHead {
-		return 1.7
-	}
-	if kind == FinisherHeart {
-		return 1.6
-	}
-	return 2.0
 }
 
 // finisherUpdate runs the timeline of a finisher. The hands are drawn in
@@ -575,7 +577,16 @@ func finisherUpdate(dt f32) {
 			particles[particleLast].shape = 2
 		}
 	}
-	if t >= finisherDuration(kind) {
+	// how long the finisher of this kind lasts
+	var finisherTime f32 = 2.0
+	if kind == FinisherJaw {
+		finisherTime = 1.8
+	} else if kind == FinisherHead {
+		finisherTime = 1.7
+	} else if kind == FinisherHeart {
+		finisherTime = 1.6
+	}
+	if t >= finisherTime {
 		player.state = StateWalk
 		player.stateTime = 0.0
 		playerHeal(35.0)

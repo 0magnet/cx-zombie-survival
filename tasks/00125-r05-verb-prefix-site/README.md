@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 97 (line numbers count without the `// task` comments)
+- Count: 90 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -95,19 +95,12 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `farm.cx:399` `farmTankDraw`: verb lacks system prefix Site
 - `farm.cx:42` `farmReset`: verb lacks system prefix Site
 - `farm.cx:70` `farmBuild`: verb lacks system prefix Site
-- `hall.cx:101` `hallParts`: verb lacks system prefix Site
-- `hall.cx:209` `hallFlamesParts`: verb lacks system prefix Site
-- `hall.cx:222` `hallRankParts`: verb lacks system prefix Site
-- `hall.cx:232` `hallDraw`: verb lacks system prefix Site
-- `hall.cx:254` `hallSceneSetup`: verb lacks system prefix Site
-- `hall.cx:27` `hallColumnParts`: verb lacks system prefix Site
-- `hall.cx:41` `hallGalleryParts`: verb lacks system prefix Site
-- `hall.cx:65` `hallStatueParts`: verb lacks system prefix Site
-- `under.cx:147` `zombiesUnderSpawn`: verb lacks system prefix Site
-- `under.cx:157` `generatorUpdate`: verb lacks system prefix Site
-- `under.cx:198` `generatorInReach`: verb lacks system prefix Site
-- `under.cx:209` `generatorDamage`: verb lacks system prefix Site
-- `under.cx:237` `underDraw`: verb lacks system prefix Site
-- `under.cx:261` `generatorDraw`: verb lacks system prefix Site
+- `hall.cx:197` `hallDraw`: verb lacks system prefix Site
+- `hall.cx:219` `hallSceneSetup`: verb lacks system prefix Site
+- `hall.cx:27` `hallGalleryParts`: verb lacks system prefix Site
+- `hall.cx:48` `hallParts`: verb lacks system prefix Site
+- `under.cx:148` `generatorUpdate`: verb lacks system prefix Site
+- `under.cx:189` `underDraw`: verb lacks system prefix Site
+- `under.cx:213` `generatorDraw`: verb lacks system prefix Site
 - `under.cx:31` `generatorReset`: verb lacks system prefix Site
 - `under.cx:42` `underBuild`: verb lacks system prefix Site

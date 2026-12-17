@@ -6,7 +6,7 @@
 - Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R02`
-- Count: 198 (line numbers count without the `// task` comments)
+- Count: 191 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -185,30 +185,23 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `farm.cx:42` `func farmReset`: declaration 15 of 27 in the file
 - `farm.cx:70` `func farmBuild`: declaration 16 of 27 in the file
 - `farm.cx:9` `enum FarmMax`: declaration 2 of 27 in the file
-- `hall.cx:101` `func hallParts`: declaration 11 of 16 in the file
-- `hall.cx:11` `enum Model`: declaration 2 of 16 in the file
-- `hall.cx:12` `enum ModelHall`: declaration 3 of 16 in the file
-- `hall.cx:13` `enum ModelWolf`: declaration 4 of 16 in the file
-- `hall.cx:15` `enum Marble`: declaration 5 of 16 in the file
-- `hall.cx:18` `enum Granite`: declaration 6 of 16 in the file
-- `hall.cx:209` `func hallFlamesParts`: declaration 12 of 16 in the file
-- `hall.cx:21` `enum Bronze`: declaration 7 of 16 in the file
-- `hall.cx:222` `func hallRankParts`: declaration 13 of 16 in the file
-- `hall.cx:232` `func hallDraw`: declaration 14 of 16 in the file
-- `hall.cx:251` `enum SceneHall`: declaration 15 of 16 in the file
-- `hall.cx:254` `func hallSceneSetup`: declaration 16 of 16 in the file
-- `hall.cx:27` `func hallColumnParts`: declaration 8 of 16 in the file
-- `hall.cx:41` `func hallGalleryParts`: declaration 9 of 16 in the file
-- `hall.cx:65` `func hallStatueParts`: declaration 10 of 16 in the file
-- `under.cx:13` `enum GeneratorSpawn`: declaration 2 of 13 in the file
-- `under.cx:147` `func zombiesUnderSpawn`: declaration 8 of 13 in the file
-- `under.cx:157` `func generatorUpdate`: declaration 9 of 13 in the file
-- `under.cx:15` `type Generator`: declaration 3 of 13 in the file
-- `under.cx:198` `func generatorInReach`: declaration 10 of 13 in the file
-- `under.cx:209` `func generatorDamage`: declaration 11 of 13 in the file
-- `under.cx:237` `func underDraw`: declaration 12 of 13 in the file
-- `under.cx:24` `var generator`: declaration 4 of 13 in the file
-- `under.cx:261` `func generatorDraw`: declaration 13 of 13 in the file
-- `under.cx:27` `enum StationBand`: declaration 5 of 13 in the file
-- `under.cx:31` `func generatorReset`: declaration 6 of 13 in the file
-- `under.cx:42` `func underBuild`: declaration 7 of 13 in the file
+- `hall.cx:11` `enum Model`: declaration 2 of 12 in the file
+- `hall.cx:12` `enum ModelHall`: declaration 3 of 12 in the file
+- `hall.cx:13` `enum ModelWolf`: declaration 4 of 12 in the file
+- `hall.cx:15` `enum Marble`: declaration 5 of 12 in the file
+- `hall.cx:18` `enum Granite`: declaration 6 of 12 in the file
+- `hall.cx:197` `func hallDraw`: declaration 10 of 12 in the file
+- `hall.cx:216` `enum SceneHall`: declaration 11 of 12 in the file
+- `hall.cx:219` `func hallSceneSetup`: declaration 12 of 12 in the file
+- `hall.cx:21` `enum Bronze`: declaration 7 of 12 in the file
+- `hall.cx:27` `func hallGalleryParts`: declaration 8 of 12 in the file
+- `hall.cx:48` `func hallParts`: declaration 9 of 12 in the file
+- `under.cx:13` `enum GeneratorSpawn`: declaration 2 of 10 in the file
+- `under.cx:148` `func generatorUpdate`: declaration 8 of 10 in the file
+- `under.cx:15` `type Generator`: declaration 3 of 10 in the file
+- `under.cx:189` `func underDraw`: declaration 9 of 10 in the file
+- `under.cx:213` `func generatorDraw`: declaration 10 of 10 in the file
+- `under.cx:24` `var generator`: declaration 4 of 10 in the file
+- `under.cx:27` `enum StationBand`: declaration 5 of 10 in the file
+- `under.cx:31` `func generatorReset`: declaration 6 of 10 in the file
+- `under.cx:42` `func underBuild`: declaration 7 of 10 in the file

@@ -33,9 +33,9 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `player.cx:453` `walkMove`: verb lacks system prefix Player
 - `player.cx:535` `bodyStep`: verb lacks system prefix Player
 - `player.cx:567` `slideMove`: verb lacks system prefix Player
-- `player.cx:579` `wallRunMove`: verb lacks system prefix Player
-- `player.cx:632` `promptShow`: verb lacks system prefix Player
-- `player.cx:711` `nearPoint`: verb lacks system prefix Player
-- `player.cx:718` `companionForPan`: verb lacks system prefix Player
-- `player.cx:739` `interact`: verb lacks system prefix Player
-- `player.cx:870` `weaponSelect`: verb lacks system prefix Player
+- `player.cx:600` `wallRunMove`: verb lacks system prefix Player
+- `player.cx:653` `promptShow`: verb lacks system prefix Player
+- `player.cx:732` `nearPoint`: verb lacks system prefix Player
+- `player.cx:739` `companionForPan`: verb lacks system prefix Player
+- `player.cx:760` `interact`: verb lacks system prefix Player
+- `player.cx:891` `weaponSelect`: verb lacks system prefix Player

@@ -16,5 +16,5 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 
 - `player.cx:133` `player`: written by systems vehicle site combat item invasion survival player radio world npc
 - `player.cx:69` `input`: written by systems combat survival player
-- `player.cx:702` `axeTaken`: written by systems survival player
-- `player.cx:703` `ammoTaken`: written by systems survival player
+- `player.cx:723` `axeTaken`: written by systems survival player
+- `player.cx:724` `ammoTaken`: written by systems survival player

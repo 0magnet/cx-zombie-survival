@@ -14,4 +14,4 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 
 ## Violations
 
-- `main.cx:1` `main.cx`: 80 nouns and 24 verbs in one file
+- `main.cx:1` `main.cx`: 80 nouns and 22 verbs in one file

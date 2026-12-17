@@ -537,11 +537,26 @@ func rallyBakeStep() {
 		modelEnd(ModelHall)
 	} else if u < 23 {
 		modelBegin(ModelHallFlames + u - 21)
-		hallFlamesParts(u - 21)
+		// the fire bowls on the podium, the torch, the two torch lines
+		var frame i32 = u - 21
+		var f f32 = SecretFloor
+		flameParts(32.0, f + 2.6, 124.5, 1.0, frame * 2)
+		flameParts(48.0, f + 2.6, 124.5, 1.0, frame * 2 + 1)
+		flameParts(43.7, f + 22.3, 110.0, 0.9, frame * 2)
+		var j i32
+		for j = 0; j < 6; j++ {
+			flameParts(35.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j) % RallyFlameFrames)
+			flameParts(45.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j + 1) % RallyFlameFrames)
+		}
 		modelEnd(ModelHallFlames + u - 21)
 	} else if u == 23 {
 		modelBegin(ModelWolfRank)
-		hallRankParts()
+		// a rank of five brown shirts of the Order of the Wolf
+		var k i32
+		for k = 0; k < 5; k++ {
+			objectSet((i32.f32(k) - 2.0) * 1.1, 0.0, 0.0, 0.0, 0.0, 0.0, false)
+			brownShirtParts(0.0, 0, true)
+		}
 		modelEnd(ModelWolfRank)
 	}
 	capture.on = false

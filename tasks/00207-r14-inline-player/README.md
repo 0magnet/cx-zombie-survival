@@ -21,5 +21,5 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `player.cx:421` `parkourMove`: 1 use(s), inline
 - `player.cx:453` `walkMove`: 1 use(s), inline
 - `player.cx:567` `slideMove`: 1 use(s), inline
-- `player.cx:579` `wallRunMove`: 1 use(s), inline
-- `player.cx:718` `companionForPan`: 1 use(s), inline
+- `player.cx:600` `wallRunMove`: 1 use(s), inline
+- `player.cx:739` `companionForPan`: 1 use(s), inline

@@ -48,9 +48,9 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `signs.cx:59` `signPack`: verb lacks system prefix Render
 - `view.cx:15` `viewObject`: verb lacks system prefix Render
 - `view.cx:20` `handDraw`: verb lacks system prefix Render
-- `view.cx:213` `radioDraw`: verb lacks system prefix Render
-- `view.cx:228` `gliderBarDraw`: verb lacks system prefix Render
-- `view.cx:246` `finisherDraw`: verb lacks system prefix Render
+- `view.cx:224` `radioDraw`: verb lacks system prefix Render
+- `view.cx:239` `gliderBarDraw`: verb lacks system prefix Render
+- `view.cx:257` `finisherDraw`: verb lacks system prefix Render
 - `view.cx:28` `handPunchDraw`: verb lacks system prefix Render
 - `view.cx:37` `swingPose`: verb lacks system prefix Render
 - `view.cx:52` `legDraw`: verb lacks system prefix Render

@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 97 (line numbers count without the `// task` comments)
+- Count: 90 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -95,19 +95,12 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `farm.cx:399` `farmTankDraw`: no suffix, wants Fon
 - `farm.cx:42` `farmReset`: no suffix, wants Fon
 - `farm.cx:70` `farmBuild`: no suffix, wants Fon
-- `hall.cx:101` `hallParts`: no suffix, wants Fon
-- `hall.cx:209` `hallFlamesParts`: no suffix, wants Fon
-- `hall.cx:222` `hallRankParts`: no suffix, wants Fon
-- `hall.cx:232` `hallDraw`: no suffix, wants Fon
-- `hall.cx:254` `hallSceneSetup`: no suffix, wants Fon
-- `hall.cx:27` `hallColumnParts`: no suffix, wants Fon
-- `hall.cx:41` `hallGalleryParts`: no suffix, wants Fon
-- `hall.cx:65` `hallStatueParts`: no suffix, wants Fon
-- `under.cx:147` `zombiesUnderSpawn`: no suffix, wants Fon
-- `under.cx:157` `generatorUpdate`: no suffix, wants Fon
-- `under.cx:198` `generatorInReach`: no suffix, wants Fof
-- `under.cx:209` `generatorDamage`: no suffix, wants Fon
-- `under.cx:237` `underDraw`: no suffix, wants Fon
-- `under.cx:261` `generatorDraw`: no suffix, wants Fon
+- `hall.cx:197` `hallDraw`: no suffix, wants Fon
+- `hall.cx:219` `hallSceneSetup`: no suffix, wants Fon
+- `hall.cx:27` `hallGalleryParts`: no suffix, wants Fon
+- `hall.cx:48` `hallParts`: no suffix, wants Fon
+- `under.cx:148` `generatorUpdate`: no suffix, wants Fon
+- `under.cx:189` `underDraw`: no suffix, wants Fon
+- `under.cx:213` `generatorDraw`: no suffix, wants Fon
 - `under.cx:31` `generatorReset`: no suffix, wants Fon
 - `under.cx:42` `underBuild`: no suffix, wants Fon

@@ -110,9 +110,20 @@ func viewDraw(time f32) {
 		return
 	}
 	var kind i32 = player.swingKind
+	// how long a swing of this kind takes
+	var swingTime f32 = 0.3
+	if kind == SwingPunch {
+		swingTime = 0.32
+	} else if kind == SwingKick || kind == SwingSlideKick {
+		swingTime = 0.5
+	} else if kind == SwingKnife {
+		swingTime = 0.34
+	} else if kind == SwingAxe {
+		swingTime = 0.62
+	}
 	s := 0.0
 	if player.swing >= 0.0 {
-		s = clampF(player.swing / swingDuration(kind), 0.0, 1.0)
+		s = clampF(player.swing / swingTime, 0.0, 1.0)
 	}
 	ext := f32.sin(s * Pi)
 	if player.swing >= 0.0 && (kind == SwingKick || kind == SwingSlideKick) {

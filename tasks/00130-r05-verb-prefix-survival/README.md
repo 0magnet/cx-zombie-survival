@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 23 (line numbers count without the `// task` comments)
+- Count: 21 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,10 +14,10 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 ## Violations
 
+- `main.cx:1092` `invasionSceneStart`: verb lacks system prefix Survival
 - `main.cx:109` `argumentNumber`: verb lacks system prefix Survival
-- `main.cx:1107` `invasionSceneStart`: verb lacks system prefix Survival
-- `main.cx:1119` `invasionStage`: verb lacks system prefix Survival
-- `main.cx:1141` `sceneUpdateV5`: verb lacks system prefix Survival
+- `main.cx:1104` `invasionStage`: verb lacks system prefix Survival
+- `main.cx:1126` `sceneUpdateV5`: verb lacks system prefix Survival
 - `main.cx:123` `worldReset`: verb lacks system prefix Survival
 - `main.cx:152` `zombiesClear`: verb lacks system prefix Survival
 - `main.cx:164` `playerPlace`: verb lacks system prefix Survival
@@ -31,9 +31,7 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `main.cx:670` `regionUpdate`: verb lacks system prefix Survival
 - `main.cx:696` `boolNumber`: verb lacks system prefix Survival
 - `main.cx:703` `hudSend`: verb lacks system prefix Survival
-- `main.cx:728` `hudSendV4`: verb lacks system prefix Survival
-- `main.cx:862` `pickupsDraw`: verb lacks system prefix Survival
-- `main.cx:898` `perfAdd`: verb lacks system prefix Survival
-- `main.cx:922` `roundI`: verb lacks system prefix Survival
-- `main.cx:931` `hudSendV5`: verb lacks system prefix Survival
-- `main.cx:939` `sceneSetupV5`: verb lacks system prefix Survival
+- `main.cx:855` `pickupsDraw`: verb lacks system prefix Survival
+- `main.cx:891` `perfAdd`: verb lacks system prefix Survival
+- `main.cx:915` `roundI`: verb lacks system prefix Survival
+- `main.cx:924` `sceneSetupV5`: verb lacks system prefix Survival

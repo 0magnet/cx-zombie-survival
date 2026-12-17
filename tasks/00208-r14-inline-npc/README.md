@@ -6,7 +6,7 @@
 - Rule: R14, inline functions with one or two uses. See docs/rules/RULES.md.
 - Plan step: 2 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R14`
-- Count: 30 (line numbers count without the `// task` comments)
+- Count: 26 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,10 +14,6 @@ Write the function into its callers and delete it. Delete this folder and the `/
 
 ## Violations
 
-- `protest.cx:147` `marcherClothes`: 2 use(s), inline
-- `protest.cx:163` `marcherSkin`: 2 use(s), inline
-- `protest.cx:282` `marchersFlee`: 1 use(s), inline
-- `protest.cx:66` `loopPoint`: 1 use(s), inline
 - `survivor.cx:100` `survivorTargetable`: 1 use(s), inline
 - `survivor.cx:111` `survivorScream`: 2 use(s), inline
 - `survivor.cx:132` `survivorHurt`: 1 use(s), inline
@@ -35,12 +31,12 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `survivor.cx:906` `companionsRide`: 2 use(s), inline
 - `survivor.cx:921` `companionsUnseat`: 1 use(s), inline
 - `survivor.cx:939` `playerSees`: 1 use(s), inline
-- `zombie.cx:152` `zombieRevive`: 1 use(s), inline
-- `zombie.cx:162` `zombiesCalm`: 1 use(s), inline
-- `zombie.cx:224` `zombieWeakInReach`: 1 use(s), inline
-- `zombie.cx:529` `zombieFall`: 2 use(s), inline
-- `zombie.cx:672` `zombieBodyParts`: 2 use(s), inline
-- `zombie.cx:684` `zombieHeadParts`: 2 use(s), inline
+- `zombie.cx:157` `zombieRevive`: 1 use(s), inline
+- `zombie.cx:167` `zombiesCalm`: 1 use(s), inline
+- `zombie.cx:229` `zombieWeakInReach`: 1 use(s), inline
+- `zombie.cx:534` `zombieFall`: 2 use(s), inline
+- `zombie.cx:677` `zombieBodyParts`: 2 use(s), inline
+- `zombie.cx:689` `zombieHeadParts`: 2 use(s), inline
 - `zombie.cx:70` `zombiesSpawn`: 1 use(s), inline
-- `zombie.cx:779` `zombiesStuckCheck`: 1 use(s), inline
-- `zombie.cx:793` `zombieWakeNear`: 1 use(s), inline
+- `zombie.cx:784` `zombiesStuckCheck`: 1 use(s), inline
+- `zombie.cx:798` `zombieWakeNear`: 1 use(s), inline

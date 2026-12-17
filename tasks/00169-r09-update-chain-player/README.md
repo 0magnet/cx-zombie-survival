@@ -17,4 +17,4 @@ Main calls the update verb directly, or the per object update is inlined into it
 - `player.cx:353` `playerUpdate`: calls bodyStep
 - `player.cx:453` `walkMove`: calls bodyStep
 - `player.cx:567` `slideMove`: calls bodyStep
-- `player.cx:579` `wallRunMove`: calls bodyStep
+- `player.cx:600` `wallRunMove`: calls bodyStep

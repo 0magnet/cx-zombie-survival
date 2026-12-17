@@ -14,4 +14,4 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 
 ## Violations
 
-- `combat.cx:1` `combat.cx`: 19 nouns and 17 verbs in one file
+- `combat.cx:1` `combat.cx`: 19 nouns and 12 verbs in one file

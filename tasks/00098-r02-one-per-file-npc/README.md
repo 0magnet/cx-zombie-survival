@@ -6,7 +6,7 @@
 - Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R02`
-- Count: 98 (line numbers count without the `// task` comments)
+- Count: 94 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,22 +14,18 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 
 ## Violations
 
-- `protest.cx:10` `enum MarcherPer`: declaration 2 of 17 in the file
-- `protest.cx:11` `enum Marcher`: declaration 3 of 17 in the file
-- `protest.cx:13` `type ProtestGroup`: declaration 4 of 17 in the file
-- `protest.cx:147` `func marcherClothes`: declaration 12 of 17 in the file
-- `protest.cx:163` `func marcherSkin`: declaration 13 of 17 in the file
-- `protest.cx:176` `func marchersDraw`: declaration 14 of 17 in the file
-- `protest.cx:195` `func marcherFarDraw`: declaration 15 of 17 in the file
-- `protest.cx:212` `func marcherDraw`: declaration 16 of 17 in the file
-- `protest.cx:23` `type Marcher`: declaration 5 of 17 in the file
-- `protest.cx:282` `func marchersFlee`: declaration 17 of 17 in the file
-- `protest.cx:38` `var protestGroups`: declaration 6 of 17 in the file
-- `protest.cx:39` `var marchers`: declaration 7 of 17 in the file
-- `protest.cx:40` `var protestScattered`: declaration 8 of 17 in the file
-- `protest.cx:42` `func protestReset`: declaration 9 of 17 in the file
-- `protest.cx:66` `func loopPoint`: declaration 10 of 17 in the file
-- `protest.cx:96` `func protestUpdate`: declaration 11 of 17 in the file
+- `protest.cx:10` `enum MarcherPer`: declaration 2 of 13 in the file
+- `protest.cx:11` `enum Marcher`: declaration 3 of 13 in the file
+- `protest.cx:13` `type ProtestGroup`: declaration 4 of 13 in the file
+- `protest.cx:176` `func marchersDraw`: declaration 11 of 13 in the file
+- `protest.cx:195` `func marcherFarDraw`: declaration 12 of 13 in the file
+- `protest.cx:23` `type Marcher`: declaration 5 of 13 in the file
+- `protest.cx:266` `func marcherDraw`: declaration 13 of 13 in the file
+- `protest.cx:38` `var protestGroups`: declaration 6 of 13 in the file
+- `protest.cx:39` `var marchers`: declaration 7 of 13 in the file
+- `protest.cx:40` `var protestScattered`: declaration 8 of 13 in the file
+- `protest.cx:42` `func protestReset`: declaration 9 of 13 in the file
+- `protest.cx:64` `func protestUpdate`: declaration 10 of 13 in the file
 - `survivor.cx:100` `func survivorTargetable`: declaration 15 of 42 in the file
 - `survivor.cx:111` `func survivorScream`: declaration 16 of 42 in the file
 - `survivor.cx:132` `func survivorHurt`: declaration 17 of 42 in the file
@@ -71,44 +67,44 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 - `survivor.cx:921` `func companionsUnseat`: declaration 41 of 42 in the file
 - `survivor.cx:92` `func survivorSay`: declaration 14 of 42 in the file
 - `survivor.cx:939` `func playerSees`: declaration 42 of 42 in the file
-- `zombie.cx:127` `func zombieAddAt`: declaration 14 of 42 in the file
-- `zombie.cx:135` `func zombieSlot`: declaration 15 of 42 in the file
+- `zombie.cx:132` `func zombieAddAt`: declaration 14 of 42 in the file
 - `zombie.cx:13` `enum ZombieWeak`: declaration 2 of 42 in the file
-- `zombie.cx:152` `func zombieRevive`: declaration 16 of 42 in the file
+- `zombie.cx:140` `func zombieSlot`: declaration 15 of 42 in the file
+- `zombie.cx:157` `func zombieRevive`: declaration 16 of 42 in the file
 - `zombie.cx:15` `type Zombie`: declaration 3 of 42 in the file
-- `zombie.cx:162` `func zombiesCalm`: declaration 17 of 42 in the file
-- `zombie.cx:173` `func zombiesAlert`: declaration 18 of 42 in the file
-- `zombie.cx:183` `func zombieHittable`: declaration 19 of 42 in the file
-- `zombie.cx:189` `func zombieDamage`: declaration 20 of 42 in the file
-- `zombie.cx:211` `func zombieKill`: declaration 21 of 42 in the file
-- `zombie.cx:224` `func zombieWeakInReach`: declaration 22 of 42 in the file
-- `zombie.cx:242` `func zombiesUpdate`: declaration 23 of 42 in the file
-- `zombie.cx:320` `func zombieUpdate`: declaration 24 of 42 in the file
-- `zombie.cx:496` `func zombieWalk`: declaration 25 of 42 in the file
+- `zombie.cx:167` `func zombiesCalm`: declaration 17 of 42 in the file
+- `zombie.cx:178` `func zombiesAlert`: declaration 18 of 42 in the file
+- `zombie.cx:188` `func zombieHittable`: declaration 19 of 42 in the file
+- `zombie.cx:194` `func zombieDamage`: declaration 20 of 42 in the file
+- `zombie.cx:216` `func zombieKill`: declaration 21 of 42 in the file
+- `zombie.cx:229` `func zombieWeakInReach`: declaration 22 of 42 in the file
+- `zombie.cx:247` `func zombiesUpdate`: declaration 23 of 42 in the file
+- `zombie.cx:325` `func zombieUpdate`: declaration 24 of 42 in the file
 - `zombie.cx:49` `var zombies`: declaration 4 of 42 in the file
-- `zombie.cx:514` `func zombieSlide`: declaration 26 of 42 in the file
-- `zombie.cx:529` `func zombieFall`: declaration 27 of 42 in the file
+- `zombie.cx:501` `func zombieWalk`: declaration 25 of 42 in the file
+- `zombie.cx:519` `func zombieSlide`: declaration 26 of 42 in the file
 - `zombie.cx:52` `var preyX`: declaration 5 of 42 in the file
+- `zombie.cx:534` `func zombieFall`: declaration 27 of 42 in the file
 - `zombie.cx:53` `var preyY`: declaration 6 of 42 in the file
-- `zombie.cx:542` `func zombieClothes`: declaration 28 of 42 in the file
+- `zombie.cx:547` `func zombieClothes`: declaration 28 of 42 in the file
 - `zombie.cx:54` `var preyZ`: declaration 7 of 42 in the file
 - `zombie.cx:55` `var preyIndex`: declaration 8 of 42 in the file
-- `zombie.cx:567` `func zombieSkinR`: declaration 29 of 42 in the file
 - `zombie.cx:56` `var preyCount`: declaration 9 of 42 in the file
-- `zombie.cx:572` `func zombieSkinG`: declaration 30 of 42 in the file
-- `zombie.cx:576` `func zombieSkinB`: declaration 31 of 42 in the file
+- `zombie.cx:572` `func zombieSkinR`: declaration 29 of 42 in the file
+- `zombie.cx:577` `func zombieSkinG`: declaration 30 of 42 in the file
 - `zombie.cx:57` `var zombieCount`: declaration 10 of 42 in the file
-- `zombie.cx:583` `func headDraw`: declaration 32 of 42 in the file
+- `zombie.cx:581` `func zombieSkinB`: declaration 31 of 42 in the file
+- `zombie.cx:588` `func headDraw`: declaration 32 of 42 in the file
 - `zombie.cx:58` `var groanWait`: declaration 11 of 42 in the file
-- `zombie.cx:600` `func zombiesDraw`: declaration 33 of 42 in the file
+- `zombie.cx:605` `func zombiesDraw`: declaration 33 of 42 in the file
 - `zombie.cx:60` `func zombieAdd`: declaration 12 of 42 in the file
-- `zombie.cx:623` `func zombieFarDraw`: declaration 34 of 42 in the file
-- `zombie.cx:640` `enum Model`: declaration 35 of 42 in the file
-- `zombie.cx:641` `enum ModelZombie`: declaration 36 of 42 in the file
-- `zombie.cx:647` `func zombiesBake`: declaration 37 of 42 in the file
-- `zombie.cx:672` `func zombieBodyParts`: declaration 38 of 42 in the file
-- `zombie.cx:684` `func zombieHeadParts`: declaration 39 of 42 in the file
-- `zombie.cx:699` `func zombieDraw`: declaration 40 of 42 in the file
+- `zombie.cx:628` `func zombieFarDraw`: declaration 34 of 42 in the file
+- `zombie.cx:645` `enum Model`: declaration 35 of 42 in the file
+- `zombie.cx:646` `enum ModelZombie`: declaration 36 of 42 in the file
+- `zombie.cx:652` `func zombiesBake`: declaration 37 of 42 in the file
+- `zombie.cx:677` `func zombieBodyParts`: declaration 38 of 42 in the file
+- `zombie.cx:689` `func zombieHeadParts`: declaration 39 of 42 in the file
+- `zombie.cx:704` `func zombieDraw`: declaration 40 of 42 in the file
 - `zombie.cx:70` `func zombiesSpawn`: declaration 13 of 42 in the file
-- `zombie.cx:779` `func zombiesStuckCheck`: declaration 41 of 42 in the file
-- `zombie.cx:793` `func zombieWakeNear`: declaration 42 of 42 in the file
+- `zombie.cx:784` `func zombiesStuckCheck`: declaration 41 of 42 in the file
+- `zombie.cx:798` `func zombieWakeNear`: declaration 42 of 42 in the file

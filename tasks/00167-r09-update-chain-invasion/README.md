@@ -19,6 +19,6 @@ Main calls the update verb directly, or the per object update is inlined into it
 - `invasion.cx:236` `invasionUpdate`: calls troopersUpdate
 - `invasion.cx:236` `invasionUpdate`: calls zeppelinsUpdate
 - `invasion.cx:597` `molesUpdate`: calls moleUpdate
-- `rally.cx:486` `rallyBakeFinish`: calls rallyBakeStep
-- `rally.cx:794` `rallyUpdate`: calls rallyBakeStep
-- `rally.cx:794` `rallyUpdate`: calls rallyMarchersUpdate
+- `rally.cx:501` `rallyBakeFinish`: calls rallyBakeStep
+- `rally.cx:809` `rallyUpdate`: calls rallyBakeStep
+- `rally.cx:809` `rallyUpdate`: calls rallyMarchersUpdate

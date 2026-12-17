@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R05`
-- Count: 68 (line numbers count without the `// task` comments)
+- Count: 64 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,15 +14,11 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 
 ## Violations
 
-- `protest.cx:147` `marcherClothes`: verb lacks system prefix Npc
-- `protest.cx:163` `marcherSkin`: verb lacks system prefix Npc
 - `protest.cx:176` `marchersDraw`: verb lacks system prefix Npc
 - `protest.cx:195` `marcherFarDraw`: verb lacks system prefix Npc
-- `protest.cx:212` `marcherDraw`: verb lacks system prefix Npc
-- `protest.cx:282` `marchersFlee`: verb lacks system prefix Npc
+- `protest.cx:266` `marcherDraw`: verb lacks system prefix Npc
 - `protest.cx:42` `protestReset`: verb lacks system prefix Npc
-- `protest.cx:66` `loopPoint`: verb lacks system prefix Npc
-- `protest.cx:96` `protestUpdate`: verb lacks system prefix Npc
+- `protest.cx:64` `protestUpdate`: verb lacks system prefix Npc
 - `survivor.cx:100` `survivorTargetable`: verb lacks system prefix Npc
 - `survivor.cx:111` `survivorScream`: verb lacks system prefix Npc
 - `survivor.cx:132` `survivorHurt`: verb lacks system prefix Npc
@@ -53,32 +49,32 @@ Rename each verb to <System>[<Object>]<Verb>Fof|Fon with the owning system of do
 - `survivor.cx:921` `companionsUnseat`: verb lacks system prefix Npc
 - `survivor.cx:92` `survivorSay`: verb lacks system prefix Npc
 - `survivor.cx:939` `playerSees`: verb lacks system prefix Npc
-- `zombie.cx:127` `zombieAddAt`: verb lacks system prefix Npc
-- `zombie.cx:135` `zombieSlot`: verb lacks system prefix Npc
-- `zombie.cx:152` `zombieRevive`: verb lacks system prefix Npc
-- `zombie.cx:162` `zombiesCalm`: verb lacks system prefix Npc
-- `zombie.cx:173` `zombiesAlert`: verb lacks system prefix Npc
-- `zombie.cx:183` `zombieHittable`: verb lacks system prefix Npc
-- `zombie.cx:189` `zombieDamage`: verb lacks system prefix Npc
-- `zombie.cx:211` `zombieKill`: verb lacks system prefix Npc
-- `zombie.cx:224` `zombieWeakInReach`: verb lacks system prefix Npc
-- `zombie.cx:242` `zombiesUpdate`: verb lacks system prefix Npc
-- `zombie.cx:320` `zombieUpdate`: verb lacks system prefix Npc
-- `zombie.cx:496` `zombieWalk`: verb lacks system prefix Npc
-- `zombie.cx:514` `zombieSlide`: verb lacks system prefix Npc
-- `zombie.cx:529` `zombieFall`: verb lacks system prefix Npc
-- `zombie.cx:542` `zombieClothes`: verb lacks system prefix Npc
-- `zombie.cx:567` `zombieSkinR`: verb lacks system prefix Npc
-- `zombie.cx:572` `zombieSkinG`: verb lacks system prefix Npc
-- `zombie.cx:576` `zombieSkinB`: verb lacks system prefix Npc
-- `zombie.cx:583` `headDraw`: verb lacks system prefix Npc
-- `zombie.cx:600` `zombiesDraw`: verb lacks system prefix Npc
+- `zombie.cx:132` `zombieAddAt`: verb lacks system prefix Npc
+- `zombie.cx:140` `zombieSlot`: verb lacks system prefix Npc
+- `zombie.cx:157` `zombieRevive`: verb lacks system prefix Npc
+- `zombie.cx:167` `zombiesCalm`: verb lacks system prefix Npc
+- `zombie.cx:178` `zombiesAlert`: verb lacks system prefix Npc
+- `zombie.cx:188` `zombieHittable`: verb lacks system prefix Npc
+- `zombie.cx:194` `zombieDamage`: verb lacks system prefix Npc
+- `zombie.cx:216` `zombieKill`: verb lacks system prefix Npc
+- `zombie.cx:229` `zombieWeakInReach`: verb lacks system prefix Npc
+- `zombie.cx:247` `zombiesUpdate`: verb lacks system prefix Npc
+- `zombie.cx:325` `zombieUpdate`: verb lacks system prefix Npc
+- `zombie.cx:501` `zombieWalk`: verb lacks system prefix Npc
+- `zombie.cx:519` `zombieSlide`: verb lacks system prefix Npc
+- `zombie.cx:534` `zombieFall`: verb lacks system prefix Npc
+- `zombie.cx:547` `zombieClothes`: verb lacks system prefix Npc
+- `zombie.cx:572` `zombieSkinR`: verb lacks system prefix Npc
+- `zombie.cx:577` `zombieSkinG`: verb lacks system prefix Npc
+- `zombie.cx:581` `zombieSkinB`: verb lacks system prefix Npc
+- `zombie.cx:588` `headDraw`: verb lacks system prefix Npc
+- `zombie.cx:605` `zombiesDraw`: verb lacks system prefix Npc
 - `zombie.cx:60` `zombieAdd`: verb lacks system prefix Npc
-- `zombie.cx:623` `zombieFarDraw`: verb lacks system prefix Npc
-- `zombie.cx:647` `zombiesBake`: verb lacks system prefix Npc
-- `zombie.cx:672` `zombieBodyParts`: verb lacks system prefix Npc
-- `zombie.cx:684` `zombieHeadParts`: verb lacks system prefix Npc
-- `zombie.cx:699` `zombieDraw`: verb lacks system prefix Npc
+- `zombie.cx:628` `zombieFarDraw`: verb lacks system prefix Npc
+- `zombie.cx:652` `zombiesBake`: verb lacks system prefix Npc
+- `zombie.cx:677` `zombieBodyParts`: verb lacks system prefix Npc
+- `zombie.cx:689` `zombieHeadParts`: verb lacks system prefix Npc
+- `zombie.cx:704` `zombieDraw`: verb lacks system prefix Npc
 - `zombie.cx:70` `zombiesSpawn`: verb lacks system prefix Npc
-- `zombie.cx:779` `zombiesStuckCheck`: verb lacks system prefix Npc
-- `zombie.cx:793` `zombieWakeNear`: verb lacks system prefix Npc
+- `zombie.cx:784` `zombiesStuckCheck`: verb lacks system prefix Npc
+- `zombie.cx:798` `zombieWakeNear`: verb lacks system prefix Npc

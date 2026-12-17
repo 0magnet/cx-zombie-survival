@@ -47,5 +47,5 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `rally.cx:55` `emblemSp`: global outside the state pools
 - `rally.cx:56` `emblemCy`: global outside the state pools
 - `rally.cx:57` `emblemSy`: global outside the state pools
-- `rally.cx:975` `rallyTorchGone`: global outside the state pools
-- `rally.cx:976` `rallyRankGone`: global outside the state pools
+- `rally.cx:990` `rallyTorchGone`: global outside the state pools
+- `rally.cx:991` `rallyRankGone`: global outside the state pools

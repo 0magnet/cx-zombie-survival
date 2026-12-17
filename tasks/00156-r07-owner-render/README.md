@@ -20,7 +20,7 @@ Only the owning system writes the noun; other systems call a Fon of the owner. D
 - `render.cx:566` `lightR`: written by systems site invasion render
 - `render.cx:567` `lightG`: written by systems site invasion render
 - `render.cx:568` `lightB`: written by systems site invasion render
-- `render.cx:569` `lightPower`: written by systems site invasion render
+- `render.cx:569` `lightPower`: written by systems combat site invasion render
 - `render.cx:570` `lightCount`: written by systems render world
 - `render.cx:571` `lightPickWait`: written by systems site invasion render
 - `render.cx:69` `renderer`: written by systems site survival render

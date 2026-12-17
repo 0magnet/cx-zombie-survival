@@ -6,7 +6,7 @@
 - Rule: R14, inline functions with one or two uses. See docs/rules/RULES.md.
 - Plan step: 2 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R14`
-- Count: 5 (line numbers count without the `// task` comments)
+- Count: 3 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,8 +14,6 @@ Write the function into its callers and delete it. Delete this folder and the `/
 
 ## Violations
 
-- `main.cx:1141` `sceneUpdateV5`: 1 use(s), inline
+- `main.cx:1126` `sceneUpdateV5`: 1 use(s), inline
 - `main.cx:452` `sceneSetupV4`: 1 use(s), inline
-- `main.cx:728` `hudSendV4`: 1 use(s), inline
-- `main.cx:931` `hudSendV5`: 1 use(s), inline
-- `main.cx:939` `sceneSetupV5`: 1 use(s), inline
+- `main.cx:924` `sceneSetupV5`: 1 use(s), inline

@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R01`
-- Count: 23 (line numbers count without the `// task` comments)
+- Count: 21 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -14,10 +14,10 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 ## Violations
 
+- `main.cx:1092` `invasionSceneStart`: no suffix, wants Fon
 - `main.cx:109` `argumentNumber`: no suffix, wants Fof
-- `main.cx:1107` `invasionSceneStart`: no suffix, wants Fon
-- `main.cx:1119` `invasionStage`: no suffix, wants Fon
-- `main.cx:1141` `sceneUpdateV5`: no suffix, wants Fon
+- `main.cx:1104` `invasionStage`: no suffix, wants Fon
+- `main.cx:1126` `sceneUpdateV5`: no suffix, wants Fon
 - `main.cx:123` `worldReset`: no suffix, wants Fon
 - `main.cx:152` `zombiesClear`: no suffix, wants Fon
 - `main.cx:164` `playerPlace`: no suffix, wants Fon
@@ -31,9 +31,7 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `main.cx:670` `regionUpdate`: no suffix, wants Fon
 - `main.cx:696` `boolNumber`: no suffix, wants Fof
 - `main.cx:703` `hudSend`: no suffix, wants Fon
-- `main.cx:728` `hudSendV4`: no suffix, wants Fon
-- `main.cx:862` `pickupsDraw`: no suffix, wants Fon
-- `main.cx:898` `perfAdd`: no suffix, wants Fon
-- `main.cx:922` `roundI`: no suffix, wants Fof
-- `main.cx:931` `hudSendV5`: no suffix, wants Fon
-- `main.cx:939` `sceneSetupV5`: no suffix, wants Fon
+- `main.cx:855` `pickupsDraw`: no suffix, wants Fon
+- `main.cx:891` `perfAdd`: no suffix, wants Fon
+- `main.cx:915` `roundI`: no suffix, wants Fof
+- `main.cx:924` `sceneSetupV5`: no suffix, wants Fon

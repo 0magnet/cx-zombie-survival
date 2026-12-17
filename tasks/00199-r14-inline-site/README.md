@@ -6,7 +6,7 @@
 - Rule: R14, inline functions with one or two uses. See docs/rules/RULES.md.
 - Plan step: 2 of docs/rules/REFACTOR-PLAN.md
 - Found by: `scripts/scan.sh v8 R14`
-- Count: 38 (line numbers count without the `// task` comments)
+- Count: 31 (line numbers count without the `// task` comments)
 
 ## Fix
 
@@ -45,10 +45,3 @@ Write the function into its callers and delete it. Delete this folder and the `/
 - `farm.cx:244` `farmTankDamage`: 2 use(s), inline
 - `farm.cx:301` `farmShaftNear`: 1 use(s), inline
 - `farm.cx:309` `farmShaftUse`: 1 use(s), inline
-- `hall.cx:209` `hallFlamesParts`: 1 use(s), inline
-- `hall.cx:222` `hallRankParts`: 1 use(s), inline
-- `hall.cx:27` `hallColumnParts`: 2 use(s), inline
-- `hall.cx:65` `hallStatueParts`: 1 use(s), inline
-- `under.cx:147` `zombiesUnderSpawn`: 1 use(s), inline
-- `under.cx:198` `generatorInReach`: 2 use(s), inline
-- `under.cx:209` `generatorDamage`: 2 use(s), inline

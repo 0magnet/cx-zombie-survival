@@ -14,6 +14,6 @@ Put the nouns (types, constants, globals) and the verbs (functions) of the file 
 
 ## Violations
 
-- `protest.cx:1` `protest.cx`: 8 nouns and 9 verbs in one file
+- `protest.cx:1` `protest.cx`: 8 nouns and 5 verbs in one file
 - `survivor.cx:1` `survivor.cx`: 24 nouns and 30 verbs in one file
 - `zombie.cx:1` `zombie.cx`: 20 nouns and 29 verbs in one file

@@ -177,11 +177,11 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 - `hall.cx:18` `GraniteR`: const lacks system prefix Site
 - `hall.cx:19` `GraniteG`: const lacks system prefix Site
 - `hall.cx:20` `GraniteB`: const lacks system prefix Site
+- `hall.cx:216` `SceneHallView`: const lacks system prefix Site
+- `hall.cx:217` `SceneHallStatue`: const lacks system prefix Site
 - `hall.cx:21` `BronzeR`: const lacks system prefix Site
 - `hall.cx:22` `BronzeG`: const lacks system prefix Site
 - `hall.cx:23` `BronzeB`: const lacks system prefix Site
-- `hall.cx:251` `SceneHallView`: const lacks system prefix Site
-- `hall.cx:252` `SceneHallStatue`: const lacks system prefix Site
 - `under.cx:10` `GeneratorX`: const lacks system prefix Site
 - `under.cx:11` `GeneratorZ`: const lacks system prefix Site
 - `under.cx:12` `GeneratorHealth`: const lacks system prefix Site

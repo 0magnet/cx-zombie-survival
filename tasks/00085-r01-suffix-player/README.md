@@ -33,9 +33,9 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 - `player.cx:453` `walkMove`: no suffix, wants Fon
 - `player.cx:535` `bodyStep`: no suffix, wants Fon
 - `player.cx:567` `slideMove`: no suffix, wants Fon
-- `player.cx:579` `wallRunMove`: no suffix, wants Fon
-- `player.cx:632` `promptShow`: no suffix, wants Fon
-- `player.cx:711` `nearPoint`: no suffix, wants Fof
-- `player.cx:718` `companionForPan`: no suffix, wants Fof
-- `player.cx:739` `interact`: no suffix, wants Fon
-- `player.cx:870` `weaponSelect`: no suffix, wants Fon
+- `player.cx:600` `wallRunMove`: no suffix, wants Fon
+- `player.cx:653` `promptShow`: no suffix, wants Fon
+- `player.cx:732` `nearPoint`: no suffix, wants Fof
+- `player.cx:739` `companionForPan`: no suffix, wants Fof
+- `player.cx:760` `interact`: no suffix, wants Fon
+- `player.cx:891` `weaponSelect`: no suffix, wants Fon

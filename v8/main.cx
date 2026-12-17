@@ -795,7 +795,7 @@ func boolNumber(b bool) i32 {
 
 // task 00082 R01 Fon, 00094 R02, 00130 R05
 func hudSend(dt f32) {
-	global game, player, glider, survivors, inventory
+	global game, player, glider, survivors, inventory, cluesFound, bus, generator, farm, invasion
 	game.hudWait = game.hudWait - dt
 	if game.hudWait > 0.0 {
 		return
@@ -811,18 +811,10 @@ func hudSend(dt f32) {
 	var d2 f32 = lengthXZ(survivors[2].x - player.x, survivors[2].z - player.z)
 	printf("@hud f0 %d h0 %d p0 %d o0 %d d0 %d f1 %d h1 %d p1 %d o1 %d d1 %d f2 %d h2 %d p2 %d o2 %d d2 %d\n", boolNumber(survivors[0].found), f32.i32(survivors[0].hp + 0.5), survivors[0].panTier, survivors[0].order, f32.i32(d0), boolNumber(survivors[1].found), f32.i32(survivors[1].hp + 0.5), survivors[1].panTier, survivors[1].order, f32.i32(d1), boolNumber(survivors[2].found), f32.i32(survivors[2].hp + 0.5), survivors[2].panTier, survivors[2].order, f32.i32(d2))
 	printf("@hud i0 %d i1 %d i2 %d i3 %d i4 %d i5 %d i6 %d i7 %d i8 %d i9 %d\n", inventory[0], inventory[1], inventory[2], inventory[3], inventory[4], inventory[5], inventory[6], inventory[7], inventory[8], inventory[9])
-	hudSendV4()
-	hudSendV5()
-	hudSendV6()
-}
-
-// hudSendV4 sends what v4 adds: the items, the clues found, the
-// flashlight, the bus and its plates, being below the street and the
-// generator's health.
-// task 00082 R01 Fon, 00094 R02, 00130 R05, 00204 R14
-func hudSendV4() {
-	global inventory, cluesFound, player, bus, generator
 	printf("@hud i10 %d i11 %d i12 %d i13 %d i14 %d clues %d light %d bus %d plates %d under %d gen %d\n", inventory[10], inventory[11], inventory[12], inventory[13], inventory[14], cluesFound, boolNumber(player.flashlight && inventory[ItemFlashlight] > 0), boolNumber(bus.mounted), boolNumber(bus.plates), boolNumber(player.under), f32.i32(f32.max(0.0, generator.hp)))
+	var inFarm i32 = boolNumber(player.under && farmInside(player.x, player.z))
+	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, farmTanksLeft(), boolNumber(farm.destroyed), boolNumber(invasion.on), troopersActive(), molesActive(), zeppelinsActive(), invasion.kills, invasion.blasts, roundI(bus.hp))
+	hudSendV6()
 }
 
 // task 00094 R02
@@ -1025,15 +1017,6 @@ func roundI(v f32) i32 {
 		return f32.i32(v + 0.5)
 	}
 	return 0 - f32.i32(0.5 - v)
-}
-
-// hudSendV5 sends what v5 adds: being in the farm and its tanks left, the
-// invasion and its counts, and the bus's health.
-// task 00082 R01 Fon, 00094 R02, 00130 R05, 00204 R14
-func hudSendV5() {
-	global player, farm, invasion, bus
-	var inFarm i32 = boolNumber(player.under && farmInside(player.x, player.z))
-	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, farmTanksLeft(), boolNumber(farm.destroyed), boolNumber(invasion.on), troopersActive(), molesActive(), zeppelinsActive(), invasion.kills, invasion.blasts, roundI(bus.hp))
 }
 
 // sceneSetupV5 sets up the scenes of the v5 features: the farm, the

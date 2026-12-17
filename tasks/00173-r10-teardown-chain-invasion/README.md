@@ -14,4 +14,4 @@ Main calls the teardown or unload verb directly; split a Reset into an unload an
 
 ## Violations
 
-- `rally.cx:870` `sceneSetupV7`: calls zombiesClear
+- `rally.cx:885` `sceneSetupV7`: calls zombiesClear

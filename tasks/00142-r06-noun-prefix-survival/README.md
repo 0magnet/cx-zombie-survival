@@ -89,8 +89,8 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 - `main.cx:84` `SceneGirlBossView`: const lacks system prefix Survival
 - `main.cx:85` `SceneBusBomb`: const lacks system prefix Survival
 - `main.cx:86` `SceneFarmWalk`: const lacks system prefix Survival
+- `main.cx:879` `Perf`: type lacks system prefix Survival
 - `main.cx:87` `SceneMoleKill`: const lacks system prefix Survival
-- `main.cx:886` `Perf`: type lacks system prefix Survival
+- `main.cx:889` `perf`: var lacks system prefix Survival
 - `main.cx:88` `SceneInvasionView`: const lacks system prefix Survival
-- `main.cx:896` `perf`: var lacks system prefix Survival
 - `main.cx:91` `Game`: type lacks system prefix Survival

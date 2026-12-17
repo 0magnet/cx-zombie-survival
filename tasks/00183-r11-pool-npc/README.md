@@ -15,7 +15,7 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 ## Violations
 
 - `protest.cx:195` `marcherFarDraw`: local struct instance outside a pool
-- `protest.cx:212` `marcherDraw`: local struct instance outside a pool
+- `protest.cx:266` `marcherDraw`: local struct instance outside a pool
 - `protest.cx:38` `protestGroups`: global outside the state pools
 - `protest.cx:39` `marchers`: global outside the state pools
 - `protest.cx:40` `protestScattered`: global outside the state pools
@@ -32,5 +32,5 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 - `zombie.cx:56` `preyCount`: global outside the state pools
 - `zombie.cx:57` `zombieCount`: global outside the state pools
 - `zombie.cx:58` `groanWait`: global outside the state pools
-- `zombie.cx:623` `zombieFarDraw`: local struct instance outside a pool
-- `zombie.cx:699` `zombieDraw`: local struct instance outside a pool
+- `zombie.cx:628` `zombieFarDraw`: local struct instance outside a pool
+- `zombie.cx:704` `zombieDraw`: local struct instance outside a pool
