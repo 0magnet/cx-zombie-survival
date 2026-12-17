@@ -72,7 +72,7 @@ func main() {
 	for !glfw.ShouldClose(survivalState.shared.input.window) {
 		now := glfw.GetTime()
 		frameTime := f64.f32(now - last)
-		dt := clampF(frameTime, 0.001, 0.05) / survivalState.shared.game.slow
+		var dt f32 = clampF(frameTime, 0.001, 0.05) / survivalState.shared.game.slow
 		last = now
 		survivalState.shared.game.time = survivalState.shared.game.time + dt
 		survivalState.shared.game.frameTime = dt

@@ -6,7 +6,7 @@ func zombieAdd(x f32, z f32, look i32) {
 	if survivalState.area.zombieCount >= ZombieMax {
 		return
 	}
-	i := survivalState.area.zombieCount
+	var i i32 = survivalState.area.zombieCount
 	survivalState.area.zombies[i] = Zombie{x: x, y: 0.0, z: z, yaw: randomBetween(0.0 - Pi, Pi), hp: 100.0, state: ZombieIdle, speed: randomBetween(1.3, 2.3), look: look, head: true, armLeft: true, armRight: true, heart: true, jaw: true, chaseTarget: -1, walk: random01() * 6.0, wanderYaw: randomBetween(0.0 - Pi, Pi)}
 	survivalState.area.zombieCount++
 }

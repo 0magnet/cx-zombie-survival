@@ -33,7 +33,7 @@ func viewDraw(time f32) {
 		return
 	}
 	bx := f32.sin(bob) * 0.012
-	by := f32.abs(f32.cos(bob)) * 0.014 - survivalState.shared.player.dip * 0.15
+	var by f32 = f32.abs(f32.cos(bob)) * 0.014 - survivalState.shared.player.dip * 0.15
 	if survivalState.shared.player.radioOut {
 		radioDraw(bx, by, time)
 		handDraw(0.24 + bx, -0.34 + by, 0.42, 0.2, 0.0)

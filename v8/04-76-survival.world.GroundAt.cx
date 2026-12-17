@@ -11,10 +11,10 @@ func groundAt(x f32, z f32, radius f32, feet f32, step f32) f32 {
 		ground = UnderVoid
 	}
 	cell := gridCellX(x) * GridCellsZ + gridCellZ(z)
-	last := survivalState.area.gridStart[cell + 1]
+	var last i32 = survivalState.area.gridStart[cell + 1]
 	var k i32
 	for k = survivalState.area.gridStart[cell]; k < last; k++ {
-		i := survivalState.area.gridItems[k]
+		var i i32 = survivalState.area.gridItems[k]
 		if x + radius > survivalState.area.solids[i].x0 && x - radius < survivalState.area.solids[i].x1 && z + radius > survivalState.area.solids[i].z0 && z - radius < survivalState.area.solids[i].z1 {
 			if survivalState.area.solids[i].y1 <= feet + step && survivalState.area.solids[i].y1 > ground {
 				ground = survivalState.area.solids[i].y1

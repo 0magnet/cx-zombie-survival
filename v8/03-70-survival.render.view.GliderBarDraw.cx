@@ -5,7 +5,7 @@ package main
 // task 00088 R01 Fon, 00136 R05
 func gliderBarDraw(time f32) {
 	global survivalState
-	shake := f32.sin(time * 50.0) * 0.002 * survivalState.area.glider.throttle
+	var shake f32 = f32.sin(time * 50.0) * 0.002 * survivalState.area.glider.throttle
 	viewObject(0.0, -0.36 + shake, 0.66, 0.0, 0.0, 0.0 - survivalState.area.glider.roll * 0.3)
 	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.1, 0.025, 0.025, 0.0, 0.72, 0.74, 0.76, MaterialPlain)
 	partDraw(-0.55, 0.0, 0.0, -0.35, 0.0, -0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, MaterialPlain)

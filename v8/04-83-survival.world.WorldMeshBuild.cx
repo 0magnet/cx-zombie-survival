@@ -23,8 +23,8 @@ func worldMeshBuild() {
 	partDraw(0.0, WaterY - 0.06, (ShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 0.12, 300.0 - ShoreZ, 0.0, 0.1, 0.13, 0.12, MaterialWater)
 	var i i32
 	for i = 0; i < survivalState.area.solidCount; i++ {
-		centerX := (survivalState.area.solids[i].x0 + survivalState.area.solids[i].x1) * 0.5
-		centerZ := (survivalState.area.solids[i].z0 + survivalState.area.solids[i].z1) * 0.5
+		var centerX f32 = (survivalState.area.solids[i].x0 + survivalState.area.solids[i].x1) * 0.5
+		var centerZ f32 = (survivalState.area.solids[i].z0 + survivalState.area.solids[i].z1) * 0.5
 		solidDraw(i, centerX, centerZ, 0.0)
 	}
 	// uploads what was captured as the world mesh.

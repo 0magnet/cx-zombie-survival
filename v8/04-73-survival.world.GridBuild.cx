@@ -21,7 +21,7 @@ func gridBuild() {
 						if pass == 0 {
 							counts[cell] = counts[cell] + 1
 						} else {
-							slot := survivalState.area.gridStart[cell] + counts[cell]
+							var slot i32 = survivalState.area.gridStart[cell] + counts[cell]
 							if slot < GridItemMax {
 								survivalState.area.gridItems[slot] = i
 							}

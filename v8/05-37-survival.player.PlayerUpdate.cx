@@ -344,7 +344,7 @@ func playerUpdate(dt f32) {
 						ledgeGrabTry = false
 					} else {
 						var top f32 = survivalState.area.solids[k].y1
-						rise := top - survivalState.shared.player.y
+						var rise f32 = top - survivalState.shared.player.y
 						if rise < 1.55 || rise > 2.3 {
 							ledgeGrabTry = false
 						} else if solidAt(px, pz, 0.2, top + 0.05, top + 1.6) >= 0 {
@@ -416,7 +416,7 @@ func playerUpdate(dt f32) {
 					parkourStart = false
 				} else {
 					var top f32 = survivalState.area.solids[k].y1
-					rise := top - survivalState.shared.player.y
+					var rise f32 = top - survivalState.shared.player.y
 					parkourStartFx := forwardX()
 					parkourStartFz := forwardZ()
 					if solidAt(survivalState.shared.player.x + parkourStartFx * 0.75, survivalState.shared.player.z + parkourStartFz * 0.75, 0.2, top + 0.05, top + 1.8) >= 0 {
@@ -520,11 +520,11 @@ func playerUpdate(dt f32) {
 							// is the solid whose top the body at x y z stands on, or -1.
 							var solidUnder i32
 							cell := gridCellX(survivalState.shared.player.x) * GridCellsZ + gridCellZ(survivalState.shared.player.z)
-							last := survivalState.area.gridStart[cell + 1]
+							var last i32 = survivalState.area.gridStart[cell + 1]
 							var solidUnderK i32
 							solidUnder = -1
 							for solidUnderK = survivalState.area.gridStart[cell]; solidUnder == -1 && solidUnderK < last; solidUnderK++ {
-								i := survivalState.area.gridItems[solidUnderK]
+								var i i32 = survivalState.area.gridItems[solidUnderK]
 								if survivalState.shared.player.x + 0.1 > survivalState.area.solids[i].x0 && survivalState.shared.player.x - 0.1 < survivalState.area.solids[i].x1 && survivalState.shared.player.z + 0.1 > survivalState.area.solids[i].z0 && survivalState.shared.player.z - 0.1 < survivalState.area.solids[i].z1 {
 									if f32.abs(survivalState.area.solids[i].y1 - survivalState.shared.player.y) < 0.05 {
 										solidUnder = i

@@ -4,8 +4,8 @@ package main
 // task 00086 R01 Fon, 00134 R05
 func zombieWalk(i i32, speed f32, dt f32) {
 	global survivalState
-	dx := f32.sin(survivalState.area.zombies[i].yaw) * speed + survivalState.area.zombies[i].vx
-	dz := f32.cos(survivalState.area.zombies[i].yaw) * speed + survivalState.area.zombies[i].vz
+	var dx f32 = f32.sin(survivalState.area.zombies[i].yaw) * speed + survivalState.area.zombies[i].vx
+	var dz f32 = f32.cos(survivalState.area.zombies[i].yaw) * speed + survivalState.area.zombies[i].vz
 	nx, nz, blocked := bodyMove(survivalState.area.zombies[i].x, survivalState.area.zombies[i].z, dx * dt, dz * dt, 0.28, survivalState.area.zombies[i].y, 1.7, StepHeight)
 	if blocked && survivalState.area.zombies[i].state == ZombieIdle {
 		survivalState.area.zombies[i].wanderYaw = angleWrap(survivalState.area.zombies[i].wanderYaw + Pi * 0.6)
