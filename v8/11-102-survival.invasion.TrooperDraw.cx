@@ -2,8 +2,8 @@ package main
 
 // task 00081 R01 Fon, 00129 R05, 00178 R11
 func trooperDraw(k i32, time f32) {
-	global troopers
-	var t Trooper = troopers[k]
+	global survivalState
+	var t Trooper = survivalState.area.troopers[k]
 	var lean f32 = 0.0
 	if t.state == TrooperDying {
 		lean = clampF(t.t / 0.6, 0.0, 1.0) * Pi * 0.48

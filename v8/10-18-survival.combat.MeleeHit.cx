@@ -3,7 +3,7 @@ package main
 // meleeHit hits up to count zombies in front of the player within reach.
 // task 00079 R01 Fon, 00127 R05
 func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
-	global generator, farm, farmTankHp, farmTankX, farmTankZ, troopers, moles, survivalState
+	global generator, farm, farmTankHp, farmTankX, farmTankZ, survivalState
 	fx := forwardX()
 	fz := forwardZ()
 	hits := 0
@@ -60,12 +60,12 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			var trooperInReachFz f32 = forwardZ()
 			var k i32
 			for k = 0; k < TrooperMax; k++ {
-				var s i32 = troopers[k].state
+				var s i32 = survivalState.area.troopers[k].state
 				if s == TrooperWalk || s == TrooperAim {
-					var dx f32 = troopers[k].x - survivalState.shared.player.x
-					var dz f32 = troopers[k].z - survivalState.shared.player.z
+					var dx f32 = survivalState.area.troopers[k].x - survivalState.shared.player.x
+					var dz f32 = survivalState.area.troopers[k].z - survivalState.shared.player.z
 					var d f32 = lengthXZ(dx, dz)
-					if d < bestD && f32.abs(troopers[k].y - survivalState.shared.player.y) < 1.6 && dx * trooperInReachFx + dz * trooperInReachFz > d * 0.5 {
+					if d < bestD && f32.abs(survivalState.area.troopers[k].y - survivalState.shared.player.y) < 1.6 && dx * trooperInReachFx + dz * trooperInReachFz > d * 0.5 {
 						invasionMeleeBest = k
 						bestD = d
 					}
@@ -80,9 +80,9 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			var moleInReachFz f32 = forwardZ()
 			var moleInReachK i32
 			for moleInReachK = 0; moleInReachK < MoleMax; moleInReachK++ {
-				if moles[moleInReachK].state == MoleDrive || moles[moleInReachK].state == MoleRise {
-					var dx f32 = moles[moleInReachK].x - survivalState.shared.player.x
-					var dz f32 = moles[moleInReachK].z - survivalState.shared.player.z
+				if survivalState.area.moles[moleInReachK].state == MoleDrive || survivalState.area.moles[moleInReachK].state == MoleRise {
+					var dx f32 = survivalState.area.moles[moleInReachK].x - survivalState.shared.player.x
+					var dz f32 = survivalState.area.moles[moleInReachK].z - survivalState.shared.player.z
 					var d f32 = lengthXZ(dx, dz)
 					if d < moleInReachBestD && survivalState.shared.player.y < 3.0 && dx * moleInReachFx + dz * moleInReachFz > d * 0.4 {
 						moleInReachBest = moleInReachK

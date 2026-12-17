@@ -2,8 +2,8 @@ package main
 
 // task 00081 R01 Fon, 00129 R05, 00178 R11
 func moleFarDraw(k i32) {
-	global moles
-	var m Mole = moles[k]
+	global survivalState
+	var m Mole = survivalState.area.moles[k]
 	if m.state == MoleDig {
 		return
 	}

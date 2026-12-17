@@ -4,9 +4,9 @@ package main
 // that look at the base.
 // task 00077 R01 Fon, 00125 R05
 func guardsHold() {
-	global troopers
+	global survivalState
 	var k i32
 	for k = 0; k < TrooperMax; k++ {
-		troopers[k].shotWait = 600.0
+		survivalState.area.troopers[k].shotWait = 600.0
 	}
 }

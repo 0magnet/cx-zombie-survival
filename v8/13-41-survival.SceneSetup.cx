@@ -3,7 +3,7 @@ package main
 // sceneSetup puts the player where a test scene starts.
 // task 00082 R01 Fon, 00130 R05
 func sceneSetup() {
-	global game, story, boat, generator, farm, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivalState
+	global game, story, boat, generator, farm, soldierCount, manholeWait, farmTankHp, survivalState
 	var scene i32 = game.scene
 	if scene == SceneGlider {
 		gliderMount()
@@ -438,8 +438,8 @@ func sceneSetup() {
 		survivalState.shared.player.axe = true
 		survivalState.shared.player.weapon = WeaponAxe
 		moleAt(0, 125.4, -2.0, 0.0 - Pi * 0.5, MoleDrive)
-		moles[0].hp = 100.0
-		moles[0].shotWait = 600.0
+		survivalState.area.moles[0].hp = 100.0
+		survivalState.area.moles[0].shotWait = 600.0
 	}
 	if scene == SceneZeppelin {
 		// one zeppelin ahead and low on health, in the sights; a second one
@@ -448,7 +448,7 @@ func sceneSetup() {
 		survivalState.shared.player.ammo = 12
 		survivalState.shared.player.pitch = 0.9
 		zeppelinAt(0, 150.0, 32.0, -2.0, 0.0 - Pi * 0.5)
-		zeppelins[0].hp = 20.0
+		survivalState.area.zeppelins[0].hp = 20.0
 		zeppelinAt(1, 70.0, 32.0, -2.0, Pi * 0.5)
 	}
 	if scene == SceneTroopers {
@@ -458,7 +458,7 @@ func sceneSetup() {
 		trooperAdd(136.0, -4.0)
 		trooperAdd(136.0, 0.0)
 		trooperAdd(123.3, -2.0)
-		troopers[2].shotWait = 600.0
+		survivalState.area.troopers[2].shotWait = 600.0
 		// the blue girl boss lives on this avenue and fights invaders (00252);
 		// she waits up the road so the test sees the player's axe, not her pan
 		survivalState.area.survivors[2].z = 48.0
@@ -564,14 +564,14 @@ func sceneSetup() {
 		playerPlace(150.0, 0.0, -2.0, 0.0 - Pi * 0.5, 0.16)
 		invasionSceneStart()
 		invasionStage(false)
-		zeppelins[0].yaw = zeppelins[0].yaw + Pi * 0.5
+		survivalState.area.zeppelins[0].yaw = survivalState.area.zeppelins[0].yaw + Pi * 0.5
 		zeppelinAt(0, 108.0, 24.0, -12.0, 0.0)
-		moles[1].yaw = moles[1].yaw + 0.9
+		survivalState.area.moles[1].yaw = survivalState.area.moles[1].yaw + 0.9
 		var k i32
 		for k = 0; k < TrooperMax; k++ {
-			troopers[k].shotWait = 600.0
+			survivalState.area.troopers[k].shotWait = 600.0
 		}
-		moles[1].shotWait = 600.0
+		survivalState.area.moles[1].shotWait = 600.0
 	}
 	if scene == SceneBlastNear {
 		// a shell lands three meters in front of the player (00044)
@@ -699,9 +699,9 @@ func sceneSetup() {
 		trooperAdd(124.5, -0.8)
 		var t i32
 		for t = 0; t < 3; t++ {
-			troopers[t].shotWait = 600.0
-			troopers[t].state = TrooperAim
-			troopers[t].hp = 1.0
+			survivalState.area.troopers[t].shotWait = 600.0
+			survivalState.area.troopers[t].state = TrooperAim
+			survivalState.area.troopers[t].hp = 1.0
 		}
 		survivalState.shared.player.weapon = WeaponPistol
 		survivalState.shared.player.ammo = 12
@@ -738,7 +738,7 @@ func sceneSetup() {
 		survivalState.area.survivors[1].scanWait = 0.5
 		playerPlace(42.0, 0.0, -11.0, 0.0, 0.0)
 		trooperAdd(42.0, -4.0)
-		troopers[0].shotWait = 600.0
+		survivalState.area.troopers[0].shotWait = 600.0
 	}
 	if scene == SceneBaseSignAvenue {
 		playerPlace(127.0, 0.0, -2.0, yawToward(0.0, -1.0), 0.1)
@@ -755,9 +755,9 @@ func sceneSetup() {
 		invasionSceneStart()
 		playerPlace(112.0, 0.0, -2.0, Pi * 0.5, -0.12)
 		moleAt(0, 125.0, -0.5, 0.0, MoleDrive)
-		moles[0].y = 0.0
-		moles[0].pitch = 0.0
-		moles[0].shotWait = 600.0
+		survivalState.area.moles[0].y = 0.0
+		survivalState.area.moles[0].pitch = 0.0
+		survivalState.area.moles[0].shotWait = 600.0
 	}
 	if scene == SceneRallyFight {
 		zombiesKillNear(176.0, 30.0, 40.0)
@@ -787,8 +787,8 @@ func sceneSetup() {
 		trooperAdd(134.6, -0.4)
 		var k i32
 		for k = 0; k < 3; k++ {
-			troopers[k].shotWait = 600.0
-			troopers[k].state = TrooperAim
+			survivalState.area.troopers[k].shotWait = 600.0
+			survivalState.area.troopers[k].state = TrooperAim
 		}
 	}
 	if scene == SceneFarmTrigger {

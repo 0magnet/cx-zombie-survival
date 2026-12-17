@@ -76,4 +76,33 @@ type SurvivalStateArea struct {
 	preyY [3]f32
 	groanWait f32
 	zombies [64]Zombie
+	troopers [12]Trooper
+	zeppelins [2]Zeppelin
+	moles [3]Mole
+	invasion Invasion
+	bombs [10]Bomb
+	rallyLightFirst i32
+	rallyLightOn bool
+	emblemZ f32
+	emblemCp f32
+	// bannerSides is how many faces of a banner carry the emblem, and
+	// bannerCheap draws it with fewer parts, for the banners baked many times.
+	bannerSides i32
+	rallyLightY [12]f32
+	// ---------------------------------------------------------------- emblems
+	// An emblem is drawn in a plane of the current object: at x y z, turned
+	// by yaw and pitch, size its half width. Its strokes are thin boxes.
+	emblemX f32
+	emblemPitch f32
+	emblemCy f32
+	rallyRankGone [6]bool
+	rallyLightX [12]f32
+	rallyNear bool
+	emblemYaw f32
+	emblemSp f32
+	rallyTorchGone [24]bool
+	rallyLightPower [12]f32
+	emblemY f32
+	emblemSize f32
+	emblemSy f32
 }

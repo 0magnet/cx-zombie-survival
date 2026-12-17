@@ -1,6 +1,0 @@
-package main
-
-// bannerSides is how many faces of a banner carry the emblem, and
-// bannerCheap draws it with fewer parts, for the banners baked many times.
-// task 00141 R06, 00178 R11, 00191 R13
-var bannerSides i32 = 2

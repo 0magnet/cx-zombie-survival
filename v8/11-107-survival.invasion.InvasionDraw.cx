@@ -9,26 +9,26 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func invasionDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
-	global invasion, troopers, moles, zeppelins, bombs, story, survivalState
-	if !invasion.on || (survivalState.shared.player.under && !story.inBase) {
+	global story, survivalState
+	if !survivalState.area.invasion.on || (survivalState.shared.player.under && !story.inBase) {
 		return
 	}
 	var k i32
 	for k = 0; k < TrooperMax; k++ {
-		if troopers[k].state != TrooperNone {
-			var dx f32 = troopers[k].x - cameraX
-			var dz f32 = troopers[k].z - cameraZ
+		if survivalState.area.troopers[k].state != TrooperNone {
+			var dx f32 = survivalState.area.troopers[k].x - cameraX
+			var dz f32 = survivalState.area.troopers[k].z - cameraZ
 			if dx * fx + dz * fz > -3.0 {
 				var d f32 = dx * dx + dz * dz
-				if troopers[k].leader {
+				if survivalState.area.troopers[k].leader {
 					// Lenin, the leader of the invaders: the big figure, falling when he dies
 					var fall f32 = 0.0
-					if troopers[k].state == TrooperDying {
-						fall = clampF(troopers[k].t / 0.6, 0.0, 1.0) * Pi * 0.48
-					} else if troopers[k].state == TrooperDead {
+					if survivalState.area.troopers[k].state == TrooperDying {
+						fall = clampF(survivalState.area.troopers[k].t / 0.6, 0.0, 1.0) * Pi * 0.48
+					} else if survivalState.area.troopers[k].state == TrooperDead {
 						fall = Pi * 0.48
 					}
-					modelDraw(ModelLenin, troopers[k].x, troopers[k].y, troopers[k].z, troopers[k].yaw, 0.0 - fall, 0.0, 0.0)
+					modelDraw(ModelLenin, survivalState.area.troopers[k].x, survivalState.area.troopers[k].y, survivalState.area.troopers[k].z, survivalState.area.troopers[k].yaw, 0.0 - fall, 0.0, 0.0)
 					d = 1000000.0
 				}
 				if d < 15.0 * 15.0 {
@@ -40,9 +40,9 @@ func invasionDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
 		}
 	}
 	for k = 0; k < MoleMax; k++ {
-		if moles[k].state != MoleNone {
-			var dx f32 = moles[k].x - cameraX
-			var dz f32 = moles[k].z - cameraZ
+		if survivalState.area.moles[k].state != MoleNone {
+			var dx f32 = survivalState.area.moles[k].x - cameraX
+			var dz f32 = survivalState.area.moles[k].z - cameraZ
 			if dx * fx + dz * fz > -6.0 {
 				var d f32 = dx * dx + dz * dz
 				if d < 40.0 * 40.0 {
@@ -54,17 +54,17 @@ func invasionDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
 		}
 	}
 	for k = 0; k < ZeppelinMax; k++ {
-		if zeppelins[k].state != ZeppelinNone {
-			var dx f32 = zeppelins[k].x - cameraX
-			var dz f32 = zeppelins[k].z - cameraZ
+		if survivalState.area.zeppelins[k].state != ZeppelinNone {
+			var dx f32 = survivalState.area.zeppelins[k].x - cameraX
+			var dz f32 = survivalState.area.zeppelins[k].z - cameraZ
 			if dx * fx + dz * fz > -20.0 {
 				zeppelinDraw(k, cameraX, cameraZ, time)
 			}
 		}
 	}
 	for k = 0; k < BombMax; k++ {
-		if bombs[k].live {
-			objectSet(bombs[k].x, bombs[k].y, bombs[k].z, 0.0, 0.0, 0.0, false)
+		if survivalState.area.bombs[k].live {
+			objectSet(survivalState.area.bombs[k].x, survivalState.area.bombs[k].y, survivalState.area.bombs[k].z, 0.0, 0.0, 0.0, false)
 			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.35, 0.8, 0.35, 0.0, 0.7, 0.12, 0.08, MaterialGlow)
 		}
 	}

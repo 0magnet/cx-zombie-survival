@@ -4,13 +4,13 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func molesUpdate(dt f32) {
-	global moles, game, bombs, survivalState
+	global game, survivalState
 	var k i32
 	for k = 0; k < MoleMax; k++ {
-		var s i32 = moles[k].state
+		var s i32 = survivalState.area.moles[k].state
 		if s != MoleNone {
 			// a tank driving or wrecked past 24 m updates every other frame
-			var far f32 = f32.abs(moles[k].x - survivalState.shared.player.x) + f32.abs(moles[k].z - survivalState.shared.player.z)
+			var far f32 = f32.abs(survivalState.area.moles[k].x - survivalState.shared.player.x) + f32.abs(survivalState.area.moles[k].z - survivalState.shared.player.z)
 			var moleDt f32 = 0.0
 			if far < 24.0 || s == MoleDig || s == MoleRise {
 				moleDt = dt
@@ -19,50 +19,50 @@ func molesUpdate(dt f32) {
 			}
 			if moleDt > 0.0 {
 				var moleUpdateDone bool
-				moles[k].t = moles[k].t + moleDt
-				moles[k].hitFlash = f32.max(0.0, moles[k].hitFlash - moleDt)
-				var moleUpdateS i32 = moles[k].state
-				var x f32 = moles[k].x
-				var z f32 = moles[k].z
+				survivalState.area.moles[k].t = survivalState.area.moles[k].t + moleDt
+				survivalState.area.moles[k].hitFlash = f32.max(0.0, survivalState.area.moles[k].hitFlash - moleDt)
+				var moleUpdateS i32 = survivalState.area.moles[k].state
+				var x f32 = survivalState.area.moles[k].x
+				var z f32 = survivalState.area.moles[k].z
 				var dx f32 = survivalState.shared.player.x - x
 				var dz f32 = survivalState.shared.player.z - z
 				var d f32 = lengthXZ(dx, dz)
-				if moles[k].burn > 0.0 && (moleUpdateS == MoleDrive || moleUpdateS == MoleRise) {
-					moles[k].burn = moles[k].burn - moleDt
-					var c f32 = f32.cos(moles[k].yaw)
-					var sn f32 = f32.sin(moles[k].yaw)
+				if survivalState.area.moles[k].burn > 0.0 && (moleUpdateS == MoleDrive || moleUpdateS == MoleRise) {
+					survivalState.area.moles[k].burn = survivalState.area.moles[k].burn - moleDt
+					var c f32 = f32.cos(survivalState.area.moles[k].yaw)
+					var sn f32 = f32.sin(survivalState.area.moles[k].yaw)
 					var flameSide f32 = 1.32
 					if random01() < 0.5 {
 						flameSide = -1.32
 					}
 					var flameX f32 = x + c * flameSide - sn * 1.6
 					var flameZ f32 = z - sn * flameSide - c * 1.6
-					particleAdd(flameX + randomBetween(-0.3, 0.3), moles[k].y + 1.85, flameZ + randomBetween(-0.5, 0.5), randomBetween(-0.4, 0.4), 3.5, randomBetween(-0.4, 0.4), 0.5, 0.45, 1.0, 0.55, 0.12, MaterialGlow)
-					if moles[k].burn <= 0.0 {
+					particleAdd(flameX + randomBetween(-0.3, 0.3), survivalState.area.moles[k].y + 1.85, flameZ + randomBetween(-0.5, 0.5), randomBetween(-0.4, 0.4), 3.5, randomBetween(-0.4, 0.4), 0.5, 0.45, 1.0, 0.55, 0.12, MaterialGlow)
+					if survivalState.area.moles[k].burn <= 0.0 {
 						printf("@ev mole blast %d\n", k)
-						moleDamage(k, moles[k].hp + 1.0)
+						moleDamage(k, survivalState.area.moles[k].hp + 1.0)
 						moleUpdateDone = true
 					}
 				}
 				if !moleUpdateDone {
 					if moleUpdateS == MoleWreck {
-						if moles[k].blastPending {
-							moles[k].blastPending = false
+						if survivalState.area.moles[k].blastPending {
+							survivalState.area.moles[k].blastPending = false
 							invasionBlast(x, 1.5, z, MoleBlastRadius, MoleBlastDamage)
 						}
-						moles[k].dirtWait = moles[k].dirtWait - moleDt
-						if moles[k].dirtWait <= 0.0 && moles[k].t < 20.0 && d < 60.0 {
-							moles[k].dirtWait = 0.25
+						survivalState.area.moles[k].dirtWait = survivalState.area.moles[k].dirtWait - moleDt
+						if survivalState.area.moles[k].dirtWait <= 0.0 && survivalState.area.moles[k].t < 20.0 && d < 60.0 {
+							survivalState.area.moles[k].dirtWait = 0.25
 							particleAdd(x + randomBetween(-0.6, 0.6), 1.6, z + randomBetween(-0.6, 0.6), randomBetween(-0.3, 0.3), 3.0, randomBetween(-0.3, 0.3), 0.9, 0.35, 0.12, 0.11, 0.1, MaterialPlain)
 						}
 					} else if d > 110.0 {
-						moles[k].state = MoleNone
+						survivalState.area.moles[k].state = MoleNone
 					} else {
-						moles[k].drill = moles[k].drill + moleDt * 14.0
+						survivalState.area.moles[k].drill = survivalState.area.moles[k].drill + moleDt * 14.0
 						if moleUpdateS == MoleDig || moleUpdateS == MoleRise {
-							moles[k].dirtWait = moles[k].dirtWait - moleDt
-							if moles[k].dirtWait <= 0.0 {
-								moles[k].dirtWait = 0.12
+							survivalState.area.moles[k].dirtWait = survivalState.area.moles[k].dirtWait - moleDt
+							if survivalState.area.moles[k].dirtWait <= 0.0 {
+								survivalState.area.moles[k].dirtWait = 0.12
 								particleAdd(x + randomBetween(-1.4, 1.4), 0.2, z + randomBetween(-1.4, 1.4), randomBetween(-2.5, 2.5), randomBetween(3.0, 6.0), randomBetween(-2.5, 2.5), 1.0, randomBetween(0.15, 0.3), 0.3, 0.22, 0.14, MaterialPlain)
 							}
 							if d < 45.0 {
@@ -70,24 +70,24 @@ func molesUpdate(dt f32) {
 							}
 						}
 						if moleUpdateS == MoleDig {
-							if moles[k].t > 2.0 {
-								moles[k].state = MoleRise
-								moles[k].t = 0.0
+							if survivalState.area.moles[k].t > 2.0 {
+								survivalState.area.moles[k].state = MoleRise
+								survivalState.area.moles[k].t = 0.0
 							}
 						} else if moleUpdateS == MoleRise {
-							var u f32 = clampF(moles[k].t / 1.6, 0.0, 1.0)
-							moles[k].y = -3.4 + 3.4 * u
-							moles[k].pitch = -0.9 * (1.0 - u)
+							var u f32 = clampF(survivalState.area.moles[k].t / 1.6, 0.0, 1.0)
+							survivalState.area.moles[k].y = -3.4 + 3.4 * u
+							survivalState.area.moles[k].pitch = -0.9 * (1.0 - u)
 							if u >= 1.0 {
-								moles[k].state = MoleDrive
-								moles[k].t = 0.0
-								moles[k].y = 0.0
-								moles[k].pitch = 0.0
+								survivalState.area.moles[k].state = MoleDrive
+								survivalState.area.moles[k].t = 0.0
+								survivalState.area.moles[k].y = 0.0
+								survivalState.area.moles[k].pitch = 0.0
 								printf("@sfx clang\n")
 								printf("@ev mole surfaced %d\n", k)
 								// the hatch opens and two soldiers climb out
-								var fx f32 = f32.sin(moles[k].yaw)
-								var fz f32 = f32.cos(moles[k].yaw)
+								var fx f32 = f32.sin(survivalState.area.moles[k].yaw)
+								var fz f32 = f32.cos(survivalState.area.moles[k].yaw)
 								var j i32
 								for j = 0; j < 2; j++ {
 									var side f32 = i32.f32(j * 2 - 1) * 2.4
@@ -102,20 +102,20 @@ func molesUpdate(dt f32) {
 							// drive at the player and stop to shell from range
 							if !(survivalState.shared.player.under || survivalState.shared.player.state == StateDead) {
 								var want f32 = yawToward(dx, dz)
-								moles[k].yaw = turnToward(moles[k].yaw, want, moleDt * 0.9)
-								if d > 14.0 && f32.abs(angleWrap(want - moles[k].yaw)) < 0.8 {
-									var fx f32 = f32.sin(moles[k].yaw)
-									var fz f32 = f32.cos(moles[k].yaw)
+								survivalState.area.moles[k].yaw = turnToward(survivalState.area.moles[k].yaw, want, moleDt * 0.9)
+								if d > 14.0 && f32.abs(angleWrap(want - survivalState.area.moles[k].yaw)) < 0.8 {
+									var fx f32 = f32.sin(survivalState.area.moles[k].yaw)
+									var fz f32 = f32.cos(survivalState.area.moles[k].yaw)
 									nx, nz, blocked := bodyMove(x, z, fx * 3.2 * moleDt, fz * 3.2 * moleDt, 1.0, 0.0, 2.4, StepHeight)
-									moles[k].x = nx
-									moles[k].z = nz
+									survivalState.area.moles[k].x = nx
+									survivalState.area.moles[k].z = nz
 									if blocked {
-										moles[k].yaw = angleWrap(moles[k].yaw + 0.8 * moleDt)
+										survivalState.area.moles[k].yaw = angleWrap(survivalState.area.moles[k].yaw + 0.8 * moleDt)
 									}
 								}
-								moles[k].shotWait = moles[k].shotWait - moleDt
-								if moles[k].shotWait <= 0.0 && d < 42.0 {
-									moles[k].shotWait = 5.0
+								survivalState.area.moles[k].shotWait = survivalState.area.moles[k].shotWait - moleDt
+								if survivalState.area.moles[k].shotWait <= 0.0 && d < 42.0 {
+									survivalState.area.moles[k].shotWait = 5.0
 									if lineClear(x, 2.4, z, survivalState.shared.player.x, survivalState.shared.player.z) {
 										var tx f32 = survivalState.shared.player.x + randomBetween(-2.5, 2.5)
 										var tz f32 = survivalState.shared.player.z + randomBetween(-2.5, 2.5)
@@ -123,14 +123,14 @@ func molesUpdate(dt f32) {
 										var bombSlotK i32
 										bombSlot = -1
 										for bombSlotK = 0; bombSlot == -1 && bombSlotK < BombMax; bombSlotK++ {
-											if !bombs[bombSlotK].live {
+											if !survivalState.area.bombs[bombSlotK].live {
 												bombSlot = bombSlotK
 											}
 										}
 										var shellFireK i32 = bombSlot
 										if !(shellFireK < 0) {
 											var flight f32 = 1.3
-											bombs[shellFireK] = Bomb{x: x, y: 2.6, z: z, vx: (tx - x) / flight, vy: (0.0 - 2.6) / flight + Gravity * flight * 0.5, vz: (tz - z) / flight, live: true, shell: true}
+											survivalState.area.bombs[shellFireK] = Bomb{x: x, y: 2.6, z: z, vx: (tx - x) / flight, vy: (0.0 - 2.6) / flight + Gravity * flight * 0.5, vz: (tz - z) / flight, live: true, shell: true}
 											printf("@sfx cannon\n")
 											particleAdd(x, 2.6, z, 0.0, 1.0, 0.0, 0.3, 0.6, 1.0, 0.8, 0.4, MaterialGlow)
 										}

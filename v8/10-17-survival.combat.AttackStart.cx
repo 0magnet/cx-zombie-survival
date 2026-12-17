@@ -3,7 +3,7 @@ package main
 // attackStart starts the attack of the weapon in hand.
 // task 00079 R01 Fon, 00127 R05
 func attackStart() {
-	global generator, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone, survivalState
+	global generator, game, farm, farmTankHp, farmTankX, farmTankZ, survivalState
 	var pressed bool = survivalState.shared.input.attackPressed || keyPressed(KeyAttack)
 	survivalState.shared.input.attackPressed = false
 	if !pressed || survivalState.shared.player.swing >= 0.0 {
@@ -101,14 +101,14 @@ func attackStart() {
 		var bestKind i32 = -1
 		var invasionShotBest i32 = -1
 		var invasionShotBestT f32 = bestT
-		if invasion.on {
+		if survivalState.area.invasion.on {
 			var k i32
 			for k = 0; k < TrooperMax; k++ {
-				var s i32 = troopers[k].state
+				var s i32 = survivalState.area.troopers[k].state
 				if s == TrooperWalk || s == TrooperAim {
-					var t f32 = raySphere(ox, oy, oz, dx, dy, dz, troopers[k].x, troopers[k].y + 1.2, troopers[k].z, 0.45)
-					if troopers[k].leader {
-						t = raySphere(ox, oy, oz, dx, dy, dz, troopers[k].x, troopers[k].y + 2.4, troopers[k].z, 1.0)
+					var t f32 = raySphere(ox, oy, oz, dx, dy, dz, survivalState.area.troopers[k].x, survivalState.area.troopers[k].y + 1.2, survivalState.area.troopers[k].z, 0.45)
+					if survivalState.area.troopers[k].leader {
+						t = raySphere(ox, oy, oz, dx, dy, dz, survivalState.area.troopers[k].x, survivalState.area.troopers[k].y + 2.4, survivalState.area.troopers[k].z, 1.0)
 					}
 					if t > 0.0 && t < invasionShotBestT {
 						bestKind = 0
@@ -118,8 +118,8 @@ func attackStart() {
 				}
 			}
 			for k = 0; k < MoleMax; k++ {
-				if moles[k].state == MoleDrive || moles[k].state == MoleRise {
-					var t f32 = raySphere(ox, oy, oz, dx, dy, dz, moles[k].x, moles[k].y + 1.3, moles[k].z, 1.9)
+				if survivalState.area.moles[k].state == MoleDrive || survivalState.area.moles[k].state == MoleRise {
+					var t f32 = raySphere(ox, oy, oz, dx, dy, dz, survivalState.area.moles[k].x, survivalState.area.moles[k].y + 1.3, survivalState.area.moles[k].z, 1.9)
 					if t > 0.0 && t < invasionShotBestT {
 						bestKind = 1
 						invasionShotBest = k
@@ -133,13 +133,13 @@ func attackStart() {
 			var zeppelinShotBestT f32 = invasionShotBestT
 			var zeppelinShotK i32
 			for zeppelinShotK = 0; zeppelinShotK < ZeppelinMax; zeppelinShotK++ {
-				if zeppelins[zeppelinShotK].state == ZeppelinFly {
-					var fx f32 = f32.sin(zeppelins[zeppelinShotK].yaw)
-					var fz f32 = f32.cos(zeppelins[zeppelinShotK].yaw)
+				if survivalState.area.zeppelins[zeppelinShotK].state == ZeppelinFly {
+					var fx f32 = f32.sin(survivalState.area.zeppelins[zeppelinShotK].yaw)
+					var fz f32 = f32.cos(survivalState.area.zeppelins[zeppelinShotK].yaw)
 					var j i32
 					for j = 0; j < 3; j++ {
 						var along f32 = i32.f32(j - 1) * 7.5
-						var t f32 = raySphere(ox, oy, oz, dx, dy, dz, zeppelins[zeppelinShotK].x + fx * along, zeppelins[zeppelinShotK].y, zeppelins[zeppelinShotK].z + fz * along, 4.6)
+						var t f32 = raySphere(ox, oy, oz, dx, dy, dz, survivalState.area.zeppelins[zeppelinShotK].x + fx * along, survivalState.area.zeppelins[zeppelinShotK].y, survivalState.area.zeppelins[zeppelinShotK].z + fz * along, 4.6)
 						if t > 0.0 && t < zeppelinShotBestT {
 							zeppelinShotBest = zeppelinShotK
 							zeppelinShotBestT = t
@@ -174,14 +174,14 @@ func attackStart() {
 		// hit.
 		var rallyMarcherShotDamage f32 = 45.0 * power
 		var rallyMarcherShot bool
-		if !invasion.on {
+		if !survivalState.area.invasion.on {
 			rallyMarcherShot = false
 		} else {
 			var rallyMarcherShotBest i32 = -1
 			var rallyMarcherShotBestT f32 = invasionShotBestT
 			var j i32
 			for j = 0; j < 24; j++ {
-				if !rallyTorchGone[j] {
+				if !survivalState.area.rallyTorchGone[j] {
 					var a f32 = rallyOuterAngle(j)
 					var t f32 = raySphere(ox, oy, oz, dx, dy, dz, RallyX + f32.sin(a) * 8.6, 1.2, RallyZ + f32.cos(a) * 8.6, 0.45)
 					if t > 0.0 && t < rallyMarcherShotBestT {
@@ -191,7 +191,7 @@ func attackStart() {
 				}
 			}
 			for j = 0; j < RallyRanks; j++ {
-				if !rallyRankGone[j] {
+				if !survivalState.area.rallyRankGone[j] {
 					var a f32 = game.time * 1.1 / RallyPathRadius + i32.f32(j) * 0.34
 					var t f32 = raySphere(ox, oy, oz, dx, dy, dz, RallyX + f32.sin(a) * RallyPathRadius, 1.2, RallyZ + f32.cos(a) * RallyPathRadius, 1.0)
 					if t > 0.0 && t < rallyMarcherShotBestT {
@@ -205,13 +205,13 @@ func attackStart() {
 			} else {
 				printf("@ev shot rally %d\n", rallyMarcherShotBest)
 				if rallyMarcherShotBest < 100 {
-					rallyTorchGone[rallyMarcherShotBest] = true
+					survivalState.area.rallyTorchGone[rallyMarcherShotBest] = true
 					var a f32 = rallyOuterAngle(rallyMarcherShotBest)
 					rallyMarcherFight(RallyX + f32.sin(a) * 8.6, RallyZ + f32.cos(a) * 8.6, rallyMarcherShotDamage, dx * 3.0, dz * 3.0)
 					rallyMarcherShot = true
 				} else {
 					var k i32 = rallyMarcherShotBest - 100
-					rallyRankGone[k] = true
+					survivalState.area.rallyRankGone[k] = true
 					var b f32 = game.time * 1.1 / RallyPathRadius + i32.f32(k) * 0.34
 					var x f32 = RallyX + f32.sin(b) * RallyPathRadius
 					var z f32 = RallyZ + f32.cos(b) * RallyPathRadius
@@ -233,14 +233,14 @@ func attackStart() {
 			} else if bestKind == 2 {
 				printf("@ev shot zeppelin %d\n", invasionShotBest)
 				var damage f32 = 25.0 * power
-				if !(zeppelins[invasionShotBest].state != ZeppelinFly) {
-					zeppelins[invasionShotBest].hp = zeppelins[invasionShotBest].hp - damage
-					zeppelins[invasionShotBest].hitFlash = 0.15
-					printf("@ev zeppelin hit %d %d\n", invasionShotBest, f32.i32(f32.max(0.0, zeppelins[invasionShotBest].hp)))
-					if !(zeppelins[invasionShotBest].hp > 0.0) {
-						zeppelins[invasionShotBest].state = ZeppelinFall
-						zeppelins[invasionShotBest].t = 0.0
-						invasion.kills++
+				if !(survivalState.area.zeppelins[invasionShotBest].state != ZeppelinFly) {
+					survivalState.area.zeppelins[invasionShotBest].hp = survivalState.area.zeppelins[invasionShotBest].hp - damage
+					survivalState.area.zeppelins[invasionShotBest].hitFlash = 0.15
+					printf("@ev zeppelin hit %d %d\n", invasionShotBest, f32.i32(f32.max(0.0, survivalState.area.zeppelins[invasionShotBest].hp)))
+					if !(survivalState.area.zeppelins[invasionShotBest].hp > 0.0) {
+						survivalState.area.zeppelins[invasionShotBest].state = ZeppelinFall
+						survivalState.area.zeppelins[invasionShotBest].t = 0.0
+						survivalState.area.invasion.kills++
 						printf("@sfx blast\n")
 						printf("@ev zeppelin burning %d\n", invasionShotBest)
 						printf("@say It's going down!\n")

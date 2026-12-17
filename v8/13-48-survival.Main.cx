@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, perf, story, invasion, survivalState
+	global game, perf, story, survivalState
 	survivalStateInit()
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
@@ -119,7 +119,7 @@ func main() {
 		invasionWavesUpdate(dt)
 		// the rally props bake a part a frame once they can show, so early
 		// scenes keep a steady frame
-		if invasion.on || story.inBase {
+		if survivalState.area.invasion.on || story.inBase {
 			rallyBakeStep()
 		}
 		rallyUpdate(dt, game.time)
@@ -132,7 +132,7 @@ func main() {
 		hudSend(dt)
 		// the farm, the hall and the rally draw baked props, so finish the bake
 		// before the first frame that can show one
-		if !survivalState.shared.rallyReady && (survivalState.shared.player.under || invasion.on) {
+		if !survivalState.shared.rallyReady && (survivalState.shared.player.under || survivalState.area.invasion.on) {
 			for !survivalState.shared.rallyReady {
 				rallyBakeStep()
 			}

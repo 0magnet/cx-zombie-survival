@@ -5,10 +5,10 @@ package main
 // fight.
 // task 00081 R01 Fon, 00129 R05
 func emblemBox(cx f32, cy f32, w f32, h f32, angle f32, layer f32, r f32, g f32, b f32, material f32) {
-	global emblemX, emblemY, emblemZ, emblemYaw, emblemPitch, emblemSize, emblemCp, emblemSp, emblemCy, emblemSy
-	var s f32 = emblemSize
-	ox, oy, oz := pointTurn(cx * s, cy * s, (0.012 + layer * 0.018) * s, 1.0, 0.0, emblemCp, emblemSp, emblemCy, emblemSy)
+	global survivalState
+	var s f32 = survivalState.area.emblemSize
+	ox, oy, oz := pointTurn(cx * s, cy * s, (0.012 + layer * 0.018) * s, 1.0, 0.0, survivalState.area.emblemCp, survivalState.area.emblemSp, survivalState.area.emblemCy, survivalState.area.emblemSy)
 	captureFacesSet(24, 6)
-	partDraw(emblemX + ox, emblemY + oy, emblemZ + oz, emblemPitch, emblemYaw, angle, w * s, h * s, 0.02 * s, 0.0, r, g, b, material)
+	partDraw(survivalState.area.emblemX + ox, survivalState.area.emblemY + oy, survivalState.area.emblemZ + oz, survivalState.area.emblemPitch, survivalState.area.emblemYaw, angle, w * s, h * s, 0.02 * s, 0.0, r, g, b, material)
 	captureFacesSet(0, 36)
 }

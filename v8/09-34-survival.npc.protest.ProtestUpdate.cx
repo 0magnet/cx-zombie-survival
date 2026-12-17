@@ -2,8 +2,8 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func protestUpdate(dt f32) {
-	global game, invasion, survivalState
-	if invasion.on && !survivalState.shared.player.under {
+	global game, survivalState
+	if survivalState.area.invasion.on && !survivalState.shared.player.under {
 		// the marchers scatter from the player and run home
 		var n i32
 		if !survivalState.area.protestScattered {

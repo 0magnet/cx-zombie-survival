@@ -2,7 +2,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05, 00216 R16
 func soldiersUpdate(dt f32) {
-	global soldiers, soldierCount, soldierLineWait, soldierCandidateWait, soldierCandidates, soldierCandidateCount, troopers, invasion, soldierLines, soldierLineLast, soldierWarnings, soldierWarningNext, survivalState
+	global soldiers, soldierCount, soldierLineWait, soldierCandidateWait, soldierCandidates, soldierCandidateCount, soldierLines, soldierLineLast, soldierWarnings, soldierWarningNext, survivalState
 	soldierLineWait = soldierLineWait - dt
 	if survivalState.shared.player.under || lengthXZ(survivalState.shared.player.x - BaseCenterX, survivalState.shared.player.z - BaseCenterZ) > 90.0 {
 		return
@@ -54,12 +54,12 @@ func soldiersUpdate(dt f32) {
 						}
 					}
 				}
-				if invasion.on {
+				if survivalState.area.invasion.on {
 					var t i32
 					for t = 0; t < TrooperMax; t++ {
-						if troopers[t].state == TrooperWalk || troopers[t].state == TrooperAim {
-							var tdx f32 = troopers[t].x - sx
-							var tdz f32 = troopers[t].z - sz
+						if survivalState.area.troopers[t].state == TrooperWalk || survivalState.area.troopers[t].state == TrooperAim {
+							var tdx f32 = survivalState.area.troopers[t].x - sx
+							var tdz f32 = survivalState.area.troopers[t].z - sz
 							if f32.abs(tdx) < SoldierRange && f32.abs(tdz) < SoldierRange {
 								td := lengthXZ(tdx, tdz)
 								if td < bestDistance {
@@ -74,8 +74,8 @@ func soldiersUpdate(dt f32) {
 					var bx f32 = 0.0
 					var bz f32 = 0.0
 					if best >= 100 {
-						bx = troopers[best - 100].x
-						bz = troopers[best - 100].z
+						bx = survivalState.area.troopers[best - 100].x
+						bz = survivalState.area.troopers[best - 100].z
 					} else {
 						bx = survivalState.area.zombies[best].x
 						bz = survivalState.area.zombies[best].z
@@ -88,7 +88,7 @@ func soldiersUpdate(dt f32) {
 			}
 			var aim i32 = soldiers[s].aim
 			if aim >= 100 {
-				var ts i32 = troopers[aim - 100].state
+				var ts i32 = survivalState.area.troopers[aim - 100].state
 				if ts != TrooperWalk && ts != TrooperAim {
 					soldiers[s].aim = -1
 					aim = -1
@@ -111,8 +111,8 @@ func soldiersUpdate(dt f32) {
 				var ax f32 = 0.0
 				var az f32 = 0.0
 				if aim >= 100 {
-					ax = troopers[aim - 100].x
-					az = troopers[aim - 100].z
+					ax = survivalState.area.troopers[aim - 100].x
+					az = survivalState.area.troopers[aim - 100].z
 				} else {
 					ax = survivalState.area.zombies[aim].x
 					az = survivalState.area.zombies[aim].z

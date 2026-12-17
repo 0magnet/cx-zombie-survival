@@ -2,27 +2,27 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func moleDamage(k i32, damage f32) {
-	global moles, invasion
-	if moles[k].state != MoleDrive && moles[k].state != MoleRise {
+	global survivalState
+	if survivalState.area.moles[k].state != MoleDrive && survivalState.area.moles[k].state != MoleRise {
 		return
 	}
-	moles[k].hp = moles[k].hp - damage
-	moles[k].hitFlash = 0.12
+	survivalState.area.moles[k].hp = survivalState.area.moles[k].hp - damage
+	survivalState.area.moles[k].hitFlash = 0.12
 	printf("@sfx clang\n")
-	printf("@ev mole hit %d %d\n", k, f32.i32(f32.max(0.0, moles[k].hp)))
-	if moles[k].hp > 0.0 {
-		if moles[k].burn <= 0.0 {
-			moles[k].burn = MoleBurnTime
+	printf("@ev mole hit %d %d\n", k, f32.i32(f32.max(0.0, survivalState.area.moles[k].hp)))
+	if survivalState.area.moles[k].hp > 0.0 {
+		if survivalState.area.moles[k].burn <= 0.0 {
+			survivalState.area.moles[k].burn = MoleBurnTime
 			printf("@ev mole burn %d\n", k)
 		}
 		return
 	}
-	moles[k].state = MoleWreck
-	moles[k].t = 0.0
-	moles[k].y = 0.0
-	moles[k].pitch = 0.0
-	invasion.kills++
+	survivalState.area.moles[k].state = MoleWreck
+	survivalState.area.moles[k].t = 0.0
+	survivalState.area.moles[k].y = 0.0
+	survivalState.area.moles[k].pitch = 0.0
+	survivalState.area.invasion.kills++
 	printf("@ev mole destroyed %d\n", k)
-	moles[k].burn = 0.0
-	moles[k].blastPending = true
+	survivalState.area.moles[k].burn = 0.0
+	survivalState.area.moles[k].blastPending = true
 }

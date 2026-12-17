@@ -4,15 +4,15 @@ package main
 // invasion has surfaced, sends the squads, the moles and the zeppelins.
 // task 00081 R01 Fon, 00129 R05
 func invasionWavesUpdate(dt f32) {
-	global invasion, moles, zeppelins, survivalState
-	if !invasion.on {
+	global survivalState
+	if !survivalState.area.invasion.on {
 		return
 	}
-	invasion.lineWait = invasion.lineWait - dt
+	survivalState.area.invasion.lineWait = survivalState.area.invasion.lineWait - dt
 	if survivalState.shared.player.under {
-		invasion.tremorWait = invasion.tremorWait - dt
-		if invasion.tremorWait <= 0.0 {
-			invasion.tremorWait = 9.0
+		survivalState.area.invasion.tremorWait = survivalState.area.invasion.tremorWait - dt
+		if survivalState.area.invasion.tremorWait <= 0.0 {
+			survivalState.area.invasion.tremorWait = 9.0
 			survivalState.shared.player.shake = 1.6
 			printf("@sfx rumble\n")
 			printf("@ev invasion tremor\n")
@@ -22,20 +22,20 @@ func invasionWavesUpdate(dt f32) {
 	if survivalState.shared.player.state == StateDead {
 		return
 	}
-	if !invasion.surfaced {
-		invasion.surfaced = true
-		invasion.squadWait = f32.min(invasion.squadWait, 2.0)
-		invasion.moleWait = f32.min(invasion.moleWait, 5.0)
-		invasion.zeppelinWait = f32.min(invasion.zeppelinWait, 2.5)
+	if !survivalState.area.invasion.surfaced {
+		survivalState.area.invasion.surfaced = true
+		survivalState.area.invasion.squadWait = f32.min(survivalState.area.invasion.squadWait, 2.0)
+		survivalState.area.invasion.moleWait = f32.min(survivalState.area.invasion.moleWait, 5.0)
+		survivalState.area.invasion.zeppelinWait = f32.min(survivalState.area.invasion.zeppelinWait, 2.5)
 		printf("@ev invasion surface\n")
 		printf("@say Red stars everywhere. Soldiers in the streets, tanks out of the ground, airships overhead. It was never about the zombies.\n")
 	}
-	if invasion.defeated {
+	if survivalState.area.invasion.defeated {
 		return
 	}
-	invasion.squadWait = invasion.squadWait - dt
-	if invasion.squadWait <= 0.0 {
-		invasion.squadWait = 10.0
+	survivalState.area.invasion.squadWait = survivalState.area.invasion.squadWait - dt
+	if survivalState.area.invasion.squadWait <= 0.0 {
+		survivalState.area.invasion.squadWait = 10.0
 		if troopersActive() <= TrooperMax - 4 {
 			// finds a free place on the street between near and far from
 			// the player, clear for a body of the given radius, or ok false.
@@ -73,13 +73,13 @@ func invasionWavesUpdate(dt f32) {
 			}
 		}
 	}
-	invasion.moleWait = invasion.moleWait - dt
-	if invasion.moleWait <= 0.0 {
-		invasion.moleWait = 24.0
+	survivalState.area.invasion.moleWait = survivalState.area.invasion.moleWait - dt
+	if survivalState.area.invasion.moleWait <= 0.0 {
+		survivalState.area.invasion.moleWait = 24.0
 		var moleSpawnDone bool
 		var k i32
 		for k = 0; !moleSpawnDone && k < MoleMax; k++ {
-			if moles[k].state == MoleNone || (moles[k].state == MoleWreck && moles[k].t > 20.0) {
+			if survivalState.area.moles[k].state == MoleNone || (survivalState.area.moles[k].state == MoleWreck && survivalState.area.moles[k].t > 20.0) {
 				var spotX f32
 				var spotZ f32
 				var spotFound bool
@@ -108,7 +108,7 @@ func invasionWavesUpdate(dt f32) {
 						moleSpawnDone = true
 					}
 					if !moleSpawnDone {
-						moles[k] = Mole{x: x, y: -3.4, z: z, yaw: randomBetween(0.0 - Pi, Pi), pitch: -0.9, hp: MoleHealth, state: MoleDig, t: 0.0, shotWait: 3.0}
+						survivalState.area.moles[k] = Mole{x: x, y: -3.4, z: z, yaw: randomBetween(0.0 - Pi, Pi), pitch: -0.9, hp: MoleHealth, state: MoleDig, t: 0.0, shotWait: 3.0}
 						printf("@sfx rumble\n")
 						printf("@ev mole dig %d\n", k)
 						moleSpawnDone = true
@@ -117,17 +117,17 @@ func invasionWavesUpdate(dt f32) {
 			}
 		}
 	}
-	invasion.zeppelinWait = invasion.zeppelinWait - dt
-	if invasion.zeppelinWait <= 0.0 {
-		invasion.zeppelinWait = 22.0
+	survivalState.area.invasion.zeppelinWait = survivalState.area.invasion.zeppelinWait - dt
+	if survivalState.area.invasion.zeppelinWait <= 0.0 {
+		survivalState.area.invasion.zeppelinWait = 22.0
 		var zeppelinSpawnDone bool
 		var k i32
 		for k = 0; !zeppelinSpawnDone && k < ZeppelinMax; k++ {
-			if zeppelins[k].state == ZeppelinNone || (zeppelins[k].state == ZeppelinWreck && zeppelins[k].t > 25.0) {
+			if survivalState.area.zeppelins[k].state == ZeppelinNone || (survivalState.area.zeppelins[k].state == ZeppelinWreck && survivalState.area.zeppelins[k].t > 25.0) {
 				var a f32 = randomBetween(0.0 - Pi, Pi)
 				var x f32 = survivalState.shared.player.x - f32.sin(a) * 95.0
 				var z f32 = survivalState.shared.player.z - f32.cos(a) * 95.0
-				zeppelins[k] = Zeppelin{x: x, y: ZeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: ZeppelinHealth, state: ZeppelinFly, t: 0.0, bombs: ZeppelinBombLoad, speed: 7.5}
+				survivalState.area.zeppelins[k] = Zeppelin{x: x, y: ZeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: ZeppelinHealth, state: ZeppelinFly, t: 0.0, bombs: ZeppelinBombLoad, speed: 7.5}
 				printf("@ev zeppelin %d\n", k)
 				zeppelinSpawnDone = true
 			}

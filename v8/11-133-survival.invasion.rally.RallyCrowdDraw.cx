@@ -5,7 +5,7 @@ package main
 // the standard.
 // task 00081 R01 Fon, 00129 R05
 func rallyCrowdDraw(beat i32, flicker i32) {
-	global rallyTorchGone
+	global survivalState
 	var j i32
 	for j = 0; j < 18; j++ {
 		var rallyInnerAngle f32 = Pi * 0.18 + i32.f32(j) * (Pi * 1.64 / 17.0)
@@ -14,7 +14,7 @@ func rallyCrowdDraw(beat i32, flicker i32) {
 	}
 	for j = 0; j < 24; j++ {
 		var a f32 = rallyOuterAngle(j)
-		if !rallyTorchGone[j] {
+		if !survivalState.area.rallyTorchGone[j] {
 			modelDraw(ModelRallyArms + (flicker + j) % 2, RallyX + f32.sin(a) * 8.6, 0.0, RallyZ + f32.cos(a) * 8.6, a + Pi, 0.0, 0.0, 0.0)
 		}
 	}

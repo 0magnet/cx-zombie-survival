@@ -398,4 +398,5 @@ void main() {
 	"INVADER LINE 3",
 	"INVADER LINE 4",
 }
+	survivalState.area.bannerSides = 2
 }

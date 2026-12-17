@@ -2,7 +2,7 @@ package main
 
 // task 00086 R01 Fon, 00134 R05, 00218 R16
 func survivorsUpdate(dt f32) {
-	global troopers, survivalState
+	global survivalState
 	if keyPressed(KeyFollow) {
 		// gives an order to every found survivor in earshot. The
 		// panicky type does as told, the girl boss the opposite.
@@ -184,17 +184,17 @@ func survivorsUpdate(dt f32) {
 					}
 					// troopers too, as 100 and up
 					for k = 0; k < TrooperMax; k++ {
-						if (troopers[k].state == TrooperWalk || troopers[k].state == TrooperAim) && f32.abs(troopers[k].y - sy) < 3.0 {
-							var dx f32 = troopers[k].x - girlBossSpotSx
-							var dz f32 = troopers[k].z - girlBossSpotSz
+						if (survivalState.area.troopers[k].state == TrooperWalk || survivalState.area.troopers[k].state == TrooperAim) && f32.abs(survivalState.area.troopers[k].y - sy) < 3.0 {
+							var dx f32 = survivalState.area.troopers[k].x - girlBossSpotSx
+							var dz f32 = survivalState.area.troopers[k].z - girlBossSpotSz
 							d := lengthXZ(dx, dz)
 							// v5: past arm's length only a zombie the player sees too (6620, task 00026)
 							// is whether x z is in the player's view: ahead within about
 							// 55 degrees either side, within 45 m, with no wall between (task 00026).
 							var playerSees bool
 							if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
-								var playerSeesDx f32 = troopers[k].x - survivalState.shared.player.x
-								var playerSeesDz f32 = troopers[k].z - survivalState.shared.player.z
+								var playerSeesDx f32 = survivalState.area.troopers[k].x - survivalState.shared.player.x
+								var playerSeesDz f32 = survivalState.area.troopers[k].z - survivalState.shared.player.z
 								var playerSeesD f32 = lengthXZ(playerSeesDx, playerSeesDz)
 								if playerSeesD > 45.0 {
 									playerSees = false
@@ -203,11 +203,11 @@ func survivorsUpdate(dt f32) {
 								} else if playerSeesDx * forwardX() + playerSeesDz * forwardZ() < playerSeesD * 0.57 {
 									playerSees = false
 								} else {
-									playerSees = lineClear(survivalState.shared.player.x, survivalState.shared.player.y + 1.5, survivalState.shared.player.z, troopers[k].x, troopers[k].z)
+									playerSees = lineClear(survivalState.shared.player.x, survivalState.shared.player.y + 1.5, survivalState.shared.player.z, survivalState.area.troopers[k].x, survivalState.area.troopers[k].z)
 								}
 							}
 							if d < bestDistance && (d < 5.0 || playerSees) {
-								if lineClear(girlBossSpotSx, sy + 1.4, girlBossSpotSz, troopers[k].x, troopers[k].z) {
+								if lineClear(girlBossSpotSx, sy + 1.4, girlBossSpotSz, survivalState.area.troopers[k].x, survivalState.area.troopers[k].z) {
 									best = 100 + k
 									bestDistance = d
 								}
@@ -331,8 +331,8 @@ func survivorsUpdate(dt f32) {
 						}
 						// troopers too, as 100 and up
 						for k = 0; k < TrooperMax; k++ {
-							if (troopers[k].state == TrooperWalk || troopers[k].state == TrooperAim) && f32.abs(troopers[k].y - sy) < 1.5 {
-								d := lengthXZ(troopers[k].x - survivorNearestZombieSx, troopers[k].z - survivorNearestZombieSz)
+							if (survivalState.area.troopers[k].state == TrooperWalk || survivalState.area.troopers[k].state == TrooperAim) && f32.abs(survivalState.area.troopers[k].y - sy) < 1.5 {
+								d := lengthXZ(survivalState.area.troopers[k].x - survivorNearestZombieSx, survivalState.area.troopers[k].z - survivorNearestZombieSz)
 								if d < bestDistance {
 									best = 100 + k
 									bestDistance = d
@@ -392,8 +392,8 @@ func survivorsUpdate(dt f32) {
 						}
 						// troopers too, as 100 and up
 						for k = 0; k < TrooperMax; k++ {
-							if (troopers[k].state == TrooperWalk || troopers[k].state == TrooperAim) && f32.abs(troopers[k].y - sy) < 1.5 {
-								d := lengthXZ(troopers[k].x - survivorNearestZombieSx, troopers[k].z - survivorNearestZombieSz)
+							if (survivalState.area.troopers[k].state == TrooperWalk || survivalState.area.troopers[k].state == TrooperAim) && f32.abs(survivalState.area.troopers[k].y - sy) < 1.5 {
+								d := lengthXZ(survivalState.area.troopers[k].x - survivorNearestZombieSx, survivalState.area.troopers[k].z - survivorNearestZombieSz)
 								if d < bestDistance {
 									best = 100 + k
 									bestDistance = d

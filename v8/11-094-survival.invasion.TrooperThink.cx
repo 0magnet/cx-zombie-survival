@@ -4,35 +4,35 @@ package main
 // within range, then it stops and fires. It looks again twice a second.
 // task 00081 R01 Fon, 00129 R05, 00217 R16
 func trooperThink(k i32, dt f32) {
-	global troopers, invasion, story, survivalState
-	var x f32 = troopers[k].x
-	var z f32 = troopers[k].z
+	global story, survivalState
+	var x f32 = survivalState.area.troopers[k].x
+	var z f32 = survivalState.area.troopers[k].z
 	var dx f32 = survivalState.shared.player.x - x
 	var dz f32 = survivalState.shared.player.z - z
 	var d f32 = lengthXZ(dx, dz)
-	if d > 90.0 && troopers[k].leader {
+	if d > 90.0 && survivalState.area.troopers[k].leader {
 		return
 	}
 	if d > 90.0 {
-		troopers[k].state = TrooperNone
+		survivalState.area.troopers[k].state = TrooperNone
 		return
 	}
 	if (survivalState.shared.player.under && !story.inBase) || survivalState.shared.player.state == StateDead {
 		return
 	}
-	troopers[k].lookWait = troopers[k].lookWait - dt
-	if troopers[k].lookWait <= 0.0 {
-		troopers[k].lookWait = 0.5
-		troopers[k].see = d < TrooperRange && f32.abs(survivalState.shared.player.y - troopers[k].y) < 4.0 && lineClear(x, troopers[k].y + 1.5, z, survivalState.shared.player.x, survivalState.shared.player.z)
+	survivalState.area.troopers[k].lookWait = survivalState.area.troopers[k].lookWait - dt
+	if survivalState.area.troopers[k].lookWait <= 0.0 {
+		survivalState.area.troopers[k].lookWait = 0.5
+		survivalState.area.troopers[k].see = d < TrooperRange && f32.abs(survivalState.shared.player.y - survivalState.area.troopers[k].y) < 4.0 && lineClear(x, survivalState.area.troopers[k].y + 1.5, z, survivalState.shared.player.x, survivalState.shared.player.z)
 	}
 	var want f32 = yawToward(dx, dz)
-	if troopers[k].leader {
+	if survivalState.area.troopers[k].leader {
 	}
-	if troopers[k].leader && troopers[k].see {
+	if survivalState.area.troopers[k].leader && survivalState.area.troopers[k].see {
 		// Lenin calls his guard down from the gallery
-		invasion.leaderCallWait = invasion.leaderCallWait - dt
-		if invasion.leaderCallWait <= 0.0 {
-			invasion.leaderCallWait = LeninGuardCallTime
+		survivalState.area.invasion.leaderCallWait = survivalState.area.invasion.leaderCallWait - dt
+		if survivalState.area.invasion.leaderCallWait <= 0.0 {
+			survivalState.area.invasion.leaderCallWait = LeninGuardCallTime
 			if troopersActive() <= TrooperMax - 2 {
 				trooperAddAt(31.0, SecretFloor, 142.0)
 				trooperAddAt(49.0, SecretFloor, 142.0)
@@ -41,25 +41,25 @@ func trooperThink(k i32, dt f32) {
 			}
 		}
 	}
-	if troopers[k].see {
-		troopers[k].state = TrooperAim
-		troopers[k].yaw = turnToward(troopers[k].yaw, want, dt * 5.0)
-		if d <= 9.0 && d > 0.1 && !troopers[k].leader {
+	if survivalState.area.troopers[k].see {
+		survivalState.area.troopers[k].state = TrooperAim
+		survivalState.area.troopers[k].yaw = turnToward(survivalState.area.troopers[k].yaw, want, dt * 5.0)
+		if d <= 9.0 && d > 0.1 && !survivalState.area.troopers[k].leader {
 			// too close: they back off a step, further off they stand
-			bx, bz, backed := bodyMove(x, z, (0.0 - dx / d) * 1.6 * dt, (0.0 - dz / d) * 1.6 * dt, 0.3, troopers[k].y, 1.8, StepHeight)
-			troopers[k].x = bx
-			troopers[k].z = bz
+			bx, bz, backed := bodyMove(x, z, (0.0 - dx / d) * 1.6 * dt, (0.0 - dz / d) * 1.6 * dt, 0.3, survivalState.area.troopers[k].y, 1.8, StepHeight)
+			survivalState.area.troopers[k].x = bx
+			survivalState.area.troopers[k].z = bz
 			if !backed {
-				troopers[k].walk = troopers[k].walk + dt * 4.0
+				survivalState.area.troopers[k].walk = survivalState.area.troopers[k].walk + dt * 4.0
 			}
 		}
-		troopers[k].shotWait = troopers[k].shotWait - dt
-		if troopers[k].shotWait <= 0.0 && f32.abs(angleWrap(want - troopers[k].yaw)) < 0.3 {
-			troopers[k].shotWait = randomBetween(1.4, 2.4)
-			if invasion.leaderAlive && !troopers[k].leader {
-				troopers[k].shotWait = troopers[k].shotWait * LeninCommandScale
+		survivalState.area.troopers[k].shotWait = survivalState.area.troopers[k].shotWait - dt
+		if survivalState.area.troopers[k].shotWait <= 0.0 && f32.abs(angleWrap(want - survivalState.area.troopers[k].yaw)) < 0.3 {
+			survivalState.area.troopers[k].shotWait = randomBetween(1.4, 2.4)
+			if survivalState.area.invasion.leaderAlive && !survivalState.area.troopers[k].leader {
+				survivalState.area.troopers[k].shotWait = survivalState.area.troopers[k].shotWait * LeninCommandScale
 			}
-			troopers[k].flash = 0.07
+			survivalState.area.troopers[k].flash = 0.07
 			printf("@sfx rifle\n")
 			var chance f32 = clampF(0.8 - d * 0.025, 0.2, 0.7)
 			var hit i32 = 0
@@ -86,15 +86,15 @@ func trooperThink(k i32, dt f32) {
 							playerHurt(8.0)
 						}
 					}
-				} else if troopers[k].leader {
+				} else if survivalState.area.troopers[k].leader {
 					playerHurt(LeninShotHurt)
 				} else {
 					playerHurt(6.0)
 				}
 			}
 			printf("@ev invader shot %d %d\n", k, hit)
-			if invasion.lineWait <= 0.0 && d < 30.0 {
-				invasion.lineWait = 7.0
+			if survivalState.area.invasion.lineWait <= 0.0 && d < 30.0 {
+				survivalState.area.invasion.lineWait = 7.0
 				var n i32 = f32.i32(random01() * 3.99)
 				var line str = survivalState.shared.invaderLines[n]
 				printf("@say Invader: \"%s\"\n", line)
@@ -104,28 +104,28 @@ func trooperThink(k i32, dt f32) {
 		}
 		return
 	}
-	if troopers[k].leader {
-		troopers[k].state = TrooperAim
+	if survivalState.area.troopers[k].leader {
+		survivalState.area.troopers[k].state = TrooperAim
 		return
 	}
-	troopers[k].state = TrooperWalk
-	troopers[k].dodge = troopers[k].dodge - dt
-	if troopers[k].dodge <= 0.0 {
-		troopers[k].yaw = turnToward(troopers[k].yaw, want, dt * 3.0)
+	survivalState.area.troopers[k].state = TrooperWalk
+	survivalState.area.troopers[k].dodge = survivalState.area.troopers[k].dodge - dt
+	if survivalState.area.troopers[k].dodge <= 0.0 {
+		survivalState.area.troopers[k].yaw = turnToward(survivalState.area.troopers[k].yaw, want, dt * 3.0)
 	}
 	var speed f32 = 2.8
-	var mx f32 = f32.sin(troopers[k].yaw) * speed * dt
-	var mz f32 = f32.cos(troopers[k].yaw) * speed * dt
-	nx, nz, blocked := bodyMove(x, z, mx, mz, 0.3, troopers[k].y, 1.8, StepHeight)
-	troopers[k].x = nx
-	troopers[k].z = nz
-	troopers[k].walk = troopers[k].walk + dt * speed * 2.6
-	if blocked && troopers[k].dodge <= 0.0 {
-		troopers[k].dodge = 1.0
+	var mx f32 = f32.sin(survivalState.area.troopers[k].yaw) * speed * dt
+	var mz f32 = f32.cos(survivalState.area.troopers[k].yaw) * speed * dt
+	nx, nz, blocked := bodyMove(x, z, mx, mz, 0.3, survivalState.area.troopers[k].y, 1.8, StepHeight)
+	survivalState.area.troopers[k].x = nx
+	survivalState.area.troopers[k].z = nz
+	survivalState.area.troopers[k].walk = survivalState.area.troopers[k].walk + dt * speed * 2.6
+	if blocked && survivalState.area.troopers[k].dodge <= 0.0 {
+		survivalState.area.troopers[k].dodge = 1.0
 		if random01() < 0.5 {
-			troopers[k].yaw = angleWrap(troopers[k].yaw + 1.2)
+			survivalState.area.troopers[k].yaw = angleWrap(survivalState.area.troopers[k].yaw + 1.2)
 		} else {
-			troopers[k].yaw = angleWrap(troopers[k].yaw - 1.2)
+			survivalState.area.troopers[k].yaw = angleWrap(survivalState.area.troopers[k].yaw - 1.2)
 		}
 	}
 }

@@ -4,20 +4,20 @@ package main
 // so the scene places what it tests.
 // task 00082 R01 Fon, 00130 R05
 func invasionSceneStart() {
-	global invasion
-	invasion.on = true
-	invasion.time = 0.0
-	invasion.squadWait = 2.0
-	invasion.moleWait = 6.0
-	invasion.zeppelinWait = 3.0
-	invasion.tremorWait = 4.0
-	invasion.lineWait = 4.0
-	invasion.musicNear = 1
-	invasion.musicWait = 1.0
+	global survivalState
+	survivalState.area.invasion.on = true
+	survivalState.area.invasion.time = 0.0
+	survivalState.area.invasion.squadWait = 2.0
+	survivalState.area.invasion.moleWait = 6.0
+	survivalState.area.invasion.zeppelinWait = 3.0
+	survivalState.area.invasion.tremorWait = 4.0
+	survivalState.area.invasion.lineWait = 4.0
+	survivalState.area.invasion.musicNear = 1
+	survivalState.area.invasion.musicWait = 1.0
 	printf("@music battle\n")
 	printf("@ev invasion start\n")
-	invasion.surfaced = true
-	invasion.squadWait = 600.0
-	invasion.moleWait = 600.0
-	invasion.zeppelinWait = 600.0
+	survivalState.area.invasion.surfaced = true
+	survivalState.area.invasion.squadWait = 600.0
+	survivalState.area.invasion.moleWait = 600.0
+	survivalState.area.invasion.zeppelinWait = 600.0
 }

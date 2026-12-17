@@ -4,45 +4,45 @@ package main
 // flicker, and tells the music when the player is near the rally.
 // task 00081 R01 Fon, 00129 R05
 func rallyUpdate(dt f32, time f32) {
-	global invasion, rallyLightOn, rallyNear, rallyLightY, rallyLightPower, rallyLightFirst, rallyTorchGone, rallyRankGone, survivalState
-	if !invasion.on {
+	global survivalState
+	if !survivalState.area.invasion.on {
 		return
 	}
-	if !rallyLightOn {
-		rallyLightOn = true
+	if !survivalState.area.rallyLightOn {
+		survivalState.area.rallyLightOn = true
 		survivalState.area.lightPickWait = 0
 		var k i32
 		for k = 0; k < RallyLightCount; k++ {
-			survivalState.area.lightY[rallyLightFirst + k] = rallyLightY[k]
+			survivalState.area.lightY[survivalState.area.rallyLightFirst + k] = survivalState.area.rallyLightY[k]
 		}
 		printf("@ev rally lit\n")
 	}
 	var j i32
 	for j = 0; j < RallyLightCount; j++ {
-		survivalState.area.lightPower[rallyLightFirst + j] = rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1
+		survivalState.area.lightPower[survivalState.area.rallyLightFirst + j] = survivalState.area.rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1
 	}
 	// turns the torch marchers near the player into
 	// troopers.
 	if !(lengthXZ(survivalState.shared.player.x - RallyX, survivalState.shared.player.z - RallyZ) > 30.0) {
 		var rallyMarchersUpdateJ i32
 		for rallyMarchersUpdateJ = 0; rallyMarchersUpdateJ < 24; rallyMarchersUpdateJ++ {
-			if !rallyTorchGone[rallyMarchersUpdateJ] {
+			if !survivalState.area.rallyTorchGone[rallyMarchersUpdateJ] {
 				var a f32 = rallyOuterAngle(rallyMarchersUpdateJ)
 				var x f32 = RallyX + f32.sin(a) * 8.6
 				var z f32 = RallyZ + f32.cos(a) * 8.6
 				if lengthXZ(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < RallyMarcherFightRange {
-					rallyTorchGone[rallyMarchersUpdateJ] = true
+					survivalState.area.rallyTorchGone[rallyMarchersUpdateJ] = true
 					rallyMarcherFight(x, z, 0.0, 0.0, 0.0)
 				}
 			}
 		}
 		for rallyMarchersUpdateJ = 0; rallyMarchersUpdateJ < RallyRanks; rallyMarchersUpdateJ++ {
-			if !rallyRankGone[rallyMarchersUpdateJ] {
+			if !survivalState.area.rallyRankGone[rallyMarchersUpdateJ] {
 				var a f32 = time * 1.1 / RallyPathRadius + i32.f32(rallyMarchersUpdateJ) * 0.34
 				var x f32 = RallyX + f32.sin(a) * RallyPathRadius
 				var z f32 = RallyZ + f32.cos(a) * RallyPathRadius
 				if lengthXZ(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < RallyMarcherFightRange {
-					rallyRankGone[rallyMarchersUpdateJ] = true
+					survivalState.area.rallyRankGone[rallyMarchersUpdateJ] = true
 					rallyMarcherFight(x + f32.cos(a) * 0.65, z - f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
 					rallyMarcherFight(x - f32.cos(a) * 0.65, z + f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
 				}
@@ -50,8 +50,8 @@ func rallyUpdate(dt f32, time f32) {
 		}
 	}
 	var near bool = !survivalState.shared.player.under && lengthXZ(survivalState.shared.player.x - RallyX, survivalState.shared.player.z - RallyZ) < 40.0
-	if near != rallyNear {
-		rallyNear = near
+	if near != survivalState.area.rallyNear {
+		survivalState.area.rallyNear = near
 		printf("@music rally %d\n", boolNumber(near))
 	}
 }

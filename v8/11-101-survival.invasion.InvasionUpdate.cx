@@ -2,45 +2,45 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func invasionUpdate(dt f32) {
-	global invasion, troopers, moles, zeppelins, survivalState
-	if !invasion.on {
+	global survivalState
+	if !survivalState.area.invasion.on {
 		return
 	}
-	invasion.time = invasion.time + dt
-	if invasion.blastGlow > 0.0 {
-		invasion.blastGlow = invasion.blastGlow - dt
-		survivalState.area.lightPower[invasion.blastLight] = f32.max(0.0, invasion.blastPower * invasion.blastGlow / BlastGlowTime)
-		if invasion.blastGlow <= 0.0 {
+	survivalState.area.invasion.time = survivalState.area.invasion.time + dt
+	if survivalState.area.invasion.blastGlow > 0.0 {
+		survivalState.area.invasion.blastGlow = survivalState.area.invasion.blastGlow - dt
+		survivalState.area.lightPower[survivalState.area.invasion.blastLight] = f32.max(0.0, survivalState.area.invasion.blastPower * survivalState.area.invasion.blastGlow / BlastGlowTime)
+		if survivalState.area.invasion.blastGlow <= 0.0 {
 			survivalState.area.lightPickWait = 0
 		}
 	}
 	// tells the page once a second whether an invader is
 	// within 35 m, so the guitars drop out in a lull (task 00048).
-	invasion.musicWait = invasion.musicWait - dt
-	if invasion.musicWait <= 0.0 {
-		invasion.musicWait = 1.0
+	survivalState.area.invasion.musicWait = survivalState.area.invasion.musicWait - dt
+	if survivalState.area.invasion.musicWait <= 0.0 {
+		survivalState.area.invasion.musicWait = 1.0
 		var near i32 = 0
 		var k i32
 		for k = 0; k < TrooperMax; k++ {
-			if (troopers[k].state == TrooperWalk || troopers[k].state == TrooperAim) && lengthXZ(troopers[k].x - survivalState.shared.player.x, troopers[k].z - survivalState.shared.player.z) < 35.0 {
+			if (survivalState.area.troopers[k].state == TrooperWalk || survivalState.area.troopers[k].state == TrooperAim) && lengthXZ(survivalState.area.troopers[k].x - survivalState.shared.player.x, survivalState.area.troopers[k].z - survivalState.shared.player.z) < 35.0 {
 				near = 1
 			}
 		}
 		for k = 0; k < MoleMax; k++ {
-			if moles[k].state != MoleNone && moles[k].state != MoleWreck && lengthXZ(moles[k].x - survivalState.shared.player.x, moles[k].z - survivalState.shared.player.z) < 35.0 {
+			if survivalState.area.moles[k].state != MoleNone && survivalState.area.moles[k].state != MoleWreck && lengthXZ(survivalState.area.moles[k].x - survivalState.shared.player.x, survivalState.area.moles[k].z - survivalState.shared.player.z) < 35.0 {
 				near = 1
 			}
 		}
 		for k = 0; k < ZeppelinMax; k++ {
-			if zeppelins[k].state == ZeppelinFly && lengthXZ(zeppelins[k].x - survivalState.shared.player.x, zeppelins[k].z - survivalState.shared.player.z) < 45.0 {
+			if survivalState.area.zeppelins[k].state == ZeppelinFly && lengthXZ(survivalState.area.zeppelins[k].x - survivalState.shared.player.x, survivalState.area.zeppelins[k].z - survivalState.shared.player.z) < 45.0 {
 				near = 1
 			}
 		}
 		if survivalState.shared.player.under {
 			near = 0
 		}
-		if near != invasion.musicNear {
-			invasion.musicNear = near
+		if near != survivalState.area.invasion.musicNear {
+			survivalState.area.invasion.musicNear = near
 			printf("@music near %d\n", near)
 		}
 	}

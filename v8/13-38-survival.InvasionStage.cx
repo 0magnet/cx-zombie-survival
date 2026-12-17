@@ -5,7 +5,7 @@ package main
 // on, more keep coming, for the frame rate under load.
 // task 00082 R01 Fon, 00130 R05
 func invasionStage(waves bool) {
-	global invasion, survivalState
+	global survivalState
 	var fx f32 = forwardX()
 	var fz f32 = forwardZ()
 	var x f32 = survivalState.shared.player.x
@@ -17,8 +17,8 @@ func invasionStage(waves bool) {
 	moleAt(1, x + fx * 26.0 + fz * 7.0, z + fz * 26.0 - fx * 7.0, yawToward(0.0 - fx, 0.0 - fz), MoleDrive)
 	zeppelinAt(0, x + fx * 48.0, 30.0, z + fz * 48.0, yawToward(0.0 - fx, 0.0 - fz))
 	if waves {
-		invasion.squadWait = 8.0
-		invasion.moleWait = 20.0
-		invasion.zeppelinWait = 16.0
+		survivalState.area.invasion.squadWait = 8.0
+		survivalState.area.invasion.moleWait = 20.0
+		survivalState.area.invasion.zeppelinWait = 16.0
 	}
 }

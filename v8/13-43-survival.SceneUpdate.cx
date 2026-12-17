@@ -2,7 +2,7 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func sceneUpdate() {
-	global game, story, farmTankHp, farm, boat, invasion, clueFound, generator, survivalState
+	global game, story, farmTankHp, farm, boat, clueFound, generator, survivalState
 	if game.sceneDone {
 		return
 	}
@@ -99,7 +99,7 @@ func sceneUpdate() {
 			guardsHold()
 			playerPlace(40.0, SecretFloor, 127.4, Pi, 0.2)
 			next = 7
-		} else if step == 7 && story.commandRoom && invasion.leaderAlive {
+		} else if step == 7 && story.commandRoom && survivalState.area.invasion.leaderAlive {
 			printf("@ev trail v6 done\n")
 			next = 8
 		}

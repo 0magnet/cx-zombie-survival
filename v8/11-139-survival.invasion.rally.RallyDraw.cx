@@ -2,8 +2,8 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func rallyDraw(cameraX f32, cameraZ f32, time f32) {
-	global invasion, rallyRankGone
-	if !invasion.on {
+	global survivalState
+	if !survivalState.area.invasion.on {
 		return
 	}
 	modelDraw(ModelStreetDressing, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
@@ -25,7 +25,7 @@ func rallyDraw(cameraX f32, cameraZ f32, time f32) {
 		var z f32 = RallyZ + f32.cos(a) * RallyPathRadius
 		var step f32 = fractOf(time * 1.1 / 1.4 + i32.f32(k) * 0.37)
 		var id i32 = ModelRallyRank + f32.i32(step * i32.f32(RallyRankFrames)) % RallyRankFrames
-		if !rallyRankGone[k] {
+		if !survivalState.area.rallyRankGone[k] {
 			modelDraw(id, x, 0.0, z, a + Pi * 0.5, 0.0, 0.0, 0.0)
 		}
 	}

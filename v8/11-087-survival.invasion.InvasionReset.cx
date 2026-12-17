@@ -2,29 +2,29 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func invasionReset() {
-	global invasion, troopers, moles, zeppelins, bombs, survivalState
-	invasion.on = false
-	invasion.time = 0.0
-	invasion.surfaced = false
-	invasion.kills = 0
-	invasion.blasts = 0
-	invasion.blastGlow = 0.0
-	invasion.leaderAlive = false
-	invasion.defeated = false
+	global survivalState
+	survivalState.area.invasion.on = false
+	survivalState.area.invasion.time = 0.0
+	survivalState.area.invasion.surfaced = false
+	survivalState.area.invasion.kills = 0
+	survivalState.area.invasion.blasts = 0
+	survivalState.area.invasion.blastGlow = 0.0
+	survivalState.area.invasion.leaderAlive = false
+	survivalState.area.invasion.defeated = false
 	var k i32
 	for k = 0; k < TrooperMax; k++ {
-		troopers[k].state = TrooperNone
+		survivalState.area.troopers[k].state = TrooperNone
 	}
 	for k = 0; k < MoleMax; k++ {
-		moles[k].state = MoleNone
+		survivalState.area.moles[k].state = MoleNone
 	}
 	for k = 0; k < ZeppelinMax; k++ {
-		zeppelins[k].state = ZeppelinNone
+		survivalState.area.zeppelins[k].state = ZeppelinNone
 	}
 	for k = 0; k < BombMax; k++ {
-		bombs[k].live = false
+		survivalState.area.bombs[k].live = false
 	}
-	if invasion.blastLight > 0 {
-		survivalState.area.lightPower[invasion.blastLight] = 0.0
+	if survivalState.area.invasion.blastLight > 0 {
+		survivalState.area.lightPower[survivalState.area.invasion.blastLight] = 0.0
 	}
 }

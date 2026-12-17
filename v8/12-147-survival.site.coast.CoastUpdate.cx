@@ -4,7 +4,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05, 00216 R16
 func coastUpdate(dt f32) {
-	global story, invasion, leninLines, boat, survivalState
+	global story, leninLines, boat, survivalState
 	boat.bob = boat.bob + dt * 2.2
 	boat.bumpWait = boat.bumpWait - dt
 	if boat.mounted {
@@ -80,14 +80,14 @@ func coastUpdate(dt f32) {
 	}
 	// the placeholder trigger that sends the player to the coast (00046):
 	// six invaders down, or ninety seconds of the invasion on the street
-	if invasion.on && !survivalState.shared.player.under {
+	if survivalState.area.invasion.on && !survivalState.shared.player.under {
 		story.surfaceTime = story.surfaceTime + dt
 	}
-	if invasion.on && !story.called && !survivalState.shared.player.under && (invasion.kills >= 6 || story.surfaceTime >= 90.0) {
+	if survivalState.area.invasion.on && !story.called && !survivalState.shared.player.under && (survivalState.area.invasion.kills >= 6 || story.surfaceTime >= 90.0) {
 		story.called = true
 		printf("@sfx radio\n")
 		storySay(0)
-		printf("@ev story call %d %d\n", invasion.kills, f32.i32(story.surfaceTime))
+		printf("@ev story call %d %d\n", survivalState.area.invasion.kills, f32.i32(story.surfaceTime))
 		goalSet(0)
 	}
 	if !story.marina && !survivalState.shared.player.under && survivalState.shared.player.z > 100.0 && survivalState.shared.player.x > 0.0 && survivalState.shared.player.x < 30.0 {
@@ -112,7 +112,7 @@ func coastUpdate(dt f32) {
 			goalSet(3)
 			story.lineWait = 3.5
 		}
-		if story.commandRoom && invasion.leaderAlive {
+		if story.commandRoom && survivalState.area.invasion.leaderAlive {
 			story.lineWait = story.lineWait - dt
 			if story.lineWait <= 0.0 {
 				story.lineWait = 7.0

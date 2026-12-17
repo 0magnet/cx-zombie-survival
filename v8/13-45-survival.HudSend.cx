@@ -2,7 +2,7 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func hudSend(dt f32) {
-	global game, cluesFound, generator, farm, invasion, farmTankHp, boat, story, moles, zeppelins, survivalState
+	global game, cluesFound, generator, farm, farmTankHp, boat, story, survivalState
 	game.hudWait = game.hudWait - dt
 	if game.hudWait > 0.0 {
 		return
@@ -30,7 +30,7 @@ func hudSend(dt f32) {
 	var n i32 = 0
 	var k i32
 	for k = 0; k < MoleMax; k++ {
-		if moles[k].state == MoleDig || moles[k].state == MoleRise || moles[k].state == MoleDrive {
+		if survivalState.area.moles[k].state == MoleDig || survivalState.area.moles[k].state == MoleRise || survivalState.area.moles[k].state == MoleDrive {
 			n++
 		}
 	}
@@ -38,12 +38,12 @@ func hudSend(dt f32) {
 	var zeppelinsActiveN i32 = 0
 	var zeppelinsActiveK i32
 	for zeppelinsActiveK = 0; zeppelinsActiveK < ZeppelinMax; zeppelinsActiveK++ {
-		if zeppelins[zeppelinsActiveK].state == ZeppelinFly || zeppelins[zeppelinsActiveK].state == ZeppelinFall {
+		if survivalState.area.zeppelins[zeppelinsActiveK].state == ZeppelinFly || survivalState.area.zeppelins[zeppelinsActiveK].state == ZeppelinFall {
 			zeppelinsActiveN++
 		}
 	}
 	var zeppelinsActive i32 = zeppelinsActiveN
-	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, tanksLeft, boolNumber(farm.destroyed), boolNumber(invasion.on), troopersActive(), molesActive, zeppelinsActive, invasion.kills, invasion.blasts, roundI(survivalState.area.bus.hp))
+	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, tanksLeft, boolNumber(farm.destroyed), boolNumber(survivalState.area.invasion.on), troopersActive(), molesActive, zeppelinsActive, survivalState.area.invasion.kills, survivalState.area.invasion.blasts, roundI(survivalState.area.bus.hp))
 	// sends the boat, the dock it is at and the goal.
 	printf("@hud boat %d dock %d bs %d goal %d base %d\n", boolNumber(boat.mounted), boatNearDock(), f32.i32(boat.speed), story.goal, boolNumber(story.inBase))
 }
