@@ -1,0 +1,12 @@
+package main
+
+// trooperAddAt puts an invading soldier at x y z, for the guards below.
+func SiteCoastTrooperAddAtFon(x f32, y f32, z f32) {
+	global survivalState
+	var k i32 = InvasionTrooperSlotFof()
+	if k < 0 {
+		return
+	}
+	survivalState.area.troopers[k] = InvasionTrooper{x: x, y: y, z: z, yaw: MathYawTowardFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z), hp: InvasionTrooperHealth, state: InvasionTrooperWalk, t: 0.0, shotWait: MathRandomBetweenFon(1.5, 3.0), lookWait: MathRandomUnitFon() * 0.5, loot: true}
+	printf("@ev invader guard %d\n", k)
+}

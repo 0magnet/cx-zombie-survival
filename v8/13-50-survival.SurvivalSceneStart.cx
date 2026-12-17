@@ -1,0 +1,16 @@
+package main
+
+// SceneStart is where a test scene puts the player, and with which weapon
+// and health. A field applies only when its flag is set.
+type SurvivalSceneStart struct {
+	placed bool
+	x f32
+	y f32
+	z f32
+	yaw f32
+	pitch f32
+	weaponSet bool
+	weapon i32
+	hpSet bool
+	hp f32
+}

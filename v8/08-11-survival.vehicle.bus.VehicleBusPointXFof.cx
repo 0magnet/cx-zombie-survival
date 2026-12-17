@@ -1,0 +1,8 @@
+package main
+
+// busPoint is where a point x forward and side to the left in the bus
+// frame lies in the world.
+func VehicleBusPointXFof(forward f32, left f32) f32 {
+	global survivalState
+	return survivalState.area.bus.x + f32.sin(survivalState.area.bus.yaw) * forward + f32.cos(survivalState.area.bus.yaw) * left
+}

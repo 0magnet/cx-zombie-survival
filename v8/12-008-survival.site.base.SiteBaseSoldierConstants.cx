@@ -1,0 +1,4 @@
+package main
+
+const SiteBaseSoldierMax i32 = 5
+const SiteBaseSoldierRange f32 = 24.0

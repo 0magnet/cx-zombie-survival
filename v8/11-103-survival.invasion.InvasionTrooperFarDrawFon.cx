@@ -1,0 +1,20 @@
+package main
+
+// trooperFarDraw is a soldier past 15 m: coat, head and hat.
+func InvasionTrooperFarDrawFon(k i32) {
+	global survivalState
+	var t *InvasionTrooper = &survivalState.area.troopers[k]
+	var lean f32 = 0.0
+	if t.state == InvasionTrooperDead || t.state == InvasionTrooperDying {
+		lean = MathPi * 0.48
+	}
+	if t.flash > 0.0 {
+		RenderObjectSetFon(t.x, t.y, t.z, t.yaw, 0.0 - lean, 0.0, false)
+		RenderPartDrawFon(0.06, 1.42, 1.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.3, 0.0, 1.0, 0.85, 0.4, RenderMaterialGlow)
+	}
+	var id i32 = InvasionModelTrooperFar
+	if t.wolf {
+		id = InvasionRallyModelTrooperWolfFar
+	}
+	RenderModelDrawFon(id, t.x, t.y, t.z, t.yaw, 0.0 - lean, 0.0, 0.0)
+}

@@ -1,0 +1,76 @@
+package main
+
+// The look of the new kinds, drawn into the world mesh.
+func WorldVerticalDrawFon(kind i32, w f32, h f32, d f32, alongX bool, r f32, g f32, b f32) {
+	if kind == WorldVerticalKindLadder {
+		var steps i32 = f32.i32((h - 0.6) / 0.3)
+		var k i32
+		if alongX {
+			RenderPartDrawFon(-0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, h, 0.06, 0.5, r, g, b, RenderMaterialMetal)
+			RenderPartDrawFon(0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, h, 0.06, 0.5, r, g, b, RenderMaterialMetal)
+			for k = 1; k <= steps; k++ {
+				RenderPartDrawFon(0.0, i32.f32(k) * 0.3, 0.0, 0.0, 0.0, 0.0, 0.5, 0.04, 0.04, 0.0, r, g, b, RenderMaterialMetal)
+			}
+		} else {
+			RenderPartDrawFon(0.0, 0.0, -0.25, 0.0, 0.0, 0.0, 0.06, h, 0.06, 0.5, r, g, b, RenderMaterialMetal)
+			RenderPartDrawFon(0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.06, h, 0.06, 0.5, r, g, b, RenderMaterialMetal)
+			for k = 1; k <= steps; k++ {
+				RenderPartDrawFon(0.0, i32.f32(k) * 0.3, 0.0, 0.0, 0.0, 0.0, 0.04, 0.04, 0.5, 0.0, r, g, b, RenderMaterialMetal)
+			}
+		}
+		return
+	}
+	if kind == WorldVerticalKindRail {
+		var length f32 = d
+		if alongX {
+			length = w
+		}
+		RenderPartDrawFon(0.0, h - 0.05, 0.0, 0.0, 0.0, 0.0, w, 0.06, d, 0.5, r, g, b, RenderMaterialMetal)
+		RenderPartDrawFon(0.0, h * 0.5, 0.0, 0.0, 0.0, 0.0, w * 0.8, 0.04, d * 0.8, 0.5, r, g, b, RenderMaterialMetal)
+		var posts i32 = f32.i32(length / 1.2) + 1
+		var p i32
+		for p = 0; p <= posts; p++ {
+			var at f32 = (i32.f32(p) / i32.f32(posts) - 0.5) * (length - 0.05)
+			if alongX {
+				RenderPartDrawFon(at, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, h, 0.05, 0.5, r, g, b, RenderMaterialMetal)
+			} else {
+				RenderPartDrawFon(0.0, 0.0, at, 0.0, 0.0, 0.0, 0.05, h, 0.05, 0.5, r, g, b, RenderMaterialMetal)
+			}
+		}
+		return
+	}
+	if kind == WorldVerticalKindGrate {
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, RenderMaterialMetal)
+		return
+	}
+	if kind == WorldVerticalKindCatwalk {
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, RenderMaterialWood)
+		if alongX {
+			RenderPartDrawFon(0.0, -0.12, d * 0.35, 0.0, 0.0, 0.0, w, 0.12, 0.08, 0.5, 0.2, 0.18, 0.16, RenderMaterialMetal)
+			RenderPartDrawFon(0.0, -0.12, 0.0 - d * 0.35, 0.0, 0.0, 0.0, w, 0.12, 0.08, 0.5, 0.2, 0.18, 0.16, RenderMaterialMetal)
+		} else {
+			RenderPartDrawFon(w * 0.35, -0.12, 0.0, 0.0, 0.0, 0.0, 0.08, 0.12, d, 0.5, 0.2, 0.18, 0.16, RenderMaterialMetal)
+			RenderPartDrawFon(0.0 - w * 0.35, -0.12, 0.0, 0.0, 0.0, 0.0, 0.08, 0.12, d, 0.5, 0.2, 0.18, 0.16, RenderMaterialMetal)
+		}
+		return
+	}
+	if kind == WorldVerticalKindLedge {
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, RenderMaterialPlain)
+		var length f32 = d
+		if alongX {
+			length = w
+		}
+		var brackets i32 = f32.i32(length / 2.5)
+		var p i32
+		for p = 0; p <= brackets; p++ {
+			var at f32 = (i32.f32(p) / i32.f32(brackets) - 0.5) * (length - 0.3)
+			if alongX {
+				RenderPartDrawFon(at, -0.35, 0.0, 0.0, 0.0, 0.0, 0.18, 0.35, d * 0.8, 0.5, r * 0.8, g * 0.8, b * 0.8, RenderMaterialPlain)
+			} else {
+				RenderPartDrawFon(0.0, -0.35, at, 0.0, 0.0, 0.0, w * 0.8, 0.35, 0.18, 0.5, r * 0.8, g * 0.8, b * 0.8, RenderMaterialPlain)
+			}
+		}
+		return
+	}
+	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, RenderMaterialMetal)
+}

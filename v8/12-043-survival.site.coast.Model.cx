@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const ModelBoat i32 = 43
-// task 00137 R06
-const ModelLenin i32 = 44

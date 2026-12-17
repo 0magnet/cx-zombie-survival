@@ -1,0 +1,26 @@
+package main
+
+// zombieWalk moves a zombie forward at speed, against the city.
+func NpcZombieWalkFon(i i32, speed f32, dt f32) {
+	global survivalState
+	var dx f32 = f32.sin(survivalState.area.zombies[i].yaw) * speed + survivalState.area.zombies[i].vx
+	var dz f32 = f32.cos(survivalState.area.zombies[i].yaw) * speed + survivalState.area.zombies[i].vz
+	nx, nz, blocked := WorldBodyMoveFof(survivalState.area.zombies[i].x, survivalState.area.zombies[i].z, dx * dt, dz * dt, 0.28, survivalState.area.zombies[i].y, 1.7, PlayerStepHeight)
+	if blocked && survivalState.area.zombies[i].state == NpcZombieIdle {
+		survivalState.area.zombies[i].wanderYaw = MathAngleWrapFof(survivalState.area.zombies[i].wanderYaw + MathPi * 0.6)
+	}
+	survivalState.area.zombies[i].x = nx
+	survivalState.area.zombies[i].z = nz
+	survivalState.area.zombies[i].walk = survivalState.area.zombies[i].walk + dt * speed * 2.6
+	ground := WorldGroundAtFof(survivalState.area.zombies[i].x, survivalState.area.zombies[i].z, 0.28, survivalState.area.zombies[i].y, PlayerStepHeight)
+	if survivalState.area.zombies[i].y > ground {
+		survivalState.area.zombies[i].vy = survivalState.area.zombies[i].vy - PlayerGravity * dt
+		survivalState.area.zombies[i].y = f32.max(ground, survivalState.area.zombies[i].y + survivalState.area.zombies[i].vy * dt)
+	} else {
+		survivalState.area.zombies[i].y = ground
+		survivalState.area.zombies[i].vy = 0.0
+	}
+	decay := MathClampFof(1.0 - dt * 5.0, 0.0, 1.0)
+	survivalState.area.zombies[i].vx = survivalState.area.zombies[i].vx * decay
+	survivalState.area.zombies[i].vz = survivalState.area.zombies[i].vz * decay
+}

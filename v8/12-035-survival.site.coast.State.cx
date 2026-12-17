@@ -1,4 +1,0 @@
-package main
-
-// task 00137 R06
-const StateBoat i32 = 11

@@ -1,7 +1,0 @@
-package main
-
-// task 00085 R01 Fof, 00133 R05
-func nearPoint(x f32, y f32, z f32, reach f32) bool {
-	global survivalState
-	return lengthXZ(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < reach && f32.abs(survivalState.shared.player.y - y) < 1.5
-}

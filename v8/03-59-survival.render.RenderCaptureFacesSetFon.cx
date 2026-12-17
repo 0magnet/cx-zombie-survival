@@ -1,0 +1,7 @@
+package main
+
+func RenderCaptureFacesSetFon(first i32, count i32) {
+	global survivalState
+	survivalState.shared.captureFaceFirst = first
+	survivalState.shared.captureFaceCount = count
+}

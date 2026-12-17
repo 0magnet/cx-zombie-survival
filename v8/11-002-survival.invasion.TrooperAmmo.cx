@@ -1,6 +1,0 @@
-package main
-
-// what a dead invader leaves: pistol rounds always, a can of food and a
-// rifle (or rifle rounds) by chance. Synth tunes the numbers.
-// task 00141 R06
-const TrooperAmmoDrop i32 = 12

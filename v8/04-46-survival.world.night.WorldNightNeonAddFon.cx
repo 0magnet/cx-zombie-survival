@@ -1,0 +1,26 @@
+package main
+
+// neonAdd adds a neon sign: a board of w by h centered at x y z, facing
+// yaw, lettered with neon sign k, and its colored light in front.
+func WorldNightNeonAddFon(k i32, x f32, y f32, z f32, yaw f32, w f32, h f32, r f32, g f32, b f32, radius f32) {
+	global survivalState
+	if survivalState.area.neonCount >= WorldNightNeonMax {
+		return
+	}
+	var n i32 = survivalState.area.neonCount
+	survivalState.area.neonX[n] = x
+	survivalState.area.neonY[n] = y
+	survivalState.area.neonZ[n] = z
+	survivalState.area.neonYaw[n] = yaw
+	survivalState.area.neonW[n] = w
+	survivalState.area.neonH[n] = h
+	survivalState.area.neonR[n] = r
+	survivalState.area.neonG[n] = g
+	survivalState.area.neonB[n] = b
+	survivalState.area.neonCount++
+	power := 1.6
+	if k == 6 {
+		power = -1.6
+	}
+	RenderLightAddFon(x + f32.sin(yaw) * 1.8, y - h * 0.3, z + f32.cos(yaw) * 1.8, radius, r, g, b, power)
+}

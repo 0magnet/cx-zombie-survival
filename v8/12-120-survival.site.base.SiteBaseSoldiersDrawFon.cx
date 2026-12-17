@@ -1,0 +1,43 @@
+package main
+
+func SiteBaseSoldiersDrawFon(cameraX f32, cameraZ f32, fx f32, fz f32) {
+	global survivalState
+	if survivalState.shared.player.under {
+		return
+	}
+	// two searchlights sweep the sky over the base, seen from
+	// the streets, so the player can find it
+	if WorldInViewFof(SiteBaseTowerLightX, SiteBaseTowerLightZ, 40.0, cameraX, cameraZ, fx, fz) {
+		var beam i32
+		for beam = 0; beam < 2; beam++ {
+			var sweep f32 = survivalState.shared.game.time * 0.35 + i32.f32(beam) * MathPi
+			RenderObjectSetFon(SiteBaseTowerLightX, SiteBaseTowerLightTop + 0.4, SiteBaseTowerLightZ, sweep, 0.0, 0.0, false)
+			RenderPartDrawFon(0.0, 0.0, 0.0, -0.45, 0.0, 0.0, 0.5, 90.0, 0.5, 0.5, 0.2, 0.21, 0.24, RenderMaterialGlow)
+		}
+	}
+	// road signs to the gate, on the avenue and by the metro kiosk
+	if MathLengthXZFof(127.0 - cameraX, -9.0 - cameraZ) < 70.0 && WorldInViewFof(127.0, -9.0, 2.0, cameraX, cameraZ, fx, fz) {
+		RenderObjectSetFon(127.0, 0.0, -9.0, 0.0, 0.0, 0.0, false)
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 3.0, 0.12, 0.5, 0.3, 0.3, 0.32, RenderMaterialMetal)
+		SiteCoastSignBoardDrawFon(SiteCoastSignBaseSouth, 127.0, 3.4, -9.0, 0.0, 2.6, 1.0, 0.2, 0.45, 0.25, RenderMaterialSign)
+	}
+	if MathLengthXZFof(40.0 - cameraX, -4.0 - cameraZ) < 70.0 && WorldInViewFof(40.0, -4.0, 2.0, cameraX, cameraZ, fx, fz) {
+		RenderObjectSetFon(40.0, 0.0, -4.0, 0.0, 0.0, 0.0, false)
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 3.0, 0.12, 0.5, 0.3, 0.3, 0.32, RenderMaterialMetal)
+		SiteCoastSignBoardDrawFon(SiteCoastSignBaseEast, 40.0, 3.4, -4.0, MathPi * 0.5, 2.6, 1.0, 0.2, 0.45, 0.25, RenderMaterialSign)
+	}
+	var s i32
+	for s = 0; s < survivalState.area.soldierCount; s++ {
+		var x f32 = survivalState.area.soldiers[s].x
+		var z f32 = survivalState.area.soldiers[s].z
+		dx := x - cameraX
+		dz := z - cameraZ
+		if dx * dx + dz * dz < 70.0 * 70.0 && WorldInViewFof(x, z, 1.0, cameraX, cameraZ, fx, fz) {
+			if dx * dx + dz * dz < 28.0 * 28.0 {
+				SiteBaseSoldierDrawFon(s)
+			} else {
+				SiteBaseSoldierFarDrawFon(s)
+			}
+		}
+	}
+}

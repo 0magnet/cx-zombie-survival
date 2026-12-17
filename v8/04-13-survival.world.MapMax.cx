@@ -1,6 +1,0 @@
-package main
-
-// task 00144 R06
-const MapMaxX f32 = 206.0
-// task 00144 R06
-const MapMaxZ f32 = 236.0

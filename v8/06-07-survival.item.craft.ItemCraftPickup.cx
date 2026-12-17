@@ -1,0 +1,9 @@
+package main
+
+type ItemCraftPickup struct {
+	x f32
+	y f32
+	z f32
+	item i32
+	taken bool
+}

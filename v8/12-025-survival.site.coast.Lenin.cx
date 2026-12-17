@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const LeninX f32 = 40.0
-// task 00137 R06
-const LeninZ f32 = 121.5

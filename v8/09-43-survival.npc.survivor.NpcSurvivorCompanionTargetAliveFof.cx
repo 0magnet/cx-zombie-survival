@@ -1,0 +1,15 @@
+package main
+
+// companionTargetAlive is whether target t of a companion can still be
+// hit: a zombie below 100, a trooper at 100 and over.
+func NpcSurvivorCompanionTargetAliveFof(t i32) bool {
+	global survivalState
+	var alive bool = false
+	if t >= 100 {
+		var state i32 = survivalState.area.troopers[t - 100].state
+		alive = state == InvasionTrooperWalk || state == InvasionTrooperAim
+	} else if t >= 0 {
+		alive = NpcZombieHittableFof(t)
+	}
+	return alive
+}

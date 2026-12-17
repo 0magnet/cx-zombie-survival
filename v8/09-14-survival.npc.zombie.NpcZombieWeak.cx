@@ -1,0 +1,4 @@
+package main
+
+// At this health or below a zombie is weak and E finishes it.
+const NpcZombieWeakHealth f32 = 35.0

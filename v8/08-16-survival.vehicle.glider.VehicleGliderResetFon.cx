@@ -1,0 +1,6 @@
+package main
+
+func VehicleGliderResetFon() {
+	global survivalState
+	survivalState.area.glider = VehicleGlider{x: -21.6, y: WorldRoofHeight, z: -21.6, yaw: MathYawTowardFof(1.0, 1.0), fuel: VehicleGliderFuelStart, engineSent: -1.0}
+}

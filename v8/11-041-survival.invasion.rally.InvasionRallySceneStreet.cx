@@ -1,0 +1,3 @@
+package main
+
+const InvasionRallySceneStreetBanners i32 = 90

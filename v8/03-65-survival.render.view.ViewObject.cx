@@ -1,8 +1,0 @@
-package main
-
-// viewObject places the next parts in camera space. The shader mirrors x
-// in camera space back, so x is to the right here.
-// task 00088 R01 Fon, 00136 R05
-func viewObject(x f32, y f32, z f32, yaw f32, pitch f32, roll f32) {
-	objectSet(x, y, z, yaw, pitch, roll, true)
-}

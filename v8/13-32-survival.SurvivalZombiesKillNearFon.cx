@@ -1,0 +1,15 @@
+package main
+
+// zombiesKillNear lays down every zombie within radius of x z, so a test
+// scene starts without them.
+func SurvivalZombiesKillNearFon(x f32, z f32, radius f32) {
+	global survivalState
+	var k i32
+	for k = 0; k < survivalState.area.zombieCount; k++ {
+		if MathLengthXZFof(survivalState.area.zombies[k].x - x, survivalState.area.zombies[k].z - z) < radius {
+			survivalState.area.zombies[k].state = NpcZombieDead
+			survivalState.area.zombies[k].fall = 1.0
+			survivalState.area.zombies[k].x = survivalState.area.zombies[k].x + 200.0
+		}
+	}
+}

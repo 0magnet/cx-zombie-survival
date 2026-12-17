@@ -1,6 +1,0 @@
-package main
-
-// task 00077 R01 Fon, 00125 R05
-func storySay(k i32) {
-	survivalSay(SayStory, k)
-}

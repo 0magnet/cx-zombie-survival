@@ -1,0 +1,21 @@
+package main
+
+func NpcZombiesDrawFon(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
+	global survivalState
+	var i i32
+	for i = 0; i < survivalState.area.zombieCount; i++ {
+		var dx f32 = survivalState.area.zombies[i].x - cameraX
+		var dz f32 = survivalState.area.zombies[i].z - cameraZ
+		// the inView test, inline: a call per zombie costs more than the
+		// test. Zombies on the other side of the street, above or below,
+		// are not drawn.
+		if dx * fx + dz * fz > -6.0 && f32.abs(survivalState.area.zombies[i].y - survivalState.shared.player.y) < 12.0 {
+			d := dx * dx + dz * dz
+			if d < 40.0 * 40.0 {
+				NpcZombieDrawFon(i, time)
+			} else if d < 76.0 * 76.0 {
+				NpcZombieFarDrawFon(i)
+			}
+		}
+	}
+}

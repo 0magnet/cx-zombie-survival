@@ -1,0 +1,7 @@
+package main
+
+const InvasionRallyModelRallyGround i32 = 56
+const InvasionRallyModelRallyCrowd i32 = 57
+const InvasionRallyModelRallyFlames i32 = 59
+const InvasionRallyModelRallyRank i32 = 63
+const InvasionRallyModelRallyArms i32 = 73

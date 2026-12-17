@@ -1,0 +1,12 @@
+package main
+
+// solidLastSet makes the solid just added non-blocking and gives it a
+// kind, if it was added.
+func WorldSolidLastSetFon(solid bool, kind i32) {
+	global survivalState
+	if !survivalState.area.solidAdded {
+		return
+	}
+	survivalState.area.solids[survivalState.area.solidCount - 1].solid = solid
+	survivalState.area.solids[survivalState.area.solidCount - 1].kind = kind
+}

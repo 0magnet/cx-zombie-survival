@@ -1,0 +1,4 @@
+package main
+
+const WorldKindWaterTank i32 = 7
+const WorldKindWaterTower i32 = 13

@@ -1,0 +1,30 @@
+package main
+
+// farmTankDraw draws a feed tank: a fat red boiler on legs with a gauge,
+// a star stencil and the pipe up to the main. Broken, it is torn open.
+func SiteFarmTankDrawFon(k i32, time f32) {
+	global survivalState
+	var f f32 = WorldUnderFloor
+	RenderObjectSetFon(survivalState.area.farmTankX[k], f, survivalState.area.farmTankZ[k], 0.0, 0.0, 0.0, false)
+	var flash f32 = survivalState.area.farm.hitFlash * 2.0
+	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.6, 0.4, 2.6, 0.5, 0.2, 0.2, 0.19, RenderMaterialMetal)
+	if survivalState.area.farmTankHp[k] <= 0.0 {
+		RenderPartDrawFon(0.0, 0.4, 0.0, 0.0, 0.0, 0.0, 2.2, 1.2, 2.2, 0.5, 0.18, 0.08, 0.06, RenderMaterialMetal)
+		RenderPartDrawFon(0.5, 1.6, 0.3, 0.5, 0.0, 0.4, 1.2, 0.9, 0.2, 0.5, 0.3, 0.07, 0.05, RenderMaterialMetal)
+		RenderPartDrawFon(-0.6, 1.5, -0.2, -0.4, 0.0, -0.5, 1.0, 1.0, 0.2, 0.5, 0.3, 0.07, 0.05, RenderMaterialMetal)
+		return
+	}
+	var r f32 = 0.72 + flash
+	RenderPartDrawFon(0.0, 0.4, 0.0, 0.0, 0.0, 0.0, 2.4, 3.0, 2.4, 0.5, r, 0.12 + flash, 0.08 + flash, RenderMaterialMetal)
+	RenderPartDrawFon(0.0, 0.4, 0.0, 0.0, MathPi * 0.25, 0.0, 2.4, 3.0, 2.4, 0.5, r, 0.12 + flash, 0.08 + flash, RenderMaterialMetal)
+	RenderPartDrawFon(0.0, 3.4, 0.0, 0.0, MathPi * 0.125, 0.0, 1.8, 0.5, 1.8, 0.5, 0.5, 0.1, 0.07, RenderMaterialMetal)
+	// rivet bands
+	RenderPartDrawFon(0.0, 1.1, 0.0, 0.0, 0.0, 0.0, 2.5, 0.12, 2.5, 0.5, 0.3, 0.28, 0.26, RenderMaterialMetal)
+	RenderPartDrawFon(0.0, 2.7, 0.0, 0.0, 0.0, 0.0, 2.5, 0.12, 2.5, 0.5, 0.3, 0.28, 0.26, RenderMaterialMetal)
+	// the gold hammer and sickle on the front (task 00068)
+	InvasionRallyEmblemPlaceFon(0.0, 1.9, 1.2, 0.0, 0.0, 0.42)
+	InvasionRallyHammerSickleDrawFon(0.0, 0.95, 0.75, 0.15, RenderMaterialPlain, 0)
+	// the pressure gauge, its needle trembles
+	RenderPartDrawFon(0.8, 1.4, 1.0, 0.0, MathPi * 0.25, 0.0, 0.4, 0.4, 0.06, 0.0, 0.9, 0.88, 0.8, RenderMaterialPlain)
+	RenderPartDrawFon(0.8, 1.4, 1.04, 0.0, MathPi * 0.25, f32.sin(time * 9.0 + i32.f32(k)) * 0.5 + (SiteFarmTankHealth - survivalState.area.farmTankHp[k]) * 0.01, 0.03, 0.17, 0.02, -0.5, 0.8, 0.05, 0.05, RenderMaterialPlain)
+}

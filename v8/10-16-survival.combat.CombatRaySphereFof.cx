@@ -1,0 +1,16 @@
+package main
+
+func CombatRaySphereFof(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, sx f32, sy f32, sz f32, radius f32) f32 {
+	lx := sx - ox
+	ly := sy - oy
+	lz := sz - oz
+	t := lx * dx + ly * dy + lz * dz
+	if t < 0.0 {
+		return -1.0
+	}
+	d2 := lx * lx + ly * ly + lz * lz - t * t
+	if d2 > radius * radius {
+		return -1.0
+	}
+	return t
+}

@@ -1,4 +1,0 @@
-package main
-
-// task 00144 R06
-const GridItemMax i32 = 40000

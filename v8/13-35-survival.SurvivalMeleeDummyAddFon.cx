@@ -1,0 +1,14 @@
+package main
+
+// meleeDummyAdd adds a zombie that stands still and does not die, for the
+// melee scenes, and prints its index under a name for the tests.
+func SurvivalMeleeDummyAddFon(x f32, z f32, name str) {
+	global survivalState
+	NpcZombieAddFon(x, z, survivalState.area.zombieCount % 8)
+	var i i32 = survivalState.area.zombieCount - 1
+	survivalState.area.zombies[i].state = NpcZombieChase
+	survivalState.area.zombies[i].speed = 0.0
+	survivalState.area.zombies[i].hp = 1000.0
+	survivalState.area.zombies[i].yaw = MathYawTowardFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z)
+	printf("@ev dummy %s %d\n", name, i)
+}

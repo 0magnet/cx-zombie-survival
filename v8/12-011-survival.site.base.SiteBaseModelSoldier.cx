@@ -1,0 +1,3 @@
+package main
+
+const SiteBaseModelSoldierFar i32 = 42

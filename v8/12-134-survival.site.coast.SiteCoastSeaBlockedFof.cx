@@ -1,0 +1,19 @@
+package main
+
+// seaBlocked is whether a body standing at feet may not go to x z: the
+// sea, outside the pier, the rig's dock and its deck.
+func SiteCoastSeaBlockedFof(x f32, z f32, feet f32) bool {
+	if z <= SiteCoastShoreZ || feet < -1.0 {
+		return false
+	}
+	if x > SiteCoastPierX0 && x < SiteCoastPierX1 && z < SiteCoastPierZ1 && feet < 3.0 {
+		return false
+	}
+	if x > SiteCoastDockX0 && x < SiteCoastDockX1 && z > SiteCoastDockZ0 && z < SiteCoastDockZ1 && feet < 3.0 {
+		return false
+	}
+	if x > SiteCoastRigX0 && x < SiteCoastRigX1 && z > SiteCoastRigZ0 && z < SiteCoastRigZ1 && feet > 6.0 {
+		return false
+	}
+	return true
+}

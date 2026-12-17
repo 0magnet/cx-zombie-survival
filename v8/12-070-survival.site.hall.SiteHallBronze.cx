@@ -1,0 +1,5 @@
+package main
+
+const SiteHallBronzeR f32 = 0.56
+const SiteHallBronzeG f32 = 0.38
+const SiteHallBronzeB f32 = 0.2

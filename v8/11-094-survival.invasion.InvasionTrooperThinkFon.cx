@@ -1,0 +1,129 @@
+package main
+
+// trooperThink walks a soldier toward the player until it sees the player
+// within range, then it stops and fires. It looks again twice a second.
+func InvasionTrooperThinkFon(k i32, dt f32) {
+	global survivalState
+	var x f32 = survivalState.area.troopers[k].x
+	var z f32 = survivalState.area.troopers[k].z
+	var dx f32 = survivalState.shared.player.x - x
+	var dz f32 = survivalState.shared.player.z - z
+	var d f32 = MathLengthXZFof(dx, dz)
+	if d > 90.0 && survivalState.area.troopers[k].leader {
+		return
+	}
+	if d > 90.0 {
+		survivalState.area.troopers[k].state = InvasionTrooperNone
+		return
+	}
+	if (survivalState.shared.player.under && !survivalState.area.story.inBase) || survivalState.shared.player.state == PlayerStateDead {
+		return
+	}
+	survivalState.area.troopers[k].lookWait = survivalState.area.troopers[k].lookWait - dt
+	if survivalState.area.troopers[k].lookWait <= 0.0 {
+		survivalState.area.troopers[k].lookWait = 0.5
+		survivalState.area.troopers[k].see = d < InvasionTrooperRange && f32.abs(survivalState.shared.player.y - survivalState.area.troopers[k].y) < 4.0 && WorldLineOpenFof(x, survivalState.area.troopers[k].y + 1.5, z, survivalState.shared.player.x, survivalState.shared.player.z)
+	}
+	var want f32 = MathYawTowardFof(dx, dz)
+	if survivalState.area.troopers[k].leader {
+	}
+	if survivalState.area.troopers[k].leader && survivalState.area.troopers[k].see {
+		// Lenin calls his guard down from the gallery
+		survivalState.area.invasion.leaderCallWait = survivalState.area.invasion.leaderCallWait - dt
+		if survivalState.area.invasion.leaderCallWait <= 0.0 {
+			survivalState.area.invasion.leaderCallWait = InvasionLeninGuardCallTime
+			if InvasionTroopersActiveFof() <= InvasionTrooperMax - 2 {
+				SiteCoastTrooperAddAtFon(31.0, SiteCoastSecretFloor, 142.0)
+				SiteCoastTrooperAddAtFon(49.0, SiteCoastSecretFloor, 142.0)
+				printf("@say Lenin: \"Guards! To me!\"\n")
+				printf("@ev lenin guards\n")
+			}
+		}
+	}
+	if survivalState.area.troopers[k].see {
+		survivalState.area.troopers[k].state = InvasionTrooperAim
+		survivalState.area.troopers[k].yaw = MathTurnTowardFof(survivalState.area.troopers[k].yaw, want, dt * 5.0)
+		if d <= 9.0 && d > 0.1 && !survivalState.area.troopers[k].leader {
+			// too close: they back off a step, further off they stand
+			bx, bz, backed := WorldBodyMoveFof(x, z, (0.0 - dx / d) * 1.6 * dt, (0.0 - dz / d) * 1.6 * dt, 0.3, survivalState.area.troopers[k].y, 1.8, PlayerStepHeight)
+			survivalState.area.troopers[k].x = bx
+			survivalState.area.troopers[k].z = bz
+			if !backed {
+				survivalState.area.troopers[k].walk = survivalState.area.troopers[k].walk + dt * 4.0
+			}
+		}
+		survivalState.area.troopers[k].shotWait = survivalState.area.troopers[k].shotWait - dt
+		if survivalState.area.troopers[k].shotWait <= 0.0 && f32.abs(MathAngleWrapFof(want - survivalState.area.troopers[k].yaw)) < 0.3 {
+			survivalState.area.troopers[k].shotWait = MathRandomBetweenFon(1.4, 2.4)
+			if survivalState.area.invasion.leaderAlive && !survivalState.area.troopers[k].leader {
+				survivalState.area.troopers[k].shotWait = survivalState.area.troopers[k].shotWait * InvasionLeninCommandScale
+			}
+			survivalState.area.troopers[k].flash = 0.07
+			printf("@sfx rifle\n")
+			var chance f32 = MathClampFof(0.8 - d * 0.025, 0.2, 0.7)
+			var hit i32 = 0
+			if MathRandomUnitFon() < chance {
+				hit = 1
+				if survivalState.shared.player.state == PlayerStateBus {
+					// takes health off the bus, from blasts and rifle rounds in the
+					// invasion; the plates take half of it. At none it is a wreck: the driver
+					// is thrown out and it does not drive again (task 00033, the damage half).
+					if !survivalState.area.bus.wrecked {
+						var taken f32 = 2.0
+						if survivalState.area.bus.plates {
+							taken = 2.0 * 0.5
+						}
+						survivalState.area.bus.hp = survivalState.area.bus.hp - taken
+						printf("@sfx clang\n")
+						printf("@ev bus hurt %d\n", SurvivalRoundFof(f32.max(0.0, survivalState.area.bus.hp)))
+						if !(survivalState.area.bus.hp > 0.0) {
+							survivalState.area.bus.hp = 0.0
+							survivalState.area.bus.wrecked = true
+							printf("@ev bus wrecked\n")
+							printf("@say The bus is done for. Out, now!\n")
+							VehicleBusLeaveFon()
+							PlayerHurtFon(8.0)
+						}
+					}
+				} else if survivalState.area.troopers[k].leader {
+					PlayerHurtFon(InvasionLeninShotHurt)
+				} else {
+					PlayerHurtFon(6.0)
+				}
+			}
+			printf("@ev invader shot %d %d\n", k, hit)
+			if survivalState.area.invasion.lineWait <= 0.0 && d < 30.0 {
+				survivalState.area.invasion.lineWait = 7.0
+				var n i32 = f32.i32(MathRandomUnitFon() * 3.99)
+				SurvivalSayFon(SurvivalSayInvader, n)
+				printf("@sfx invader\n")
+				printf("@ev invader line %d\n", n)
+			}
+		}
+		return
+	}
+	if survivalState.area.troopers[k].leader {
+		survivalState.area.troopers[k].state = InvasionTrooperAim
+		return
+	}
+	survivalState.area.troopers[k].state = InvasionTrooperWalk
+	survivalState.area.troopers[k].dodge = survivalState.area.troopers[k].dodge - dt
+	if survivalState.area.troopers[k].dodge <= 0.0 {
+		survivalState.area.troopers[k].yaw = MathTurnTowardFof(survivalState.area.troopers[k].yaw, want, dt * 3.0)
+	}
+	var speed f32 = 2.8
+	var mx f32 = f32.sin(survivalState.area.troopers[k].yaw) * speed * dt
+	var mz f32 = f32.cos(survivalState.area.troopers[k].yaw) * speed * dt
+	nx, nz, blocked := WorldBodyMoveFof(x, z, mx, mz, 0.3, survivalState.area.troopers[k].y, 1.8, PlayerStepHeight)
+	survivalState.area.troopers[k].x = nx
+	survivalState.area.troopers[k].z = nz
+	survivalState.area.troopers[k].walk = survivalState.area.troopers[k].walk + dt * speed * 2.6
+	if blocked && survivalState.area.troopers[k].dodge <= 0.0 {
+		survivalState.area.troopers[k].dodge = 1.0
+		if MathRandomUnitFon() < 0.5 {
+			survivalState.area.troopers[k].yaw = MathAngleWrapFof(survivalState.area.troopers[k].yaw + 1.2)
+		} else {
+			survivalState.area.troopers[k].yaw = MathAngleWrapFof(survivalState.area.troopers[k].yaw - 1.2)
+		}
+	}
+}

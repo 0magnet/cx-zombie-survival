@@ -1,0 +1,3 @@
+package main
+
+const ItemCraftPickupMax i32 = 48

@@ -1,8 +1,0 @@
-package main
-
-// task 00137 R06
-const GraniteR f32 = 0.26
-// task 00137 R06
-const GraniteG f32 = 0.07
-// task 00137 R06
-const GraniteB f32 = 0.06

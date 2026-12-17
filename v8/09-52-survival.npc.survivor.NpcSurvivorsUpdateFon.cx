@@ -1,0 +1,543 @@
+package main
+
+func NpcSurvivorsUpdateFon(dt f32) {
+	global survivalState
+	if PlayerKeyPressedFof(PlayerKeyFollow) {
+		// gives an order to every found survivor in earshot. The
+		// panicky type does as told, the girl boss the opposite.
+		var girlBossHeard bool = false
+		var anyHeard bool = false
+		var k i32
+		for k = 0; k < survivalState.area.survivorCount; k++ {
+			if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && MathLengthXZFof(survivalState.area.survivors[k].x - survivalState.shared.player.x, survivalState.area.survivors[k].z - survivalState.shared.player.z) < 40.0 {
+				var effective i32 = NpcSurvivorOrderFollow
+				if survivalState.area.survivors[k].kind == NpcSurvivorGirlBoss {
+					effective = 1 - NpcSurvivorOrderFollow
+					girlBossHeard = true
+				}
+				anyHeard = true
+				survivalState.area.survivors[k].order = effective
+				if effective == NpcSurvivorOrderStay {
+					survivalState.area.survivors[k].homeX = survivalState.area.survivors[k].x
+					survivalState.area.survivors[k].homeZ = survivalState.area.survivors[k].z
+				}
+				printf("@ev order %d %d\n", k, effective)
+			}
+		}
+		if !anyHeard {
+			printf("@say \"Follow me!\"  (Nobody is with you to hear it.)\n")
+		} else if girlBossHeard && NpcSurvivorOrderFollow == NpcSurvivorOrderFollow {
+			printf("@say \"Follow me!\"  (The girl boss plants her feet and stays.)\n")
+		} else if girlBossHeard {
+			printf("@say \"Follow me!\"  (The girl boss comes right after you.)\n")
+		} else if NpcSurvivorOrderFollow == NpcSurvivorOrderFollow {
+			printf("@say \"Follow me!\"  (She follows you.)\n")
+		} else {
+			printf("@say \"Follow me!\"  (She stays put.)\n")
+		}
+	}
+	if PlayerKeyPressedFof(PlayerKeyStay) {
+		var girlBossHeard bool = false
+		var anyHeard bool = false
+		var k i32
+		for k = 0; k < survivalState.area.survivorCount; k++ {
+			if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && MathLengthXZFof(survivalState.area.survivors[k].x - survivalState.shared.player.x, survivalState.area.survivors[k].z - survivalState.shared.player.z) < 40.0 {
+				var effective i32 = NpcSurvivorOrderStay
+				if survivalState.area.survivors[k].kind == NpcSurvivorGirlBoss {
+					effective = 1 - NpcSurvivorOrderStay
+					girlBossHeard = true
+				}
+				anyHeard = true
+				survivalState.area.survivors[k].order = effective
+				if effective == NpcSurvivorOrderStay {
+					survivalState.area.survivors[k].homeX = survivalState.area.survivors[k].x
+					survivalState.area.survivors[k].homeZ = survivalState.area.survivors[k].z
+				}
+				printf("@ev order %d %d\n", k, effective)
+			}
+		}
+		if !anyHeard {
+			printf("@say \"Stay here!\"  (Nobody is with you to hear it.)\n")
+		} else if girlBossHeard && NpcSurvivorOrderStay == NpcSurvivorOrderFollow {
+			printf("@say \"Stay here!\"  (The girl boss plants her feet and stays.)\n")
+		} else if girlBossHeard {
+			printf("@say \"Stay here!\"  (The girl boss comes right after you.)\n")
+		} else if NpcSurvivorOrderStay == NpcSurvivorOrderFollow {
+			printf("@say \"Stay here!\"  (She follows you.)\n")
+		} else {
+			printf("@say \"Stay here!\"  (She stays put.)\n")
+		}
+	}
+	NpcSurvivorCompanionsRideFon()
+	var i i32
+	for i = 0; i < survivalState.area.survivorCount; i++ {
+		survivalState.area.survivors[i].sayWait = survivalState.area.survivors[i].sayWait - dt
+		if survivalState.area.survivors[i].riding {
+			survivalState.area.survivors[i].moving = false
+		} else if survivalState.area.survivors[i].climb {
+			// moves a companion up her ladder and off the top.
+			var l i32 = survivalState.area.survivors[i].ladder
+			survivalState.area.survivors[i].yaw = MathYawTowardFof(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
+			survivalState.area.survivors[i].y = survivalState.area.survivors[i].y + WorldVerticalLadderSurvivorSpeed * dt
+			survivalState.area.survivors[i].walk = survivalState.area.survivors[i].walk + dt * 4.0
+			survivalState.area.survivors[i].vy = 0.0
+			survivalState.area.survivors[i].moving = true
+			if survivalState.area.survivors[i].y >= survivalState.area.ladderTop[l] {
+				survivalState.area.survivors[i].y = survivalState.area.ladderTop[l]
+				survivalState.area.survivors[i].x = survivalState.area.ladderExitX[l]
+				survivalState.area.survivors[i].z = survivalState.area.ladderExitZ[l]
+				survivalState.area.survivors[i].climb = false
+				printf("@ev survivor ladder top %d %d\n", i, l)
+			}
+		} else if survivalState.area.survivors[i].hp > 0.0 && (survivalState.area.survivors[i].found || (survivalState.area.survivors[i].x - survivalState.shared.player.x) * (survivalState.area.survivors[i].x - survivalState.shared.player.x) + (survivalState.area.survivors[i].z - survivalState.shared.player.z) * (survivalState.area.survivors[i].z - survivalState.shared.player.z) <= 35.0 * 35.0) {
+			if survivalState.area.survivors[i].kind == NpcSurvivorGirlBoss {
+				survivalState.area.survivors[i].moving = false
+				survivalState.area.survivors[i].cryWait = survivalState.area.survivors[i].cryWait - dt
+				survivalState.area.survivors[i].scanWait = survivalState.area.survivors[i].scanWait - dt
+				survivalState.area.survivors[i].shout = survivalState.area.survivors[i].shout - dt
+				survivalState.area.survivors[i].hurtWait = survivalState.area.survivors[i].hurtWait - dt
+				if survivalState.area.survivors[i].hurtWait <= 0.0 && survivalState.area.survivors[i].hp < survivalState.area.survivors[i].hpMax {
+					survivalState.area.survivors[i].hp = f32.min(survivalState.area.survivors[i].hpMax, survivalState.area.survivors[i].hp + 4.0 * dt)
+				}
+				var sx f32 = survivalState.area.survivors[i].x
+				var sz f32 = survivalState.area.survivors[i].z
+				pd := MathLengthXZFof(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz)
+				var survivorFound bool
+				if survivalState.area.survivors[i].found {
+					survivorFound = true
+				} else {
+					var dy f32 = survivalState.shared.player.y - survivalState.area.survivors[i].y
+					if MathLengthXZFof(survivalState.shared.player.x - survivalState.area.survivors[i].x, survivalState.shared.player.z - survivalState.area.survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && survivalState.shared.player.state != PlayerStateDead {
+						survivalState.area.survivors[i].found = true
+						survivalState.area.survivors[i].order = NpcSurvivorOrderFollow
+						printf("@sfx pickup\n")
+						printf("@ev found %d\n", i)
+						if survivalState.area.survivors[i].kind == NpcSurvivorPanicky {
+							survivalState.area.survivors[i].burst = NpcSurvivorBurstRun
+							survivalState.area.survivors[i].burstTime = 2.0
+							NpcSurvivorSayFon(i, NpcSurvivorLineThanks)
+						} else {
+							printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
+						}
+						survivorFound = true
+					} else {
+						survivorFound = false
+					}
+				}
+				var joined bool = survivorFound
+				// she looks around a few times a second, seldom when far from the player
+				if survivalState.area.survivors[i].scanWait <= 0.0 {
+					survivalState.area.survivors[i].scanWait = 0.35
+					if pd > 70.0 {
+						survivalState.area.survivors[i].scanWait = 1.5
+					}
+					// is the nearest zombie in her view: ahead of her within 24
+					// meters with nothing in the way, or any within 5 meters. -1 for none.
+					var girlBossSpotSx f32 = survivalState.area.survivors[i].x
+					var sy f32 = survivalState.area.survivors[i].y
+					var girlBossSpotSz f32 = survivalState.area.survivors[i].z
+					var yaw f32 = survivalState.area.survivors[i].yaw
+					ax := f32.sin(yaw)
+					az := f32.cos(yaw)
+					best := -1
+					bestDistance := 24.0
+					var k i32
+					for k = 0; k < survivalState.area.zombieCount; k++ {
+						if NpcZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 3.0 {
+							var dx f32 = survivalState.area.zombies[k].x - girlBossSpotSx
+							var dz f32 = survivalState.area.zombies[k].z - girlBossSpotSz
+							d := MathLengthXZFof(dx, dz)
+							// v5: past arm's length only a zombie the player sees too (6620, task 00026)
+							// is whether x z is in the player's view: ahead within about
+							// 55 degrees either side, within 45 m, with no wall between (task 00026).
+							var playerSees bool
+							if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
+								var playerSeesDx f32 = survivalState.area.zombies[k].x - survivalState.shared.player.x
+								var playerSeesDz f32 = survivalState.area.zombies[k].z - survivalState.shared.player.z
+								var playerSeesD f32 = MathLengthXZFof(playerSeesDx, playerSeesDz)
+								if playerSeesD > 45.0 {
+									playerSees = false
+								} else if playerSeesD < 1.0 {
+									playerSees = true
+								} else if playerSeesDx * PlayerForwardXFof() + playerSeesDz * PlayerForwardZFof() < playerSeesD * 0.57 {
+									playerSees = false
+								} else {
+									playerSees = WorldLineOpenFof(survivalState.shared.player.x, survivalState.shared.player.y + 1.5, survivalState.shared.player.z, survivalState.area.zombies[k].x, survivalState.area.zombies[k].z)
+								}
+							}
+							if d < bestDistance && (d < 5.0 || playerSees) {
+								if WorldLineOpenFof(girlBossSpotSx, sy + 1.4, girlBossSpotSz, survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) {
+									best = k
+									bestDistance = d
+								}
+							}
+						}
+					}
+					// troopers too, as 100 and up
+					for k = 0; k < InvasionTrooperMax; k++ {
+						if (survivalState.area.troopers[k].state == InvasionTrooperWalk || survivalState.area.troopers[k].state == InvasionTrooperAim) && f32.abs(survivalState.area.troopers[k].y - sy) < 3.0 {
+							var dx f32 = survivalState.area.troopers[k].x - girlBossSpotSx
+							var dz f32 = survivalState.area.troopers[k].z - girlBossSpotSz
+							d := MathLengthXZFof(dx, dz)
+							// v5: past arm's length only a zombie the player sees too (6620, task 00026)
+							// is whether x z is in the player's view: ahead within about
+							// 55 degrees either side, within 45 m, with no wall between (task 00026).
+							var playerSees bool
+							if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
+								var playerSeesDx f32 = survivalState.area.troopers[k].x - survivalState.shared.player.x
+								var playerSeesDz f32 = survivalState.area.troopers[k].z - survivalState.shared.player.z
+								var playerSeesD f32 = MathLengthXZFof(playerSeesDx, playerSeesDz)
+								if playerSeesD > 45.0 {
+									playerSees = false
+								} else if playerSeesD < 1.0 {
+									playerSees = true
+								} else if playerSeesDx * PlayerForwardXFof() + playerSeesDz * PlayerForwardZFof() < playerSeesD * 0.57 {
+									playerSees = false
+								} else {
+									playerSees = WorldLineOpenFof(survivalState.shared.player.x, survivalState.shared.player.y + 1.5, survivalState.shared.player.z, survivalState.area.troopers[k].x, survivalState.area.troopers[k].z)
+								}
+							}
+							if d < bestDistance && (d < 5.0 || playerSees) {
+								if WorldLineOpenFof(girlBossSpotSx, sy + 1.4, girlBossSpotSz, survivalState.area.troopers[k].x, survivalState.area.troopers[k].z) {
+									best = 100 + k
+									bestDistance = d
+								}
+							}
+						}
+					}
+					var girlBossSpot i32 = best
+					var spotted i32 = girlBossSpot
+					if spotted >= 0 && spotted != survivalState.area.survivors[i].target {
+						if survivalState.area.survivors[i].cryWait <= 0.0 {
+							survivalState.area.survivors[i].cryWait = 7.0
+							survivalState.area.survivors[i].shout = 1.4
+							if pd < 60.0 {
+								NpcSurvivorSayFon(i, NpcSurvivorLineOppress)
+								printf("@sfx battlecry\n")
+							}
+						}
+						printf("@ev charge %d %d\n", i, spotted)
+					}
+					if spotted >= 0 {
+						survivalState.area.survivors[i].target = spotted
+					}
+				}
+				var t i32 = survivalState.area.survivors[i].target
+				if NpcSurvivorCompanionTargetAliveFof(t) {
+					survivalState.area.survivors[i].burst = NpcSurvivorBurstAttack
+					var survivorChargeT i32 = survivalState.area.survivors[i].target
+					if !NpcSurvivorCompanionTargetAliveFof(survivorChargeT) {
+						survivalState.area.survivors[i].target = -1
+						survivalState.area.survivors[i].burst = NpcSurvivorBurstStop
+					} else {
+						zx, zy, zz := NpcSurvivorCompanionTargetSpotFof(survivorChargeT)
+						var survivorChargeSx f32 = survivalState.area.survivors[i].x
+						var survivorChargeSz f32 = survivalState.area.survivors[i].z
+						zd := MathLengthXZFof(zx - survivorChargeSx, zz - survivorChargeSz)
+						if zd > 1.25 {
+							NpcSurvivorWalkToFon(i, zx, zy, zz, 6.4, dt)
+						} else {
+							survivalState.area.survivors[i].yaw = MathTurnTowardFof(survivalState.area.survivors[i].yaw, MathYawTowardFof(zx - survivorChargeSx, zz - survivorChargeSz), dt * 8.0)
+							if survivalState.area.survivors[i].panSwing < 0.0 {
+								survivalState.area.survivors[i].panSwing = 0.0
+								survivalState.area.survivors[i].panHit = false
+							}
+						}
+					}
+				} else {
+					survivalState.area.survivors[i].target = -1
+					survivalState.area.survivors[i].burst = NpcSurvivorBurstStop
+					if joined && survivalState.area.survivors[i].order == NpcSurvivorOrderFollow && survivalState.shared.player.state != PlayerStateGlide && pd < 60.0 {
+						fx := PlayerForwardXFof()
+						fz := PlayerForwardZFof()
+						side := i32.f32(i - 1) * 1.3
+						var tx f32 = survivalState.shared.player.x - fx * 2.0 - fz * side
+						var tz f32 = survivalState.shared.player.z - fz * 2.0 + fx * side
+						if MathLengthXZFof(tx - sx, tz - sz) > 1.4 || survivalState.shared.player.y > survivalState.area.survivors[i].y + 1.5 {
+							survivalState.area.survivors[i].burst = NpcSurvivorBurstRun
+							NpcSurvivorWalkToFon(i, tx, survivalState.shared.player.y, tz, 6.0, dt)
+						}
+					} else {
+						var hx f32 = survivalState.area.survivors[i].homeX
+						var hz f32 = survivalState.area.survivors[i].homeZ
+						if MathLengthXZFof(hx - sx, hz - sz) > 1.0 {
+							survivalState.area.survivors[i].burst = NpcSurvivorBurstRun
+							var hy f32 = survivalState.area.survivors[i].y
+							NpcSurvivorWalkToFon(i, hx, hy, hz, 4.0, dt)
+						} else {
+							survivalState.area.survivors[i].yaw = MathTurnTowardFof(survivalState.area.survivors[i].yaw, MathYawTowardFof(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz), dt * 1.5)
+						}
+					}
+				}
+			} else {
+				var panickyUpdateDone bool
+				survivalState.area.survivors[i].moving = false
+				var sx f32 = survivalState.area.survivors[i].x
+				var sz f32 = survivalState.area.survivors[i].z
+				pd := MathLengthXZFof(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz)
+				if !survivalState.area.survivors[i].found {
+					// checks whether the player has reached survivor i.
+					var survivorFound bool
+					if survivalState.area.survivors[i].found {
+						survivorFound = true
+					} else {
+						var dy f32 = survivalState.shared.player.y - survivalState.area.survivors[i].y
+						if MathLengthXZFof(survivalState.shared.player.x - survivalState.area.survivors[i].x, survivalState.shared.player.z - survivalState.area.survivors[i].z) < 3.5 && f32.abs(dy) < 1.6 && survivalState.shared.player.state != PlayerStateDead {
+							survivalState.area.survivors[i].found = true
+							survivalState.area.survivors[i].order = NpcSurvivorOrderFollow
+							printf("@sfx pickup\n")
+							printf("@ev found %d\n", i)
+							if survivalState.area.survivors[i].kind == NpcSurvivorPanicky {
+								survivalState.area.survivors[i].burst = NpcSurvivorBurstRun
+								survivalState.area.survivors[i].burstTime = 2.0
+								NpcSurvivorSayFon(i, NpcSurvivorLineThanks)
+							} else {
+								printf("@say (The girl boss joins you. G: follow me, H: stay here.)\n")
+							}
+							survivorFound = true
+						} else {
+							survivorFound = false
+						}
+					}
+					if survivorFound {
+						panickyUpdateDone = true
+					}
+					if !panickyUpdateDone {
+						// is the closest zombie survivor i could fight, and
+						// how far it is.
+						best := -1
+						bestDistance := 1000.0
+						var survivorNearestZombieSx f32 = survivalState.area.survivors[i].x
+						var sy f32 = survivalState.area.survivors[i].y
+						var survivorNearestZombieSz f32 = survivalState.area.survivors[i].z
+						var k i32
+						for k = 0; k < survivalState.area.zombieCount; k++ {
+							if NpcZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 1.5 {
+								d := MathLengthXZFof(survivalState.area.zombies[k].x - survivorNearestZombieSx, survivalState.area.zombies[k].z - survivorNearestZombieSz)
+								if d < bestDistance {
+									best = k
+									bestDistance = d
+								}
+							}
+						}
+						// troopers too, as 100 and up
+						for k = 0; k < InvasionTrooperMax; k++ {
+							if (survivalState.area.troopers[k].state == InvasionTrooperWalk || survivalState.area.troopers[k].state == InvasionTrooperAim) && f32.abs(survivalState.area.troopers[k].y - sy) < 1.5 {
+								d := MathLengthXZFof(survivalState.area.troopers[k].x - survivorNearestZombieSx, survivalState.area.troopers[k].z - survivorNearestZombieSz)
+								if d < bestDistance {
+									best = 100 + k
+									bestDistance = d
+								}
+							}
+						}
+						nearest := best
+						nd := bestDistance
+						if nearest >= 0 && survivalState.area.survivors[i].sayWait <= 0.0 && pd < 30.0 && nd < 12.0 {
+							survivalState.area.survivors[i].line = (survivalState.area.survivors[i].line + 1) % 5
+							var line i32 = survivalState.area.survivors[i].line
+							if line == 0 {
+								NpcSurvivorSayFon(i, NpcSurvivorLineScream)
+							} else if line == 1 {
+								NpcSurvivorSayFon(i, NpcSurvivorLineEverywhere)
+							} else if line == 2 {
+								NpcSurvivorSayFon(i, NpcSurvivorLineStars)
+							} else if line == 3 {
+								NpcSurvivorSayFon(i, NpcSurvivorLineHair)
+							} else {
+								NpcSurvivorSayFon(i, NpcSurvivorLineNag)
+							}
+							printf("@sfx scream\n")
+							var x f32 = survivalState.area.survivors[i].x
+							var z f32 = survivalState.area.survivors[i].z
+							NpcZombiesAlertFon(x, z, 14.0)
+							survivalState.area.survivors[i].sayWait = MathRandomBetweenFon(4.0, 7.0)
+						}
+						survivalState.area.survivors[i].yaw = MathTurnTowardFof(survivalState.area.survivors[i].yaw, MathYawTowardFof(survivalState.shared.player.x - sx, survivalState.shared.player.z - sz), dt * 1.5)
+						survivalState.area.survivors[i].walk = survivalState.area.survivors[i].walk + dt * 6.0
+					}
+				} else {
+					var following bool = survivalState.area.survivors[i].order == NpcSurvivorOrderFollow
+					if following && (pd > 45.0 || survivalState.shared.player.state == PlayerStateGlide) {
+						if !survivalState.area.survivors[i].leftBehind {
+							survivalState.area.survivors[i].leftBehind = true
+							NpcSurvivorSayFon(i, NpcSurvivorLinePlea)
+						}
+						survivalState.area.survivors[i].burst = NpcSurvivorBurstStop
+					} else {
+						survivalState.area.survivors[i].leftBehind = false
+						survivalState.area.survivors[i].burstTime = survivalState.area.survivors[i].burstTime - dt
+						best := -1
+						bestDistance := 1000.0
+						var survivorNearestZombieSx f32 = survivalState.area.survivors[i].x
+						var sy f32 = survivalState.area.survivors[i].y
+						var survivorNearestZombieSz f32 = survivalState.area.survivors[i].z
+						var k i32
+						for k = 0; k < survivalState.area.zombieCount; k++ {
+							if NpcZombieHittableFof(k) && f32.abs(survivalState.area.zombies[k].y - sy) < 1.5 {
+								d := MathLengthXZFof(survivalState.area.zombies[k].x - survivorNearestZombieSx, survivalState.area.zombies[k].z - survivorNearestZombieSz)
+								if d < bestDistance {
+									best = k
+									bestDistance = d
+								}
+							}
+						}
+						// troopers too, as 100 and up
+						for k = 0; k < InvasionTrooperMax; k++ {
+							if (survivalState.area.troopers[k].state == InvasionTrooperWalk || survivalState.area.troopers[k].state == InvasionTrooperAim) && f32.abs(survivalState.area.troopers[k].y - sy) < 1.5 {
+								d := MathLengthXZFof(survivalState.area.troopers[k].x - survivorNearestZombieSx, survivalState.area.troopers[k].z - survivorNearestZombieSz)
+								if d < bestDistance {
+									best = 100 + k
+									bestDistance = d
+								}
+							}
+						}
+						nearest := best
+						nd := bestDistance
+						if survivalState.area.survivors[i].burstTime <= 0.0 {
+							r := MathRandomUnitFon()
+							var next i32 = NpcSurvivorBurstRun
+							if nd < 9.0 {
+								if r < 0.38 {
+									next = NpcSurvivorBurstAttack
+								} else if r < 0.62 {
+									next = NpcSurvivorBurstScream
+								} else if r < 0.82 {
+									next = NpcSurvivorBurstStop
+								}
+							} else if r >= 0.82 {
+								next = NpcSurvivorBurstStop
+							}
+							survivalState.area.survivors[i].burst = next
+							survivalState.area.survivors[i].burstTime = MathRandomBetweenFon(1.0, 2.6)
+							if next == NpcSurvivorBurstScream {
+								if survivalState.area.survivors[i].sayWait <= 0.0 {
+									survivalState.area.survivors[i].line = (survivalState.area.survivors[i].line + 1) % 5
+									var line i32 = survivalState.area.survivors[i].line
+									if line == 0 {
+										NpcSurvivorSayFon(i, NpcSurvivorLineScream)
+									} else if line == 1 {
+										NpcSurvivorSayFon(i, NpcSurvivorLineEverywhere)
+									} else if line == 2 {
+										NpcSurvivorSayFon(i, NpcSurvivorLineStars)
+									} else if line == 3 {
+										NpcSurvivorSayFon(i, NpcSurvivorLineHair)
+									} else {
+										NpcSurvivorSayFon(i, NpcSurvivorLineNag)
+									}
+									printf("@sfx scream\n")
+									var x f32 = survivalState.area.survivors[i].x
+									var z f32 = survivalState.area.survivors[i].z
+									NpcZombiesAlertFon(x, z, 14.0)
+								} else {
+									survivalState.area.survivors[i].burst = NpcSurvivorBurstStop
+								}
+							}
+							if next == NpcSurvivorBurstAttack {
+								survivalState.area.survivors[i].target = nearest
+							}
+						}
+						// is where a following survivor heads: two meters
+						// behind the player, to the side by her number.
+						fx := PlayerForwardXFof()
+						fz := PlayerForwardZFof()
+						side := i32.f32(i - 1) * 1.3
+						var tx f32 = survivalState.shared.player.x - fx * 2.0 - fz * side
+						var tz f32 = survivalState.shared.player.z - fz * 2.0 + fx * side
+						if !following {
+							tx = survivalState.area.survivors[i].homeX
+							tz = survivalState.area.survivors[i].homeZ
+						}
+						if MathLengthXZFof(tx - sx, tz - sz) > 14.0 && survivalState.area.survivors[i].burst != NpcSurvivorBurstAttack {
+							survivalState.area.survivors[i].burst = NpcSurvivorBurstRun
+						}
+						if survivalState.area.survivors[i].burst == NpcSurvivorBurstRun {
+							if MathLengthXZFof(tx - sx, tz - sz) > 1.2 || survivalState.shared.player.y > survivalState.area.survivors[i].y + 1.5 {
+								NpcSurvivorWalkToFon(i, tx, survivalState.shared.player.y, tz, 5.2, dt)
+							} else if following {
+								survivalState.area.survivors[i].yaw = MathTurnTowardFof(survivalState.area.survivors[i].yaw, survivalState.shared.player.yaw, dt * 3.0)
+							}
+						} else if survivalState.area.survivors[i].burst == NpcSurvivorBurstAttack {
+							// runs survivor i at her target and swings when close.
+							var t i32 = survivalState.area.survivors[i].target
+							if !NpcSurvivorCompanionTargetAliveFof(t) {
+								survivalState.area.survivors[i].target = -1
+								survivalState.area.survivors[i].burst = NpcSurvivorBurstStop
+							} else {
+								zx, zy, zz := NpcSurvivorCompanionTargetSpotFof(t)
+								var survivorChargeSx f32 = survivalState.area.survivors[i].x
+								var survivorChargeSz f32 = survivalState.area.survivors[i].z
+								zd := MathLengthXZFof(zx - survivorChargeSx, zz - survivorChargeSz)
+								if zd > 1.25 {
+									NpcSurvivorWalkToFon(i, zx, zy, zz, 4.6, dt)
+								} else {
+									survivalState.area.survivors[i].yaw = MathTurnTowardFof(survivalState.area.survivors[i].yaw, MathYawTowardFof(zx - survivorChargeSx, zz - survivorChargeSz), dt * 8.0)
+									if survivalState.area.survivors[i].panSwing < 0.0 {
+										survivalState.area.survivors[i].panSwing = 0.0
+										survivalState.area.survivors[i].panHit = false
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			if !(survivalState.area.survivors[i].panSwing < 0.0) {
+				survivalState.area.survivors[i].panSwing = survivalState.area.survivors[i].panSwing + dt
+				var t i32 = survivalState.area.survivors[i].target
+				if !survivalState.area.survivors[i].panHit && survivalState.area.survivors[i].panSwing > 0.22 && NpcSurvivorCompanionTargetAliveFof(t) {
+					survivalState.area.survivors[i].panHit = true
+					var sx f32 = survivalState.area.survivors[i].x
+					var sz f32 = survivalState.area.survivors[i].z
+					var yaw f32 = survivalState.area.survivors[i].yaw
+					zx, zy, zz := NpcSurvivorCompanionTargetSpotFof(t)
+					if MathLengthXZFof(zx - sx, zz - sz) < 1.8 {
+						var tier i32 = survivalState.area.survivors[i].panTier
+						if tier >= NpcSurvivorPanTierChainsaw {
+							printf("@sfx chainsaw\n")
+							CombatBloodBurstFon(zx, zy + 1.3, zz, 24, 3.2)
+							if t < 100 && MathRandomUnitFon() < 0.5 {
+								survivalState.area.zombies[t].armLeft = false
+							} else if t < 100 {
+								survivalState.area.zombies[t].armRight = false
+							}
+						} else if tier == NpcSurvivorPanTierBladed {
+							printf("@sfx pan2\n")
+							CombatBloodBurstFon(zx, zy + 1.3, zz, 12, 2.2)
+						} else {
+							printf("@sfx pan\n")
+						}
+						printf("@ev panhit %d %d\n", i, tier)
+						// is the damage of a pan hit by tier.
+						var panDamage f32
+						if tier >= NpcSurvivorPanTierChainsaw {
+							panDamage = 70.0
+						} else if tier == NpcSurvivorPanTierBladed {
+							panDamage = 40.0
+						} else {
+							panDamage = 22.0
+						}
+						if t >= 100 {
+							InvasionTrooperDamageFon(t - 100, panDamage, f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0)
+						} else {
+							NpcZombieDamageFon(t, panDamage, f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0, false)
+						}
+					}
+				}
+				if survivalState.area.survivors[i].panSwing > 0.55 {
+					survivalState.area.survivors[i].panSwing = -1.0
+				}
+			}
+			var sx f32 = survivalState.area.survivors[i].x
+			var sy f32 = survivalState.area.survivors[i].y
+			var sz f32 = survivalState.area.survivors[i].z
+			ground := WorldGroundAtFof(sx, sz, 0.25, sy, PlayerStepHeight)
+			if sy > ground {
+				survivalState.area.survivors[i].vy = survivalState.area.survivors[i].vy - PlayerGravity * dt
+				survivalState.area.survivors[i].y = f32.max(ground, sy + survivalState.area.survivors[i].vy * dt)
+			} else {
+				survivalState.area.survivors[i].y = ground
+				survivalState.area.survivors[i].vy = 0.0
+			}
+		}
+	}
+}

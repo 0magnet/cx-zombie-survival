@@ -1,0 +1,3 @@
+package main
+
+const InvasionBombMax i32 = 10

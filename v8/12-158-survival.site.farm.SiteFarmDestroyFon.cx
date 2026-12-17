@@ -1,0 +1,40 @@
+package main
+
+// farmDestroy is the trigger: the vats die, the lights turn to alarm red,
+// the rock track starts and the invasion begins (6670).
+func SiteFarmDestroyFon() {
+	global survivalState
+	survivalState.area.farm.destroyed = true
+	survivalState.area.farm.blastTime = 0.0
+	var k i32
+	for k = 0; k < 4; k++ {
+		survivalState.area.lightR[survivalState.area.farm.lightFirst + k] = 1.0
+		survivalState.area.lightG[survivalState.area.farm.lightFirst + k] = 0.12
+		survivalState.area.lightB[survivalState.area.farm.lightFirst + k] = 0.08
+		survivalState.area.lightPower[survivalState.area.farm.lightFirst + k] = -1.2
+	}
+	survivalState.area.lightPickWait = 0
+	// the zombies still in the vats' care fall where they stand
+	for k = 0; k < survivalState.area.zombieCount; k++ {
+		if NpcZombieHittableFof(k) && survivalState.area.zombies[k].fromBelow && SiteFarmInsideFof(survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) && survivalState.area.zombies[k].y < -1.0 {
+			NpcZombieKillFon(k, 0.0, 0.0)
+		}
+	}
+	survivalState.shared.player.shake = 3.0
+	printf("@sfx blast\n")
+	printf("@ev farm destroyed\n")
+	printf("@say The last tank blows. Every vat goes dark, and the whole hall shakes from above.\n")
+	// is the trigger's second half: the music and the first
+	// waves. Below the street the waves wait until the player comes up.
+	survivalState.area.invasion.on = true
+	survivalState.area.invasion.time = 0.0
+	survivalState.area.invasion.squadWait = 2.0
+	survivalState.area.invasion.moleWait = 6.0
+	survivalState.area.invasion.zeppelinWait = 3.0
+	survivalState.area.invasion.tremorWait = 4.0
+	survivalState.area.invasion.lineWait = 4.0
+	survivalState.area.invasion.musicNear = 1
+	survivalState.area.invasion.musicWait = 1.0
+	printf("@music battle\n")
+	printf("@ev invasion start\n")
+}

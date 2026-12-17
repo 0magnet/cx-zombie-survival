@@ -1,0 +1,30 @@
+package main
+
+func InvasionTrooperDrawFon(k i32, time f32) {
+	global survivalState
+	var t *InvasionTrooper = &survivalState.area.troopers[k]
+	var lean f32 = 0.0
+	if t.state == InvasionTrooperDying {
+		lean = MathClampFof(t.t / 0.6, 0.0, 1.0) * MathPi * 0.48
+	} else if t.state == InvasionTrooperDead {
+		lean = MathPi * 0.48
+	}
+	var id i32 = InvasionModelTrooperDown
+	var gunY f32 = 1.1
+	if t.state == InvasionTrooperWalk {
+		var phase f32 = t.walk / (MathPi * 2.0)
+		phase = MathFractOfFof(phase)
+		id = InvasionModelTrooperWalk + f32.i32(phase * i32.f32(InvasionTrooperWalkFrames)) % InvasionTrooperWalkFrames
+	} else if t.state == InvasionTrooperAim {
+		id = InvasionModelTrooperAim
+		gunY = 1.42
+	}
+	if t.flash > 0.0 {
+		RenderObjectSetFon(t.x, t.y, t.z, t.yaw, 0.0 - lean, 0.0, false)
+		RenderPartDrawFon(0.06, gunY + 0.04, 1.4, 0.0, 0.0, t.flash * 40.0, 0.22, 0.22, 0.14, 0.0, 1.0, 0.85, 0.4, RenderMaterialGlow)
+	}
+	if t.wolf {
+		id = id + InvasionRallyModelTrooperWolf
+	}
+	RenderModelDrawFon(id, t.x, t.y, t.z, t.yaw, 0.0 - lean, 0.0, 0.0)
+}

@@ -1,0 +1,24 @@
+package main
+
+// zombieSlide moves a zombie only by its knock back.
+func NpcZombieSlideFon(i i32, dt f32) {
+	global survivalState
+	nx, nz, blocked := WorldBodyMoveFof(survivalState.area.zombies[i].x, survivalState.area.zombies[i].z, survivalState.area.zombies[i].vx * dt, survivalState.area.zombies[i].vz * dt, 0.28, survivalState.area.zombies[i].y, 1.7, PlayerStepHeight)
+	if blocked {
+		survivalState.area.zombies[i].vx = 0.0
+		survivalState.area.zombies[i].vz = 0.0
+	}
+	survivalState.area.zombies[i].x = nx
+	survivalState.area.zombies[i].z = nz
+	decay := MathClampFof(1.0 - dt * 5.0, 0.0, 1.0)
+	survivalState.area.zombies[i].vx = survivalState.area.zombies[i].vx * decay
+	survivalState.area.zombies[i].vz = survivalState.area.zombies[i].vz * decay
+	ground := WorldGroundAtFof(survivalState.area.zombies[i].x, survivalState.area.zombies[i].z, 0.28, survivalState.area.zombies[i].y, PlayerStepHeight)
+	if survivalState.area.zombies[i].y > ground {
+		survivalState.area.zombies[i].vy = survivalState.area.zombies[i].vy - PlayerGravity * dt
+		survivalState.area.zombies[i].y = f32.max(ground, survivalState.area.zombies[i].y + survivalState.area.zombies[i].vy * dt)
+	} else {
+		survivalState.area.zombies[i].y = ground
+		survivalState.area.zombies[i].vy = 0.0
+	}
+}

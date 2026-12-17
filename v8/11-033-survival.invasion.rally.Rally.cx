@@ -1,8 +1,0 @@
-package main
-
-// task 00141 R06
-const RallyX f32 = 178.0
-// task 00141 R06
-const RallyZ f32 = 40.0
-// task 00141 R06
-const RallyRanks i32 = 6

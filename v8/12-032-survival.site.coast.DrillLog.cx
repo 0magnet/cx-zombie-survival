@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const DrillLogX f32 = 47.0
-// task 00137 R06
-const DrillLogZ f32 = 196.6

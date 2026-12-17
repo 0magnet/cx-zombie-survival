@@ -1,0 +1,12 @@
+package main
+
+func MathAngleWrapFof(angle f32) f32 {
+	a := angle
+	for a > MathPi {
+		a = a - MathTwoPi
+	}
+	for a < 0.0 - MathPi {
+		a = a + MathTwoPi
+	}
+	return a
+}

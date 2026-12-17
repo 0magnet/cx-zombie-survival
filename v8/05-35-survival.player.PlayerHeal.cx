@@ -1,7 +1,0 @@
-package main
-
-// task 00085 R01 Fon, 00133 R05
-func playerHeal(amount f32) {
-	global survivalState
-	survivalState.shared.player.hp = clampF(survivalState.shared.player.hp + amount, 0.0, 100.0)
-}

@@ -1,0 +1,6 @@
+package main
+
+func RenderModelEndFon(id i32) {
+	global survivalState
+	survivalState.shared.modelCount[id] = survivalState.shared.capture.vertices - survivalState.shared.modelFirst[id]
+}

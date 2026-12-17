@@ -1,6 +1,0 @@
-package main
-
-// task 00142 R06
-const SceneMeleeWall i32 = 34
-// task 00142 R06
-const SceneMeleeLadder i32 = 35

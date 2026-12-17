@@ -1,0 +1,5 @@
+package main
+
+// what a dead invader leaves: pistol rounds always, a can of food and a
+// rifle (or rifle rounds) by chance. Synth tunes the numbers.
+const InvasionTrooperAmmoDrop i32 = 12

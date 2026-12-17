@@ -1,0 +1,762 @@
+package main
+
+// interact handles E and the prompt of what E would do now.
+func PlayerInteractFon() {
+	global survivalState
+	if survivalState.shared.player.state == PlayerStateDead || survivalState.shared.player.state == PlayerStateFinisher {
+		PlayerPromptShowFon(PlayerPromptNone)
+		return
+	}
+	pressed := PlayerKeyPressedFof(PlayerKeyUse)
+	if survivalState.shared.player.state == PlayerStateGlide {
+		PlayerPromptShowFon(PlayerPromptLeave)
+		if pressed {
+			VehicleGliderLeaveFon(0.0)
+		}
+		return
+	}
+	if survivalState.shared.player.state == SiteCoastStateBoat {
+		var coastInteract bool
+		if survivalState.shared.player.state == SiteCoastStateBoat {
+			if SiteCoastBoatNearDockFof() > 0 {
+				PlayerPromptShowFon(SiteCoastPromptBoatDock)
+				if pressed {
+					// ties up at the dock the boat is beside and puts the player
+					// on it.
+					var dock i32 = SiteCoastBoatNearDockFof()
+					if dock != 0 && f32.abs(survivalState.area.boat.speed) <= 3.0 {
+						survivalState.area.boat.mounted = false
+						survivalState.area.boat.speed = 0.0
+						printf("@engine 0\n")
+						survivalState.area.boat.engineSent = 0.0
+						survivalState.shared.player.state = PlayerStateWalk
+						if dock == 1 {
+							survivalState.area.boat.x = SiteCoastBoatPierX
+							survivalState.area.boat.z = SiteCoastBoatPierZ
+							survivalState.area.boat.yaw = 0.0
+							SurvivalPlayerPlaceFon(SiteCoastPierDockX, SiteCoastPierTop, SiteCoastPierDockZ, 0.0 - MathPi * 0.5, 0.0)
+						} else {
+							survivalState.area.boat.x = SiteCoastBoatRigX
+							survivalState.area.boat.z = SiteCoastBoatRigZ
+							survivalState.area.boat.yaw = MathPi * 0.5
+							SurvivalPlayerPlaceFon(SiteCoastRigDockX, SiteCoastDockTop, SiteCoastRigDockZ, 0.0, 0.0)
+						}
+						survivalState.shared.player.vx = 0.0
+						survivalState.shared.player.vz = 0.0
+						survivalState.shared.player.vy = 0.0
+						printf("@ev boat leave %d\n", dock)
+					}
+				}
+			} else {
+				PlayerPromptShowFon(SiteCoastPromptBoatDrive)
+			}
+			coastInteract = true
+		} else if !survivalState.shared.player.under && !survivalState.area.boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && MathLengthXZFof(survivalState.shared.player.x - survivalState.area.boat.x, survivalState.shared.player.z - survivalState.area.boat.z) < 4.2 {
+			PlayerPromptShowFon(SiteCoastPromptBoat)
+			if pressed {
+				survivalState.area.boat.mounted = true
+				survivalState.area.boat.lookYaw = 0.0
+				survivalState.area.boat.speed = 0.0
+				survivalState.area.boat.dock = SiteCoastBoatNearDockFof()
+				survivalState.shared.player.state = SiteCoastStateBoat
+				survivalState.shared.player.stateTime = 0.0
+				survivalState.shared.player.radioOut = false
+				survivalState.shared.player.swing = -1.0
+				survivalState.shared.player.pitch = -0.05
+				survivalState.shared.player.vx = 0.0
+				survivalState.shared.player.vz = 0.0
+				survivalState.shared.player.vy = 0.0
+				SiteCoastBoatSeatFon()
+				printf("@sfx land\n")
+				printf("@ev boat mount\n")
+			}
+			coastInteract = true
+		} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastDockTop, 186.6, 2.6) {
+			PlayerPromptShowFon(SiteCoastPromptRigLiftUp)
+			if pressed {
+				SurvivalPlayerPlaceFon(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
+				printf("@sfx rumble\n")
+				printf("@ev rig lift up\n")
+			}
+			coastInteract = true
+		} else {
+			// the reach covers the cage at the rail and where the lift up leaves the
+			// player; the lift down leaves the player at the boat (task 00229)
+			if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ, 2.0) {
+				PlayerPromptShowFon(SiteCoastPromptRigLiftDown)
+				if pressed {
+					SurvivalPlayerPlaceFon(SiteCoastRigLiftX, SiteCoastDockTop, 184.4, MathPi, 0.0)
+					printf("@sfx rumble\n")
+					printf("@ev rig lift down\n")
+				}
+				coastInteract = true
+			} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastDrillLogX, SiteCoastRigDeck, SiteCoastDrillLogZ, 1.9) {
+				PlayerPromptShowFon(SiteCoastPromptDrillLog)
+				if pressed && !survivalState.area.story.logRead {
+					survivalState.area.story.logRead = true
+					printf("@sfx pickup\n")
+					SiteCoastStorySayFon(3)
+					printf("@ev clue drill log\n")
+				}
+				coastInteract = true
+			} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ, 2.0) {
+				PlayerPromptShowFon(SiteCoastPromptShaftLift)
+				if pressed {
+					SiteCoastSecretBaseEnterFon()
+				}
+				coastInteract = true
+			} else if survivalState.shared.player.under && survivalState.area.story.inBase && PlayerNearPointFof(40.0, SiteCoastSecretFloor, SiteCoastBaseLiftZ + 1.6, 1.6) {
+				PlayerPromptShowFon(SiteCoastPromptBaseLiftUp)
+				if pressed {
+					SiteCluesUndergroundSetFon(false)
+					survivalState.area.story.inBase = false
+					SurvivalPlayerPlaceFon(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ - 2.8, MathPi, 0.0)
+					NpcSurvivorCompanionsBringFon(false)
+					printf("@sfx rumble\n")
+					printf("@ev base leave\n")
+				}
+				coastInteract = true
+			} else {
+				coastInteract = false
+			}
+		}
+		if coastInteract {
+			return
+		}
+		return
+	}
+	if survivalState.shared.player.state == PlayerStateBus {
+		PlayerPromptShowFon(PlayerPromptBusLeave)
+		if pressed {
+			VehicleBusLeaveFon()
+		}
+		return
+	}
+	// is a weak zombie close in front of the player, or -1.
+	var zombieWeakInReach i32
+	fx := PlayerForwardXFof()
+	fz := PlayerForwardZFof()
+	var zombieWeakInReachI i32
+	zombieWeakInReach = -1
+	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < survivalState.area.zombieCount; zombieWeakInReachI++ {
+		if NpcZombieHittableFof(zombieWeakInReachI) && survivalState.area.zombies[zombieWeakInReachI].hp <= NpcZombieWeakHealth {
+			var dx f32 = survivalState.area.zombies[zombieWeakInReachI].x - survivalState.shared.player.x
+			var dz f32 = survivalState.area.zombies[zombieWeakInReachI].z - survivalState.shared.player.z
+			d := MathLengthXZFof(dx, dz)
+			if d < 2.0 && f32.abs(survivalState.area.zombies[zombieWeakInReachI].y - survivalState.shared.player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
+				zombieWeakInReach = zombieWeakInReachI
+			}
+		}
+	}
+	weak := zombieWeakInReach
+	if weak >= 0 {
+		PlayerPromptShowFon(PlayerPromptFinisher)
+		if pressed {
+			CombatFinisherStartFon(weak)
+		}
+		return
+	}
+	// is a found survivor beside the player whose pan is worse
+	// than the best the player carries, or -1.
+	var companionForPan i32
+	// is the best pan the player carries, 0 for none.
+	var best i32
+	if survivalState.shared.inventory[ItemCraftPan3] > 0 {
+		best = 3
+	} else if survivalState.shared.inventory[ItemCraftPan2] > 0 {
+		best = 2
+	} else if survivalState.shared.inventory[ItemCraftPan1] > 0 {
+		best = 1
+	} else {
+		best = 0
+	}
+	if best == 0 {
+		companionForPan = -1
+	} else {
+		var k i32
+		companionForPan = -1
+		for k = 0; companionForPan == -1 && k < survivalState.area.survivorCount; k++ {
+			if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && survivalState.area.survivors[k].panTier < best {
+				var x f32 = survivalState.area.survivors[k].x
+				var y f32 = survivalState.area.survivors[k].y
+				var z f32 = survivalState.area.survivors[k].z
+				if PlayerNearPointFof(x, y, z, 2.2) {
+					companionForPan = k
+				}
+			}
+		}
+	}
+	var companion i32 = companionForPan
+	if companion >= 0 {
+		var tier i32
+		if survivalState.shared.inventory[ItemCraftPan3] > 0 {
+			tier = 3
+		} else if survivalState.shared.inventory[ItemCraftPan2] > 0 {
+			tier = 2
+		} else if survivalState.shared.inventory[ItemCraftPan1] > 0 {
+			tier = 1
+		} else {
+			tier = 0
+		}
+		PlayerPromptShowFon(PlayerPromptGive + tier)
+		if pressed {
+			var i i32 = companion
+			survivalState.shared.inventory[ItemCraftPan1 + tier - 1] = survivalState.shared.inventory[ItemCraftPan1 + tier - 1] - 1
+			var old i32 = survivalState.area.survivors[i].panTier
+			survivalState.area.survivors[i].panTier = tier
+			if old >= 1 {
+				survivalState.shared.inventory[ItemCraftPan1 + old - 1] = survivalState.shared.inventory[ItemCraftPan1 + old - 1] + 1
+			}
+			printf("@sfx pickup\n")
+			printf("@ev give %d %d\n", i, tier)
+			if tier == 3 {
+				printf("@say She takes the chainsaw pan and pulls the cord.\n")
+				printf("@sfx chainsaw\n")
+			} else if tier == 2 {
+				printf("@say She takes the bladed pan.\n")
+			} else {
+				printf("@say She takes the pan.\n")
+			}
+		}
+		return
+	}
+	// is the pickup in reach of the player, or -1.
+	var pickupNear i32
+	var pickupNearK i32
+	pickupNear = -1
+	for pickupNearK = 0; pickupNear == -1 && pickupNearK < survivalState.area.pickupCount; pickupNearK++ {
+		if !survivalState.area.pickups[pickupNearK].taken {
+			var x f32 = survivalState.area.pickups[pickupNearK].x
+			var y f32 = survivalState.area.pickups[pickupNearK].y
+			var z f32 = survivalState.area.pickups[pickupNearK].z
+			if PlayerNearPointFof(x, y, z, 1.7) {
+				pickupNear = pickupNearK
+			}
+		}
+	}
+	var item i32 = pickupNear
+	if item >= 0 {
+		PlayerPromptShowFon(PlayerPromptPickup + survivalState.area.pickups[item].item)
+		if pressed {
+			var k i32 = item
+			survivalState.area.pickups[k].taken = true
+			var pickedItem i32 = survivalState.area.pickups[k].item
+			survivalState.shared.inventory[pickedItem] = survivalState.shared.inventory[pickedItem] + 1
+			printf("@sfx pickup\n")
+			printf("@ev pickup %d\n", pickedItem)
+			if pickedItem == ItemCraftCloth {
+				printf("@say Clean cloth.\n")
+			} else if pickedItem == ItemCraftBottle {
+				printf("@say A bottle of rubbing alcohol.\n")
+			} else if pickedItem == ItemCraftBlades {
+				printf("@say A box of mower blades.\n")
+			} else if pickedItem == ItemCraftChain {
+				printf("@say A saw chain.\n")
+			} else if pickedItem == ItemCraftMotor {
+				printf("@say A small two stroke motor.\n")
+			} else if pickedItem == ItemCraftPan1 {
+				printf("@say A frying pan. A companion could use it.\n")
+			} else if pickedItem == ItemCraftPan2 {
+				printf("@say A frying pan with blades and spikes on it.\n")
+			} else if pickedItem == ItemCraftPan3 {
+				printf("@say A frying pan with a chainsaw on it.\n")
+			} else if pickedItem == ItemCraftBandage {
+				printf("@say A bandage.\n")
+			} else if pickedItem == ItemCraftSteel {
+				printf("@say A sheet of steel from the motor pool.\n")
+			} else if pickedItem == ItemCraftBolts {
+				printf("@say A box of bolts.\n")
+			} else if pickedItem == ItemCraftPlates {
+				printf("@say Window plates for the bus.\n")
+			} else if pickedItem == ItemCraftFood {
+				SurvivalSayFon(SurvivalSayFood, survivalState.area.foodNext % 4)
+				survivalState.area.foodNext++
+			} else if pickedItem == ItemCraftFlashlight {
+				printf("@say A flashlight. L switches it on and off.\n")
+			} else {
+				printf("@say A can of fuel for the glider.\n")
+			}
+		}
+		return
+	}
+	if !survivalState.area.axeTaken && PlayerNearPointFof(PlayerAxeX, WorldRoofHeight, PlayerAxeZ, 1.9) {
+		PlayerPromptShowFon(PlayerPromptAxe)
+		if pressed {
+			survivalState.area.axeTaken = true
+			survivalState.shared.player.axe = true
+			survivalState.shared.player.weapon = PlayerWeaponAxe
+			survivalState.shared.player.radioOut = false
+			printf("@sfx pickup\n")
+			printf("@say An axe. Better than a knife.\n")
+			printf("@ev pickup axe\n")
+		}
+		return
+	}
+	if !survivalState.area.ammoTaken && PlayerNearPointFof(PlayerAmmoX, 0.0, PlayerAmmoZ, 1.8) {
+		PlayerPromptShowFon(PlayerPromptAmmo)
+		if pressed {
+			survivalState.area.ammoTaken = true
+			survivalState.shared.player.ammo = survivalState.shared.player.ammo + 10
+			printf("@sfx pickup\n")
+			printf("@say Ten pistol rounds.\n")
+			printf("@ev pickup ammo %d\n", survivalState.shared.player.ammo)
+		}
+		return
+	}
+	var coastInteract bool
+	if survivalState.shared.player.state == SiteCoastStateBoat {
+		if SiteCoastBoatNearDockFof() > 0 {
+			PlayerPromptShowFon(SiteCoastPromptBoatDock)
+			if pressed {
+				// ties up at the dock the boat is beside and puts the player
+				// on it.
+				var dock i32 = SiteCoastBoatNearDockFof()
+				if dock != 0 && f32.abs(survivalState.area.boat.speed) <= 3.0 {
+					survivalState.area.boat.mounted = false
+					survivalState.area.boat.speed = 0.0
+					printf("@engine 0\n")
+					survivalState.area.boat.engineSent = 0.0
+					survivalState.shared.player.state = PlayerStateWalk
+					if dock == 1 {
+						survivalState.area.boat.x = SiteCoastBoatPierX
+						survivalState.area.boat.z = SiteCoastBoatPierZ
+						survivalState.area.boat.yaw = 0.0
+						SurvivalPlayerPlaceFon(SiteCoastPierDockX, SiteCoastPierTop, SiteCoastPierDockZ, 0.0 - MathPi * 0.5, 0.0)
+					} else {
+						survivalState.area.boat.x = SiteCoastBoatRigX
+						survivalState.area.boat.z = SiteCoastBoatRigZ
+						survivalState.area.boat.yaw = MathPi * 0.5
+						SurvivalPlayerPlaceFon(SiteCoastRigDockX, SiteCoastDockTop, SiteCoastRigDockZ, 0.0, 0.0)
+					}
+					survivalState.shared.player.vx = 0.0
+					survivalState.shared.player.vz = 0.0
+					survivalState.shared.player.vy = 0.0
+					printf("@ev boat leave %d\n", dock)
+				}
+			}
+		} else {
+			PlayerPromptShowFon(SiteCoastPromptBoatDrive)
+		}
+		coastInteract = true
+	} else if !survivalState.shared.player.under && !survivalState.area.boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && MathLengthXZFof(survivalState.shared.player.x - survivalState.area.boat.x, survivalState.shared.player.z - survivalState.area.boat.z) < 4.2 {
+		PlayerPromptShowFon(SiteCoastPromptBoat)
+		if pressed {
+			survivalState.area.boat.mounted = true
+			survivalState.area.boat.lookYaw = 0.0
+			survivalState.area.boat.speed = 0.0
+			survivalState.area.boat.dock = SiteCoastBoatNearDockFof()
+			survivalState.shared.player.state = SiteCoastStateBoat
+			survivalState.shared.player.stateTime = 0.0
+			survivalState.shared.player.radioOut = false
+			survivalState.shared.player.swing = -1.0
+			survivalState.shared.player.pitch = -0.05
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vz = 0.0
+			survivalState.shared.player.vy = 0.0
+			SiteCoastBoatSeatFon()
+			printf("@sfx land\n")
+			printf("@ev boat mount\n")
+		}
+		coastInteract = true
+	} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastDockTop, 186.6, 2.6) {
+		PlayerPromptShowFon(SiteCoastPromptRigLiftUp)
+		if pressed {
+			SurvivalPlayerPlaceFon(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
+			printf("@sfx rumble\n")
+			printf("@ev rig lift up\n")
+		}
+		coastInteract = true
+	} else {
+		// the reach covers the cage at the rail and where the lift up leaves the
+		// player; the lift down leaves the player at the boat (task 00229)
+		if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ, 2.0) {
+			PlayerPromptShowFon(SiteCoastPromptRigLiftDown)
+			if pressed {
+				SurvivalPlayerPlaceFon(SiteCoastRigLiftX, SiteCoastDockTop, 184.4, MathPi, 0.0)
+				printf("@sfx rumble\n")
+				printf("@ev rig lift down\n")
+			}
+			coastInteract = true
+		} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastDrillLogX, SiteCoastRigDeck, SiteCoastDrillLogZ, 1.9) {
+			PlayerPromptShowFon(SiteCoastPromptDrillLog)
+			if pressed && !survivalState.area.story.logRead {
+				survivalState.area.story.logRead = true
+				printf("@sfx pickup\n")
+				SiteCoastStorySayFon(3)
+				printf("@ev clue drill log\n")
+			}
+			coastInteract = true
+		} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ, 2.0) {
+			PlayerPromptShowFon(SiteCoastPromptShaftLift)
+			if pressed {
+				SiteCoastSecretBaseEnterFon()
+			}
+			coastInteract = true
+		} else if survivalState.shared.player.under && survivalState.area.story.inBase && PlayerNearPointFof(40.0, SiteCoastSecretFloor, SiteCoastBaseLiftZ + 1.6, 1.6) {
+			PlayerPromptShowFon(SiteCoastPromptBaseLiftUp)
+			if pressed {
+				SiteCluesUndergroundSetFon(false)
+				survivalState.area.story.inBase = false
+				SurvivalPlayerPlaceFon(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ - 2.8, MathPi, 0.0)
+				NpcSurvivorCompanionsBringFon(false)
+				printf("@sfx rumble\n")
+				printf("@ev base leave\n")
+			}
+			coastInteract = true
+		} else {
+			coastInteract = false
+		}
+	}
+	if coastInteract {
+		return
+	}
+	// v4: the clues, the kiosk, the farm shaft, the station stairs and the bus
+	var busDoorNear bool
+	if survivalState.area.bus.mounted || survivalState.area.bus.wrecked {
+		busDoorNear = false
+	} else {
+		var dx f32 = VehicleBusPointXFof(2.6, -2.0)
+		var dz f32 = VehicleBusPointZFof(2.6, -2.0)
+		busDoorNear = PlayerNearPointFof(dx, 0.0, dz, 1.7)
+	}
+	if !survivalState.shared.player.under && busDoorNear {
+		if survivalState.shared.inventory[ItemCraftPlates] > 0 && !survivalState.area.bus.plates {
+			PlayerPromptShowFon(PlayerPromptBusFit)
+			if pressed {
+				survivalState.shared.inventory[ItemCraftPlates] = survivalState.shared.inventory[ItemCraftPlates] - 1
+				survivalState.area.bus.plates = true
+				printf("@sfx craft\n")
+				printf("@ev bus upgrade 1\n")
+				printf("@say Steel over every window and a grille on the windshield. Let them knock.\n")
+			}
+			return
+		}
+		PlayerPromptShowFon(PlayerPromptBus)
+		if pressed {
+			survivalState.area.bus.mounted = true
+			survivalState.area.bus.lookYaw = 0.0
+			survivalState.area.bus.speed = 0.0
+			survivalState.area.bus.windowWait = 1.0
+			survivalState.shared.player.state = PlayerStateBus
+			survivalState.shared.player.stateTime = 0.0
+			survivalState.shared.player.radioOut = false
+			survivalState.shared.player.swing = -1.0
+			survivalState.shared.player.pitch = -0.08
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vz = 0.0
+			survivalState.shared.player.vy = 0.0
+			// puts the player in the driver's seat.
+			survivalState.shared.player.x = VehicleBusPointXFof(2.4, 0.6)
+			survivalState.shared.player.z = VehicleBusPointZFof(2.4, 0.6)
+			survivalState.shared.player.y = 0.35
+			survivalState.shared.player.yaw = MathAngleWrapFof(survivalState.area.bus.yaw + survivalState.area.bus.lookYaw)
+			survivalState.shared.player.grounded = true
+			// puts the following survivors near the bus in its rows.
+			var row i32 = 0
+			var k i32
+			for k = 0; k < survivalState.area.survivorCount; k++ {
+				if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && survivalState.area.survivors[k].order == NpcSurvivorOrderFollow {
+					if MathLengthXZFof(survivalState.area.survivors[k].x - survivalState.area.bus.x, survivalState.area.survivors[k].z - survivalState.area.bus.z) < 16.0 {
+						survivalState.area.survivors[k].riding = true
+						survivalState.area.survivors[k].climb = false
+						survivalState.area.survivors[k].row = row
+						row++
+						printf("@ev companion seat %d\n", k)
+					}
+				}
+			}
+			NpcSurvivorCompanionsRideFon()
+			printf("@sfx land\n")
+			printf("@ev bus mount %d\n", SurvivalBoolNumberFof(survivalState.area.bus.plates))
+			printf("@say The keys are in it. The engine catches on the second try.\n")
+		}
+		return
+	}
+	// the clue in reach that is not found yet, or -1
+	var k i32 = -1
+	var c i32
+	for c = 0; c < SiteCluesClueCount; c++ {
+		if k < 0 && !survivalState.area.clueFound[c] && PlayerNearPointFof(survivalState.area.clueX[c], survivalState.area.clueY[c], survivalState.area.clueZ[c], 2.2) {
+			k = c
+		}
+	}
+	if k >= 0 {
+		PlayerPromptShowFon(PlayerPromptClue)
+		if pressed {
+			survivalState.area.clueFound[k] = true
+			survivalState.area.cluesFound++
+			printf("@sfx pickup\n")
+			printf("@ev clue %d %d\n", k + 1, survivalState.area.cluesFound)
+			if k == SiteCluesClueManhole {
+				printf("@say The cover was pushed up from below, not pried from above. Claw marks, and grey grit like from a drill. Out past the motel the ground is said to shake.\n")
+			} else if k == SiteCluesClueLawn {
+				printf("@say The lawn has dropped a foot into a round hole. The ground hums under it. The Army base south of here would have felt this.\n")
+			} else if k == SiteCluesClueSeismograph {
+				printf("@say The seismograph trace jumps every few minutes. Pencilled on the paper: epicenter under the Larkspur St metro line, see the kiosk at the park.\n")
+			} else if k == SiteCluesClueBoreHole {
+				printf("@say A round hole bored clean through the tiles, smooth as glass. Tracks in the grit lead to the sewer door.\n")
+			} else {
+				printf("@say A machine that makes them. The plate on it is stamped with a red star and letters you cannot read.\n")
+			}
+		}
+		return
+	}
+	if !survivalState.shared.player.under && PlayerNearPointFof(SiteCluesKioskX, 0.0, SiteCluesKioskZ, 2.4) {
+		PlayerPromptShowFon(PlayerPromptKiosk)
+		if pressed {
+			survivalState.shared.player.x = SiteCluesStationStairsX + 2.0
+			survivalState.shared.player.y = WorldUnderFloor
+			survivalState.shared.player.z = SiteCluesStationStairsZ - 1.0
+			survivalState.shared.player.yaw = MathPi * 0.5
+			survivalState.shared.player.pitch = 0.0
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vz = 0.0
+			survivalState.shared.player.radioOut = false
+			SiteCluesUndergroundSetFon(true)
+			NpcSurvivorCompanionsBringFon(true)
+			if !survivalState.shared.player.flashlight && survivalState.shared.inventory[ItemCraftFlashlight] > 0 {
+				survivalState.shared.player.flashlight = true
+				printf("@ev flashlight 1\n")
+			}
+			printf("@sfx land\n")
+			printf("@ev underground 1\n")
+			printf("@say Down the stairs into Larkspur St station. The power is out.\n")
+		}
+		return
+	}
+	// v5: the blast door of the farm and the shaft up from it
+	if survivalState.shared.player.under && !survivalState.area.farm.doorOpen && PlayerNearPointFof(SiteFarmDoorX + 1.2, WorldUnderFloor, SiteFarmDoorZ + 1.8, 2.2) {
+		PlayerPromptShowFon(PlayerPromptFarmDoor)
+		if pressed {
+			printf("@ev farm door locked\n")
+			printf("@say A blast door with a red star. A cable runs from its lock back toward the pumping in the chamber.\n")
+		}
+		return
+	}
+	// the farm shaft: from below always, from the lawn once the hatch is open
+	var shaftNear bool = survivalState.area.farm.hatchOpen && PlayerNearPointFof(SiteFarmShaftX, 0.0, SiteFarmShaftZ, 2.0)
+	if survivalState.shared.player.under {
+		shaftNear = PlayerNearPointFof(SiteFarmShaftX, WorldUnderFloor, SiteFarmShaftZ, 2.0)
+	}
+	if shaftNear {
+		if survivalState.shared.player.under {
+			PlayerPromptShowFon(PlayerPromptShaftUp)
+		} else {
+			PlayerPromptShowFon(PlayerPromptShaftDown)
+		}
+		if pressed {
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vz = 0.0
+			if survivalState.shared.player.under {
+				survivalState.area.farm.hatchOpen = true
+				survivalState.shared.player.x = SiteFarmShaftX - 1.6
+				survivalState.shared.player.y = 0.0
+				survivalState.shared.player.z = SiteFarmShaftZ
+				survivalState.shared.player.yaw = 0.0 - MathPi * 0.5
+				survivalState.shared.player.pitch = 0.0
+				SiteCluesUndergroundSetFon(false)
+				NpcSurvivorCompanionsBringFon(false)
+				printf("@sfx clang\n")
+				printf("@ev underground 0\n")
+				printf("@ev farm shaft up\n")
+				if survivalState.area.farm.destroyed {
+					printf("@say Up the shaft and out through a hatch in the lawn. The sky is full of them.\n")
+				} else {
+					printf("@say Up the shaft and out through a hatch in the lawn.\n")
+				}
+			} else {
+				survivalState.shared.player.x = SiteFarmShaftX - 1.4
+				survivalState.shared.player.y = WorldUnderFloor
+				survivalState.shared.player.z = SiteFarmShaftZ + 0.6
+				survivalState.shared.player.yaw = 0.0 - MathPi * 0.5
+				survivalState.shared.player.pitch = 0.0
+				SiteCluesUndergroundSetFon(true)
+				NpcSurvivorCompanionsBringFon(true)
+				if !survivalState.shared.player.flashlight {
+					survivalState.shared.player.flashlight = true
+					printf("@ev flashlight 1\n")
+				}
+				printf("@ev underground 1\n")
+				printf("@ev farm shaft down\n")
+			}
+		}
+		return
+	}
+	if survivalState.shared.player.under && PlayerNearPointFof(SiteCluesStationStairsX, WorldUnderFloor, SiteCluesStationStairsZ, 2.4) {
+		PlayerPromptShowFon(PlayerPromptStationUp)
+		if pressed {
+			survivalState.shared.player.x = SiteCluesKioskX
+			survivalState.shared.player.y = 0.0
+			survivalState.shared.player.z = SiteCluesKioskZ + 0.6
+			survivalState.shared.player.yaw = 0.0
+			survivalState.shared.player.pitch = 0.0
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vz = 0.0
+			SiteCluesUndergroundSetFon(false)
+			NpcSurvivorCompanionsBringFon(false)
+			printf("@ev underground 0\n")
+			printf("@say Back up into the night air.\n")
+		}
+		return
+	}
+	// is the ladder whose top the player stands at, or -1.
+	var ladderDownNear i32
+	var ladderDownNearL i32
+	ladderDownNear = -1
+	for ladderDownNearL = 0; ladderDownNear == -1 && ladderDownNearL < survivalState.area.ladderCount; ladderDownNearL++ {
+		if MathLengthXZFof(survivalState.shared.player.x - survivalState.area.ladderX[ladderDownNearL], survivalState.shared.player.z - survivalState.area.ladderZ[ladderDownNearL]) < 1.8 && f32.abs(survivalState.shared.player.y - survivalState.area.ladderTop[ladderDownNearL]) < 0.35 {
+			ladderDownNear = ladderDownNearL
+		}
+	}
+	var ladderDown i32 = ladderDownNear
+	if ladderDown >= 0 && survivalState.shared.player.grounded && survivalState.shared.player.state == PlayerStateWalk {
+		PlayerPromptShowFon(PlayerPromptLadderDown)
+		if pressed {
+			var l i32 = ladderDown
+			survivalState.shared.player.state = PlayerStateLadder
+			survivalState.shared.player.stateTime = 0.0
+			survivalState.shared.player.ladder = l
+			survivalState.shared.player.x = survivalState.area.ladderX[l]
+			survivalState.shared.player.z = survivalState.area.ladderZ[l]
+			survivalState.shared.player.y = survivalState.area.ladderTop[l] - 0.7
+			survivalState.shared.player.yaw = MathYawTowardFof(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
+			survivalState.shared.player.vx = 0.0
+			survivalState.shared.player.vy = 0.0
+			survivalState.shared.player.vz = 0.0
+			printf("@ev ladder down %d\n", l)
+		}
+		return
+	}
+	// is the workbench in reach of the player, or -1.
+	var benchNear i32
+	var b i32
+	benchNear = -1
+	for b = 0; benchNear == -1 && b < ItemCraftBenchCount; b++ {
+		if PlayerNearPointFof(survivalState.area.benchX[b], survivalState.area.benchY[b], survivalState.area.benchZ[b], 1.9) {
+			benchNear = b
+		}
+	}
+	if benchNear >= 0 {
+		// handles E and T at a workbench and shows the prompt.
+		if PlayerKeyPressedFof(PlayerKeyTune) {
+			// is the first recipe from start on that is ready, or -1.
+			var start i32 = survivalState.shared.recipeChoice + 1
+			var recipeNext i32
+			var recipeNextK i32
+			recipeNext = -1
+			for recipeNextK = 0; recipeNext == -1 && recipeNextK < ItemCraftRecipeCount; recipeNextK++ {
+				var r i32 = (start + recipeNextK) % ItemCraftRecipeCount
+				var recipeReady bool
+				if r == ItemCraftRecipeBandage {
+					recipeReady = survivalState.shared.inventory[ItemCraftCloth] > 0 && survivalState.shared.inventory[ItemCraftBottle] > 0
+				} else if r == ItemCraftRecipePanBladed {
+					recipeReady = survivalState.shared.inventory[ItemCraftPan1] > 0 && survivalState.shared.inventory[ItemCraftBlades] > 0
+				} else if r == ItemCraftRecipePlates {
+					recipeReady = survivalState.shared.inventory[ItemCraftSteel] > 1 && survivalState.shared.inventory[ItemCraftBolts] > 0
+				} else {
+					recipeReady = survivalState.shared.inventory[ItemCraftPan2] > 0 && survivalState.shared.inventory[ItemCraftChain] > 0 && survivalState.shared.inventory[ItemCraftMotor] > 0
+				}
+				if recipeReady {
+					recipeNext = r
+				}
+			}
+			var other i32 = recipeNext
+			if other >= 0 {
+				survivalState.shared.recipeChoice = other
+				printf("@sfx click\n")
+			}
+		}
+		var recipeNext i32
+		var recipeNextK i32
+		recipeNext = -1
+		for recipeNextK = 0; recipeNext == -1 && recipeNextK < ItemCraftRecipeCount; recipeNextK++ {
+			var r i32 = (survivalState.shared.recipeChoice + recipeNextK) % ItemCraftRecipeCount
+			var recipeReady bool
+			if r == ItemCraftRecipeBandage {
+				recipeReady = survivalState.shared.inventory[ItemCraftCloth] > 0 && survivalState.shared.inventory[ItemCraftBottle] > 0
+			} else if r == ItemCraftRecipePanBladed {
+				recipeReady = survivalState.shared.inventory[ItemCraftPan1] > 0 && survivalState.shared.inventory[ItemCraftBlades] > 0
+			} else if r == ItemCraftRecipePlates {
+				recipeReady = survivalState.shared.inventory[ItemCraftSteel] > 1 && survivalState.shared.inventory[ItemCraftBolts] > 0
+			} else {
+				recipeReady = survivalState.shared.inventory[ItemCraftPan2] > 0 && survivalState.shared.inventory[ItemCraftChain] > 0 && survivalState.shared.inventory[ItemCraftMotor] > 0
+			}
+			if recipeReady {
+				recipeNext = r
+			}
+		}
+		var r i32 = recipeNext
+		if r < 0 {
+			PlayerPromptShowFon(PlayerPromptBenchEmpty)
+		} else {
+			survivalState.shared.recipeChoice = r
+			PlayerPromptShowFon(PlayerPromptCraft + r)
+			if pressed {
+				if r == ItemCraftRecipeBandage {
+					survivalState.shared.inventory[ItemCraftCloth] = survivalState.shared.inventory[ItemCraftCloth] - 1
+					survivalState.shared.inventory[ItemCraftBottle] = survivalState.shared.inventory[ItemCraftBottle] - 1
+					survivalState.shared.inventory[ItemCraftBandage] = survivalState.shared.inventory[ItemCraftBandage] + 1
+					printf("@say Cloth and alcohol: a bandage. B to use it.\n")
+				} else if r == ItemCraftRecipePanBladed {
+					survivalState.shared.inventory[ItemCraftPan1] = survivalState.shared.inventory[ItemCraftPan1] - 1
+					survivalState.shared.inventory[ItemCraftBlades] = survivalState.shared.inventory[ItemCraftBlades] - 1
+					survivalState.shared.inventory[ItemCraftPan2] = survivalState.shared.inventory[ItemCraftPan2] + 1
+					printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
+				} else if r == ItemCraftRecipePlates {
+					survivalState.shared.inventory[ItemCraftSteel] = survivalState.shared.inventory[ItemCraftSteel] - 2
+					survivalState.shared.inventory[ItemCraftBolts] = survivalState.shared.inventory[ItemCraftBolts] - 1
+					survivalState.shared.inventory[ItemCraftPlates] = survivalState.shared.inventory[ItemCraftPlates] + 1
+					printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
+				} else {
+					survivalState.shared.inventory[ItemCraftPan2] = survivalState.shared.inventory[ItemCraftPan2] - 1
+					survivalState.shared.inventory[ItemCraftChain] = survivalState.shared.inventory[ItemCraftChain] - 1
+					survivalState.shared.inventory[ItemCraftMotor] = survivalState.shared.inventory[ItemCraftMotor] - 1
+					survivalState.shared.inventory[ItemCraftPan3] = survivalState.shared.inventory[ItemCraftPan3] + 1
+					printf("@say A motor and a saw chain on the bladed pan: a tier 3 chainsaw pan.\n")
+				}
+				printf("@sfx craft\n")
+				printf("@ev craft %d\n", r)
+				survivalState.shared.player.prompt = -1
+			}
+		}
+		return
+	}
+	if PlayerNearPointFof(survivalState.area.glider.x, survivalState.area.glider.y, survivalState.area.glider.z, 2.6) {
+		if survivalState.area.glider.fuel < 95.0 && survivalState.shared.inventory[ItemCraftFuelCan] > 0 {
+			PlayerPromptShowFon(PlayerPromptRefuel)
+			if pressed {
+				survivalState.shared.inventory[ItemCraftFuelCan] = survivalState.shared.inventory[ItemCraftFuelCan] - 1
+				survivalState.area.glider.fuel = f32.min(100.0, survivalState.area.glider.fuel + 45.0)
+				printf("@sfx pickup\n")
+				printf("@say Fuel in the tank.\n")
+				printf("@ev refuel %d\n", f32.i32(survivalState.area.glider.fuel))
+			}
+			return
+		}
+		if survivalState.area.glider.fuel <= 0.0 && survivalState.area.glider.y < 1.0 {
+			PlayerPromptShowFon(PlayerPromptNoFuel)
+			return
+		}
+		PlayerPromptShowFon(PlayerPromptGlider)
+		if pressed {
+			VehicleGliderMountFon()
+		}
+		return
+	}
+	if PlayerNearPointFof(PlayerStairsX, WorldRoofHeight, PlayerStairsZ, 2.4) {
+		PlayerPromptShowFon(PlayerPromptStairs)
+		if pressed {
+			survivalState.shared.player.x = -30.0
+			survivalState.shared.player.y = 0.0
+			survivalState.shared.player.z = -16.0
+			survivalState.shared.player.yaw = 0.0
+			survivalState.shared.player.vy = 0.0
+			printf("@say Down sixty floors of stairs. The street is quiet... for now.\n")
+		}
+		return
+	}
+	PlayerPromptShowFon(PlayerPromptNone)
+}

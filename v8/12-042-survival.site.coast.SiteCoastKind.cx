@@ -1,0 +1,7 @@
+package main
+
+// v6 kinds of prop in the world mesh.
+const SiteCoastKindLattice i32 = 40
+const SiteCoastKindBanner i32 = 41
+const SiteCoastKindBuoy i32 = 42
+const SiteCoastKindRock i32 = 43

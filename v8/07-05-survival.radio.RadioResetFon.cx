@@ -1,0 +1,6 @@
+package main
+
+func RadioResetFon() {
+	global survivalState
+	survivalState.shared.radio = Radio{channel: RadioSurvivorChannel}
+}

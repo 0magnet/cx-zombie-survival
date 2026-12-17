@@ -1,0 +1,11 @@
+package main
+
+func NpcZombieAddFon(x f32, z f32, look i32) {
+	global survivalState
+	if survivalState.area.zombieCount >= NpcZombieMax {
+		return
+	}
+	var i i32 = survivalState.area.zombieCount
+	survivalState.area.zombies[i] = NpcZombie{x: x, y: 0.0, z: z, yaw: MathRandomBetweenFon(0.0 - MathPi, MathPi), hp: 100.0, state: NpcZombieIdle, speed: MathRandomBetweenFon(1.3, 2.3), look: look, head: true, armLeft: true, armRight: true, heart: true, jaw: true, chaseTarget: -1, walk: MathRandomUnitFon() * 6.0, wanderYaw: MathRandomBetweenFon(0.0 - MathPi, MathPi)}
+	survivalState.area.zombieCount++
+}

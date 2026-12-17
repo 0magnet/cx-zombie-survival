@@ -1,0 +1,167 @@
+package main
+
+import "sys/gl"
+
+func RenderViewDrawFon(time f32) {
+	global survivalState
+	gl.Clear(gl.DEPTH_BUFFER_BIT)
+	if survivalState.shared.player.state == PlayerStateDead {
+		return
+	}
+	if survivalState.shared.player.state == PlayerStateGlide {
+		RenderViewGliderBarDrawFon(time)
+		return
+	}
+	if survivalState.shared.player.state == PlayerStateFinisher {
+		RenderViewFinisherDrawFon()
+		return
+	}
+	if survivalState.shared.player.state == PlayerStateBus || survivalState.shared.player.state == SiteCoastStateBoat {
+		return
+	}
+	var bob f32 = survivalState.shared.player.bob
+	if survivalState.shared.player.state == PlayerStateLadder || survivalState.shared.player.state == PlayerStateHang {
+		// both hands up on the rungs or the ledge, reaching in turn
+		var reach f32 = f32.sin(bob) * 0.05
+		var top f32 = -0.02
+		if survivalState.shared.player.state == PlayerStateHang {
+			top = -0.17
+		}
+		RenderViewHandDrawFon(-0.24, top + reach, 0.5, 0.0, 0.0)
+		RenderViewHandDrawFon(0.24, top - reach, 0.5, 0.0, 0.0)
+		return
+	}
+	bx := f32.sin(bob) * 0.012
+	var by f32 = f32.abs(f32.cos(bob)) * 0.014 - survivalState.shared.player.dip * 0.15
+	if survivalState.shared.player.radioOut {
+		RenderViewRadioDrawFon(bx, by, time)
+		RenderViewHandDrawFon(0.24 + bx, -0.34 + by, 0.42, 0.2, 0.0)
+		return
+	}
+	var kind i32 = survivalState.shared.player.swingKind
+	// how long a swing of this kind takes
+	var swingTime f32 = 0.3
+	if kind == CombatSwingPunch {
+		swingTime = 0.32
+	} else if kind == CombatSwingKick || kind == CombatSwingSlideKick {
+		swingTime = 0.5
+	} else if kind == CombatSwingKnife {
+		swingTime = 0.34
+	} else if kind == CombatSwingAxe {
+		swingTime = 0.62
+	}
+	s := 0.0
+	if survivalState.shared.player.swing >= 0.0 {
+		s = MathClampFof(survivalState.shared.player.swing / swingTime, 0.0, 1.0)
+	}
+	ext := f32.sin(s * MathPi)
+	if survivalState.shared.player.swing >= 0.0 && (kind == CombatSwingKick || kind == CombatSwingSlideKick) {
+		if kind == CombatSwingKick {
+			// the hip is low and back, so only the lower leg and the foot
+			// come up into view at the height of the kick
+			RenderViewLegDrawFon(0.1, -0.85, 0.0, 0.6 + ext * 1.5)
+		} else {
+			RenderViewLegDrawFon(0.12, -0.75, 0.2, 1.2 + ext * 0.35)
+		}
+	}
+	if survivalState.shared.player.state == PlayerStateSlide && survivalState.shared.player.swing < 0.0 {
+		RenderViewLegDrawFon(0.1, -0.78, 0.25, 1.25)
+	}
+	var w i32 = survivalState.shared.player.weapon
+	if w == PlayerWeaponFists {
+		rx := 0.2
+		ry := -0.25
+		rz := 0.45
+		lx := -0.2
+		ly := -0.27
+		lz := 0.42
+		rightExt := 0.0
+		leftExt := 0.0
+		if survivalState.shared.player.swing >= 0.0 && kind == CombatSwingPunch {
+			if survivalState.shared.player.punchSide == 0 {
+				rightExt = ext
+			} else {
+				leftExt = ext
+			}
+		}
+		rx = MathMixFof(rx, 0.03, rightExt)
+		ry = MathMixFof(ry, -0.12, rightExt)
+		rz = MathMixFof(rz, 0.82, rightExt)
+		lx = MathMixFof(lx, -0.03, leftExt)
+		ly = MathMixFof(ly, -0.12, leftExt)
+		lz = MathMixFof(lz, 0.82, leftExt)
+		RenderViewHandPunchDrawFon(rx + bx, ry + by, rz, rightExt)
+		RenderViewHandPunchDrawFon(lx + bx, ly + by, lz, leftExt)
+		return
+	}
+	if w == PlayerWeaponKnife {
+		// a forehand slash from the right shoulder down to the left hip,
+		// the tip leading: cock back, cut across the middle, come back
+		yaw := -0.3
+		hx := 0.22
+		hy := -0.22
+		pitch := -0.55
+		if survivalState.shared.player.swing >= 0.0 && kind == CombatSwingKnife {
+			yaw = RenderViewSwingPoseFof(s, -0.3, 1.0, -1.1, 0.25, 0.6, 0.7)
+			hx = RenderViewSwingPoseFof(s, 0.22, 0.32, -0.06, 0.25, 0.6, 0.7)
+			hy = RenderViewSwingPoseFof(s, -0.22, -0.13, -0.3, 0.25, 0.6, 0.7)
+			pitch = RenderViewSwingPoseFof(s, -0.55, -0.85, -0.3, 0.25, 0.6, 0.7)
+		}
+		RenderViewObjectFon(hx + bx, hy + by, 0.5, yaw, pitch, 0.0)
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.03, 0.035, 0.12, 0.0, 0.2, 0.13, 0.08, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.0, 0.16, 0.0, 0.0, 0.0, 0.012, 0.045, 0.22, 0.0, 0.82, 0.84, 0.86, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.0, 0.065, 0.0, 0.0, 0.0, 0.06, 0.02, 0.02, 0.0, 0.5, 0.5, 0.52, RenderMaterialPlain)
+		RenderViewHandDrawFon(hx + bx, hy - 0.03 + by, 0.45, 0.0, 0.0)
+		RenderViewHandDrawFon(-0.22 + bx, -0.3 + by, 0.38, 0.0, 0.0)
+		return
+	}
+	if w == PlayerWeaponAxe {
+		// raised behind the shoulder, chopped down and in toward the
+		// middle of the view, then brought back up to rest
+		pitch := -0.5
+		ax := 0.22
+		ay := -0.2
+		az := 0.45
+		yaw := 0.15
+		if survivalState.shared.player.swing >= 0.0 && kind == CombatSwingAxe {
+			pitch = RenderViewSwingPoseFof(s, -0.5, -1.45, 1.05, 0.3, 0.55, 0.68)
+			ax = RenderViewSwingPoseFof(s, 0.22, 0.26, 0.08, 0.3, 0.55, 0.68)
+			ay = RenderViewSwingPoseFof(s, -0.2, -0.06, -0.3, 0.3, 0.55, 0.68)
+			az = RenderViewSwingPoseFof(s, 0.45, 0.36, 0.62, 0.3, 0.55, 0.68)
+			yaw = RenderViewSwingPoseFof(s, 0.15, 0.2, -0.25, 0.3, 0.55, 0.68)
+		}
+		RenderViewObjectFon(ax + bx, ay + by, az, yaw, pitch, 0.0)
+		RenderPartDrawFon(0.0, 0.0, 0.0, MathPi * 0.5, 0.0, 0.0, 0.045, 0.7, 0.045, 0.3, 0.48, 0.33, 0.18, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.07, 0.5, 0.0, 0.0, 0.0, 0.03, 0.2, 0.12, 0.0, 0.7, 0.72, 0.74, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.04, 0.42, 0.0, 0.0, 0.0, 0.05, 0.1, 0.1, 0.0, 0.7, 0.15, 0.12, RenderMaterialPlain)
+		RenderViewHandDrawFon(ax + bx, ay - 0.02 + by, az, 0.0, 0.0)
+		RenderViewHandDrawFon(-0.2 + bx, -0.3 + by, 0.38, 0.0, 0.0)
+		return
+	}
+	if w == PlayerWeaponRifle {
+		// a bolt action rifle at the hip, the barrel out to the middle of the view
+		var kick f32 = survivalState.shared.player.muzzle * 4.0
+		RenderViewObjectFon(0.17 + bx, -0.24 + by + kick * 0.03, 0.42 - kick * 0.08, 0.0, kick * 0.5, 0.0)
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.07, 0.42, 0.0, 0.36, 0.23, 0.12, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.03, 0.38, 0.0, 0.0, 0.0, 0.025, 0.025, 0.5, 0.0, 0.2, 0.2, 0.22, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, -0.06, -0.24, 0.2, 0.0, 0.0, 0.05, 0.12, 0.16, 0.0, 0.36, 0.23, 0.12, RenderMaterialPlain)
+		RenderPartDrawFon(0.04, 0.05, 0.05, 0.0, 0.0, 0.0, 0.03, 0.02, 0.03, 0.0, 0.5, 0.5, 0.52, RenderMaterialPlain)
+		if survivalState.shared.player.muzzle > 0.0 {
+			RenderPartDrawFon(0.0, 0.03, 0.66, 0.0, 0.0, time * 20.0, 0.12, 0.12, 0.08, 0.0, 1.0, 0.85, 0.4, RenderMaterialGlow)
+		}
+		RenderViewHandDrawFon(0.17 + bx, -0.29 + by, 0.36, 0.0, 0.0)
+		RenderViewHandDrawFon(0.12 + bx, -0.24 + by, 0.62, 0.0, 0.0)
+		return
+	}
+	// pistol
+	var recoil f32 = survivalState.shared.player.muzzle * 5.0
+	RenderViewObjectFon(0.19 + bx, -0.21 + by + recoil * 0.04, 0.48 - recoil * 0.05, 0.0, recoil * 0.9, 0.0)
+	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.045, 0.055, 0.22, 0.0, 0.16, 0.16, 0.18, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, -0.07, -0.06, -0.25, 0.0, 0.0, 0.04, 0.11, 0.055, 0.0, 0.3, 0.2, 0.12, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, 0.035, 0.1, 0.0, 0.0, 0.0, 0.01, 0.015, 0.01, 0.0, 0.5, 0.5, 0.5, RenderMaterialPlain)
+	if survivalState.shared.player.muzzle > 0.0 {
+		RenderPartDrawFon(0.0, 0.0, 0.17, 0.0, 0.0, time * 20.0, 0.1, 0.1, 0.06, 0.0, 1.0, 0.85, 0.4, RenderMaterialGlow)
+	}
+	RenderViewHandDrawFon(0.19 + bx, -0.27 + by + recoil * 0.04, 0.44 - recoil * 0.05, 0.0, 0.0)
+	RenderViewHandDrawFon(-0.2 + bx, -0.3 + by, 0.38, 0.0, 0.0)
+}

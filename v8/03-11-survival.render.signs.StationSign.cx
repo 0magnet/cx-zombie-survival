@@ -1,4 +1,0 @@
-package main
-
-// task 00148 R06
-const StationSignFirst i32 = 18

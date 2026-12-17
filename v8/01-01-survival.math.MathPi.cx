@@ -1,0 +1,3 @@
+package main
+
+const MathPi f32 = 3.14159265

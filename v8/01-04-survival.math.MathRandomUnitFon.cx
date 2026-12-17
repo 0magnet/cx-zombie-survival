@@ -1,0 +1,7 @@
+package main
+
+func MathRandomUnitFon() f32 {
+	global survivalState
+	survivalState.shared.randomState = (survivalState.shared.randomState * 1103515245 + 12345) & 2147483647
+	return i32.f32(survivalState.shared.randomState % 100000) / 100000.0
+}

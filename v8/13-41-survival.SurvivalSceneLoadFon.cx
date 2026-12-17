@@ -1,0 +1,719 @@
+package main
+
+// sceneLoad starts test scene game.scene. It applies the row of
+// sceneStartsInit, then the code of the scene. main calls it after the
+// area loads.
+func SurvivalSceneLoadFon() {
+	global survivalState
+	var scene i32 = survivalState.shared.game.scene
+	var start *SurvivalSceneStart = &survivalState.shared.sceneStarts[scene]
+	if start.placed {
+		SurvivalPlayerPlaceFon(start.x, start.y, start.z, start.yaw, start.pitch)
+	}
+	if start.weaponSet {
+		survivalState.shared.player.weapon = start.weapon
+	}
+	if start.hpSet {
+		survivalState.shared.player.hp = start.hp
+	}
+	if scene == SurvivalSceneGlider {
+		VehicleGliderMountFon()
+		survivalState.area.glider.x = -6.0
+		survivalState.area.glider.y = 38.0
+		survivalState.area.glider.z = -8.0
+		survivalState.area.glider.fuel = 55.0
+		survivalState.area.glider.pitch = -0.05
+		survivalState.shared.game.throttleHeld = true
+	}
+	if scene == SurvivalSceneGliderNoFuel {
+		// over the avenue with a few seconds of fuel: it runs dry, glides
+		// down and lands in the street
+		VehicleGliderMountFon()
+		survivalState.area.glider.x = 0.0
+		survivalState.area.glider.y = 12.0
+		survivalState.area.glider.z = -40.0
+		survivalState.area.glider.yaw = 0.0
+		survivalState.area.glider.fuel = 1.5
+		survivalState.shared.game.throttleHeld = true
+	}
+	if scene == SurvivalSceneGliderCrash {
+		// low, at full throttle, into the side of the start tower
+		VehicleGliderMountFon()
+		survivalState.area.glider.x = 0.0
+		survivalState.area.glider.y = 14.0
+		survivalState.area.glider.z = -30.0
+		survivalState.area.glider.yaw = 0.0 - MathPi * 0.5
+		survivalState.area.glider.fuel = 50.0
+		survivalState.shared.game.throttleHeld = true
+	}
+	if (scene >= SurvivalSceneFinisherHead && scene <= SurvivalSceneFinisherArm) || scene == SurvivalSceneFinisherStomp || scene == SurvivalSceneFinisherJaw {
+		SurvivalPlayerPlaceFon(2.5, 0.0, 30.0, 0.0, -0.1)
+		survivalState.shared.player.weapon = PlayerWeaponFists
+		survivalState.shared.player.finisherNext = scene - SurvivalSceneFinisherHead
+		if scene == SurvivalSceneFinisherStomp {
+			survivalState.shared.player.finisherNext = CombatFinisherStomp
+		}
+		if scene == SurvivalSceneFinisherJaw {
+			survivalState.shared.player.finisherNext = CombatFinisherJaw
+		}
+		survivalState.shared.player.hp = 55.0
+		NpcZombieAddFon(2.5, 32.0, (scene + 2) % 8)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].hp = 30.0
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].yaw = MathPi
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.2
+		NpcZombieAddFon(5.0, 35.0, 1)
+		NpcZombieAddFon(0.0, 37.0, 6)
+		NpcZombiesAlertFon(2.5, 30.0, 12.0)
+	}
+	if scene == SurvivalSceneRadio {
+		survivalState.shared.player.radioOut = true
+		survivalState.shared.radio.channel = RadioSurvivorChannel
+		survivalState.shared.player.yaw = MathYawTowardFof(NpcSurvivorStartX - survivalState.shared.player.x, NpcSurvivorStartZ - survivalState.shared.player.z)
+		survivalState.shared.player.pitch = -0.15
+	}
+	if scene == SurvivalSceneVault {
+		SurvivalZombiesKillNearFon(10.5, -1.0, 14.0)
+	}
+	if scene == SurvivalSceneSlide {
+		SurvivalZombiesKillNearFon(-4.0, 27.0, 9.0)
+		NpcZombieAddFon(-4.0, 37.0, 2)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].yaw = MathPi
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.6
+	}
+	if scene == SurvivalScenePistol {
+		SurvivalZombiesKillNearFon(23.0, 26.6, 9.0)
+		NpcZombieAddFon(23.0, 34.0, 1)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].yaw = MathPi
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.3
+	}
+	if scene == SurvivalSceneOrders {
+		SurvivalZombiesKillNearFon(NpcSurvivorGirlBossRedX, NpcSurvivorGirlBossRedZ, 30.0)
+		SurvivalSurvivorPlaceFon(1, NpcSurvivorGirlBossRedX, NpcSurvivorGirlBossRedZ, true)
+		survivalState.area.survivors[1].order = NpcSurvivorOrderFollow
+	}
+	if scene == SurvivalSceneCraft {
+		SurvivalZombiesKillNearFon(-25.0, -17.0, 26.0)
+		survivalState.shared.inventory[ItemCraftCloth] = 1
+		survivalState.shared.inventory[ItemCraftBottle] = 1
+		survivalState.shared.inventory[ItemCraftPan1] = 1
+		survivalState.shared.inventory[ItemCraftBlades] = 1
+		survivalState.shared.inventory[ItemCraftChain] = 1
+		survivalState.shared.inventory[ItemCraftMotor] = 1
+	}
+	if scene == SurvivalScenePans {
+		SurvivalSurvivorPlaceFon(1, NpcSurvivorGirlBossRedX - 6.0, NpcSurvivorGirlBossRedZ + 6.5, true)
+		SurvivalSurvivorPlaceFon(0, NpcSurvivorGirlBossRedX - 9.5, NpcSurvivorGirlBossRedZ + 8.0, true)
+		survivalState.area.survivors[0].panTier = NpcSurvivorPanTierBladed
+		survivalState.shared.inventory[ItemCraftPan3] = 1
+		survivalState.area.survivors[1].scanWait = 2.0
+		NpcZombiesAlertFon(NpcSurvivorGirlBossRedX, NpcSurvivorGirlBossRedZ, 16.0)
+	}
+	if scene == SurvivalSceneProtest {
+		SurvivalZombiesKillNearFon(-26.0, -4.5, 12.0)
+	}
+	if scene == SurvivalScenePanLineup {
+		SurvivalZombiesKillNearFon(0.0, -30.0, 40.0)
+		SurvivalSurvivorPlaceFon(0, -1.8, -26.0, true)
+		SurvivalSurvivorPlaceFon(1, 0.0, -26.0, true)
+		SurvivalSurvivorPlaceFon(2, 1.8, -26.0, true)
+		var k i32
+		for k = 0; k < 3; k++ {
+			survivalState.area.survivors[k].order = NpcSurvivorOrderStay
+			survivalState.area.survivors[k].yaw = 0.0
+			survivalState.area.survivors[k].panTier = k + 1
+			survivalState.area.survivors[k].scanWait = 60.0
+		}
+	}
+	if scene == SurvivalSceneLedge {
+		// in front of the brick wall across the alley mouth, 3.3 m high
+		SurvivalZombiesKillNearFon(-28.0, 6.0, 16.0)
+	}
+	if scene == SurvivalSceneLadder {
+		// at the foot of the fire escape ladder
+		SurvivalZombiesKillNearFon(-6.0, 20.0, 14.0)
+	}
+	if scene == SurvivalSceneWalkway {
+		// on the Bellmore roof at the catwalk to the hotel ledge
+		SurvivalZombiesKillNearFon(-25.0, 16.0, 20.0)
+	}
+	if scene == SurvivalSceneZombieLadder {
+		// on the first landing, a zombie in the street below
+		SurvivalZombiesKillNearFon(-6.0, 18.0, 22.0)
+		NpcZombieAddFon(-2.5, 23.0, 2)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 1.8
+	}
+	if scene == SurvivalSceneCompanionLadder {
+		// on the garage roof, the panicky survivor found and in the street
+		SurvivalZombiesKillNearFon(34.0, 18.0, 26.0)
+		SurvivalSurvivorPlaceFon(0, 30.0, 12.0, true)
+		survivalState.area.survivors[0].order = NpcSurvivorOrderFollow
+		survivalState.area.survivors[0].burst = NpcSurvivorBurstRun
+		survivalState.area.survivors[0].burstTime = 3.0
+	}
+	if scene == SurvivalSceneNightStreet {
+		SurvivalZombiesKillNearFon(2.0, 10.0, 18.0)
+	}
+	if scene == SurvivalSceneRooftops {
+		SurvivalZombiesKillNearFon(-10.0, 12.0, 30.0)
+	}
+	if scene == SurvivalSceneFinisherDeath {
+		// a finisher the player does not live through: a second zombie
+		// lands one killing hit about 1.3 s in, while the first is held
+		survivalState.shared.player.finisherNext = CombatFinisherHead
+		survivalState.shared.player.hp = 9.0
+		NpcZombieAddFon(2.5, 32.0, 1)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].hp = 30.0
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].yaw = MathPi
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.2
+		NpcZombieAddFon(3.5, 30.4, 2)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].attackWind = 1.3
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.0
+		NpcZombieAddFon(0.0, 37.0, 6)
+		NpcZombiesAlertFon(2.5, 30.0, 12.0)
+	}
+	if scene == SurvivalSceneFinisherLateDeath {
+		// the same death, but after the finisher has already killed its
+		// target: the release must not revive a dying zombie
+		survivalState.shared.player.finisherNext = CombatFinisherHead
+		survivalState.shared.player.hp = 9.0
+		NpcZombieAddFon(2.5, 32.0, 1)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].hp = 30.0
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].yaw = MathPi
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.2
+		NpcZombieAddFon(3.5, 30.4, 2)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].attackWind = 2.2
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.0
+		NpcZombieAddFon(0.0, 37.0, 6)
+		NpcZombiesAlertFon(2.5, 30.0, 12.0)
+	}
+	if scene == SurvivalSceneMelee {
+		// zombies that stand still around the player: one in reach in
+		// front, one behind, one to the right and one ahead out of reach
+		SurvivalZombiesKillNearFon(23.0, 27.0, 14.0)
+		survivalState.shared.player.axe = true
+		SurvivalMeleeDummyAddFon(23.0, 27.95, "front")
+		SurvivalMeleeDummyAddFon(23.0, 25.2, "behind")
+		SurvivalMeleeDummyAddFon(24.45, 26.6, "side")
+		SurvivalMeleeDummyAddFon(23.9, 29.9, "far")
+	}
+	if scene == SurvivalSceneMeleeWall {
+		// at the alley wall, a zombie on its far side within reach
+		SurvivalZombiesKillNearFon(-28.0, 6.0, 16.0)
+		SurvivalMeleeDummyAddFon(-28.6, 8.0, "beyond")
+	}
+	if scene == SurvivalSceneMeleeLadder {
+		// at the foot of the fire escape ladder with the axe
+		SurvivalZombiesKillNearFon(-6.0, 20.0, 14.0)
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = PlayerWeaponAxe
+	}
+	if scene == SurvivalSceneCompanionPan {
+		// the red haired girl boss with a zombie in front of her, seen
+		// from the side, to watch her pan swings
+		SurvivalZombiesKillNearFon(23.0, 27.0, 14.0)
+		SurvivalSurvivorPlaceFon(1, 23.0, 27.0, true)
+		survivalState.area.survivors[1].order = NpcSurvivorOrderStay
+		survivalState.area.survivors[1].yaw = 0.0
+		survivalState.area.survivors[1].scanWait = 0.0
+		SurvivalMeleeDummyAddFon(23.0, 28.1, "front")
+	}
+	// sets up the scenes of the v4 features.
+	if scene == SurvivalSceneBaseGate {
+		// on the base road outside the gate, a zombie inside comes at
+		// the soldiers
+		SurvivalZombiesKillNearFon(128.0, -40.0, 14.0)
+		NpcZombieAddFon(128.0, -47.0, 2)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 1.2
+	}
+	if scene == SurvivalSceneManhole {
+		SurvivalZombiesKillNearFon(3.0, -26.0, 14.0)
+		survivalState.area.manholeWait = 2.0
+	}
+	if scene == SurvivalSceneTremor {
+		SurvivalZombiesKillNearFon(145.0, -20.0, 22.0)
+	}
+	if scene == SurvivalSceneBus || scene == SurvivalSceneBusPlates || scene == SurvivalSceneBusWindow || scene == SurvivalSceneBusView {
+		// at the door of the bus in the motor pool, no soldiers firing
+		survivalState.area.soldierCount = 0
+		SurvivalZombiesKillNearFon(128.0, -60.0, 26.0)
+	}
+	if scene == SurvivalSceneBus {
+		NpcZombieAddFon(128.0, -52.0, 3)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.0
+	}
+	if scene == SurvivalSceneBusPlates || scene == SurvivalSceneBusWindow {
+		if scene == SurvivalSceneBusPlates {
+			survivalState.shared.inventory[ItemCraftPlates] = 1
+		}
+		NpcZombieAddFon(129.9, -73.6, 1)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.0
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].hp = 1000.0
+	}
+	if scene == SurvivalSceneBusView {
+		survivalState.area.bus.plates = true
+		SurvivalPlayerPlaceFon(121.0, 0.0, -66.0, MathYawTowardFof(7.0, -7.0), -0.08)
+	}
+	if scene == SurvivalSceneBaseBench {
+		survivalState.shared.inventory[ItemCraftSteel] = 2
+		survivalState.shared.inventory[ItemCraftBolts] = 1
+	}
+	if scene == SurvivalSceneMetro || scene == SurvivalSceneMetroDark {
+		SurvivalZombiesKillNearFon(36.0, -8.0, 16.0)
+		if scene == SurvivalSceneMetro {
+			survivalState.shared.inventory[ItemCraftFlashlight] = 1
+		}
+	}
+	if scene == SurvivalSceneGenerator {
+		SurvivalZombiesKillNearFon(186.0, 72.0, 30.0)
+		SurvivalSceneUnderPlaceFon(186.0, 75.2, 0.0)
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = PlayerWeaponAxe
+		survivalState.area.generator.spawnWait = 60.0
+	}
+	if scene == SurvivalSceneGeneratorSpawn {
+		SurvivalZombiesKillNearFon(186.0, 72.0, 30.0)
+		SurvivalSceneUnderPlaceFon(186.0, 71.4, 0.0)
+		survivalState.shared.player.pitch = 0.1
+		survivalState.area.generator.spawnWait = 1.0
+	}
+	if scene == SurvivalSceneStationView {
+		SurvivalZombiesKillNearFon(120.0, 66.0, 30.0)
+		NpcZombieAddAtFon(121.0, WorldUnderFloor, 67.5, 4)
+		SurvivalSceneUnderPlaceFon(106.0, 64.5, MathYawTowardFof(1.0, 0.25))
+	}
+	if scene == SurvivalSceneClueTrail {
+		survivalState.shared.game.trailStep = -1
+		survivalState.shared.game.trailWait = 0.5
+		survivalState.shared.player.axe = true
+		survivalState.area.generator.spawnWait = 600.0
+		SurvivalZombiesKillNearFon(3.0, -26.0, 20.0)
+		SurvivalZombiesKillNearFon(144.0, -26.0, 20.0)
+		SurvivalZombiesKillNearFon(120.0, -50.0, 40.0)
+		SurvivalZombiesKillNearFon(36.0, -8.0, 20.0)
+		SurvivalZombiesKillNearFon(150.0, 70.0, 60.0)
+	}
+	if scene == SurvivalSceneSlideWall {
+		// running at the alley wall, a zombie just behind it
+		SurvivalZombiesKillNearFon(-28.0, 6.0, 16.0)
+		SurvivalMeleeDummyAddFon(-28.6, 7.8, "beyond")
+	}
+	if scene == SurvivalSceneFinisherWall {
+		// a weak zombie between the player and the alley wall
+		SurvivalZombiesKillNearFon(-28.0, 6.0, 16.0)
+		survivalState.shared.player.finisherNext = CombatFinisherStomp
+		NpcZombieAddFon(-28.6, 6.95, 2)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].hp = 30.0
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.0
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].yaw = MathPi
+	}
+	// sets up the scenes of the v5 features: the farm, the
+	// trigger and the invasion, and the tasks of the v4 review.
+	if scene == SurvivalSceneFarmDoor || scene == SurvivalSceneFarmWalk {
+		// on the sewer walkway at the blast door, facing it
+		SurvivalZombiesKillNearFon(172.0, 60.0, 24.0)
+		SurvivalSceneUnderPlaceFon(172.2, 59.4, MathPi)
+		survivalState.area.generator.spawnWait = 600.0
+		if scene == SurvivalSceneFarmWalk {
+			survivalState.area.generator.hp = 0.0
+			survivalState.area.generator.broken = true
+		}
+	}
+	if scene == SurvivalSceneFarm || scene == SurvivalSceneFarmView {
+		SurvivalZombiesKillNearFon(172.0, 50.0, 40.0)
+		survivalState.area.generator.hp = 0.0
+		survivalState.area.generator.broken = true
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = PlayerWeaponAxe
+		survivalState.area.farm.spawnWait = 600.0
+		if scene == SurvivalSceneFarm {
+			// at the first feed tank; the scene walks the player from tank to
+			// tank and to the shaft, the test swings the axe
+			survivalState.shared.game.trailStep = 0
+			survivalState.shared.game.trailWait = 0.0
+			SurvivalSceneUnderPlaceFon(160.0, 38.7, MathPi)
+		} else {
+			survivalState.area.farm.spawnWait = 1.0
+			SurvivalSceneUnderPlaceFon(172.2, 55.8, MathPi)
+			survivalState.shared.player.pitch = 0.02
+			NpcZombieAddAtFon(166.5, WorldUnderFloor, 45.5, 3)
+			survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+			survivalState.area.zombies[survivalState.area.zombieCount - 1].fromBelow = true
+			NpcZombieAddAtFon(176.5, WorldUnderFloor, 40.0, 6)
+			survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieChase
+			survivalState.area.zombies[survivalState.area.zombieCount - 1].fromBelow = true
+		}
+	}
+	if scene == SurvivalSceneFarmShaft {
+		// the farm has just blown; at the foot of the shaft
+		SurvivalZombiesKillNearFon(172.0, 50.0, 40.0)
+		survivalState.area.generator.hp = 0.0
+		survivalState.area.generator.broken = true
+		SurvivalSceneUnderPlaceFon(190.0, 35.4, 0.0 - MathPi * 0.5)
+		SiteFarmDestroyFon()
+	}
+	if scene == SurvivalSceneInvasion || scene == SurvivalSceneMole || scene == SurvivalSceneZeppelin || scene == SurvivalSceneTroopers || scene == SurvivalSceneMoleKill {
+		// on the outskirts avenue, looking east down the road
+		SurvivalZombiesKillNearFon(140.0, -2.0, 45.0)
+		SurvivalInvasionSceneStartFon()
+	}
+	if scene == SurvivalSceneInvasion {
+		survivalState.shared.player.pitch = 0.2
+		SurvivalInvasionStageFon(true)
+	}
+	if scene == SurvivalSceneInvasionCity {
+		SurvivalZombiesKillNearFon(2.0, 10.0, 16.0)
+		SurvivalInvasionSceneStartFon()
+		SurvivalInvasionStageFon(true)
+	}
+	if scene == SurvivalSceneMole {
+		InvasionMoleAtFon(0, 140.0, -2.0, 0.0 - MathPi * 0.5, InvasionMoleDig)
+	}
+	if scene == SurvivalSceneMoleKill {
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = PlayerWeaponAxe
+		InvasionMoleAtFon(0, 125.4, -2.0, 0.0 - MathPi * 0.5, InvasionMoleDrive)
+		survivalState.area.moles[0].hp = 100.0
+		survivalState.area.moles[0].shotWait = 600.0
+	}
+	if scene == SurvivalSceneZeppelin {
+		// one zeppelin ahead and low on health, in the sights; a second one
+		// coming from behind, which drops no bombs (task 00231)
+		survivalState.shared.player.ammo = 12
+		survivalState.shared.player.pitch = 0.9
+		InvasionZeppelinAtFon(0, 150.0, 32.0, -2.0, 0.0 - MathPi * 0.5)
+		survivalState.area.zeppelins[0].hp = 20.0
+		InvasionZeppelinAtFon(1, 70.0, 32.0, -2.0, MathPi * 0.5)
+	}
+	if scene == SurvivalSceneTroopers {
+		// a squad down the road, and one soldier right in front
+		survivalState.shared.player.axe = true
+		survivalState.shared.player.weapon = PlayerWeaponAxe
+		InvasionTrooperAddFon(136.0, -4.0)
+		InvasionTrooperAddFon(136.0, 0.0)
+		InvasionTrooperAddFon(123.3, -2.0)
+		survivalState.area.troopers[2].shotWait = 600.0
+		// the blue girl boss lives on this avenue and fights invaders (00252);
+		// she waits up the road so the test sees the player's axe, not her pan
+		survivalState.area.survivors[2].z = 48.0
+		survivalState.area.survivors[2].homeZ = 48.0
+	}
+	if scene == SurvivalSceneBaseInvasion {
+		// invaders inside the gate, the soldiers fight them
+		SurvivalZombiesKillNearFon(128.0, -45.0, 20.0)
+		SurvivalInvasionSceneStartFon()
+		InvasionTrooperAddFon(127.0, -46.0)
+		InvasionTrooperAddFon(130.0, -47.0)
+	}
+	if scene == SurvivalSceneBusBomb {
+		survivalState.area.soldierCount = 0
+		SurvivalZombiesKillNearFon(128.0, -60.0, 26.0)
+		survivalState.area.bus.mounted = true
+		survivalState.area.bus.lookYaw = 0.0
+		survivalState.area.bus.speed = 0.0
+		survivalState.area.bus.windowWait = 1.0
+		survivalState.shared.player.state = PlayerStateBus
+		survivalState.shared.player.stateTime = 0.0
+		survivalState.shared.player.radioOut = false
+		survivalState.shared.player.swing = -1.0
+		survivalState.shared.player.pitch = -0.08
+		survivalState.shared.player.vx = 0.0
+		survivalState.shared.player.vz = 0.0
+		survivalState.shared.player.vy = 0.0
+		// puts the player in the driver's seat.
+		survivalState.shared.player.x = VehicleBusPointXFof(2.4, 0.6)
+		survivalState.shared.player.z = VehicleBusPointZFof(2.4, 0.6)
+		survivalState.shared.player.y = 0.35
+		survivalState.shared.player.yaw = MathAngleWrapFof(survivalState.area.bus.yaw + survivalState.area.bus.lookYaw)
+		survivalState.shared.player.grounded = true
+		// puts the following survivors near the bus in its rows.
+		var row i32 = 0
+		var k i32
+		for k = 0; k < survivalState.area.survivorCount; k++ {
+			if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && survivalState.area.survivors[k].order == NpcSurvivorOrderFollow {
+				if MathLengthXZFof(survivalState.area.survivors[k].x - survivalState.area.bus.x, survivalState.area.survivors[k].z - survivalState.area.bus.z) < 16.0 {
+					survivalState.area.survivors[k].riding = true
+					survivalState.area.survivors[k].climb = false
+					survivalState.area.survivors[k].row = row
+					row++
+					printf("@ev companion seat %d\n", k)
+				}
+			}
+		}
+		NpcSurvivorCompanionsRideFon()
+		printf("@sfx land\n")
+		printf("@ev bus mount %d\n", SurvivalBoolNumberFof(survivalState.area.bus.plates))
+		printf("@say The keys are in it. The engine catches on the second try.\n")
+		survivalState.area.bus.hp = 30.0
+		SurvivalInvasionSceneStartFon()
+		survivalState.shared.game.trailWait = 1.0
+	}
+	if scene == SurvivalSceneTowerView {
+		// on the guard tower platform, looking out over the wire (00029)
+		printf("@ev tower light below eye %d\n", SurvivalRoundFof((survivalState.shared.player.y + survivalState.shared.player.eye - SiteBaseTowerLightTop) * 10.0))
+	}
+	if scene == SurvivalSceneCompanionBus {
+		// the panicky survivor follows the player to the bus door (00028)
+		survivalState.area.soldierCount = 0
+		SurvivalZombiesKillNearFon(128.0, -60.0, 26.0)
+		SurvivalSurvivorPlaceFon(0, 124.0, -71.4, true)
+		survivalState.area.survivors[0].order = NpcSurvivorOrderFollow
+	}
+	if scene == SurvivalSceneCompanionStairs {
+		SurvivalZombiesKillNearFon(36.0, -8.0, 16.0)
+		SurvivalSurvivorPlaceFon(0, 36.5, -3.5, true)
+		survivalState.area.survivors[0].order = NpcSurvivorOrderFollow
+		survivalState.shared.inventory[ItemCraftFlashlight] = 1
+	}
+	if scene == SurvivalSceneZombieWake {
+		// a companion told to stay far from the player, a zombie asleep
+		// beside her (00024)
+		SurvivalZombiesKillNearFon(42.0, -17.0, 20.0)
+		SurvivalSurvivorPlaceFon(1, 42.0, -17.0, true)
+		survivalState.area.survivors[1].order = NpcSurvivorOrderStay
+		NpcZombieAddFon(38.0, -17.0, 2)
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = NpcZombieIdle
+		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 1.8
+		printf("@ev sleeper %d\n", survivalState.area.zombieCount - 1)
+	}
+	if scene == SurvivalSceneGirlBossView {
+		// she looks up the street; one zombie is in the player's view, a
+		// nearer one is behind the player (00026)
+		SurvivalZombiesKillNearFon(42.0, -10.0, 26.0)
+		survivalState.area.survivors[1].yaw = 0.0
+		survivalState.area.survivors[1].scanWait = 0.5
+		SurvivalMeleeDummyAddFon(40.0, -2.0, "seen")
+		SurvivalMeleeDummyAddFon(48.0, -12.0, "unseen")
+	}
+	if scene == SurvivalSceneInvasionView {
+		// for screenshots: the invasion on the avenue in view, nobody firing
+		SurvivalZombiesKillNearFon(130.0, -2.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+		SurvivalInvasionStageFon(false)
+		survivalState.area.zeppelins[0].yaw = survivalState.area.zeppelins[0].yaw + MathPi * 0.5
+		InvasionZeppelinAtFon(0, 108.0, 24.0, -12.0, 0.0)
+		survivalState.area.moles[1].yaw = survivalState.area.moles[1].yaw + 0.9
+		var k i32
+		for k = 0; k < InvasionTrooperMax; k++ {
+			survivalState.area.troopers[k].shotWait = 600.0
+		}
+		survivalState.area.moles[1].shotWait = 600.0
+	}
+	if scene == SiteCoastSceneBlastNear {
+		// a shell lands three meters in front of the player (00044)
+		SurvivalZombiesKillNearFon(130.0, -2.0, 30.0)
+		SurvivalInvasionSceneStartFon()
+		survivalState.shared.game.trailWait = 1.0
+	}
+	if scene == SiteCoastSceneZeppelinBelow {
+		// a zeppelin passes right over the player (00045)
+		SurvivalZombiesKillNearFon(130.0, -2.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+		InvasionZeppelinAtFon(0, 142.0, 24.0, -2.0, 0.0 - MathPi * 0.5)
+	}
+	if scene == SiteCoastSceneProtestScatter {
+		// the outskirts march in front of the player when the invasion
+		// starts (00047)
+		var mx f32 = survivalState.area.marchers[7].x
+		var mz f32 = survivalState.area.marchers[7].z
+		SurvivalZombiesKillNearFon(mx, mz, 30.0)
+		SurvivalPlayerPlaceFon(mx - 9.0, 0.0, mz, MathPi * 0.5, 0.0)
+		survivalState.shared.game.trailWait = 1.5
+	}
+	if scene == SiteCoastSceneCoastView {
+		SurvivalZombiesKillNearFon(10.0, 100.0, 40.0)
+	}
+	if scene == SiteCoastSceneMarina {
+		SurvivalZombiesKillNearFon(15.0, 110.0, 40.0)
+	}
+	if scene == SiteCoastSceneBoatRide {
+		SurvivalZombiesKillNearFon(15.0, 110.0, 40.0)
+		survivalState.area.boat.mounted = true
+		survivalState.area.boat.lookYaw = 0.0
+		survivalState.area.boat.speed = 0.0
+		survivalState.area.boat.dock = SiteCoastBoatNearDockFof()
+		survivalState.shared.player.state = SiteCoastStateBoat
+		survivalState.shared.player.stateTime = 0.0
+		survivalState.shared.player.radioOut = false
+		survivalState.shared.player.swing = -1.0
+		survivalState.shared.player.pitch = -0.05
+		survivalState.shared.player.vx = 0.0
+		survivalState.shared.player.vz = 0.0
+		survivalState.shared.player.vy = 0.0
+		SiteCoastBoatSeatFon()
+		printf("@sfx land\n")
+		printf("@ev boat mount\n")
+		survivalState.area.boat.yaw = MathYawTowardFof(SiteCoastBoatRigX - survivalState.area.boat.x, SiteCoastBoatRigZ - survivalState.area.boat.z)
+		SiteCoastBoatSeatFon()
+	}
+	if scene == SiteCoastSceneDrillLog {
+		SurvivalZombiesKillNearFon(40.0, 200.0, 20.0)
+		survivalState.shared.game.trailStep = 0
+	}
+	if scene == SiteCoastSceneSecretBaseView || scene == SiteCoastSceneLeninView || scene == SiteCoastSceneLeninFight {
+		SurvivalInvasionSceneStartFon()
+		SiteCoastSecretBaseEnterFon()
+		SiteCoastGuardsHoldFon()
+	}
+	if scene == SiteCoastSceneSecretBaseView {
+		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 166.0, MathPi, 0.04)
+	}
+	if scene == SiteCoastSceneLeninView {
+		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 139.0, MathPi, 0.14)
+	}
+	if scene == SiteCoastSceneLeninFight {
+		// in front of the podium with a rifle: Lenin and his guards hold fire
+		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 128.4, MathPi, 0.45)
+		survivalState.shared.player.rifle = true
+		survivalState.shared.player.rifleAmmo = 30
+		survivalState.shared.player.weapon = PlayerWeaponRifle
+	}
+	if scene == SiteCoastScenePlayThrough {
+		// the invasion in the city, ninety seconds on the street but four,
+		// so the placeholder call comes soon
+		SurvivalZombiesKillNearFon(2.0, 10.0, 16.0)
+		SurvivalInvasionSceneStartFon()
+		survivalState.area.story.surfaceTime = 86.0
+		survivalState.shared.game.trailStep = 0
+		survivalState.shared.game.trailWait = 0.0
+	}
+	if scene == SiteHallSceneHallView || scene == SiteHallSceneHallStatue {
+		SurvivalInvasionSceneStartFon()
+		SiteCoastSecretBaseEnterFon()
+		SiteCoastGuardsHoldFon()
+	}
+	if scene == SiteHallSceneHallView {
+		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 148.5, MathPi, 0.32)
+	}
+	if scene == SiteHallSceneHallStatue {
+		SurvivalPlayerPlaceFon(40.0, SiteCoastSecretFloor, 137.0, MathPi, 0.4)
+	}
+	if scene == InvasionRallySceneCompanionsStairs {
+		// the red haired girl boss follows from 30 m off, the panicky
+		// survivor from close by, and the player is at the metro stairs
+		SurvivalZombiesKillNearFon(50.0, -6.0, 40.0)
+		SurvivalSurvivorPlaceFon(0, 36.5, -3.5, true)
+		survivalState.area.survivors[0].order = NpcSurvivorOrderFollow
+		SurvivalSurvivorPlaceFon(1, 66.0, -6.0, true)
+		survivalState.area.survivors[1].order = NpcSurvivorOrderFollow
+		survivalState.shared.inventory[ItemCraftFlashlight] = 1
+	}
+	if scene == InvasionRallySceneRigLeave {
+		// on the rig deck at the cargo lift, the boat tied up at the rig dock
+		survivalState.area.boat.x = SiteCoastBoatRigX
+		survivalState.area.boat.z = SiteCoastBoatRigZ
+		survivalState.area.boat.yaw = MathPi * 0.5
+	}
+	if scene == InvasionRallySceneTrooperLoot {
+		// three invaders close in front, holding fire, one shot from dying
+		SurvivalZombiesKillNearFon(124.0, -2.0, 30.0)
+		SurvivalInvasionSceneStartFon()
+		InvasionTrooperAddFon(124.5, -2.0)
+		InvasionTrooperAddFon(124.5, -3.2)
+		InvasionTrooperAddFon(124.5, -0.8)
+		var t i32
+		for t = 0; t < 3; t++ {
+			survivalState.area.troopers[t].shotWait = 600.0
+			survivalState.area.troopers[t].state = InvasionTrooperAim
+			survivalState.area.troopers[t].hp = 1.0
+		}
+		survivalState.shared.player.ammo = 12
+	}
+	if scene == InvasionRallySceneRally {
+		// south of the march, a clear view of the torches over the lawn
+		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+	}
+	if scene == InvasionRallySceneRallyHigh || scene == InvasionRallySceneRallySide || scene == InvasionRallySceneRallyClose || scene == InvasionRallySceneRallyWide {
+		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+		if scene == InvasionRallySceneRallyHigh {
+			VehicleGliderMountFon()
+			survivalState.area.glider.x = InvasionRallyX - 26.0
+			survivalState.area.glider.y = 20.0
+			survivalState.area.glider.z = InvasionRallyZ - 26.0
+			survivalState.area.glider.yaw = MathYawTowardFof(1.0, 1.0)
+			survivalState.area.glider.pitch = -0.3
+			survivalState.area.glider.fuel = 50.0
+		} else if scene == InvasionRallySceneRallyWide {
+			SurvivalPlayerPlaceFon(InvasionRallyX - 7.0, 0.0, InvasionRallyZ - 30.0, MathYawTowardFof(0.25, 1.0), 0.08)
+		} else if scene == InvasionRallySceneRallySide {
+			SurvivalPlayerPlaceFon(InvasionRallyX + 19.0, 0.0, InvasionRallyZ + 2.0, MathYawTowardFof(-1.0, -0.1), 0.08)
+		} else {
+			SurvivalPlayerPlaceFon(InvasionRallyX - 2.0, 0.0, InvasionRallyZ - 16.8, MathYawTowardFof(0.2, 1.0), 0.16)
+		}
+	}
+	if scene == InvasionRallySceneCompanionInvader {
+		SurvivalZombiesKillNearFon(42.0, -10.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+		survivalState.area.survivors[1].yaw = 0.0
+		survivalState.area.survivors[1].scanWait = 0.5
+		InvasionTrooperAddFon(42.0, -4.0)
+		survivalState.area.troopers[0].shotWait = 600.0
+	}
+	if scene == InvasionRallySceneSoldierWarning {
+		SurvivalZombiesKillNearFon(123.0, -36.0, 60.0)
+	}
+	if scene == InvasionRallySceneMoleView {
+		SurvivalZombiesKillNearFon(125.0, -2.0, 30.0)
+		SurvivalInvasionSceneStartFon()
+		InvasionMoleAtFon(0, 125.0, -0.5, 0.0, InvasionMoleDrive)
+		survivalState.area.moles[0].y = 0.0
+		survivalState.area.moles[0].pitch = 0.0
+		survivalState.area.moles[0].shotWait = 600.0
+	}
+	if scene == InvasionRallySceneRallyFight {
+		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+		var a f32 = InvasionRallyOuterAngleFof(0)
+		SurvivalPlayerPlaceFon(InvasionRallyX + f32.sin(a) * 13.6, 0.0, InvasionRallyZ + f32.cos(a) * 13.6, MathYawTowardFof(0.0 - f32.sin(a), 0.0 - f32.cos(a)), -0.1)
+		survivalState.shared.player.weapon = PlayerWeaponPistol
+		survivalState.shared.player.ammo = 12
+	}
+	if scene == InvasionRallySceneRallyGuard {
+		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+	}
+	if scene == InvasionRallySceneStreetBanners {
+		SurvivalZombiesKillNearFon(0.0, 10.0, 30.0)
+		SurvivalInvasionSceneStartFon()
+	}
+	if scene == InvasionRallySceneWolfSquad {
+		// a squad close in front, its wolf officer in the middle, holding fire
+		SurvivalZombiesKillNearFon(132.0, -2.0, 30.0)
+		SurvivalInvasionSceneStartFon()
+		InvasionTrooperAddFon(134.0, -2.0)
+		InvasionTrooperAddFon(134.6, -3.6)
+		InvasionTrooperAddFon(134.6, -0.4)
+		var k i32
+		for k = 0; k < 3; k++ {
+			survivalState.area.troopers[k].shotWait = 600.0
+			survivalState.area.troopers[k].state = InvasionTrooperAim
+		}
+	}
+	if scene == InvasionRallySceneFarmTrigger {
+		// the last tank has just blown under the banners
+		SurvivalZombiesKillNearFon(172.0, 50.0, 40.0)
+		survivalState.area.generator.hp = 0.0
+		survivalState.area.generator.broken = true
+		survivalState.area.farm.spawnWait = 600.0
+		var j i32
+		for j = 0; j < SiteFarmTankCount; j++ {
+			survivalState.area.farmTankHp[j] = 0.0
+		}
+		SurvivalSceneUnderPlaceFon(172.2, 50.0, MathPi)
+		survivalState.shared.player.pitch = 0.14
+		SiteFarmDestroyFon()
+	}
+}

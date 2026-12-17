@@ -1,0 +1,8 @@
+package main
+
+// invasionBuild keeps a light for the flash of each blast.
+func InvasionBuildFon() {
+	global survivalState
+	survivalState.area.invasion.blastLight = survivalState.area.lightCount
+	RenderLightAddFon(0.0, -200.0, 0.0, 14.0, 1.0, 0.55, 0.18, 0.0)
+}

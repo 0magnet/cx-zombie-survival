@@ -1,0 +1,4 @@
+package main
+
+// a rifle round does this many times the damage of a pistol round
+const CombatRifleDamageScale f32 = 1.8

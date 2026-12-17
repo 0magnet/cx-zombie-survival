@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const SceneLeninView i32 = 85
-// task 00137 R06
-const SceneLeninFight i32 = 86

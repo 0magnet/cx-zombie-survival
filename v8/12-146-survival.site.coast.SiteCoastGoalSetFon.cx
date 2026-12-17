@@ -1,0 +1,11 @@
+package main
+
+func SiteCoastGoalSetFon(k i32) {
+	global survivalState
+	if survivalState.area.story.goal == k {
+		return
+	}
+	survivalState.area.story.goal = k
+	SurvivalSayFon(SurvivalSayGoal, k)
+	printf("@ev goal %d\n", k)
+}

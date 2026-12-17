@@ -1,0 +1,6 @@
+package main
+
+const SiteCoastPierX0 f32 = 16.0
+const SiteCoastPierX1 f32 = 22.0
+const SiteCoastPierZ1 f32 = 160.0
+const SiteCoastPierTop f32 = 0.5

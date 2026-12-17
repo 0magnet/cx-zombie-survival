@@ -1,0 +1,46 @@
+package main
+
+func ItemCraftResetFon() {
+	global survivalState
+	survivalState.area.pickupCount = 0
+	var k i32
+	for k = 0; k < ItemCraftCount; k++ {
+		survivalState.shared.inventory[k] = 0
+	}
+	survivalState.shared.recipeChoice = 0
+	// the city
+	ItemCraftPickupAddFon(-35.0, WorldRoofHeight, -23.5, ItemCraftCloth)
+	ItemCraftPickupAddFon(18.5, 0.0, 19.0, ItemCraftBottle)
+	ItemCraftPickupAddFon(-18.0, 0.0, 27.6, ItemCraftPan1)
+	ItemCraftPickupAddFon(36.0, 0.0, 12.6, ItemCraftBlades)
+	ItemCraftPickupAddFon(28.5, 0.0, 18.0, ItemCraftFuelCan)
+	// up high: the fire escape, the scaffold, the ledge and the hotel roof
+	ItemCraftPickupAddFon(-7.4, 12.0, 16.0, ItemCraftCloth)
+	ItemCraftPickupAddFon(-27.0, 13.6, 19.0, ItemCraftBottle)
+	ItemCraftPickupAddFon(-29.72, 16.0, 9.8, ItemCraftFuelCan)
+	ItemCraftPickupAddFon(-38.5, 28.0, 25.0, ItemCraftChain)
+	ItemCraftPickupAddFon(-41.0, 28.0, 25.5, ItemCraftMotor)
+	ItemCraftPickupAddFon(-45.0, 28.0, 12.0, ItemCraftBlades)
+	// the outskirts
+	ItemCraftPickupAddFon(103.0, 0.18, 10.9, ItemCraftPan1)
+	ItemCraftPickupAddFon(110.0, 0.0, -10.8, ItemCraftCloth)
+	ItemCraftPickupAddFon(126.0, 0.0, 8.7, ItemCraftBottle)
+	ItemCraftPickupAddFon(154.5, 0.0, 8.7, ItemCraftBlades)
+	ItemCraftPickupAddFon(165.5, 0.0, 8.7, ItemCraftPan2)
+	ItemCraftPickupAddFon(140.0, 0.0, -9.0, ItemCraftFuelCan)
+	ItemCraftPickupAddFon(178.0, 0.0, -27.0, ItemCraftChain)
+	ItemCraftPickupAddFon(182.0, 0.0, -27.0, ItemCraftMotor)
+	ItemCraftPickupAddFon(186.5, 0.0, -26.6, ItemCraftPan3)
+	// v4: a box of bolts at the hardware store, canned food at the diner
+	// and in the city, and at the Army base the flashlight, the rations
+	// of the mess tent and the steel sheets of the motor pool
+	ItemCraftPickupAddFon(162.0, 0.0, 8.7, ItemCraftBolts)
+	ItemCraftPickupAddFon(119.0, 0.0, 9.2, ItemCraftFood)
+	ItemCraftPickupAddFon(-14.0, 0.0, 5.2, ItemCraftFood)
+	ItemCraftPickupAddFon(136.6, 0.9, -40.6, ItemCraftFlashlight)
+	ItemCraftPickupAddFon(104.0, 0.9, -59.0, ItemCraftFood)
+	ItemCraftPickupAddFon(105.5, 0.9, -59.0, ItemCraftFood)
+	ItemCraftPickupAddFon(107.0, 0.9, -59.0, ItemCraftFood)
+	ItemCraftPickupAddFon(117.0, 0.0, -79.0, ItemCraftSteel)
+	ItemCraftPickupAddFon(118.6, 0.0, -79.0, ItemCraftSteel)
+}

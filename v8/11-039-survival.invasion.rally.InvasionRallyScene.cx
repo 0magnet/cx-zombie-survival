@@ -1,0 +1,5 @@
+package main
+
+// ---------------------------------------------------------------- scenes
+
+const InvasionRallySceneRally i32 = 88

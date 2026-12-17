@@ -1,0 +1,19 @@
+package main
+
+// companionTargetSpot is where target t of a companion stands.
+func NpcSurvivorCompanionTargetSpotFof(t i32) (f32, f32, f32) {
+	global survivalState
+	var x f32 = 0.0
+	var y f32 = 0.0
+	var z f32 = 0.0
+	if t >= 100 {
+		x = survivalState.area.troopers[t - 100].x
+		y = survivalState.area.troopers[t - 100].y
+		z = survivalState.area.troopers[t - 100].z
+	} else if t >= 0 {
+		x = survivalState.area.zombies[t].x
+		y = survivalState.area.zombies[t].y
+		z = survivalState.area.zombies[t].z
+	}
+	return x, y, z
+}

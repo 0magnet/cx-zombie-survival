@@ -1,6 +1,0 @@
-package main
-
-// task 00141 R06
-const MoleBlastRadius f32 = 8.0
-// task 00141 R06
-const MoleBlastDamage f32 = 60.0

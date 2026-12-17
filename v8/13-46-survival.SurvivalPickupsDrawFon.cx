@@ -1,0 +1,22 @@
+package main
+
+// pickupsDraw draws what lies in the city to take: the axe on the roof and
+// a box of pistol rounds at the gas station.
+func SurvivalPickupsDrawFon(time f32) {
+	global survivalState
+	if !survivalState.area.axeTaken {
+		RenderObjectSetFon(PlayerAxeX, WorldRoofHeight + 0.04, PlayerAxeZ, 0.6, 0.0, MathPi * 0.5, false)
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.75, 0.05, 0.0, 0.48, 0.33, 0.18, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.36, 0.06, 0.0, 0.0, 0.0, 0.04, 0.12, 0.2, 0.0, 0.7, 0.72, 0.74, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.36, -0.03, 0.0, 0.0, 0.0, 0.06, 0.1, 0.1, 0.0, 0.7, 0.15, 0.12, RenderMaterialPlain)
+		RenderObjectSetFon(PlayerAxeX, WorldRoofHeight + 0.6 + f32.sin(time * 3.0) * 0.08, PlayerAxeZ, time, 0.0, 0.0, false)
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, RenderMaterialGlow)
+	}
+	if !survivalState.area.ammoTaken {
+		RenderObjectSetFon(PlayerAmmoX, 0.0, PlayerAmmoZ, 0.3, 0.0, 0.0, false)
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.22, 0.28, 0.5, 0.3, 0.35, 0.22, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.22, 0.0, 0.0, 0.0, 0.0, 0.42, 0.04, 0.3, 0.5, 0.75, 0.6, 0.2, RenderMaterialPlain)
+		RenderObjectSetFon(PlayerAmmoX, 0.7 + f32.sin(time * 3.0) * 0.08, PlayerAmmoZ, time, 0.0, 0.0, false)
+		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, RenderMaterialGlow)
+	}
+}

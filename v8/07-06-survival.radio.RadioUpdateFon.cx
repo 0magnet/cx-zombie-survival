@@ -1,0 +1,48 @@
+package main
+
+func RadioUpdateFon(dt f32) {
+	global survivalState
+	if PlayerKeyPressedFof(PlayerKeyRadio) && survivalState.shared.player.state != PlayerStateGlide && survivalState.shared.player.state != PlayerStateFinisher && survivalState.shared.player.state != PlayerStateDead {
+		survivalState.shared.player.radioOut = !survivalState.shared.player.radioOut
+		survivalState.shared.player.swing = -1.0
+		printf("@sfx click\n")
+	}
+	if survivalState.shared.player.radioOut && PlayerKeyPressedFof(PlayerKeyTune) {
+		survivalState.shared.radio.channel = survivalState.shared.radio.channel % RadioChannels + 1
+		printf("@sfx click\n")
+	}
+	// the voice and the static of the channel at the player's place and
+	// facing
+	var voice f32 = 0.0
+	var noise f32 = 1.0
+	if survivalState.shared.radio.channel == 2 {
+		voice = 0.7
+		noise = 0.35
+	} else if survivalState.shared.radio.channel == RadioSurvivorChannel && !survivalState.area.survivors[0].found && survivalState.area.survivors[0].hp > 0.0 {
+		var dx f32 = survivalState.area.survivors[0].x - survivalState.shared.player.x
+		var dz f32 = survivalState.area.survivors[0].z - survivalState.shared.player.z
+		var d f32 = MathLengthXZFof(dx, dz)
+		var facing f32 = 1.0
+		if d > 0.5 {
+			facing = (dx * PlayerForwardXFof() + dz * PlayerForwardZFof()) / d
+		}
+		var f f32 = (facing + 1.0) * 0.5
+		f = f * f * f
+		var far f32 = MathClampFof(d / 160.0, 0.0, 1.0)
+		voice = MathClampFof(f * (1.0 - far * 0.75), 0.0, 1.0)
+		noise = MathClampFof(1.0 - voice * 0.85 + far * 0.25, 0.05, 1.0)
+	}
+	survivalState.shared.radio.voice = MathMixFof(survivalState.shared.radio.voice, voice, MathClampFof(dt * 6.0, 0.0, 1.0))
+	survivalState.shared.radio.noise = MathMixFof(survivalState.shared.radio.noise, noise, MathClampFof(dt * 6.0, 0.0, 1.0))
+	survivalState.shared.radio.sendWait = survivalState.shared.radio.sendWait - dt
+	if survivalState.shared.player.radioOut {
+		if survivalState.shared.radio.sendWait <= 0.0 {
+			survivalState.shared.radio.sendWait = 0.1
+			survivalState.shared.radio.sentOn = true
+			printf("@radio 1 %d %f %f\n", survivalState.shared.radio.channel, survivalState.shared.radio.voice, survivalState.shared.radio.noise)
+		}
+	} else if survivalState.shared.radio.sentOn {
+		survivalState.shared.radio.sentOn = false
+		printf("@radio 0 0 0 0\n")
+	}
+}

@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const RigLiftX f32 = 40.0
-// task 00137 R06
-const RigLiftZ f32 = 189.4

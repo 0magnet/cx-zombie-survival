@@ -1,0 +1,4 @@
+package main
+
+const SiteBaseMinX f32 = 96.0
+const SiteBaseMinZ f32 = -84.0

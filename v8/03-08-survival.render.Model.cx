@@ -1,7 +1,0 @@
-package main
-
-// The baked models (task 00043). A model is a figure or a vehicle in one
-// pose, its parts placed once at startup into the shared mesh after the
-// unit cube, so it draws with one call instead of one call a part.
-// task 00148 R06
-const ModelMax i32 = 96

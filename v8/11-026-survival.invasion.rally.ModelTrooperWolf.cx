@@ -1,8 +1,0 @@
-package main
-
-// task 00141 R06
-const ModelTrooperWolfAim i32 = 53
-// task 00141 R06
-const ModelTrooperWolfDown i32 = 54
-// task 00141 R06
-const ModelTrooperWolfFar i32 = 55

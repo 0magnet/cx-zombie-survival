@@ -1,0 +1,17 @@
+package main
+
+// companionsRide keeps the seated survivors in their rows as the bus
+// moves: one behind the other on the left, behind the driver.
+func NpcSurvivorCompanionsRideFon() {
+	global survivalState
+	var k i32
+	for k = 0; k < survivalState.area.survivorCount; k++ {
+		if survivalState.area.survivors[k].riding {
+			var forward f32 = 0.6 - i32.f32(survivalState.area.survivors[k].row) * 1.7
+			survivalState.area.survivors[k].x = VehicleBusPointXFof(forward, 0.6)
+			survivalState.area.survivors[k].z = VehicleBusPointZFof(forward, 0.6)
+			survivalState.area.survivors[k].y = 0.35
+			survivalState.area.survivors[k].yaw = survivalState.area.bus.yaw
+		}
+	}
+}

@@ -1,4 +1,0 @@
-package main
-
-// task 00140 R06
-const BenchCount i32 = 4

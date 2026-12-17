@@ -1,0 +1,9 @@
+package main
+
+func SiteCoastSignsPrepareFon() {
+	RenderSignsSignPackFon(SiteCoastSignMarina, "GULL POINT MARINA")
+	RenderSignsSignPackFon(SiteCoastSignCove, "COVE: NEEDS SYNTH 00052")
+	RenderSignsSignPackFon(SiteCoastSignRig, "MERROW BANK 7")
+	RenderSignsSignPackFon(SiteCoastSignBaseSouth, "ARMY BASE SOUTH")
+	RenderSignsSignPackFon(SiteCoastSignBaseEast, "ARMY BASE EAST")
+}

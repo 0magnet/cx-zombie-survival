@@ -1,0 +1,19 @@
+package main
+
+type CombatParticle struct {
+	x f32
+	y f32
+	z f32
+	vx f32
+	vy f32
+	vz f32
+	life f32
+	size f32
+	r f32
+	g f32
+	b f32
+	material f32
+	spin f32
+	shape i32
+	floor f32
+}

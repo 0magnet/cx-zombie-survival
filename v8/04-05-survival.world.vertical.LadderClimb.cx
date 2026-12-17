@@ -1,4 +1,0 @@
-package main
-
-// task 00144 R06
-const LadderClimbSpeed f32 = 2.4

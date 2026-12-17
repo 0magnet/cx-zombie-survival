@@ -1,0 +1,4 @@
+package main
+
+const SiteFarmTankCount i32 = 3
+const SiteFarmTankHealth f32 = 160.0

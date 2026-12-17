@@ -1,0 +1,35 @@
+package main
+
+// bodyFall moves the player by its velocity against the city, with
+// gravity, and lands it.
+func PlayerBodyFallFon(dt f32, gravity f32) {
+	global survivalState
+	nx, nz, blocked := WorldBodyMoveFof(survivalState.shared.player.x, survivalState.shared.player.z, survivalState.shared.player.vx * dt, survivalState.shared.player.vz * dt, PlayerBodyRadius, survivalState.shared.player.y, PlayerBodyHeight, PlayerStepHeight)
+	if blocked && survivalState.shared.player.state == PlayerStateSlide {
+		survivalState.shared.player.stateTime = 10.0
+	}
+	survivalState.shared.player.x = nx
+	survivalState.shared.player.z = nz
+	survivalState.shared.player.vy = survivalState.shared.player.vy - gravity * dt
+	var ny f32 = survivalState.shared.player.y + survivalState.shared.player.vy * dt
+	if survivalState.shared.player.vy > 0.0 && WorldSolidAtFof(survivalState.shared.player.x, survivalState.shared.player.z, PlayerBodyRadius, ny + 1.5, ny + PlayerBodyHeight + 0.1) >= 0 {
+		survivalState.shared.player.vy = 0.0
+		ny = survivalState.shared.player.y
+	}
+	ground := WorldGroundAtFof(survivalState.shared.player.x, survivalState.shared.player.z, PlayerBodyRadius, survivalState.shared.player.y, PlayerStepHeight)
+	if ny <= ground {
+		if !survivalState.shared.player.grounded && survivalState.shared.player.vy < -6.0 {
+			survivalState.shared.player.dip = MathClampFof(0.0 - survivalState.shared.player.vy * 0.02, 0.0, 0.35)
+			printf("@sfx land\n")
+		}
+		if survivalState.shared.player.vy < -14.0 {
+			PlayerHurtFon((0.0 - survivalState.shared.player.vy - 14.0) * 6.0)
+		}
+		ny = ground
+		survivalState.shared.player.vy = 0.0
+		survivalState.shared.player.grounded = true
+	} else {
+		survivalState.shared.player.grounded = ny <= ground + 0.02
+	}
+	survivalState.shared.player.y = ny
+}

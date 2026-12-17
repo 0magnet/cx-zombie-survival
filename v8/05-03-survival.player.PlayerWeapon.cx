@@ -1,0 +1,8 @@
+package main
+
+const PlayerWeaponFists i32 = 0
+const PlayerWeaponKnife i32 = 1
+const PlayerWeaponAxe i32 = 2
+const PlayerWeaponPistol i32 = 3
+// the rifle dropped by invaders, its own rounds, key 5
+const PlayerWeaponRifle i32 = 4

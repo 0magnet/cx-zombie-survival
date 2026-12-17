@@ -1,4 +1,0 @@
-package main
-
-// task 00145 R06
-const StepHeight f32 = 0.45

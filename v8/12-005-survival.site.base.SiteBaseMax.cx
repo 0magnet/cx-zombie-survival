@@ -1,0 +1,4 @@
+package main
+
+const SiteBaseMaxX f32 = 148.0
+const SiteBaseMaxZ f32 = -34.0

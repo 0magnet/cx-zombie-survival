@@ -1,0 +1,31 @@
+package main
+
+// companionsBring puts every found survivor who follows beside the player,
+// wherever she was, when the player goes down or up (stairs, shaft, lift),
+// and says which came. Call it after the player is placed.
+func NpcSurvivorCompanionsBringFon(under bool) {
+	global survivalState
+	fx := PlayerForwardXFof()
+	fz := PlayerForwardZFof()
+	var slot i32 = 0
+	var k i32
+	for k = 0; k < survivalState.area.survivorCount; k++ {
+		if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && survivalState.area.survivors[k].order == NpcSurvivorOrderFollow && !survivalState.area.survivors[k].riding {
+			var side f32 = 1.2 * i32.f32(1 + slot / 2)
+			if slot % 2 == 1 {
+				side = 0.0 - side
+			}
+			slot++
+			survivalState.area.survivors[k].x = survivalState.shared.player.x - fz * side - fx * 0.3
+			survivalState.area.survivors[k].y = survivalState.shared.player.y
+			survivalState.area.survivors[k].z = survivalState.shared.player.z + fx * side - fz * 0.3
+			survivalState.area.survivors[k].vy = 0.0
+			survivalState.area.survivors[k].climb = false
+			if under {
+				printf("@ev companion under %d\n", k)
+			} else {
+				printf("@ev companion up %d\n", k)
+			}
+		}
+	}
+}

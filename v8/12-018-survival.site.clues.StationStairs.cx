@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const StationStairsX f32 = 102.5
-// task 00137 R06
-const StationStairsZ f32 = 70.4

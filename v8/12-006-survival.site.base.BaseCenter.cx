@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const BaseCenterX f32 = 122.0
-// task 00137 R06
-const BaseCenterZ f32 = -58.0

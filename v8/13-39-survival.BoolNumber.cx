@@ -1,9 +1,0 @@
-package main
-
-// task 00082 R01 Fof, 00130 R05
-func boolNumber(b bool) i32 {
-	if b {
-		return 1
-	}
-	return 0
-}

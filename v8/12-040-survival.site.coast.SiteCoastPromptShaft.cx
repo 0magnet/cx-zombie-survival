@@ -1,0 +1,3 @@
+package main
+
+const SiteCoastPromptShaftLift i32 = 105

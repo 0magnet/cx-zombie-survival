@@ -1,5 +1,0 @@
-package main
-
-// a mole tank at 14 m, side on, holding fire (task 00232)
-// task 00141 R06
-const SceneMoleView i32 = 99

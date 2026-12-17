@@ -1,0 +1,4 @@
+package main
+
+const SiteCoastShaftLiftX f32 = 40.0
+const SiteCoastShaftLiftZ f32 = 199.0

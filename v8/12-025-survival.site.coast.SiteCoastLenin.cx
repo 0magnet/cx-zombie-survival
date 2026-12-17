@@ -1,0 +1,4 @@
+package main
+
+const SiteCoastLeninX f32 = 40.0
+const SiteCoastLeninZ f32 = 121.5

@@ -1,0 +1,28 @@
+package main
+
+// Crafting is in craft.cx.
+
+// The keys the game reads, by their index in keyCodes.
+const PlayerKeyForward i32 = 0
+const PlayerKeyLeft i32 = 1
+const PlayerKeyBack i32 = 2
+const PlayerKeyRight i32 = 3
+const PlayerKeyJump i32 = 4
+const PlayerKeyRun i32 = 5
+const PlayerKeySlide i32 = 6
+const PlayerKeyUse i32 = 7
+const PlayerKeyRadio i32 = 8
+const PlayerKeyTune i32 = 9
+const PlayerKeyFists i32 = 10
+const PlayerKeyKnife i32 = 11
+const PlayerKeyAxe i32 = 12
+const PlayerKeyPistol i32 = 13
+const PlayerKeyCycle i32 = 14
+const PlayerKeyAttack i32 = 15
+const PlayerKeyFollow i32 = 16
+const PlayerKeyStay i32 = 17
+const PlayerKeyBandage i32 = 18
+const PlayerKeyEat i32 = 19
+const PlayerKeyLight i32 = 20
+const PlayerKeyRifle i32 = 21
+const PlayerKeyCount i32 = 22

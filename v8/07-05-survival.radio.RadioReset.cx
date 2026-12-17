@@ -1,7 +1,0 @@
-package main
-
-// task 00087 R01 Fon, 00135 R05
-func radioReset() {
-	global survivalState
-	survivalState.shared.radio = Radio{channel: RadioSurvivorChannel}
-}

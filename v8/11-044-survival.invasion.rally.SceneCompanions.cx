@@ -1,5 +1,0 @@
-package main
-
-// v8 bug scenes
-// task 00141 R06
-const SceneCompanionsStairs i32 = 95

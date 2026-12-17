@@ -1,4 +1,0 @@
-package main
-
-// task 00146 R06
-const MarcherPerGroup i32 = 5

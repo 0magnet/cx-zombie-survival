@@ -1,0 +1,55 @@
+package main
+
+import "sys/gl"
+
+func RenderRendererInitFon() {
+	global survivalState
+	gl.Init()
+	program := gl.CreateProgram()
+	vertexShader := gl.CreateShader(gl.VERTEX_SHADER)
+	gl.ShaderSource(vertexShader, 1, survivalState.shared.vertexShaderSource)
+	gl.CompileShader(vertexShader)
+	if gl.GetShaderiv(vertexShader, gl.COMPILE_STATUS) == 0 {
+		printf("@log shader error: %s\n", gl.GetShaderInfoLog(vertexShader, 1024))
+	}
+	gl.AttachShader(program, vertexShader)
+	fragmentShader := gl.CreateShader(gl.FRAGMENT_SHADER)
+	gl.ShaderSource(fragmentShader, 1, survivalState.shared.fragmentShaderSource)
+	gl.CompileShader(fragmentShader)
+	if gl.GetShaderiv(fragmentShader, gl.COMPILE_STATUS) == 0 {
+		printf("@log shader error: %s\n", gl.GetShaderInfoLog(fragmentShader, 1024))
+	}
+	gl.AttachShader(program, fragmentShader)
+	gl.LinkProgram(program)
+	if gl.GetProgramiv(program, gl.LINK_STATUS) == 0 {
+		printf("@log link error: %s\n", gl.GetProgramInfoLog(program, 1024))
+	}
+	survivalState.shared.renderer.program = program
+	gl.UseProgram(program)
+	survivalState.shared.renderer.locationCamera = gl.GetUniformLocation(program, "camera")
+	survivalState.shared.renderer.locationCameraTurn = gl.GetUniformLocation(program, "cameraTurn")
+	survivalState.shared.renderer.locationObject = gl.GetUniformLocation(program, "object")
+	survivalState.shared.renderer.locationObjectTurn = gl.GetUniformLocation(program, "objectTurn")
+	survivalState.shared.renderer.locationPart = gl.GetUniformLocation(program, "part")
+	survivalState.shared.renderer.locationPartTurn = gl.GetUniformLocation(program, "partTurn")
+	survivalState.shared.renderer.locationScale = gl.GetUniformLocation(program, "scale")
+	survivalState.shared.renderer.locationColor = gl.GetUniformLocation(program, "color")
+	survivalState.shared.renderer.locationFog = gl.GetUniformLocation(program, "fog")
+	survivalState.shared.renderer.locationEffect = gl.GetUniformLocation(program, "effect")
+	survivalState.shared.renderer.locationSign0 = gl.GetUniformLocation(program, "signLine0")
+	survivalState.shared.renderer.locationSign1 = gl.GetUniformLocation(program, "signLine1")
+	survivalState.shared.renderer.locationSign2 = gl.GetUniformLocation(program, "signLine2")
+	var k i32
+	for k = 0; k < RenderLightShaderCount; k++ {
+		survivalState.shared.lightPositionLocations[k] = gl.GetUniformLocation(program, sprintf("lights[%d]", k))
+		survivalState.shared.lightColorLocations[k] = gl.GetUniformLocation(program, sprintf("lightColors[%d]", k))
+	}
+
+	survivalState.shared.renderer.vertexArray = gl.GenVertexArrays(1, 0)
+	gl.BindVertexArray(survivalState.shared.renderer.vertexArray)
+	survivalState.shared.renderer.vertexBuffer = gl.GenBuffers(1, 0)
+	gl.BindBuffer(gl.ARRAY_BUFFER, survivalState.shared.renderer.vertexBuffer)
+	gl.Enable(gl.DEPTH_TEST)
+	gl.Enable(gl.BLEND)
+	gl.BlendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+}

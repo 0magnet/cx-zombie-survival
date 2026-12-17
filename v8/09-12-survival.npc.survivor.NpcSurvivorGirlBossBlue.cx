@@ -1,0 +1,4 @@
+package main
+
+const NpcSurvivorGirlBossBlueX f32 = 122.0
+const NpcSurvivorGirlBossBlueZ f32 = 8.0

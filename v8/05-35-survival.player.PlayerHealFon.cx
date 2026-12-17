@@ -1,0 +1,6 @@
+package main
+
+func PlayerHealFon(amount f32) {
+	global survivalState
+	survivalState.shared.player.hp = MathClampFof(survivalState.shared.player.hp + amount, 0.0, 100.0)
+}

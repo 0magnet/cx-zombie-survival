@@ -1,0 +1,4 @@
+package main
+
+const SiteCoastModelBoat i32 = 43
+const SiteCoastModelLenin i32 = 44

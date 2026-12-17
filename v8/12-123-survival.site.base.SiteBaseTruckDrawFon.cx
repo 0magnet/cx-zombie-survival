@@ -1,0 +1,25 @@
+package main
+
+// truckDraw draws an army cargo truck along z, cab forward: a long nose,
+// a cab, a canvas cover over the bed and six wheels.
+func SiteBaseTruckDrawFon(r f32, g f32, b f32) {
+	RenderPartDrawFon(0.0, 0.5, 2.8, 0.0, 0.0, 0.0, 1.8, 0.9, 1.8, 0.5, r, g, b, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, 0.5, 1.4, 0.0, 0.0, 0.0, 2.3, 1.7, 1.2, 0.5, r, g, b, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, 1.55, 1.98, 0.0, 0.0, 0.0, 2.0, 0.5, 0.05, 0.0, 0.1, 0.12, 0.14, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, 0.5, -1.6, 0.0, 0.0, 0.0, 2.5, 0.25, 4.6, 0.5, r * 0.8, g * 0.8, b * 0.8, RenderMaterialWood)
+	RenderPartDrawFon(0.0, 0.75, -1.6, 0.0, 0.0, 0.0, 2.5, 2.0, 4.5, 0.5, r * 1.05, g * 1.05, b * 0.95, RenderMaterialCanvas)
+	RenderPartDrawFon(0.0, 1.0, 3.72, 0.0, 0.0, 0.0, 1.9, 0.2, 0.1, 0.0, 0.1, 0.1, 0.1, RenderMaterialPlain)
+	RenderPartDrawFon(0.62, 0.8, 3.7, 0.0, 0.0, 0.0, 0.26, 0.26, 0.06, 0.0, 0.8, 0.75, 0.5, RenderMaterialPlain)
+	RenderPartDrawFon(-0.62, 0.8, 3.7, 0.0, 0.0, 0.0, 0.26, 0.26, 0.06, 0.0, 0.8, 0.75, 0.5, RenderMaterialPlain)
+	RenderPartDrawFon(0.85, 1.3, 2.6, 0.0, 0.0, 0.0, 0.05, 0.3, 0.3, 0.0, 0.9, 0.9, 0.86, RenderMaterialPlain)
+	RenderPartDrawFon(-0.85, 1.3, 2.6, 0.0, 0.0, 0.0, 0.05, 0.3, 0.3, 0.0, 0.9, 0.9, 0.86, RenderMaterialPlain)
+	var k i32
+	for k = 0; k < 3; k++ {
+		var wz f32 = 2.6 - i32.f32(k) * 2.4
+		if k == 2 {
+			wz = -3.0
+		}
+		RenderPartDrawFon(1.1, 0.0, wz, 0.0, 0.0, 0.0, 0.35, 1.0, 1.0, 0.5, 0.08, 0.08, 0.08, RenderMaterialPlain)
+		RenderPartDrawFon(-1.1, 0.0, wz, 0.0, 0.0, 0.0, 0.35, 1.0, 1.0, 0.5, 0.08, 0.08, 0.08, RenderMaterialPlain)
+	}
+}

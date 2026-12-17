@@ -1,0 +1,4 @@
+package main
+
+const RenderSignsNeonSignFirst i32 = 10
+const RenderSignsNeonSignCount i32 = 8

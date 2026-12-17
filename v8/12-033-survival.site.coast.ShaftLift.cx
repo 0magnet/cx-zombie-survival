@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const ShaftLiftX f32 = 40.0
-// task 00137 R06
-const ShaftLiftZ f32 = 199.0

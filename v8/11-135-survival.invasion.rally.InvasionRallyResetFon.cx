@@ -1,0 +1,17 @@
+package main
+
+func InvasionRallyResetFon() {
+	global survivalState
+	survivalState.area.rallyLightOn = false
+	var k i32
+	for k = 0; k < 24; k++ {
+		survivalState.area.rallyTorchGone[k] = false
+	}
+	for k = 0; k < InvasionRallyRanks; k++ {
+		survivalState.area.rallyRankGone[k] = false
+	}
+	for k = 0; k < InvasionRallyLightCount; k++ {
+		survivalState.area.lightY[survivalState.area.rallyLightFirst + k] = -200.0
+		survivalState.area.lightPower[survivalState.area.rallyLightFirst + k] = 0.0
+	}
+}

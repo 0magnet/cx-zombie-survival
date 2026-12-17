@@ -1,6 +1,5 @@
 package main
 
-// task 00271 R06
 type SurvivalStateArea struct {
 	lightZ [160]f32
 	lightR [160]f32
@@ -17,7 +16,7 @@ type SurvivalStateArea struct {
 	// callers that change the solid they just added leave the one before it
 	// alone.
 	solidAdded bool
-	solids [960]Solid
+	solids [960]WorldSolid
 	gridItems [40000]i32
 	gridStart [4027]i32
 	neonR [8]f32
@@ -47,7 +46,7 @@ type SurvivalStateArea struct {
 	// of them, so the loops walk only those (task 00049). particleLast is the
 	// slot of the newest, for the finishers that give it a shape.
 	particleLive i32
-	particles [120]Particle
+	particles [120]CombatParticle
 	benchY [4]f32
 	// The workbenches: one at the foot of the tower, one at the hardware
 	// store in the outskirts, one on the roof of the Hotel Meridian, up the
@@ -56,17 +55,17 @@ type SurvivalStateArea struct {
 	// base.cx build them.
 	benchX [4]f32
 	benchZ [4]f32
-	pickups [48]Pickup
+	pickups [48]ItemCraftPickup
 	pickupCount i32
 	ammoTaken bool
 	// Things lying in the city that the player can take.
 	axeTaken bool
-	bus Bus
-	glider Glider
-	marchers [10]Marcher
+	bus VehicleBus
+	glider VehicleGlider
+	marchers [10]NpcProtestMarcher
 	protestScattered bool
-	protestGroups [2]ProtestGroup
-	survivors [3]Survivor
+	protestGroups [2]NpcProtestGroup
+	survivors [3]NpcSurvivor
 	survivorCount i32
 	preyCount i32
 	preyZ [3]f32
@@ -76,12 +75,12 @@ type SurvivalStateArea struct {
 	preyX [3]f32
 	preyY [3]f32
 	groanWait f32
-	zombies [64]Zombie
-	troopers [12]Trooper
-	zeppelins [2]Zeppelin
-	moles [3]Mole
+	zombies [64]NpcZombie
+	troopers [12]InvasionTrooper
+	zeppelins [2]InvasionZeppelin
+	moles [3]InvasionMole
 	invasion Invasion
-	bombs [10]Bomb
+	bombs [10]InvasionBomb
 	rallyLightFirst i32
 	rallyLightOn bool
 	emblemZ f32
@@ -115,7 +114,7 @@ type SurvivalStateArea struct {
 	// soldiers (task 00032), the soldiers take on invaders, and zombies can
 	// bring a soldier down (task 00024).
 	soldierCandidates [64]i32
-	soldiers [5]Soldier
+	soldiers [5]SiteBaseSoldier
 	// ===================================================================
 	// ===================================================================
 	// THE SOLDIERS' WARNINGS to a player close by, the first five word for
@@ -135,13 +134,13 @@ type SurvivalStateArea struct {
 	clueFound [5]bool
 	// ===================================================================
 	foodNext i32
-	boat Boat
-	story Story
+	boat SiteCoastBoat
+	story SiteCoastStory
 	farmVatX [12]f32
-	farm Farm
+	farm SiteFarm
 	farmVatZ [12]f32
 	farmTankZ [3]f32
 	farmTankX [3]f32
 	farmTankHp [3]f32
-	generator Generator
+	generator SiteUnderGenerator
 }

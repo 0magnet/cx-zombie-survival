@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const BoatRigX f32 = 40.0
-// task 00137 R06
-const BoatRigZ f32 = 180.6

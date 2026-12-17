@@ -1,0 +1,4 @@
+package main
+
+const SiteCluesStationStairsX f32 = 102.5
+const SiteCluesStationStairsZ f32 = 70.4

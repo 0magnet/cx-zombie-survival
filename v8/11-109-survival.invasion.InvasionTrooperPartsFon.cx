@@ -1,0 +1,21 @@
+package main
+
+// trooperParts: a soldier of the invasion, original: a brown shirt with
+// a red armband, belt and cross strap, jackboots and a peaked cap (task
+// 00064), or a wolf officer in a black leather coat (task 00065), and a
+// rifle. pose 0 walks with the rifle at the hip, 1 aims, 2 has fallen.
+func InvasionTrooperPartsFon(swing f32, pose i32, wolf bool) {
+	if pose == 2 {
+		InvasionRallyBrownShirtPartsFon(0.0, 0, wolf)
+		return
+	}
+	var gunY f32 = 1.1
+	var arms i32 = 4
+	if pose == 1 {
+		gunY = 1.42
+		arms = 5
+	}
+	InvasionRallyBrownShirtPartsFon(swing, arms, wolf)
+	RenderPartDrawFon(0.06, gunY, 0.55, 0.0, 0.0, 0.0, 0.08, 0.13, 0.8, 0.0, 0.32, 0.2, 0.1, RenderMaterialWood)
+	RenderPartDrawFon(0.06, gunY + 0.03, 1.1, 0.0, 0.0, 0.0, 0.05, 0.06, 0.6, 0.0, 0.05, 0.05, 0.05, RenderMaterialMetal)
+}

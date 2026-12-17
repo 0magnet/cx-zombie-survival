@@ -1,0 +1,17 @@
+package main
+
+type SurvivalGame struct {
+	scene i32
+	time f32
+	frame i32
+	hudWait f32
+	sceneDone bool
+	throttleHeld bool
+	width i32
+	height i32
+	region i32
+	slow f32
+	trailStep i32
+	trailWait f32
+	frameTime f32
+}

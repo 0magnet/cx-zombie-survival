@@ -1,0 +1,6 @@
+package main
+
+func PlayerForwardZFof() f32 {
+	global survivalState
+	return f32.cos(survivalState.shared.player.yaw)
+}

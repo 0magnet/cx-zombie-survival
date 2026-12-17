@@ -1,0 +1,6 @@
+package main
+
+func PlayerForwardXFof() f32 {
+	global survivalState
+	return f32.sin(survivalState.shared.player.yaw)
+}

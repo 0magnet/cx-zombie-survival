@@ -1,4 +1,0 @@
-package main
-
-// task 00142 R06
-const SceneGliderNoFuel i32 = 8

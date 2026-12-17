@@ -1,0 +1,4 @@
+package main
+
+// v8 bug scenes
+const InvasionRallySceneCompanionsStairs i32 = 95

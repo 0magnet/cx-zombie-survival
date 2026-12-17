@@ -1,0 +1,29 @@
+package main
+
+func PlayerWeaponSelectFon() {
+	global survivalState
+	if PlayerKeyPressedFof(PlayerKeyFists) {
+		survivalState.shared.player.weapon = PlayerWeaponFists
+	}
+	if PlayerKeyPressedFof(PlayerKeyKnife) {
+		survivalState.shared.player.weapon = PlayerWeaponKnife
+	}
+	if PlayerKeyPressedFof(PlayerKeyAxe) && survivalState.shared.player.axe {
+		survivalState.shared.player.weapon = PlayerWeaponAxe
+	}
+	if PlayerKeyPressedFof(PlayerKeyPistol) {
+		survivalState.shared.player.weapon = PlayerWeaponPistol
+	}
+	if PlayerKeyPressedFof(PlayerKeyRifle) && survivalState.shared.player.rifle {
+		survivalState.shared.player.weapon = PlayerWeaponRifle
+	}
+	if PlayerKeyPressedFof(PlayerKeyCycle) {
+		survivalState.shared.player.weapon = (survivalState.shared.player.weapon + 1) % 5
+		if survivalState.shared.player.weapon == PlayerWeaponAxe && !survivalState.shared.player.axe {
+			survivalState.shared.player.weapon = PlayerWeaponPistol
+		}
+		if survivalState.shared.player.weapon == PlayerWeaponRifle && !survivalState.shared.player.rifle {
+			survivalState.shared.player.weapon = PlayerWeaponFists
+		}
+	}
+}

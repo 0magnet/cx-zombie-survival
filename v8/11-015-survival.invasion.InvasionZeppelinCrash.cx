@@ -1,0 +1,4 @@
+package main
+
+const InvasionZeppelinCrashRadius f32 = 9.0
+const InvasionZeppelinCrashDamage f32 = 45.0

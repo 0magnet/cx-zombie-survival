@@ -1,4 +1,0 @@
-package main
-
-// task 00138 R06
-const BusReverseSpeed f32 = 4.0

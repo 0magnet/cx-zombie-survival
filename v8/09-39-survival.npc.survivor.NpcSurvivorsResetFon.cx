@@ -1,0 +1,9 @@
+package main
+
+func NpcSurvivorsResetFon() {
+	global survivalState
+	survivalState.area.survivorCount = NpcSurvivorMax
+	survivalState.area.survivors[0] = NpcSurvivor{x: NpcSurvivorStartX, y: NpcSurvivorStartY, z: NpcSurvivorStartZ, yaw: 0.0 - MathPi * 0.5, hp: 60.0, hpMax: 60.0, kind: NpcSurvivorPanicky, panTier: NpcSurvivorPanTierPlain, panSwing: -1.0, target: -1, sayWait: 4.0, homeX: NpcSurvivorStartX, homeZ: NpcSurvivorStartZ}
+	survivalState.area.survivors[1] = NpcSurvivor{x: NpcSurvivorGirlBossRedX, y: 0.0, z: NpcSurvivorGirlBossRedZ, yaw: MathPi, hp: 160.0, hpMax: 160.0, kind: NpcSurvivorGirlBoss, hair: NpcSurvivorHairRed, panTier: NpcSurvivorPanTierPlain, panSwing: -1.0, target: -1, order: NpcSurvivorOrderStay, homeX: NpcSurvivorGirlBossRedX, homeZ: NpcSurvivorGirlBossRedZ}
+	survivalState.area.survivors[2] = NpcSurvivor{x: NpcSurvivorGirlBossBlueX, y: 0.0, z: NpcSurvivorGirlBossBlueZ, yaw: 0.0, hp: 160.0, hpMax: 160.0, kind: NpcSurvivorGirlBoss, hair: NpcSurvivorHairBlue, panTier: NpcSurvivorPanTierPlain, panSwing: -1.0, target: -1, order: NpcSurvivorOrderStay, homeX: NpcSurvivorGirlBossBlueX, homeZ: NpcSurvivorGirlBossBlueZ}
+}

@@ -1,0 +1,4 @@
+package main
+
+const WorldMapMinX f32 = -88.0
+const WorldMapMinZ f32 = -88.0

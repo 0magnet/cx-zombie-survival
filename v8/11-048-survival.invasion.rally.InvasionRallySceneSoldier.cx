@@ -1,0 +1,4 @@
+package main
+
+// SceneSoldierWarning: beside the soldier at the base gate, nothing to shoot
+const InvasionRallySceneSoldierWarning i32 = 100

@@ -1,0 +1,6 @@
+package main
+
+func PlayerKeyDownFof(k i32) bool {
+	global survivalState
+	return survivalState.shared.input.keysNow[k]
+}

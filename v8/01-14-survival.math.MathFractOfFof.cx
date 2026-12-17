@@ -1,0 +1,10 @@
+package main
+
+// fractOf is the part of x after the whole number, from 0 up to 1.
+func MathFractOfFof(x f32) f32 {
+	var r f32 = x - i32.f32(f32.i32(x))
+	if r < 0.0 {
+		r = r + 1.0
+	}
+	return r
+}

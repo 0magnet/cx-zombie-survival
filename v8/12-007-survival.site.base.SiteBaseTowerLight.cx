@@ -1,0 +1,5 @@
+package main
+
+const SiteBaseTowerLightX f32 = 135.95
+const SiteBaseTowerLightZ f32 = -35.0
+const SiteBaseTowerLightTop f32 = 4.0

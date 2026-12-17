@@ -1,0 +1,6 @@
+package main
+
+// Frying pan tiers for companions: plain, blades and spikes, chainsaw.
+const NpcSurvivorPanTierPlain i32 = 1
+const NpcSurvivorPanTierBladed i32 = 2
+const NpcSurvivorPanTierChainsaw i32 = 3

@@ -1,0 +1,8 @@
+package main
+
+// What the player holds, drawn in camera space after the world: x is to
+// the right, y up and z ahead, in meters from the eye.
+
+const RenderViewSleeveR f32 = 0.34
+const RenderViewSleeveG f32 = 0.24
+const RenderViewSleeveB f32 = 0.16

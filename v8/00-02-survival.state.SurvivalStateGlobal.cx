@@ -1,13 +1,12 @@
 package main
 
-// task 00271 R06
 type SurvivalStateGlobal struct {
 	// The game carries its own generator, seeded from the scene, so a run is
 	// the same each time.
 	randomState i32
 	keyCodes [22]i32
-	input Input
-	renderer Renderer
+	input PlayerInput
+	renderer RenderRenderer
 	lightColorLocations [12]i32
 	lightPositionLocations [12]i32
 	// captureFaceFirst and captureFaceCount pick the faces a captured part
@@ -32,7 +31,7 @@ type SurvivalStateGlobal struct {
 	fragmentShaderSource str
 	modelFirst [96]i32
 	modelCount [96]i32
-	capture Capture
+	capture RenderCapture
 	// signFloats holds each sign as the shader reads it: three lines of four
 	// floats, each float three glyph numbers of 6 bits.
 	signFloats [288]f32
@@ -102,10 +101,10 @@ type SurvivalStateGlobal struct {
 	// (tasks/0017). One is picked in turn for each can the player takes.
 	// ===================================================================
 	foodNames [4]str
-	game Game
-	perf Perf
+	game SurvivalGame
+	perf SurvivalPerf
 	// the start of each test scene, from sceneStartsInit
-	sceneStarts [108]SceneStart
+	sceneStarts [108]SurvivalSceneStart
 	soldierWarnings [6]str
 	// what survivors say, indexed by the SurvivorLine constants
 	survivorLines [10]str

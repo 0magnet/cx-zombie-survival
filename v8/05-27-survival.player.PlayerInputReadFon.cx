@@ -1,0 +1,29 @@
+package main
+
+import "sys/glfw"
+
+func PlayerInputReadFon() {
+	global survivalState
+	var k i32
+	for k = 0; k < PlayerKeyCount; k++ {
+		survivalState.shared.input.keysBefore[k] = survivalState.shared.input.keysNow[k]
+		survivalState.shared.input.keysNow[k] = glfw.GetKey(survivalState.shared.input.window, survivalState.shared.keyCodes[k]) == glfw.Press
+	}
+	mx, my := glfw.GetCursorPos(survivalState.shared.input.window)
+	if survivalState.shared.input.mouseKnown {
+		survivalState.shared.input.lookX = f64.f32(mx - survivalState.shared.input.mouseX)
+		survivalState.shared.input.lookY = f64.f32(my - survivalState.shared.input.mouseY)
+	} else {
+		survivalState.shared.input.lookX = 0.0
+		survivalState.shared.input.lookY = 0.0
+	}
+	survivalState.shared.input.mouseX = mx
+	survivalState.shared.input.mouseY = my
+	survivalState.shared.input.mouseKnown = true
+	if survivalState.shared.input.lookX > 200.0 || survivalState.shared.input.lookX < -200.0 {
+		survivalState.shared.input.lookX = 0.0
+	}
+	if survivalState.shared.input.lookY > 200.0 || survivalState.shared.input.lookY < -200.0 {
+		survivalState.shared.input.lookY = 0.0
+	}
+}

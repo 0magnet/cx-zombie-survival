@@ -1,7 +1,0 @@
-package main
-
-// The rally, the street dressing and the farm banners bake after startup,
-// one unit a frame, into a buffer of their own (task 00073), so the game
-// starts as fast as v6. A draw of one before the bake is done finishes it.
-// task 00141 R06
-const RallyBakeUnits i32 = 25

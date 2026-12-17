@@ -1,0 +1,64 @@
+package main
+
+// farmUpdate opens the door once the generator is broken, makes zombies
+// in the vats while the farm runs and the player is in the hall, and
+// plays out the blast.
+func SiteFarmUpdateFon(dt f32) {
+	global survivalState
+	survivalState.area.farm.hitFlash = f32.max(0.0, survivalState.area.farm.hitFlash - dt)
+	survivalState.area.farm.pump = survivalState.area.farm.pump + dt
+	if survivalState.area.generator.broken && !survivalState.area.farm.doorOpen {
+		survivalState.area.farm.doorOpen = true
+		if survivalState.area.farm.doorSolid >= 0 {
+			survivalState.area.solids[survivalState.area.farm.doorSolid].y0 = WorldUnderFloor + 6.0
+			survivalState.area.solids[survivalState.area.farm.doorSolid].y1 = WorldUnderFloor + 9.0
+		}
+		printf("@ev farm door open\n")
+		if survivalState.shared.player.under {
+			printf("@sfx clang\n")
+		}
+	}
+	if survivalState.area.farm.doorOpen && survivalState.area.farm.doorLift < 1.0 {
+		survivalState.area.farm.doorLift = f32.min(1.0, survivalState.area.farm.doorLift + dt * 0.4)
+	}
+	if survivalState.area.farm.destroyed {
+		survivalState.area.farm.blastTime = survivalState.area.farm.blastTime + dt
+		return
+	}
+	if !survivalState.shared.player.under || !SiteFarmInsideFof(survivalState.shared.player.x, survivalState.shared.player.z) {
+		return
+	}
+	if !survivalState.area.farm.warned {
+		survivalState.area.farm.warned = true
+		printf("@ev farm enter\n")
+		printf("@say Rows of glass vats, and something grows in every one. Those red tanks feed them.\n")
+	}
+	survivalState.area.farm.spawnWait = survivalState.area.farm.spawnWait - dt
+	if survivalState.area.farm.spawnWait > 0.0 {
+		return
+	}
+	survivalState.area.farm.spawnWait = 8.0
+	var alive i32 = 0
+	var k i32
+	for k = 0; k < survivalState.area.zombieCount; k++ {
+		if survivalState.area.zombies[k].fromBelow && NpcZombieHittableFof(k) && SiteFarmInsideFof(survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) && survivalState.area.zombies[k].y < -1.0 {
+			alive++
+		}
+	}
+	if alive >= SiteFarmSpawnMax {
+		return
+	}
+	var v i32 = f32.i32(MathRandomUnitFon() * 11.99)
+	var i i32 = NpcZombieSlotFon(survivalState.area.farmVatX[v], survivalState.area.farmVatZ[v])
+	if i < 0 {
+		return
+	}
+	survivalState.area.zombies[i].x = survivalState.area.farmVatX[v]
+	survivalState.area.zombies[i].y = WorldUnderFloor
+	survivalState.area.zombies[i].z = survivalState.area.farmVatZ[v] - 1.3
+	survivalState.area.zombies[i].yaw = MathYawTowardFof(survivalState.shared.player.x - survivalState.area.zombies[i].x, survivalState.shared.player.z - survivalState.area.zombies[i].z)
+	survivalState.area.zombies[i].state = NpcZombieChase
+	survivalState.area.zombies[i].fromBelow = true
+	printf("@sfx glass\n")
+	printf("@ev farm spawn %d\n", i)
+}

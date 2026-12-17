@@ -1,0 +1,3 @@
+package main
+
+const SurvivalSceneGliderNoFuel i32 = 8

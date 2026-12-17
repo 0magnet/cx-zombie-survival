@@ -1,6 +1,0 @@
-package main
-
-// task 00145 R06
-const PromptShaftUp i32 = 19
-// task 00145 R06
-const PromptShaftDown i32 = 80

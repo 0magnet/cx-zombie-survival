@@ -1,0 +1,21 @@
+package main
+
+import "sys/gl"
+
+// modelDraw draws model id at x y z turned by yaw pitch roll. flash is
+// added to every color, for the white flash of a hit.
+func RenderModelDrawFon(id i32, x f32, y f32, z f32, yaw f32, pitch f32, roll f32, flash f32) {
+	global survivalState
+	var lazy bool = id >= InvasionRallyModelRallyGround
+	if lazy {
+		gl.BindVertexArray(survivalState.shared.rallyArray)
+	}
+	gl.Uniform4f(survivalState.shared.renderer.locationObject, x, y, z, yaw)
+	gl.Uniform4f(survivalState.shared.renderer.locationObjectTurn, pitch, roll, 0.0, 2.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationColor, flash, flash, flash, 0.0)
+	survivalState.shared.renderer.draws++
+	gl.DrawArrays(gl.TRIANGLES, survivalState.shared.modelFirst[id], survivalState.shared.modelCount[id])
+	if lazy {
+		gl.BindVertexArray(survivalState.shared.renderer.vertexArray)
+	}
+}

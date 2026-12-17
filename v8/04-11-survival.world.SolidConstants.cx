@@ -1,4 +1,0 @@
-package main
-
-// task 00144 R06
-const SolidMax i32 = 960

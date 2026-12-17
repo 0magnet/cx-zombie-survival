@@ -1,0 +1,20 @@
+package main
+
+const RenderMaterialPlain f32 = 0.0
+const RenderMaterialFacade f32 = 1.0
+const RenderMaterialRoad f32 = 2.0
+const RenderMaterialGlow f32 = 3.0
+const RenderMaterialPavement f32 = 4.0
+const RenderMaterialRoof f32 = 5.0
+const RenderMaterialSky f32 = 6.0
+const RenderMaterialSkin f32 = 7.0
+const RenderMaterialBlood f32 = 9.0
+const RenderMaterialPoster f32 = 10.0
+const RenderMaterialSign f32 = 11.0
+const RenderMaterialNeon f32 = 12.0
+const RenderMaterialMetal f32 = 13.0
+const RenderMaterialWood f32 = 14.0
+// v4: glazed wall tiles of the metro, sewer water and tent canvas
+const RenderMaterialTile f32 = 15.0
+const RenderMaterialWater f32 = 16.0
+const RenderMaterialCanvas f32 = 17.0

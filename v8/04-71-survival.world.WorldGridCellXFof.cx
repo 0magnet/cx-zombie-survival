@@ -1,0 +1,12 @@
+package main
+
+func WorldGridCellXFof(v f32) i32 {
+	c := f32.i32((v - WorldMapMinX + 2.0) / WorldGridSize)
+	if c < 0 {
+		return 0
+	}
+	if c >= WorldGridCellsX {
+		return WorldGridCellsX - 1
+	}
+	return c
+}

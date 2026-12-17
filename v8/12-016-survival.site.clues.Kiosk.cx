@@ -1,7 +1,0 @@
-package main
-
-// The metro kiosk on the street and the foot of its stairs below.
-// task 00137 R06
-const KioskX f32 = 36.5
-// task 00137 R06
-const KioskZ f32 = -7.0

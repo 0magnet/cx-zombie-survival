@@ -6,65 +6,65 @@ import "sys/os"
 
 func main() {
 	global survivalState
-	survivalStateInit()
-	sceneStartsInit()
-	survivalState.shared.game.scene = argumentNumber(0, 0)
-	survivalState.shared.game.width = argumentNumber(1, 960)
-	survivalState.shared.game.height = argumentNumber(2, 540)
-	survivalState.shared.game.slow = i32.f32(argumentNumber(3, 1))
+	SurvivalStateInitFon()
+	SurvivalSceneStartsInitFon()
+	survivalState.shared.game.scene = SurvivalArgumentNumberFof(0, 0)
+	survivalState.shared.game.width = SurvivalArgumentNumberFof(1, 960)
+	survivalState.shared.game.height = SurvivalArgumentNumberFof(2, 540)
+	survivalState.shared.game.slow = i32.f32(SurvivalArgumentNumberFof(3, 1))
 	if survivalState.shared.game.slow < 1.0 {
 		survivalState.shared.game.slow = 1.0
 	}
 	glfw.Init()
 	survivalState.shared.input.window = glfw.CreateWindow(survivalState.shared.game.width, survivalState.shared.game.height, "CX Zombie Survival")
 	glfw.MakeContextCurrent(survivalState.shared.input.window)
-	glfw.SetMouseButtonCallback(survivalState.shared.input.window, mouseButtonEvent)
-	rendererInit()
+	glfw.SetMouseButtonCallback(survivalState.shared.input.window, PlayerMouseButtonEventFon)
+	RenderRendererInitFon()
 	bakeStart := glfw.GetTime()
-	modelsBake()
-	invadersBake()
-	zombiesBake()
-	soldiersBake()
-	v6Bake()
-	rallyBake()
-	modelsUpload()
+	RenderModelsBakeFon()
+	InvasionInvadersBakeFon()
+	NpcZombiesBakeFon()
+	SiteBaseSoldiersBakeFon()
+	SiteCoastV6BakeFon()
+	InvasionRallyBakeFon()
+	RenderModelsUploadFon()
 	printf("@ev bake ms %d\n", f64.i32((glfw.GetTime() - bakeStart) * f32.f64(1000.0)))
 	gl.Viewport(0, 0, survivalState.shared.game.width, survivalState.shared.game.height)
-	signsPrepare()
-	coastSignsPrepare()
-	cityBuild()
-	outskirtsBuild()
-	verticalBuild()
-	nightBuild()
-	baseBuild()
-	underBuild()
-	farmBuild()
-	invasionBuild()
-	rallyBuild()
-	cluesBuild()
-	coastBuild()
-	coveBuild()
-	rigBuild()
-	secretBaseBuild()
-	gridBuild()
-	worldMeshBuild()
-	worldReset()
-	survivorsReset()
-	gliderReset()
-	radioReset()
-	craftReset()
-	protestReset()
-	protestUpdate(0.0)
-	cluesReset()
-	generatorReset()
-	busReset()
-	coastReset()
-	soldiersReset()
-	farmReset()
-	invasionReset()
-	rallyReset()
-	playerReset()
-	sceneLoad()
+	RenderSignsPrepareFon()
+	SiteCoastSignsPrepareFon()
+	WorldCityBuildFon()
+	WorldOutskirtsBuildFon()
+	WorldVerticalBuildFon()
+	WorldNightBuildFon()
+	SiteBaseBuildFon()
+	SiteUnderBuildFon()
+	SiteFarmBuildFon()
+	InvasionBuildFon()
+	InvasionRallyBuildFon()
+	SiteCluesBuildFon()
+	SiteCoastBuildFon()
+	SiteCoastCoveBuildFon()
+	SiteCoastRigBuildFon()
+	SiteCoastSecretBaseBuildFon()
+	WorldGridBuildFon()
+	WorldMeshBuildFon()
+	SurvivalWorldResetFon()
+	NpcSurvivorsResetFon()
+	VehicleGliderResetFon()
+	RadioResetFon()
+	ItemCraftResetFon()
+	NpcProtestResetFon()
+	NpcProtestUpdateFon(0.0)
+	SiteCluesResetFon()
+	SiteUnderGeneratorResetFon()
+	VehicleBusResetFon()
+	SiteCoastResetFon()
+	SiteBaseSoldiersResetFon()
+	SiteFarmResetFon()
+	InvasionResetFon()
+	InvasionRallyResetFon()
+	PlayerResetFon()
+	SurvivalSceneLoadFon()
 	printf("@ready\n")
 	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
 	os.OutputFlush()
@@ -73,69 +73,69 @@ func main() {
 	for !glfw.ShouldClose(survivalState.shared.input.window) {
 		now := glfw.GetTime()
 		frameTime := f64.f32(now - last)
-		var dt f32 = clampF(frameTime, 0.001, 0.05) / survivalState.shared.game.slow
+		var dt f32 = MathClampFof(frameTime, 0.001, 0.05) / survivalState.shared.game.slow
 		last = now
 		survivalState.shared.game.time = survivalState.shared.game.time + dt
 		survivalState.shared.game.frameTime = dt
 		survivalState.shared.renderer.time = survivalState.shared.game.time
 		survivalState.shared.game.frame++
-		inputRead()
-		sceneUpdate()
-		weaponSelect()
-		interact()
-		bandageUse()
-		radioUpdate(dt)
-		attackStart()
-		attackUpdate(dt)
-		playerUpdate(dt)
+		PlayerInputReadFon()
+		SurvivalSceneUpdateFon()
+		PlayerWeaponSelectFon()
+		PlayerInteractFon()
+		ItemCraftBandageUseFon()
+		RadioUpdateFon(dt)
+		CombatAttackStartFon()
+		CombatAttackUpdateFon(dt)
+		PlayerUpdateFon(dt)
 		// the player wakes 3.5 s after death and every chasing zombie near him
 		// goes back to shambling
-		if survivalState.shared.player.state == StateDead && survivalState.shared.player.stateTime > 3.5 {
-			playerReset()
+		if survivalState.shared.player.state == PlayerStateDead && survivalState.shared.player.stateTime > 3.5 {
+			PlayerResetFon()
 			var i i32
 			for i = 0; i < survivalState.area.zombieCount; i++ {
-				if survivalState.area.zombies[i].state == ZombieChase && !survivalState.area.zombies[i].far {
-					survivalState.area.zombies[i].state = ZombieIdle
+				if survivalState.area.zombies[i].state == NpcZombieChase && !survivalState.area.zombies[i].far {
+					survivalState.area.zombies[i].state = NpcZombieIdle
 				}
 			}
 		}
-		gliderUpdate(dt)
-		finisherUpdate(dt)
+		VehicleGliderUpdateFon(dt)
+		CombatFinisherUpdateFon(dt)
 		aiStart := glfw.GetTime()
-		zombiesUpdate(dt)
+		NpcZombiesUpdateFon(dt)
 		zombieTime := glfw.GetTime() - aiStart
-		survivorsUpdate(dt)
-		protestUpdate(dt)
-		soldiersUpdate(dt)
-		busUpdate(dt)
-		coastUpdate(dt)
-		generatorUpdate(dt)
-		farmUpdate(dt)
+		NpcSurvivorsUpdateFon(dt)
+		NpcProtestUpdateFon(dt)
+		SiteBaseSoldiersUpdateFon(dt)
+		VehicleBusUpdateFon(dt)
+		SiteCoastUpdateFon(dt)
+		SiteUnderGeneratorUpdateFon(dt)
+		SiteFarmUpdateFon(dt)
 		invasionClock := glfw.GetTime()
-		invasionUpdate(dt)
-		bombsUpdate(dt)
-		troopersUpdate(dt)
-		molesUpdate(dt)
-		zeppelinsUpdate(dt)
-		invasionWavesUpdate(dt)
+		InvasionUpdateFon(dt)
+		InvasionBombsUpdateFon(dt)
+		InvasionTroopersUpdateFon(dt)
+		InvasionMolesUpdateFon(dt)
+		InvasionZeppelinsUpdateFon(dt)
+		InvasionWavesUpdateFon(dt)
 		// the rally props bake a part a frame once they can show, so early
 		// scenes keep a steady frame
 		if survivalState.area.invasion.on || survivalState.area.story.inBase {
-			rallyBakeStep()
+			InvasionRallyBakeStepFon()
 		}
-		rallyUpdate(dt, survivalState.shared.game.time)
+		InvasionRallyUpdateFon(dt, survivalState.shared.game.time)
 		survivalState.shared.perf.invasion = survivalState.shared.perf.invasion + f64.f32(glfw.GetTime() - invasionClock)
-		cluesUpdate(dt)
-		foodUpdate(dt)
+		SiteCluesUpdateFon(dt)
+		SiteCluesFoodUpdateFon(dt)
 		aiTime := glfw.GetTime() - aiStart
-		particlesUpdate(dt)
-		regionUpdate()
-		hudSend(dt)
+		CombatParticlesUpdateFon(dt)
+		SurvivalRegionUpdateFon()
+		SurvivalHudSendFon(dt)
 		// the farm, the hall and the rally draw baked props, so finish the bake
 		// before the first frame that can show one
 		if !survivalState.shared.rallyReady && (survivalState.shared.player.under || survivalState.area.invasion.on) {
 			for !survivalState.shared.rallyReady {
-				rallyBakeStep()
+				InvasionRallyBakeStepFon()
 			}
 		}
 		drawStart := glfw.GetTime()
@@ -147,13 +147,13 @@ func main() {
 		var yaw f32 = survivalState.shared.player.yaw
 		var pitch f32 = survivalState.shared.player.pitch
 		var roll f32 = survivalState.shared.player.roll
-		if survivalState.shared.player.state == StateGlide {
+		if survivalState.shared.player.state == PlayerStateGlide {
 			cameraY = survivalState.area.glider.y + 0.45
 			yaw = survivalState.area.glider.yaw
 			pitch = survivalState.area.glider.pitch * 0.6 - 0.1
 			roll = survivalState.area.glider.roll * 0.8
 		}
-		if survivalState.shared.player.state == StateWalk && survivalState.shared.player.grounded {
+		if survivalState.shared.player.state == PlayerStateWalk && survivalState.shared.player.grounded {
 			cameraY = cameraY + f32.abs(f32.sin(survivalState.shared.player.bob)) * 0.04
 		}
 		if survivalState.shared.player.shake > 0.0 {
@@ -161,37 +161,37 @@ func main() {
 			cameraY = cameraY + f32.sin(survivalState.shared.game.time * 43.0) * 0.035 * quake
 			roll = roll + f32.sin(survivalState.shared.game.time * 31.0) * 0.03 * quake
 		}
-		frameBegin(cameraX, cameraY, cameraZ, yaw, pitch, roll, aspect, 1.45)
-		effectSet(survivalState.shared.player.hurt * 0.5)
+		RenderFrameBeginFon(cameraX, cameraY, cameraZ, yaw, pitch, roll, aspect, 1.45)
+		RenderEffectSetFon(survivalState.shared.player.hurt * 0.5)
 		fx := f32.sin(yaw)
 		fz := f32.cos(yaw)
-		worldDraw(cameraX, cameraY, cameraZ, fx, fz, survivalState.shared.game.time)
+		WorldDrawFon(cameraX, cameraY, cameraZ, fx, fz, survivalState.shared.game.time)
 		if survivalState.shared.player.under {
-			underDraw(cameraX, cameraZ, survivalState.shared.game.time)
-			farmDraw(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
+			SiteUnderDrawFon(cameraX, cameraZ, survivalState.shared.game.time)
+			SiteFarmDrawFon(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
 			if survivalState.area.story.inBase {
-				hallDraw(survivalState.shared.game.time)
-				invasionDraw(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
+				SiteHallDrawFon(survivalState.shared.game.time)
+				InvasionDrawFon(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
 			}
 		} else {
-			gliderDraw(survivalState.shared.game.time)
-			pickupsDraw(survivalState.shared.game.time)
-			pickupsDrawAll(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
-			marchersDraw(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
-			neonsDraw(cameraX, cameraZ, fx, fz)
-			soldiersDraw(cameraX, cameraZ, fx, fz)
-			busDraw(cameraX, cameraZ, fx, fz)
-			cluesDraw(cameraX, cameraZ, fx, fz)
-			invasionDraw(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
-			rallyDraw(cameraX, cameraZ, survivalState.shared.game.time)
+			VehicleGliderDrawFon(survivalState.shared.game.time)
+			SurvivalPickupsDrawFon(survivalState.shared.game.time)
+			ItemCraftPickupsDrawAllFon(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
+			NpcProtestMarchersDrawFon(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
+			WorldNightNeonsDrawFon(cameraX, cameraZ, fx, fz)
+			SiteBaseSoldiersDrawFon(cameraX, cameraZ, fx, fz)
+			VehicleBusDrawFon(cameraX, cameraZ, fx, fz)
+			SiteCluesDrawFon(cameraX, cameraZ, fx, fz)
+			InvasionDrawFon(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
+			InvasionRallyDrawFon(cameraX, cameraZ, survivalState.shared.game.time)
 		}
-		survivorsDraw(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
-		coastDraw(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
-		zombiesDraw(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
-		particlesDraw(cameraX, cameraZ, fx, fz)
-		effectSet(0.0)
-		viewDraw(survivalState.shared.game.time)
-		perfAdd(f64.f32(drawStart - now), f64.f32(zombieTime), f64.f32(aiTime - zombieTime), f64.f32(glfw.GetTime() - drawStart), frameTime)
+		NpcSurvivorsDrawFon(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
+		SiteCoastDrawFon(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
+		NpcZombiesDrawFon(cameraX, cameraZ, fx, fz, survivalState.shared.game.time)
+		CombatParticlesDrawFon(cameraX, cameraZ, fx, fz)
+		RenderEffectSetFon(0.0)
+		RenderViewDrawFon(survivalState.shared.game.time)
+		SurvivalPerfAddFon(f64.f32(drawStart - now), f64.f32(zombieTime), f64.f32(aiTime - zombieTime), f64.f32(glfw.GetTime() - drawStart), frameTime)
 		os.OutputFlush()
 		glfw.PollEvents()
 		glfw.SwapBuffers(survivalState.shared.input.window)

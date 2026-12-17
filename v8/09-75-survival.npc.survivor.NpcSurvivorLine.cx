@@ -1,0 +1,14 @@
+package main
+
+// the lines of survivalState.shared.survivorLines. The first five are the
+// panicky survivor's, picked by her line number.
+const NpcSurvivorLineScream i32 = 0
+const NpcSurvivorLineEverywhere i32 = 1
+const NpcSurvivorLineStars i32 = 2
+const NpcSurvivorLineHair i32 = 3
+const NpcSurvivorLineNag i32 = 4
+const NpcSurvivorLineThanks i32 = 5
+const NpcSurvivorLineOppress i32 = 6
+const NpcSurvivorLinePlea i32 = 7
+const NpcSurvivorLineStuck i32 = 8
+const NpcSurvivorLineHurt i32 = 9

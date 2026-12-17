@@ -1,0 +1,5 @@
+package main
+
+func InvasionRallyOuterAngleFof(j i32) f32 {
+	return MathPi * 0.14 + i32.f32(j) * (MathPi * 1.72 / 23.0)
+}

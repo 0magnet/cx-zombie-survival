@@ -1,0 +1,14 @@
+package main
+
+// v4: the clue trail. Each clue points to the next place: a manhole cover
+// pushed up from below in the city, a lawn that dropped in the outskirts
+// where the ground shakes, the seismograph at the Army base, a hole bored
+// through the tiles of the metro station and the plate on the zombie
+// generator in the sewer. The texts are placeholders written to carry the
+// trail until Synth writes or approves them (tasks/0016).
+
+const SiteCluesClueCount i32 = 5
+const SiteCluesClueManhole i32 = 0
+const SiteCluesClueLawn i32 = 1
+const SiteCluesClueSeismograph i32 = 2
+const SiteCluesCluePlate i32 = 4

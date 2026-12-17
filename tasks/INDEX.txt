@@ -7,58 +7,12 @@ a fix deletes its folder.
 Count per rule
 
 rule    folders  violations
-R01          13         294
-R05          13         294
-R06          12         592
 R07           1           1
 R13           1           2
-R15           4           7
 
 Folders
 
-- 261217-00077-r01-suffix-site: R01, 56
-- 261217-00078-r01-suffix-vehicle: R01, 11
-- 261217-00079-r01-suffix-combat: R01, 11
-- 261217-00080-r01-suffix-item: R01, 6
-- 261217-00081-r01-suffix-invasion: R01, 52
-- 261217-00082-r01-suffix-survival: R01, 19
-- 261217-00083-r01-suffix-math: R01, 11
-- 261217-00084-r01-suffix-world: R01, 41
-- 261217-00085-r01-suffix-player: R01, 16
-- 261217-00086-r01-suffix-npc: R01, 37
-- 261217-00087-r01-suffix-radio: R01, 2
-- 261217-00088-r01-suffix-render: R01, 31
-- 261217-00125-r05-verb-prefix-site: R05, 56
-- 261217-00126-r05-verb-prefix-vehicle: R05, 11
-- 261217-00127-r05-verb-prefix-combat: R05, 11
-- 261217-00128-r05-verb-prefix-item: R05, 6
-- 261217-00129-r05-verb-prefix-invasion: R05, 52
-- 261217-00130-r05-verb-prefix-survival: R05, 19
-- 261217-00131-r05-verb-prefix-math: R05, 11
-- 261217-00132-r05-verb-prefix-world: R05, 41
-- 261217-00133-r05-verb-prefix-player: R05, 16
-- 261217-00134-r05-verb-prefix-npc: R05, 37
-- 261217-00135-r05-verb-prefix-radio: R05, 2
-- 261217-00136-r05-verb-prefix-render: R05, 31
-- 261217-00137-r06-noun-prefix-site: R06, 150
-- 261217-00138-r06-noun-prefix-vehicle: R06, 10
-- 261217-00139-r06-noun-prefix-combat: R06, 15
-- 261217-00140-r06-noun-prefix-item: R06, 8
-- 261217-00141-r06-noun-prefix-invasion: R06, 102
-- 261217-00142-r06-noun-prefix-survival: R06, 87
-- 261217-00143-r06-noun-prefix-math: R06, 2
-- 261217-00144-r06-noun-prefix-world: R06, 46
-- 261217-00145-r06-noun-prefix-player: R06, 73
-- 261217-00146-r06-noun-prefix-npc: R06, 49
-- 261217-00148-r06-noun-prefix-render: R06, 46
 - 261217-00192-r13-global-area-survival: R13, 2
-- 261217-00211-r15-names-survival: R15, 1
-- 261217-00212-r15-names-math: R15, 4
-- 261217-00214-r15-names-player: R15, 1
-- 261217-00215-r15-names-render: R15, 1
-- 261217-00269-r01-suffix-state: R01, 1
-- 261217-00270-r05-verb-prefix-state: R05, 1
-- 261217-00271-r06-noun-prefix-state: R06, 4
 - 261217-00272-r07-owner-state: R07, 1
 
 Other tasks (bugs, features)

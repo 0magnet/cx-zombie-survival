@@ -1,0 +1,3 @@
+package main
+
+const SiteBaseSoldierCloseRange f32 = 9.0

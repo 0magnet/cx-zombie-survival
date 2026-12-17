@@ -1,9 +1,0 @@
-package main
-
-// Frying pan tiers for companions: plain, blades and spikes, chainsaw.
-// task 00146 R06
-const PanTierPlain i32 = 1
-// task 00146 R06
-const PanTierBladed i32 = 2
-// task 00146 R06
-const PanTierChainsaw i32 = 3

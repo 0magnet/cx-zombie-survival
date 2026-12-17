@@ -1,0 +1,7 @@
+package main
+
+// v5
+const SurvivalSceneFarmDoor i32 = 57
+const SurvivalSceneFarmView i32 = 59
+const SurvivalSceneFarmShaft i32 = 64
+const SurvivalSceneFarmWalk i32 = 73

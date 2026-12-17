@@ -1,0 +1,23 @@
+package main
+
+// hallGalleryParts: a gallery along a side wall at height y, 3 m deep,
+// with a balustrade and red cloth over its front. side is -1 west, 1 east.
+func SiteHallGalleryPartsFon(side f32, y f32) {
+	var f f32 = SiteCoastSecretFloor
+	var wx f32 = 40.0 + side * 16.5
+	RenderObjectSetFon(wx, f + y, 134.0, 0.0, 0.0, 0.0, false)
+	RenderPartDrawFon(0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 3.2, 0.5, 31.0, 0.5, SiteHallGraniteR, SiteHallGraniteG, SiteHallGraniteB, RenderMaterialTile)
+	RenderPartDrawFon(0.0 - side * 1.6, -0.5, 0.0, 0.0, 0.0, 0.0, 0.3, 0.6, 31.0, 0.5, InvasionRallyGoldR * 0.8, InvasionRallyGoldG * 0.8, InvasionRallyGoldB, RenderMaterialMetal)
+	RenderPartDrawFon(0.0 - side * 1.55, 1.05, 0.0, 0.0, 0.0, 0.0, 0.25, 0.15, 31.0, 0.0, SiteHallMarbleR, SiteHallMarbleG, SiteHallMarbleB, RenderMaterialTile)
+	var j i32
+	for j = 0; j < 16; j++ {
+		RenderPartDrawFon(0.0 - side * 1.55, 0.0, -15.0 + i32.f32(j) * 2.0, 0.0, 0.0, 0.0, 0.2, 1.0, 0.2, 0.5, SiteHallMarbleR, SiteHallMarbleG, SiteHallMarbleB, RenderMaterialTile)
+	}
+	RenderCaptureFacesSetFon(0, 36)
+	for j = 0; j < 5; j++ {
+		RenderObjectSetFon(wx - side * 1.75, f + y - 0.3, 122.0 + i32.f32(j) * 6.0, side * MathPi * 0.5 * -1.0, 0.0, 0.0, false)
+		InvasionRallyBannerStyleSetFon(1, true)
+		InvasionRallyBannerPartsFon(3.6, 2.6, j % 2)
+		InvasionRallyBannerStyleSetFon(2, false)
+	}
+}

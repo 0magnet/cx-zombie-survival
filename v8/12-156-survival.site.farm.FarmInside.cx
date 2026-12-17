@@ -1,7 +1,0 @@
-package main
-
-// farmInside is whether x z, below the street, is in the hall.
-// task 00077 R01 Fof, 00125 R05
-func farmInside(x f32, z f32) bool {
-	return x > FarmMinX && x < FarmMaxX && z > FarmMinZ && z < FarmMaxZ
-}

@@ -1,0 +1,3 @@
+package main
+
+const SiteCoastPodiumTop f32 = 2.4

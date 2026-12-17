@@ -1,7 +1,0 @@
-package main
-
-// task 00085 R01 Fof, 00133 R05
-func forwardZ() f32 {
-	global survivalState
-	return f32.cos(survivalState.shared.player.yaw)
-}

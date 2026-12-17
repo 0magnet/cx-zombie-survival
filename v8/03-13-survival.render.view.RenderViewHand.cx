@@ -1,0 +1,5 @@
+package main
+
+const RenderViewHandR f32 = 0.9
+const RenderViewHandG f32 = 0.72
+const RenderViewHandB f32 = 0.6

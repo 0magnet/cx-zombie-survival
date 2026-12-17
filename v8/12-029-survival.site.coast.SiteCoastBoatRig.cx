@@ -1,0 +1,4 @@
+package main
+
+const SiteCoastBoatRigX f32 = 40.0
+const SiteCoastBoatRigZ f32 = 180.6

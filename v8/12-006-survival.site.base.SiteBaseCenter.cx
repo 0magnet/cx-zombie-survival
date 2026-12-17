@@ -1,0 +1,4 @@
+package main
+
+const SiteBaseCenterX f32 = 122.0
+const SiteBaseCenterZ f32 = -58.0

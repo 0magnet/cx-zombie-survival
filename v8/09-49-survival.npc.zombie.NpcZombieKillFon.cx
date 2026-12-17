@@ -1,0 +1,13 @@
+package main
+
+func NpcZombieKillFon(i i32, pushX f32, pushZ f32) {
+	global survivalState
+	if survivalState.area.zombies[i].state == NpcZombieDying || survivalState.area.zombies[i].state == NpcZombieDead {
+		return
+	}
+	survivalState.area.zombies[i].hp = 0.0
+	survivalState.area.zombies[i].state = NpcZombieDying
+	survivalState.area.zombies[i].stateTime = 0.0
+	survivalState.area.zombies[i].fallForward = pushX * f32.sin(survivalState.area.zombies[i].yaw) + pushZ * f32.cos(survivalState.area.zombies[i].yaw) > 0.0
+	survivalState.shared.player.kills++
+}

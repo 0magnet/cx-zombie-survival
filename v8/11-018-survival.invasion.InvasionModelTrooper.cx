@@ -1,0 +1,10 @@
+package main
+
+// The invaders draw as baked models (task 00043): every pose is placed
+// once at startup and drawn with one call. Only the muzzle flash, the
+// heaving ground over a digging mole tank and the bombs are parts.
+
+const InvasionModelTrooperWalk i32 = 0
+const InvasionModelTrooperAim i32 = 8
+const InvasionModelTrooperDown i32 = 9
+const InvasionModelTrooperFar i32 = 10

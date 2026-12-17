@@ -1,0 +1,10 @@
+package main
+
+func InvasionMoleFarDrawFon(k i32) {
+	global survivalState
+	var m *InvasionMole = &survivalState.area.moles[k]
+	if m.state == InvasionMoleDig {
+		return
+	}
+	RenderModelDrawFon(InvasionModelMoleFar, m.x, m.y, m.z, m.yaw, m.pitch, 0.0, 0.0)
+}

@@ -1,4 +1,0 @@
-package main
-
-// task 00146 R06
-const MarcherMax i32 = 10

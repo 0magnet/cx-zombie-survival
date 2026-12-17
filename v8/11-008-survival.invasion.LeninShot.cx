@@ -1,4 +1,0 @@
-package main
-
-// task 00141 R06
-const LeninShotHurt f32 = 14.0

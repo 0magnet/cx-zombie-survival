@@ -1,0 +1,4 @@
+package main
+
+const WorldUnderFloor f32 = -14.0
+const WorldUnderVoid f32 = -60.0

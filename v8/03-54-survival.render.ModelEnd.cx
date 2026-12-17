@@ -1,7 +1,0 @@
-package main
-
-// task 00088 R01 Fon, 00136 R05
-func modelEnd(id i32) {
-	global survivalState
-	survivalState.shared.modelCount[id] = survivalState.shared.capture.vertices - survivalState.shared.modelFirst[id]
-}

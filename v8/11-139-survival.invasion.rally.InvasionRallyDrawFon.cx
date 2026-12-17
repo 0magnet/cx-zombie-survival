@@ -1,0 +1,31 @@
+package main
+
+func InvasionRallyDrawFon(cameraX f32, cameraZ f32, time f32) {
+	global survivalState
+	if !survivalState.area.invasion.on {
+		return
+	}
+	RenderModelDrawFon(InvasionRallyModelStreetDressing, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	var flame i32 = f32.i32(time * 9.0) % InvasionRallyFlameFrames
+	RenderModelDrawFon(InvasionRallyModelRallyFlames + flame, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	if MathLengthXZFof(cameraX - InvasionRallyX, cameraZ - InvasionRallyZ) > 130.0 {
+		return
+	}
+	RenderModelDrawFon(InvasionRallyModelRallyGround, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	// the chant: fists up on every other beat of the drums
+	var beat i32 = f32.i32(time * 152.0 / 60.0 * 0.5) % 2
+	if MathLengthXZFof(cameraX - InvasionRallyX, cameraZ - InvasionRallyZ) < 70.0 {
+		InvasionRallyCrowdDrawFon(beat, flame % 2)
+	}
+	var k i32
+	for k = 0; k < InvasionRallyRanks; k++ {
+		var a f32 = time * 1.1 / InvasionRallyPathRadius + i32.f32(k) * 0.34
+		var x f32 = InvasionRallyX + f32.sin(a) * InvasionRallyPathRadius
+		var z f32 = InvasionRallyZ + f32.cos(a) * InvasionRallyPathRadius
+		var step f32 = MathFractOfFof(time * 1.1 / 1.4 + i32.f32(k) * 0.37)
+		var id i32 = InvasionRallyModelRallyRank + f32.i32(step * i32.f32(InvasionRallyRankFrames)) % InvasionRallyRankFrames
+		if !survivalState.area.rallyRankGone[k] {
+			RenderModelDrawFon(id, x, 0.0, z, a + MathPi * 0.5, 0.0, 0.0, 0.0)
+		}
+	}
+}

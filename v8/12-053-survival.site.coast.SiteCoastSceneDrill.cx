@@ -1,0 +1,3 @@
+package main
+
+const SiteCoastSceneDrillLog i32 = 83

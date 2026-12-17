@@ -1,0 +1,110 @@
+package main
+
+func WorldCityBuildFon() {
+	global survivalState
+	survivalState.area.solidCount = 0
+	survivalState.area.lightCount = 0
+	// The start tower, its roof and what lies on it.
+	WorldBuildingAddFon(-42.0, -42.0, 24.0, 24.0, WorldRoofHeight, 0.62, 0.56, 0.48)
+	// the parapet round the roof
+	WorldSolidAddFon(-42.0, -42.0, 24.0, 0.4, WorldRoofHeight, 1.0, 0.5, 0.47, 0.44, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(-42.0, -42.0 + 24.0 - 0.4, 24.0, 0.4, WorldRoofHeight, 1.0, 0.5, 0.47, 0.44, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(-42.0, -42.0 + 0.4, 0.4, 24.0 - 0.8, WorldRoofHeight, 1.0, 0.5, 0.47, 0.44, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(-42.0 + 24.0 - 0.4, -42.0 + 0.4, 0.4, 24.0 - 0.8, WorldRoofHeight, 1.0, 0.5, 0.47, 0.44, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(-39.0, -39.0, 5.0, 5.0, WorldRoofHeight, 3.2, 0.45, 0.42, 0.4, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(-28.0, -39.0, 2.6, 1.7, WorldRoofHeight, 1.3, 0.62, 0.64, 0.62, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(-24.0, -38.5, 2.6, 1.7, WorldRoofHeight, 1.3, 0.62, 0.64, 0.62, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(-39.0, -26.0, 3.4, 3.4, WorldRoofHeight, 4.6, 0.42, 0.3, 0.22, RenderMaterialPlain, WorldKindWaterTank)
+	WorldSolidAddFon(-31.0, -22.0, 4.0, 1.0, WorldRoofHeight, 0.9, 0.55, 0.5, 0.42, RenderMaterialPlain, WorldKindBox)
+
+	// Streets: two crossing avenues and a ring road.
+	WorldDecorAddFon(-90.0, -6.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, RenderMaterialRoadAcross)
+	WorldDecorAddFon(-6.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, RenderMaterialRoad)
+	WorldDecorAddFon(-90.0, 52.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, RenderMaterialRoadAcross)
+	WorldDecorAddFon(-90.0, -64.0, 180.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, RenderMaterialRoadAcross)
+	WorldDecorAddFon(52.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, RenderMaterialRoad)
+	WorldDecorAddFon(-64.0, -90.0, 12.0, 180.0, 0.0, 0.02, 0.2, 0.2, 0.22, RenderMaterialRoad)
+
+	// South west block, around the tower.
+	WorldBuildingAddFon(-16.0, -50.0, 8.0, 18.0, 9.0, 0.7, 0.42, 0.36)
+	WorldBuildingAddFon(-16.0, -29.0, 8.0, 19.0, 7.0, 0.55, 0.66, 0.62)
+	WorldSolidAddFon(-8.6, -29.0, 0.6, 19.0, 3.0, 0.25, 0.82, 0.3, 0.3, RenderMaterialPlain, WorldKindAwning)
+	WorldBuildingAddFon(-50.0, -50.0, 6.0, 40.0, 14.0, 0.52, 0.38, 0.32)
+	WorldBuildingAddFon(-42.0, -15.0, 22.0, 6.0, 5.0, 0.76, 0.7, 0.55)
+
+	// North east block: the gas station and the garage with the low roof.
+	WorldSolidAddFon(16.0, 16.0, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(31.6, 16.0, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(16.0, 27.6, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(31.6, 27.6, 0.4, 0.4, 0.0, 4.6, 0.85, 0.85, 0.8, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(15.0, 15.0, 18.0, 14.0, 4.6, 0.6, 0.88, 0.3, 0.24, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(20.2, 21.4, 1.2, 0.8, 0.0, 1.5, 0.9, 0.86, 0.75, RenderMaterialPlain, WorldKindPump)
+	WorldSolidAddFon(26.2, 21.4, 1.2, 0.8, 0.0, 1.5, 0.9, 0.86, 0.75, RenderMaterialPlain, WorldKindPump)
+	WorldBuildingAddFon(34.0, 14.0, 14.0, 16.0, 5.0, 0.86, 0.82, 0.7)
+	WorldSolidAddFon(31.0, 25.6, 2.2, 2.0, 0.0, 1.4, 0.2, 0.4, 0.3, RenderMaterialPlain, WorldKindBox)
+	WorldSolidAddFon(32.2, 27.8, 1.8, 2.0, 0.0, 2.8, 0.55, 0.42, 0.26, RenderMaterialPlain, WorldKindBox)
+	WorldBuildingAddFon(8.0, 36.0, 14.0, 14.0, 6.0, 0.5, 0.75, 0.72)
+	WorldSolidAddFon(8.0, 35.2, 14.0, 0.8, 3.2, 0.25, 0.9, 0.85, 0.9, RenderMaterialPlain, WorldKindAwning)
+	WorldBuildingAddFon(26.0, 36.0, 24.0, 14.0, 22.0, 0.6, 0.32, 0.26)
+	WorldBuildingAddFon(8.0, 8.0, 6.0, 20.0, 10.0, 0.66, 0.6, 0.5)
+
+	// North west block.
+	WorldBuildingAddFon(-50.0, 8.0, 20.0, 22.0, 28.0, 0.48, 0.44, 0.52)
+	WorldBuildingAddFon(-26.0, 8.0, 18.0, 16.0, 16.0, 0.72, 0.58, 0.42)
+	WorldBuildingAddFon(-28.0, 30.0, 20.0, 20.0, 12.0, 0.7, 0.28, 0.25)
+	WorldSolidAddFon(-28.0, 29.2, 20.0, 0.8, 3.4, 0.3, 0.95, 0.85, 0.6, RenderMaterialPlain, WorldKindAwning)
+	WorldBuildingAddFon(-50.0, 34.0, 18.0, 16.0, 18.0, 0.58, 0.55, 0.44)
+
+	// South east block: offices and a small park.
+	WorldBuildingAddFon(10.0, -48.0, 20.0, 22.0, 36.0, 0.5, 0.52, 0.55)
+	WorldBuildingAddFon(34.0, -50.0, 16.0, 20.0, 20.0, 0.66, 0.5, 0.38)
+	WorldBuildingAddFon(8.0, -22.0, 22.0, 12.0, 7.0, 0.78, 0.72, 0.6)
+	WorldDecorAddFon(34.0, -26.0, 16.0, 16.0, 0.0, 0.05, 0.28, 0.4, 0.22, RenderMaterialPlain)
+	WorldTreeAddFon(37.0, -22.0)
+	WorldTreeAddFon(45.0, -20.0)
+	WorldTreeAddFon(40.0, -14.0)
+	WorldTreeAddFon(47.0, -12.0)
+
+	// The far rows past the ring road close the map.
+	WorldBuildingAddFon(-90.0, 66.0, 40.0, 24.0, 34.0, 0.45, 0.42, 0.4)
+	WorldBuildingAddFon(-48.0, 66.0, 44.0, 24.0, 24.0, 0.56, 0.44, 0.36)
+	WorldBuildingAddFon(-2.0, 66.0, 38.0, 24.0, 42.0, 0.42, 0.45, 0.5)
+	WorldBuildingAddFon(38.0, 66.0, 52.0, 24.0, 28.0, 0.6, 0.55, 0.48)
+	WorldBuildingAddFon(-90.0, -90.0, 46.0, 24.0, 30.0, 0.5, 0.46, 0.42)
+	WorldBuildingAddFon(-42.0, -90.0, 40.0, 24.0, 22.0, 0.62, 0.5, 0.4)
+	WorldBuildingAddFon(0.0, -90.0, 44.0, 24.0, 38.0, 0.44, 0.44, 0.48)
+	WorldBuildingAddFon(46.0, -90.0, 44.0, 24.0, 26.0, 0.58, 0.48, 0.42)
+	// the east rows leave the avenue open to the outskirts
+	WorldBuildingAddFon(66.0, -64.0, 24.0, 58.0, 32.0, 0.5, 0.42, 0.38)
+	WorldBuildingAddFon(66.0, 6.0, 24.0, 58.0, 24.0, 0.46, 0.48, 0.5)
+	WorldBuildingAddFon(-90.0, -64.0, 24.0, 60.0, 26.0, 0.55, 0.5, 0.44)
+	WorldBuildingAddFon(-90.0, -2.0, 24.0, 66.0, 36.0, 0.44, 0.4, 0.42)
+
+	// Street props: old cars, lamps, sandbags to vault, hydrants.
+	WorldCarAddFon(-2.8, -20.0, false, 0.62, 0.78, 0.74)
+	WorldCarAddFon(2.9, 14.0, false, 0.85, 0.35, 0.3)
+	WorldCarAddFon(-14.0, 2.8, true, 0.9, 0.82, 0.55)
+	WorldCarAddFon(20.0, -3.0, true, 0.35, 0.45, 0.65)
+	WorldCarAddFon(36.0, 3.2, true, 0.92, 0.6, 0.65)
+	WorldCarAddFon(-30.0, -2.6, true, 0.4, 0.55, 0.42)
+	WorldCarAddFon(24.0, 24.0, true, 0.95, 0.92, 0.85)
+	WorldCarAddFon(58.0, 20.0, false, 0.7, 0.3, 0.42)
+	WorldCarAddFon(-58.0, -30.0, false, 0.5, 0.6, 0.8)
+	WorldCarAddFon(10.0, 56.0, true, 0.82, 0.74, 0.4)
+	WorldNightLampAddFon(-7.0, -7.0)
+	WorldNightLampAddFon(7.0, 7.0)
+	WorldNightLampAddFon(-7.0, 7.0)
+	WorldNightLampAddFon(7.0, -7.0)
+	WorldNightLampAddFon(-7.0, -30.0)
+	WorldNightLampAddFon(7.0, 30.0)
+	WorldNightLampAddFon(30.0, -7.0)
+	WorldNightLampAddFon(-30.0, 7.0)
+	WorldSolidAddFon(8.0, -1.0, 5.0, 1.2, 0.0, 1.0, 0.62, 0.55, 0.38, RenderMaterialPlain, WorldKindSandbags)
+	WorldSolidAddFon(-13.0, 8.0, 1.2, 5.0, 0.0, 1.0, 0.62, 0.55, 0.38, RenderMaterialPlain, WorldKindSandbags)
+	WorldSolidAddFon(-1.0, -14.0, 5.0, 1.2, 0.0, 1.0, 0.62, 0.55, 0.38, RenderMaterialPlain, WorldKindSandbags)
+	WorldSolidAddFon(12.0, 30.0, 1.2, 4.0, 0.0, 1.0, 0.62, 0.55, 0.38, RenderMaterialPlain, WorldKindSandbags)
+	WorldSolidAddFon(6.6, 12.0, 0.4, 0.4, 0.0, 0.75, 0.8, 0.2, 0.15, RenderMaterialPlain, WorldKindHydrant)
+	WorldSolidAddFon(-7.0, -12.0, 0.4, 0.4, 0.0, 0.75, 0.8, 0.2, 0.15, RenderMaterialPlain, WorldKindHydrant)
+	// the workbench at the foot of the tower, by the stairs door
+	WorldSolidAddFon(-26.0, -18.0, 2.0, 0.7, 0.0, 0.95, 0.5, 0.36, 0.22, RenderMaterialPlain, WorldKindBench)
+}

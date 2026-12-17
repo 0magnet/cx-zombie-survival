@@ -1,0 +1,3 @@
+package main
+
+const SiteCoastBaseLiftZ f32 = 198.0

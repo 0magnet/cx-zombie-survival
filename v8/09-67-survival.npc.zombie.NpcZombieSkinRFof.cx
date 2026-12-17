@@ -1,0 +1,6 @@
+package main
+
+func NpcZombieSkinRFof(i i32) f32 {
+	global survivalState
+	return 0.48 + i32.f32(survivalState.area.zombies[i].look % 3) * 0.04
+}

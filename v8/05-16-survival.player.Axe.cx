@@ -1,6 +1,0 @@
-package main
-
-// task 00145 R06
-const AxeX f32 = -29.0
-// task 00145 R06
-const AxeZ f32 = -26.5

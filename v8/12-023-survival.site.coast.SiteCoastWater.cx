@@ -1,0 +1,3 @@
+package main
+
+const SiteCoastWaterY f32 = -0.75

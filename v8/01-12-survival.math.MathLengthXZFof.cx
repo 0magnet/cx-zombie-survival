@@ -1,0 +1,5 @@
+package main
+
+func MathLengthXZFof(dx f32, dz f32) f32 {
+	return f32.sqrt(dx * dx + dz * dz)
+}

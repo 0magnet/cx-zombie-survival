@@ -1,0 +1,7 @@
+package main
+
+const SiteCoastRigX0 f32 = 28.0
+const SiteCoastRigX1 f32 = 52.0
+const SiteCoastRigZ0 f32 = 188.0
+const SiteCoastRigZ1 f32 = 210.0
+const SiteCoastRigDeck f32 = 12.0

@@ -1,0 +1,3 @@
+package main
+
+const SiteUnderGeneratorSpawnMax i32 = 3

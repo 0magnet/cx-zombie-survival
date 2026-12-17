@@ -1,0 +1,5 @@
+package main
+
+// The metro kiosk on the street and the foot of its stairs below.
+const SiteCluesKioskX f32 = 36.5
+const SiteCluesKioskZ f32 = -7.0

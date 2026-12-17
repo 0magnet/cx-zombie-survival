@@ -1,0 +1,6 @@
+package main
+
+const NpcSurvivorBurstRun i32 = 0
+const NpcSurvivorBurstStop i32 = 1
+const NpcSurvivorBurstScream i32 = 2
+const NpcSurvivorBurstAttack i32 = 3

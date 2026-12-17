@@ -1,0 +1,10 @@
+package main
+
+// the kiosk stairwell: the hole cut in the ground under the rails
+const SiteCluesKioskStairsX0 f32 = 34.6
+const SiteCluesKioskStairsX1 f32 = 38.4
+const SiteCluesKioskStairsZ0 f32 = -9.9
+const SiteCluesKioskStairsZ1 f32 = -7.7
+const SiteCluesKioskStairsSteps i32 = 6
+const SiteCluesKioskStairsRise f32 = 0.3
+const SiteCluesKioskStairsBottom f32 = -2.6

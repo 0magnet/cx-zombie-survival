@@ -1,6 +1,0 @@
-package main
-
-// task 00144 R06
-const KindWaterTank i32 = 7
-// task 00144 R06
-const KindWaterTower i32 = 13

@@ -1,0 +1,12 @@
+package main
+
+import "sys/gl"
+
+func RenderWedgeDrawFon(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, r f32, g f32, b f32) {
+	global survivalState
+	gl.Uniform4f(survivalState.shared.renderer.locationPart, px, py, pz, 0.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationPartTurn, tx, ty, tz, 0.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationScale, sx, sy, sz, 0.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationColor, r, g, b, RenderMaterialPlain)
+	gl.DrawArrays(gl.TRIANGLES, RenderMeshWedgeFirst, RenderMeshWedgeCount)
+}

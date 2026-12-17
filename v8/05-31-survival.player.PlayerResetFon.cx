@@ -1,0 +1,29 @@
+package main
+
+func PlayerResetFon() {
+	global survivalState
+	survivalState.shared.player.x = -33.0
+	survivalState.shared.player.y = WorldRoofHeight
+	survivalState.shared.player.z = -31.0
+	survivalState.shared.player.vx = 0.0
+	survivalState.shared.player.vy = 0.0
+	survivalState.shared.player.vz = 0.0
+	survivalState.shared.player.yaw = MathYawTowardFof(1.0, 1.0)
+	survivalState.shared.player.pitch = -0.08
+	survivalState.shared.player.roll = 0.0
+	survivalState.shared.player.hp = 100.0
+	survivalState.shared.player.state = PlayerStateWalk
+	survivalState.shared.player.stateTime = 0.0
+	survivalState.shared.player.swing = -1.0
+	survivalState.shared.player.eye = 1.65
+	survivalState.shared.player.radioOut = false
+	survivalState.shared.player.eatLeft = 0.0
+	survivalState.shared.player.shake = 0.0
+	SiteCluesUndergroundSetFon(false)
+	if survivalState.shared.player.ammo < 6 {
+		survivalState.shared.player.ammo = 6
+	}
+	if survivalState.shared.player.weapon == PlayerWeaponAxe && !survivalState.shared.player.axe {
+		survivalState.shared.player.weapon = PlayerWeaponKnife
+	}
+}

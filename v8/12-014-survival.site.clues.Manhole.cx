@@ -1,7 +1,0 @@
-package main
-
-// The manhole the zombies climb out of while the generator runs.
-// task 00137 R06
-const ManholeX f32 = 3.2
-// task 00137 R06
-const ManholeZ f32 = -26.0

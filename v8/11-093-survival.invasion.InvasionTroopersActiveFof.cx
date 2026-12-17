@@ -1,0 +1,15 @@
+package main
+
+// ---------------------------------------------------------------- troopers
+
+func InvasionTroopersActiveFof() i32 {
+	global survivalState
+	var n i32 = 0
+	var k i32
+	for k = 0; k < InvasionTrooperMax; k++ {
+		if survivalState.area.troopers[k].state == InvasionTrooperWalk || survivalState.area.troopers[k].state == InvasionTrooperAim {
+			n++
+		}
+	}
+	return n
+}

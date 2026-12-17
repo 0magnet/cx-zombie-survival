@@ -1,0 +1,6 @@
+package main
+
+// railAdd adds a railing a meter high standing at base.
+func WorldVerticalRailAddFon(x0 f32, z0 f32, w f32, d f32, base f32) {
+	WorldSolidAddFon(x0, z0, w, d, base, 1.0, 0.2, 0.18, 0.16, RenderMaterialMetal, WorldVerticalKindRail)
+}

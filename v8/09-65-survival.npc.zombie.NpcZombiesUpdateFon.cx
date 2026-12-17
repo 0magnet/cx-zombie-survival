@@ -1,0 +1,339 @@
+package main
+
+func NpcZombiesUpdateFon(dt f32) {
+	global survivalState
+	survivalState.area.groanWait = survivalState.area.groanWait - dt
+	// the survivors a zombie may go for, found once a frame, not per zombie
+	survivalState.area.preyCount = 0
+	var k i32
+	for k = 0; k < survivalState.area.survivorCount; k++ {
+		// reports whether zombies go for survivor i: once found,
+		// and the girl boss always, as she goes for them.
+		var survivorTargetable bool
+		// a survivor not yet found and over 35 m from the player sleeps
+		if !survivalState.area.survivors[k].found && (survivalState.area.survivors[k].x - survivalState.shared.player.x) * (survivalState.area.survivors[k].x - survivalState.shared.player.x) + (survivalState.area.survivors[k].z - survivalState.shared.player.z) * (survivalState.area.survivors[k].z - survivalState.shared.player.z) > 35.0 * 35.0 {
+			survivorTargetable = false
+		} else if survivalState.area.survivors[k].hp <= 0.0 || survivalState.area.survivors[k].riding {
+			survivorTargetable = false
+		} else {
+			survivorTargetable = survivalState.area.survivors[k].found || survivalState.area.survivors[k].kind == NpcSurvivorGirlBoss
+		}
+		if survivorTargetable {
+			survivalState.area.preyX[survivalState.area.preyCount] = survivalState.area.survivors[k].x
+			survivalState.area.preyY[survivalState.area.preyCount] = survivalState.area.survivors[k].y
+			survivalState.area.preyZ[survivalState.area.preyCount] = survivalState.area.survivors[k].z
+			survivalState.area.preyIndex[survivalState.area.preyCount] = k
+			survivalState.area.preyCount++
+		}
+	}
+	var i i32
+	for i = 0; i < survivalState.area.zombieCount; i++ {
+		// far zombies are in the fog, so they think every fourth frame, and
+		// near idle ones, who only wander, every other frame (task 00005)
+		var zombieDt f32 = 0.0
+		if !survivalState.area.zombies[i].far {
+			if survivalState.area.zombies[i].state != NpcZombieIdle {
+				zombieDt = dt
+			} else if (i + survivalState.shared.game.frame) % 2 == 0 {
+				zombieDt = dt * 2.0
+			}
+		} else if (i + survivalState.shared.game.frame) % 4 == 0 {
+			zombieDt = dt * 4.0
+		}
+		if zombieDt > 0.0 {
+			var zombieUpdateDone bool
+			var s i32 = survivalState.area.zombies[i].state
+			if !(s == NpcZombieDead || s == NpcZombieHeld) {
+				survivalState.area.zombies[i].stateTime = survivalState.area.zombies[i].stateTime + zombieDt
+				if s == NpcZombieDying {
+					survivalState.area.zombies[i].fall = MathClampFof(survivalState.area.zombies[i].stateTime / 0.6, 0.0, 1.0)
+					if survivalState.area.zombies[i].fall >= 1.0 {
+						survivalState.area.zombies[i].state = NpcZombieDead
+					}
+					NpcZombieSlideFon(i, zombieDt)
+				} else {
+					// far away zombies wait, which saves time each frame
+					var pdx f32 = survivalState.shared.player.x - survivalState.area.zombies[i].x
+					var pdz f32 = survivalState.shared.player.z - survivalState.area.zombies[i].z
+					pd := MathLengthXZFof(pdx, pdz)
+					survivalState.area.zombies[i].far = pd > 40.0
+					if pd > 60.0 && s == NpcZombieIdle {
+						// v5: a sleeper still wakes for a survivor or a soldier close by
+						// (task 00024). Far zombies come here every fourth frame only.
+						// is whether a sleeping zombie has a survivor the zombies
+						// go for, or a soldier on his feet, within 14 meters (task 00024).
+						var zombieWakeNearKnown bool
+						var zombieWakeNear bool
+						var zx f32 = survivalState.area.zombies[i].x
+						var zz f32 = survivalState.area.zombies[i].z
+						var zombieUpdateK i32
+						for zombieUpdateK = 0; !zombieWakeNearKnown && zombieUpdateK < survivalState.area.preyCount; zombieUpdateK++ {
+							if f32.abs(survivalState.area.preyX[zombieUpdateK] - zx) < 14.0 && f32.abs(survivalState.area.preyZ[zombieUpdateK] - zz) < 14.0 && f32.abs(survivalState.area.preyY[zombieUpdateK] - survivalState.area.zombies[i].y) < 4.0 {
+								zombieWakeNear = true
+								zombieWakeNearKnown = true
+							}
+						}
+						if !zombieWakeNearKnown {
+							if zx > SiteBaseMinX - 14.0 && zx < SiteBaseMaxX + 14.0 && zz > SiteBaseMinZ - 14.0 && zz < SiteBaseMaxZ + 14.0 {
+								for zombieUpdateK = 0; !zombieWakeNearKnown && zombieUpdateK < survivalState.area.soldierCount; zombieUpdateK++ {
+									if !survivalState.area.soldiers[zombieUpdateK].down && f32.abs(survivalState.area.soldiers[zombieUpdateK].x - zx) < 14.0 && f32.abs(survivalState.area.soldiers[zombieUpdateK].z - zz) < 14.0 {
+										zombieWakeNear = true
+										zombieWakeNearKnown = true
+									}
+								}
+							}
+							if !zombieWakeNearKnown {
+								zombieWakeNear = false
+							}
+						}
+						if !zombieWakeNear {
+							zombieUpdateDone = true
+						}
+						if !zombieUpdateDone {
+							survivalState.area.zombies[i].state = NpcZombieChase
+							survivalState.area.zombies[i].stateTime = 0.0
+							printf("@ev zombie wake %d\n", i)
+						}
+					} else if s == NpcZombieDown {
+						survivalState.area.zombies[i].fall = MathClampFof(1.0 - (survivalState.area.zombies[i].stateTime - 1.4) / 0.5, 0.0, 1.0)
+						if survivalState.area.zombies[i].stateTime < 0.25 {
+							survivalState.area.zombies[i].fall = survivalState.area.zombies[i].stateTime / 0.25
+						}
+						NpcZombieSlideFon(i, zombieDt)
+						if survivalState.area.zombies[i].stateTime > 1.9 {
+							survivalState.area.zombies[i].state = NpcZombieChase
+							survivalState.area.zombies[i].fall = 0.0
+						}
+					} else if s == NpcZombieStagger {
+						NpcZombieSlideFon(i, zombieDt)
+						if survivalState.area.zombies[i].stateTime > 0.4 {
+							survivalState.area.zombies[i].state = NpcZombieChase
+						}
+					} else {
+						// the target: the player, or a survivor when she is closer
+						var tx f32 = survivalState.shared.player.x
+						var ty f32 = survivalState.shared.player.y
+						var tz f32 = survivalState.shared.player.z
+						var targetPlayer bool = survivalState.shared.player.state != PlayerStateDead
+						survivalState.area.zombies[i].chaseTarget = -1
+						var zombieUpdateK i32
+						for zombieUpdateK = 0; zombieUpdateK < survivalState.area.preyCount; zombieUpdateK++ {
+							var sx f32 = survivalState.area.preyX[zombieUpdateK]
+							var sz f32 = survivalState.area.preyZ[zombieUpdateK]
+							sd := MathLengthXZFof(sx - survivalState.area.zombies[i].x, sz - survivalState.area.zombies[i].z)
+							if sd < pd || !targetPlayer {
+								tx = sx
+								ty = survivalState.area.preyY[zombieUpdateK]
+								tz = sz
+								pd = sd
+								targetPlayer = true
+								survivalState.area.zombies[i].chaseTarget = survivalState.area.preyIndex[zombieUpdateK]
+							}
+						}
+						// v5: in and around the Army base the soldiers are prey too, as 100
+						// plus their number (task 00024)
+						var zx f32 = survivalState.area.zombies[i].x
+						var zz f32 = survivalState.area.zombies[i].z
+						if zx > SiteBaseMinX - 12.0 && zx < SiteBaseMaxX + 12.0 && zz > SiteBaseMinZ - 12.0 && zz < SiteBaseMaxZ + 12.0 {
+							var so i32
+							for so = 0; so < survivalState.area.soldierCount; so++ {
+								if !survivalState.area.soldiers[so].down {
+									var od f32 = MathLengthXZFof(survivalState.area.soldiers[so].x - zx, survivalState.area.soldiers[so].z - zz)
+									if od < pd || !targetPlayer {
+										tx = survivalState.area.soldiers[so].x
+										ty = survivalState.area.soldiers[so].y
+										tz = survivalState.area.soldiers[so].z
+										pd = od
+										targetPlayer = true
+										survivalState.area.zombies[i].chaseTarget = 100 + so
+									}
+								}
+							}
+						}
+						if s == NpcZombieIdle {
+							if targetPlayer && pd < 22.0 && f32.abs(ty - survivalState.area.zombies[i].y) < 8.0 {
+								survivalState.area.zombies[i].state = NpcZombieChase
+								survivalState.area.zombies[i].stateTime = 0.0
+							}
+							survivalState.area.zombies[i].wanderTime = survivalState.area.zombies[i].wanderTime - zombieDt
+							if survivalState.area.zombies[i].wanderTime < 0.0 {
+								survivalState.area.zombies[i].wanderTime = MathRandomBetweenFon(2.0, 5.0)
+								survivalState.area.zombies[i].wanderYaw = MathRandomBetweenFon(0.0 - MathPi, MathPi)
+							}
+							survivalState.area.zombies[i].yaw = MathTurnTowardFof(survivalState.area.zombies[i].yaw, survivalState.area.zombies[i].wanderYaw, zombieDt * 1.0)
+							NpcZombieWalkFon(i, 0.45, zombieDt)
+						} else {
+							// chase
+							if !targetPlayer || survivalState.shared.player.state == PlayerStateGlide {
+								survivalState.area.zombies[i].yaw = MathTurnTowardFof(survivalState.area.zombies[i].yaw, MathYawTowardFof(tx - survivalState.area.zombies[i].x, tz - survivalState.area.zombies[i].z), zombieDt * 2.0)
+								if survivalState.shared.player.state == PlayerStateDead {
+									survivalState.area.zombies[i].state = NpcZombieIdle
+								}
+								NpcZombieWalkFon(i, 0.2, zombieDt)
+							} else {
+								// a target up a ladder: walk to its foot and climb, slowly. With no
+								// ladder near they gather below.
+								if survivalState.area.zombies[i].climb {
+									// moves a zombie up its ladder, slowly, and off the top.
+									var l i32 = survivalState.area.zombies[i].ladder
+									survivalState.area.zombies[i].yaw = MathYawTowardFof(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
+									survivalState.area.zombies[i].y = survivalState.area.zombies[i].y + WorldVerticalLadderZombieSpeed * zombieDt
+									survivalState.area.zombies[i].walk = survivalState.area.zombies[i].walk + zombieDt * 2.0
+									survivalState.area.zombies[i].vy = 0.0
+									if survivalState.area.zombies[i].y >= survivalState.area.ladderTop[l] {
+										survivalState.area.zombies[i].y = survivalState.area.ladderTop[l]
+										survivalState.area.zombies[i].x = survivalState.area.ladderExitX[l]
+										survivalState.area.zombies[i].z = survivalState.area.ladderExitZ[l]
+										survivalState.area.zombies[i].climb = false
+										printf("@ev zombie ladder top %d\n", l)
+									}
+								} else {
+									if ty > survivalState.area.zombies[i].y + 2.0 && !survivalState.area.zombies[i].far {
+										var best i32 = -1
+										var bestDistance f32 = 18.0
+										var ladderForL i32
+										for ladderForL = 0; ladderForL < survivalState.area.ladderCount; ladderForL++ {
+											if f32.abs(survivalState.area.ladderBottom[ladderForL] - survivalState.area.zombies[i].y) < 0.7 && survivalState.area.ladderTop[ladderForL] <= ty + 0.7 {
+												d := MathLengthXZFof(survivalState.area.ladderX[ladderForL] - survivalState.area.zombies[i].x, survivalState.area.ladderZ[ladderForL] - survivalState.area.zombies[i].z)
+												if d < bestDistance {
+													best = ladderForL
+													bestDistance = d
+												}
+											}
+										}
+										var ladderFor i32 = best
+										var l i32 = ladderFor
+										if l >= 0 {
+											var lx f32 = survivalState.area.ladderX[l]
+											var lz f32 = survivalState.area.ladderZ[l]
+											if MathLengthXZFof(lx - survivalState.area.zombies[i].x, lz - survivalState.area.zombies[i].z) < 0.6 {
+												survivalState.area.zombies[i].climb = true
+												survivalState.area.zombies[i].ladder = l
+												survivalState.area.zombies[i].x = lx
+												survivalState.area.zombies[i].z = lz
+												printf("@ev zombie ladder %d\n", l)
+												zombieUpdateDone = true
+											}
+											if !zombieUpdateDone {
+												tx = lx
+												tz = lz
+												pd = 99.0
+											}
+										}
+									}
+									if !zombieUpdateDone {
+										survivalState.area.zombies[i].yaw = MathTurnTowardFof(survivalState.area.zombies[i].yaw, MathYawTowardFof(tx - survivalState.area.zombies[i].x, tz - survivalState.area.zombies[i].z), zombieDt * 3.2)
+										var speed f32 = survivalState.area.zombies[i].speed
+										if survivalState.area.zombies[i].hp <= NpcZombieWeakHealth {
+											speed = speed * 0.55
+										}
+										adjacent := pd < 1.25 && f32.abs(ty - survivalState.area.zombies[i].y) < 1.3
+										survivalState.area.zombies[i].attackWait = survivalState.area.zombies[i].attackWait - zombieDt
+										if survivalState.area.zombies[i].attackWind > 0.0 {
+											survivalState.area.zombies[i].attackWind = survivalState.area.zombies[i].attackWind - zombieDt
+											if survivalState.area.zombies[i].attackWind <= 0.0 && pd < 1.8 && f32.abs(ty - survivalState.area.zombies[i].y) < 1.4 {
+												var victim i32 = survivalState.area.zombies[i].chaseTarget
+												if victim >= 100 {
+													// is a zombie's blow on soldier s. At no health the soldier
+													// is down and fights no more.
+													var soldierHurtS i32 = victim - 100
+													if !survivalState.area.soldiers[soldierHurtS].down {
+														survivalState.area.soldiers[soldierHurtS].hp = survivalState.area.soldiers[soldierHurtS].hp - 10.0
+														printf("@ev soldier hurt %d %d\n", soldierHurtS, SurvivalRoundFof(f32.max(0.0, survivalState.area.soldiers[soldierHurtS].hp)))
+														if survivalState.area.soldiers[soldierHurtS].hp <= 0.0 {
+															survivalState.area.soldiers[soldierHurtS].down = true
+															printf("@ev soldier down %d\n", soldierHurtS)
+														}
+													}
+												} else if victim >= 0 {
+													var hurt f32 = 10.0
+													if survivalState.area.survivors[victim].kind == NpcSurvivorGirlBoss {
+														hurt = 7.0
+													}
+													if !(survivalState.area.survivors[victim].hp <= 0.0) {
+														survivalState.area.survivors[victim].hp = survivalState.area.survivors[victim].hp - hurt
+														survivalState.area.survivors[victim].hurtWait = 3.0
+														// before she is found she holds on, so there is someone to rescue
+														if !survivalState.area.survivors[victim].found && survivalState.area.survivors[victim].hp < 25.0 {
+															survivalState.area.survivors[victim].hp = 25.0
+														}
+														if survivalState.area.survivors[victim].hp <= 0.0 {
+															survivalState.area.survivors[victim].hp = 0.0
+															printf("@say A survivor is down.\n")
+															printf("@ev survivordown %d\n", victim)
+														} else if survivalState.area.survivors[victim].kind == NpcSurvivorPanicky && survivalState.area.survivors[victim].sayWait <= 0.0 {
+															NpcSurvivorSayFon(victim, NpcSurvivorLineHurt)
+														}
+													}
+												} else {
+													PlayerHurtFon(9.0)
+												}
+											}
+										} else if adjacent && survivalState.area.zombies[i].attackWait <= 0.0 {
+											survivalState.area.zombies[i].attackWind = 0.45
+											survivalState.area.zombies[i].attackWait = 1.25
+										}
+										if !adjacent {
+											NpcZombieWalkFon(i, speed, zombieDt)
+										} else {
+											NpcZombieSlideFon(i, zombieDt)
+										}
+										if survivalState.area.groanWait <= 0.0 && pd < 16.0 && MathRandomUnitFon() < 0.02 {
+											survivalState.area.groanWait = 1.2
+											printf("@sfx groan\n")
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	// keep them from walking into each other, chasers near the player only,
+	// every other frame, from a list so the pairs loop does not visit the
+	// idle, the dead and the far (task 00005)
+	if survivalState.shared.game.frame % 2 == 1 {
+		return
+	}
+	var chasers [64]i32
+	var chaserCount i32 = 0
+	for i = 0; i < survivalState.area.zombieCount; i++ {
+		if survivalState.area.zombies[i].state == NpcZombieChase && !survivalState.area.zombies[i].far {
+			chasers[chaserCount] = i
+			chaserCount++
+		}
+	}
+	var a i32
+	for a = 0; a < chaserCount; a++ {
+		var ci i32 = chasers[a]
+		var ix f32 = survivalState.area.zombies[ci].x
+		var iz f32 = survivalState.area.zombies[ci].z
+		var b i32
+		for b = a + 1; b < chaserCount; b++ {
+			var cj i32 = chasers[b]
+			var dx f32 = survivalState.area.zombies[cj].x - ix
+			var dz f32 = survivalState.area.zombies[cj].z - iz
+			if f32.abs(dx) < 0.7 && f32.abs(dz) < 0.7 {
+				push := 0.35 * dt * 8.0
+				if dx >= 0.0 {
+					survivalState.area.zombies[ci].x = survivalState.area.zombies[ci].x - push
+					survivalState.area.zombies[cj].x = survivalState.area.zombies[cj].x + push
+				} else {
+					survivalState.area.zombies[ci].x = survivalState.area.zombies[ci].x + push
+					survivalState.area.zombies[cj].x = survivalState.area.zombies[cj].x - push
+				}
+				if dz >= 0.0 {
+					survivalState.area.zombies[ci].z = survivalState.area.zombies[ci].z - push
+					survivalState.area.zombies[cj].z = survivalState.area.zombies[cj].z + push
+				} else {
+					survivalState.area.zombies[ci].z = survivalState.area.zombies[ci].z + push
+					survivalState.area.zombies[cj].z = survivalState.area.zombies[cj].z - push
+				}
+				ix = survivalState.area.zombies[ci].x
+				iz = survivalState.area.zombies[ci].z
+			}
+		}
+	}
+}

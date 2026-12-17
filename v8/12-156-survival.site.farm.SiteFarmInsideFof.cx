@@ -1,0 +1,6 @@
+package main
+
+// farmInside is whether x z, below the street, is in the hall.
+func SiteFarmInsideFof(x f32, z f32) bool {
+	return x > SiteFarmMinX && x < SiteFarmMaxX && z > SiteFarmMinZ && z < SiteFarmMaxZ
+}

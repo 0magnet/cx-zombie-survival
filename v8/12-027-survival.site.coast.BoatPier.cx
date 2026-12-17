@@ -1,7 +1,0 @@
-package main
-
-// The places the player uses.
-// task 00137 R06
-const BoatPierX f32 = 24.6
-// task 00137 R06
-const BoatPierZ f32 = 152.0

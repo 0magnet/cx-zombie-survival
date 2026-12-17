@@ -1,0 +1,6 @@
+package main
+
+// The colors of the revolution: a deep red, black and gold.
+const InvasionRallyRedR f32 = 0.55
+const InvasionRallyRedG f32 = 0.025
+const InvasionRallyRedB f32 = 0.03

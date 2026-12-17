@@ -1,0 +1,12 @@
+package main
+
+func SiteUnderGeneratorResetFon() {
+	global survivalState
+	survivalState.area.generator.hp = SiteUnderGeneratorHealth
+	survivalState.area.generator.broken = false
+	survivalState.area.generator.spawnWait = 6.0
+	survivalState.area.generator.hitFlash = 0.0
+	if survivalState.area.generator.light >= 0 {
+		survivalState.area.lightPower[survivalState.area.generator.light] = -1.4
+	}
+}

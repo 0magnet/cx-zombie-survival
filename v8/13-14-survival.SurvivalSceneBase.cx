@@ -1,0 +1,7 @@
+package main
+
+// v4
+const SurvivalSceneBaseGate i32 = 37
+const SurvivalSceneBaseBench i32 = 46
+const SurvivalSceneBaseView i32 = 53
+const SurvivalSceneBaseInvasion i32 = 69

@@ -1,0 +1,7 @@
+package main
+
+// gratingAdd adds a fire escape landing, a steel grating with its top at
+// top.
+func WorldVerticalGratingAddFon(x0 f32, z0 f32, w f32, d f32, top f32) {
+	WorldSolidAddFon(x0, z0, w, d, top - 0.14, 0.14, 0.22, 0.2, 0.19, RenderMaterialMetal, WorldVerticalKindGrate)
+}

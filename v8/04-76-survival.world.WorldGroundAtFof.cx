@@ -1,0 +1,24 @@
+package main
+
+// groundAt is the height of the highest top under x z that is not above
+// feet plus step, the floor a body standing at feet comes down on.
+func WorldGroundAtFof(x f32, z f32, radius f32, feet f32, step f32) f32 {
+	global survivalState
+	ground := 0.0
+	// below the street the floors are solids of their own
+	if feet < -1.0 {
+		ground = WorldUnderVoid
+	}
+	cell := WorldGridCellXFof(x) * WorldGridCellsZ + WorldGridCellZFof(z)
+	var last i32 = survivalState.area.gridStart[cell + 1]
+	var k i32
+	for k = survivalState.area.gridStart[cell]; k < last; k++ {
+		var i i32 = survivalState.area.gridItems[k]
+		if x + radius > survivalState.area.solids[i].x0 && x - radius < survivalState.area.solids[i].x1 && z + radius > survivalState.area.solids[i].z0 && z - radius < survivalState.area.solids[i].z1 {
+			if survivalState.area.solids[i].y1 <= feet + step && survivalState.area.solids[i].y1 > ground {
+				ground = survivalState.area.solids[i].y1
+			}
+		}
+	}
+	return ground
+}

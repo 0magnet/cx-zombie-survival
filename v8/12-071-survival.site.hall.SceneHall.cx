@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const SceneHallView i32 = 93
-// task 00137 R06
-const SceneHallStatue i32 = 94

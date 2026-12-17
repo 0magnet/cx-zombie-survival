@@ -1,0 +1,83 @@
+package main
+
+// sceneStartsInit writes where each test scene puts the player, and with
+// which weapon and health. sceneLoad applies the row before the code of
+// the scene. main calls it once.
+func SurvivalSceneStartsInitFon() {
+	global survivalState
+	survivalState.shared.sceneStarts[SurvivalSceneSurvivor] = SurvivalSceneStart{placed: true, x: NpcSurvivorStartX - 5.0, y: NpcSurvivorStartY, z: NpcSurvivorStartZ, yaw: MathPi * 0.5, pitch: -0.1}
+	survivalState.shared.sceneStarts[SurvivalSceneVault] = SurvivalSceneStart{placed: true, x: 10.5, y: 0.0, z: -1.85, yaw: 0.0, pitch: -0.2}
+	survivalState.shared.sceneStarts[SurvivalSceneWallRun] = SurvivalSceneStart{placed: true, x: -7.45, y: 0.0, z: -48.0, yaw: 0.0, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneSlide] = SurvivalSceneStart{placed: true, x: -4.0, y: 0.0, z: 27.0, yaw: 0.0, pitch: -0.15, weaponSet: true, weapon: PlayerWeaponFists}
+	survivalState.shared.sceneStarts[SurvivalScenePistol] = SurvivalSceneStart{placed: true, x: 23.0, y: 0.0, z: 26.6, yaw: 0.0, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneGirlBoss] = SurvivalSceneStart{placed: true, x: 31.0, y: 0.0, z: -4.0, yaw: MathYawTowardFof(NpcSurvivorGirlBossRedX - 31.0, NpcSurvivorGirlBossRedZ + 4.0), pitch: -0.12}
+	survivalState.shared.sceneStarts[SurvivalSceneOrders] = SurvivalSceneStart{placed: true, x: NpcSurvivorGirlBossRedX - 3.0, y: 0.0, z: NpcSurvivorGirlBossRedZ + 3.0, yaw: MathYawTowardFof(3.0, -3.0), pitch: -0.1}
+	survivalState.shared.sceneStarts[SurvivalSceneCraft] = SurvivalSceneStart{placed: true, x: -25.0, y: 0.0, z: -16.5, yaw: MathPi, pitch: -0.55, hpSet: true, hp: 60.0}
+	survivalState.shared.sceneStarts[SurvivalScenePans] = SurvivalSceneStart{placed: true, x: NpcSurvivorGirlBossRedX - 7.0, y: 0.0, z: NpcSurvivorGirlBossRedZ + 8.0, yaw: MathYawTowardFof(1.0, -1.5), pitch: -0.1}
+	survivalState.shared.sceneStarts[SurvivalSceneProtest] = SurvivalSceneStart{placed: true, x: -26.0, y: 0.0, z: -4.5, yaw: MathYawTowardFof(-12.0, 4.0), pitch: -0.02}
+	survivalState.shared.sceneStarts[SurvivalSceneOutskirts] = SurvivalSceneStart{placed: true, x: 86.0, y: 0.0, z: 0.0, yaw: MathPi * 0.5, pitch: -0.04}
+	survivalState.shared.sceneStarts[SurvivalSceneGirlBossBlue] = SurvivalSceneStart{placed: true, x: 114.0, y: 0.0, z: 2.0, yaw: MathYawTowardFof(NpcSurvivorGirlBossBlueX - 114.0, NpcSurvivorGirlBossBlueZ - 2.0), pitch: -0.1}
+	survivalState.shared.sceneStarts[SurvivalScenePanLineup] = SurvivalSceneStart{placed: true, x: 0.0, y: 0.0, z: -21.0, yaw: MathPi, pitch: -0.12}
+	survivalState.shared.sceneStarts[SurvivalSceneLedge] = SurvivalSceneStart{placed: true, x: -28.6, y: 0.0, z: 5.6, yaw: 0.0, pitch: 0.25}
+	survivalState.shared.sceneStarts[SurvivalSceneLadder] = SurvivalSceneStart{placed: true, x: -5.4, y: 0.0, z: 20.0, yaw: 0.0 - MathPi * 0.5, pitch: 0.3}
+	survivalState.shared.sceneStarts[SurvivalSceneWalkway] = SurvivalSceneStart{placed: true, x: -25.3, y: 16.0, z: 15.7, yaw: 0.0 - MathPi * 0.5, pitch: -0.1}
+	survivalState.shared.sceneStarts[SurvivalSceneZombieLadder] = SurvivalSceneStart{placed: true, x: -7.4, y: 4.0, z: 15.5, yaw: MathYawTowardFof(1.0, 5.0), pitch: -0.45}
+	survivalState.shared.sceneStarts[SurvivalSceneCompanionLadder] = SurvivalSceneStart{placed: true, x: 36.2, y: 5.0, z: 17.5, yaw: MathYawTowardFof(-1.0, -0.6), pitch: -0.4}
+	survivalState.shared.sceneStarts[SurvivalSceneNightStreet] = SurvivalSceneStart{placed: true, x: 2.5, y: 0.0, z: 6.0, yaw: MathYawTowardFof(-0.55, 1.0), pitch: 0.06}
+	survivalState.shared.sceneStarts[SurvivalSceneRooftops] = SurvivalSceneStart{placed: true, x: -11.0, y: 16.0, z: 21.0, yaw: MathYawTowardFof(-1.0, -0.2), pitch: 0.3}
+	survivalState.shared.sceneStarts[SurvivalSceneFinisherDeath] = SurvivalSceneStart{placed: true, x: 2.5, y: 0.0, z: 30.0, yaw: 0.0, pitch: -0.1, weaponSet: true, weapon: PlayerWeaponFists}
+	survivalState.shared.sceneStarts[SurvivalSceneFinisherLateDeath] = SurvivalSceneStart{placed: true, x: 2.5, y: 0.0, z: 30.0, yaw: 0.0, pitch: -0.1, weaponSet: true, weapon: PlayerWeaponFists}
+	survivalState.shared.sceneStarts[SurvivalSceneMelee] = SurvivalSceneStart{placed: true, x: 23.0, y: 0.0, z: 26.6, yaw: 0.0, pitch: -0.12}
+	survivalState.shared.sceneStarts[SurvivalSceneMeleeWall] = SurvivalSceneStart{placed: true, x: -28.6, y: 0.0, z: 6.8, yaw: 0.0, pitch: -0.1}
+	survivalState.shared.sceneStarts[SurvivalSceneMeleeLadder] = SurvivalSceneStart{placed: true, x: -5.4, y: 0.0, z: 20.0, yaw: 0.0 - MathPi * 0.5, pitch: 0.3}
+	survivalState.shared.sceneStarts[SurvivalSceneCompanionPan] = SurvivalSceneStart{placed: true, x: 26.2, y: 0.0, z: 27.6, yaw: MathYawTowardFof(-1.0, 0.0), pitch: -0.08}
+	survivalState.shared.sceneStarts[SurvivalSceneBaseGate] = SurvivalSceneStart{placed: true, x: 128.0, y: 0.0, z: -27.0, yaw: MathPi, pitch: -0.04}
+	survivalState.shared.sceneStarts[SurvivalSceneFood] = SurvivalSceneStart{hpSet: true, hp: 50.0, placed: true, x: 105.5, y: 0.0, z: -57.6, yaw: MathPi, pitch: -0.6}
+	survivalState.shared.sceneStarts[SurvivalSceneFlashlight] = SurvivalSceneStart{placed: true, x: 136.6, y: 0.0, z: -39.4, yaw: MathPi, pitch: -0.5}
+	survivalState.shared.sceneStarts[SurvivalSceneSeismograph] = SurvivalSceneStart{placed: true, x: 105.0, y: 0.0, z: -43.3, yaw: MathPi, pitch: -0.55}
+	survivalState.shared.sceneStarts[SurvivalSceneManhole] = SurvivalSceneStart{placed: true, x: 3.2, y: 0.0, z: -24.2, yaw: MathPi, pitch: -0.6}
+	survivalState.shared.sceneStarts[SurvivalSceneTremor] = SurvivalSceneStart{placed: true, x: 145.5, y: 0.0, z: -8.0, yaw: MathPi, pitch: -0.1}
+	survivalState.shared.sceneStarts[SurvivalSceneBus] = SurvivalSceneStart{placed: true, x: 126.0, y: 0.0, z: -71.4, yaw: MathPi * 0.5, pitch: -0.05}
+	survivalState.shared.sceneStarts[SurvivalSceneBusPlates] = SurvivalSceneStart{placed: true, x: 126.0, y: 0.0, z: -71.4, yaw: MathPi * 0.5, pitch: -0.05}
+	survivalState.shared.sceneStarts[SurvivalSceneBusWindow] = SurvivalSceneStart{placed: true, x: 126.0, y: 0.0, z: -71.4, yaw: MathPi * 0.5, pitch: -0.05}
+	survivalState.shared.sceneStarts[SurvivalSceneBusView] = SurvivalSceneStart{placed: true, x: 126.0, y: 0.0, z: -71.4, yaw: MathPi * 0.5, pitch: -0.05}
+	survivalState.shared.sceneStarts[SurvivalSceneBaseBench] = SurvivalSceneStart{placed: true, x: 111.0, y: 0.0, z: -65.3, yaw: MathPi, pitch: -0.5}
+	survivalState.shared.sceneStarts[SurvivalSceneMetro] = SurvivalSceneStart{placed: true, x: 36.5, y: 0.0, z: -6.0, yaw: MathPi, pitch: -0.3}
+	survivalState.shared.sceneStarts[SurvivalSceneMetroDark] = SurvivalSceneStart{placed: true, x: 36.5, y: 0.0, z: -6.0, yaw: MathPi, pitch: -0.3}
+	survivalState.shared.sceneStarts[SurvivalSceneBaseView] = SurvivalSceneStart{placed: true, x: 119.0, y: 0.0, z: -37.0, yaw: MathYawTowardFof(0.15, -1.0), pitch: 0.02}
+	survivalState.shared.sceneStarts[SurvivalSceneSlideWall] = SurvivalSceneStart{placed: true, x: -28.6, y: 0.0, z: 3.0, yaw: 0.0, pitch: -0.1, weaponSet: true, weapon: PlayerWeaponFists}
+	survivalState.shared.sceneStarts[SurvivalSceneFinisherWall] = SurvivalSceneStart{placed: true, x: -28.6, y: 0.0, z: 6.0, yaw: 0.0, pitch: -0.1, weaponSet: true, weapon: PlayerWeaponFists}
+	survivalState.shared.sceneStarts[SurvivalSceneInvasion] = SurvivalSceneStart{placed: true, x: 122.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneMole] = SurvivalSceneStart{placed: true, x: 122.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneZeppelin] = SurvivalSceneStart{placed: true, x: 122.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.0, weaponSet: true, weapon: PlayerWeaponPistol}
+	survivalState.shared.sceneStarts[SurvivalSceneTroopers] = SurvivalSceneStart{placed: true, x: 122.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneMoleKill] = SurvivalSceneStart{placed: true, x: 122.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneInvasionCity] = SurvivalSceneStart{placed: true, x: 2.5, y: 0.0, z: 6.0, yaw: MathYawTowardFof(-0.3, 1.0), pitch: 0.2}
+	survivalState.shared.sceneStarts[SurvivalSceneBaseInvasion] = SurvivalSceneStart{placed: true, x: 128.0, y: 0.0, z: -27.0, yaw: MathPi, pitch: -0.04}
+	survivalState.shared.sceneStarts[SurvivalSceneBusBomb] = SurvivalSceneStart{placed: true, x: 126.0, y: 0.0, z: -71.4, yaw: MathPi * 0.5, pitch: -0.05}
+	survivalState.shared.sceneStarts[SurvivalSceneTowerView] = SurvivalSceneStart{placed: true, x: 134.5, y: 4.0, z: -36.0, yaw: 0.0, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneCompanionBus] = SurvivalSceneStart{placed: true, x: 126.0, y: 0.0, z: -71.4, yaw: MathPi * 0.5, pitch: -0.05}
+	survivalState.shared.sceneStarts[SurvivalSceneCompanionStairs] = SurvivalSceneStart{placed: true, x: 36.5, y: 0.0, z: -6.0, yaw: MathPi, pitch: -0.3}
+	survivalState.shared.sceneStarts[SurvivalSceneZombieWake] = SurvivalSceneStart{placed: true, x: 104.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneGirlBossView] = SurvivalSceneStart{placed: true, x: 42.0, y: 0.0, z: -11.0, yaw: 0.0, pitch: 0.0}
+	survivalState.shared.sceneStarts[SurvivalSceneInvasionView] = SurvivalSceneStart{placed: true, x: 150.0, y: 0.0, z: -2.0, yaw: 0.0 - MathPi * 0.5, pitch: 0.16}
+	survivalState.shared.sceneStarts[SiteCoastSceneBlastNear] = SurvivalSceneStart{placed: true, x: 122.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.05}
+	survivalState.shared.sceneStarts[SiteCoastSceneZeppelinBelow] = SurvivalSceneStart{placed: true, x: 122.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 1.25}
+	survivalState.shared.sceneStarts[SiteCoastSceneCoastView] = SurvivalSceneStart{placed: true, x: -6.0, y: 0.0, z: 109.0, yaw: MathYawTowardFof(0.65, 1.0), pitch: 0.06}
+	survivalState.shared.sceneStarts[SiteCoastSceneMarina] = SurvivalSceneStart{placed: true, x: SiteCoastPierDockX, y: SiteCoastPierTop, z: SiteCoastPierDockZ - 2.0, yaw: MathYawTowardFof(1.0, 0.7), pitch: -0.1}
+	survivalState.shared.sceneStarts[SiteCoastSceneRigView] = SurvivalSceneStart{placed: true, x: 34.5, y: SiteCoastRigDeck, z: 190.0, yaw: MathYawTowardFof(0.55, 1.0), pitch: 0.18}
+	survivalState.shared.sceneStarts[SiteCoastSceneDrillLog] = SurvivalSceneStart{placed: true, x: SiteCoastDrillLogX - 0.6, y: SiteCoastRigDeck, z: SiteCoastDrillLogZ - 1.2, yaw: 0.0, pitch: -0.3}
+	survivalState.shared.sceneStarts[SiteCoastScenePlayThrough] = SurvivalSceneStart{placed: true, x: 2.5, y: 0.0, z: 6.0, yaw: MathYawTowardFof(-0.3, 1.0), pitch: 0.2}
+	survivalState.shared.sceneStarts[InvasionRallySceneCompanionsStairs] = SurvivalSceneStart{placed: true, x: 36.5, y: 0.0, z: -6.0, yaw: MathPi, pitch: -0.3}
+	survivalState.shared.sceneStarts[InvasionRallySceneRigLeave] = SurvivalSceneStart{placed: true, x: SiteCoastRigLiftX, y: SiteCoastRigDeck, z: 195.0, yaw: MathPi, pitch: 0.0}
+	survivalState.shared.sceneStarts[InvasionRallySceneTrooperLoot] = SurvivalSceneStart{placed: true, x: 121.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.0, weaponSet: true, weapon: PlayerWeaponPistol}
+	survivalState.shared.sceneStarts[InvasionRallySceneRally] = SurvivalSceneStart{placed: true, x: InvasionRallyX - 4.0, y: 0.0, z: InvasionRallyZ - 19.0, yaw: MathYawTowardFof(0.3, 1.0), pitch: 0.12}
+	survivalState.shared.sceneStarts[InvasionRallySceneCompanionInvader] = SurvivalSceneStart{placed: true, x: 42.0, y: 0.0, z: -11.0, yaw: 0.0, pitch: 0.0}
+	survivalState.shared.sceneStarts[InvasionRallySceneBaseSignAvenue] = SurvivalSceneStart{placed: true, x: 127.0, y: 0.0, z: -2.0, yaw: MathYawTowardFof(0.0, -1.0), pitch: 0.1}
+	survivalState.shared.sceneStarts[InvasionRallySceneBaseSignKiosk] = SurvivalSceneStart{placed: true, x: 46.0, y: 0.0, z: -4.0, yaw: MathYawTowardFof(-1.0, 0.0), pitch: 0.1}
+	survivalState.shared.sceneStarts[InvasionRallySceneSoldierWarning] = SurvivalSceneStart{placed: true, x: 123.4, y: 0.0, z: -33.4, yaw: MathYawTowardFof(0.0, -1.0), pitch: 0.0}
+	survivalState.shared.sceneStarts[InvasionRallySceneMoleView] = SurvivalSceneStart{placed: true, x: 112.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: -0.12}
+	survivalState.shared.sceneStarts[InvasionRallySceneRallyGuard] = SurvivalSceneStart{placed: true, x: 185.0, y: 0.0, z: 34.0, yaw: MathYawTowardFof(-7.0, 11.0), pitch: 0.16}
+	survivalState.shared.sceneStarts[InvasionRallySceneStreetBanners] = SurvivalSceneStart{placed: true, x: 0.0, y: 0.0, z: -4.0, yaw: 0.0, pitch: 0.2}
+	survivalState.shared.sceneStarts[InvasionRallySceneWolfSquad] = SurvivalSceneStart{placed: true, x: 129.0, y: 0.0, z: -2.0, yaw: MathPi * 0.5, pitch: 0.0}
+}

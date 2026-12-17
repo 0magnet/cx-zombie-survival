@@ -1,0 +1,5 @@
+package main
+
+const ItemCraftRecipeBandage i32 = 0
+const ItemCraftRecipePlates i32 = 3
+const ItemCraftRecipeCount i32 = 4

@@ -1,0 +1,4 @@
+package main
+
+const InvasionModelMoleWreck i32 = 17
+const InvasionModelMoleFar i32 = 18

@@ -1,0 +1,9 @@
+package main
+
+// v5: the zombie farm. A hall south of the sewer, behind a blast door the
+// generator's power holds shut. Rows of glass vats grow zombies, and three
+// feed tanks at its far end keep them alive. Breaking all three destroys
+// the farm and starts the invasion (stage plan, stage 6, message 6670).
+
+const SiteFarmMinX f32 = 152.0
+const SiteFarmMinZ f32 = 32.0

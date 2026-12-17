@@ -1,0 +1,9 @@
+package main
+
+func WorldCarAddFon(centerX f32, centerZ f32, alongX bool, r f32, g f32, b f32) {
+	if alongX {
+		WorldSolidAddFon(centerX - 2.3, centerZ - 0.95, 4.6, 1.9, 0.0, 1.45, r, g, b, RenderMaterialPlain, WorldKindCar)
+	} else {
+		WorldSolidAddFon(centerX - 0.95, centerZ - 2.3, 1.9, 4.6, 0.0, 1.45, r, g, b, RenderMaterialPlain, WorldKindCar)
+	}
+}

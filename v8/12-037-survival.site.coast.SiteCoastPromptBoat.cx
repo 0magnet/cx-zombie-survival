@@ -1,0 +1,4 @@
+package main
+
+const SiteCoastPromptBoatDrive i32 = 101
+const SiteCoastPromptBoatDock i32 = 108

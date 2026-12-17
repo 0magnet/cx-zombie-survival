@@ -1,0 +1,4 @@
+package main
+
+// The roof of the start tower.
+const WorldRoofHeight f32 = 60.0

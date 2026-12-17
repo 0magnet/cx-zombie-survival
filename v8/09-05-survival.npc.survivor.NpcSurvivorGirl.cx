@@ -1,0 +1,3 @@
+package main
+
+const NpcSurvivorGirlBoss i32 = 1

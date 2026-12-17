@@ -1,6 +1,0 @@
-package main
-
-// task 00137 R06
-const FarmShaftX f32 = 191.4
-// task 00137 R06
-const FarmShaftZ f32 = 34.2

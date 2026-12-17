@@ -1,0 +1,12 @@
+package main
+
+// ===================================================================
+
+const InvasionTrooperMax i32 = 12
+const InvasionTrooperHealth f32 = 60.0
+const InvasionTrooperRange f32 = 26.0
+const InvasionTrooperNone i32 = 0
+const InvasionTrooperWalk i32 = 1
+const InvasionTrooperAim i32 = 2
+const InvasionTrooperDying i32 = 3
+const InvasionTrooperDead i32 = 4

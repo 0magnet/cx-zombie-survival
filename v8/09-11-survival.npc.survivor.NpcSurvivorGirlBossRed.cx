@@ -1,0 +1,6 @@
+package main
+
+// The girl bosses: the red haired one in the park of the city, the blue
+// haired one at the diner in the outskirts.
+const NpcSurvivorGirlBossRedX f32 = 42.0
+const NpcSurvivorGirlBossRedZ f32 = -17.0

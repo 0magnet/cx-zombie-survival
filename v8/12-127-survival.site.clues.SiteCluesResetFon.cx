@@ -1,0 +1,12 @@
+package main
+
+func SiteCluesResetFon() {
+	global survivalState
+	var k i32
+	for k = 0; k < SiteCluesClueCount; k++ {
+		survivalState.area.clueFound[k] = false
+	}
+	survivalState.area.cluesFound = 0
+	survivalState.area.tremorDone = false
+	survivalState.area.manholeWait = 12.0
+}

@@ -1,8 +1,0 @@
-package main
-
-// task 00086 R01 Fof, 00134 R05
-func zombieHittable(i i32) bool {
-	global survivalState
-	var s i32 = survivalState.area.zombies[i].state
-	return s == ZombieIdle || s == ZombieChase || s == ZombieStagger || s == ZombieDown
-}

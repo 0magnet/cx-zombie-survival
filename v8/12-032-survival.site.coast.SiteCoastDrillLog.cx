@@ -1,0 +1,4 @@
+package main
+
+const SiteCoastDrillLogX f32 = 47.0
+const SiteCoastDrillLogZ f32 = 196.6

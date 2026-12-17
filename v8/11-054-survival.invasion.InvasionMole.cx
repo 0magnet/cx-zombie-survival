@@ -1,0 +1,19 @@
+package main
+
+type InvasionMole struct {
+	x f32
+	y f32
+	z f32
+	yaw f32
+	pitch f32
+	hp f32
+	state i32
+	t f32
+	shotWait f32
+	drill f32
+	dirtWait f32
+	hitFlash f32
+	burn f32
+	// destroyed this frame, its blast goes off in the next update (R18: moleDamage does not call invasionBlast)
+	blastPending bool
+}

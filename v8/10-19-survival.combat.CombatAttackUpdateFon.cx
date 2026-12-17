@@ -1,0 +1,47 @@
+package main
+
+func CombatAttackUpdateFon(dt f32) {
+	global survivalState
+	if survivalState.shared.player.swing < 0.0 {
+		return
+	}
+	// A swing stops when the weapon is put away or the player grabs a
+	// ladder or a ledge, vaults or climbs, so it cannot land from there.
+	if survivalState.shared.player.weapon != survivalState.shared.player.swingWeapon || (survivalState.shared.player.state != PlayerStateWalk && survivalState.shared.player.state != PlayerStateSlide && survivalState.shared.player.state != PlayerStateWallRun) {
+		printf("@ev swing cancel %d %d\n", survivalState.shared.player.swingKind, survivalState.shared.player.state)
+		survivalState.shared.player.swing = -1.0
+		return
+	}
+	survivalState.shared.player.swing = survivalState.shared.player.swing + dt
+	var kind i32 = survivalState.shared.player.swingKind
+	if !survivalState.shared.player.swingHit {
+		if kind == CombatSwingPunch && survivalState.shared.player.swing > 0.12 {
+			survivalState.shared.player.swingHit = true
+			CombatMeleeHitFon(1.7, 20.0, 2.5, 1, false)
+		} else if (kind == CombatSwingKick || kind == CombatSwingSlideKick) && survivalState.shared.player.swing > 0.18 {
+			survivalState.shared.player.swingHit = true
+			printf("@ev kick %d\n", kind)
+			CombatMeleeHitFon(2.0, 30.0, 7.0, 1, true)
+		} else if kind == CombatSwingKnife && survivalState.shared.player.swing > 0.14 {
+			survivalState.shared.player.swingHit = true
+			CombatMeleeHitFon(1.9, 36.0, 1.5, 1, false)
+		} else if kind == CombatSwingAxe && survivalState.shared.player.swing > 0.27 {
+			survivalState.shared.player.swingHit = true
+			CombatMeleeHitFon(2.4, 62.0, 4.0, 2, false)
+		}
+	}
+	// how long a swing of this kind takes
+	var swingTime f32 = 0.3
+	if kind == CombatSwingPunch {
+		swingTime = 0.32
+	} else if kind == CombatSwingKick || kind == CombatSwingSlideKick {
+		swingTime = 0.5
+	} else if kind == CombatSwingKnife {
+		swingTime = 0.34
+	} else if kind == CombatSwingAxe {
+		swingTime = 0.62
+	}
+	if survivalState.shared.player.swing > swingTime {
+		survivalState.shared.player.swing = -1.0
+	}
+}

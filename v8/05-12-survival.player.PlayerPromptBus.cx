@@ -1,0 +1,4 @@
+package main
+
+const PlayerPromptBusLeave i32 = 12
+const PlayerPromptBusFit i32 = 13

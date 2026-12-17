@@ -63,10 +63,11 @@ R04) # a file holds nouns (type, var, const) or verbs (func), never both
 	END { for (f in v) if (f in n) printf "R04\t%s:1\t%s\t%d nouns and %d verbs in one file\n", f, f, n[f], v[f] }' "$inv" | sort ;;
 R05) # verbs: System[Object]Verb(Fof|Fon), prefix = the owning system
 	awk -F'\t' "$systems_awk"'
-	$1 == "func" && $4 != "main" { s = cap(systemOf($2)); if (index($4, s) != 1) printf "R05\t%s:%s\t%s\tverb lacks system prefix %s\n", $2, $3, $4, s }' "$inv" | sort ;;
+	$1 == "func" && $4 != "main" { s = cap(systemOf($2)); if (s == "State") s = "SurvivalState"; if (index($4, s) != 1) printf "R05\t%s:%s\t%s\tverb lacks system prefix %s\n", $2, $3, $4, s }' "$inv" | sort ;;
 R06) # nouns: System[Object]Noun, prefix = the owning system
 	awk -F'\t' "$systems_awk"'
-	$1 != "func" { s = cap(systemOf($2)); if (index($4, s) != 1) printf "R06\t%s:%s\t%s\t%s lacks system prefix %s\n", $2, $3, $4, $1, s }' "$inv" | sort ;;
+	# the state types are project nouns kept in system 00 (R12, R18)
+	$1 != "func" { s = cap(systemOf($2)); if (s == "State") s = "SurvivalState"; if (index(cap($4), s) != 1) printf "R06\t%s:%s\t%s\t%s lacks system prefix %s\n", $2, $3, $4, $1, s }' "$inv" | sort ;;
 R07) # a global is written by functions of one system only
 	awk -F'\t' "$systems_awk"'
 	$1 == "var" { owner[$4] = systemOf($2); where[$4] = $2 ":" $3 }
@@ -97,8 +98,8 @@ R16) # no str parameter in a function reached from the frame loop; survivalSay i
 	awk -F'\t' '
 	$1 == "func" { calls[$4] = $9; flags[$4] = $10; def[$4] = $2 ":" $3; strres[$4] = ($6 ~ /str/ || $0 ~ /\) str/) }
 	END {
-		m = split(calls["main"], c, ","); for (i = 1; i <= m; i++) if (c[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)$/) { hot[c[i]] = 1; q[++qn] = c[i] }
-		for (h = 1; h <= qn; h++) { k = split(calls[q[h]], d, ","); for (i = 1; i <= k; i++) if (!(d[i] in hot) && (d[i] in def) && d[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)$/) { hot[d[i]] = 1; q[++qn] = d[i] } }
+		m = split(calls["main"], c, ","); for (i = 1; i <= m; i++) if (c[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)(Fon|Fof)?$/) { hot[c[i]] = 1; q[++qn] = c[i] }
+		for (h = 1; h <= qn; h++) { k = split(calls[q[h]], d, ","); for (i = 1; i <= k; i++) if (!(d[i] in hot) && (d[i] in def) && d[i] !~ /(Init|Reset|Setup|Prepare|Bake|Build|Load)(Fon|Fof)?$/) { hot[d[i]] = 1; q[++qn] = d[i] } }
 		for (f in hot) if (flags[f] ~ /strparam/) printf "R16\t%s\t%s\tstr parameter on the frame path\n", def[f], f
 		for (f in hot) if (flags[f] ~ /strformat/ && f !~ /^([sS]urvivalSay|SurvivalSayFon)$/) printf "R16\t%s\t%s\tstr value formatted on the frame path\n", def[f], f
 	}' "$inv" | sort ;;

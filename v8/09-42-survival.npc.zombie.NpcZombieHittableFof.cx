@@ -1,0 +1,7 @@
+package main
+
+func NpcZombieHittableFof(i i32) bool {
+	global survivalState
+	var s i32 = survivalState.area.zombies[i].state
+	return s == NpcZombieIdle || s == NpcZombieChase || s == NpcZombieStagger || s == NpcZombieDown
+}

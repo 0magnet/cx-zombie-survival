@@ -1,6 +1,0 @@
-package main
-
-// task 00141 R06
-const ZeppelinCrashRadius f32 = 9.0
-// task 00141 R06
-const ZeppelinCrashDamage f32 = 45.0

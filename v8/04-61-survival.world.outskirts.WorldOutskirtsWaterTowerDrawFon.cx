@@ -1,0 +1,18 @@
+package main
+
+// waterTowerDraw draws a water tower h high: four legs and a round tank
+// with a pointed lid. Only its middle post is solid.
+func WorldOutskirtsWaterTowerDrawFon(h f32, r f32, g f32, b f32) {
+	legs := h - 5.0
+	RenderPartDrawFon(-1.8, 0.0, -1.8, 0.0, 0.0, 0.0, 0.25, legs, 0.25, 0.5, 0.35, 0.33, 0.32, RenderMaterialPlain)
+	RenderPartDrawFon(1.8, 0.0, -1.8, 0.0, 0.0, 0.0, 0.25, legs, 0.25, 0.5, 0.35, 0.33, 0.32, RenderMaterialPlain)
+	RenderPartDrawFon(-1.8, 0.0, 1.8, 0.0, 0.0, 0.0, 0.25, legs, 0.25, 0.5, 0.35, 0.33, 0.32, RenderMaterialPlain)
+	RenderPartDrawFon(1.8, 0.0, 1.8, 0.0, 0.0, 0.0, 0.25, legs, 0.25, 0.5, 0.35, 0.33, 0.32, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, legs * 0.5, 0.0, 0.0, MathPi * 0.25, 0.0, 5.0, 0.15, 0.15, 0.0, 0.35, 0.33, 0.32, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, legs * 0.5, 0.0, 0.0, 0.0 - MathPi * 0.25, 0.0, 5.0, 0.15, 0.15, 0.0, 0.35, 0.33, 0.32, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, legs, 0.0, 0.0, 0.0, 0.0, 4.6, 3.6, 4.6, 0.5, r, g, b, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, legs, 0.0, 0.0, MathPi * 0.25, 0.0, 4.6, 3.6, 4.6, 0.5, r, g, b, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, legs + 3.6, 0.0, 0.0, MathPi * 0.125, 0.0, 4.0, 0.7, 4.0, 0.5, r * 0.8, g * 0.8, b * 0.8, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, legs + 4.3, 0.0, 0.0, MathPi * 0.375, 0.0, 2.2, 0.6, 2.2, 0.5, r * 0.8, g * 0.8, b * 0.8, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, legs + 4.9, 0.0, 0.0, 0.0, 0.0, 0.6, 0.4, 0.6, 0.5, r * 0.8, g * 0.8, b * 0.8, RenderMaterialPlain)
+}

@@ -1,0 +1,10 @@
+package main
+
+// swingPose eases a value from rest to the wind up, on to the end of the
+// swing and back to rest, by the swing time s from 0 to 1. wind, strike
+// and back are the times each part ends; back is where the return starts.
+func RenderViewSwingPoseFof(s f32, rest f32, cocked f32, struck f32, wind f32, strike f32, back f32) f32 {
+	v := MathMixFof(rest, cocked, MathEaseFof(s, 0.0, wind))
+	v = MathMixFof(v, struck, MathEaseFof(s, wind, strike))
+	return MathMixFof(v, rest, MathEaseFof(s, back, 1.0))
+}

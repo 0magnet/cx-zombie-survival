@@ -1,0 +1,8 @@
+package main
+
+// The motorized hang glider. Its position is the foot of the control bar,
+// where it rests when parked. The tank is part full and runs dry, so the
+// player picks a landing spot before it does.
+
+const VehicleGliderFuelStart f32 = 70.0
+const VehicleGliderFuelBurn f32 = 6.0

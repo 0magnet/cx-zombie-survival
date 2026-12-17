@@ -1,5 +1,0 @@
-package main
-
-// SceneCompanionInvader: the red girl boss with an invader up the street in the player's view
-// task 00141 R06
-const SceneCompanionInvader i32 = 101

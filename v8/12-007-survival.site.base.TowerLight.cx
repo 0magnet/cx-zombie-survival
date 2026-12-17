@@ -1,8 +1,0 @@
-package main
-
-// task 00137 R06
-const TowerLightX f32 = 135.95
-// task 00137 R06
-const TowerLightZ f32 = -35.0
-// task 00137 R06
-const TowerLightTop f32 = 4.0

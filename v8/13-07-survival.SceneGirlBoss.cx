@@ -1,6 +1,0 @@
-package main
-
-// task 00142 R06
-const SceneGirlBossBlue i32 = 22
-// task 00142 R06
-const SceneGirlBossView i32 = 71

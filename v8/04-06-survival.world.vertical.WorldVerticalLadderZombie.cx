@@ -1,0 +1,3 @@
+package main
+
+const WorldVerticalLadderZombieSpeed f32 = 0.7

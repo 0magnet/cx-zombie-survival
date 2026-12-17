@@ -1,0 +1,10 @@
+package main
+
+// roundI rounds to the nearest whole number, halves away from zero, where
+// f32.i32 truncates toward zero (task 00023).
+func SurvivalRoundFof(v f32) i32 {
+	if v >= 0.0 {
+		return f32.i32(v + 0.5)
+	}
+	return 0 - f32.i32(0.5 - v)
+}

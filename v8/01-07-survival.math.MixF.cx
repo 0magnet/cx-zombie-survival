@@ -1,6 +1,0 @@
-package main
-
-// task 00083 R01 Fof, 00131 R05, 00212 R15
-func mixF(a f32, b f32, t f32) f32 {
-	return a + (b - a) * t
-}

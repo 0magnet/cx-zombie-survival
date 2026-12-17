@@ -1,6 +1,0 @@
-package main
-
-// task 00141 R06
-const ModelZeppelinFall i32 = 23
-// task 00141 R06
-const ModelZeppelinWreck i32 = 24

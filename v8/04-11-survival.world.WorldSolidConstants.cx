@@ -1,0 +1,3 @@
+package main
+
+const WorldSolidMax i32 = 960

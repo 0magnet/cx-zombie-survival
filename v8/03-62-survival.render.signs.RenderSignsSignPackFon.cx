@@ -1,0 +1,102 @@
+package main
+
+import "sys/string"
+
+// signPack breaks the text of sign s into up to three centered lines and
+// packs it into signFloats.
+func RenderSignsSignPackFon(s i32, text str) {
+	global survivalState
+	var bytes []ui8 = string.BytesOfString(text)
+	var n i32 = len(bytes)
+	var glyphs [36]i32
+	var lengths [3]i32
+	line := 0
+	col := 0
+	k := 0
+	for k < n && line < 3 {
+		start := k
+		for k < n && ui8.i32(bytes[k]) != 32 {
+			k++
+		}
+		wordLength := k - start
+		if wordLength > 0 {
+			if col > 0 && col + 1 + wordLength > RenderSignsSignColumns {
+				line++
+				col = 0
+			}
+			if line < 3 {
+				if col > 0 {
+					col++
+				}
+				var j i32
+				for j = 0; j < wordLength; j++ {
+					if col < RenderSignsSignColumns {
+						// the glyph of the character: A to Z (lower case
+						// too) 1 to 26, 0 to 9 27 to 36, then ! ? . , ' - & : "
+						var character i32 = ui8.i32(bytes[start + j])
+						if character >= 97 && character <= 122 {
+							character = character - 32
+						}
+						var glyph i32 = 0
+						if character >= 65 && character <= 90 {
+							glyph = character - 64
+						} else if character >= 48 && character <= 57 {
+							glyph = character - 48 + 27
+						} else if character == 33 {
+							glyph = 37
+						} else if character == 63 {
+							glyph = 38
+						} else if character == 46 {
+							glyph = 39
+						} else if character == 44 {
+							glyph = 40
+						} else if character == 39 {
+							glyph = 41
+						} else if character == 45 {
+							glyph = 42
+						} else if character == 38 {
+							glyph = 43
+						} else if character == 58 {
+							glyph = 44
+						} else if character == 34 {
+							glyph = 45
+						}
+						glyphs[line * RenderSignsSignColumns + col] = glyph
+						col++
+					}
+				}
+				lengths[line] = col
+			}
+		}
+		k++
+	}
+	used := 0
+	var l i32
+	for l = 0; l < 3; l++ {
+		if lengths[l] > 0 {
+			used = l + 1
+		}
+	}
+	top := (3 - used) / 2
+	for l = 0; l < 3; l++ {
+		var f i32
+		for f = 0; f < 4; f++ {
+			survivalState.shared.signFloats[s * 12 + l * 4 + f] = 0.0
+		}
+	}
+	for l = 0; l < used; l++ {
+		var shift i32 = (RenderSignsSignColumns - lengths[l]) / 2
+		var c i32
+		for c = 0; c < lengths[l]; c++ {
+			var g i32 = glyphs[l * RenderSignsSignColumns + c]
+			var at i32 = c + shift
+			var slot i32 = s * 12 + (l + top) * 4 + at / 3
+			var power i32 = 1
+			var p i32
+			for p = 0; p < at % 3; p++ {
+				power = power * 64
+			}
+			survivalState.shared.signFloats[slot] = survivalState.shared.signFloats[slot] + i32.f32(g * power)
+		}
+	}
+}

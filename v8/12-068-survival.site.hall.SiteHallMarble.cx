@@ -1,0 +1,5 @@
+package main
+
+const SiteHallMarbleR f32 = 0.72
+const SiteHallMarbleG f32 = 0.68
+const SiteHallMarbleB f32 = 0.62

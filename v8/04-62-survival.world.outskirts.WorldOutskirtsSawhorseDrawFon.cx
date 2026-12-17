@@ -1,0 +1,33 @@
+package main
+
+// sawhorseDraw draws a striped road barrier.
+func WorldOutskirtsSawhorseDrawFon(w f32, h f32, d f32, alongX bool) {
+	length := w
+	if !alongX {
+		length = d
+	}
+	var k i32
+	for k = 0; k < 6; k++ {
+		at := 0.0 - length * 0.5 + length * (i32.f32(k) + 0.5) / 6.0
+		r := 0.95
+		g := 0.94
+		b := 0.9
+		if k % 2 == 1 {
+			r = 0.85
+			g = 0.2
+			b = 0.15
+		}
+		if alongX {
+			RenderPartDrawFon(at, h - 0.3, 0.0, 0.0, 0.0, 0.0, length / 6.0, 0.25, 0.06, 0.0, r, g, b, RenderMaterialPlain)
+		} else {
+			RenderPartDrawFon(0.0, h - 0.3, at, 0.0, 0.0, 0.0, 0.06, 0.25, length / 6.0, 0.0, r, g, b, RenderMaterialPlain)
+		}
+	}
+	if alongX {
+		RenderPartDrawFon(0.0 - length * 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, h - 0.15, 0.5, 0.5, 0.4, 0.3, 0.2, RenderMaterialPlain)
+		RenderPartDrawFon(length * 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, h - 0.15, 0.5, 0.5, 0.4, 0.3, 0.2, RenderMaterialPlain)
+	} else {
+		RenderPartDrawFon(0.0, 0.0, 0.0 - length * 0.4, 0.0, 0.0, 0.0, 0.5, h - 0.15, 0.08, 0.5, 0.4, 0.3, 0.2, RenderMaterialPlain)
+		RenderPartDrawFon(0.0, 0.0, length * 0.4, 0.0, 0.0, 0.0, 0.5, h - 0.15, 0.08, 0.5, 0.4, 0.3, 0.2, RenderMaterialPlain)
+	}
+}

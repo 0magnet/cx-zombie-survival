@@ -1,0 +1,48 @@
+package main
+
+func WorldGridBuildFon() {
+	global survivalState
+	var counts [4027]i32
+	var pass i32
+	for pass = 0; pass < 2; pass++ {
+		var i i32
+		for i = 0; i < survivalState.area.solidCount; i++ {
+			if survivalState.area.solids[i].solid {
+				var cx0 i32 = WorldGridCellXFof(survivalState.area.solids[i].x0 - 1.0)
+				var cx1 i32 = WorldGridCellXFof(survivalState.area.solids[i].x1 + 1.0)
+				var cz0 i32 = WorldGridCellZFof(survivalState.area.solids[i].z0 - 1.0)
+				var cz1 i32 = WorldGridCellZFof(survivalState.area.solids[i].z1 + 1.0)
+				var a i32
+				for a = cx0; a <= cx1; a++ {
+					var b i32
+					for b = cz0; b <= cz1; b++ {
+						cell := a * WorldGridCellsZ + b
+						if pass == 0 {
+							counts[cell] = counts[cell] + 1
+						} else {
+							var slot i32 = survivalState.area.gridStart[cell] + counts[cell]
+							if slot < WorldGridItemMax {
+								survivalState.area.gridItems[slot] = i
+							}
+							counts[cell] = counts[cell] + 1
+						}
+					}
+				}
+			}
+		}
+		if pass == 0 {
+			total := 0
+			var c i32
+			for c = 0; c < WorldGridCellsX * WorldGridCellsZ; c++ {
+				survivalState.area.gridStart[c] = total
+				total = total + counts[c]
+				counts[c] = 0
+			}
+			survivalState.area.gridStart[WorldGridCellsX * WorldGridCellsZ] = total
+			if total > WorldGridItemMax {
+				printf("@log the grid holds %d items, more than %d\n", total, WorldGridItemMax)
+			}
+		}
+	}
+	printf("@ev world solids %d lights %d ladders %d grid %d\n", survivalState.area.solidCount, survivalState.area.lightCount, survivalState.area.ladderCount, survivalState.area.gridStart[WorldGridCellsX * WorldGridCellsZ])
+}

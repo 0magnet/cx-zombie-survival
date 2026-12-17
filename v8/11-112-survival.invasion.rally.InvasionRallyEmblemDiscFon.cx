@@ -1,0 +1,9 @@
+package main
+
+// emblemDisc draws a round field of radius as four turned squares.
+func InvasionRallyEmblemDiscFon(radius f32, layer f32, r f32, g f32, b f32, material f32) {
+	var j i32
+	for j = 0; j < 4; j++ {
+		InvasionRallyEmblemBoxFon(0.0, 0.0, radius * 1.86, radius * 1.86, i32.f32(j) * MathPi * 0.125, layer, r, g, b, material)
+	}
+}

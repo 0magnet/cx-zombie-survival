@@ -1,0 +1,6 @@
+package main
+
+func PlayerKeyPressedFof(k i32) bool {
+	global survivalState
+	return survivalState.shared.input.keysNow[k] && !survivalState.shared.input.keysBefore[k]
+}

@@ -1,0 +1,6 @@
+package main
+
+const SurvivalSceneBusPlates i32 = 44
+const SurvivalSceneBusWindow i32 = 45
+const SurvivalSceneBusView i32 = 56
+const SurvivalSceneBusBomb i32 = 72

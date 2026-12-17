@@ -1,4 +1,0 @@
-package main
-
-// task 00139 R06
-const ParticleMax i32 = 120

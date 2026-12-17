@@ -1,0 +1,4 @@
+package main
+
+const InvasionModelMole i32 = 11
+const InvasionModelZeppelin i32 = 19

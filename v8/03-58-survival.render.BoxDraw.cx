@@ -1,8 +1,0 @@
-package main
-
-// boxDraw draws an axis aligned box in the world from its lowest corner.
-// task 00088 R01 Fon, 00136 R05
-func boxDraw(x f32, y f32, z f32, sx f32, sy f32, sz f32, r f32, g f32, b f32, material f32) {
-	objectSet(x + sx * 0.5, y, z + sz * 0.5, 0.0, 0.0, 0.0, false)
-	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, sx, sy, sz, 0.5, r, g, b, material)
-}

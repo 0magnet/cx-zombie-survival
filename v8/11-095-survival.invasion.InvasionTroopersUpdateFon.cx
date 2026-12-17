@@ -1,0 +1,51 @@
+package main
+
+func InvasionTroopersUpdateFon(dt f32) {
+	global survivalState
+	var k i32
+	for k = 0; k < InvasionTrooperMax; k++ {
+		var s i32 = survivalState.area.troopers[k].state
+		if s != InvasionTrooperNone {
+			survivalState.area.troopers[k].t = survivalState.area.troopers[k].t + dt
+			survivalState.area.troopers[k].flash = f32.max(0.0, survivalState.area.troopers[k].flash - dt)
+			if s == InvasionTrooperDying {
+				if survivalState.area.troopers[k].t > 0.6 {
+					survivalState.area.troopers[k].state = InvasionTrooperDead
+					survivalState.area.troopers[k].t = 0.0
+				}
+			} else if s == InvasionTrooperDead {
+				if survivalState.area.troopers[k].loot && MathLengthXZFof(survivalState.shared.player.x - survivalState.area.troopers[k].x, survivalState.shared.player.z - survivalState.area.troopers[k].z) < 1.6 && f32.abs(survivalState.shared.player.y - survivalState.area.troopers[k].y) < 1.5 {
+					survivalState.area.troopers[k].loot = false
+					survivalState.shared.player.ammo = survivalState.shared.player.ammo + InvasionTrooperAmmoDrop
+					printf("@sfx pickup\n")
+					printf("@ev loot ammo %d\n", survivalState.shared.player.ammo)
+					if survivalState.area.troopers[k].lootRifle {
+						survivalState.shared.player.rifleAmmo = survivalState.shared.player.rifleAmmo + InvasionTrooperRifleRounds
+						if !survivalState.shared.player.rifle {
+							survivalState.shared.player.rifle = true
+							printf("@say A rifle. 5 to carry it.\n")
+						}
+						printf("@ev loot rifle %d\n", survivalState.shared.player.rifleAmmo)
+					}
+					if survivalState.area.troopers[k].lootFood {
+						survivalState.shared.inventory[ItemCraftFood] = survivalState.shared.inventory[ItemCraftFood] + 1
+						printf("@ev loot food %d\n", survivalState.shared.inventory[ItemCraftFood])
+					}
+				}
+			} else {
+				// near soldiers think every frame, past 14 m every other frame
+				// and past 40 m every fourth (task 00043 follow up)
+				var far f32 = f32.abs(survivalState.area.troopers[k].x - survivalState.shared.player.x) + f32.abs(survivalState.area.troopers[k].z - survivalState.shared.player.z)
+				if far < 14.0 {
+					InvasionTrooperThinkFon(k, dt)
+				} else if far < 40.0 {
+					if (k + survivalState.shared.game.frame) % 2 == 0 {
+						InvasionTrooperThinkFon(k, dt * 2.0)
+					}
+				} else if (k + survivalState.shared.game.frame) % 4 == 0 {
+					InvasionTrooperThinkFon(k, dt * 4.0)
+				}
+			}
+		}
+	}
+}

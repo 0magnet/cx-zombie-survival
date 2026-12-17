@@ -1,0 +1,207 @@
+package main
+
+func VehicleBusUpdateFon(dt f32) {
+	global survivalState
+	survivalState.area.bus.bumpWait = survivalState.area.bus.bumpWait - dt
+	if !survivalState.area.bus.mounted {
+		// keeps the player and nearby zombies out of the parked bus.
+		if !survivalState.shared.player.under && MathLengthXZFof(survivalState.shared.player.x - survivalState.area.bus.x, survivalState.shared.player.z - survivalState.area.bus.z) <= 40.0 {
+			// knocks down and hurts the zombies the moving bus runs into, and
+			// puts every zombie it overlaps back outside its sides.
+			busRamFx := f32.sin(survivalState.area.bus.yaw)
+			busRamFz := f32.cos(survivalState.area.bus.yaw)
+			var i i32
+			for i = 0; i < survivalState.area.zombieCount; i++ {
+				var dx f32 = survivalState.area.zombies[i].x - survivalState.area.bus.x
+				var dz f32 = survivalState.area.zombies[i].z - survivalState.area.bus.z
+				if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && NpcZombieHittableFof(i) && survivalState.area.zombies[i].y > -1.0 {
+					var along f32 = dx * busRamFx + dz * busRamFz
+					var left f32 = dx * busRamFz - dz * busRamFx
+					if f32.abs(left) < VehicleBusHalfWidth + 0.3 && along > VehicleBusBack - 0.3 && along < VehicleBusFront + 0.3 {
+						var side f32 = 1.0
+						if left < 0.0 {
+							side = -1.0
+						}
+						var speed f32 = f32.abs(survivalState.area.bus.speed)
+						if speed > 3.0 {
+							NpcZombieDamageFon(i, speed * 7.0, busRamFx * survivalState.area.bus.speed * 0.5 + busRamFz * side * 3.0, busRamFz * survivalState.area.bus.speed * 0.5 - busRamFx * side * 3.0, true)
+							printf("@ev bus hit %d %d\n", i, f32.i32(speed))
+						}
+						var outLeft f32 = side * (VehicleBusHalfWidth + 0.45)
+						var ox f32 = survivalState.area.bus.x + busRamFx * along + busRamFz * outLeft
+						var oz f32 = survivalState.area.bus.z + busRamFz * along - busRamFx * outLeft
+						if WorldSolidAtFof(ox, oz, 0.28, survivalState.area.zombies[i].y + 0.45, survivalState.area.zombies[i].y + 1.7) >= 0 {
+							ox = survivalState.area.bus.x + busRamFx * (VehicleBusFront + 0.6)
+							oz = survivalState.area.bus.z + busRamFz * (VehicleBusFront + 0.6)
+						}
+						survivalState.area.zombies[i].x = ox
+						survivalState.area.zombies[i].z = oz
+					}
+				}
+			}
+			fx := f32.sin(survivalState.area.bus.yaw)
+			fz := f32.cos(survivalState.area.bus.yaw)
+			var dx f32 = survivalState.shared.player.x - survivalState.area.bus.x
+			var dz f32 = survivalState.shared.player.z - survivalState.area.bus.z
+			var along f32 = dx * fx + dz * fz
+			var left f32 = dx * fz - dz * fx
+			if survivalState.shared.player.y < 2.9 && f32.abs(left) < VehicleBusHalfWidth + PlayerBodyRadius && along > VehicleBusBack - PlayerBodyRadius && along < VehicleBusFront + PlayerBodyRadius {
+				var side f32 = VehicleBusHalfWidth + PlayerBodyRadius + 0.02
+				if left < 0.0 {
+					side = 0.0 - side
+				}
+				survivalState.shared.player.x = survivalState.area.bus.x + fx * along + fz * side
+				survivalState.shared.player.z = survivalState.area.bus.z + fz * along - fx * side
+			}
+		}
+		return
+	}
+	survivalState.area.bus.lookYaw = MathClampFof(survivalState.area.bus.lookYaw - survivalState.shared.input.lookX * 0.0024, -1.7, 1.7)
+	survivalState.shared.player.pitch = MathClampFof(survivalState.shared.player.pitch - survivalState.shared.input.lookY * 0.0024, -0.9, 0.7)
+	ahead := PlayerKeyAxisFof(PlayerKeyForward, PlayerKeyBack)
+	if ahead > 0.0 {
+		survivalState.area.bus.speed = f32.min(VehicleBusTopSpeed, survivalState.area.bus.speed + 5.0 * dt)
+	} else if ahead < 0.0 {
+		if survivalState.area.bus.speed > 0.3 {
+			survivalState.area.bus.speed = f32.max(0.0, survivalState.area.bus.speed - 11.0 * dt)
+		} else {
+			survivalState.area.bus.speed = f32.max(0.0 - VehicleBusReverseSpeed, survivalState.area.bus.speed - 3.0 * dt)
+		}
+	} else {
+		survivalState.area.bus.speed = survivalState.area.bus.speed * MathClampFof(1.0 - dt * 0.7, 0.0, 1.0)
+		if f32.abs(survivalState.area.bus.speed) < 0.05 {
+			survivalState.area.bus.speed = 0.0
+		}
+	}
+	steer := PlayerKeyAxisFof(PlayerKeyRight, PlayerKeyLeft)
+	var yaw f32 = MathAngleWrapFof(survivalState.area.bus.yaw - steer * survivalState.area.bus.speed * 0.085 * dt)
+	var nx f32 = survivalState.area.bus.x + f32.sin(yaw) * survivalState.area.bus.speed * dt
+	var nz f32 = survivalState.area.bus.z + f32.cos(yaw) * survivalState.area.bus.speed * dt
+	if survivalState.area.bus.speed != 0.0 || steer != 0.0 {
+		// is whether the bus at x z facing yaw would stand in a solid:
+		// five points down each side at wheel to roof height.
+		var busBlockedKnown bool
+		var busBlocked bool
+		fx := f32.sin(yaw)
+		fz := f32.cos(yaw)
+		if nx < WorldMapMinX + 3.0 || nx > WorldMapMaxX - 3.0 || nz < WorldMapMinZ + 3.0 || nz > WorldMapMaxZ - 3.0 {
+			busBlocked = true
+			busBlockedKnown = true
+		}
+		if !busBlockedKnown {
+			var a i32
+			for a = 0; !busBlockedKnown && a < 5; a++ {
+				var along f32 = VehicleBusBack + 0.4 + i32.f32(a) * (VehicleBusLength - 0.8) / 4.0
+				var cx f32 = nx + fx * along
+				var cz f32 = nz + fz * along
+				if WorldSolidAtFof(cx + fz * 0.9, cz - fx * 0.9, 0.35, 0.6, 3.0) >= 0 {
+					busBlocked = true
+					busBlockedKnown = true
+				}
+				if !busBlockedKnown {
+					if WorldSolidAtFof(cx - fz * 0.9, cz + fx * 0.9, 0.35, 0.6, 3.0) >= 0 {
+						busBlocked = true
+						busBlockedKnown = true
+					}
+				}
+			}
+			if !busBlockedKnown {
+				busBlocked = false
+			}
+		}
+		if busBlocked {
+			if f32.abs(survivalState.area.bus.speed) > 2.0 && survivalState.area.bus.bumpWait <= 0.0 {
+				survivalState.area.bus.bumpWait = 0.5
+				printf("@sfx hit\n")
+				printf("@ev bus bump %d\n", f32.i32(f32.abs(survivalState.area.bus.speed)))
+			}
+			survivalState.area.bus.speed = 0.0 - survivalState.area.bus.speed * 0.25
+		} else {
+			survivalState.area.bus.x = nx
+			survivalState.area.bus.z = nz
+			survivalState.area.bus.yaw = yaw
+		}
+	}
+	fx := f32.sin(survivalState.area.bus.yaw)
+	fz := f32.cos(survivalState.area.bus.yaw)
+	var i i32
+	for i = 0; i < survivalState.area.zombieCount; i++ {
+		var dx f32 = survivalState.area.zombies[i].x - survivalState.area.bus.x
+		var dz f32 = survivalState.area.zombies[i].z - survivalState.area.bus.z
+		if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && NpcZombieHittableFof(i) && survivalState.area.zombies[i].y > -1.0 {
+			var along f32 = dx * fx + dz * fz
+			var left f32 = dx * fz - dz * fx
+			if f32.abs(left) < VehicleBusHalfWidth + 0.3 && along > VehicleBusBack - 0.3 && along < VehicleBusFront + 0.3 {
+				var side f32 = 1.0
+				if left < 0.0 {
+					side = -1.0
+				}
+				var speed f32 = f32.abs(survivalState.area.bus.speed)
+				if speed > 3.0 {
+					NpcZombieDamageFon(i, speed * 7.0, fx * survivalState.area.bus.speed * 0.5 + fz * side * 3.0, fz * survivalState.area.bus.speed * 0.5 - fx * side * 3.0, true)
+					printf("@ev bus hit %d %d\n", i, f32.i32(speed))
+				}
+				var outLeft f32 = side * (VehicleBusHalfWidth + 0.45)
+				var ox f32 = survivalState.area.bus.x + fx * along + fz * outLeft
+				var oz f32 = survivalState.area.bus.z + fz * along - fx * outLeft
+				if WorldSolidAtFof(ox, oz, 0.28, survivalState.area.zombies[i].y + 0.45, survivalState.area.zombies[i].y + 1.7) >= 0 {
+					ox = survivalState.area.bus.x + fx * (VehicleBusFront + 0.6)
+					oz = survivalState.area.bus.z + fz * (VehicleBusFront + 0.6)
+				}
+				survivalState.area.zombies[i].x = ox
+				survivalState.area.zombies[i].z = oz
+			}
+		}
+	}
+	// busWindows: while the bus stands or crawls, chasing zombies at its
+	// sides reach in through the windows. With the plates they only bang on
+	// steel.
+	survivalState.area.bus.windowWait = survivalState.area.bus.windowWait - dt
+	if !(survivalState.area.bus.windowWait > 0.0) {
+		survivalState.area.bus.windowWait = 0.3
+		if !(f32.abs(survivalState.area.bus.speed) > 2.5) {
+			busWindowsFx := f32.sin(survivalState.area.bus.yaw)
+			busWindowsFz := f32.cos(survivalState.area.bus.yaw)
+			var reaching i32 = -1
+			var busWindowsI i32
+			for busWindowsI = 0; busWindowsI < survivalState.area.zombieCount; busWindowsI++ {
+				if survivalState.area.zombies[busWindowsI].state == NpcZombieChase && survivalState.area.zombies[busWindowsI].y > -1.0 {
+					var dx f32 = survivalState.area.zombies[busWindowsI].x - survivalState.area.bus.x
+					var dz f32 = survivalState.area.zombies[busWindowsI].z - survivalState.area.bus.z
+					if f32.abs(dx) < 7.0 && f32.abs(dz) < 7.0 {
+						var along f32 = dx * busWindowsFx + dz * busWindowsFz
+						var left f32 = dx * busWindowsFz - dz * busWindowsFx
+						if f32.abs(left) < VehicleBusHalfWidth + 0.9 && along > VehicleBusBack && along < VehicleBusFront - 1.0 {
+							reaching = busWindowsI
+						}
+					}
+				}
+			}
+			if !(reaching < 0) {
+				survivalState.area.bus.windowWait = 1.4
+				if survivalState.area.bus.plates {
+					printf("@sfx clang\n")
+					printf("@ev bus plate %d\n", reaching)
+				} else {
+					printf("@sfx glass\n")
+					printf("@ev bus window %d\n", reaching)
+					PlayerHurtFon(6.0)
+				}
+			}
+		}
+	}
+	survivalState.shared.player.x = VehicleBusPointXFof(2.4, 0.6)
+	survivalState.shared.player.z = VehicleBusPointZFof(2.4, 0.6)
+	survivalState.shared.player.y = 0.35
+	survivalState.shared.player.yaw = MathAngleWrapFof(survivalState.area.bus.yaw + survivalState.area.bus.lookYaw)
+	survivalState.shared.player.grounded = true
+	survivalState.area.bus.engineWait = survivalState.area.bus.engineWait - dt
+	if survivalState.area.bus.engineWait <= 0.0 {
+		survivalState.area.bus.engineWait = 0.2
+		level := 0.2 + f32.abs(survivalState.area.bus.speed) / VehicleBusTopSpeed * 0.6
+		if level != survivalState.area.bus.engineSent {
+			survivalState.area.bus.engineSent = level
+			printf("@engine %f\n", level)
+		}
+	}
+}

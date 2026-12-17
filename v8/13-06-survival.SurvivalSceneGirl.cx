@@ -1,0 +1,3 @@
+package main
+
+const SurvivalSceneGirlBoss i32 = 14

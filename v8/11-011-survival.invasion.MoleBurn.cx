@@ -1,6 +1,0 @@
-package main
-
-// a hit sets the fuel tank burning; it blows after this many seconds,
-// hurting everything within the radius
-// task 00141 R06
-const MoleBurnTime f32 = 2.5

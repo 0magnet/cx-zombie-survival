@@ -1,0 +1,58 @@
+package main
+
+import "sys/gl"
+
+// partDraw draws a cube of size sx sy sz whose pivot is at px py pz of the
+// object. anchor moves the cube on its pivot: 0 centered, -0.5 hanging
+// below the pivot, 0.5 standing on it. tx ty tz turn the cube on its pivot.
+func RenderPartDrawFon(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
+	global survivalState
+	if survivalState.shared.capture.on {
+		ptc := f32.cos(tz)
+		pts := f32.sin(tz)
+		pxc := f32.cos(tx)
+		pxs := f32.sin(tx)
+		pyc := f32.cos(ty)
+		pys := f32.sin(ty)
+		var xs [8]f32
+		var ys [8]f32
+		var zs [8]f32
+		var k i32
+		for k = 0; k < 8; k++ {
+			cornerX := (i32.f32(k % 2) - 0.5) * sx
+			cornerY := (i32.f32((k / 2) % 2) - 0.5 + anchor) * sy
+			cornerZ := (i32.f32(k / 4) - 0.5) * sz
+			ax, ay, az := RenderPointTurnFof(cornerX, cornerY, cornerZ, ptc, pts, pxc, pxs, pyc, pys)
+			bx, by, bz := RenderPointTurnFof(ax + px, ay + py, az + pz, survivalState.shared.capture.rollCos, survivalState.shared.capture.rollSin, survivalState.shared.capture.pitchCos, survivalState.shared.capture.pitchSin, survivalState.shared.capture.yawCos, survivalState.shared.capture.yawSin)
+			xs[k] = bx + survivalState.shared.capture.x
+			ys[k] = by + survivalState.shared.capture.y
+			zs[k] = bz + survivalState.shared.capture.z
+		}
+		var ri i32 = f32.i32(MathClampFof(r, 0.0, 1.0) * 255.0 + 0.5)
+		var gi i32 = f32.i32(MathClampFof(g, 0.0, 1.0) * 255.0 + 0.5)
+		var bi i32 = f32.i32(MathClampFof(b, 0.0, 1.0) * 255.0 + 0.5)
+		var mi i32 = f32.i32(material + 0.5)
+		var colorPack ui32 = i32.ui32(ri + gi * 256 + bi * 65536 + mi * 16777216)
+		var packed ui32 = colorPack
+		for k = survivalState.shared.captureFaceFirst; k < survivalState.shared.captureFaceFirst + survivalState.shared.captureFaceCount; k++ {
+			var c i32 = survivalState.shared.cubeCorners[k]
+			survivalState.shared.capture.bytes = gl.AppendF32(survivalState.shared.capture.bytes, xs[c])
+			survivalState.shared.capture.bytes = gl.AppendF32(survivalState.shared.capture.bytes, ys[c])
+			survivalState.shared.capture.bytes = gl.AppendF32(survivalState.shared.capture.bytes, zs[c])
+			survivalState.shared.capture.bytes = gl.AppendUI32(survivalState.shared.capture.bytes, packed)
+			if survivalState.shared.capture.local {
+				// a model vertex also keeps its corner of the unit cube, for
+				// the ink edge and the lettering of the poster style
+				survivalState.shared.capture.bytes = gl.AppendUI32(survivalState.shared.capture.bytes, survivalState.shared.cubeCornerPacked[c])
+			}
+		}
+		survivalState.shared.capture.vertices = survivalState.shared.capture.vertices + survivalState.shared.captureFaceCount
+		return
+	}
+	gl.Uniform4f(survivalState.shared.renderer.locationPart, px, py, pz, 0.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationPartTurn, tx, ty, tz, 0.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationScale, sx, sy, sz, anchor)
+	gl.Uniform4f(survivalState.shared.renderer.locationColor, r, g, b, material)
+	survivalState.shared.renderer.draws++
+	gl.DrawArrays(gl.TRIANGLES, survivalState.shared.renderer.mesh, RenderMeshCubeCount)
+}
