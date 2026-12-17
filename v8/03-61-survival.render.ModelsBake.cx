@@ -3,10 +3,11 @@ package main
 import "sys/gl"
 
 // modelsBake captures every baked model after the unit cube and the wedge
-// and uploads them together, once at startup (task 00043).
-// task 00088 R01 Fon, 00136 R05, 00163 R08
+// and leaves the capture on for the other bakes; modelsUpload sends them
+// all together, once at startup (task 00043).
+// task 00088 R01 Fon, 00136 R05
 func modelsBake() {
-	global capture, renderer
+	global capture
 	var captureBeginEmpty []ui8
 	capture.bytes = captureBeginEmpty
 	capture.vertices = 0
@@ -35,24 +36,4 @@ func modelsBake() {
 	var meshBytes []ui8 = bytes
 	capture.bytes = meshBytes
 	capture.vertices = MeshWedgeFirst + MeshWedgeCount
-	invadersBake()
-	zombiesBake()
-	soldiersBake()
-	v6Bake()
-	rallyBake()
-	// sends the unit cube, the wedge and the baked models to the
-	// shared vertex buffer. modelsBake calls it once the models are captured.
-	gl.BindVertexArray(renderer.vertexArray)
-	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.vertexBuffer)
-	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
-	gl.EnableVertexAttribArray(0)
-	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
-	gl.EnableVertexAttribArray(1)
-	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
-	gl.EnableVertexAttribArray(2)
-	gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
-	var empty []ui8
-	capture.bytes = empty
-	capture.on = false
-	capture.local = false
 }

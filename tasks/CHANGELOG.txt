@@ -1,6 +1,7 @@
 Change list
 
 One line per completed task or version step, newest first.
+- 2026-12-17 v8 step 3: main calls every bake, build, reset and system update itself, R08 R09 R10 at 0 and their 14 task folders done; per object updates (zombie, mole, girl boss, panicky, pan, finisher stomp, boat, marchers) inlined into their system update; the area load and unload split and the scene table are still open
 
 - 2026-12-17 v1 to v7 step 2e: each loads its sources from files.txt as one folder (the v8 step 1 loader) and is split into one numbered file per declaration like v8, v1 227 files, v2 331, v3 410, v4 529, v5 641, v6 756, v7 853; every suite passes; their old call cycles stay, since breaking them would change the saved versions (Synth 6886)
 - 2026-12-17 v8 step 2d: every declaration in its own numbered file, 26 files to 710 (math 14, render 73, world 84, player 41, item 20, radio 6, vehicle 20, npc 74, combat 22, invasion 139, site 169, survival 48), made by scripts/split.sh; the two call cycles broken with outboxes (playerHurt and gliderLeave, moleDamage and invasionBlast); R02, R03, R04 and R18 at 0 and their 48 task folders done (Synth 6886)

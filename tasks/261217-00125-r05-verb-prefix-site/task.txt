@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R05
-- Count: 59 (line numbers count without the // task comments)
+- Count: 56 (line numbers count without the // task comments)
 
 Fix
 
@@ -47,7 +47,6 @@ Violations
 - 12-141-survival.site.coast.V6Bake.cx:5 v6Bake: verb lacks system prefix Site
 - 12-142-survival.site.coast.BoatSeat.cx:5 boatSeat: verb lacks system prefix Site
 - 12-143-survival.site.coast.BoatNearDock.cx:3 boatNearDock: verb lacks system prefix Site
-- 12-144-survival.site.coast.BoatUpdate.cx:3 boatUpdate: verb lacks system prefix Site
 - 12-145-survival.site.coast.StorySay.cx:3 storySay: verb lacks system prefix Site
 - 12-146-survival.site.coast.GoalSet.cx:3 goalSet: verb lacks system prefix Site
 - 12-147-survival.site.coast.CoastUpdate.cx:5 coastUpdate: verb lacks system prefix Site
@@ -56,7 +55,6 @@ Violations
 - 12-150-survival.site.coast.CoastDraw.cx:5 coastDraw: verb lacks system prefix Site
 - 12-151-survival.site.coast.CoastSignsPrepare.cx:3 coastSignsPrepare: verb lacks system prefix Site
 - 12-152-survival.site.coast.GuardsHold.cx:5 guardsHold: verb lacks system prefix Site
-- 12-153-survival.site.coast.PlayThroughUpdate.cx:7 playThroughUpdate: verb lacks system prefix Site
 - 12-154-survival.site.farm.FarmReset.cx:3 farmReset: verb lacks system prefix Site
 - 12-155-survival.site.farm.FarmBuild.cx:5 farmBuild: verb lacks system prefix Site
 - 12-156-survival.site.farm.FarmInside.cx:4 farmInside: verb lacks system prefix Site
@@ -67,7 +65,6 @@ Violations
 - 12-161-survival.site.hall.HallGalleryParts.cx:5 hallGalleryParts: verb lacks system prefix Site
 - 12-162-survival.site.hall.HallParts.cx:4 hallParts: verb lacks system prefix Site
 - 12-163-survival.site.hall.HallDraw.cx:5 hallDraw: verb lacks system prefix Site
-- 12-164-survival.site.hall.HallSceneSetup.cx:3 hallSceneSetup: verb lacks system prefix Site
 - 12-165-survival.site.under.GeneratorReset.cx:3 generatorReset: verb lacks system prefix Site
 - 12-166-survival.site.under.UnderBuild.cx:3 underBuild: verb lacks system prefix Site
 - 12-167-survival.site.under.GeneratorUpdate.cx:5 generatorUpdate: verb lacks system prefix Site

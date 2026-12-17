@@ -1,0 +1,23 @@
+package main
+
+import "sys/gl"
+
+// modelsUpload sends the unit cube, the wedge and the baked models to the
+// shared vertex buffer, once every model is captured.
+// task 00088 R01 Fon, 00136 R05
+func modelsUpload() {
+	global capture, renderer
+	gl.BindVertexArray(renderer.vertexArray)
+	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.vertexBuffer)
+	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
+	gl.EnableVertexAttribArray(0)
+	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
+	gl.EnableVertexAttribArray(1)
+	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
+	gl.EnableVertexAttribArray(2)
+	gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
+	var empty []ui8
+	capture.bytes = empty
+	capture.on = false
+	capture.local = false
+}

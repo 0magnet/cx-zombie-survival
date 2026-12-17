@@ -85,6 +85,7 @@
 03-71-survival.render.view.FinisherDraw.cx
 03-72-survival.render.view.RadioDraw.cx
 03-73-survival.render.view.ViewDraw.cx
+03-74-survival.render.ModelsUpload.cx
 04-01-survival.world.night.Neon.cx
 04-02-survival.world.outskirts.OutskirtsStart.cx
 04-03-survival.world.vertical.Kind.cx
@@ -204,7 +205,7 @@
 05-33-survival.player.ForwardZ.cx
 05-34-survival.player.PlayerHurt.cx
 05-35-survival.player.PlayerHeal.cx
-05-36-survival.player.BodyStep.cx
+05-36-survival.player.BodyFall.cx
 05-37-survival.player.PlayerUpdate.cx
 05-38-survival.player.PromptShow.cx
 05-39-survival.player.NearPoint.cx
@@ -300,13 +301,10 @@
 09-42-survival.npc.zombie.ZombieHittable.cx
 09-43-survival.npc.survivor.CompanionTargetAlive.cx
 09-44-survival.npc.survivor.CompanionTargetSpot.cx
-09-45-survival.npc.survivor.SurvivorStep.cx
-09-46-survival.npc.survivor.GirlBossUpdate.cx
+09-45-survival.npc.survivor.SurvivorWalkTo.cx
 09-47-survival.npc.zombie.ZombiesAlert.cx
-09-48-survival.npc.survivor.PanickyUpdate.cx
 09-49-survival.npc.zombie.ZombieKill.cx
 09-50-survival.npc.zombie.ZombieDamage.cx
-09-51-survival.npc.survivor.SurvivorPanUpdate.cx
 09-52-survival.npc.survivor.SurvivorsUpdate.cx
 09-53-survival.npc.survivor.SurvivorFarDraw.cx
 09-54-survival.npc.survivor.SurvivorPanDraw.cx
@@ -319,7 +317,6 @@
 09-61-survival.npc.zombie.ZombieSlot.cx
 09-62-survival.npc.zombie.ZombieSlide.cx
 09-63-survival.npc.zombie.ZombieWalk.cx
-09-64-survival.npc.zombie.ZombieUpdate.cx
 09-65-survival.npc.zombie.ZombiesUpdate.cx
 09-66-survival.npc.zombie.ZombieClothes.cx
 09-67-survival.npc.zombie.ZombieSkinR.cx
@@ -350,7 +347,6 @@
 10-18-survival.combat.MeleeHit.cx
 10-19-survival.combat.AttackUpdate.cx
 10-20-survival.combat.FinisherStart.cx
-10-21-survival.combat.FinisherStompUpdate.cx
 10-22-survival.combat.FinisherUpdate.cx
 11-001-survival.invasion.TrooperConstants.cx
 11-002-survival.invasion.TrooperAmmo.cx
@@ -449,10 +445,10 @@
 11-095-survival.invasion.TroopersUpdate.cx
 11-096-survival.invasion.TrooperSlot.cx
 11-097-survival.invasion.TrooperAdd.cx
-11-098-survival.invasion.MoleUpdate.cx
 11-099-survival.invasion.MolesUpdate.cx
 11-100-survival.invasion.ZeppelinsUpdate.cx
 11-101-survival.invasion.InvasionUpdate.cx
+11-102-survival.invasion.InvasionWavesUpdate.cx
 11-102-survival.invasion.TrooperDraw.cx
 11-103-survival.invasion.TrooperFarDraw.cx
 11-104-survival.invasion.MoleDraw.cx
@@ -488,7 +484,6 @@
 11-134-survival.invasion.rally.RallyBuild.cx
 11-135-survival.invasion.rally.RallyReset.cx
 11-136-survival.invasion.rally.RallyMarcherFightFunction.cx
-11-137-survival.invasion.rally.RallyMarchersUpdate.cx
 11-138-survival.invasion.rally.RallyUpdate.cx
 11-139-survival.invasion.rally.RallyDraw.cx
 12-001-survival.site.base.Kind.cx
@@ -634,7 +629,6 @@
 12-141-survival.site.coast.V6Bake.cx
 12-142-survival.site.coast.BoatSeat.cx
 12-143-survival.site.coast.BoatNearDock.cx
-12-144-survival.site.coast.BoatUpdate.cx
 12-145-survival.site.coast.StorySay.cx
 12-146-survival.site.coast.GoalSet.cx
 12-147-survival.site.coast.CoastUpdate.cx
@@ -643,7 +637,6 @@
 12-150-survival.site.coast.CoastDraw.cx
 12-151-survival.site.coast.CoastSignsPrepare.cx
 12-152-survival.site.coast.GuardsHold.cx
-12-153-survival.site.coast.PlayThroughUpdate.cx
 12-154-survival.site.farm.FarmReset.cx
 12-155-survival.site.farm.FarmBuild.cx
 12-156-survival.site.farm.FarmInside.cx
@@ -654,7 +647,6 @@
 12-161-survival.site.hall.HallGalleryParts.cx
 12-162-survival.site.hall.HallParts.cx
 12-163-survival.site.hall.HallDraw.cx
-12-164-survival.site.hall.HallSceneSetup.cx
 12-165-survival.site.under.GeneratorReset.cx
 12-166-survival.site.under.UnderBuild.cx
 12-167-survival.site.under.GeneratorUpdate.cx
@@ -691,7 +683,7 @@
 13-29-survival.PerfInstance.cx
 13-30-survival.ArgumentNumber.cx
 13-31-survival.WorldReset.cx
-13-32-survival.ZombiesClear.cx
+13-32-survival.ZombiesKillNear.cx
 13-33-survival.PlayerPlace.cx
 13-34-survival.SurvivorPlace.cx
 13-35-survival.MeleeDummyAdd.cx
@@ -701,7 +693,6 @@
 13-39-survival.BoolNumber.cx
 13-40-survival.RoundI.cx
 13-41-survival.SceneSetup.cx
-13-42-survival.TrailUpdate.cx
 13-43-survival.SceneUpdate.cx
 13-44-survival.RegionUpdate.cx
 13-45-survival.HudSend.cx

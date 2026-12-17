@@ -1,10 +1,8 @@
 package main
 
-// task 00082 R01 Fon, 00130 R05, 00160 R08
+// task 00082 R01 Fon, 00130 R05
 func worldReset() {
 	global axeTaken, ammoTaken, player, zombieCount, zombies
-	cityBuild()
-	worldMeshBuild()
 	zombieCount = 0
 	// around the gas station and the garage where the survivor waits
 	zombieAdd(30.0, 31.5, 0)
@@ -75,24 +73,10 @@ func worldReset() {
 			printf("@ev stuck %d\n", i)
 		}
 	}
-	survivorsReset()
-	gliderReset()
-	radioReset()
-	craftReset()
-	protestReset()
-	cluesReset()
-	generatorReset()
-	busReset()
-	coastReset()
-	soldiersReset()
-	farmReset()
-	invasionReset()
-	rallyReset()
 	axeTaken = false
 	player.weapon = WeaponKnife
 	player.ammo = 12
 	player.rifle = false
 	player.rifleAmmo = 0
 	ammoTaken = false
-	playerReset()
 }

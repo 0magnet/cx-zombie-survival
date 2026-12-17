@@ -1,9 +1,9 @@
 package main
 
-// bodyStep moves the player by its velocity against the city, with
+// bodyFall moves the player by its velocity against the city, with
 // gravity, and lands it.
 // task 00085 R01 Fon, 00133 R05
-func bodyStep(dt f32, gravity f32) {
+func bodyFall(dt f32, gravity f32) {
 	global player
 	nx, nz, blocked := bodyMove(player.x, player.z, player.vx * dt, player.vz * dt, BodyRadius, player.y, BodyHeight, StepHeight)
 	if blocked && player.state == StateSlide {

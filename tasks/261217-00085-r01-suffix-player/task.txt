@@ -24,7 +24,7 @@ Violations
 - 05-33-survival.player.ForwardZ.cx:3 forwardZ: no suffix, wants Fof
 - 05-34-survival.player.PlayerHurt.cx:3 playerHurt: no suffix, wants Fon
 - 05-35-survival.player.PlayerHeal.cx:3 playerHeal: no suffix, wants Fon
-- 05-36-survival.player.BodyStep.cx:5 bodyStep: no suffix, wants Fon
+- 05-36-survival.player.BodyFall.cx:5 bodyFall: no suffix, wants Fon
 - 05-37-survival.player.PlayerUpdate.cx:3 playerUpdate: no suffix, wants Fon
 - 05-38-survival.player.PromptShow.cx:3 promptShow: no suffix, wants Fon
 - 05-39-survival.player.NearPoint.cx:3 nearPoint: no suffix, wants Fof

@@ -1,7 +1,7 @@
 package main
 
 // sceneSetup puts the player where a test scene starts.
-// task 00082 R01 Fon, 00130 R05, 00160 R08, 00172 R10
+// task 00082 R01 Fon, 00130 R05
 func sceneSetup() {
 	global game, player, glider, zombies, zombieCount, radio, survivors, inventory, story, boat, marchers, generator, farm, bus, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount
 	var scene i32 = game.scene
@@ -66,7 +66,7 @@ func sceneSetup() {
 	}
 	if scene == SceneVault {
 		playerPlace(10.5, 0.0, -1.85, 0.0, -0.2)
-		zombiesClear(10.5, -1.0, 14.0)
+		zombiesKillNear(10.5, -1.0, 14.0)
 	}
 	if scene == SceneWallRun {
 		playerPlace(-7.45, 0.0, -48.0, 0.0, 0.0)
@@ -74,7 +74,7 @@ func sceneSetup() {
 	if scene == SceneSlide {
 		playerPlace(-4.0, 0.0, 27.0, 0.0, -0.15)
 		player.weapon = WeaponFists
-		zombiesClear(-4.0, 27.0, 9.0)
+		zombiesKillNear(-4.0, 27.0, 9.0)
 		zombieAdd(-4.0, 37.0, 2)
 		zombies[zombieCount - 1].state = ZombieChase
 		zombies[zombieCount - 1].yaw = Pi
@@ -82,7 +82,7 @@ func sceneSetup() {
 	}
 	if scene == ScenePistol {
 		playerPlace(23.0, 0.0, 26.6, 0.0, 0.0)
-		zombiesClear(23.0, 26.6, 9.0)
+		zombiesKillNear(23.0, 26.6, 9.0)
 		zombieAdd(23.0, 34.0, 1)
 		zombies[zombieCount - 1].state = ZombieChase
 		zombies[zombieCount - 1].yaw = Pi
@@ -92,13 +92,13 @@ func sceneSetup() {
 		playerPlace(31.0, 0.0, -4.0, yawToward(GirlBossRedX - 31.0, GirlBossRedZ + 4.0), -0.12)
 	}
 	if scene == SceneOrders {
-		zombiesClear(GirlBossRedX, GirlBossRedZ, 30.0)
+		zombiesKillNear(GirlBossRedX, GirlBossRedZ, 30.0)
 		survivorPlace(1, GirlBossRedX, GirlBossRedZ, true)
 		survivors[1].order = OrderFollow
 		playerPlace(GirlBossRedX - 3.0, 0.0, GirlBossRedZ + 3.0, yawToward(3.0, -3.0), -0.1)
 	}
 	if scene == SceneCraft {
-		zombiesClear(-25.0, -17.0, 26.0)
+		zombiesKillNear(-25.0, -17.0, 26.0)
 		playerPlace(-25.0, 0.0, -16.5, Pi, -0.55)
 		player.hp = 60.0
 		inventory[ItemCloth] = 1
@@ -118,7 +118,7 @@ func sceneSetup() {
 		zombiesAlert(GirlBossRedX, GirlBossRedZ, 16.0)
 	}
 	if scene == SceneProtest {
-		zombiesClear(-26.0, -4.5, 12.0)
+		zombiesKillNear(-26.0, -4.5, 12.0)
 		playerPlace(-26.0, 0.0, -4.5, yawToward(-12.0, 4.0), -0.02)
 	}
 	if scene == SceneOutskirts {
@@ -128,7 +128,7 @@ func sceneSetup() {
 		playerPlace(114.0, 0.0, 2.0, yawToward(GirlBossBlueX - 114.0, GirlBossBlueZ - 2.0), -0.1)
 	}
 	if scene == ScenePanLineup {
-		zombiesClear(0.0, -30.0, 40.0)
+		zombiesKillNear(0.0, -30.0, 40.0)
 		survivorPlace(0, -1.8, -26.0, true)
 		survivorPlace(1, 0.0, -26.0, true)
 		survivorPlace(2, 1.8, -26.0, true)
@@ -143,22 +143,22 @@ func sceneSetup() {
 	}
 	if scene == SceneLedge {
 		// in front of the brick wall across the alley mouth, 3.3 m high
-		zombiesClear(-28.0, 6.0, 16.0)
+		zombiesKillNear(-28.0, 6.0, 16.0)
 		playerPlace(-28.6, 0.0, 5.6, 0.0, 0.25)
 	}
 	if scene == SceneLadder {
 		// at the foot of the fire escape ladder
-		zombiesClear(-6.0, 20.0, 14.0)
+		zombiesKillNear(-6.0, 20.0, 14.0)
 		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
 	}
 	if scene == SceneWalkway {
 		// on the Bellmore roof at the catwalk to the hotel ledge
-		zombiesClear(-25.0, 16.0, 20.0)
+		zombiesKillNear(-25.0, 16.0, 20.0)
 		playerPlace(-25.3, 16.0, 15.7, 0.0 - Pi * 0.5, -0.1)
 	}
 	if scene == SceneZombieLadder {
 		// on the first landing, a zombie in the street below
-		zombiesClear(-6.0, 18.0, 22.0)
+		zombiesKillNear(-6.0, 18.0, 22.0)
 		playerPlace(-7.4, 4.0, 15.5, yawToward(1.0, 5.0), -0.45)
 		zombieAdd(-2.5, 23.0, 2)
 		zombies[zombieCount - 1].state = ZombieChase
@@ -166,7 +166,7 @@ func sceneSetup() {
 	}
 	if scene == SceneCompanionLadder {
 		// on the garage roof, the panicky survivor found and in the street
-		zombiesClear(34.0, 18.0, 26.0)
+		zombiesKillNear(34.0, 18.0, 26.0)
 		survivorPlace(0, 30.0, 12.0, true)
 		survivors[0].order = OrderFollow
 		survivors[0].burst = BurstRun
@@ -174,11 +174,11 @@ func sceneSetup() {
 		playerPlace(36.2, 5.0, 17.5, yawToward(-1.0, -0.6), -0.4)
 	}
 	if scene == SceneNightStreet {
-		zombiesClear(2.0, 10.0, 18.0)
+		zombiesKillNear(2.0, 10.0, 18.0)
 		playerPlace(2.5, 0.0, 6.0, yawToward(-0.55, 1.0), 0.06)
 	}
 	if scene == SceneRooftops {
-		zombiesClear(-10.0, 12.0, 30.0)
+		zombiesKillNear(-10.0, 12.0, 30.0)
 		playerPlace(-11.0, 16.0, 21.0, yawToward(-1.0, -0.2), 0.3)
 	}
 	if scene == SceneFinisherDeath {
@@ -222,7 +222,7 @@ func sceneSetup() {
 	if scene == SceneMelee {
 		// zombies that stand still around the player: one in reach in
 		// front, one behind, one to the right and one ahead out of reach
-		zombiesClear(23.0, 27.0, 14.0)
+		zombiesKillNear(23.0, 27.0, 14.0)
 		playerPlace(23.0, 0.0, 26.6, 0.0, -0.12)
 		player.axe = true
 		meleeDummyAdd(23.0, 27.95, "front")
@@ -232,13 +232,13 @@ func sceneSetup() {
 	}
 	if scene == SceneMeleeWall {
 		// at the alley wall, a zombie on its far side within reach
-		zombiesClear(-28.0, 6.0, 16.0)
+		zombiesKillNear(-28.0, 6.0, 16.0)
 		playerPlace(-28.6, 0.0, 6.8, 0.0, -0.1)
 		meleeDummyAdd(-28.6, 8.0, "beyond")
 	}
 	if scene == SceneMeleeLadder {
 		// at the foot of the fire escape ladder with the axe
-		zombiesClear(-6.0, 20.0, 14.0)
+		zombiesKillNear(-6.0, 20.0, 14.0)
 		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
 		player.axe = true
 		player.weapon = WeaponAxe
@@ -246,7 +246,7 @@ func sceneSetup() {
 	if scene == SceneCompanionPan {
 		// the red haired girl boss with a zombie in front of her, seen
 		// from the side, to watch her pan swings
-		zombiesClear(23.0, 27.0, 14.0)
+		zombiesKillNear(23.0, 27.0, 14.0)
 		survivorPlace(1, 23.0, 27.0, true)
 		survivors[1].order = OrderStay
 		survivors[1].yaw = 0.0
@@ -258,7 +258,7 @@ func sceneSetup() {
 	if scene == SceneBaseGate {
 		// on the base road outside the gate, a zombie inside comes at
 		// the soldiers
-		zombiesClear(128.0, -40.0, 14.0)
+		zombiesKillNear(128.0, -40.0, 14.0)
 		playerPlace(128.0, 0.0, -27.0, Pi, -0.04)
 		zombieAdd(128.0, -47.0, 2)
 		zombies[zombieCount - 1].state = ZombieChase
@@ -275,18 +275,18 @@ func sceneSetup() {
 		playerPlace(105.0, 0.0, -43.3, Pi, -0.55)
 	}
 	if scene == SceneManhole {
-		zombiesClear(3.0, -26.0, 14.0)
+		zombiesKillNear(3.0, -26.0, 14.0)
 		playerPlace(3.2, 0.0, -24.2, Pi, -0.6)
 		manholeWait = 2.0
 	}
 	if scene == SceneTremor {
 		playerPlace(145.5, 0.0, -8.0, Pi, -0.1)
-		zombiesClear(145.0, -20.0, 22.0)
+		zombiesKillNear(145.0, -20.0, 22.0)
 	}
 	if scene == SceneBus || scene == SceneBusPlates || scene == SceneBusWindow || scene == SceneBusView {
 		// at the door of the bus in the motor pool, no soldiers firing
 		soldierCount = 0
-		zombiesClear(128.0, -60.0, 26.0)
+		zombiesKillNear(128.0, -60.0, 26.0)
 		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
 	}
 	if scene == SceneBus {
@@ -313,27 +313,27 @@ func sceneSetup() {
 		inventory[ItemBolts] = 1
 	}
 	if scene == SceneMetro || scene == SceneMetroDark {
-		zombiesClear(36.0, -8.0, 16.0)
+		zombiesKillNear(36.0, -8.0, 16.0)
 		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
 		if scene == SceneMetro {
 			inventory[ItemFlashlight] = 1
 		}
 	}
 	if scene == SceneGenerator {
-		zombiesClear(186.0, 72.0, 30.0)
+		zombiesKillNear(186.0, 72.0, 30.0)
 		sceneUnderPlace(186.0, 75.2, 0.0)
 		player.axe = true
 		player.weapon = WeaponAxe
 		generator.spawnWait = 60.0
 	}
 	if scene == SceneGeneratorSpawn {
-		zombiesClear(186.0, 72.0, 30.0)
+		zombiesKillNear(186.0, 72.0, 30.0)
 		sceneUnderPlace(186.0, 71.4, 0.0)
 		player.pitch = 0.1
 		generator.spawnWait = 1.0
 	}
 	if scene == SceneStationView {
-		zombiesClear(120.0, 66.0, 30.0)
+		zombiesKillNear(120.0, 66.0, 30.0)
 		zombieAddAt(121.0, UnderFloor, 67.5, 4)
 		sceneUnderPlace(106.0, 64.5, yawToward(1.0, 0.25))
 	}
@@ -345,22 +345,22 @@ func sceneSetup() {
 		game.trailWait = 0.5
 		player.axe = true
 		generator.spawnWait = 600.0
-		zombiesClear(3.0, -26.0, 20.0)
-		zombiesClear(144.0, -26.0, 20.0)
-		zombiesClear(120.0, -50.0, 40.0)
-		zombiesClear(36.0, -8.0, 20.0)
-		zombiesClear(150.0, 70.0, 60.0)
+		zombiesKillNear(3.0, -26.0, 20.0)
+		zombiesKillNear(144.0, -26.0, 20.0)
+		zombiesKillNear(120.0, -50.0, 40.0)
+		zombiesKillNear(36.0, -8.0, 20.0)
+		zombiesKillNear(150.0, 70.0, 60.0)
 	}
 	if scene == SceneSlideWall {
 		// running at the alley wall, a zombie just behind it
-		zombiesClear(-28.0, 6.0, 16.0)
+		zombiesKillNear(-28.0, 6.0, 16.0)
 		playerPlace(-28.6, 0.0, 3.0, 0.0, -0.1)
 		player.weapon = WeaponFists
 		meleeDummyAdd(-28.6, 7.8, "beyond")
 	}
 	if scene == SceneFinisherWall {
 		// a weak zombie between the player and the alley wall
-		zombiesClear(-28.0, 6.0, 16.0)
+		zombiesKillNear(-28.0, 6.0, 16.0)
 		playerPlace(-28.6, 0.0, 6.0, 0.0, -0.1)
 		player.weapon = WeaponFists
 		player.finisherNext = FinisherStomp
@@ -374,7 +374,7 @@ func sceneSetup() {
 	// trigger and the invasion, and the tasks of the v4 review.
 	if scene == SceneFarmDoor || scene == SceneFarmWalk {
 		// on the sewer walkway at the blast door, facing it
-		zombiesClear(172.0, 60.0, 24.0)
+		zombiesKillNear(172.0, 60.0, 24.0)
 		sceneUnderPlace(172.2, 59.4, Pi)
 		generator.spawnWait = 600.0
 		if scene == SceneFarmWalk {
@@ -383,7 +383,7 @@ func sceneSetup() {
 		}
 	}
 	if scene == SceneFarm || scene == SceneFarmView {
-		zombiesClear(172.0, 50.0, 40.0)
+		zombiesKillNear(172.0, 50.0, 40.0)
 		generator.hp = 0.0
 		generator.broken = true
 		player.axe = true
@@ -409,7 +409,7 @@ func sceneSetup() {
 	}
 	if scene == SceneFarmShaft {
 		// the farm has just blown; at the foot of the shaft
-		zombiesClear(172.0, 50.0, 40.0)
+		zombiesKillNear(172.0, 50.0, 40.0)
 		generator.hp = 0.0
 		generator.broken = true
 		sceneUnderPlace(190.0, 35.4, 0.0 - Pi * 0.5)
@@ -417,7 +417,7 @@ func sceneSetup() {
 	}
 	if scene == SceneInvasion || scene == SceneMole || scene == SceneZeppelin || scene == SceneTroopers || scene == SceneMoleKill {
 		// on the outskirts avenue, looking east down the road
-		zombiesClear(140.0, -2.0, 45.0)
+		zombiesKillNear(140.0, -2.0, 45.0)
 		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.0)
 		invasionSceneStart()
 	}
@@ -426,7 +426,7 @@ func sceneSetup() {
 		invasionStage(true)
 	}
 	if scene == SceneInvasionCity {
-		zombiesClear(2.0, 10.0, 16.0)
+		zombiesKillNear(2.0, 10.0, 16.0)
 		playerPlace(2.5, 0.0, 6.0, yawToward(-0.3, 1.0), 0.2)
 		invasionSceneStart()
 		invasionStage(true)
@@ -466,7 +466,7 @@ func sceneSetup() {
 	}
 	if scene == SceneBaseInvasion {
 		// invaders inside the gate, the soldiers fight them
-		zombiesClear(128.0, -45.0, 20.0)
+		zombiesKillNear(128.0, -45.0, 20.0)
 		playerPlace(128.0, 0.0, -27.0, Pi, -0.04)
 		invasionSceneStart()
 		trooperAdd(127.0, -46.0)
@@ -474,7 +474,7 @@ func sceneSetup() {
 	}
 	if scene == SceneBusBomb {
 		soldierCount = 0
-		zombiesClear(128.0, -60.0, 26.0)
+		zombiesKillNear(128.0, -60.0, 26.0)
 		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
 		bus.mounted = true
 		bus.lookYaw = 0.0
@@ -524,13 +524,13 @@ func sceneSetup() {
 	if scene == SceneCompanionBus {
 		// the panicky survivor follows the player to the bus door (00028)
 		soldierCount = 0
-		zombiesClear(128.0, -60.0, 26.0)
+		zombiesKillNear(128.0, -60.0, 26.0)
 		survivorPlace(0, 124.0, -71.4, true)
 		survivors[0].order = OrderFollow
 		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
 	}
 	if scene == SceneCompanionStairs {
-		zombiesClear(36.0, -8.0, 16.0)
+		zombiesKillNear(36.0, -8.0, 16.0)
 		survivorPlace(0, 36.5, -3.5, true)
 		survivors[0].order = OrderFollow
 		inventory[ItemFlashlight] = 1
@@ -539,7 +539,7 @@ func sceneSetup() {
 	if scene == SceneZombieWake {
 		// a companion told to stay far from the player, a zombie asleep
 		// beside her (00024)
-		zombiesClear(42.0, -17.0, 20.0)
+		zombiesKillNear(42.0, -17.0, 20.0)
 		survivorPlace(1, 42.0, -17.0, true)
 		survivors[1].order = OrderStay
 		zombieAdd(38.0, -17.0, 2)
@@ -551,7 +551,7 @@ func sceneSetup() {
 	if scene == SceneGirlBossView {
 		// she looks up the street; one zombie is in the player's view, a
 		// nearer one is behind the player (00026)
-		zombiesClear(42.0, -10.0, 26.0)
+		zombiesKillNear(42.0, -10.0, 26.0)
 		survivors[1].yaw = 0.0
 		survivors[1].scanWait = 0.5
 		playerPlace(42.0, 0.0, -11.0, 0.0, 0.0)
@@ -560,7 +560,7 @@ func sceneSetup() {
 	}
 	if scene == SceneInvasionView {
 		// for screenshots: the invasion on the avenue in view, nobody firing
-		zombiesClear(130.0, -2.0, 40.0)
+		zombiesKillNear(130.0, -2.0, 40.0)
 		playerPlace(150.0, 0.0, -2.0, 0.0 - Pi * 0.5, 0.16)
 		invasionSceneStart()
 		invasionStage(false)
@@ -575,14 +575,14 @@ func sceneSetup() {
 	}
 	if scene == SceneBlastNear {
 		// a shell lands three meters in front of the player (00044)
-		zombiesClear(130.0, -2.0, 30.0)
+		zombiesKillNear(130.0, -2.0, 30.0)
 		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.05)
 		invasionSceneStart()
 		game.trailWait = 1.0
 	}
 	if scene == SceneZeppelinBelow {
 		// a zeppelin passes right over the player (00045)
-		zombiesClear(130.0, -2.0, 40.0)
+		zombiesKillNear(130.0, -2.0, 40.0)
 		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 1.25)
 		invasionSceneStart()
 		zeppelinAt(0, 142.0, 24.0, -2.0, 0.0 - Pi * 0.5)
@@ -592,20 +592,20 @@ func sceneSetup() {
 		// starts (00047)
 		var mx f32 = marchers[7].x
 		var mz f32 = marchers[7].z
-		zombiesClear(mx, mz, 30.0)
+		zombiesKillNear(mx, mz, 30.0)
 		playerPlace(mx - 9.0, 0.0, mz, Pi * 0.5, 0.0)
 		game.trailWait = 1.5
 	}
 	if scene == SceneCoastView {
-		zombiesClear(10.0, 100.0, 40.0)
+		zombiesKillNear(10.0, 100.0, 40.0)
 		playerPlace(-6.0, 0.0, 109.0, yawToward(0.65, 1.0), 0.06)
 	}
 	if scene == SceneMarina {
-		zombiesClear(15.0, 110.0, 40.0)
+		zombiesKillNear(15.0, 110.0, 40.0)
 		playerPlace(PierDockX, PierTop, PierDockZ - 2.0, yawToward(1.0, 0.7), -0.1)
 	}
 	if scene == SceneBoatRide {
-		zombiesClear(15.0, 110.0, 40.0)
+		zombiesKillNear(15.0, 110.0, 40.0)
 		boat.mounted = true
 		boat.lookYaw = 0.0
 		boat.speed = 0.0
@@ -628,7 +628,7 @@ func sceneSetup() {
 		playerPlace(34.5, RigDeck, 190.0, yawToward(0.55, 1.0), 0.18)
 	}
 	if scene == SceneDrillLog {
-		zombiesClear(40.0, 200.0, 20.0)
+		zombiesKillNear(40.0, 200.0, 20.0)
 		playerPlace(DrillLogX - 0.6, RigDeck, DrillLogZ - 1.2, 0.0, -0.3)
 		game.trailStep = 0
 	}
@@ -653,18 +653,28 @@ func sceneSetup() {
 	if scene == ScenePlayThrough {
 		// the invasion in the city, ninety seconds on the street but four,
 		// so the placeholder call comes soon
-		zombiesClear(2.0, 10.0, 16.0)
+		zombiesKillNear(2.0, 10.0, 16.0)
 		playerPlace(2.5, 0.0, 6.0, yawToward(-0.3, 1.0), 0.2)
 		invasionSceneStart()
 		story.surfaceTime = 86.0
 		game.trailStep = 0
 		game.trailWait = 0.0
 	}
-	hallSceneSetup(scene)
+	if scene == SceneHallView || scene == SceneHallStatue {
+		invasionSceneStart()
+		secretBaseEnter()
+		guardsHold()
+	}
+	if scene == SceneHallView {
+		playerPlace(40.0, SecretFloor, 148.5, Pi, 0.32)
+	}
+	if scene == SceneHallStatue {
+		playerPlace(40.0, SecretFloor, 137.0, Pi, 0.4)
+	}
 	if scene == SceneCompanionsStairs {
 		// the red haired girl boss follows from 30 m off, the panicky
 		// survivor from close by, and the player is at the metro stairs
-		zombiesClear(50.0, -6.0, 40.0)
+		zombiesKillNear(50.0, -6.0, 40.0)
 		survivorPlace(0, 36.5, -3.5, true)
 		survivors[0].order = OrderFollow
 		survivorPlace(1, 66.0, -6.0, true)
@@ -681,7 +691,7 @@ func sceneSetup() {
 	}
 	if scene == SceneTrooperLoot {
 		// three invaders close in front, holding fire, one shot from dying
-		zombiesClear(124.0, -2.0, 30.0)
+		zombiesKillNear(124.0, -2.0, 30.0)
 		invasionSceneStart()
 		playerPlace(121.0, 0.0, -2.0, Pi * 0.5, 0.0)
 		trooperAdd(124.5, -2.0)
@@ -698,12 +708,12 @@ func sceneSetup() {
 	}
 	if scene == SceneRally {
 		// south of the march, a clear view of the torches over the lawn
-		zombiesClear(176.0, 30.0, 40.0)
+		zombiesKillNear(176.0, 30.0, 40.0)
 		invasionSceneStart()
 		playerPlace(RallyX - 4.0, 0.0, RallyZ - 19.0, yawToward(0.3, 1.0), 0.12)
 	}
 	if scene == SceneRallyHigh || scene == SceneRallySide || scene == SceneRallyClose || scene == SceneRallyWide {
-		zombiesClear(176.0, 30.0, 40.0)
+		zombiesKillNear(176.0, 30.0, 40.0)
 		invasionSceneStart()
 		if scene == SceneRallyHigh {
 			gliderMount()
@@ -722,7 +732,7 @@ func sceneSetup() {
 		}
 	}
 	if scene == SceneCompanionInvader {
-		zombiesClear(42.0, -10.0, 40.0)
+		zombiesKillNear(42.0, -10.0, 40.0)
 		invasionSceneStart()
 		survivors[1].yaw = 0.0
 		survivors[1].scanWait = 0.5
@@ -737,11 +747,11 @@ func sceneSetup() {
 		playerPlace(46.0, 0.0, -4.0, yawToward(-1.0, 0.0), 0.1)
 	}
 	if scene == SceneSoldierWarning {
-		zombiesClear(123.0, -36.0, 60.0)
+		zombiesKillNear(123.0, -36.0, 60.0)
 		playerPlace(123.4, 0.0, -33.4, yawToward(0.0, -1.0), 0.0)
 	}
 	if scene == SceneMoleView {
-		zombiesClear(125.0, -2.0, 30.0)
+		zombiesKillNear(125.0, -2.0, 30.0)
 		invasionSceneStart()
 		playerPlace(112.0, 0.0, -2.0, Pi * 0.5, -0.12)
 		moleAt(0, 125.0, -0.5, 0.0, MoleDrive)
@@ -750,7 +760,7 @@ func sceneSetup() {
 		moles[0].shotWait = 600.0
 	}
 	if scene == SceneRallyFight {
-		zombiesClear(176.0, 30.0, 40.0)
+		zombiesKillNear(176.0, 30.0, 40.0)
 		invasionSceneStart()
 		var a f32 = rallyOuterAngle(0)
 		playerPlace(RallyX + f32.sin(a) * 13.6, 0.0, RallyZ + f32.cos(a) * 13.6, yawToward(0.0 - f32.sin(a), 0.0 - f32.cos(a)), -0.1)
@@ -758,18 +768,18 @@ func sceneSetup() {
 		player.ammo = 12
 	}
 	if scene == SceneRallyGuard {
-		zombiesClear(176.0, 30.0, 40.0)
+		zombiesKillNear(176.0, 30.0, 40.0)
 		invasionSceneStart()
 		playerPlace(185.0, 0.0, 34.0, yawToward(-7.0, 11.0), 0.16)
 	}
 	if scene == SceneStreetBanners {
-		zombiesClear(0.0, 10.0, 30.0)
+		zombiesKillNear(0.0, 10.0, 30.0)
 		invasionSceneStart()
 		playerPlace(0.0, 0.0, -4.0, 0.0, 0.2)
 	}
 	if scene == SceneWolfSquad {
 		// a squad close in front, its wolf officer in the middle, holding fire
-		zombiesClear(132.0, -2.0, 30.0)
+		zombiesKillNear(132.0, -2.0, 30.0)
 		invasionSceneStart()
 		playerPlace(129.0, 0.0, -2.0, Pi * 0.5, 0.0)
 		trooperAdd(134.0, -2.0)
@@ -783,7 +793,7 @@ func sceneSetup() {
 	}
 	if scene == SceneFarmTrigger {
 		// the last tank has just blown under the banners
-		zombiesClear(172.0, 50.0, 40.0)
+		zombiesKillNear(172.0, 50.0, 40.0)
 		generator.hp = 0.0
 		generator.broken = true
 		farm.spawnWait = 600.0

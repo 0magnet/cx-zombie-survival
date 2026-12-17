@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R01
-- Count: 59 (line numbers count without the // task comments)
+- Count: 56 (line numbers count without the // task comments)
 
 Fix
 
@@ -47,7 +47,6 @@ Violations
 - 12-141-survival.site.coast.V6Bake.cx:5 v6Bake: no suffix, wants Fon
 - 12-142-survival.site.coast.BoatSeat.cx:5 boatSeat: no suffix, wants Fon
 - 12-143-survival.site.coast.BoatNearDock.cx:3 boatNearDock: no suffix, wants Fof
-- 12-144-survival.site.coast.BoatUpdate.cx:3 boatUpdate: no suffix, wants Fon
 - 12-145-survival.site.coast.StorySay.cx:3 storySay: no suffix, wants Fon
 - 12-146-survival.site.coast.GoalSet.cx:3 goalSet: no suffix, wants Fon
 - 12-147-survival.site.coast.CoastUpdate.cx:5 coastUpdate: no suffix, wants Fon
@@ -56,7 +55,6 @@ Violations
 - 12-150-survival.site.coast.CoastDraw.cx:5 coastDraw: no suffix, wants Fon
 - 12-151-survival.site.coast.CoastSignsPrepare.cx:3 coastSignsPrepare: no suffix, wants Fon
 - 12-152-survival.site.coast.GuardsHold.cx:5 guardsHold: no suffix, wants Fon
-- 12-153-survival.site.coast.PlayThroughUpdate.cx:7 playThroughUpdate: no suffix, wants Fon
 - 12-154-survival.site.farm.FarmReset.cx:3 farmReset: no suffix, wants Fon
 - 12-155-survival.site.farm.FarmBuild.cx:5 farmBuild: no suffix, wants Fon
 - 12-156-survival.site.farm.FarmInside.cx:4 farmInside: no suffix, wants Fof
@@ -67,7 +65,6 @@ Violations
 - 12-161-survival.site.hall.HallGalleryParts.cx:5 hallGalleryParts: no suffix, wants Fon
 - 12-162-survival.site.hall.HallParts.cx:4 hallParts: no suffix, wants Fon
 - 12-163-survival.site.hall.HallDraw.cx:5 hallDraw: no suffix, wants Fon
-- 12-164-survival.site.hall.HallSceneSetup.cx:3 hallSceneSetup: no suffix, wants Fon
 - 12-165-survival.site.under.GeneratorReset.cx:3 generatorReset: no suffix, wants Fon
 - 12-166-survival.site.under.UnderBuild.cx:3 underBuild: no suffix, wants Fon
 - 12-167-survival.site.under.GeneratorUpdate.cx:5 generatorUpdate: no suffix, wants Fon

@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, input, player, glider, renderer, perf, story
+	global game, input, player, glider, renderer, perf, story, invasion, rallyReady, zombies, zombieCount
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
 	game.height = argumentNumber(2, 540)
@@ -20,11 +20,48 @@ func main() {
 	rendererInit()
 	bakeStart := glfw.GetTime()
 	modelsBake()
+	invadersBake()
+	zombiesBake()
+	soldiersBake()
+	v6Bake()
+	rallyBake()
+	modelsUpload()
 	printf("@ev bake ms %d\n", f64.i32((glfw.GetTime() - bakeStart) * f32.f64(1000.0)))
 	gl.Viewport(0, 0, game.width, game.height)
 	signsPrepare()
 	coastSignsPrepare()
+	cityBuild()
+	outskirtsBuild()
+	verticalBuild()
+	nightBuild()
+	baseBuild()
+	underBuild()
+	farmBuild()
+	invasionBuild()
+	rallyBuild()
+	cluesBuild()
+	coastBuild()
+	coveBuild()
+	rigBuild()
+	secretBaseBuild()
+	gridBuild()
+	worldMeshBuild()
 	worldReset()
+	survivorsReset()
+	gliderReset()
+	radioReset()
+	craftReset()
+	protestReset()
+	protestUpdate(0.0)
+	cluesReset()
+	generatorReset()
+	busReset()
+	coastReset()
+	soldiersReset()
+	farmReset()
+	invasionReset()
+	rallyReset()
+	playerReset()
 	sceneSetup()
 	printf("@ready\n")
 	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
@@ -49,6 +86,17 @@ func main() {
 		attackStart()
 		attackUpdate(dt)
 		playerUpdate(dt)
+		// the player wakes 3.5 s after death and every chasing zombie near him
+		// goes back to shambling
+		if player.state == StateDead && player.stateTime > 3.5 {
+			playerReset()
+			var i i32
+			for i = 0; i < zombieCount; i++ {
+				if zombies[i].state == ZombieChase && !zombies[i].far {
+					zombies[i].state = ZombieIdle
+				}
+			}
+		}
 		gliderUpdate(dt)
 		finisherUpdate(dt)
 		aiStart := glfw.GetTime()
@@ -63,6 +111,16 @@ func main() {
 		farmUpdate(dt)
 		invasionClock := glfw.GetTime()
 		invasionUpdate(dt)
+		bombsUpdate(dt)
+		troopersUpdate(dt)
+		molesUpdate(dt)
+		zeppelinsUpdate(dt)
+		invasionWavesUpdate(dt)
+		// the rally props bake a part a frame once they can show, so early
+		// scenes keep a steady frame
+		if invasion.on || story.inBase {
+			rallyBakeStep()
+		}
 		rallyUpdate(dt, game.time)
 		perf.invasion = perf.invasion + f64.f32(glfw.GetTime() - invasionClock)
 		cluesUpdate(dt)
@@ -71,6 +129,13 @@ func main() {
 		particlesUpdate(dt)
 		regionUpdate()
 		hudSend(dt)
+		// the farm, the hall and the rally draw baked props, so finish the bake
+		// before the first frame that can show one
+		if !rallyReady && (player.under || invasion.on) {
+			for !rallyReady {
+				rallyBakeStep()
+			}
+		}
 		drawStart := glfw.GetTime()
 
 		// camera

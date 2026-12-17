@@ -1,8 +1,8 @@
 package main
 
-// task 00084 R01 Fon, 00132 R05, 00164 R08
+// task 00084 R01 Fon, 00132 R05
 func cityBuild() {
-	global solidCount, lightCount, ladderCount, gridStart
+	global solidCount, lightCount
 	solidCount = 0
 	lightCount = 0
 	// The start tower, its roof and what lies on it.
@@ -108,13 +108,4 @@ func cityBuild() {
 	solidAdd(-7.0, -12.0, 0.4, 0.4, 0.0, 0.75, 0.8, 0.2, 0.15, MaterialPlain, KindHydrant)
 	// the workbench at the foot of the tower, by the stairs door
 	solidAdd(-26.0, -18.0, 2.0, 0.7, 0.0, 0.95, 0.5, 0.36, 0.22, MaterialPlain, KindBench)
-	outskirtsBuild()
-	verticalBuild()
-	nightBuild()
-	baseBuild()
-	underBuild()
-	cluesBuild()
-	coastBuild()
-	gridBuild()
-	printf("@ev world solids %d lights %d ladders %d grid %d\n", solidCount, lightCount, ladderCount, gridStart[GridCellsX * GridCellsZ])
 }

@@ -1,0 +1,136 @@
+package main
+
+// invasionWavesUpdate counts down the line and tremor clocks and, once the
+// invasion has surfaced, sends the squads, the moles and the zeppelins.
+// task 00081 R01 Fon, 00129 R05
+func invasionWavesUpdate(dt f32) {
+	global invasion, player, moles, zeppelins
+	if !invasion.on {
+		return
+	}
+	invasion.lineWait = invasion.lineWait - dt
+	if player.under {
+		invasion.tremorWait = invasion.tremorWait - dt
+		if invasion.tremorWait <= 0.0 {
+			invasion.tremorWait = 9.0
+			player.shake = 1.6
+			printf("@sfx rumble\n")
+			printf("@ev invasion tremor\n")
+		}
+		return
+	}
+	if player.state == StateDead {
+		return
+	}
+	if !invasion.surfaced {
+		invasion.surfaced = true
+		invasion.squadWait = f32.min(invasion.squadWait, 2.0)
+		invasion.moleWait = f32.min(invasion.moleWait, 5.0)
+		invasion.zeppelinWait = f32.min(invasion.zeppelinWait, 2.5)
+		printf("@ev invasion surface\n")
+		printf("@say Red stars everywhere. Soldiers in the streets, tanks out of the ground, airships overhead. It was never about the zombies.\n")
+	}
+	if invasion.defeated {
+		return
+	}
+	invasion.squadWait = invasion.squadWait - dt
+	if invasion.squadWait <= 0.0 {
+		invasion.squadWait = 10.0
+		if troopersActive() <= TrooperMax - 4 {
+			// finds a free place on the street between near and far from
+			// the player, clear for a body of the given radius, or ok false.
+			var spotX f32
+			var spotZ f32
+			var spotFound bool
+			var tries i32
+			for tries = 0; !spotFound && tries < 6; tries++ {
+				var a f32 = randomBetween(0.0 - Pi, Pi)
+				var d f32 = randomBetween(26.0, 38.0)
+				var x f32 = player.x + f32.sin(a) * d
+				var z f32 = player.z + f32.cos(a) * d
+				if x > MapMinX + 4.0 && x < MapMaxX - 4.0 && z > MapMinZ + 4.0 && z < ShoreZ - 2.0 {
+					if solidAt(x, z, 0.5, 0.05, 3.0) < 0 {
+						spotX = x
+						spotZ = z
+						spotFound = true
+					}
+				}
+			}
+			x := spotX
+			z := spotZ
+			ok := spotFound
+			if ok {
+				var n i32 = 0
+				var k i32
+				for k = 0; k < 3; k++ {
+					var tx f32 = x + i32.f32(k - 1) * 1.6
+					if solidAt(tx, z, 0.3, 0.05, 1.8) < 0 && trooperSlot() >= 0 {
+						trooperAdd(tx, z)
+						n++
+					}
+				}
+				printf("@ev invader squad %d\n", n)
+			}
+		}
+	}
+	invasion.moleWait = invasion.moleWait - dt
+	if invasion.moleWait <= 0.0 {
+		invasion.moleWait = 24.0
+		var moleSpawnDone bool
+		var k i32
+		for k = 0; !moleSpawnDone && k < MoleMax; k++ {
+			if moles[k].state == MoleNone || (moles[k].state == MoleWreck && moles[k].t > 20.0) {
+				var spotX f32
+				var spotZ f32
+				var spotFound bool
+				var tries i32
+				for tries = 0; !spotFound && tries < 6; tries++ {
+					var a f32 = randomBetween(0.0 - Pi, Pi)
+					var d f32 = randomBetween(16.0, 26.0)
+					var x f32 = player.x + f32.sin(a) * d
+					var z f32 = player.z + f32.cos(a) * d
+					if x > MapMinX + 4.0 && x < MapMaxX - 4.0 && z > MapMinZ + 4.0 && z < ShoreZ - 2.0 {
+						if solidAt(x, z, 1.0, 0.05, 3.0) < 0 {
+							spotX = x
+							spotZ = z
+							spotFound = true
+						}
+					}
+				}
+				x := spotX
+				z := spotZ
+				ok := spotFound
+				if !ok {
+					moleSpawnDone = true
+				}
+				if !moleSpawnDone {
+					if solidAt(x + 1.8, z, 1.0, 0.05, 3.0) >= 0 || solidAt(x - 1.8, z, 1.0, 0.05, 3.0) >= 0 || solidAt(x, z + 1.8, 1.0, 0.05, 3.0) >= 0 || solidAt(x, z - 1.8, 1.0, 0.05, 3.0) >= 0 {
+						moleSpawnDone = true
+					}
+					if !moleSpawnDone {
+						moles[k] = Mole{x: x, y: -3.4, z: z, yaw: randomBetween(0.0 - Pi, Pi), pitch: -0.9, hp: MoleHealth, state: MoleDig, t: 0.0, shotWait: 3.0}
+						printf("@sfx rumble\n")
+						printf("@ev mole dig %d\n", k)
+						moleSpawnDone = true
+					}
+				}
+			}
+		}
+	}
+	invasion.zeppelinWait = invasion.zeppelinWait - dt
+	if invasion.zeppelinWait <= 0.0 {
+		invasion.zeppelinWait = 22.0
+		var zeppelinSpawnDone bool
+		var k i32
+		for k = 0; !zeppelinSpawnDone && k < ZeppelinMax; k++ {
+			if zeppelins[k].state == ZeppelinNone || (zeppelins[k].state == ZeppelinWreck && zeppelins[k].t > 25.0) {
+				var a f32 = randomBetween(0.0 - Pi, Pi)
+				var x f32 = player.x - f32.sin(a) * 95.0
+				var z f32 = player.z - f32.cos(a) * 95.0
+				zeppelins[k] = Zeppelin{x: x, y: ZeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: ZeppelinHealth, state: ZeppelinFly, t: 0.0, bombs: ZeppelinBombLoad, speed: 7.5}
+				printf("@ev zeppelin %d\n", k)
+				zeppelinSpawnDone = true
+			}
+		}
+	}
+}

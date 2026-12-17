@@ -2,13 +2,9 @@ package main
 
 // rallyUpdate lights the fires when the invasion starts and makes them
 // flicker, and tells the music when the player is near the rally.
-// task 00081 R01 Fon, 00129 R05, 00167 R09
+// task 00081 R01 Fon, 00129 R05
 func rallyUpdate(dt f32, time f32) {
-	global story, invasion, rallyLightOn, rallyNear, rallyLightY, rallyLightPower, lightY, lightPower, lightPickWait, rallyLightFirst, player
-	// bake only once the props can show, so early scenes keep a steady frame
-	if invasion.on || story.inBase {
-		rallyBakeStep()
-	}
+	global invasion, rallyLightOn, rallyNear, rallyLightY, rallyLightPower, lightY, lightPower, lightPickWait, rallyLightFirst, player, rallyTorchGone, rallyRankGone
 	if !invasion.on {
 		return
 	}
@@ -25,7 +21,34 @@ func rallyUpdate(dt f32, time f32) {
 	for j = 0; j < RallyLightCount; j++ {
 		lightPower[rallyLightFirst + j] = rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1
 	}
-	rallyMarchersUpdate(time)
+	// turns the torch marchers near the player into
+	// troopers.
+	if !(lengthXZ(player.x - RallyX, player.z - RallyZ) > 30.0) {
+		var rallyMarchersUpdateJ i32
+		for rallyMarchersUpdateJ = 0; rallyMarchersUpdateJ < 24; rallyMarchersUpdateJ++ {
+			if !rallyTorchGone[rallyMarchersUpdateJ] {
+				var a f32 = rallyOuterAngle(rallyMarchersUpdateJ)
+				var x f32 = RallyX + f32.sin(a) * 8.6
+				var z f32 = RallyZ + f32.cos(a) * 8.6
+				if lengthXZ(player.x - x, player.z - z) < RallyMarcherFightRange {
+					rallyTorchGone[rallyMarchersUpdateJ] = true
+					rallyMarcherFight(x, z, 0.0, 0.0, 0.0)
+				}
+			}
+		}
+		for rallyMarchersUpdateJ = 0; rallyMarchersUpdateJ < RallyRanks; rallyMarchersUpdateJ++ {
+			if !rallyRankGone[rallyMarchersUpdateJ] {
+				var a f32 = time * 1.1 / RallyPathRadius + i32.f32(rallyMarchersUpdateJ) * 0.34
+				var x f32 = RallyX + f32.sin(a) * RallyPathRadius
+				var z f32 = RallyZ + f32.cos(a) * RallyPathRadius
+				if lengthXZ(player.x - x, player.z - z) < RallyMarcherFightRange {
+					rallyRankGone[rallyMarchersUpdateJ] = true
+					rallyMarcherFight(x + f32.cos(a) * 0.65, z - f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
+					rallyMarcherFight(x - f32.cos(a) * 0.65, z + f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
+				}
+			}
+		}
+	}
 	var near bool = !player.under && lengthXZ(player.x - RallyX, player.z - RallyZ) < 40.0
 	if near != rallyNear {
 		rallyNear = near

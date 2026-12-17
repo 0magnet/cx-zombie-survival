@@ -2,7 +2,7 @@ package main
 
 // task 00084 R01 Fon, 00132 R05
 func gridBuild() {
-	global solids, solidCount, gridStart, gridItems
+	global solids, solidCount, gridStart, gridItems, lightCount, ladderCount
 	var counts [4027]i32
 	var pass i32
 	for pass = 0; pass < 2; pass++ {
@@ -45,4 +45,5 @@ func gridBuild() {
 			}
 		}
 	}
+	printf("@ev world solids %d lights %d ladders %d grid %d\n", solidCount, lightCount, ladderCount, gridStart[GridCellsX * GridCellsZ])
 }

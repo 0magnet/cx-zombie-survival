@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R05
-- Count: 18 (line numbers count without the // task comments)
+- Count: 17 (line numbers count without the // task comments)
 
 Fix
 
@@ -16,7 +16,7 @@ Violations
 
 - 13-30-survival.ArgumentNumber.cx:5 argumentNumber: verb lacks system prefix Survival
 - 13-31-survival.WorldReset.cx:3 worldReset: verb lacks system prefix Survival
-- 13-32-survival.ZombiesClear.cx:5 zombiesClear: verb lacks system prefix Survival
+- 13-32-survival.ZombiesKillNear.cx:5 zombiesKillNear: verb lacks system prefix Survival
 - 13-33-survival.PlayerPlace.cx:3 playerPlace: verb lacks system prefix Survival
 - 13-34-survival.SurvivorPlace.cx:3 survivorPlace: verb lacks system prefix Survival
 - 13-35-survival.MeleeDummyAdd.cx:5 meleeDummyAdd: verb lacks system prefix Survival
@@ -26,7 +26,6 @@ Violations
 - 13-39-survival.BoolNumber.cx:3 boolNumber: verb lacks system prefix Survival
 - 13-40-survival.RoundI.cx:5 roundI: verb lacks system prefix Survival
 - 13-41-survival.SceneSetup.cx:4 sceneSetup: verb lacks system prefix Survival
-- 13-42-survival.TrailUpdate.cx:3 trailUpdate: verb lacks system prefix Survival
 - 13-43-survival.SceneUpdate.cx:3 sceneUpdate: verb lacks system prefix Survival
 - 13-44-survival.RegionUpdate.cx:5 regionUpdate: verb lacks system prefix Survival
 - 13-45-survival.HudSend.cx:3 hudSend: verb lacks system prefix Survival

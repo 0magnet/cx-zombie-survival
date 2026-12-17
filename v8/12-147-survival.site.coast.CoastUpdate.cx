@@ -2,10 +2,75 @@ package main
 
 // ---------------------------------------------------------------- playing
 
-// task 00077 R01 Fon, 00125 R05, 00165 R09, 00216 R16
+// task 00077 R01 Fon, 00125 R05, 00216 R16
 func coastUpdate(dt f32) {
-	global story, player, invasion, leninLines
-	boatUpdate(dt)
+	global story, player, invasion, leninLines, boat, input
+	boat.bob = boat.bob + dt * 2.2
+	boat.bumpWait = boat.bumpWait - dt
+	if boat.mounted {
+		if player.state != StateBoat {
+			boat.mounted = false
+			printf("@engine 0\n")
+			boat.engineSent = 0.0
+		} else {
+			boat.lookYaw = clampF(boat.lookYaw - input.lookX * 0.0024, -1.9, 1.9)
+			player.pitch = clampF(player.pitch - input.lookY * 0.0024, -0.9, 0.9)
+			ahead := keyAxis(KeyForward, KeyBack)
+			if ahead > 0.0 {
+				boat.speed = f32.min(14.0, boat.speed + 4.5 * dt)
+			} else if ahead < 0.0 {
+				boat.speed = f32.max(-3.0, boat.speed - 6.0 * dt)
+			} else {
+				boat.speed = boat.speed * clampF(1.0 - dt * 0.9, 0.0, 1.0)
+				if f32.abs(boat.speed) < 0.05 {
+					boat.speed = 0.0
+				}
+			}
+			steer := keyAxis(KeyRight, KeyLeft)
+			var yaw f32 = angleWrap(boat.yaw - steer * (0.5 + f32.abs(boat.speed) * 0.08) * dt)
+			var nx f32 = boat.x + f32.sin(yaw) * boat.speed * dt
+			var nz f32 = boat.z + f32.cos(yaw) * boat.speed * dt
+			var bowX f32 = nx + f32.sin(yaw) * 2.4
+			var bowZ f32 = nz + f32.cos(yaw) * 2.4
+			if boat.speed < 0.0 {
+				bowX = nx - f32.sin(yaw) * 2.4
+				bowZ = nz - f32.cos(yaw) * 2.4
+			}
+			var boatBlocked bool
+			if bowZ < ShoreZ + 2.0 || bowX < MapMinX + 3.0 || bowX > MapMaxX - 3.0 || bowZ > MapMaxZ - 3.0 {
+				boatBlocked = true
+			} else {
+				boatBlocked = solidAt(bowX, bowZ, 1.0, WaterY - 0.3, WaterY + 1.0) >= 0
+			}
+			if boatBlocked {
+				if f32.abs(boat.speed) > 2.0 && boat.bumpWait <= 0.0 {
+					boat.bumpWait = 0.5
+					printf("@sfx hit\n")
+					printf("@ev boat bump %d\n", f32.i32(f32.abs(boat.speed)))
+				}
+				boat.speed = 0.0 - boat.speed * 0.2
+			} else {
+				boat.x = nx
+				boat.z = nz
+				boat.yaw = yaw
+			}
+			boatSeat()
+			var dock i32 = boatNearDock()
+			if dock != boat.dock {
+				boat.dock = dock
+				printf("@ev boat dock %d\n", dock)
+			}
+			boat.engineWait = boat.engineWait - dt
+			if boat.engineWait <= 0.0 {
+				boat.engineWait = 0.2
+				level := 0.25 + f32.abs(boat.speed) / 14.0 * 0.6
+				if level != boat.engineSent {
+					boat.engineSent = level
+					printf("@engine %f\n", level)
+				}
+			}
+		}
+	}
 	if story.inBase && !player.under {
 		// the player died below and woke on the roof
 		story.inBase = false

@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R05
-- Count: 41 (line numbers count without the // task comments)
+- Count: 37 (line numbers count without the // task comments)
 
 Fix
 
@@ -25,13 +25,10 @@ Violations
 - 09-42-survival.npc.zombie.ZombieHittable.cx:3 zombieHittable: verb lacks system prefix Npc
 - 09-43-survival.npc.survivor.CompanionTargetAlive.cx:5 companionTargetAlive: verb lacks system prefix Npc
 - 09-44-survival.npc.survivor.CompanionTargetSpot.cx:4 companionTargetSpot: verb lacks system prefix Npc
-- 09-45-survival.npc.survivor.SurvivorStep.cx:5 survivorStep: verb lacks system prefix Npc
-- 09-46-survival.npc.survivor.GirlBossUpdate.cx:3 girlBossUpdate: verb lacks system prefix Npc
+- 09-45-survival.npc.survivor.SurvivorWalkTo.cx:5 survivorWalkTo: verb lacks system prefix Npc
 - 09-47-survival.npc.zombie.ZombiesAlert.cx:4 zombiesAlert: verb lacks system prefix Npc
-- 09-48-survival.npc.survivor.PanickyUpdate.cx:3 panickyUpdate: verb lacks system prefix Npc
 - 09-49-survival.npc.zombie.ZombieKill.cx:3 zombieKill: verb lacks system prefix Npc
 - 09-50-survival.npc.zombie.ZombieDamage.cx:3 zombieDamage: verb lacks system prefix Npc
-- 09-51-survival.npc.survivor.SurvivorPanUpdate.cx:3 survivorPanUpdate: verb lacks system prefix Npc
 - 09-52-survival.npc.survivor.SurvivorsUpdate.cx:3 survivorsUpdate: verb lacks system prefix Npc
 - 09-53-survival.npc.survivor.SurvivorFarDraw.cx:5 survivorFarDraw: verb lacks system prefix Npc
 - 09-54-survival.npc.survivor.SurvivorPanDraw.cx:5 survivorPanDraw: verb lacks system prefix Npc
@@ -44,7 +41,6 @@ Violations
 - 09-61-survival.npc.zombie.ZombieSlot.cx:5 zombieSlot: verb lacks system prefix Npc
 - 09-62-survival.npc.zombie.ZombieSlide.cx:4 zombieSlide: verb lacks system prefix Npc
 - 09-63-survival.npc.zombie.ZombieWalk.cx:4 zombieWalk: verb lacks system prefix Npc
-- 09-64-survival.npc.zombie.ZombieUpdate.cx:3 zombieUpdate: verb lacks system prefix Npc
 - 09-65-survival.npc.zombie.ZombiesUpdate.cx:3 zombiesUpdate: verb lacks system prefix Npc
 - 09-66-survival.npc.zombie.ZombieClothes.cx:4 zombieClothes: verb lacks system prefix Npc
 - 09-67-survival.npc.zombie.ZombieSkinR.cx:3 zombieSkinR: verb lacks system prefix Npc

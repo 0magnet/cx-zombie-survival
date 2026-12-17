@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R05
-- Count: 30 (line numbers count without the // task comments)
+- Count: 31 (line numbers count without the // task comments)
 
 Fix
 
@@ -31,7 +31,7 @@ Violations
 - 03-58-survival.render.BoxDraw.cx:4 boxDraw: verb lacks system prefix Render
 - 03-59-survival.render.CaptureFacesSet.cx:3 captureFacesSet: verb lacks system prefix Render
 - 03-60-survival.render.WorldMeshDraw.cx:6 worldMeshDraw: verb lacks system prefix Render
-- 03-61-survival.render.ModelsBake.cx:7 modelsBake: verb lacks system prefix Render
+- 03-61-survival.render.ModelsBake.cx:8 modelsBake: verb lacks system prefix Render
 - 03-62-survival.render.signs.SignPack.cx:7 signPack: verb lacks system prefix Render
 - 03-63-survival.render.signs.SignsPrepare.cx:3 signsPrepare: verb lacks system prefix Render
 - 03-64-survival.render.signs.SignSet.cx:6 signSet: verb lacks system prefix Render
@@ -44,3 +44,4 @@ Violations
 - 03-71-survival.render.view.FinisherDraw.cx:4 finisherDraw: verb lacks system prefix Render
 - 03-72-survival.render.view.RadioDraw.cx:5 radioDraw: verb lacks system prefix Render
 - 03-73-survival.render.view.ViewDraw.cx:5 viewDraw: verb lacks system prefix Render
+- 03-74-survival.render.ModelsUpload.cx:7 modelsUpload: verb lacks system prefix Render

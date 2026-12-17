@@ -2,7 +2,7 @@ package main
 
 // finisherUpdate runs the timeline of a finisher. The hands are drawn in
 // view.cx from the same time, here the zombie and the blood follow it.
-// task 00079 R01 Fon, 00127 R05, 00166 R09
+// task 00079 R01 Fon, 00127 R05
 func finisherUpdate(dt f32) {
 	global player, zombies, particles, particleLast
 	if player.state != StateFinisher {
@@ -54,7 +54,52 @@ func finisherUpdate(dt f32) {
 			zombieKill(i, fx, fz)
 		}
 	} else if kind == FinisherStomp {
-		finisherStompUpdate(i, t, before, fx, fz)
+		// runs the stomp: a kick to the knee drops the zombie
+		// to its knees, a knee to the face puts it on its back, a step forward and
+		// a stomp on the head.
+		var finisherStompUpdateZx f32 = zombies[i].x
+		var finisherStompUpdateZy f32 = zombies[i].y
+		var finisherStompUpdateZz f32 = zombies[i].z
+		if before < 0.3 && t >= 0.3 {
+			printf("@sfx hit\n")
+			bloodBurst(finisherStompUpdateZx, finisherStompUpdateZy + 0.5, finisherStompUpdateZz, 6, 1.2)
+		}
+		if t >= 0.3 {
+			zombies[i].kneel = easeF(t, 0.3, 0.5)
+		}
+		// look down at the knee for the kick, v4, then at the kneeling head
+		if before < 0.225 && t >= 0.225 {
+			// how far the kicking leg is raised at that time
+			var raise f32 = 0.3 + f32.sin(clampF(0.225 / 0.45, 0.0, 1.0) * Pi) * 1.45
+			var footY f32 = StompHipY - LegLength * f32.cos(raise)
+			var footZ f32 = StompHipZ + LegLength * f32.sin(raise)
+			// the foot is in view when it is in front and inside the view cone
+			var footShown bool = footZ > 0.05 && f32.abs(footY / footZ * 1.45) < 0.98
+			printf("@ev stomp kick foot %d\n", boolNumber(footShown))
+		}
+		look := mixF(-0.12, -0.5, easeF(t, 0.0, 0.2))
+		look = mixF(look, -0.4, easeF(t, 0.45, 0.7))
+		look = mixF(look, -1.05, easeF(t, 1.0, 1.35))
+		player.pitch = mixF(look, -0.15, easeF(t, 1.7, 2.0))
+		if before < 0.85 && t >= 0.85 {
+			printf("@sfx hit\n")
+			bloodBurst(finisherStompUpdateZx, finisherStompUpdateZy + 1.1, finisherStompUpdateZz, 18, 2.0)
+		}
+		if t >= 0.95 && zombies[i].state == ZombieHeld {
+			zombieKill(i, fx, fz)
+		}
+		// the step forward stops short of a wall, v4
+		step := easeF(t, 1.1, 1.4)
+		var reach f32 = clampF(player.finisherRoom - BodyRadius - 0.1, 0.0, 1.3)
+		player.x = player.fromX + fx * reach * step
+		player.z = player.fromZ + fz * reach * step
+		if before < 1.55 && t >= 1.55 {
+			zombies[i].head = false
+			printf("@sfx tear\n")
+			var hx f32 = player.x + fx * 1.15
+			var hz f32 = player.z + fz * 1.15
+			bloodBurst(hx, finisherStompUpdateZy + 0.15, hz, 30, 2.6)
+		}
 	} else if kind == FinisherJaw {
 		if before < 0.9 && t >= 0.9 {
 			zombies[i].jaw = false

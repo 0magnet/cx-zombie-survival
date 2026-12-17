@@ -1,6 +1,6 @@
 package main
 
-// task 00077 R01 Fon, 00125 R05, 00159 R08
+// task 00077 R01 Fon, 00125 R05
 func coastBuild() {
 	// the promenade: a road along the shore, a sea wall with a gap for
 	// the pier, benches and lamps
@@ -31,7 +31,4 @@ func coastBuild() {
 		solidAdd(23.0 + i32.f32(k) * 1.5, bz, 0.8, 0.8, -1.5, 2.2, 0.8, 0.2, 0.15, MaterialPlain, KindBuoy)
 		lightAdd(23.4 + i32.f32(k) * 1.5, 1.2, bz + 0.4, 6.0, 1.0, 0.15, 0.1, -0.9)
 	}
-	coveBuild()
-	rigBuild()
-	secretBaseBuild()
 }

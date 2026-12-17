@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R01
-- Count: 41 (line numbers count without the // task comments)
+- Count: 37 (line numbers count without the // task comments)
 
 Fix
 
@@ -25,13 +25,10 @@ Violations
 - 09-42-survival.npc.zombie.ZombieHittable.cx:3 zombieHittable: no suffix, wants Fof
 - 09-43-survival.npc.survivor.CompanionTargetAlive.cx:5 companionTargetAlive: no suffix, wants Fof
 - 09-44-survival.npc.survivor.CompanionTargetSpot.cx:4 companionTargetSpot: no suffix, wants Fof
-- 09-45-survival.npc.survivor.SurvivorStep.cx:5 survivorStep: no suffix, wants Fon
-- 09-46-survival.npc.survivor.GirlBossUpdate.cx:3 girlBossUpdate: no suffix, wants Fon
+- 09-45-survival.npc.survivor.SurvivorWalkTo.cx:5 survivorWalkTo: no suffix, wants Fon
 - 09-47-survival.npc.zombie.ZombiesAlert.cx:4 zombiesAlert: no suffix, wants Fon
-- 09-48-survival.npc.survivor.PanickyUpdate.cx:3 panickyUpdate: no suffix, wants Fon
 - 09-49-survival.npc.zombie.ZombieKill.cx:3 zombieKill: no suffix, wants Fon
 - 09-50-survival.npc.zombie.ZombieDamage.cx:3 zombieDamage: no suffix, wants Fon
-- 09-51-survival.npc.survivor.SurvivorPanUpdate.cx:3 survivorPanUpdate: no suffix, wants Fon
 - 09-52-survival.npc.survivor.SurvivorsUpdate.cx:3 survivorsUpdate: no suffix, wants Fon
 - 09-53-survival.npc.survivor.SurvivorFarDraw.cx:5 survivorFarDraw: no suffix, wants Fon
 - 09-54-survival.npc.survivor.SurvivorPanDraw.cx:5 survivorPanDraw: no suffix, wants Fon
@@ -44,7 +41,6 @@ Violations
 - 09-61-survival.npc.zombie.ZombieSlot.cx:5 zombieSlot: no suffix, wants Fon
 - 09-62-survival.npc.zombie.ZombieSlide.cx:4 zombieSlide: no suffix, wants Fon
 - 09-63-survival.npc.zombie.ZombieWalk.cx:4 zombieWalk: no suffix, wants Fon
-- 09-64-survival.npc.zombie.ZombieUpdate.cx:3 zombieUpdate: no suffix, wants Fon
 - 09-65-survival.npc.zombie.ZombiesUpdate.cx:3 zombiesUpdate: no suffix, wants Fon
 - 09-66-survival.npc.zombie.ZombieClothes.cx:4 zombieClothes: no suffix, wants Fof
 - 09-67-survival.npc.zombie.ZombieSkinR.cx:3 zombieSkinR: no suffix, wants Fof

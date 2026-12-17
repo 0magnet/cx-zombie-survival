@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R01
-- Count: 53 (line numbers count without the // task comments)
+- Count: 52 (line numbers count without the // task comments)
 
 Fix
 
@@ -25,10 +25,10 @@ Violations
 - 11-095-survival.invasion.TroopersUpdate.cx:3 troopersUpdate: no suffix, wants Fon
 - 11-096-survival.invasion.TrooperSlot.cx:4 trooperSlot: no suffix, wants Fof
 - 11-097-survival.invasion.TrooperAdd.cx:4 trooperAdd: no suffix, wants Fon
-- 11-098-survival.invasion.MoleUpdate.cx:3 moleUpdate: no suffix, wants Fon
 - 11-099-survival.invasion.MolesUpdate.cx:5 molesUpdate: no suffix, wants Fon
 - 11-100-survival.invasion.ZeppelinsUpdate.cx:5 zeppelinsUpdate: no suffix, wants Fon
 - 11-101-survival.invasion.InvasionUpdate.cx:3 invasionUpdate: no suffix, wants Fon
+- 11-102-survival.invasion.InvasionWavesUpdate.cx:5 invasionWavesUpdate: no suffix, wants Fon
 - 11-102-survival.invasion.TrooperDraw.cx:3 trooperDraw: no suffix, wants Fon
 - 11-103-survival.invasion.TrooperFarDraw.cx:4 trooperFarDraw: no suffix, wants Fon
 - 11-104-survival.invasion.MoleDraw.cx:3 moleDraw: no suffix, wants Fon
@@ -64,6 +64,5 @@ Violations
 - 11-134-survival.invasion.rally.RallyBuild.cx:7 rallyBuild: no suffix, wants Fon
 - 11-135-survival.invasion.rally.RallyReset.cx:3 rallyReset: no suffix, wants Fon
 - 11-136-survival.invasion.rally.RallyMarcherFightFunction.cx:5 rallyMarcherFight: no suffix, wants Fon
-- 11-137-survival.invasion.rally.RallyMarchersUpdate.cx:5 rallyMarchersUpdate: no suffix, wants Fon
 - 11-138-survival.invasion.rally.RallyUpdate.cx:5 rallyUpdate: no suffix, wants Fon
 - 11-139-survival.invasion.rally.RallyDraw.cx:3 rallyDraw: no suffix, wants Fon

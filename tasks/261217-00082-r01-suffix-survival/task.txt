@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R01
-- Count: 18 (line numbers count without the // task comments)
+- Count: 17 (line numbers count without the // task comments)
 
 Fix
 
@@ -16,7 +16,7 @@ Violations
 
 - 13-30-survival.ArgumentNumber.cx:5 argumentNumber: no suffix, wants Fof
 - 13-31-survival.WorldReset.cx:3 worldReset: no suffix, wants Fon
-- 13-32-survival.ZombiesClear.cx:5 zombiesClear: no suffix, wants Fon
+- 13-32-survival.ZombiesKillNear.cx:5 zombiesKillNear: no suffix, wants Fon
 - 13-33-survival.PlayerPlace.cx:3 playerPlace: no suffix, wants Fon
 - 13-34-survival.SurvivorPlace.cx:3 survivorPlace: no suffix, wants Fon
 - 13-35-survival.MeleeDummyAdd.cx:5 meleeDummyAdd: no suffix, wants Fon
@@ -26,7 +26,6 @@ Violations
 - 13-39-survival.BoolNumber.cx:3 boolNumber: no suffix, wants Fof
 - 13-40-survival.RoundI.cx:5 roundI: no suffix, wants Fof
 - 13-41-survival.SceneSetup.cx:4 sceneSetup: no suffix, wants Fon
-- 13-42-survival.TrailUpdate.cx:3 trailUpdate: no suffix, wants Fon
 - 13-43-survival.SceneUpdate.cx:3 sceneUpdate: no suffix, wants Fon
 - 13-44-survival.RegionUpdate.cx:5 regionUpdate: no suffix, wants Fon
 - 13-45-survival.HudSend.cx:3 hudSend: no suffix, wants Fon

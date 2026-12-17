@@ -111,19 +111,26 @@ that cannot is left as it is and reported to Synth. Done: all seven
 pass their suites (v1 has no tests and passed a load check); their old
 call cycles stay, since breaking them would change the saved versions.
 
-## Step 3: main calls init, update and teardown (R08, R09, R10)
+## Step 3 (calls done, areas and scene table open): main calls init, update and teardown (R08, R09, R10)
+
+Done: R08, R09 and R10 are at 0. `main` calls every bake, build and
+reset in the old order, then each system update; per object updates are
+inlined into their system update; the respawn and the rally bake moved
+to `main`; `invasionUpdate` split so `main` calls bombs, troopers, moles
+and zeppelins between it and `invasionWavesUpdate`; `bodyStep`,
+`survivorStep` and `zombiesClear` were helpers, now `bodyFall`,
+`survivorWalkTo` and `zombiesKillNear`.
+
+Open, no scan counts them yet:
 
 - Split each `Reset` into `AreaUnload` and `AreaLoad` verbs of its system.
-- `main` calls each system's init, area load, update, draw and area
-  unload in a fixed order; no init, update or unload verb calls another.
-  Per object updates (`zombieUpdate` under `zombiesUpdate`) are inlined
-  into the system update.
 - The scene setups (`sceneSetup` to `sceneSetupV7`) become a scene table
   (data) and one `SurvivalSceneLoadFon` that main calls after the area
-  loads.
+  loads. `sceneSetup` is 98 scenes of code (glider mounts, zombie adds,
+  story flags), so a table holds the place, weapon and health and the
+  rest stays code per scene.
 
-Violations R08 37, R09 22, R10 6 to 0. About 15 more functions (one
-load and one unload per area system, less the resets).
+Violations R08 37, R09 22, R10 6 to 0 (done).
 
 ## Step 4: the state class (R11, R12, R13)
 

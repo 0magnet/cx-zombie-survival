@@ -1,9 +1,9 @@
 package main
 
-// zombiesClear lays down every zombie within radius of x z, so a test
+// zombiesKillNear lays down every zombie within radius of x z, so a test
 // scene starts without them.
 // task 00082 R01 Fon, 00130 R05
-func zombiesClear(x f32, z f32, radius f32) {
+func zombiesKillNear(x f32, z f32, radius f32) {
 	global zombies, zombieCount
 	var k i32
 	for k = 0; k < zombieCount; k++ {

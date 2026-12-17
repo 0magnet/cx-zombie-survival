@@ -1,6 +1,6 @@
 package main
 
-// task 00085 R01 Fon, 00133 R05, 00161 R08, 00169 R09
+// task 00085 R01 Fon, 00133 R05
 func playerUpdate(dt f32) {
 	global player, input, zombies, zombieCount, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, solids, ladderX, ladderZ, ladderCount, gridStart, gridItems
 	player.hurt = f32.max(0.0, player.hurt - dt * 0.9)
@@ -12,16 +12,6 @@ func playerUpdate(dt f32) {
 	if player.state == StateDead {
 		player.eye = mixF(player.eye, 0.3, clampF(dt * 3.0, 0.0, 1.0))
 		player.roll = mixF(player.roll, 0.9, clampF(dt * 2.0, 0.0, 1.0))
-		if player.stateTime > 3.5 {
-			playerReset()
-			// sends every zombie back to shambling, after the player wakes.
-			var i i32
-			for i = 0; i < zombieCount; i++ {
-				if zombies[i].state == ZombieChase && !zombies[i].far {
-					zombies[i].state = ZombieIdle
-				}
-			}
-		}
 		return
 	}
 	// During a finisher the player still turns and walks; the finisher
@@ -46,7 +36,7 @@ func playerUpdate(dt f32) {
 		t := clampF(12.0 * dt, 0.0, 1.0)
 		player.vx = mixF(player.vx, wx * speed, t)
 		player.vz = mixF(player.vz, wz * speed, t)
-		bodyStep(dt, Gravity)
+		bodyFall(dt, Gravity)
 		return
 	}
 	if player.state == StateGlide || player.state == StateBus || player.state == StateBoat {
@@ -113,7 +103,7 @@ func playerUpdate(dt f32) {
 				}
 			}
 		}
-		bodyStep(dt, Gravity)
+		bodyFall(dt, Gravity)
 		if player.stateTime > 0.85 || !player.grounded {
 			player.state = StateWalk
 		}
@@ -256,9 +246,9 @@ func playerUpdate(dt f32) {
 			player.state = StateWalk
 			player.wallRunWait = 0.35
 			printf("@sfx jump\n")
-			bodyStep(dt, Gravity)
+			bodyFall(dt, Gravity)
 		} else {
-			bodyStep(dt, 5.0)
+			bodyFall(dt, 5.0)
 			// is -1 for a tall wall on the left, 1 for one on the right and
 			// 0 for none.
 			var wallBeside f32
@@ -522,7 +512,7 @@ func playerUpdate(dt f32) {
 						}
 					}
 					if !moveEnded {
-						bodyStep(dt, Gravity)
+						bodyFall(dt, Gravity)
 						// tells when the player steps onto a walkway, a ledge or a
 						// fire escape.
 						if player.grounded {

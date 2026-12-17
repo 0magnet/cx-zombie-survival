@@ -1,6 +1,6 @@
 package main
 
-// task 00086 R01 Fon, 00134 R05, 00170 R09
+// task 00086 R01 Fon, 00134 R05
 func protestReset() {
 	global protestGroups, marchers, protestScattered
 	protestScattered = false
@@ -20,5 +20,4 @@ func protestReset() {
 		}
 		marchers[k] = Marcher{group: k / MarcherPerGroup, look: (k * 3) % 5, sign: k % SignCount, row: i32.f32(place / 2) * 2.3, side: side, walk: i32.f32(k) * 1.7}
 	}
-	protestUpdate(0.0)
 }

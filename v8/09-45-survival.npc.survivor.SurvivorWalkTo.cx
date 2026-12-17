@@ -1,9 +1,9 @@
 package main
 
-// survivorStep moves survivor i toward x y z. When that is well above her
+// survivorWalkTo moves survivor i toward x y z. When that is well above her
 // she heads for a ladder up, and with none in reach she says she waits.
 // task 00086 R01 Fon, 00134 R05
-func survivorStep(i i32, x f32, y f32, z f32, speed f32, dt f32) {
+func survivorWalkTo(i i32, x f32, y f32, z f32, speed f32, dt f32) {
 	global survivors, solids, ladderX, ladderZ, ladderBottom, ladderTop, ladderCount
 	var sy f32 = survivors[i].y
 	if y > sy + 1.5 && survivors[i].found {
