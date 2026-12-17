@@ -1,0 +1,9 @@
+package main
+
+// boolF is 1 for true and 0 for false.
+func boolF(b bool) f32 {
+	if b {
+		return 1.0
+	}
+	return 0.0
+}

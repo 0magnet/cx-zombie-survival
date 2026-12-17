@@ -1,0 +1,12 @@
+package main
+
+// ===================================================================
+
+const TrooperMax i32 = 12
+const TrooperHealth f32 = 60.0
+const TrooperRange f32 = 26.0
+const TrooperNone i32 = 0
+const TrooperWalk i32 = 1
+const TrooperAim i32 = 2
+const TrooperDying i32 = 3
+const TrooperDead i32 = 4

@@ -1,0 +1,6 @@
+package main
+
+func keyPressed(k i32) bool {
+	global input
+	return input.keysNow[k] && !input.keysBefore[k]
+}

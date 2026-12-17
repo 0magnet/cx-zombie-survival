@@ -1,0 +1,3 @@
+package main
+
+const SceneFarmTrigger i32 = 92

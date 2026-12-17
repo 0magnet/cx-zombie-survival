@@ -1,0 +1,3 @@
+package main
+
+const WaterY f32 = -0.75

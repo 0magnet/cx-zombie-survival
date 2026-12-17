@@ -1,0 +1,4 @@
+package main
+
+const FarmTankCount i32 = 3
+const FarmTankHealth f32 = 160.0

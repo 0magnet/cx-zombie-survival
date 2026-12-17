@@ -1,0 +1,11 @@
+package main
+
+// undergroundSet tells the renderer to drop the moon and the sky.
+func undergroundSet(under bool) {
+	global player, renderer
+	player.under = under
+	renderer.dark = 0.0
+	if under {
+		renderer.dark = 1.0
+	}
+}

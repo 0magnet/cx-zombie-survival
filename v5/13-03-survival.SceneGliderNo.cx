@@ -1,0 +1,3 @@
+package main
+
+const SceneGliderNoFuel i32 = 8

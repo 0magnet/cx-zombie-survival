@@ -1,0 +1,6 @@
+package main
+
+func busPointZ(forward f32, left f32) f32 {
+	global bus
+	return bus.z + f32.cos(bus.yaw) * forward - f32.sin(bus.yaw) * left
+}

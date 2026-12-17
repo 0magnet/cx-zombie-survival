@@ -1,0 +1,3 @@
+package main
+
+const MapEdge f32 = 88.0

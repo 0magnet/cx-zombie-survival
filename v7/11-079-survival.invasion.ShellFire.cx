@@ -1,0 +1,14 @@
+package main
+
+// shellFire lobs a shell from x y z to land at tx tz in 1.3 s.
+func shellFire(x f32, y f32, z f32, tx f32, tz f32) {
+	global bombs
+	var k i32 = bombSlot()
+	if k < 0 {
+		return
+	}
+	var flight f32 = 1.3
+	bombs[k] = Bomb{x: x, y: y, z: z, vx: (tx - x) / flight, vy: (0.0 - y) / flight + Gravity * flight * 0.5, vz: (tz - z) / flight, live: true, shell: true}
+	printf("@sfx cannon\n")
+	particleAdd(x, y, z, 0.0, 1.0, 0.0, 0.3, 0.6, 1.0, 0.8, 0.4, MaterialGlow)
+}

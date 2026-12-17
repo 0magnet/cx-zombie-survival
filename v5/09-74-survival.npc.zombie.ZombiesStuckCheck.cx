@@ -1,0 +1,15 @@
+package main
+
+// zombiesStuckCheck reports any zombie that starts inside a solid, where
+// it could never move. v1 had three such at the foot of the tower.
+func zombiesStuckCheck() {
+	global zombies, zombieCount
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		var x f32 = zombies[i].x
+		var z f32 = zombies[i].z
+		if solidAt(x, z, 0.28, 0.45, 1.7) >= 0 {
+			printf("@ev stuck %d\n", i)
+		}
+	}
+}

@@ -1,0 +1,20 @@
+package main
+
+func zeppelinDamage(k i32, damage f32) {
+	global zeppelins, invasion
+	if zeppelins[k].state != ZeppelinFly {
+		return
+	}
+	zeppelins[k].hp = zeppelins[k].hp - damage
+	zeppelins[k].hitFlash = 0.15
+	printf("@ev zeppelin hit %d %d\n", k, f32.i32(f32.max(0.0, zeppelins[k].hp)))
+	if zeppelins[k].hp > 0.0 {
+		return
+	}
+	zeppelins[k].state = ZeppelinFall
+	zeppelins[k].t = 0.0
+	invasion.kills++
+	printf("@sfx blast\n")
+	printf("@ev zeppelin burning %d\n", k)
+	printf("@say It's going down!\n")
+}

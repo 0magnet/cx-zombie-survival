@@ -1,0 +1,20 @@
+package main
+
+// companionsSeat puts the following survivors near the bus in its rows.
+func companionsSeat() {
+	global survivors, survivorCount, bus
+	var row i32 = 0
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].order == OrderFollow {
+			if lengthXZ(survivors[k].x - bus.x, survivors[k].z - bus.z) < 16.0 {
+				survivors[k].riding = true
+				survivors[k].climb = false
+				survivors[k].row = row
+				row++
+				printf("@ev companion seat %d\n", k)
+			}
+		}
+	}
+	companionsRide()
+}

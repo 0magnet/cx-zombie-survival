@@ -4,8 +4,8 @@
 "use strict";
 
 const params = new URLSearchParams(location.search);
-const sources = params.get("files") ? params.get("files").split(",") :
-	["main.cx", "render.cx", "math.cx", "world.cx", "player.cx", "zombie.cx", "combat.cx", "glider.cx", "radio.cx", "survivor.cx", "view.cx"];
+// files=a.cx,b.cx runs only those sources; otherwise files.txt lists them.
+const sourcesAsked = params.get("files") ? params.get("files").split(",") : null;
 const $ = (id) => document.getElementById(id);
 const canvas = $("cxfx-canvas");
 const scene = params.get("scene") || "0";
@@ -302,8 +302,11 @@ async function gameStart() {
 		return;
 	}
 	started = true;
-	jsfs.mkdirp("/home/cx");
-	await Promise.all(sources.map((f) => fetch(f, {cache: "no-cache"}).then((r) => r.text()).then((t) => jsfs.writeFile("/home/cx/" + f, t + "\n"))));
+	// Every source goes to one folder and cx gets the folder: one argv entry
+	// per file stops near 200 files at the 8 KB argv cap of wasm_exec.js.
+	const sources = sourcesAsked || (await fetch("files.txt", {cache: "no-cache"}).then((r) => r.text())).split("\n").filter((f) => f.endsWith(".cx"));
+	jsfs.mkdirp("/home/cx/src");
+	await Promise.all(sources.map((f) => fetch(f, {cache: "no-cache"}).then((r) => r.text()).then((t) => jsfs.writeFile("/home/cx/src/" + f, t + "\n"))));
 	proc.registerURL("/bin/cx", "../runtime/cx/sha1-d6d4e8abd0/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
 	const height = Math.min(720, Math.max(360, window.innerHeight));
@@ -319,7 +322,7 @@ async function gameStart() {
 			pending = pending.slice(i + 1);
 		}
 	};
-	const argv = ["cx", "--file-system=os", "--enable=graphics", ...sources.map((f) => "/home/cx/" + f), "++" + scene, "++" + width, "++" + height];
+	const argv = ["cx", "--file-system=os", "--enable=graphics", "/home/cx/src", "++" + scene, "++" + width, "++" + height];
 	const h = proc.spawn({argv, env: {PATH: "/bin", HOME: "/home/cx"}, cwd: "/home/cx", stdout: sink, stderr: sink});
 	window.gameProcess = h;
 	h.exited.then((c) => { logAdd("cx exited with status " + c); window.gameExit = c; $("go").textContent = "The game stopped, status " + c + ". Reload to play again."; });

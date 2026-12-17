@@ -1,0 +1,8 @@
+package main
+
+// The night: fog color and density, the shader squares density times
+// distance, so the city fades out between 60 and 110 m.
+const FogR f32 = 0.07
+const FogG f32 = 0.062
+const FogB f32 = 0.07
+const FogDensity f32 = 0.0145

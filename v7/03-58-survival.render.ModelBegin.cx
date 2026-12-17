@@ -1,0 +1,9 @@
+package main
+
+// modelBegin starts the parts of model id; the parts drawn until
+// modelEnd go into it, placed in the model's own space.
+func modelBegin(id i32) {
+	global capture, modelFirst
+	modelFirst[id] = capture.vertices
+	captureObjectSet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+}

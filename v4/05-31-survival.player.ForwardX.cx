@@ -1,0 +1,6 @@
+package main
+
+func forwardX() f32 {
+	global player
+	return f32.sin(player.yaw)
+}

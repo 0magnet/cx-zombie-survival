@@ -1,0 +1,7 @@
+package main
+
+const SwingPunch i32 = 0
+const SwingKick i32 = 1
+const SwingKnife i32 = 2
+const SwingAxe i32 = 3
+const SwingShot i32 = 4

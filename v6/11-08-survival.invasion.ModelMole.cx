@@ -1,0 +1,4 @@
+package main
+
+const ModelMoleWreck i32 = 17
+const ModelMoleFar i32 = 18

@@ -1,0 +1,3 @@
+package main
+
+var solids [640]Solid

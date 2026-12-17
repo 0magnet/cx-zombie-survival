@@ -1,0 +1,7 @@
+package main
+
+// ===================================================================
+
+const SignCount i32 = 10
+const SignColumns i32 = 12
+const SignTotal i32 = 19

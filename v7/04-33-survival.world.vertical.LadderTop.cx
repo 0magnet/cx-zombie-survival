@@ -1,0 +1,3 @@
+package main
+
+var ladderTop [16]f32

@@ -1,0 +1,6 @@
+package main
+
+// The live particles sit packed at the front of the array, particleLive
+// of them, so the loops walk only those (task 00049). particleLast is the
+// slot of the newest, for the finishers that give it a shape.
+var particleLive i32

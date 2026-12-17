@@ -1,0 +1,12 @@
+package main
+
+// invasionSceneStart starts the invasion for a test scene with no waves,
+// so the scene places what it tests.
+func invasionSceneStart() {
+	global invasion
+	invasionStart()
+	invasion.surfaced = true
+	invasion.squadWait = 600.0
+	invasion.moleWait = 600.0
+	invasion.zeppelinWait = 600.0
+}

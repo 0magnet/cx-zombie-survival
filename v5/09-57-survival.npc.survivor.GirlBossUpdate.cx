@@ -1,0 +1,64 @@
+package main
+
+func girlBossUpdate(i i32, dt f32) {
+	global survivors, player
+	survivors[i].moving = false
+	survivors[i].cryWait = survivors[i].cryWait - dt
+	survivors[i].scanWait = survivors[i].scanWait - dt
+	survivors[i].shout = survivors[i].shout - dt
+	survivors[i].hurtWait = survivors[i].hurtWait - dt
+	if survivors[i].hurtWait <= 0.0 && survivors[i].hp < survivors[i].hpMax {
+		survivors[i].hp = f32.min(survivors[i].hpMax, survivors[i].hp + 4.0 * dt)
+	}
+	var sx f32 = survivors[i].x
+	var sz f32 = survivors[i].z
+	pd := lengthXZ(player.x - sx, player.z - sz)
+	var joined bool = survivorFound(i)
+	// she looks around a few times a second, seldom when far from the player
+	if survivors[i].scanWait <= 0.0 {
+		survivors[i].scanWait = 0.35
+		if pd > 70.0 {
+			survivors[i].scanWait = 1.5
+		}
+		var spotted i32 = girlBossSpot(i)
+		if spotted >= 0 && spotted != survivors[i].target {
+			if survivors[i].cryWait <= 0.0 {
+				survivors[i].cryWait = 7.0
+				survivors[i].shout = 1.4
+				if pd < 60.0 {
+					survivorSay(i, "You won't oppress me!")
+					printf("@sfx battlecry\n")
+				}
+			}
+			printf("@ev charge %d %d\n", i, spotted)
+		}
+		if spotted >= 0 {
+			survivors[i].target = spotted
+		}
+	}
+	var t i32 = survivors[i].target
+	if t >= 0 && zombieHittable(t) {
+		survivors[i].burst = BurstAttack
+		survivorCharge(i, 6.4, dt)
+		return
+	}
+	survivors[i].target = -1
+	survivors[i].burst = BurstStop
+	if joined && survivors[i].order == OrderFollow && player.state != StateGlide && pd < 60.0 {
+		tx, tz := survivorFollowPoint(i)
+		if lengthXZ(tx - sx, tz - sz) > 1.4 || player.y > survivors[i].y + 1.5 {
+			survivors[i].burst = BurstRun
+			survivorStep(i, tx, player.y, tz, 6.0, dt)
+		}
+		return
+	}
+	var hx f32 = survivors[i].homeX
+	var hz f32 = survivors[i].homeZ
+	if lengthXZ(hx - sx, hz - sz) > 1.0 {
+		survivors[i].burst = BurstRun
+		var hy f32 = survivors[i].y
+		survivorStep(i, hx, hy, hz, 4.0, dt)
+	} else {
+		survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(player.x - sx, player.z - sz), dt * 1.5)
+	}
+}

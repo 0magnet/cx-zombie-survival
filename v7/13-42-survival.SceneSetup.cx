@@ -1,0 +1,260 @@
+package main
+
+// sceneSetup puts the player where a test scene starts.
+func sceneSetup() {
+	global game, player, glider, zombies, zombieCount, radio, survivors, inventory
+	var scene i32 = game.scene
+	if scene == SceneGlider {
+		gliderMount()
+		glider.x = -6.0
+		glider.y = 38.0
+		glider.z = -8.0
+		glider.fuel = 55.0
+		glider.pitch = -0.05
+		game.throttleHeld = true
+	}
+	if scene == SceneGliderNoFuel {
+		// over the avenue with a few seconds of fuel: it runs dry, glides
+		// down and lands in the street
+		gliderMount()
+		glider.x = 0.0
+		glider.y = 12.0
+		glider.z = -40.0
+		glider.yaw = 0.0
+		glider.fuel = 1.5
+		game.throttleHeld = true
+	}
+	if scene == SceneGliderCrash {
+		// low, at full throttle, into the side of the start tower
+		gliderMount()
+		glider.x = 0.0
+		glider.y = 14.0
+		glider.z = -30.0
+		glider.yaw = 0.0 - Pi * 0.5
+		glider.fuel = 50.0
+		game.throttleHeld = true
+	}
+	if (scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw {
+		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = scene - SceneFinisherHead
+		if scene == SceneFinisherStomp {
+			player.finisherNext = FinisherStomp
+		}
+		if scene == SceneFinisherJaw {
+			player.finisherNext = FinisherJaw
+		}
+		player.hp = 55.0
+		zombieAdd(2.5, 32.0, (scene + 2) % 8)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(5.0, 35.0, 1)
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
+	if scene == SceneRadio {
+		player.radioOut = true
+		radio.channel = RadioSurvivorChannel
+		player.yaw = yawToward(SurvivorStartX - player.x, SurvivorStartZ - player.z)
+		player.pitch = -0.15
+	}
+	if scene == SceneSurvivor {
+		playerPlace(SurvivorStartX - 5.0, SurvivorStartY, SurvivorStartZ, Pi * 0.5, -0.1)
+	}
+	if scene == SceneVault {
+		playerPlace(10.5, 0.0, -1.85, 0.0, -0.2)
+		zombiesClear(10.5, -1.0, 14.0)
+	}
+	if scene == SceneWallRun {
+		playerPlace(-7.45, 0.0, -48.0, 0.0, 0.0)
+	}
+	if scene == SceneSlide {
+		playerPlace(-4.0, 0.0, 27.0, 0.0, -0.15)
+		player.weapon = WeaponFists
+		zombiesClear(-4.0, 27.0, 9.0)
+		zombieAdd(-4.0, 37.0, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.6
+	}
+	if scene == ScenePistol {
+		playerPlace(23.0, 0.0, 26.6, 0.0, 0.0)
+		zombiesClear(23.0, 26.6, 9.0)
+		zombieAdd(23.0, 34.0, 1)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.3
+	}
+	if scene == SceneGirlBoss {
+		playerPlace(31.0, 0.0, -4.0, yawToward(GirlBossRedX - 31.0, GirlBossRedZ + 4.0), -0.12)
+	}
+	if scene == SceneOrders {
+		zombiesClear(GirlBossRedX, GirlBossRedZ, 30.0)
+		survivorPlace(1, GirlBossRedX, GirlBossRedZ, true)
+		survivors[1].order = OrderFollow
+		playerPlace(GirlBossRedX - 3.0, 0.0, GirlBossRedZ + 3.0, yawToward(3.0, -3.0), -0.1)
+	}
+	if scene == SceneCraft {
+		zombiesClear(-25.0, -17.0, 26.0)
+		playerPlace(-25.0, 0.0, -16.5, Pi, -0.55)
+		player.hp = 60.0
+		inventory[ItemCloth] = 1
+		inventory[ItemBottle] = 1
+		inventory[ItemPan1] = 1
+		inventory[ItemBlades] = 1
+		inventory[ItemChain] = 1
+		inventory[ItemMotor] = 1
+	}
+	if scene == ScenePans {
+		survivorPlace(1, GirlBossRedX - 6.0, GirlBossRedZ + 6.5, true)
+		survivorPlace(0, GirlBossRedX - 9.5, GirlBossRedZ + 8.0, true)
+		survivors[0].panTier = PanTierBladed
+		playerPlace(GirlBossRedX - 7.0, 0.0, GirlBossRedZ + 8.0, yawToward(1.0, -1.5), -0.1)
+		inventory[ItemPan3] = 1
+		survivors[1].scanWait = 2.0
+		zombiesAlert(GirlBossRedX, GirlBossRedZ, 16.0)
+	}
+	if scene == SceneProtest {
+		zombiesClear(-26.0, -4.5, 12.0)
+		playerPlace(-26.0, 0.0, -4.5, yawToward(-12.0, 4.0), -0.02)
+	}
+	if scene == SceneOutskirts {
+		playerPlace(86.0, 0.0, 0.0, Pi * 0.5, -0.04)
+	}
+	if scene == SceneGirlBossBlue {
+		playerPlace(114.0, 0.0, 2.0, yawToward(GirlBossBlueX - 114.0, GirlBossBlueZ - 2.0), -0.1)
+	}
+	if scene == ScenePanLineup {
+		zombiesClear(0.0, -30.0, 40.0)
+		survivorPlace(0, -1.8, -26.0, true)
+		survivorPlace(1, 0.0, -26.0, true)
+		survivorPlace(2, 1.8, -26.0, true)
+		var k i32
+		for k = 0; k < 3; k++ {
+			survivors[k].order = OrderStay
+			survivors[k].yaw = 0.0
+			survivors[k].panTier = k + 1
+			survivors[k].scanWait = 60.0
+		}
+		playerPlace(0.0, 0.0, -21.0, Pi, -0.12)
+	}
+	if scene == SceneLedge {
+		// in front of the brick wall across the alley mouth, 3.3 m high
+		zombiesClear(-28.0, 6.0, 16.0)
+		playerPlace(-28.6, 0.0, 5.6, 0.0, 0.25)
+	}
+	if scene == SceneLadder {
+		// at the foot of the fire escape ladder
+		zombiesClear(-6.0, 20.0, 14.0)
+		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
+	}
+	if scene == SceneWalkway {
+		// on the Bellmore roof at the catwalk to the hotel ledge
+		zombiesClear(-25.0, 16.0, 20.0)
+		playerPlace(-25.3, 16.0, 15.7, 0.0 - Pi * 0.5, -0.1)
+	}
+	if scene == SceneZombieLadder {
+		// on the first landing, a zombie in the street below
+		zombiesClear(-6.0, 18.0, 22.0)
+		playerPlace(-7.4, 4.0, 15.5, yawToward(1.0, 5.0), -0.45)
+		zombieAdd(-2.5, 23.0, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].speed = 1.8
+	}
+	if scene == SceneCompanionLadder {
+		// on the garage roof, the panicky survivor found and in the street
+		zombiesClear(34.0, 18.0, 26.0)
+		survivorPlace(0, 30.0, 12.0, true)
+		survivors[0].order = OrderFollow
+		survivors[0].burst = BurstRun
+		survivors[0].burstTime = 3.0
+		playerPlace(36.2, 5.0, 17.5, yawToward(-1.0, -0.6), -0.4)
+	}
+	if scene == SceneNightStreet {
+		zombiesClear(2.0, 10.0, 18.0)
+		playerPlace(2.5, 0.0, 6.0, yawToward(-0.55, 1.0), 0.06)
+	}
+	if scene == SceneRooftops {
+		zombiesClear(-10.0, 12.0, 30.0)
+		playerPlace(-11.0, 16.0, 21.0, yawToward(-1.0, -0.2), 0.3)
+	}
+	if scene == SceneFinisherDeath {
+		// a finisher the player does not live through: a second zombie
+		// lands one killing hit about 1.3 s in, while the first is held
+		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = FinisherHead
+		player.hp = 9.0
+		zombieAdd(2.5, 32.0, 1)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(3.5, 30.4, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].attackWind = 1.3
+		zombies[zombieCount - 1].speed = 0.0
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
+	if scene == SceneFinisherLateDeath {
+		// the same death, but after the finisher has already killed its
+		// target: the release must not revive a dying zombie
+		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
+		player.weapon = WeaponFists
+		player.finisherNext = FinisherHead
+		player.hp = 9.0
+		zombieAdd(2.5, 32.0, 1)
+		zombies[zombieCount - 1].hp = 30.0
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].yaw = Pi
+		zombies[zombieCount - 1].speed = 0.2
+		zombieAdd(3.5, 30.4, 2)
+		zombies[zombieCount - 1].state = ZombieChase
+		zombies[zombieCount - 1].attackWind = 2.2
+		zombies[zombieCount - 1].speed = 0.0
+		zombieAdd(0.0, 37.0, 6)
+		zombiesAlert(2.5, 30.0, 12.0)
+	}
+	if scene == SceneMelee {
+		// zombies that stand still around the player: one in reach in
+		// front, one behind, one to the right and one ahead out of reach
+		zombiesClear(23.0, 27.0, 14.0)
+		playerPlace(23.0, 0.0, 26.6, 0.0, -0.12)
+		player.axe = true
+		meleeDummyAdd(23.0, 27.95, "front")
+		meleeDummyAdd(23.0, 25.2, "behind")
+		meleeDummyAdd(24.45, 26.6, "side")
+		meleeDummyAdd(23.9, 29.9, "far")
+	}
+	if scene == SceneMeleeWall {
+		// at the alley wall, a zombie on its far side within reach
+		zombiesClear(-28.0, 6.0, 16.0)
+		playerPlace(-28.6, 0.0, 6.8, 0.0, -0.1)
+		meleeDummyAdd(-28.6, 8.0, "beyond")
+	}
+	if scene == SceneMeleeLadder {
+		// at the foot of the fire escape ladder with the axe
+		zombiesClear(-6.0, 20.0, 14.0)
+		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
+		player.axe = true
+		player.weapon = WeaponAxe
+	}
+	if scene == SceneCompanionPan {
+		// the red haired girl boss with a zombie in front of her, seen
+		// from the side, to watch her pan swings
+		zombiesClear(23.0, 27.0, 14.0)
+		survivorPlace(1, 23.0, 27.0, true)
+		survivors[1].order = OrderStay
+		survivors[1].yaw = 0.0
+		survivors[1].scanWait = 0.0
+		playerPlace(26.2, 0.0, 27.6, yawToward(-1.0, 0.0), -0.08)
+		meleeDummyAdd(23.0, 28.1, "front")
+	}
+	sceneSetupV4(scene)
+	sceneSetupV5(scene)
+	sceneSetupV6(scene)
+	sceneSetupV7(scene)
+}

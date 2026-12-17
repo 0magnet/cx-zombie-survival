@@ -1,0 +1,4 @@
+package main
+
+const ModelBoat i32 = 43
+const ModelLenin i32 = 44

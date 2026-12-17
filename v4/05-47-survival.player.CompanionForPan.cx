@@ -1,0 +1,23 @@
+package main
+
+// companionForPan is a found survivor beside the player whose pan is worse
+// than the best the player carries, or -1.
+func companionForPan() i32 {
+	global survivors, survivorCount
+	var best i32 = panBest()
+	if best == 0 {
+		return -1
+	}
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].panTier < best {
+			var x f32 = survivors[k].x
+			var y f32 = survivors[k].y
+			var z f32 = survivors[k].z
+			if nearPoint(x, y, z, 2.2) {
+				return k
+			}
+		}
+	}
+	return -1
+}

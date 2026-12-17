@@ -1,0 +1,3 @@
+package main
+
+const SceneStationView i32 = 54

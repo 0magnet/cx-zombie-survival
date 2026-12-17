@@ -1,0 +1,4 @@
+package main
+
+const LeninX f32 = 40.0
+const LeninZ f32 = 121.5

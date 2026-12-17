@@ -1,0 +1,13 @@
+package main
+
+import "sys/gl"
+
+func frameBegin(cameraX f32, cameraY f32, cameraZ f32, yaw f32, pitch f32, roll f32, aspect f32, zoom f32) {
+	global renderer
+	gl.ClearColor(0.42, 0.36, 0.34, 1.0)
+	gl.Clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+	gl.Uniform4f(renderer.locationCamera, cameraX, cameraY, cameraZ, roll)
+	gl.Uniform4f(renderer.locationCameraTurn, yaw, pitch, aspect, zoom)
+	gl.Uniform4f(renderer.locationFog, 0.42, 0.36, 0.34, 0.012)
+	gl.Uniform4f(renderer.locationEffect, 0.0, 0.0, 0.0, 0.0)
+}

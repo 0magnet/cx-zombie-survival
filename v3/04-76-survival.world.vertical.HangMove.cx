@@ -1,0 +1,66 @@
+package main
+
+// hangMove: A and D shimmy along the ledge while there is a hold, W or
+// Space climbs up, S or C lets go.
+func hangMove(dt f32) {
+	global player, solids
+	var normalX f32 = player.hangNormalX
+	var normalZ f32 = player.hangNormalZ
+	var top f32 = player.hangTop
+	if keyPressed(KeyForward) || keyPressed(KeyJump) {
+		var inward f32 = player.hangInward
+		var toX f32 = player.x - normalX * (0.32 + inward)
+		var toZ f32 = player.z - normalZ * (0.32 + inward)
+		if solidAt(toX, toZ, 0.22, top + 0.05, top + 1.7) >= 0 {
+			return
+		}
+		player.fromX = player.x
+		player.fromY = player.y
+		player.fromZ = player.z
+		player.toX = toX
+		player.toY = top
+		player.toZ = toZ
+		player.state = StateClimb
+		player.stateTime = 0.0
+		printf("@sfx jump\n")
+		printf("@ev ledge climb\n")
+		return
+	}
+	if keyPressed(KeyBack) || keyPressed(KeySlide) {
+		player.state = StateWalk
+		player.grounded = false
+		player.grabWait = 0.6
+		player.x = player.x + normalX * 0.1
+		player.z = player.z + normalZ * 0.1
+		printf("@ev drop\n")
+		return
+	}
+	side := keyAxis(KeyRight, KeyLeft)
+	if side == 0.0 {
+		return
+	}
+	alongX := normalZ * side
+	alongZ := 0.0 - normalX * side
+	var nx f32 = player.x + alongX * 1.5 * dt
+	var nz f32 = player.z + alongZ * 1.5 * dt
+	var holdX f32 = nx - normalX * 0.45 + alongX * 0.25
+	var holdZ f32 = nz - normalZ * 0.45 + alongZ * 0.25
+	k := solidAt(holdX, holdZ, 0.05, top - 0.15, top - 0.02)
+	if k < 0 {
+		return
+	}
+	if f32.abs(solids[k].y1 - top) > 0.12 {
+		return
+	}
+	if solidAt(nx, nz, 0.25, player.y + 0.1, player.y + 1.9) >= 0 {
+		return
+	}
+	player.x = nx
+	player.z = nz
+	player.shimmy = player.shimmy + 1.5 * dt
+	player.bob = player.bob + dt * 6.0
+	if player.shimmy > 0.6 && !player.shimmyTold {
+		player.shimmyTold = true
+		printf("@ev shimmy\n")
+	}
+}

@@ -1,0 +1,45 @@
+package main
+
+// busWindows: while the bus stands or crawls, chasing zombies at its
+// sides reach in through the windows. With the plates they only bang on
+// steel.
+func busWindows(dt f32) {
+	global bus, zombies, zombieCount
+	bus.windowWait = bus.windowWait - dt
+	if bus.windowWait > 0.0 {
+		return
+	}
+	bus.windowWait = 0.3
+	if f32.abs(bus.speed) > 2.5 {
+		return
+	}
+	fx := f32.sin(bus.yaw)
+	fz := f32.cos(bus.yaw)
+	var reaching i32 = -1
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		if zombies[i].state == ZombieChase && zombies[i].y > -1.0 {
+			var dx f32 = zombies[i].x - bus.x
+			var dz f32 = zombies[i].z - bus.z
+			if f32.abs(dx) < 7.0 && f32.abs(dz) < 7.0 {
+				var along f32 = dx * fx + dz * fz
+				var left f32 = dx * fz - dz * fx
+				if f32.abs(left) < BusHalfWidth + 0.9 && along > BusBack && along < BusFront - 1.0 {
+					reaching = i
+				}
+			}
+		}
+	}
+	if reaching < 0 {
+		return
+	}
+	bus.windowWait = 1.4
+	if bus.plates {
+		printf("@sfx clang\n")
+		printf("@ev bus plate %d\n", reaching)
+		return
+	}
+	printf("@sfx glass\n")
+	printf("@ev bus window %d\n", reaching)
+	playerHurt(6.0)
+}

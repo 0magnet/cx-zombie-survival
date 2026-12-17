@@ -1,0 +1,35 @@
+package main
+
+func itemSay(item i32) {
+	if item == ItemCloth {
+		printf("@say Clean cloth.\n")
+	} else if item == ItemBottle {
+		printf("@say A bottle of rubbing alcohol.\n")
+	} else if item == ItemBlades {
+		printf("@say A box of mower blades.\n")
+	} else if item == ItemChain {
+		printf("@say A saw chain.\n")
+	} else if item == ItemMotor {
+		printf("@say A small two stroke motor.\n")
+	} else if item == ItemPan1 {
+		printf("@say A frying pan. A companion could use it.\n")
+	} else if item == ItemPan2 {
+		printf("@say A frying pan with blades and spikes on it.\n")
+	} else if item == ItemPan3 {
+		printf("@say A frying pan with a chainsaw on it.\n")
+	} else if item == ItemBandage {
+		printf("@say A bandage.\n")
+	} else if item == ItemSteel {
+		printf("@say A sheet of steel from the motor pool.\n")
+	} else if item == ItemBolts {
+		printf("@say A box of bolts.\n")
+	} else if item == ItemPlates {
+		printf("@say Window plates for the bus.\n")
+	} else if item == ItemFood {
+		foodSay()
+	} else if item == ItemFlashlight {
+		printf("@say A flashlight. L switches it on and off.\n")
+	} else {
+		printf("@say A can of fuel for the glider.\n")
+	}
+}

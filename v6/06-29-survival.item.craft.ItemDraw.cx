@@ -1,0 +1,53 @@
+package main
+
+// itemDraw draws an item lying at x y z.
+func itemDraw(item i32, x f32, y f32, z f32, yaw f32, time f32) {
+	if item >= ItemPan1 && item <= ItemPan3 {
+		objectSet(x, y + 0.03, z, yaw, Pi * 0.5, 0.0, false)
+		panDraw(item - ItemPan1 + 1, 0.0, time, false)
+		return
+	}
+	objectSet(x, y, z, yaw, 0.0, 0.0, false)
+	if item == ItemCloth {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.42, 0.08, 0.32, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+		partDraw(0.04, 0.08, 0.02, 0.0, 0.3, 0.0, 0.3, 0.05, 0.24, 0.5, 0.88, 0.3, 0.3, MaterialPlain)
+	} else if item == ItemBottle {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.24, 0.1, 0.5, 0.55, 0.75, 0.65, MaterialPlain)
+		partDraw(0.0, 0.24, 0.0, 0.0, 0.0, 0.0, 0.04, 0.08, 0.04, 0.5, 0.55, 0.75, 0.65, MaterialPlain)
+		partDraw(0.0, 0.08, 0.0, 0.0, 0.0, 0.0, 0.105, 0.08, 0.105, 0.5, 0.95, 0.92, 0.8, MaterialPlain)
+	} else if item == ItemBlades {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.12, 0.3, 0.5, 0.75, 0.3, 0.15, MaterialPlain)
+		partDraw(0.0, 0.12, 0.0, 0.0, 0.5, 0.0, 0.55, 0.02, 0.06, 0.5, 0.8, 0.82, 0.84, MaterialPlain)
+		partDraw(0.0, 0.14, 0.0, 0.0, -0.4, 0.0, 0.55, 0.02, 0.06, 0.5, 0.8, 0.82, 0.84, MaterialPlain)
+	} else if item == ItemChain {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.03, 0.18, 0.5, 0.35, 0.35, 0.38, MaterialPlain)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.035, 0.1, 0.5, 0.2, 0.2, 0.22, MaterialPlain)
+	} else if item == ItemMotor {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.32, 0.26, 0.24, 0.5, 0.85, 0.35, 0.12, MaterialPlain)
+		partDraw(0.0, 0.26, 0.0, 0.0, 0.0, 0.0, 0.2, 0.08, 0.16, 0.5, 0.2, 0.2, 0.22, MaterialPlain)
+		partDraw(0.2, 0.12, 0.0, 0.0, 0.0, 0.0, 0.1, 0.12, 0.12, 0.5, 0.15, 0.15, 0.15, MaterialPlain)
+	} else if item == ItemBandage {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.14, 0.1, 0.14, 0.5, 0.96, 0.95, 0.92, MaterialPlain)
+	} else if item == ItemSteel || item == ItemPlates {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 0.03, 0.6, 0.5, 0.45, 0.46, 0.48, MaterialMetal)
+		if item == ItemPlates {
+			partDraw(0.0, 0.03, 0.04, 0.0, 0.0, 0.0, 0.88, 0.03, 0.58, 0.5, 0.4, 0.41, 0.42, MaterialMetal)
+			partDraw(0.0, 0.06, 0.1, 0.0, 0.0, 0.0, 0.5, 0.01, 0.05, 0.5, 0.05, 0.05, 0.05, MaterialPlain)
+		}
+	} else if item == ItemBolts {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.24, 0.12, 0.16, 0.5, 0.25, 0.35, 0.55, MaterialPlain)
+		partDraw(0.0, 0.12, 0.0, 0.0, 0.0, 0.0, 0.2, 0.03, 0.12, 0.5, 0.65, 0.66, 0.68, MaterialMetal)
+	} else if item == ItemFood {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.11, 0.15, 0.11, 0.5, 0.72, 0.73, 0.75, MaterialMetal)
+		partDraw(0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.115, 0.1, 0.115, 0.5, 0.85, 0.28, 0.16, MaterialPlain)
+		partDraw(0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.116, 0.03, 0.116, 0.3, 0.98, 0.86, 0.4, MaterialPlain)
+	} else if item == ItemFlashlight {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, 0.06, 0.26, 0.5, 0.2, 0.32, 0.22, MaterialPlain)
+		partDraw(0.0, -0.01, 0.15, 0.0, 0.0, 0.0, 0.09, 0.09, 0.06, 0.5, 0.65, 0.66, 0.68, MaterialMetal)
+		partDraw(0.0, 0.0, 0.185, 0.0, 0.0, 0.0, 0.07, 0.07, 0.01, 0.5, 1.0, 0.95, 0.75, MaterialGlow)
+	} else {
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 0.44, 0.18, 0.5, 0.78, 0.14, 0.1, MaterialPlain)
+		partDraw(0.08, 0.44, 0.0, 0.0, 0.0, 0.0, 0.07, 0.08, 0.07, 0.5, 0.75, 0.72, 0.2, MaterialPlain)
+		partDraw(-0.04, 0.48, 0.0, 0.0, 0.0, 0.0, 0.16, 0.04, 0.04, 0.5, 0.2, 0.2, 0.2, MaterialPlain)
+	}
+}

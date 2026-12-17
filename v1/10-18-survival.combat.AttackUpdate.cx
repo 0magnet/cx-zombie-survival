@@ -1,0 +1,28 @@
+package main
+
+func attackUpdate(dt f32) {
+	global player
+	if player.swing < 0.0 {
+		return
+	}
+	player.swing = player.swing + dt
+	var kind i32 = player.swingKind
+	if !player.swingHit {
+		if kind == SwingPunch && player.swing > 0.12 {
+			player.swingHit = true
+			meleeHit(1.7, 20.0, 2.5, 1, false)
+		} else if (kind == SwingKick || kind == SwingSlideKick) && player.swing > 0.18 {
+			player.swingHit = true
+			meleeHit(2.0, 30.0, 7.0, 1, true)
+		} else if kind == SwingKnife && player.swing > 0.14 {
+			player.swingHit = true
+			meleeHit(1.9, 36.0, 1.5, 1, false)
+		} else if kind == SwingAxe && player.swing > 0.3 {
+			player.swingHit = true
+			meleeHit(2.4, 62.0, 4.0, 2, false)
+		}
+	}
+	if player.swing > swingDuration(kind) {
+		player.swing = -1.0
+	}
+}

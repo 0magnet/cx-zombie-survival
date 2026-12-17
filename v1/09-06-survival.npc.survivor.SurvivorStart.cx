@@ -1,0 +1,6 @@
+package main
+
+// Where she waits: the low roof of the garage by the gas station.
+const SurvivorStartX f32 = 41.0
+const SurvivorStartY f32 = 5.0
+const SurvivorStartZ f32 = 22.0

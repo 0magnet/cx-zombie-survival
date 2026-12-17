@@ -1,0 +1,25 @@
+package main
+
+// trooperInReach is the nearest soldier in front of the player within
+// reach, and how far, or -1.
+func trooperInReach(reach f32) (i32, f32) {
+	global troopers, player
+	var best i32 = -1
+	var bestD f32 = reach
+	var fx f32 = forwardX()
+	var fz f32 = forwardZ()
+	var k i32
+	for k = 0; k < TrooperMax; k++ {
+		var s i32 = troopers[k].state
+		if s == TrooperWalk || s == TrooperAim {
+			var dx f32 = troopers[k].x - player.x
+			var dz f32 = troopers[k].z - player.z
+			var d f32 = lengthXZ(dx, dz)
+			if d < bestD && f32.abs(troopers[k].y - player.y) < 1.6 && dx * fx + dz * fz > d * 0.5 {
+				best = k
+				bestD = d
+			}
+		}
+	}
+	return best, bestD
+}

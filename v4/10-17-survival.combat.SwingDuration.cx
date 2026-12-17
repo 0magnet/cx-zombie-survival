@@ -1,0 +1,17 @@
+package main
+
+func swingDuration(kind i32) f32 {
+	if kind == SwingPunch {
+		return 0.32
+	}
+	if kind == SwingKick || kind == SwingSlideKick {
+		return 0.5
+	}
+	if kind == SwingKnife {
+		return 0.34
+	}
+	if kind == SwingAxe {
+		return 0.62
+	}
+	return 0.3
+}

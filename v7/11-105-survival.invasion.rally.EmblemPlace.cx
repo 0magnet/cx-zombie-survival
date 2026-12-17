@@ -1,0 +1,15 @@
+package main
+
+func emblemPlace(x f32, y f32, z f32, yaw f32, pitch f32, size f32) {
+	global emblemX, emblemY, emblemZ, emblemYaw, emblemPitch, emblemSize, emblemCp, emblemSp, emblemCy, emblemSy
+	emblemX = x
+	emblemY = y
+	emblemZ = z
+	emblemYaw = yaw
+	emblemPitch = pitch
+	emblemSize = size
+	emblemCp = f32.cos(pitch)
+	emblemSp = f32.sin(pitch)
+	emblemCy = f32.cos(yaw)
+	emblemSy = f32.sin(yaw)
+}

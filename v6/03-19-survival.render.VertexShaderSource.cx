@@ -1,0 +1,59 @@
+package main
+
+var vertexShaderSource str = `#version 330 core
+layout(location = 0) in vec3 vertexPosition;
+layout(location = 1) in vec4 vertexColor;
+layout(location = 2) in vec3 vertexLocal;
+uniform vec4 camera;
+uniform vec4 cameraTurn;
+uniform vec4 object;
+uniform vec4 objectTurn;
+uniform vec4 part;
+uniform vec4 partTurn;
+uniform vec4 scale;
+uniform vec4 color;
+out vec4 tint;
+out vec3 worldPosition;
+out vec3 eyePosition;
+out vec3 localPosition;
+out vec3 clipPosition;
+vec3 turnX(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
+vec3 turnY(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(p.x * c + p.z * s, p.y, -p.x * s + p.z * c); }
+vec3 turnZ(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(p.x * c - p.y * s, p.x * s + p.y * c, p.z); }
+void main() {
+	vec3 p = vertexPosition;
+	if (objectTurn.w > 1.5) {
+		// a baked model (task 00043): its parts are already placed in the
+		// object, color adds the hit flash
+		tint = vec4(vertexColor.rgb + color.rgb, vertexColor.a);
+		localPosition = vertexLocal;
+	} else {
+		tint = objectTurn.w > 0.5 ? vertexColor : color;
+		localPosition = vertexPosition;
+		p.y += scale.w;
+		p *= scale.xyz;
+		p = turnY(turnX(turnZ(p, partTurn.z), partTurn.x), partTurn.y);
+		p += part.xyz;
+	}
+	p = turnY(turnX(turnZ(p, objectTurn.y), objectTurn.x), object.w);
+	p += object.xyz;
+	vec3 v;
+	if (objectTurn.z > 0.5) {
+		v = vec3(-p.x, p.y, p.z);
+		worldPosition = camera.xyz + p;
+	} else {
+		worldPosition = p;
+		vec3 d = p - camera.xyz;
+		float cy = cos(cameraTurn.x); float sy = sin(cameraTurn.x);
+		v = vec3(d.x * cy - d.z * sy, d.y, d.x * sy + d.z * cy);
+		float cp = cos(cameraTurn.y); float sp = sin(cameraTurn.y);
+		v = vec3(v.x, v.y * cp - v.z * sp, v.y * sp + v.z * cp);
+		v = turnZ(v, camera.w);
+	}
+	eyePosition = v;
+	float zNear = 0.05;
+	float zFar = 400.0;
+	gl_Position = vec4(-v.x * cameraTurn.w / cameraTurn.z, v.y * cameraTurn.w, (v.z * (zFar + zNear) - 2.0 * zFar * zNear) / (zFar - zNear), v.z);
+	clipPosition = gl_Position.xyw;
+}
+`

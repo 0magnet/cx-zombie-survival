@@ -103,11 +103,13 @@ The calls that go from a lower system to a higher one (task 00234) are
 not import cycles while every file is package main; step 6 removes them
 when the systems become packages.
 
-## Step 2e: v1 to v7 split the same way
+## Step 2e (done): v1 to v7 split the same way
 
 First each of v1 to v7 gets the `files.txt` folder loader of v8 step 1,
 then the same split. Each version must still pass its own suite; one
-that cannot is left as it is and reported to Synth.
+that cannot is left as it is and reported to Synth. Done: all seven
+pass their suites (v1 has no tests and passed a load check); their old
+call cycles stay, since breaking them would change the saved versions.
 
 ## Step 3: main calls init, update and teardown (R08, R09, R10)
 

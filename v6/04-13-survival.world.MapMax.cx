@@ -1,0 +1,4 @@
+package main
+
+const MapMaxX f32 = 206.0
+const MapMaxZ f32 = 236.0

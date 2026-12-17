@@ -1,0 +1,12 @@
+package main
+
+// panDamage is the damage of a pan hit by tier.
+func panDamage(tier i32) f32 {
+	if tier >= PanTierChainsaw {
+		return 70.0
+	}
+	if tier == PanTierBladed {
+		return 40.0
+	}
+	return 22.0
+}

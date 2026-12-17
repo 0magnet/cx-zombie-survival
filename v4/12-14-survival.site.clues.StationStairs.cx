@@ -1,0 +1,4 @@
+package main
+
+const StationStairsX f32 = 102.5
+const StationStairsZ f32 = 70.4

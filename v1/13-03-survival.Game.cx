@@ -1,0 +1,12 @@
+package main
+
+type Game struct {
+	scene i32
+	time f32
+	frame i32
+	hudWait f32
+	sceneDone bool
+	throttleHeld bool
+	width i32
+	height i32
+}

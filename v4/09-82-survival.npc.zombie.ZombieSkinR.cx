@@ -1,0 +1,6 @@
+package main
+
+func zombieSkinR(i i32) f32 {
+	global zombies
+	return 0.48 + i32.f32(zombies[i].look % 3) * 0.04
+}

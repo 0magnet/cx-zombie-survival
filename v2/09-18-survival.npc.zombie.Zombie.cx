@@ -1,0 +1,32 @@
+package main
+
+type Zombie struct {
+	x f32
+	y f32
+	z f32
+	yaw f32
+	vx f32
+	vz f32
+	vy f32
+	hp f32
+	state i32
+	stateTime f32
+	walk f32
+	speed f32
+	look i32
+	attackWait f32
+	attackWind f32
+	head bool
+	far bool
+	armLeft bool
+	armRight bool
+	heart bool
+	fall f32
+	fallForward bool
+	wanderYaw f32
+	wanderTime f32
+	hitThisSwing bool
+	chaseTarget i32
+	jaw bool
+	kneel f32
+}

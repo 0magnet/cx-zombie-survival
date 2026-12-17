@@ -1,0 +1,17 @@
+package main
+
+func slideKicks() {
+	global player, zombies, zombieCount
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		if zombieHittable(i) && zombies[i].state != ZombieDown {
+			d := lengthXZ(zombies[i].x - player.x, zombies[i].z - player.z)
+			// v4: a wall between them stops the kick, as it stops a swing
+			if d < 1.1 && f32.abs(zombies[i].y - player.y) < 1.2 && meleeReachClear(i, d) {
+				zombieDamage(i, 25.0, player.vx * 0.6, player.vz * 0.6, true)
+				printf("@ev slidekick %d\n", i)
+				player.slideHits++
+			}
+		}
+	}
+}

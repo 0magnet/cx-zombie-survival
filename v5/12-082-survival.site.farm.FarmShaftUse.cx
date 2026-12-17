@@ -1,0 +1,40 @@
+package main
+
+func farmShaftUse() {
+	global player, farm
+	player.vx = 0.0
+	player.vy = 0.0
+	player.vz = 0.0
+	if player.under {
+		farm.hatchOpen = true
+		player.x = FarmShaftX - 1.6
+		player.y = 0.0
+		player.z = FarmShaftZ
+		player.yaw = 0.0 - Pi * 0.5
+		player.pitch = 0.0
+		undergroundSet(false)
+		companionsBring(player.x, 0.0, player.z, FarmShaftX, FarmShaftZ, false)
+		printf("@sfx clang\n")
+		printf("@ev underground 0\n")
+		printf("@ev farm shaft up\n")
+		if farm.destroyed {
+			printf("@say Up the shaft and out through a hatch in the lawn. The sky is full of them.\n")
+		} else {
+			printf("@say Up the shaft and out through a hatch in the lawn.\n")
+		}
+		return
+	}
+	player.x = FarmShaftX - 1.4
+	player.y = UnderFloor
+	player.z = FarmShaftZ + 0.6
+	player.yaw = 0.0 - Pi * 0.5
+	player.pitch = 0.0
+	undergroundSet(true)
+	companionsBring(player.x, UnderFloor, player.z, FarmShaftX, FarmShaftZ, true)
+	if !player.flashlight {
+		player.flashlight = true
+		printf("@ev flashlight 1\n")
+	}
+	printf("@ev underground 1\n")
+	printf("@ev farm shaft down\n")
+}

@@ -1,0 +1,15 @@
+package main
+
+// Perf sums frame times so the page can show and tests can read the frame
+// rate: @perf fps, update ms with its zombie and survivor parts, draw ms
+// and draws,
+// every two seconds.
+type Perf struct {
+	frames i32
+	update f32
+	ai f32
+	people f32
+	draw f32
+	wait f32
+	invasion f32
+}

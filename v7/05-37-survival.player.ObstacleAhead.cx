@@ -1,0 +1,10 @@
+package main
+
+// obstacleAhead finds a solid in front of the player between knee and
+// reach height and returns it, or -1.
+func obstacleAhead(distance f32) i32 {
+	global player
+	var px f32 = player.x + forwardX() * distance
+	var pz f32 = player.z + forwardZ() * distance
+	return solidAt(px, pz, 0.2, player.y + 0.3, player.y + 2.7)
+}

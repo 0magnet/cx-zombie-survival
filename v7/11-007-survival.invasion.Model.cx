@@ -1,0 +1,4 @@
+package main
+
+const ModelMole i32 = 11
+const ModelZeppelin i32 = 19

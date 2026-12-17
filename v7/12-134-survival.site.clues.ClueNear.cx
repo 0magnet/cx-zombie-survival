@@ -1,0 +1,13 @@
+package main
+
+// clueNear is the clue the player stands at and has not read, or -1.
+func clueNear() i32 {
+	global clueFound, clueX, clueY, clueZ
+	var k i32
+	for k = 0; k < ClueCount; k++ {
+		if !clueFound[k] && nearPoint(clueX[k], clueY[k], clueZ[k], 2.2) {
+			return k
+		}
+	}
+	return -1
+}

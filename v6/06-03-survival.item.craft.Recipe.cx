@@ -1,0 +1,5 @@
+package main
+
+const RecipeBandage i32 = 0
+const RecipePlates i32 = 3
+const RecipeCount i32 = 4

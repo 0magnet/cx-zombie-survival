@@ -1,0 +1,41 @@
+package main
+
+// foodUpdate eats a can on V and heals slowly, so finishers stay the fast
+// way to heal. L switches the flashlight.
+func foodUpdate(dt f32) {
+	global player, inventory, renderer, bus
+	if keyPressed(KeyEat) && player.state != StateDead {
+		if inventory[ItemFood] <= 0 {
+			printf("@say Nothing to eat.\n")
+		} else if player.hp + player.eatLeft >= 100.0 {
+			printf("@say Not hungry now.\n")
+		} else {
+			inventory[ItemFood] = inventory[ItemFood] - 1
+			player.eatLeft = player.eatLeft + 30.0
+			printf("@sfx eat\n")
+			printf("@say Cold out of the can. +30 health, slowly.\n")
+			printf("@ev eat %d\n", inventory[ItemFood])
+		}
+	}
+	if player.eatLeft > 0.0 && player.state != StateDead {
+		var step f32 = f32.min(player.eatLeft, 6.0 * dt)
+		player.eatLeft = player.eatLeft - step
+		playerHeal(step)
+	}
+	if keyPressed(KeyLight) {
+		if inventory[ItemFlashlight] <= 0 {
+			printf("@say No flashlight.\n")
+		} else {
+			player.flashlight = !player.flashlight
+			printf("@sfx click\n")
+			printf("@ev flashlight %d\n", boolNumber(player.flashlight))
+		}
+	}
+	renderer.beam = 0.0
+	if player.flashlight && inventory[ItemFlashlight] > 0 {
+		renderer.beam = 1.0
+	}
+	if bus.mounted {
+		renderer.beam = 1.7
+	}
+}

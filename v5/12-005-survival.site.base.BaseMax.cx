@@ -1,0 +1,4 @@
+package main
+
+const BaseMaxX f32 = 148.0
+const BaseMaxZ f32 = -34.0

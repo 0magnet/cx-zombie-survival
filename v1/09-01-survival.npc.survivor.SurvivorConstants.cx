@@ -1,0 +1,9 @@
+package main
+
+// Survivor types from Synth's design. v1 has the panicky type: she runs,
+// stops, screams and attacks in bursts, and follows the player once found.
+// The berserker and girl boss types come in v2. The girl boss comes from
+// 1950s posters and media: red or blue hair, she shouts "You won't oppress
+// me!", charges any zombie in view and does the opposite of what she is told.
+const SurvivorPanicky i32 = 0
+const SurvivorBerserker i32 = 1

@@ -1,0 +1,7 @@
+package main
+
+import "sys/gl"
+
+func viewSpaceBegin() {
+	gl.Clear(gl.DEPTH_BUFFER_BIT)
+}

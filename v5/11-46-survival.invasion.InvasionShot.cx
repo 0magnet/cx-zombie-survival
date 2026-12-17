@@ -1,0 +1,60 @@
+package main
+
+// invasionShot takes a pistol round from o along d if it hits an invader,
+// a mole tank, a zeppelin or a feed tank before limit.
+func invasionShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) bool {
+	global troopers, moles, invasion
+	var bestKind i32 = -1
+	var best i32 = -1
+	var bestT f32 = limit
+	if invasion.on {
+		var k i32
+		for k = 0; k < TrooperMax; k++ {
+			var s i32 = troopers[k].state
+			if s == TrooperWalk || s == TrooperAim {
+				var t f32 = raySphere(ox, oy, oz, dx, dy, dz, troopers[k].x, troopers[k].y + 1.2, troopers[k].z, 0.45)
+				if t > 0.0 && t < bestT {
+					bestKind = 0
+					best = k
+					bestT = t
+				}
+			}
+		}
+		for k = 0; k < MoleMax; k++ {
+			if moles[k].state == MoleDrive || moles[k].state == MoleRise {
+				var t f32 = raySphere(ox, oy, oz, dx, dy, dz, moles[k].x, moles[k].y + 1.3, moles[k].z, 1.9)
+				if t > 0.0 && t < bestT {
+					bestKind = 1
+					best = k
+					bestT = t
+				}
+			}
+		}
+		zk, zt := zeppelinShot(ox, oy, oz, dx, dy, dz, bestT)
+		if zk >= 0 {
+			bestKind = 2
+			best = zk
+			bestT = zt
+		}
+	}
+	fk, ftt := farmTankShot(ox, oy, oz, dx, dy, dz, bestT)
+	if fk >= 0 {
+		bestKind = 3
+		best = fk
+		bestT = ftt
+	}
+	if bestKind == 0 {
+		printf("@ev shot invader %d\n", best)
+		trooperDamage(best, 45.0, dx * 3.0, dz * 3.0)
+	} else if bestKind == 1 {
+		printf("@ev shot mole %d\n", best)
+		moleDamage(best, 30.0)
+	} else if bestKind == 2 {
+		printf("@ev shot zeppelin %d\n", best)
+		zeppelinDamage(best, 25.0)
+	} else if bestKind == 3 {
+		printf("@ev shot farm tank %d\n", best)
+		farmTankDamage(best, 30.0)
+	}
+	return bestKind >= 0
+}

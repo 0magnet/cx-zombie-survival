@@ -1,0 +1,16 @@
+package main
+
+func gliderMount() {
+	global glider, player
+	glider.mounted = true
+	glider.y = glider.y + 1.3
+	glider.speed = 10.5
+	glider.climb = 0.0
+	glider.pitch = 0.0
+	glider.roll = 0.0
+	player.state = StateGlide
+	player.stateTime = 0.0
+	player.radioOut = false
+	player.swing = -1.0
+	printf("@say Run, push, and you are off the edge. W opens the throttle.\n")
+}

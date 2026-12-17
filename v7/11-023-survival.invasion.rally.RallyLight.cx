@@ -1,0 +1,3 @@
+package main
+
+const RallyLightCount i32 = 12

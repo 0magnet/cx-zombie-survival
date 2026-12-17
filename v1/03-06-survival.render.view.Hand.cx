@@ -1,0 +1,5 @@
+package main
+
+const HandR f32 = 0.9
+const HandG f32 = 0.72
+const HandB f32 = 0.6

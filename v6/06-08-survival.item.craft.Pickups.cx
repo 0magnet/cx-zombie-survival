@@ -1,0 +1,3 @@
+package main
+
+var pickups [48]Pickup

@@ -1,0 +1,23 @@
+package main
+
+// zombieWakeNear is whether a sleeping zombie has a survivor the zombies
+// go for, or a soldier on his feet, within 14 meters (task 00024).
+func zombieWakeNear(i i32) bool {
+	global zombies, preyX, preyY, preyZ, preyCount, soldiers, soldierCount
+	var zx f32 = zombies[i].x
+	var zz f32 = zombies[i].z
+	var k i32
+	for k = 0; k < preyCount; k++ {
+		if f32.abs(preyX[k] - zx) < 14.0 && f32.abs(preyZ[k] - zz) < 14.0 && f32.abs(preyY[k] - zombies[i].y) < 4.0 {
+			return true
+		}
+	}
+	if zx > BaseMinX - 14.0 && zx < BaseMaxX + 14.0 && zz > BaseMinZ - 14.0 && zz < BaseMaxZ + 14.0 {
+		for k = 0; k < soldierCount; k++ {
+			if !soldiers[k].down && f32.abs(soldiers[k].x - zx) < 14.0 && f32.abs(soldiers[k].z - zz) < 14.0 {
+				return true
+			}
+		}
+	}
+	return false
+}

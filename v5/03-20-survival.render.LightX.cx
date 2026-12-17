@@ -1,0 +1,3 @@
+package main
+
+var lightX [96]f32

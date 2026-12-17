@@ -1,0 +1,44 @@
+package main
+
+func zombiesUpdate(dt f32) {
+	global zombies, zombieCount, groanWait, game
+	groanWait = groanWait - dt
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		// far zombies are in the fog, so they think every fourth frame
+		if !zombies[i].far {
+			zombieUpdate(i, dt)
+		} else if (i + game.frame) % 4 == 0 {
+			zombieUpdate(i, dt * 4.0)
+		}
+	}
+	// keep them from walking into each other
+	for i = 0; i < zombieCount; i++ {
+		if zombies[i].state == ZombieChase {
+			var j i32
+			for j = i + 1; j < zombieCount; j++ {
+				if zombies[j].state == ZombieChase {
+					var dx f32 = zombies[j].x - zombies[i].x
+					var dz f32 = zombies[j].z - zombies[i].z
+					if f32.abs(dx) < 0.7 && f32.abs(dz) < 0.7 {
+						push := 0.35 * dt * 4.0
+						if dx >= 0.0 {
+							zombies[i].x = zombies[i].x - push
+							zombies[j].x = zombies[j].x + push
+						} else {
+							zombies[i].x = zombies[i].x + push
+							zombies[j].x = zombies[j].x - push
+						}
+						if dz >= 0.0 {
+							zombies[i].z = zombies[i].z - push
+							zombies[j].z = zombies[j].z + push
+						} else {
+							zombies[i].z = zombies[i].z + push
+							zombies[j].z = zombies[j].z - push
+						}
+					}
+				}
+			}
+		}
+	}
+}

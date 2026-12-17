@@ -1,0 +1,6 @@
+package main
+
+func forwardZ() f32 {
+	global player
+	return f32.cos(player.yaw)
+}

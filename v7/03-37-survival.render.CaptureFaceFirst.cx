@@ -1,0 +1,6 @@
+package main
+
+// captureFaceFirst and captureFaceCount pick the faces a captured part
+// keeps: all 36 corners, or from 24 the +z face (6) or both z faces (12),
+// for flat plates whose edges never show. A part costs its corners.
+var captureFaceFirst i32 = 0

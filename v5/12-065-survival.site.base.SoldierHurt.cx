@@ -1,0 +1,16 @@
+package main
+
+// soldierHurt is a zombie's blow on soldier s. At no health the soldier
+// is down and fights no more.
+func soldierHurt(s i32, amount f32) {
+	global soldiers
+	if soldiers[s].down {
+		return
+	}
+	soldiers[s].hp = soldiers[s].hp - amount
+	printf("@ev soldier hurt %d %d\n", s, roundI(f32.max(0.0, soldiers[s].hp)))
+	if soldiers[s].hp <= 0.0 {
+		soldiers[s].down = true
+		printf("@ev soldier down %d\n", s)
+	}
+}

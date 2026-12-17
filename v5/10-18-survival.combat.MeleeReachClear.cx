@@ -1,0 +1,14 @@
+package main
+
+// meleeReachClear is true when no wall stands between the player and
+// zombie i, d away, at chest height of the higher of the two.
+func meleeReachClear(i i32, d f32) bool {
+	global player, zombies
+	if d < 0.05 {
+		return true
+	}
+	var dx f32 = (zombies[i].x - player.x) / d
+	var dz f32 = (zombies[i].z - player.z) / d
+	var y f32 = f32.max(player.y, zombies[i].y) + 1.2
+	return rayHitDistance(player.x, y, player.z, dx, 0.0, dz, d) >= d - 0.25
+}

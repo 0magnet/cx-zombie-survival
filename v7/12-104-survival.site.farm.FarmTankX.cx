@@ -1,0 +1,3 @@
+package main
+
+var farmTankX [3]f32 = [3]f32{160.0, 172.0, 184.0}

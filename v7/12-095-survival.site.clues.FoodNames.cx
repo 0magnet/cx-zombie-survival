@@ -1,0 +1,12 @@
+package main
+
+// ===================================================================
+// FOOD BRANDS, made up for v4. Placeholders until Synth names them
+// (tasks/0017). One is picked in turn for each can the player takes.
+// ===================================================================
+var foodNames [4]str = [4]str{
+	"MERRIWELL PORK AND BEANS",
+	"GLEE-KIST CLING PEACHES",
+	"ATOMIC ANDY'S LUNCHEON LOAF",
+	"CAPTAIN KETTLE TOMATO SOUP",
+}

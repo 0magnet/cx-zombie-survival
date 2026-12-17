@@ -1,0 +1,7 @@
+package main
+
+const DockX0 f32 = 35.0
+const DockX1 f32 = 45.0
+const DockZ0 f32 = 183.5
+const DockZ1 f32 = 188.5
+const DockTop f32 = 0.4

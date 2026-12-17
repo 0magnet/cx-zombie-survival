@@ -1,0 +1,14 @@
+package main
+
+func signsPrepare() {
+	global signTexts, neonTexts
+	var s i32
+	for s = 0; s < SignCount; s++ {
+		var text str = signTexts[s]
+		signPack(s, text)
+	}
+	for s = 0; s < NeonSignCount; s++ {
+		var neon str = neonTexts[s]
+		signPack(NeonSignFirst + s, neon)
+	}
+}

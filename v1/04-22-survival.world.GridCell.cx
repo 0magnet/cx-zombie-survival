@@ -1,0 +1,12 @@
+package main
+
+func gridCell(v f32) i32 {
+	c := f32.i32((v + MapEdge + 2.0) / GridSize)
+	if c < 0 {
+		return 0
+	}
+	if c >= GridCells {
+		return GridCells - 1
+	}
+	return c
+}

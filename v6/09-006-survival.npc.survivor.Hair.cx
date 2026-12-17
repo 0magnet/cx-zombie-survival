@@ -1,0 +1,4 @@
+package main
+
+const HairRed i32 = 0
+const HairBlue i32 = 1

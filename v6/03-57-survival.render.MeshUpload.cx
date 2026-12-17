@@ -1,0 +1,22 @@
+package main
+
+import "sys/gl"
+
+// meshUpload sends the unit cube, the wedge and the baked models to the
+// shared vertex buffer. modelsBake calls it once the models are captured.
+func meshUpload() {
+	global capture, renderer
+	gl.BindVertexArray(renderer.vertexArray)
+	gl.BindBuffer(gl.ARRAY_BUFFER, renderer.vertexBuffer)
+	gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
+	gl.EnableVertexAttribArray(0)
+	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 40, 0)
+	gl.EnableVertexAttribArray(1)
+	gl.VertexAttribPointerI32(1, 4, gl.FLOAT, false, 40, 12)
+	gl.EnableVertexAttribArray(2)
+	gl.VertexAttribPointerI32(2, 3, gl.FLOAT, false, 40, 28)
+	var empty []ui8
+	capture.bytes = empty
+	capture.on = false
+	capture.local = false
+}

@@ -1,0 +1,23 @@
+package main
+
+// angleOfVector is atan2(y, x).
+func angleOfVector(y f32, x f32) f32 {
+	ax := f32.abs(x)
+	ay := f32.abs(y)
+	if ax < 0.000001 && ay < 0.000001 {
+		return 0.0
+	}
+	var r f32
+	if ax >= ay {
+		r = arcTangentUnit(ay / ax)
+	} else {
+		r = Pi * 0.5 - arcTangentUnit(ax / ay)
+	}
+	if x < 0.0 {
+		r = Pi - r
+	}
+	if y < 0.0 {
+		r = 0.0 - r
+	}
+	return r
+}

@@ -1,0 +1,22 @@
+package main
+
+func survivorScream(i i32) {
+	global survivors
+	survivors[i].line = (survivors[i].line + 1) % 5
+	var line i32 = survivors[i].line
+	if line == 0 {
+		survivorSay(i, "Eeeeek!")
+	} else if line == 1 {
+		survivorSay(i, "Goodness gracious, they're everywhere!")
+	} else if line == 2 {
+		survivorSay(i, "Oh my stars, oh my stars!")
+	} else if line == 3 {
+		survivorSay(i, "I set my hair this morning and now THIS!")
+	} else {
+		survivorSay(i, "Don't just stand there, do something!")
+	}
+	printf("@sfx scream\n")
+	var x f32 = survivors[i].x
+	var z f32 = survivors[i].z
+	zombiesAlert(x, z, 14.0)
+}

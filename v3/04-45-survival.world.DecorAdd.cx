@@ -1,0 +1,7 @@
+package main
+
+func decorAdd(x0 f32, z0 f32, w f32, d f32, y0 f32, h f32, r f32, g f32, b f32, material f32) {
+	global solids, solidCount
+	solidAdd(x0, z0, w, d, y0, h, r, g, b, material, KindBox)
+	solids[solidCount - 1].solid = false
+}

@@ -1,0 +1,12 @@
+package main
+
+func keyAxis(plus i32, minus i32) f32 {
+	v := 0.0
+	if keyDown(plus) {
+		v = v + 1.0
+	}
+	if keyDown(minus) {
+		v = v - 1.0
+	}
+	return v
+}

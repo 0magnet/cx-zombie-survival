@@ -1,0 +1,47 @@
+package main
+
+// parkourStart starts a vault over a low wall or a climb onto a higher
+// one in front of the player, and reports whether it did.
+func parkourStart() bool {
+	global player, solids
+	k := obstacleAhead(0.75)
+	if k < 0 {
+		return false
+	}
+	var top f32 = solids[k].y1
+	rise := top - player.y
+	fx := forwardX()
+	fz := forwardZ()
+	if solidAt(player.x + fx * 0.75, player.z + fz * 0.75, 0.2, top + 0.05, top + 1.8) >= 0 {
+		return false
+	}
+	player.fromX = player.x
+	player.fromY = player.y
+	player.fromZ = player.z
+	player.stateTime = 0.0
+	if rise <= 1.35 {
+		player.state = StateVault
+		player.peakY = top + 0.3
+		beyond := groundAt(player.x + fx * 2.1, player.z + fz * 2.1, BodyRadius, top + 0.1, 0.1)
+		if solidAt(player.x + fx * 2.1, player.z + fz * 2.1, BodyRadius, beyond + StepHeight, beyond + BodyHeight) < 0 && beyond < top - 0.05 {
+			player.toX = player.x + fx * 2.1
+			player.toZ = player.z + fz * 2.1
+			player.toY = beyond
+		} else {
+			player.toX = player.x + fx * 1.0
+			player.toZ = player.z + fz * 1.0
+			player.toY = top
+		}
+		printf("@sfx jump\n")
+		return true
+	}
+	if rise <= 2.6 {
+		player.state = StateClimb
+		player.toX = player.x + fx * 0.95
+		player.toZ = player.z + fz * 0.95
+		player.toY = top
+		printf("@sfx jump\n")
+		return true
+	}
+	return false
+}

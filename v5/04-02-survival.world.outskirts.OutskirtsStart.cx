@@ -1,0 +1,8 @@
+package main
+
+// The first stretch of the outskirts, east of the city past the ring road:
+// the avenue runs on between lawns, small houses with picket fences, a
+// diner, a motel, a hardware store with a workbench and a lumber yard. A
+// barricade closes the road for now; the countryside comes later.
+
+const OutskirtsStartX f32 = 88.0

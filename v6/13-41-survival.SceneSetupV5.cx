@@ -1,0 +1,169 @@
+package main
+
+// sceneSetupV5 sets up the scenes of the v5 features: the farm, the
+// trigger and the invasion, and the tasks of the v4 review.
+func sceneSetupV5(scene i32) {
+	global player, generator, farm, survivors, zombies, zombieCount, inventory, bus, game, soldierCount, moles, troopers, zeppelins
+	if scene == SceneFarmDoor || scene == SceneFarmWalk {
+		// on the sewer walkway at the blast door, facing it
+		zombiesClear(172.0, 60.0, 24.0)
+		sceneUnderPlace(172.2, 59.4, Pi)
+		generator.spawnWait = 600.0
+		if scene == SceneFarmWalk {
+			generator.hp = 0.0
+			generator.broken = true
+		}
+	}
+	if scene == SceneFarm || scene == SceneFarmView {
+		zombiesClear(172.0, 50.0, 40.0)
+		generator.hp = 0.0
+		generator.broken = true
+		player.axe = true
+		player.weapon = WeaponAxe
+		farm.spawnWait = 600.0
+		if scene == SceneFarm {
+			// at the first feed tank; the scene walks the player from tank to
+			// tank and to the shaft, the test swings the axe
+			game.trailStep = 0
+			game.trailWait = 0.0
+			sceneUnderPlace(160.0, 38.7, Pi)
+		} else {
+			farm.spawnWait = 1.0
+			sceneUnderPlace(172.2, 55.8, Pi)
+			player.pitch = 0.02
+			zombieAddAt(166.5, UnderFloor, 45.5, 3)
+			zombies[zombieCount - 1].state = ZombieChase
+			zombies[zombieCount - 1].fromBelow = true
+			zombieAddAt(176.5, UnderFloor, 40.0, 6)
+			zombies[zombieCount - 1].state = ZombieChase
+			zombies[zombieCount - 1].fromBelow = true
+		}
+	}
+	if scene == SceneFarmShaft {
+		// the farm has just blown; at the foot of the shaft
+		zombiesClear(172.0, 50.0, 40.0)
+		generator.hp = 0.0
+		generator.broken = true
+		sceneUnderPlace(190.0, 35.4, 0.0 - Pi * 0.5)
+		farmDestroy()
+	}
+	if scene == SceneInvasion || scene == SceneMole || scene == SceneZeppelin || scene == SceneTroopers || scene == SceneMoleKill {
+		// on the outskirts avenue, looking east down the road
+		zombiesClear(140.0, -2.0, 45.0)
+		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.0)
+		invasionSceneStart()
+	}
+	if scene == SceneInvasion {
+		player.pitch = 0.2
+		invasionStage(true)
+	}
+	if scene == SceneInvasionCity {
+		zombiesClear(2.0, 10.0, 16.0)
+		playerPlace(2.5, 0.0, 6.0, yawToward(-0.3, 1.0), 0.2)
+		invasionSceneStart()
+		invasionStage(true)
+	}
+	if scene == SceneMole {
+		moleAt(0, 140.0, -2.0, 0.0 - Pi * 0.5, MoleDig)
+	}
+	if scene == SceneMoleKill {
+		player.axe = true
+		player.weapon = WeaponAxe
+		moleAt(0, 125.4, -2.0, 0.0 - Pi * 0.5, MoleDrive)
+		moles[0].hp = 100.0
+		moles[0].shotWait = 600.0
+	}
+	if scene == SceneZeppelin {
+		// one zeppelin ahead and low on health, in the sights; a second one
+		// coming from behind to bomb the road
+		player.weapon = WeaponPistol
+		player.ammo = 12
+		player.pitch = 0.9
+		zeppelinAt(0, 150.0, 32.0, -2.0, 0.0 - Pi * 0.5)
+		zeppelins[0].hp = 20.0
+		zeppelinAt(1, 70.0, 32.0, -2.0, Pi * 0.5)
+	}
+	if scene == SceneTroopers {
+		// a squad down the road, and one soldier right in front
+		player.axe = true
+		player.weapon = WeaponAxe
+		trooperAdd(136.0, -4.0)
+		trooperAdd(136.0, 0.0)
+		trooperAdd(123.3, -2.0)
+		troopers[2].shotWait = 600.0
+	}
+	if scene == SceneBaseInvasion {
+		// invaders inside the gate, the soldiers fight them
+		zombiesClear(128.0, -45.0, 20.0)
+		playerPlace(128.0, 0.0, -27.0, Pi, -0.04)
+		invasionSceneStart()
+		trooperAdd(127.0, -46.0)
+		trooperAdd(130.0, -47.0)
+	}
+	if scene == SceneBusBomb {
+		soldierCount = 0
+		zombiesClear(128.0, -60.0, 26.0)
+		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
+		busMount()
+		bus.hp = 30.0
+		invasionSceneStart()
+		game.trailWait = 1.0
+	}
+	if scene == SceneTowerView {
+		// on the guard tower platform, looking out over the wire (00029)
+		playerPlace(134.5, 4.0, -36.0, 0.0, 0.0)
+		printf("@ev tower light below eye %d\n", roundI((player.y + player.eye - TowerLightTop) * 10.0))
+	}
+	if scene == SceneCompanionBus {
+		// the panicky survivor follows the player to the bus door (00028)
+		soldierCount = 0
+		zombiesClear(128.0, -60.0, 26.0)
+		survivorPlace(0, 124.0, -71.4, true)
+		survivors[0].order = OrderFollow
+		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
+	}
+	if scene == SceneCompanionStairs {
+		zombiesClear(36.0, -8.0, 16.0)
+		survivorPlace(0, 36.5, -3.5, true)
+		survivors[0].order = OrderFollow
+		inventory[ItemFlashlight] = 1
+		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
+	}
+	if scene == SceneZombieWake {
+		// a companion told to stay far from the player, a zombie asleep
+		// beside her (00024)
+		zombiesClear(42.0, -17.0, 20.0)
+		survivorPlace(1, 42.0, -17.0, true)
+		survivors[1].order = OrderStay
+		zombieAdd(38.0, -17.0, 2)
+		zombies[zombieCount - 1].state = ZombieIdle
+		zombies[zombieCount - 1].speed = 1.8
+		printf("@ev sleeper %d\n", zombieCount - 1)
+		playerPlace(104.0, 0.0, -2.0, Pi * 0.5, 0.0)
+	}
+	if scene == SceneGirlBossView {
+		// she looks up the street; one zombie is in the player's view, a
+		// nearer one is behind the player (00026)
+		zombiesClear(42.0, -10.0, 26.0)
+		survivors[1].yaw = 0.0
+		survivors[1].scanWait = 0.5
+		playerPlace(42.0, 0.0, -11.0, 0.0, 0.0)
+		meleeDummyAdd(40.0, -2.0, "seen")
+		meleeDummyAdd(48.0, -12.0, "unseen")
+	}
+	if scene == SceneInvasionView {
+		// for screenshots: the invasion on the avenue in view, nobody firing
+		zombiesClear(130.0, -2.0, 40.0)
+		playerPlace(150.0, 0.0, -2.0, 0.0 - Pi * 0.5, 0.16)
+		invasionSceneStart()
+		invasionStage(false)
+		zeppelins[0].yaw = zeppelins[0].yaw + Pi * 0.5
+		zeppelinAt(0, 108.0, 24.0, -12.0, 0.0)
+		moles[1].yaw = moles[1].yaw + 0.9
+		var k i32
+		for k = 0; k < TrooperMax; k++ {
+			troopers[k].shotWait = 600.0
+		}
+		moles[1].shotWait = 600.0
+	}
+}

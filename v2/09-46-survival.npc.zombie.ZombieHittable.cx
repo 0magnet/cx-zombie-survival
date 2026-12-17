@@ -1,0 +1,7 @@
+package main
+
+func zombieHittable(i i32) bool {
+	global zombies
+	var s i32 = zombies[i].state
+	return s == ZombieIdle || s == ZombieChase || s == ZombieStagger || s == ZombieDown
+}

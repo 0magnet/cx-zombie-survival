@@ -1,0 +1,7 @@
+package main
+
+// hudSendV6 sends the boat, the dock it is at and the goal.
+func hudSendV6() {
+	global boat, story
+	printf("@hud boat %d dock %d bs %d goal %d base %d\n", boolNumber(boat.mounted), boatNearDock(), f32.i32(boat.speed), story.goal, boolNumber(story.inBase))
+}

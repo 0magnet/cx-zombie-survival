@@ -1,0 +1,3 @@
+package main
+
+const SceneNightStreet i32 = 29

@@ -1,0 +1,24 @@
+package main
+
+// underDraw draws what moves or changes below: the generator and the
+// station name boards.
+func underDraw(cameraX f32, cameraZ f32, time f32) {
+	global player
+	if !player.under {
+		return
+	}
+	var f f32 = UnderFloor
+	if cameraX < 143.0 {
+		signSet(StationSignFirst)
+		objectSet(112.0, f + 2.4, 71.93, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, MaterialSign)
+		objectSet(127.0, f + 2.4, 71.93, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, MaterialSign)
+		objectSet(120.0, f + 2.4, 50.17, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, MaterialSign)
+	}
+	if lengthXZ(GeneratorX - cameraX, GeneratorZ - cameraZ) > 40.0 {
+		return
+	}
+	generatorDraw(time)
+}

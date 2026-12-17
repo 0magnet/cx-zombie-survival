@@ -1,0 +1,7 @@
+package main
+
+func playerLook(scale f32) {
+	global player, input
+	player.yaw = angleWrap(player.yaw - input.lookX * 0.0024 * scale)
+	player.pitch = clampF(player.pitch - input.lookY * 0.0024 * scale, -1.45, 1.45)
+}

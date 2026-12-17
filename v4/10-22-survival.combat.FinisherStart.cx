@@ -1,0 +1,33 @@
+package main
+
+// finisherStart grabs a weak zombie for a finisher. The kinds take turns.
+func finisherStart(i i32) {
+	global player, zombies
+	player.state = StateFinisher
+	player.stateTime = 0.0
+	player.finisherTarget = i
+	player.finisherKind = player.finisherNext
+	player.finisherNext = (player.finisherNext + 1) % FinisherCount
+	printf("@ev finisher %d\n", player.finisherKind)
+	player.swing = -1.0
+	player.radioOut = false
+	player.vx = 0.0
+	player.vz = 0.0
+	zombies[i].state = ZombieHeld
+	zombies[i].stateTime = 0.0
+	// Put the zombie close in front, facing the player. v4: not into a
+	// wall, where neither of them could move again.
+	fx := forwardX()
+	fz := forwardZ()
+	var room f32 = rayHitDistance(player.x, player.y + 1.0, player.z, fx, 0.0, fz, 3.0)
+	var hold f32 = clampF(room - 0.32, 0.6, 1.1)
+	player.finisherRoom = room
+	zombies[i].x = player.x + fx * hold
+	zombies[i].z = player.z + fz * hold
+	zombies[i].y = player.y
+	zombies[i].yaw = yawToward(0.0 - fx, 0.0 - fz)
+	player.fromY = player.pitch
+	player.fromX = player.x
+	player.fromZ = player.z
+	printf("@sfx groan\n")
+}

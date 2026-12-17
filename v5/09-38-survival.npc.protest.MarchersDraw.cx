@@ -1,0 +1,20 @@
+package main
+
+func marchersDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
+	global marchers
+	var k i32
+	for k = 0; k < MarcherMax; k++ {
+		var mx f32 = marchers[k].x
+		var mz f32 = marchers[k].z
+		dx := mx - cameraX
+		dz := mz - cameraZ
+		d := dx * dx + dz * dz
+		if d < 70.0 * 70.0 && dx * fx + dz * fz > -6.0 {
+			if d < 26.0 * 26.0 {
+				marcherDraw(k, time)
+			} else {
+				marcherFarDraw(k)
+			}
+		}
+	}
+}

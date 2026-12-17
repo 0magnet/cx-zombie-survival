@@ -1,0 +1,4 @@
+package main
+
+const SceneHallView i32 = 93
+const SceneHallStatue i32 = 94

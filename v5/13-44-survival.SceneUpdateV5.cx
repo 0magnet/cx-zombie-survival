@@ -1,0 +1,37 @@
+package main
+
+// sceneUpdateV5 drives the v5 scenes that move the player on: the farm
+// scene walks from tank to tank and on to the shaft, and the bus scene
+// sets off its blasts.
+func sceneUpdateV5(scene i32) {
+	global game, farmTankHp, farm, bus
+	if scene == SceneFarm {
+		var step i32 = game.trailStep
+		if step < 3 && farmTankHp[step] <= 0.0 {
+			game.trailWait = game.trailWait + game.frameTime
+			if game.trailWait > 0.6 {
+				game.trailWait = 0.0
+				step++
+				game.trailStep = step
+				if step == 1 {
+					playerPlace(172.0, UnderFloor, 37.7, Pi, 0.0)
+				} else if step == 2 {
+					playerPlace(184.0, UnderFloor, 38.7, Pi, 0.0)
+				}
+				printf("@ev farm step %d\n", step)
+			}
+		}
+		if step == 3 && farm.destroyed && farm.blastTime > 1.5 {
+			game.trailStep = 4
+			playerPlace(190.0, UnderFloor, 35.4, 0.0 - Pi * 0.5, 0.0)
+			printf("@ev farm at shaft\n")
+		}
+	}
+	if scene == SceneBusBomb && bus.mounted {
+		game.trailWait = game.trailWait - game.frameTime
+		if game.trailWait <= 0.0 {
+			game.trailWait = 1.2
+			invasionBlast(bus.x + 4.0, 0.0, bus.z, 6.0, 38.0)
+		}
+	}
+}

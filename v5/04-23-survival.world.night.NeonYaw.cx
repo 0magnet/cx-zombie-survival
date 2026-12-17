@@ -1,0 +1,3 @@
+package main
+
+var neonYaw [8]f32

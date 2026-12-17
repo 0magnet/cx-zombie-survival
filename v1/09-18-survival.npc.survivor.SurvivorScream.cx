@@ -1,0 +1,19 @@
+package main
+
+func survivorScream() {
+	global survivor
+	survivor.line = (survivor.line + 1) % 5
+	if survivor.line == 0 {
+		survivorSay("Eeeeek!")
+	} else if survivor.line == 1 {
+		survivorSay("Goodness gracious, they're everywhere!")
+	} else if survivor.line == 2 {
+		survivorSay("Oh my stars, oh my stars!")
+	} else if survivor.line == 3 {
+		survivorSay("I set my hair this morning and now THIS!")
+	} else {
+		survivorSay("Don't just stand there, do something!")
+	}
+	printf("@sfx scream\n")
+	zombiesAlert(survivor.x, survivor.z, 14.0)
+}

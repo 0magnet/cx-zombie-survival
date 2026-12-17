@@ -1,0 +1,3 @@
+package main
+
+const LightShaderCount i32 = 12

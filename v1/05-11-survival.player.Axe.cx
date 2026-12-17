@@ -1,0 +1,4 @@
+package main
+
+const AxeX f32 = -29.0
+const AxeZ f32 = -26.5

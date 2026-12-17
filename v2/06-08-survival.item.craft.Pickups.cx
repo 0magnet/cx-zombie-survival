@@ -1,0 +1,3 @@
+package main
+
+var pickups [32]Pickup

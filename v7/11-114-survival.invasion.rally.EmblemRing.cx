@@ -1,0 +1,11 @@
+package main
+
+// emblemRing draws a ring of radius in n strokes.
+func emblemRing(radius f32, width f32, n i32, layer f32, r f32, g f32, b f32, material f32) {
+	var j i32
+	for j = 0; j < n; j++ {
+		var a0 f32 = i32.f32(j) / i32.f32(n) * Pi * 2.0
+		var a1 f32 = i32.f32(j + 1) / i32.f32(n) * Pi * 2.0
+		emblemBar(f32.cos(a0) * radius, f32.sin(a0) * radius, f32.cos(a1) * radius, f32.sin(a1) * radius, width, layer, r, g, b, material)
+	}
+}

@@ -1,0 +1,3 @@
+package main
+
+var lightG [96]f32

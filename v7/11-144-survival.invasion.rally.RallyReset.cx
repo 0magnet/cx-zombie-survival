@@ -1,0 +1,11 @@
+package main
+
+func rallyReset() {
+	global rallyLightOn, lightY, lightPower, rallyLightFirst
+	rallyLightOn = false
+	var k i32
+	for k = 0; k < RallyLightCount; k++ {
+		lightY[rallyLightFirst + k] = -200.0
+		lightPower[rallyLightFirst + k] = 0.0
+	}
+}

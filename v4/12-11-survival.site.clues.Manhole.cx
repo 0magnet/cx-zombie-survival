@@ -1,0 +1,5 @@
+package main
+
+// The manhole the zombies climb out of while the generator runs.
+const ManholeX f32 = 3.2
+const ManholeZ f32 = -26.0

@@ -1,0 +1,3 @@
+package main
+
+const ModelStreetDressing i32 = 71

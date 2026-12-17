@@ -1,0 +1,6 @@
+package main
+
+func modelEnd(id i32) {
+	global capture, modelFirst, modelCount
+	modelCount[id] = capture.vertices - modelFirst[id]
+}

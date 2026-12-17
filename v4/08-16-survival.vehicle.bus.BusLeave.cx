@@ -1,0 +1,32 @@
+package main
+
+// busLeave lets the player out by the door, or by the other side when
+// something stands there.
+func busLeave() {
+	global bus, player
+	if !bus.mounted {
+		return
+	}
+	bus.mounted = false
+	bus.speed = 0.0
+	printf("@engine 0\n")
+	bus.engineSent = 0.0
+	if player.state == StateDead {
+		return
+	}
+	player.state = StateWalk
+	var ox f32 = busPointX(2.6, -2.0)
+	var oz f32 = busPointZ(2.6, -2.0)
+	if solidAt(ox, oz, BodyRadius, 0.4, 1.7) >= 0 {
+		ox = busPointX(2.6, 2.0)
+		oz = busPointZ(2.6, 2.0)
+	}
+	player.x = ox
+	player.z = oz
+	player.y = groundAt(ox, oz, BodyRadius, 0.5, StepHeight)
+	player.yaw = bus.yaw
+	player.vx = 0.0
+	player.vz = 0.0
+	player.vy = 0.0
+	printf("@ev bus leave\n")
+}

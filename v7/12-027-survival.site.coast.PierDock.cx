@@ -1,0 +1,4 @@
+package main
+
+const PierDockX f32 = 21.0
+const PierDockZ f32 = 152.0

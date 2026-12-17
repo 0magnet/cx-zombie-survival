@@ -1,0 +1,29 @@
+package main
+
+func survivorsUpdate(dt f32) {
+	global survivors, survivorCount
+	if keyPressed(KeyFollow) {
+		survivorsOrder(OrderFollow)
+	}
+	if keyPressed(KeyStay) {
+		survivorsOrder(OrderStay)
+	}
+	companionsRide()
+	var i i32
+	for i = 0; i < survivorCount; i++ {
+		survivors[i].sayWait = survivors[i].sayWait - dt
+		if survivors[i].riding {
+			survivors[i].moving = false
+		} else if survivors[i].climb {
+			survivorLadderClimb(i, dt)
+		} else if survivors[i].hp > 0.0 && !survivorDormant(i) {
+			if survivors[i].kind == SurvivorGirlBoss {
+				girlBossUpdate(i, dt)
+			} else {
+				panickyUpdate(i, dt)
+			}
+			survivorPanUpdate(i, dt)
+			survivorFall(i, dt)
+		}
+	}
+}

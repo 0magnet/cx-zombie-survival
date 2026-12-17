@@ -1,0 +1,18 @@
+package main
+
+func soldiersDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
+	global soldiers, soldierCount, player
+	if player.under {
+		return
+	}
+	var s i32
+	for s = 0; s < soldierCount; s++ {
+		var x f32 = soldiers[s].x
+		var z f32 = soldiers[s].z
+		dx := x - cameraX
+		dz := z - cameraZ
+		if dx * dx + dz * dz < 70.0 * 70.0 && inView(x, z, 1.0, cameraX, cameraZ, fx, fz) {
+			soldierDraw(s)
+		}
+	}
+}

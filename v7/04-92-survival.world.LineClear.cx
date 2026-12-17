@@ -1,0 +1,18 @@
+package main
+
+// lineClear reports whether nothing solid stands between x0 y z0 and x1 y
+// z1, checked every 1.5 m through the grid, which is cheap.
+func lineClear(x0 f32, y f32, z0 f32, x1 f32, z1 f32) bool {
+	dx := x1 - x0
+	dz := z1 - z0
+	d := lengthXZ(dx, dz)
+	steps := f32.i32(d / 1.5)
+	var k i32
+	for k = 1; k < steps; k++ {
+		t := i32.f32(k) / i32.f32(steps)
+		if solidAt(x0 + dx * t, z0 + dz * t, 0.05, y - 0.05, y + 0.05) >= 0 {
+			return false
+		}
+	}
+	return true
+}

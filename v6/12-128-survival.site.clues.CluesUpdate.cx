@@ -1,0 +1,47 @@
+package main
+
+// cluesUpdate runs the tremor at the dropped lawn and the zombies that
+// climb out of the manhole while the generator below still runs.
+func cluesUpdate(dt f32) {
+	global player, tremorDone, manholeWait, generator, zombies, zombieCount
+	player.shake = f32.max(0.0, player.shake - dt)
+	if !tremorDone && !player.under && player.grounded && lengthXZ(player.x - 144.5, player.z + 26.0) < 14.0 {
+		tremorDone = true
+		player.shake = 2.4
+		printf("@sfx rumble\n")
+		printf("@ev tremor\n")
+		printf("@say The ground shakes. A low grinding, deep down.\n")
+	}
+	if generator.broken || player.under {
+		return
+	}
+	if lengthXZ(player.x - ManholeX, player.z - ManholeZ) > 45.0 {
+		return
+	}
+	manholeWait = manholeWait - dt
+	if manholeWait > 0.0 {
+		return
+	}
+	manholeWait = 30.0
+	var alive i32 = 0
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if zombies[k].fromBelow && zombieHittable(k) && zombies[k].y > -1.0 {
+			alive++
+		}
+	}
+	if alive >= ManholeZombieMax {
+		return
+	}
+	var i i32 = zombieSlot(ManholeX, ManholeZ)
+	if i < 0 {
+		return
+	}
+	zombies[i].x = ManholeX + 0.8
+	zombies[i].y = 0.0
+	zombies[i].z = ManholeZ
+	zombies[i].state = ZombieChase
+	zombies[i].fromBelow = true
+	printf("@sfx groan\n")
+	printf("@ev manhole zombie %d\n", i)
+}

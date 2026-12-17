@@ -1,0 +1,18 @@
+package main
+
+func zombiesDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
+	global zombies, zombieCount
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		if inView(zombies[i].x, zombies[i].z, 2.0, cameraX, cameraZ, fx, fz) {
+			var dx f32 = zombies[i].x - cameraX
+			var dz f32 = zombies[i].z - cameraZ
+			d := dx * dx + dz * dz
+			if d < 40.0 * 40.0 {
+				zombieDraw(i, time)
+			} else if d < 140.0 * 140.0 {
+				zombieFarDraw(i)
+			}
+		}
+	}
+}

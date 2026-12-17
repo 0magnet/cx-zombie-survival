@@ -1,0 +1,26 @@
+package main
+
+// radioSignal works out the voice and the static of the channel at the
+// player's place and facing.
+func radioSignal() (f32, f32) {
+	global radio, player, survivors
+	if radio.channel == 2 {
+		return 0.7, 0.35
+	}
+	if radio.channel != RadioSurvivorChannel || survivors[0].found || survivors[0].hp <= 0.0 {
+		return 0.0, 1.0
+	}
+	var dx f32 = survivors[0].x - player.x
+	var dz f32 = survivors[0].z - player.z
+	d := lengthXZ(dx, dz)
+	facing := 1.0
+	if d > 0.5 {
+		facing = (dx * forwardX() + dz * forwardZ()) / d
+	}
+	f := (facing + 1.0) * 0.5
+	f = f * f * f
+	far := clampF(d / 160.0, 0.0, 1.0)
+	voice := clampF(f * (1.0 - far * 0.75), 0.0, 1.0)
+	noise := clampF(1.0 - voice * 0.85 + far * 0.25, 0.05, 1.0)
+	return voice, noise
+}

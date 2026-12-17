@@ -1,0 +1,4 @@
+package main
+
+const PromptBoatDrive i32 = 101
+const PromptBoatDock i32 = 108

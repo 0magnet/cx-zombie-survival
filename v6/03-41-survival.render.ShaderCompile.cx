@@ -1,0 +1,13 @@
+package main
+
+import "sys/gl"
+
+func shaderCompile(kind i32, source str) i32 {
+	shader := gl.CreateShader(kind)
+	gl.ShaderSource(shader, 1, source)
+	gl.CompileShader(shader)
+	if gl.GetShaderiv(shader, gl.COMPILE_STATUS) == 0 {
+		printf("@log shader error: %s\n", gl.GetShaderInfoLog(shader, 1024))
+	}
+	return shader
+}

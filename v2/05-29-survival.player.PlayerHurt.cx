@@ -1,0 +1,19 @@
+package main
+
+func playerHurt(amount f32) {
+	global player
+	if player.state == StateDead || amount <= 0.0 {
+		return
+	}
+	player.hp = player.hp - amount
+	player.hurt = clampF(player.hurt + 0.35 + amount * 0.01, 0.0, 0.8)
+	printf("@sfx hurt\n")
+	if player.hp <= 0.0 {
+		player.hp = 0.0
+		player.state = StateDead
+		player.stateTime = 0.0
+		player.radioOut = false
+		gliderLeave(0.0)
+		printf("@say You were overrun. Waking up on the roof...\n")
+	}
+}

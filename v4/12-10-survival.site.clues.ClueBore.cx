@@ -1,0 +1,3 @@
+package main
+
+const ClueBoreHole i32 = 3

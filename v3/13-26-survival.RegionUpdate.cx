@@ -1,0 +1,20 @@
+package main
+
+// regionUpdate tells the player when they cross from the city into the
+// outskirts and back.
+func regionUpdate() {
+	global game, player
+	var region i32 = RegionCity
+	if player.x > OutskirtsStartX + 2.0 {
+		region = RegionOutskirts
+	}
+	if region != game.region {
+		game.region = region
+		if region == RegionOutskirts {
+			printf("@say The outskirts. Lawns, picket fences and a diner, and more of them.\n")
+		} else {
+			printf("@say Back into the city.\n")
+		}
+		printf("@ev region %d\n", region)
+	}
+}

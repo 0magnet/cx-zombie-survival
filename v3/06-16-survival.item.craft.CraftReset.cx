@@ -1,0 +1,34 @@
+package main
+
+func craftReset() {
+	global pickupCount, inventory, recipeChoice
+	pickupCount = 0
+	var k i32
+	for k = 0; k < ItemCount; k++ {
+		inventory[k] = 0
+	}
+	recipeChoice = 0
+	// the city
+	pickupAdd(-35.0, RoofHeight, -23.5, ItemCloth)
+	pickupAdd(18.5, 0.0, 19.0, ItemBottle)
+	pickupAdd(-18.0, 0.0, 27.6, ItemPan1)
+	pickupAdd(36.0, 0.0, 12.6, ItemBlades)
+	pickupAdd(28.5, 0.0, 18.0, ItemFuelCan)
+	// up high: the fire escape, the scaffold, the ledge and the hotel roof
+	pickupAdd(-7.4, 12.0, 16.0, ItemCloth)
+	pickupAdd(-27.0, 13.6, 19.0, ItemBottle)
+	pickupAdd(-29.72, 16.0, 9.8, ItemFuelCan)
+	pickupAdd(-38.5, 28.0, 25.0, ItemChain)
+	pickupAdd(-41.0, 28.0, 25.5, ItemMotor)
+	pickupAdd(-45.0, 28.0, 12.0, ItemBlades)
+	// the outskirts
+	pickupAdd(103.0, 0.18, 10.9, ItemPan1)
+	pickupAdd(110.0, 0.0, -10.8, ItemCloth)
+	pickupAdd(126.0, 0.0, 8.7, ItemBottle)
+	pickupAdd(154.5, 0.0, 8.7, ItemBlades)
+	pickupAdd(165.5, 0.0, 8.7, ItemPan2)
+	pickupAdd(140.0, 0.0, -9.0, ItemFuelCan)
+	pickupAdd(178.0, 0.0, -27.0, ItemChain)
+	pickupAdd(182.0, 0.0, -27.0, ItemMotor)
+	pickupAdd(186.5, 0.0, -26.6, ItemPan3)
+}

@@ -1,0 +1,29 @@
+package main
+
+// cluesBuild adds what of the trail never moves: the dropped lawn in the
+// outskirts and the metro kiosk at the corner of the park.
+func cluesBuild() {
+	// the lawn: a round pit, a ring of turned up dirt and a split in the
+	// turf toward the base
+	solidAdd(142.8, -27.7, 3.4, 3.4, -0.3, 0.33, 0.05, 0.04, 0.03, MaterialPlain, KindPit)
+	solidLastSet(false, KindPit)
+	decorAdd(141.4, -28.4, 1.2, 0.6, 0.0, 0.25, 0.3, 0.22, 0.14, MaterialPlain)
+	decorAdd(146.0, -25.0, 1.0, 1.2, 0.0, 0.3, 0.3, 0.22, 0.14, MaterialPlain)
+	decorAdd(143.6, -24.0, 1.5, 0.7, 0.0, 0.22, 0.28, 0.2, 0.13, MaterialPlain)
+	decorAdd(144.0, -31.0, 0.25, 3.0, 0.0, 0.035, 0.08, 0.06, 0.04, MaterialPlain)
+	// the kiosk: green iron rails round the stairwell, open to the
+	// avenue, and two globe lamps
+	decorAdd(34.6, -9.9, 3.8, 2.2, 0.0, 0.03, 0.02, 0.02, 0.02, MaterialPlain)
+	var s i32
+	for s = 0; s < 5; s++ {
+		decorAdd(34.8, -9.8 + i32.f32(s) * 0.4, 3.4, 0.4, 0.035 - i32.f32(s) * 0.0, 0.02, 0.3 - i32.f32(s) * 0.05, 0.29 - i32.f32(s) * 0.05, 0.27 - i32.f32(s) * 0.05, MaterialPlain)
+	}
+	solidAdd(34.5, -10.0, 4.0, 0.08, 0.0, 1.1, 0.12, 0.28, 0.2, MaterialMetal, KindRail)
+	solidAdd(34.5, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, MaterialMetal, KindRail)
+	solidAdd(38.42, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, MaterialMetal, KindRail)
+	decorAdd(34.45, -7.7, 0.12, 0.12, 0.0, 2.6, 0.12, 0.28, 0.2, MaterialMetal)
+	decorAdd(38.43, -7.7, 0.12, 0.12, 0.0, 2.6, 0.12, 0.28, 0.2, MaterialMetal)
+	decorAdd(34.33, -7.82, 0.36, 0.36, 2.6, 0.36, 0.55, 1.0, 0.6, MaterialGlow)
+	decorAdd(38.31, -7.82, 0.36, 0.36, 2.6, 0.36, 0.55, 1.0, 0.6, MaterialGlow)
+	lightAdd(36.5, 2.8, -7.6, 9.0, 0.5, 1.0, 0.55, 1.0)
+}

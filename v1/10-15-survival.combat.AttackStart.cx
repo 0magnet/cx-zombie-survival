@@ -1,0 +1,48 @@
+package main
+
+// attackStart starts the attack of the weapon in hand.
+func attackStart() {
+	global player, input
+	var pressed bool = input.attackPressed || keyPressed(KeyAttack)
+	input.attackPressed = false
+	if !pressed || player.swing >= 0.0 {
+		return
+	}
+	if player.state != StateWalk && player.state != StateSlide && player.state != StateWallRun {
+		return
+	}
+	if player.radioOut {
+		player.radioOut = false
+		return
+	}
+	player.swingHit = false
+	player.swing = 0.0
+	if player.weapon == WeaponFists {
+		if player.state == StateSlide {
+			player.swingKind = SwingSlideKick
+		} else if !player.grounded || player.state == StateWallRun {
+			player.swingKind = SwingKick
+		} else {
+			player.swingKind = SwingPunch
+			player.punchSide = 1 - player.punchSide
+		}
+	} else if player.weapon == WeaponKnife {
+		player.swingKind = SwingKnife
+	} else if player.weapon == WeaponAxe {
+		player.swingKind = SwingAxe
+	} else {
+		player.swingKind = SwingShot
+		if player.ammo <= 0 {
+			printf("@sfx empty\n")
+			player.swing = 0.15
+			return
+		}
+		player.ammo = player.ammo - 1
+		player.muzzle = 0.06
+		printf("@sfx shot\n")
+		pistolFire()
+		zombiesAlert(player.x, player.z, 45.0)
+		return
+	}
+	printf("@sfx swing\n")
+}

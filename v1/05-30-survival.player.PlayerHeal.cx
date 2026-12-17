@@ -1,0 +1,6 @@
+package main
+
+func playerHeal(amount f32) {
+	global player
+	player.hp = clampF(player.hp + amount, 0.0, 100.0)
+}

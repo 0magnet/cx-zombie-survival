@@ -1,0 +1,3 @@
+package main
+
+const ModelHall i32 = 75

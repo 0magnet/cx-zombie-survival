@@ -1,0 +1,4 @@
+package main
+
+const ShaftLiftX f32 = 40.0
+const ShaftLiftZ f32 = 199.0

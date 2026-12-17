@@ -1,0 +1,9 @@
+package main
+
+const SceneFinisherHead i32 = 3
+const SceneFinisherHeart i32 = 4
+const SceneFinisherArm i32 = 5
+const SceneFinisherStomp i32 = 19
+const SceneFinisherJaw i32 = 20
+const SceneFinisherDeath i32 = 31
+const SceneFinisherWall i32 = 52

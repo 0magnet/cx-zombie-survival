@@ -1,0 +1,19 @@
+package main
+
+// CX Zombie Survival, v2. A working title until Synth names the game.
+//
+// The scene argument starts the game in a set place, which the browser
+// tests use to drive each feature and take screenshots. See sceneSetup.
+
+const SceneRoof i32 = 0
+const SceneGlider i32 = 2
+const SceneRadio i32 = 6
+const SceneSurvivor i32 = 7
+const SceneVault i32 = 10
+const SceneSlide i32 = 12
+const ScenePistol i32 = 13
+const SceneOrders i32 = 15
+const SceneCraft i32 = 16
+const ScenePans i32 = 17
+const SceneProtest i32 = 18
+const SceneOutskirts i32 = 21

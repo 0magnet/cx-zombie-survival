@@ -1,0 +1,23 @@
+package main
+
+func zeppelinFly(k i32, dt f32) {
+	global zeppelins, player
+	var fx f32 = f32.sin(zeppelins[k].yaw)
+	var fz f32 = f32.cos(zeppelins[k].yaw)
+	zeppelins[k].x = zeppelins[k].x + fx * zeppelins[k].speed * dt
+	zeppelins[k].z = zeppelins[k].z + fz * zeppelins[k].speed * dt
+	var dx f32 = player.x - zeppelins[k].x
+	var dz f32 = player.z - zeppelins[k].z
+	var d f32 = lengthXZ(dx, dz)
+	if zeppelins[k].t > 8.0 && d > 120.0 {
+		zeppelins[k].state = ZeppelinNone
+		printf("@ev zeppelin gone %d\n", k)
+		return
+	}
+	zeppelins[k].bombWait = zeppelins[k].bombWait - dt
+	if d < 16.0 && zeppelins[k].bombWait <= 0.0 && !player.under {
+		zeppelins[k].bombWait = 1.4
+		bombDrop(zeppelins[k].x, zeppelins[k].y - 3.6, zeppelins[k].z, fx * zeppelins[k].speed, fz * zeppelins[k].speed)
+		printf("@ev zeppelin bomb %d\n", k)
+	}
+}

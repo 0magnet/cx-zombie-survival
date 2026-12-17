@@ -1,0 +1,3 @@
+package main
+
+const StepHeight f32 = 0.45

@@ -1,0 +1,3 @@
+package main
+
+const SurvivorGirlBoss i32 = 2

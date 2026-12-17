@@ -1,0 +1,18 @@
+package main
+
+// rayHitDistance is how far along the ray from o in direction d the first
+// solid box is, up to limit.
+func rayHitDistance(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) f32 {
+	global solids, solidCount
+	best := limit
+	var i i32
+	for i = 0; i < solidCount; i++ {
+		if solids[i].solid {
+			t := rayBoxDistance(ox, oy, oz, dx, dy, dz, solids[i].x0, solids[i].y0, solids[i].z0, solids[i].x1, solids[i].y1, solids[i].z1)
+			if t >= 0.0 && t < best {
+				best = t
+			}
+		}
+	}
+	return best
+}

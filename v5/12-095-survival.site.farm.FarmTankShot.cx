@@ -1,0 +1,23 @@
+package main
+
+// farmTankShot is the feed tank a pistol round from o along d hits before
+// limit, and how far, or -1.
+func farmTankShot(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) (i32, f32) {
+	global player, farm, farmTankHp, farmTankX, farmTankZ
+	if farm.destroyed || !player.under {
+		return -1, limit
+	}
+	var best i32 = -1
+	var bestT f32 = limit
+	var k i32
+	for k = 0; k < FarmTankCount; k++ {
+		if farmTankHp[k] > 0.0 {
+			var t f32 = raySphere(ox, oy, oz, dx, dy, dz, farmTankX[k], UnderFloor + 2.0, farmTankZ[k], 1.5)
+			if t > 0.0 && t < bestT {
+				best = k
+				bestT = t
+			}
+		}
+	}
+	return best, bestT
+}

@@ -1,0 +1,9 @@
+package main
+
+const StateWalk i32 = 0
+const StateVault i32 = 1
+const StateClimb i32 = 2
+const StateSlide i32 = 4
+const StateGlide i32 = 5
+const StateFinisher i32 = 6
+const StateDead i32 = 7

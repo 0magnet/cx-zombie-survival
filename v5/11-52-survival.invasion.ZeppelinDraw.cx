@@ -1,0 +1,51 @@
+package main
+
+// zeppelinDraw: a red cartoon airship lit from below by its own lamps,
+// with a gondola, two propellers and the hammer and sickle on its sides
+// (6672). Only the side that faces the camera gets the emblem.
+func zeppelinDraw(k i32, cameraX f32, cameraZ f32, time f32) {
+	global zeppelins
+	var zp Zeppelin = zeppelins[k]
+	if zp.state == ZeppelinWreck {
+		objectSet(zp.x, 0.0, zp.z, zp.yaw, 0.0, 0.3, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 1.6, 18.0, 0.5, 0.12, 0.08, 0.07, MaterialMetal)
+		partDraw(0.0, 1.0, 0.0, 0.0, 0.0, Pi * 0.25, 2.6, 2.6, 16.0, 0.0, 0.2, 0.2, 0.2, MaterialMetal)
+		return
+	}
+	var flash f32 = zp.hitFlash * 2.0
+	objectSet(zp.x, zp.y, zp.z, zp.yaw, zp.pitch, 0.0, false)
+	var eR f32 = 0.5 + flash
+	var eG f32 = 0.06 + flash
+	var eB f32 = 0.05 + flash
+	if zp.state == ZeppelinFall {
+		eR = 0.25
+		eG = 0.08
+		eB = 0.05
+	}
+	// the envelope: an octagon in section, tapered at nose and tail
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.2, 5.2, 18.0, 0.0, eR, eG, eB, MaterialGlow)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, Pi * 0.25, 5.2, 5.2, 18.0, 0.0, eR * 0.8, eG * 0.8, eB, MaterialGlow)
+	partDraw(0.0, 0.0, 10.2, 0.0, 0.0, Pi * 0.125, 3.8, 3.8, 2.6, 0.0, eR * 0.9, eG, eB, MaterialGlow)
+	partDraw(0.0, 0.0, -10.4, 0.0, 0.0, Pi * 0.125, 3.6, 3.6, 3.0, 0.0, eR * 0.9, eG, eB, MaterialGlow)
+	// the tail fins, a cross of yellow
+	partDraw(0.0, 0.0, -11.0, 0.0, 0.0, 0.0, 0.2, 8.2, 3.4, 0.0, 0.7, 0.6, 0.12, MaterialGlow)
+	partDraw(0.0, 0.0, -11.0, 0.0, 0.0, 0.0, 8.2, 0.2, 3.4, 0.0, 0.7, 0.6, 0.12, MaterialGlow)
+	// the gondola with lit windows, and the engines with their propellers
+	partDraw(0.0, -3.4, 1.0, 0.0, 0.0, 0.0, 1.8, 1.4, 6.0, 0.0, 0.2, 0.2, 0.2, MaterialMetal)
+	partDraw(0.0, -3.3, 1.0, 0.0, 0.0, 0.0, 1.84, 0.35, 5.0, 0.0, 1.0, 0.85, 0.45, MaterialGlow)
+	partDraw(0.0, -2.4, -3.0, 0.0, 0.0, 0.0, 7.4, 0.5, 1.2, 0.0, 0.25, 0.25, 0.25, MaterialMetal)
+	partDraw(3.4, -2.4, -3.7, 0.0, 0.0, time * 25.0, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, MaterialMetal)
+	partDraw(-3.4, -2.4, -3.7, 0.0, 0.0, time * 25.0, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, MaterialMetal)
+	if lengthXZ(zp.x - cameraX, zp.z - cameraZ) > 110.0 {
+		return
+	}
+	// the side the camera sees: its left (+x) when the camera is to the
+	// zeppelin's left
+	var leftX f32 = f32.cos(zp.yaw)
+	var leftZ f32 = 0.0 - f32.sin(zp.yaw)
+	var side f32 = 2.62
+	if (cameraX - zp.x) * leftX + (cameraZ - zp.z) * leftZ < 0.0 {
+		side = -2.62
+	}
+	emblemDraw(side, 0.2, 1.5)
+}

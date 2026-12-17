@@ -1,0 +1,70 @@
+package main
+
+// ledgeGrabTry catches a ledge in front of the player's hands while in
+// the air: a wall top 1.55 to 2.3 m over the feet with room on it.
+func ledgeGrabTry() bool {
+	global player, solids
+	if player.grabWait > 0.0 {
+		return false
+	}
+	fx := forwardX()
+	fz := forwardZ()
+	var px f32 = player.x + fx * 0.55
+	var pz f32 = player.z + fz * 0.55
+	k := solidAt(px, pz, 0.1, player.y + 1.3, player.y + 2.3)
+	if k < 0 {
+		return false
+	}
+	var top f32 = solids[k].y1
+	rise := top - player.y
+	if rise < 1.55 || rise > 2.3 {
+		return false
+	}
+	if solidAt(px, pz, 0.2, top + 0.05, top + 1.6) >= 0 {
+		return false
+	}
+	var x0 f32 = solids[k].x0
+	var x1 f32 = solids[k].x1
+	var z0 f32 = solids[k].z0
+	var z1 f32 = solids[k].z1
+	ox := f32.max(x0 - player.x, player.x - x1)
+	oz := f32.max(z0 - player.z, player.z - z1)
+	normalX := 0.0
+	normalZ := 0.0
+	inward := 0.0
+	if ox >= oz {
+		if player.x < (x0 + x1) * 0.5 {
+			normalX = -1.0
+			player.x = x0 - 0.32
+		} else {
+			normalX = 1.0
+			player.x = x1 + 0.32
+		}
+		inward = f32.min(0.6, (x1 - x0) * 0.5)
+	} else {
+		if player.z < (z0 + z1) * 0.5 {
+			normalZ = -1.0
+			player.z = z0 - 0.32
+		} else {
+			normalZ = 1.0
+			player.z = z1 + 0.32
+		}
+		inward = f32.min(0.6, (z1 - z0) * 0.5)
+	}
+	player.hangNormalX = normalX
+	player.hangNormalZ = normalZ
+	player.hangInward = inward
+	player.hangTop = top
+	player.y = top - 1.95
+	player.vx = 0.0
+	player.vy = 0.0
+	player.vz = 0.0
+	player.yaw = yawToward(0.0 - normalX, 0.0 - normalZ)
+	player.state = StateHang
+	player.stateTime = 0.0
+	player.shimmy = 0.0
+	player.shimmyTold = false
+	printf("@sfx land\n")
+	printf("@ev hang %d\n", f32.i32(top * 10.0))
+	return true
+}

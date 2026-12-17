@@ -1,0 +1,25 @@
+package main
+
+func meshBytes() []ui8 {
+	var bytes []ui8
+	h := 0.5
+	n := -0.5
+	// cube
+	bytes = quadAppend(bytes, corner(h, n, n), corner(h, h, n), corner(h, h, h), corner(h, n, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(n, h, n), corner(n, h, h), corner(n, n, h))
+	bytes = quadAppend(bytes, corner(n, h, n), corner(h, h, n), corner(h, h, h), corner(n, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, n, h), corner(n, n, h))
+	bytes = quadAppend(bytes, corner(n, n, h), corner(h, n, h), corner(h, h, h), corner(n, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
+	// wedge: a triangle in x z with its point at +z, extruded along y
+	bytes = vertexAppend(bytes, 0.0, h, h)
+	bytes = vertexAppend(bytes, n, h, n)
+	bytes = vertexAppend(bytes, h, h, n)
+	bytes = vertexAppend(bytes, 0.0, n, h)
+	bytes = vertexAppend(bytes, n, n, n)
+	bytes = vertexAppend(bytes, h, n, n)
+	bytes = quadAppend(bytes, corner(0.0, n, h), corner(n, n, n), corner(n, h, n), corner(0.0, h, h))
+	bytes = quadAppend(bytes, corner(0.0, n, h), corner(h, n, n), corner(h, h, n), corner(0.0, h, h))
+	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
+	return bytes
+}

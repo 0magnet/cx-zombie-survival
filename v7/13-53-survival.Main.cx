@@ -1,0 +1,132 @@
+package main
+
+import "sys/gl"
+import "sys/glfw"
+import "sys/os"
+
+func main() {
+	global game, input, player, glider, renderer, perf, story
+	game.scene = argumentNumber(0, 0)
+	game.width = argumentNumber(1, 960)
+	game.height = argumentNumber(2, 540)
+	game.slow = i32.f32(argumentNumber(3, 1))
+	if game.slow < 1.0 {
+		game.slow = 1.0
+	}
+	glfw.Init()
+	input.window = glfw.CreateWindow(game.width, game.height, "CX Zombie Survival")
+	glfw.MakeContextCurrent(input.window)
+	glfw.SetMouseButtonCallback(input.window, mouseButtonEvent)
+	rendererInit()
+	bakeStart := glfw.GetTime()
+	modelsBake()
+	printf("@ev bake ms %d\n", f64.i32((glfw.GetTime() - bakeStart) * f32.f64(1000.0)))
+	gl.Viewport(0, 0, game.width, game.height)
+	signsPrepare()
+	coastSignsPrepare()
+	worldReset()
+	sceneSetup()
+	printf("@ready\n")
+	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
+	os.OutputFlush()
+	aspect := i32.f32(game.width) / i32.f32(game.height)
+	last := glfw.GetTime()
+	for !glfw.ShouldClose(input.window) {
+		now := glfw.GetTime()
+		frameTime := f64.f32(now - last)
+		dt := clampF(frameTime, 0.001, 0.05) / game.slow
+		last = now
+		game.time = game.time + dt
+		game.frameTime = dt
+		renderer.time = game.time
+		game.frame++
+		inputRead()
+		sceneUpdate()
+		weaponSelect()
+		interact()
+		bandageUse()
+		radioUpdate(dt)
+		attackStart()
+		attackUpdate(dt)
+		playerUpdate(dt)
+		gliderUpdate(dt)
+		finisherUpdate(dt)
+		aiStart := glfw.GetTime()
+		zombiesUpdate(dt)
+		zombieTime := glfw.GetTime() - aiStart
+		survivorsUpdate(dt)
+		protestUpdate(dt)
+		soldiersUpdate(dt)
+		busUpdate(dt)
+		coastUpdate(dt)
+		generatorUpdate(dt)
+		farmUpdate(dt)
+		invasionClock := glfw.GetTime()
+		invasionUpdate(dt)
+		rallyUpdate(dt, game.time)
+		perf.invasion = perf.invasion + f64.f32(glfw.GetTime() - invasionClock)
+		cluesUpdate(dt)
+		foodUpdate(dt)
+		aiTime := glfw.GetTime() - aiStart
+		particlesUpdate(dt)
+		regionUpdate()
+		hudSend(dt)
+		drawStart := glfw.GetTime()
+
+		// camera
+		var cameraX f32 = player.x
+		var cameraY f32 = player.y + player.eye - player.dip * 0.4
+		var cameraZ f32 = player.z
+		var yaw f32 = player.yaw
+		var pitch f32 = player.pitch
+		var roll f32 = player.roll
+		if player.state == StateGlide {
+			cameraY = glider.y + 0.45
+			yaw = glider.yaw
+			pitch = glider.pitch * 0.6 - 0.1
+			roll = glider.roll * 0.8
+		}
+		if player.state == StateWalk && player.grounded {
+			cameraY = cameraY + f32.abs(f32.sin(player.bob)) * 0.04
+		}
+		if player.shake > 0.0 {
+			var quake f32 = f32.min(player.shake, 1.0)
+			cameraY = cameraY + f32.sin(game.time * 43.0) * 0.035 * quake
+			roll = roll + f32.sin(game.time * 31.0) * 0.03 * quake
+		}
+		frameBegin(cameraX, cameraY, cameraZ, yaw, pitch, roll, aspect, 1.45)
+		effectSet(player.hurt * 0.5)
+		fx := f32.sin(yaw)
+		fz := f32.cos(yaw)
+		worldDraw(cameraX, cameraY, cameraZ, fx, fz, game.time)
+		if player.under {
+			underDraw(cameraX, cameraZ, game.time)
+			farmDraw(cameraX, cameraZ, fx, fz, game.time)
+			if story.inBase {
+				hallDraw(game.time)
+				invasionDraw(cameraX, cameraZ, fx, fz, game.time)
+			}
+		} else {
+			gliderDraw(game.time)
+			pickupsDraw(game.time)
+			pickupsDrawAll(cameraX, cameraZ, fx, fz, game.time)
+			survivorsDraw(cameraX, cameraZ, fx, fz, game.time)
+			marchersDraw(cameraX, cameraZ, fx, fz, game.time)
+			neonsDraw(cameraX, cameraZ, fx, fz)
+			soldiersDraw(cameraX, cameraZ, fx, fz)
+			busDraw(cameraX, cameraZ, fx, fz)
+			cluesDraw(cameraX, cameraZ, fx, fz)
+			invasionDraw(cameraX, cameraZ, fx, fz, game.time)
+			rallyDraw(cameraX, cameraZ, game.time)
+		}
+		coastDraw(cameraX, cameraZ, fx, fz, game.time)
+		zombiesDraw(cameraX, cameraZ, fx, fz, game.time)
+		particlesDraw(cameraX, cameraZ, fx, fz)
+		effectSet(0.0)
+		viewDraw(game.time)
+		perfAdd(f64.f32(drawStart - now), f64.f32(zombieTime), f64.f32(aiTime - zombieTime), f64.f32(glfw.GetTime() - drawStart), frameTime)
+		os.OutputFlush()
+		glfw.PollEvents()
+		glfw.SwapBuffers(input.window)
+	}
+}

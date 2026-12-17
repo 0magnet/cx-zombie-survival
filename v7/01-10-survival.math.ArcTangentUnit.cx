@@ -1,0 +1,6 @@
+package main
+
+// arcTangentUnit is atan of t for t from 0 to 1.
+func arcTangentUnit(t f32) f32 {
+	return 0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t)
+}

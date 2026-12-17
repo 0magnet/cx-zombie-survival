@@ -1,0 +1,26 @@
+package main
+
+func promptShow(p i32) {
+	global player
+	if p == player.prompt {
+		return
+	}
+	player.prompt = p
+	if p == PromptFinisher {
+		printf("@prompt E  finisher\n")
+	} else if p == PromptAxe {
+		printf("@prompt E  take the axe\n")
+	} else if p == PromptGlider {
+		printf("@prompt E  fly the glider\n")
+	} else if p == PromptLeave {
+		printf("@prompt E  let go of the glider\n")
+	} else if p == PromptStairs {
+		printf("@prompt E  take the stairs down\n")
+	} else if p == PromptAmmo {
+		printf("@prompt E  take the pistol rounds\n")
+	} else if p == PromptNoFuel {
+		printf("@prompt The glider tank is empty\n")
+	} else {
+		printf("@prompt \n")
+	}
+}

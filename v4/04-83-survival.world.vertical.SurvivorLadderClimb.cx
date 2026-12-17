@@ -1,0 +1,19 @@
+package main
+
+// survivorLadderClimb moves a companion up her ladder and off the top.
+func survivorLadderClimb(i i32, dt f32) {
+	global survivors, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ
+	var l i32 = survivors[i].ladder
+	survivors[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+	survivors[i].y = survivors[i].y + LadderSurvivorSpeed * dt
+	survivors[i].walk = survivors[i].walk + dt * 4.0
+	survivors[i].vy = 0.0
+	survivors[i].moving = true
+	if survivors[i].y >= ladderTop[l] {
+		survivors[i].y = ladderTop[l]
+		survivors[i].x = ladderExitX[l]
+		survivors[i].z = ladderExitZ[l]
+		survivors[i].climb = false
+		printf("@ev survivor ladder top %d %d\n", i, l)
+	}
+}

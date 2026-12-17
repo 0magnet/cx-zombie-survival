@@ -1,0 +1,13 @@
+package main
+
+func zombieFall(i i32, dt f32) {
+	global zombies
+	ground := groundAt(zombies[i].x, zombies[i].z, 0.28, zombies[i].y, StepHeight)
+	if zombies[i].y > ground {
+		zombies[i].vy = zombies[i].vy - Gravity * dt
+		zombies[i].y = f32.max(ground, zombies[i].y + zombies[i].vy * dt)
+	} else {
+		zombies[i].y = ground
+		zombies[i].vy = 0.0
+	}
+}

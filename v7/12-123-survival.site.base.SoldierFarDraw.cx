@@ -1,0 +1,16 @@
+package main
+
+// soldierFarDraw is a soldier past 28 m: legs and coat, head and helmet.
+func soldierFarDraw(s i32) {
+	global soldiers
+	var sd Soldier = soldiers[s]
+	var lean f32 = 0.0
+	if sd.down {
+		lean = 0.0 - Pi * 0.48
+	}
+	if sd.flash > 0.0 {
+		objectSet(sd.x, sd.y, sd.z, sd.yaw, lean, 0.0, false)
+		partDraw(0.08, 1.4, 1.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.3, 0.0, 1.0, 0.85, 0.4, MaterialGlow)
+	}
+	modelDraw(ModelSoldierFar, sd.x, sd.y, sd.z, sd.yaw, lean, 0.0, 0.0)
+}

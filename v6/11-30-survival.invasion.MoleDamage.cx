@@ -1,0 +1,22 @@
+package main
+
+func moleDamage(k i32, damage f32) {
+	global moles, invasion
+	if moles[k].state != MoleDrive && moles[k].state != MoleRise {
+		return
+	}
+	moles[k].hp = moles[k].hp - damage
+	moles[k].hitFlash = 0.12
+	printf("@sfx clang\n")
+	printf("@ev mole hit %d %d\n", k, f32.i32(f32.max(0.0, moles[k].hp)))
+	if moles[k].hp > 0.0 {
+		return
+	}
+	moles[k].state = MoleWreck
+	moles[k].t = 0.0
+	moles[k].y = 0.0
+	moles[k].pitch = 0.0
+	invasion.kills++
+	printf("@ev mole destroyed %d\n", k)
+	invasionBlast(moles[k].x, 1.5, moles[k].z, 5.0, 30.0)
+}

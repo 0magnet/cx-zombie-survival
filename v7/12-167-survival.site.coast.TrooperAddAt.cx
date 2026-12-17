@@ -1,0 +1,12 @@
+package main
+
+// trooperAddAt puts an invading soldier at x y z, for the guards below.
+func trooperAddAt(x f32, y f32, z f32) {
+	global troopers, player
+	var k i32 = trooperSlot()
+	if k < 0 {
+		return
+	}
+	troopers[k] = Trooper{x: x, y: y, z: z, yaw: yawToward(player.x - x, player.z - z), hp: TrooperHealth, state: TrooperWalk, t: 0.0, shotWait: randomBetween(1.5, 3.0), lookWait: random01() * 0.5, loot: true}
+	printf("@ev invader guard %d\n", k)
+}

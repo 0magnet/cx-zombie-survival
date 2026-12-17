@@ -1,0 +1,3 @@
+package main
+
+const SceneWallRun i32 = 11

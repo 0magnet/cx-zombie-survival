@@ -1,0 +1,26 @@
+package main
+
+func coastPromptText(p i32) bool {
+	if p == PromptBoat {
+		printf("@prompt E  take the speed boat\n")
+	} else if p == PromptBoatDrive {
+		printf("@prompt W S  throttle   A D  steer   E at a dock  tie up\n")
+	} else if p == PromptBoatDock {
+		printf("@prompt E  tie up and get out\n")
+	} else if p == PromptRigLiftUp {
+		printf("@prompt E  ride the cargo lift up to the deck\n")
+	} else if p == PromptRigLiftDown {
+		printf("@prompt E  ride the cargo lift down to the dock\n")
+	} else if p == PromptDrillLog {
+		printf("@prompt E  read the drill log\n")
+	} else if p == PromptShaftLift {
+		printf("@prompt E  ride the lift down the drill shaft\n")
+	} else if p == PromptBaseLiftUp {
+		printf("@prompt E  ride the lift back up to the rig\n")
+	} else if p == PromptConfront {
+		printf("@prompt E  face the Lenin figure (placeholder ending)\n")
+	} else {
+		return false
+	}
+	return true
+}

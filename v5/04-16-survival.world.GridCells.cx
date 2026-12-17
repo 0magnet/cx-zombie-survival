@@ -1,0 +1,6 @@
+package main
+
+// The grid lists, for each 10 m cell of the map, the solids that come
+// within 1 m of it, so a body only checks the solids near it.
+const GridCellsX i32 = 31
+const GridCellsZ i32 = 18

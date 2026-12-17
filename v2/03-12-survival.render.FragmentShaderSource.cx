@@ -1,0 +1,116 @@
+package main
+
+// The fragment shader draws two materials in the style of 1950s posters:
+// poster, flat color in two tones with halftone dots in the shade and an
+// ink line on every edge, and sign, a board lettered with the text of the
+// sign uniforms in a 5 by 7 font.
+var fragmentShaderSource str = `#version 330 core
+in vec3 worldPosition;
+in vec3 eyePosition;
+in vec3 localPosition;
+in vec4 tint;
+uniform vec4 camera;
+uniform vec4 fog;
+uniform vec4 effect;
+uniform vec4 signLine0;
+uniform vec4 signLine1;
+uniform vec4 signLine2;
+out vec4 fragmentColor;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+// glyphAt is the glyph in column col of a line: three glyphs of 6 bits in
+// each float of the vec4.
+int glyphAt(vec4 line, int col) {
+	int f = col / 3;
+	float v = f == 0 ? line.x : (f == 1 ? line.y : (f == 2 ? line.z : line.w));
+	return (int(v + 0.5) >> ((col - f * 3) * 6)) & 63;
+}
+// The font is local here: a global const array may be set up for every
+// fragment, a local one only for the sign fragments that call this.
+bool glyphPixel(int g, int px, int py) {
+	// " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?.,'-&:\"", rows 0-3 and rows 4-6
+	const int fontTop[46] = int[46](0, 476735, 1001022, 476688, 1001009, 1032734, 1032734, 476695, 575039, 462980, 231490, 576152, 541200, 585397, 575285, 476721, 1001022, 476721, 1001022, 508430, 1020036, 575025, 575025, 575029, 574788, 574788, 1016900, 476789, 143492, 476194, 1017986, 72018, 1033153, 205342, 1016900, 476718, 476719, 135300, 476194, 0, 0, 135424, 31, 412296, 12672, 338240);
+	const int fontBottom[46] = int[46](0, 17969, 17982, 16942, 17982, 16927, 16912, 17966, 17969, 4238, 2636, 21073, 16927, 17969, 20017, 17966, 16912, 22093, 21073, 1086, 4228, 17966, 17732, 22186, 10801, 4228, 8735, 26158, 4238, 4383, 1582, 31810, 1582, 17966, 8456, 17966, 1100, 4100, 4100, 396, 12424, 0, 0, 22093, 12672, 0);
+	int row = py < 4 ? (fontTop[g] >> ((3 - py) * 5)) & 31 : (fontBottom[g] >> ((6 - py) * 5)) & 31;
+	return ((row >> (4 - px)) & 1) == 1;
+}
+// inkEdge is 1 near an edge of the unit box of the part, about 1.3 pixels wide.
+float inkEdge() {
+	vec3 a = 0.5 - abs(localPosition);
+	vec3 w = max(fwidth(localPosition), vec3(0.00001));
+	vec3 d = a / w;
+	float mid = d.x + d.y + d.z - max(d.x, max(d.y, d.z)) - min(d.x, min(d.y, d.z));
+	return mid < 1.3 ? 1.0 : 0.0;
+}
+void main() {
+	vec3 n = normalize(cross(dFdx(worldPosition), dFdy(worldPosition)));
+	vec3 toEye = camera.xyz - worldPosition;
+	if (dot(n, toEye) < 0.0) { n = -n; }
+	vec3 sun = normalize(vec3(0.45, 0.8, 0.3));
+	float light = 0.42 + 0.58 * max(dot(n, sun), 0.0);
+	vec3 c = tint.rgb;
+	float m = tint.a;
+	if (m > 0.5 && m < 1.5) {
+		if (abs(n.y) < 0.5) {
+			float u = abs(n.x) > 0.5 ? worldPosition.z : worldPosition.x;
+			float fu = fract(u / 2.6);
+			float fv = fract(worldPosition.y / 3.2);
+			if (fu > 0.22 && fu < 0.78 && fv > 0.3 && fv < 0.82 && worldPosition.y > 1.2) {
+				float h = hash(floor(vec2(u / 2.6, worldPosition.y / 3.2)) + floor(worldPosition.xz * 0.01) * 7.0);
+				c = h > 0.86 ? vec3(0.95, 0.78, 0.42) : vec3(0.12, 0.16, 0.22) + 0.08 * h;
+				if (h > 0.86) { light = 1.0; }
+			}
+		}
+	} else if ((m > 1.5 && m < 2.5) || (m > 7.5 && m < 8.5)) {
+		float g = hash(floor(worldPosition.xz * 4.0));
+		c = c * (0.85 + 0.15 * g);
+		float lane = abs(fract(worldPosition.x / 8.0) - 0.5);
+		float dash = fract(worldPosition.z / 4.0);
+		if (m > 7.5) { lane = abs(fract(worldPosition.z / 8.0) - 0.5); dash = fract(worldPosition.x / 4.0); }
+		if (lane > 0.493 && dash < 0.5) { c = vec3(0.75, 0.7, 0.45); }
+	} else if (m > 2.5 && m < 3.5) {
+		light = 1.0;
+	} else if (m > 3.5 && m < 4.5) {
+		vec2 t = fract(worldPosition.xz / 1.5);
+		if (t.x < 0.04 || t.y < 0.04) { c = c * 0.75; }
+	} else if (m > 4.5 && m < 5.5) {
+		c = c * (0.88 + 0.12 * hash(floor(worldPosition.xz * 6.0)));
+	} else if (m > 5.5 && m < 6.5) {
+		float h = clamp(normalize(worldPosition - camera.xyz).y, 0.0, 1.0);
+		c = mix(fog.rgb, vec3(0.16, 0.2, 0.34), pow(h, 0.6));
+		light = 1.0;
+	} else if (m > 9.5 && m < 11.5) {
+		float lit = dot(n, sun);
+		light = lit > 0.2 ? 1.0 : 0.72;
+		if (lit <= 0.2) {
+			vec2 dotCell = fract(gl_FragCoord.xy / 4.0) - 0.5;
+			if (length(dotCell) < 0.3) { c = c * 0.72; }
+		}
+		if (m > 10.5 && abs(localPosition.z) > 0.49) {
+			float u = localPosition.z > 0.0 ? localPosition.x + 0.5 : 0.5 - localPosition.x;
+			float v = 0.5 - localPosition.y;
+			if (u > 0.05 && u < 0.95 && v > 0.1 && v < 0.88) {
+				float cu = (u - 0.05) / 0.9 * 12.0;
+				float cv = (v - 0.1) / 0.78 * 3.0;
+				int col = int(cu);
+				int line = int(cv);
+				int px = int(fract(cu) * 6.0);
+				int py = int(fract(cv) * 10.0) - 1;
+				vec4 text = line == 0 ? signLine0 : (line == 1 ? signLine1 : signLine2);
+				if (px < 5 && py >= 0 && py < 7 && glyphPixel(glyphAt(text, col), px, py)) {
+					c = line == 0 ? vec3(0.72, 0.1, 0.08) : vec3(0.1, 0.08, 0.07);
+					light = 1.0;
+				}
+			}
+		}
+		if (inkEdge() > 0.5) { c = vec3(0.07, 0.05, 0.05); light = 1.0; }
+	}
+	vec3 lit = c * light;
+	if (m < 5.5 || m > 6.5) {
+		float d = length(eyePosition);
+		float f = 1.0 - exp(-d * fog.w);
+		lit = mix(lit, fog.rgb, clamp(f, 0.0, 1.0));
+	}
+	lit = mix(lit, vec3(0.7, 0.0, 0.0), effect.x);
+	fragmentColor = vec4(lit, 1.0);
+}
+`

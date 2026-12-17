@@ -1,0 +1,3 @@
+package main
+
+const SolidMax i32 = 960

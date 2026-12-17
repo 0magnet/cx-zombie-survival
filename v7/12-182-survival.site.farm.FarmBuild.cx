@@ -1,0 +1,54 @@
+package main
+
+// farmBuild adds the hall, its walls and the static pipes to the world.
+// The vats, the tanks and the door change, so they are drawn each frame.
+func farmBuild() {
+	global farm, lightCount, farmVatX, farmVatZ, farmTankX, farmTankZ, solidCount, solidAdded
+	var f f32 = UnderFloor
+	solidAdd(FarmMinX, FarmMinZ, 42.0, 25.0, f - 1.0, 1.0, 0.27, 0.27, 0.25, MaterialPavement, KindBox)
+	solidAdd(FarmMinX - 0.6, FarmMinZ - 0.6, 43.2, 0.6, f - 1.0, 11.0, 0.42, 0.4, 0.36, MaterialTile, KindBox)
+	solidAdd(FarmMinX - 0.6, FarmMinZ, 0.6, 25.0, f - 1.0, 11.0, 0.42, 0.4, 0.36, MaterialTile, KindBox)
+	solidAdd(FarmMaxX, FarmMinZ, 0.6, 25.0, f - 1.0, 11.0, 0.42, 0.4, 0.36, MaterialTile, KindBox)
+	// the sewer wall ends at the sewer's ceiling, the hall goes higher
+	solidAdd(FarmMinX, FarmMaxZ, 42.0, 0.6, f + 5.0, 5.0, 0.42, 0.4, 0.36, MaterialTile, KindBox)
+	decorAdd(FarmMinX - 0.6, FarmMinZ - 0.6, 43.2, 26.2, f + 9.0, 0.4, 0.12, 0.12, 0.11, MaterialPlain)
+	// a red band and white stencilled bays, the farm is a state works
+	decorAdd(FarmMinX, FarmMinZ, 0.05, 25.0, f + 2.0, 0.5, 0.6, 0.08, 0.06, MaterialPlain)
+	decorAdd(FarmMaxX - 0.05, FarmMinZ, 0.05, 25.0, f + 2.0, 0.5, 0.6, 0.08, 0.06, MaterialPlain)
+	decorAdd(FarmMinX, FarmMinZ, 42.0, 0.05, f + 2.0, 0.5, 0.6, 0.08, 0.06, MaterialPlain)
+	decorAdd(169.6, FarmMinZ, 4.8, 25.0, f, 0.01, 0.62, 0.55, 0.2, MaterialPlain)
+	// the feed main: a pipe from the tanks up the aisle to the vats
+	decorAdd(155.0, 39.4, 35.0, 0.5, f + 4.0, 0.5, 0.34, 0.2, 0.12, MaterialMetal)
+	decorAdd(155.0, 46.4, 35.0, 0.4, f + 4.4, 0.4, 0.34, 0.2, 0.12, MaterialMetal)
+	decorAdd(155.0, 53.4, 35.0, 0.4, f + 4.4, 0.4, 0.34, 0.2, 0.12, MaterialMetal)
+	decorAdd(171.8, 39.4, 0.4, 14.4, f + 4.6, 0.4, 0.34, 0.2, 0.12, MaterialMetal)
+	var k i32
+	for k = 0; k < FarmVatCount; k++ {
+		var vx f32 = farmVatX[k]
+		var vz f32 = farmVatZ[k]
+		solidAdd(vx - 0.9, vz - 0.9, 1.8, 1.8, f, 3.6, 0.0, 0.0, 0.0, MaterialPlain, KindHidden)
+		decorAdd(vx - 0.1, vz - 0.1, 0.2, 0.2, f + 3.6, 1.0, 0.34, 0.2, 0.12, MaterialMetal)
+	}
+	for k = 0; k < FarmTankCount; k++ {
+		solidAdd(farmTankX[k] - 1.4, farmTankZ[k] - 1.4, 2.8, 2.8, f, 4.0, 0.0, 0.0, 0.0, MaterialPlain, KindHidden)
+		decorAdd(farmTankX[k] - 0.2, farmTankZ[k] + 1.2, 0.4, 3.8, f + 3.6, 0.4, 0.34, 0.2, 0.12, MaterialMetal)
+	}
+	// the blast door in the sewer wall, and the shaft up to the lawns
+	solidAdd(FarmDoorX, FarmMaxZ, 2.4, 0.6, f - 1.0, 1.0, 0.27, 0.27, 0.25, MaterialPavement, KindBox)
+	farm.doorSolid = solidCount
+	solidAdd(FarmDoorX, FarmDoorZ, 2.4, 0.8, f, 4.6, 0.0, 0.0, 0.0, MaterialPlain, KindHidden)
+	if !solidAdded {
+		farm.doorSolid = -1
+	}
+	decorAdd(FarmShaftX - 0.9, FarmShaftZ - 0.9, 1.8, 0.1, f, 9.0, 0.2, 0.2, 0.19, MaterialMetal)
+	for k = 0; k < 12; k++ {
+		decorAdd(FarmShaftX - 0.3, FarmShaftZ - 0.8, 0.6, 0.08, f + 0.4 + i32.f32(k) * 0.7, 0.06, 0.55, 0.5, 0.4, MaterialMetal)
+	}
+	// the hatch on the lawn above, a round steel lid
+	decorAdd(FarmShaftX - 0.6, FarmShaftZ - 0.6, 1.2, 1.2, 0.0, 0.06, 0.25, 0.25, 0.24, MaterialMetal)
+	farm.lightFirst = lightCount
+	lightAdd(160.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
+	lightAdd(184.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
+	lightAdd(166.0, f + 6.5, 37.0, 12.0, 0.45, 1.0, 0.4, 0.9)
+	lightAdd(178.0, f + 6.5, 37.0, 12.0, 0.45, 1.0, 0.4, 0.9)
+}

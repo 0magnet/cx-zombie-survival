@@ -1,0 +1,34 @@
+package main
+
+// gliderLeave puts the player under the glider back on its feet, with the
+// glider's speed when it lets go in the air. damage is from a hard landing.
+func gliderLeave(damage f32) {
+	global glider, player
+	if !glider.mounted {
+		return
+	}
+	glider.mounted = false
+	// playerHurt calls this on death: a dead pilot stays dead.
+	if player.state != StateDead {
+		player.state = StateWalk
+	}
+	player.x = glider.x
+	player.z = glider.z
+	player.y = glider.y
+	var h f32 = glider.speed * f32.cos(glider.pitch)
+	player.vx = f32.sin(glider.yaw) * h * 0.5
+	player.vz = f32.cos(glider.yaw) * h * 0.5
+	player.vy = glider.climb
+	player.yaw = glider.yaw
+	player.pitch = 0.0
+	player.grounded = false
+	glider.y = groundAt(glider.x, glider.z, 0.5, glider.y, 0.2)
+	glider.pitch = 0.0
+	glider.roll = 0.0
+	glider.throttle = 0.0
+	printf("@engine 0\n")
+	glider.engineSent = 0.0
+	if damage > 0.0 {
+		playerHurt(damage)
+	}
+}

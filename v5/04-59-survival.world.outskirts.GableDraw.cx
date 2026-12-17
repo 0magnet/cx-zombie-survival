@@ -1,0 +1,25 @@
+package main
+
+// gableDraw draws a pitched roof of two slabs over a w by d footprint,
+// rising h, with stepped gable ends. alongX runs the ridge along x.
+func gableDraw(w f32, h f32, d f32, alongX bool, r f32, g f32, b f32) {
+	if alongX {
+		half := d * 0.5
+		slope := angleOfVector(h, half)
+		length := f32.sqrt(half * half + h * h) + 0.3
+		partDraw(0.0, h * 0.5, 0.0 - half * 0.5, 0.0 - slope, 0.0, 0.0, w + 0.5, 0.14, length, 0.0, r, g, b, MaterialRoof)
+		partDraw(0.0, h * 0.5, half * 0.5, slope, 0.0, 0.0, w + 0.5, 0.14, length, 0.0, r, g, b, MaterialRoof)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w - 0.2, h * 0.34, d * 0.8, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+		partDraw(0.0, h * 0.34, 0.0, 0.0, 0.0, 0.0, w - 0.2, h * 0.33, d * 0.48, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+		partDraw(0.0, h * 0.67, 0.0, 0.0, 0.0, 0.0, w - 0.2, h * 0.25, d * 0.18, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+		return
+	}
+	half := w * 0.5
+	slope := angleOfVector(h, half)
+	length := f32.sqrt(half * half + h * h) + 0.3
+	partDraw(0.0 - half * 0.5, h * 0.5, 0.0, 0.0, 0.0, slope, length, 0.14, d + 0.5, 0.0, r, g, b, MaterialRoof)
+	partDraw(half * 0.5, h * 0.5, 0.0, 0.0, 0.0, 0.0 - slope, length, 0.14, d + 0.5, 0.0, r, g, b, MaterialRoof)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w * 0.8, h * 0.34, d - 0.2, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+	partDraw(0.0, h * 0.34, 0.0, 0.0, 0.0, 0.0, w * 0.48, h * 0.33, d - 0.2, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+	partDraw(0.0, h * 0.67, 0.0, 0.0, 0.0, 0.0, w * 0.18, h * 0.25, d - 0.2, 0.5, 0.92, 0.9, 0.84, MaterialPlain)
+}

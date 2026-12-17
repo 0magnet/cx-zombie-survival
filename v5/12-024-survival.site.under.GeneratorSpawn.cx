@@ -1,0 +1,3 @@
+package main
+
+const GeneratorSpawnMax i32 = 3

@@ -1,0 +1,20 @@
+package main
+
+// playerSees is whether x z is in the player's view: ahead within about
+// 55 degrees either side, within 45 m, with no wall between (task 00026).
+func playerSees(x f32, z f32) bool {
+	global player
+	var dx f32 = x - player.x
+	var dz f32 = z - player.z
+	var d f32 = lengthXZ(dx, dz)
+	if d > 45.0 {
+		return false
+	}
+	if d < 1.0 {
+		return true
+	}
+	if dx * forwardX() + dz * forwardZ() < d * 0.57 {
+		return false
+	}
+	return lineClear(player.x, player.y + 1.5, player.z, x, z)
+}

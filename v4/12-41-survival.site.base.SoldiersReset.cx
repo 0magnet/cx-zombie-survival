@@ -1,0 +1,13 @@
+package main
+
+func soldiersReset() {
+	global soldierCount, soldierLineWait, soldierLineLast
+	soldierCount = 0
+	soldierLineWait = 0.0
+	soldierLineLast = -1
+	soldierAdd(123.4, 0.0, -36.4, 0.0)
+	soldierAdd(132.4, 0.0, -36.8, 0.2)
+	soldierAdd(134.5, 4.0, -36.5, 0.0)
+	soldierAdd(134.0, 0.0, -57.0, Pi)
+	soldierAdd(118.6, 0.0, -71.0, Pi * 0.75)
+}

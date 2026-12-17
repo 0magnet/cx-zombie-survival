@@ -1,0 +1,4 @@
+package main
+
+const UnderFloor f32 = -14.0
+const UnderVoid f32 = -60.0

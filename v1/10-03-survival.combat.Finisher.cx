@@ -1,0 +1,6 @@
+package main
+
+// The finishers Synth asked for. v1 has all three; more come in v2 and v3.
+const FinisherHead i32 = 0
+const FinisherHeart i32 = 1
+const FinisherArm i32 = 2

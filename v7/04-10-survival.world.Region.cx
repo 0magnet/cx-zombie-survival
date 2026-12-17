@@ -1,0 +1,11 @@
+package main
+
+// The map grows from the city to the urban outskirts and then the
+// countryside. v2 adds the first stretch of the outskirts east of the city.
+const RegionCity i32 = 0
+const RegionOutskirts i32 = 1
+const RegionCountryside i32 = 2
+// v4 goes below the street: the metro station and the sewer have their
+// floors at UnderFloor, and under them there is nothing to stand on.
+const RegionUnderground i32 = 3
+const RegionBase i32 = 4

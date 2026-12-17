@@ -1,0 +1,10 @@
+package main
+
+// Perf sums frame times so the page can show and tests can read the frame
+// rate: @perf frames updateMs drawMs draws, every two seconds.
+type Perf struct {
+	frames i32
+	update f32
+	draw f32
+	wait f32
+}

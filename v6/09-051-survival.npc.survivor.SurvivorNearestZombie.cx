@@ -1,0 +1,23 @@
+package main
+
+// survivorNearestZombie is the closest zombie survivor i could fight, and
+// how far it is.
+func survivorNearestZombie(i i32) (i32, f32) {
+	global survivors, zombies, zombieCount
+	best := -1
+	bestDistance := 1000.0
+	var sx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	var k i32
+	for k = 0; k < zombieCount; k++ {
+		if zombieHittable(k) && f32.abs(zombies[k].y - sy) < 1.5 {
+			d := lengthXZ(zombies[k].x - sx, zombies[k].z - sz)
+			if d < bestDistance {
+				best = k
+				bestDistance = d
+			}
+		}
+	}
+	return best, bestDistance
+}

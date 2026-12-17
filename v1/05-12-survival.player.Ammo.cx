@@ -1,0 +1,4 @@
+package main
+
+const AmmoX f32 = 23.0
+const AmmoZ f32 = 25.5

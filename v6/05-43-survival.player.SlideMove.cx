@@ -1,0 +1,13 @@
+package main
+
+func slideMove(dt f32) {
+	global player
+	decay := clampF(1.0 - dt * 1.6, 0.0, 1.0)
+	player.vx = player.vx * decay
+	player.vz = player.vz * decay
+	slideKicks()
+	bodyStep(dt, Gravity)
+	if player.stateTime > 0.85 || !player.grounded {
+		player.state = StateWalk
+	}
+}

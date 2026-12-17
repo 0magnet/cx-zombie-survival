@@ -1,0 +1,27 @@
+package main
+
+func bombsUpdate(dt f32) {
+	global bombs
+	var k i32
+	for k = 0; k < BombMax; k++ {
+		if bombs[k].live {
+			bombs[k].vy = bombs[k].vy - Gravity * dt
+			bombs[k].x = bombs[k].x + bombs[k].vx * dt
+			bombs[k].y = bombs[k].y + bombs[k].vy * dt
+			bombs[k].z = bombs[k].z + bombs[k].vz * dt
+			var hit bool = bombs[k].y <= 0.05
+			if !hit && bombs[k].y < 30.0 {
+				hit = solidAt(bombs[k].x, bombs[k].z, 0.2, bombs[k].y - 0.3, bombs[k].y + 0.3) >= 0
+			}
+			if hit {
+				bombs[k].live = false
+				var y f32 = f32.max(0.0, bombs[k].y)
+				if bombs[k].shell {
+					invasionBlast(bombs[k].x, y, bombs[k].z, 4.0, 22.0)
+				} else {
+					invasionBlast(bombs[k].x, y, bombs[k].z, 6.0, 38.0)
+				}
+			}
+		}
+	}
+}

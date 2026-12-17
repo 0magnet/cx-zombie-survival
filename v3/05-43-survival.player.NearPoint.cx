@@ -1,0 +1,6 @@
+package main
+
+func nearPoint(x f32, y f32, z f32, reach f32) bool {
+	global player
+	return lengthXZ(player.x - x, player.z - z) < reach && f32.abs(player.y - y) < 1.5
+}

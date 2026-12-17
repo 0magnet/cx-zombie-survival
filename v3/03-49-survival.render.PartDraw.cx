@@ -1,0 +1,20 @@
+package main
+
+import "sys/gl"
+
+// partDraw draws a cube of size sx sy sz whose pivot is at px py pz of the
+// object. anchor moves the cube on its pivot: 0 centered, -0.5 hanging
+// below the pivot, 0.5 standing on it. tx ty tz turn the cube on its pivot.
+func partDraw(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
+	global renderer, capture
+	if capture.on {
+		capturePart(px, py, pz, tx, ty, tz, sx, sy, sz, anchor, r, g, b, material)
+		return
+	}
+	gl.Uniform4f(renderer.locationPart, px, py, pz, 0.0)
+	gl.Uniform4f(renderer.locationPartTurn, tx, ty, tz, 0.0)
+	gl.Uniform4f(renderer.locationScale, sx, sy, sz, anchor)
+	gl.Uniform4f(renderer.locationColor, r, g, b, material)
+	renderer.draws++
+	gl.DrawArrays(gl.TRIANGLES, renderer.mesh, MeshCubeCount)
+}

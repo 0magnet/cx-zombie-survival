@@ -1,0 +1,50 @@
+package main
+
+func sceneSetupV7(scene i32) {
+	global player, generator, farm, farmTankHp, troopers
+	hallSceneSetup(scene)
+	if scene == SceneRally {
+		// on the lawn south of the rally, looking at the fire
+		zombiesClear(176.0, 30.0, 40.0)
+		invasionSceneStart()
+		playerPlace(170.0, 0.0, 16.0, yawToward(8.0, 24.0), 0.1)
+	}
+	if scene == SceneRallyGuard {
+		zombiesClear(176.0, 30.0, 40.0)
+		invasionSceneStart()
+		playerPlace(185.0, 0.0, 34.0, yawToward(-7.0, 11.0), 0.16)
+	}
+	if scene == SceneStreetBanners {
+		zombiesClear(0.0, 10.0, 30.0)
+		invasionSceneStart()
+		playerPlace(0.0, 0.0, -4.0, 0.0, 0.2)
+	}
+	if scene == SceneWolfSquad {
+		// a squad close in front, its wolf officer in the middle, holding fire
+		zombiesClear(132.0, -2.0, 30.0)
+		invasionSceneStart()
+		playerPlace(129.0, 0.0, -2.0, Pi * 0.5, 0.0)
+		trooperAdd(134.0, -2.0)
+		trooperAdd(134.6, -3.6)
+		trooperAdd(134.6, -0.4)
+		var k i32
+		for k = 0; k < 3; k++ {
+			troopers[k].shotWait = 600.0
+			troopers[k].state = TrooperAim
+		}
+	}
+	if scene == SceneFarmTrigger {
+		// the last tank has just blown under the banners
+		zombiesClear(172.0, 50.0, 40.0)
+		generator.hp = 0.0
+		generator.broken = true
+		farm.spawnWait = 600.0
+		var j i32
+		for j = 0; j < FarmTankCount; j++ {
+			farmTankHp[j] = 0.0
+		}
+		sceneUnderPlace(172.2, 50.0, Pi)
+		player.pitch = 0.14
+		farmDestroy()
+	}
+}

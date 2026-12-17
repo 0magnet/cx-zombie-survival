@@ -1,0 +1,18 @@
+package main
+
+// zombieLadderClimb moves a zombie up its ladder, slowly, and off the top.
+func zombieLadderClimb(i i32, dt f32) {
+	global zombies, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ
+	var l i32 = zombies[i].ladder
+	zombies[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+	zombies[i].y = zombies[i].y + LadderZombieSpeed * dt
+	zombies[i].walk = zombies[i].walk + dt * 2.0
+	zombies[i].vy = 0.0
+	if zombies[i].y >= ladderTop[l] {
+		zombies[i].y = ladderTop[l]
+		zombies[i].x = ladderExitX[l]
+		zombies[i].z = ladderExitZ[l]
+		zombies[i].climb = false
+		printf("@ev zombie ladder top %d\n", l)
+	}
+}

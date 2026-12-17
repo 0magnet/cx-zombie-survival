@@ -99,10 +99,13 @@ is the `.cx` files.
 
 ## Sign texts
 
-The protest signs show placeholder text. The texts are one marked list at
-the top of `v6/signs.cx`, and the made up neon sign names are listed below
-it. The v6 story texts, the Lenin lines and the goal lines that wait for
-Synth are marked lists at the top of `v6/coast.cx`.
+The protest sign texts are one marked list in
+`v6/03-37-survival.render.signs.SignTexts.cx`, and the made up neon sign
+names are in `v6/03-38-survival.render.signs.NeonTexts.cx`. The v6 story
+texts, the Lenin lines and the goal lines that wait for Synth are marked
+lists in `v6/12-089-survival.site.coast.StoryLines.cx`,
+`v6/12-090-survival.site.coast.LeninLines.cx` and
+`v6/12-091-survival.site.coast.GoalLines.cx`.
 
 ## Screenshots
 

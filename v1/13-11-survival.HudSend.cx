@@ -1,0 +1,19 @@
+package main
+
+func hudSend(dt f32) {
+	global game, player, glider, survivor
+	game.hudWait = game.hudWait - dt
+	if game.hudWait > 0.0 {
+		return
+	}
+	game.hudWait = 0.1
+	gliding := 0
+	if player.state == StateGlide {
+		gliding = 1
+	}
+	found := 0
+	if survivor.found {
+		found = 1
+	}
+	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d found %d shp %d kills %d state %d px %d py %d pz %d t %d frames %d sx %d sz %d\n", f32.i32(player.hp + 0.5), player.weapon, player.ammo, gliding, f32.i32(glider.fuel + 0.5), found, f32.i32(survivor.hp), player.kills, player.state, f32.i32(player.x), f32.i32(player.y), f32.i32(player.z), f32.i32(game.time), game.frame, f32.i32(survivor.x), f32.i32(survivor.z))
+}

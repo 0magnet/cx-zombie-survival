@@ -1,0 +1,82 @@
+package main
+
+// trooperThink walks a soldier toward the player until it sees the player
+// within range, then it stops and fires. It looks again twice a second.
+func trooperThink(k i32, dt f32) {
+	global troopers, player, invasion, invaderLines, story
+	var x f32 = troopers[k].x
+	var z f32 = troopers[k].z
+	var dx f32 = player.x - x
+	var dz f32 = player.z - z
+	var d f32 = lengthXZ(dx, dz)
+	if d > 90.0 {
+		troopers[k].state = TrooperNone
+		return
+	}
+	if (player.under && !story.inBase) || player.state == StateDead {
+		return
+	}
+	troopers[k].lookWait = troopers[k].lookWait - dt
+	if troopers[k].lookWait <= 0.0 {
+		troopers[k].lookWait = 0.5
+		troopers[k].see = d < TrooperRange && f32.abs(player.y - troopers[k].y) < 4.0 && lineClear(x, troopers[k].y + 1.5, z, player.x, player.z)
+	}
+	var want f32 = yawToward(dx, dz)
+	if troopers[k].see {
+		troopers[k].state = TrooperAim
+		troopers[k].yaw = turnToward(troopers[k].yaw, want, dt * 5.0)
+		if d <= 9.0 && d > 0.1 {
+			// too close: they back off a step, further off they stand
+			bx, bz, backed := bodyMove(x, z, (0.0 - dx / d) * 1.6 * dt, (0.0 - dz / d) * 1.6 * dt, 0.3, troopers[k].y, 1.8, StepHeight)
+			troopers[k].x = bx
+			troopers[k].z = bz
+			troopers[k].walk = troopers[k].walk + boolF(!backed) * dt * 4.0
+		}
+		troopers[k].shotWait = troopers[k].shotWait - dt
+		if troopers[k].shotWait <= 0.0 && f32.abs(angleWrap(want - troopers[k].yaw)) < 0.3 {
+			troopers[k].shotWait = randomBetween(1.4, 2.4)
+			troopers[k].flash = 0.07
+			printf("@sfx rifle\n")
+			var chance f32 = clampF(0.8 - d * 0.025, 0.2, 0.7)
+			var hit i32 = 0
+			if random01() < chance {
+				hit = 1
+				if player.state == StateBus {
+					busHurt(2.0)
+				} else {
+					playerHurt(6.0)
+				}
+			}
+			printf("@ev invader shot %d %d\n", k, hit)
+			if invasion.lineWait <= 0.0 && d < 30.0 {
+				invasion.lineWait = 7.0
+				var n i32 = f32.i32(random01() * 3.99)
+				var line str = invaderLines[n]
+				printf("@say Invader: \"%s\"\n", line)
+				printf("@sfx invader\n")
+				printf("@ev invader line %d\n", n)
+			}
+		}
+		return
+	}
+	troopers[k].state = TrooperWalk
+	troopers[k].dodge = troopers[k].dodge - dt
+	if troopers[k].dodge <= 0.0 {
+		troopers[k].yaw = turnToward(troopers[k].yaw, want, dt * 3.0)
+	}
+	var speed f32 = 2.8
+	var mx f32 = f32.sin(troopers[k].yaw) * speed * dt
+	var mz f32 = f32.cos(troopers[k].yaw) * speed * dt
+	nx, nz, blocked := bodyMove(x, z, mx, mz, 0.3, troopers[k].y, 1.8, StepHeight)
+	troopers[k].x = nx
+	troopers[k].z = nz
+	troopers[k].walk = troopers[k].walk + dt * speed * 2.6
+	if blocked && troopers[k].dodge <= 0.0 {
+		troopers[k].dodge = 1.0
+		if random01() < 0.5 {
+			troopers[k].yaw = angleWrap(troopers[k].yaw + 1.2)
+		} else {
+			troopers[k].yaw = angleWrap(troopers[k].yaw - 1.2)
+		}
+	}
+}

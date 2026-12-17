@@ -1,0 +1,19 @@
+package main
+
+// Prompts, printed when they change. A pickup prompt is PromptPickup plus
+// the item, a craft prompt PromptCraft plus the recipe, a give prompt
+// PromptGive plus the pan tier.
+const PromptNone i32 = 0
+const PromptFinisher i32 = 1
+const PromptAxe i32 = 2
+const PromptGlider i32 = 3
+const PromptLeave i32 = 4
+const PromptStairs i32 = 5
+const PromptAmmo i32 = 6
+const PromptRefuel i32 = 8
+const PromptBus i32 = 11
+const PromptKiosk i32 = 14
+const PromptClue i32 = 17
+const PromptPickup i32 = 20
+const PromptCraft i32 = 40
+const PromptGive i32 = 60

@@ -1,0 +1,5 @@
+package main
+
+const ModelTrooperWolfAim i32 = 53
+const ModelTrooperWolfDown i32 = 54
+const ModelTrooperWolfFar i32 = 55

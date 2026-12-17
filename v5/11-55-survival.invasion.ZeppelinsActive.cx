@@ -1,0 +1,13 @@
+package main
+
+func zeppelinsActive() i32 {
+	global zeppelins
+	var n i32 = 0
+	var k i32
+	for k = 0; k < ZeppelinMax; k++ {
+		if zeppelins[k].state == ZeppelinFly || zeppelins[k].state == ZeppelinFall {
+			n++
+		}
+	}
+	return n
+}

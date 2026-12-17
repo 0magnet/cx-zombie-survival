@@ -1,0 +1,4 @@
+package main
+
+const PromptBoat i32 = 100
+const PromptConfront i32 = 106

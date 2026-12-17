@@ -1,0 +1,81 @@
+package main
+
+import "sys/gl"
+import "sys/glfw"
+import "sys/os"
+
+func main() {
+	global game, input, player, glider
+	game.scene = argumentNumber(0, 0)
+	game.width = argumentNumber(1, 960)
+	game.height = argumentNumber(2, 540)
+	glfw.Init()
+	input.window = glfw.CreateWindow(game.width, game.height, "CX Zombie Survival")
+	glfw.MakeContextCurrent(input.window)
+	glfw.SetMouseButtonCallback(input.window, mouseButtonEvent)
+	rendererInit()
+	gl.Viewport(0, 0, game.width, game.height)
+	worldReset()
+	sceneSetup()
+	printf("@ready\n")
+	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
+	os.OutputFlush()
+	aspect := i32.f32(game.width) / i32.f32(game.height)
+	last := glfw.GetTime()
+	for !glfw.ShouldClose(input.window) {
+		now := glfw.GetTime()
+		frameTime := f64.f32(now - last)
+		dt := clampF(frameTime, 0.001, 0.05)
+		last = now
+		game.time = game.time + dt
+		game.frame++
+		inputRead()
+		sceneUpdate()
+		weaponSelect()
+		interact()
+		radioUpdate(dt)
+		attackStart()
+		attackUpdate(dt)
+		playerUpdate(dt)
+		gliderUpdate(dt)
+		finisherUpdate(dt)
+		zombiesUpdate(dt)
+		survivorUpdate(dt)
+		particlesUpdate(dt)
+		hudSend(dt)
+		drawStart := glfw.GetTime()
+
+		// camera
+		var cameraX f32 = player.x
+		var cameraY f32 = player.y + player.eye - player.dip * 0.4
+		var cameraZ f32 = player.z
+		var yaw f32 = player.yaw
+		var pitch f32 = player.pitch
+		var roll f32 = player.roll
+		if player.state == StateGlide {
+			cameraY = glider.y + 0.45
+			yaw = glider.yaw
+			pitch = glider.pitch * 0.6 - 0.1
+			roll = glider.roll * 0.8
+		}
+		if player.state == StateWalk && player.grounded {
+			cameraY = cameraY + f32.abs(f32.sin(player.bob)) * 0.04
+		}
+		frameBegin(cameraX, cameraY, cameraZ, yaw, pitch, roll, aspect, 1.45)
+		effectSet(player.hurt * 0.5)
+		fx := f32.sin(yaw)
+		fz := f32.cos(yaw)
+		worldDraw(cameraX, cameraY, cameraZ, fx, fz, game.time)
+		gliderDraw(game.time)
+		pickupsDraw(game.time)
+		zombiesDraw(cameraX, cameraZ, fx, fz, game.time)
+		survivorDraw(game.time)
+		particlesDraw(cameraX, cameraZ, fx, fz)
+		effectSet(0.0)
+		viewDraw(game.time)
+		perfAdd(f64.f32(drawStart - now), f64.f32(glfw.GetTime() - drawStart), frameTime)
+		os.OutputFlush()
+		glfw.PollEvents()
+		glfw.SwapBuffers(input.window)
+	}
+}

@@ -1,0 +1,9 @@
+package main
+
+func captureBegin() {
+	global capture
+	var empty []ui8
+	capture.bytes = empty
+	capture.vertices = 0
+	capture.on = true
+}

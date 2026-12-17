@@ -1,0 +1,10 @@
+package main
+
+// hallRankParts: a rank of five wolf officers side by side.
+func hallRankParts() {
+	var j i32
+	for j = 0; j < 5; j++ {
+		objectSet((i32.f32(j) - 2.0) * 1.1, 0.0, 0.0, 0.0, 0.0, 0.0, false)
+		brownShirtParts(0.0, 0, true)
+	}
+}

@@ -1,0 +1,26 @@
+package main
+
+// farmDressingParts: the hall of the farm shows who built it, banners on
+// the wall behind the feed tanks and on the ends of the hall.
+func farmDressingParts() {
+	var f f32 = UnderFloor
+	var j i32
+	// four banners hang from the ceiling over the aisle, in front of the
+	// feed main, so the tanks are seen under them
+	for j = 0; j < 4; j++ {
+		var kind i32 = 0
+		if j == 1 || j == 2 {
+			kind = 1
+		}
+		var x f32 = 158.0 + i32.f32(j) * 9.4
+		if j > 1 {
+			x = x + 1.4
+		}
+		objectSet(x, f + 9.0, 42.4, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.0, 0.06, 0.055, 0.05, MaterialMetal)
+		objectSet(x, f + 8.6, 42.4, 0.0, 0.0, 0.0, false)
+		bannerParts(2.8, 4.6, kind)
+	}
+	facadeBannerParts(FarmMinX + 0.3, f + 8.7, 46.0, Pi * 0.5, 2.8, 4.2, 0)
+	facadeBannerParts(FarmMaxX - 0.3, f + 8.7, 46.0, 0.0 - Pi * 0.5, 2.8, 4.2, 1)
+}

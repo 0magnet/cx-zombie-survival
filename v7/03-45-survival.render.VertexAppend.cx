@@ -1,0 +1,15 @@
+package main
+
+import "sys/gl"
+
+// vertexAppend appends a vertex of the shared mesh: its position, a color
+// the parts do not use, and the position again as its place in the unit
+// cube, 40 bytes.
+func vertexAppend(bytes []ui8, x f32, y f32, z f32) []ui8 {
+	bytes = gl.AppendF32(bytes, x)
+	bytes = gl.AppendF32(bytes, y)
+	bytes = gl.AppendF32(bytes, z)
+	bytes = gl.AppendUI32(bytes, i32.ui32(0))
+	bytes = gl.AppendUI32(bytes, i32.ui32(0))
+	return bytes
+}

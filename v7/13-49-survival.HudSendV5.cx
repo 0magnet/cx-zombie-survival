@@ -1,0 +1,9 @@
+package main
+
+// hudSendV5 sends what v5 adds: being in the farm and its tanks left, the
+// invasion and its counts, and the bus's health.
+func hudSendV5() {
+	global player, farm, invasion, bus
+	var inFarm i32 = boolNumber(player.under && farmInside(player.x, player.z))
+	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, farmTanksLeft(), boolNumber(farm.destroyed), boolNumber(invasion.on), troopersActive(), molesActive(), zeppelinsActive(), invasion.kills, invasion.blasts, roundI(bus.hp))
+}

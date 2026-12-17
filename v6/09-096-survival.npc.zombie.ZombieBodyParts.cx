@@ -1,0 +1,13 @@
+package main
+
+// zombieBodyParts: the torso, torn at the hem, and what goes with a look.
+func zombieBodyParts(look i32, shirtR f32, shirtG f32, shirtB f32, skinR f32, skinG f32, skinB f32) {
+	partDraw(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.52, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, MaterialPlain)
+	partDraw(0.12, 0.86, 0.12, 0.0, 0.0, 0.3, 0.18, 0.12, 0.08, 0.5, skinR * 0.8, skinG * 0.7, skinB * 0.7, MaterialSkin)
+	if look == 7 {
+		partDraw(0.0, 0.7, 0.15, 0.0, 0.0, 0.0, 0.4, 0.6, 0.04, 0.5, 0.95, 0.95, 0.92, MaterialPlain)
+	}
+	if look == 1 {
+		partDraw(0.0, 1.3, 0.155, 0.0, 0.0, 0.0, 0.1, 0.1, 0.02, 0.5, 0.1, 0.1, 0.1, MaterialPlain)
+	}
+}

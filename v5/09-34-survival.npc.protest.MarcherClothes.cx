@@ -1,0 +1,19 @@
+package main
+
+// marcherClothes is the main color, the second color and the hat color of
+// a look, and whether it is a dress.
+func marcherClothes(look i32) (f32, f32, f32, f32, f32, f32, bool) {
+	if look == 0 {
+		return 0.46, 0.48, 0.52, 0.78, 0.16, 0.14, false
+	}
+	if look == 1 {
+		return 0.84, 0.2, 0.17, 0.97, 0.95, 0.9, true
+	}
+	if look == 2 {
+		return 0.74, 0.6, 0.4, 0.16, 0.2, 0.42, false
+	}
+	if look == 3 {
+		return 0.96, 0.8, 0.28, 0.2, 0.38, 0.75, true
+	}
+	return 0.18, 0.23, 0.42, 0.96, 0.94, 0.88, false
+}

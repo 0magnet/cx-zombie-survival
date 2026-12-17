@@ -1,0 +1,20 @@
+package main
+
+// ladderFor is the ladder whose foot is at the height y of a body at x z,
+// within reach, that climbs toward targetY without going past it, or -1.
+func ladderFor(x f32, y f32, z f32, targetY f32, reach f32) i32 {
+	global ladderX, ladderZ, ladderBottom, ladderTop, ladderCount
+	var best i32 = -1
+	var bestDistance f32 = reach
+	var l i32
+	for l = 0; l < ladderCount; l++ {
+		if f32.abs(ladderBottom[l] - y) < 0.7 && ladderTop[l] <= targetY + 0.7 {
+			d := lengthXZ(ladderX[l] - x, ladderZ[l] - z)
+			if d < bestDistance {
+				best = l
+				bestDistance = d
+			}
+		}
+	}
+	return best
+}

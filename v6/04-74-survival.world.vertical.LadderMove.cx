@@ -1,0 +1,52 @@
+package main
+
+// ladderMove: W climbs, S goes down, Space jumps off backwards. At the top
+// the player steps off as in a climb, at the foot they stand.
+func ladderMove(dt f32) {
+	global player, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ
+	var l i32 = player.ladder
+	var faceX f32 = ladderFaceX[l]
+	var faceZ f32 = ladderFaceZ[l]
+	if keyPressed(KeyJump) {
+		player.vx = 0.0 - faceX * 3.5
+		player.vz = 0.0 - faceZ * 3.5
+		player.vy = 5.0
+		player.state = StateWalk
+		player.grounded = false
+		player.grabWait = 0.5
+		printf("@sfx jump\n")
+		printf("@ev ladder jump %d\n", l)
+		return
+	}
+	up := keyAxis(KeyForward, KeyBack)
+	speed := LadderClimbSpeed
+	if keyDown(KeyRun) {
+		speed = LadderClimbSpeed * 1.4
+	}
+	player.y = player.y + up * speed * dt
+	player.bob = player.bob + f32.abs(up) * dt * 7.0
+	var top f32 = ladderTop[l]
+	var bottom f32 = ladderBottom[l]
+	if player.y >= top {
+		player.y = top
+		player.fromX = player.x
+		player.fromY = top - 0.4
+		player.fromZ = player.z
+		player.toX = ladderExitX[l]
+		player.toY = top
+		player.toZ = ladderExitZ[l]
+		player.state = StateClimb
+		player.stateTime = 0.3
+		printf("@ev ladder top %d\n", l)
+		return
+	}
+	if player.y <= bottom {
+		player.y = bottom
+		if up < 0.0 {
+			player.state = StateWalk
+			player.grounded = true
+			player.grabWait = 0.5
+			printf("@ev ladder bottom %d\n", l)
+		}
+	}
+}

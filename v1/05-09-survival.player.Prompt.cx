@@ -1,0 +1,10 @@
+package main
+
+// Prompts, printed when they change.
+const PromptNone i32 = 0
+const PromptFinisher i32 = 1
+const PromptAxe i32 = 2
+const PromptGlider i32 = 3
+const PromptLeave i32 = 4
+const PromptStairs i32 = 5
+const PromptAmmo i32 = 6

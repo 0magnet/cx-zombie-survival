@@ -1,0 +1,3 @@
+package main
+
+var moles [3]Mole

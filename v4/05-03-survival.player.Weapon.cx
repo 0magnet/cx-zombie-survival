@@ -1,0 +1,6 @@
+package main
+
+const WeaponFists i32 = 0
+const WeaponKnife i32 = 1
+const WeaponAxe i32 = 2
+const WeaponPistol i32 = 3

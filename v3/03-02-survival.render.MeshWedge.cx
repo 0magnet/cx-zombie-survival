@@ -1,0 +1,4 @@
+package main
+
+const MeshWedgeFirst i32 = 36
+const MeshWedgeCount i32 = 24

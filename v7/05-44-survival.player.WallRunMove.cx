@@ -1,0 +1,26 @@
+package main
+
+func wallRunMove(dt f32) {
+	global player
+	fx := forwardX()
+	fz := forwardZ()
+	player.vx = fx * 7.6
+	player.vz = fz * 7.6
+	if keyPressed(KeyJump) {
+		rx := 0.0 - fz
+		rz := fx
+		player.vx = player.vx - rx * player.wallSide * 5.0
+		player.vz = player.vz - rz * player.wallSide * 5.0
+		player.vy = 7.0
+		player.state = StateWalk
+		player.wallRunWait = 0.35
+		printf("@sfx jump\n")
+		bodyStep(dt, Gravity)
+		return
+	}
+	bodyStep(dt, 5.0)
+	if player.grounded || player.stateTime > 1.4 || !keyDown(KeyForward) || wallBeside() == 0.0 {
+		player.state = StateWalk
+		player.wallRunWait = 0.5
+	}
+}

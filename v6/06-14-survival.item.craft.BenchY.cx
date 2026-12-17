@@ -1,0 +1,3 @@
+package main
+
+var benchY [4]f32 = [4]f32{0.0, 0.0, 28.0, 0.0}

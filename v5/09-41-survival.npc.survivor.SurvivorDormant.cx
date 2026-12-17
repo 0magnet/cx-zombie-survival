@@ -1,0 +1,14 @@
+package main
+
+// survivorDormant is true for a girl boss not yet found while the player is
+// far off. Like an idle zombie far away she waits, which saves time each
+// frame and keeps her fights where the player can see them.
+func survivorDormant(i i32) bool {
+	global survivors, player
+	if survivors[i].found {
+		return false
+	}
+	var dx f32 = survivors[i].x - player.x
+	var dz f32 = survivors[i].z - player.z
+	return dx * dx + dz * dz > 35.0 * 35.0
+}

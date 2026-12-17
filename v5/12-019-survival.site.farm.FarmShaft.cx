@@ -1,0 +1,4 @@
+package main
+
+const FarmShaftX f32 = 191.4
+const FarmShaftZ f32 = 34.2
