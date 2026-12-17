@@ -65,6 +65,15 @@ Inline the 174 functions that `R14` lists into their callers, one
 source file per commit. Functions 468 to about 294. Doing this first
 means the later renames and splits touch fewer functions.
 
+## Step 2b: Synth's second bug batch
+
+Synth, 2026-12-16: bugs and small changes from his second batch, one task
+folder each: 00247 (no flashlight gate on the sewers), 00248 (the base is
+hard to find), 00252 (companions fight invaders), 00254 (the glider
+sticks), 00259 (the soldiers' communist lines, verbatim), 00261 (the rally
+camera). His features from the same batch (00249 to 00251, 00253, 00255
+to 00258, 00260) are built after step 8.
+
 ## Step 3: main calls init, update and teardown (R08, R09, R10)
 
 - Split each `Reset` into `AreaUnload` and `AreaLoad` verbs of its system.

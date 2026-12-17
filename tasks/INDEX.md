@@ -184,3 +184,18 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00230-rig-purpose](00230-rig-purpose/README.md): The oil rig does nothing (design, Synth picks)
 - [00233-rule-numbered-files](00233-rule-numbered-files/README.md): Rule R18: numbered files, import order, no cycles
 - [00234-system-call-cycles](00234-system-call-cycles/README.md): Calls between systems in both directions
+- [00247-sewer-no-flashlight-gate](00247-sewer-no-flashlight-gate/README.md): Do not gate the sewers on the flashlight
+- [00248-base-hard-to-find](00248-base-hard-to-find/README.md): The military base is too hard to find
+- [00249-base-higher-ground](00249-base-higher-ground/README.md): Raise the military base onto higher ground
+- [00250-base-helicopters](00250-base-helicopters/README.md): Helicopters at the base, Chinooks drop troops
+- [00251-base-humvees](00251-base-humvees/README.md): Humvees with a machine gun position
+- [00252-companions-fight-invaders](00252-companions-fight-invaders/README.md): Companions fight invaders as well as zombies
+- [00253-patrol-routes](00253-patrol-routes/README.md): Enemies patrol, zombies wander
+- [00254-glider-stuck](00254-glider-stuck/README.md): The hang glider is glitchy and gets stuck
+- [00255-glider-carry](00255-glider-carry/README.md): Pick up the glider and move it
+- [00256-nuclear-battery](00256-nuclear-battery/README.md): A nuclear battery in the sewer powers the zombie vat
+- [00257-glider-weapons](00257-glider-weapons/README.md): Glider machine gun and missiles from the base
+- [00258-sewers-citywide](00258-sewers-citywide/README.md): The sewers extend across the whole city
+- [00259-soldier-communist-lines](00259-soldier-communist-lines/README.md): Soldiers warn the player about communists
+- [00260-water-plant](00260-water-plant/README.md): A water plant with communist flags, broken into
+- [00261-rally-camera-clear](00261-rally-camera-clear/README.md): The rally view is blocked
