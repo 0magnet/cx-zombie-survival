@@ -1,0 +1,8 @@
+package main
+
+// survivalStateInit gives the state fields that start other than zero
+// their first values. main calls it first.
+func survivalStateInit() {
+	global survivalState
+	survivalState.shared.randomState = 20261215
+}

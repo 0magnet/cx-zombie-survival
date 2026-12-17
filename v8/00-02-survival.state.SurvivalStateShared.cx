@@ -1,0 +1,7 @@
+package main
+
+type SurvivalStateShared struct {
+	// The game carries its own generator, seeded from the scene, so a run is
+	// the same each time.
+	randomState i32
+}

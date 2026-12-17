@@ -6,6 +6,7 @@ import "sys/os"
 
 func main() {
 	global game, input, player, glider, renderer, perf, story, invasion, rallyReady, zombies, zombieCount
+	survivalStateInit()
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
 	game.height = argumentNumber(2, 540)

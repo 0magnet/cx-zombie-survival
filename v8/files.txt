@@ -1,6 +1,10 @@
+00-01-survival.state.SurvivalState.cx
+00-02-survival.state.SurvivalStateShared.cx
+00-03-survival.state.SurvivalStateArea.cx
+00-04-survival.state.SurvivalStateInstance.cx
+00-05-survival.state.SurvivalStateInit.cx
 01-01-survival.math.Pi.cx
 01-02-survival.math.Two.cx
-01-03-survival.math.RandomState.cx
 01-04-survival.math.Random01.cx
 01-05-survival.math.RandomBetween.cx
 01-06-survival.math.ClampF.cx
