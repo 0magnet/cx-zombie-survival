@@ -306,7 +306,29 @@ async function gameStart() {
 	// per file stops near 200 files at the 8 KB argv cap of wasm_exec.js.
 	const sources = sourcesAsked || (await fetch("files.txt", {cache: "no-cache"}).then((r) => r.text())).split("\n").filter((f) => f.endsWith(".cx"));
 	jsfs.mkdirp("/home/cx/src");
-	await Promise.all(sources.map((f) => fetch(f, {cache: "no-cache"}).then((r) => r.text()).then((t) => jsfs.writeFile("/home/cx/src/" + f, t + "\n"))));
+	// At most 24 requests at a time, and each answer checked: with hundreds
+	// at once the pages host sometimes sends a body that is not the file.
+	const sourceFetch = async (f) => {
+		for (let attempt = 0; ; attempt++) {
+			const r = await fetch(f, {cache: "no-cache"}).catch(() => null);
+			const t = r && r.ok ? await r.text() : "";
+			if (t.startsWith("package ")) {
+				return t;
+			}
+			if (attempt >= 5) {
+				throw new Error("could not load " + f);
+			}
+			await new Promise((done) => setTimeout(done, 250 * (attempt + 1)));
+		}
+	};
+	let sourceNext = 0;
+	const sourceWorker = async () => {
+		while (sourceNext < sources.length) {
+			const f = sources[sourceNext++];
+			jsfs.writeFile("/home/cx/src/" + f, (await sourceFetch(f)) + "\n");
+		}
+	};
+	await Promise.all(Array.from({length: 24}, sourceWorker));
 	proc.registerURL("/bin/cx", "../runtime/cx/sha1-d6d4e8abd0/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
 	const height = Math.min(720, Math.max(360, window.innerHeight));
