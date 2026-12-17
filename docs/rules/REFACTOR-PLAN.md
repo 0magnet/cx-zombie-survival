@@ -42,6 +42,9 @@ the tests then guard the refactor against bringing them back:
 - 00222 streets too dark: fog color, ambient and lamp reach, with a
   brightness floor checked on screenshots of the repro scenes and the
   frame rate measured.
+- 00223 invaders drop too little ammo and never a rifle: more rounds per
+  dead trooper, and a new rifle weapon that troopers drop now and then.
+  The rifle is new code, so it follows the rules from the start.
 
 ## Step 2: inline the one and two use functions (R14)
 
