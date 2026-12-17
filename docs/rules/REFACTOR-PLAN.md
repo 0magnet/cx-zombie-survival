@@ -121,14 +121,15 @@ and zeppelins between it and `invasionWavesUpdate`; `bodyStep`,
 `survivorStep` and `zombiesClear` were helpers, now `bodyFall`,
 `survivorWalkTo` and `zombiesKillNear`.
 
-Open, no scan counts them yet:
+Scene table (done after step 4, Synth's default): `sceneStartsInit`
+writes a `SceneStart` row (place, weapon, health) for 75 of the 107
+scenes, and `sceneLoad` applies the row and then runs the rest of the
+scene as code. A line stayed code when something before it moves or
+reads the player, or when it uses a local of its scene. 12 placements
+stay code that way.
 
-- Split each `Reset` into `AreaUnload` and `AreaLoad` verbs of its system.
-- The scene setups (`sceneSetup` to `sceneSetupV7`) become a scene table
-  (data) and one `SurvivalSceneLoadFon` that main calls after the area
-  loads. `sceneSetup` is 98 scenes of code (glider mounts, zombie adds,
-  story flags), so a table holds the place, weapon and health and the
-  rest stays code per scene.
+Open, no scan counts it yet: split each `Reset` into `AreaUnload` and
+`AreaLoad` verbs of its system.
 
 Violations R08 37, R09 22, R10 6 to 0 (done).
 

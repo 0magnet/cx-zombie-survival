@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R05
-- Count: 17 (line numbers count without the // task comments)
+- Count: 18 (line numbers count without the // task comments)
 
 Fix
 
@@ -25,9 +25,10 @@ Violations
 - 13-38-survival.InvasionStage.cx:6 invasionStage: verb lacks system prefix Survival
 - 13-39-survival.BoolNumber.cx:3 boolNumber: verb lacks system prefix Survival
 - 13-40-survival.RoundI.cx:5 roundI: verb lacks system prefix Survival
-- 13-41-survival.SceneSetup.cx:4 sceneSetup: verb lacks system prefix Survival
+- 13-41-survival.SceneLoad.cx:6 sceneLoad: verb lacks system prefix Survival
 - 13-43-survival.SceneUpdate.cx:3 sceneUpdate: verb lacks system prefix Survival
 - 13-44-survival.RegionUpdate.cx:5 regionUpdate: verb lacks system prefix Survival
 - 13-45-survival.HudSend.cx:3 hudSend: verb lacks system prefix Survival
 - 13-46-survival.PickupsDraw.cx:5 pickupsDraw: verb lacks system prefix Survival
 - 13-47-survival.PerfAdd.cx:3 perfAdd: verb lacks system prefix Survival
+- 13-49-survival.SceneStartsInit.cx:6 sceneStartsInit: verb lacks system prefix Survival

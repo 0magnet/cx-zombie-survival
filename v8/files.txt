@@ -551,10 +551,12 @@
 13-38-survival.InvasionStage.cx
 13-39-survival.BoolNumber.cx
 13-40-survival.RoundI.cx
-13-41-survival.SceneSetup.cx
+13-41-survival.SceneLoad.cx
 13-43-survival.SceneUpdate.cx
 13-44-survival.RegionUpdate.cx
 13-45-survival.HudSend.cx
 13-46-survival.PickupsDraw.cx
 13-47-survival.PerfAdd.cx
 13-48-survival.Main.cx
+13-49-survival.SceneStartsInit.cx
+13-50-survival.SceneStart.cx

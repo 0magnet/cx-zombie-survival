@@ -7,9 +7,9 @@ a fix deletes its folder.
 Count per rule
 
 rule    folders  violations
-R01          13         292
-R05          13         292
-R06          12         573
+R01          13         293
+R05          13         293
+R06          12         574
 R07           1           1
 R13           1           2
 R15           4           7
@@ -22,7 +22,7 @@ Folders
 - 261217-00079-r01-suffix-combat: R01, 11
 - 261217-00080-r01-suffix-item: R01, 6
 - 261217-00081-r01-suffix-invasion: R01, 52
-- 261217-00082-r01-suffix-survival: R01, 17
+- 261217-00082-r01-suffix-survival: R01, 18
 - 261217-00083-r01-suffix-math: R01, 11
 - 261217-00084-r01-suffix-world: R01, 41
 - 261217-00085-r01-suffix-player: R01, 16
@@ -34,7 +34,7 @@ Folders
 - 261217-00127-r05-verb-prefix-combat: R05, 11
 - 261217-00128-r05-verb-prefix-item: R05, 6
 - 261217-00129-r05-verb-prefix-invasion: R05, 52
-- 261217-00130-r05-verb-prefix-survival: R05, 17
+- 261217-00130-r05-verb-prefix-survival: R05, 18
 - 261217-00131-r05-verb-prefix-math: R05, 11
 - 261217-00132-r05-verb-prefix-world: R05, 41
 - 261217-00133-r05-verb-prefix-player: R05, 16
@@ -46,7 +46,7 @@ Folders
 - 261217-00139-r06-noun-prefix-combat: R06, 15
 - 261217-00140-r06-noun-prefix-item: R06, 8
 - 261217-00141-r06-noun-prefix-invasion: R06, 102
-- 261217-00142-r06-noun-prefix-survival: R06, 78
+- 261217-00142-r06-noun-prefix-survival: R06, 79
 - 261217-00143-r06-noun-prefix-math: R06, 2
 - 261217-00144-r06-noun-prefix-world: R06, 46
 - 261217-00145-r06-noun-prefix-player: R06, 73

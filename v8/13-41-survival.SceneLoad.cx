@@ -1,10 +1,22 @@
 package main
 
-// sceneSetup puts the player where a test scene starts.
+// sceneLoad starts test scene game.scene. It applies the row of
+// sceneStartsInit, then the code of the scene. main calls it after the
+// area loads.
 // task 00082 R01 Fon, 00130 R05
-func sceneSetup() {
+func sceneLoad() {
 	global survivalState
 	var scene i32 = survivalState.shared.game.scene
+	var start *SceneStart = &survivalState.shared.sceneStarts[scene]
+	if start.placed {
+		playerPlace(start.x, start.y, start.z, start.yaw, start.pitch)
+	}
+	if start.weaponSet {
+		survivalState.shared.player.weapon = start.weapon
+	}
+	if start.hpSet {
+		survivalState.shared.player.hp = start.hp
+	}
 	if scene == SceneGlider {
 		gliderMount()
 		survivalState.area.glider.x = -6.0
@@ -61,19 +73,10 @@ func sceneSetup() {
 		survivalState.shared.player.yaw = yawToward(SurvivorStartX - survivalState.shared.player.x, SurvivorStartZ - survivalState.shared.player.z)
 		survivalState.shared.player.pitch = -0.15
 	}
-	if scene == SceneSurvivor {
-		playerPlace(SurvivorStartX - 5.0, SurvivorStartY, SurvivorStartZ, Pi * 0.5, -0.1)
-	}
 	if scene == SceneVault {
-		playerPlace(10.5, 0.0, -1.85, 0.0, -0.2)
 		zombiesKillNear(10.5, -1.0, 14.0)
 	}
-	if scene == SceneWallRun {
-		playerPlace(-7.45, 0.0, -48.0, 0.0, 0.0)
-	}
 	if scene == SceneSlide {
-		playerPlace(-4.0, 0.0, 27.0, 0.0, -0.15)
-		survivalState.shared.player.weapon = WeaponFists
 		zombiesKillNear(-4.0, 27.0, 9.0)
 		zombieAdd(-4.0, 37.0, 2)
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = ZombieChase
@@ -81,26 +84,19 @@ func sceneSetup() {
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.6
 	}
 	if scene == ScenePistol {
-		playerPlace(23.0, 0.0, 26.6, 0.0, 0.0)
 		zombiesKillNear(23.0, 26.6, 9.0)
 		zombieAdd(23.0, 34.0, 1)
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = ZombieChase
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].yaw = Pi
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 0.3
 	}
-	if scene == SceneGirlBoss {
-		playerPlace(31.0, 0.0, -4.0, yawToward(GirlBossRedX - 31.0, GirlBossRedZ + 4.0), -0.12)
-	}
 	if scene == SceneOrders {
 		zombiesKillNear(GirlBossRedX, GirlBossRedZ, 30.0)
 		survivorPlace(1, GirlBossRedX, GirlBossRedZ, true)
 		survivalState.area.survivors[1].order = OrderFollow
-		playerPlace(GirlBossRedX - 3.0, 0.0, GirlBossRedZ + 3.0, yawToward(3.0, -3.0), -0.1)
 	}
 	if scene == SceneCraft {
 		zombiesKillNear(-25.0, -17.0, 26.0)
-		playerPlace(-25.0, 0.0, -16.5, Pi, -0.55)
-		survivalState.shared.player.hp = 60.0
 		survivalState.shared.inventory[ItemCloth] = 1
 		survivalState.shared.inventory[ItemBottle] = 1
 		survivalState.shared.inventory[ItemPan1] = 1
@@ -112,20 +108,12 @@ func sceneSetup() {
 		survivorPlace(1, GirlBossRedX - 6.0, GirlBossRedZ + 6.5, true)
 		survivorPlace(0, GirlBossRedX - 9.5, GirlBossRedZ + 8.0, true)
 		survivalState.area.survivors[0].panTier = PanTierBladed
-		playerPlace(GirlBossRedX - 7.0, 0.0, GirlBossRedZ + 8.0, yawToward(1.0, -1.5), -0.1)
 		survivalState.shared.inventory[ItemPan3] = 1
 		survivalState.area.survivors[1].scanWait = 2.0
 		zombiesAlert(GirlBossRedX, GirlBossRedZ, 16.0)
 	}
 	if scene == SceneProtest {
 		zombiesKillNear(-26.0, -4.5, 12.0)
-		playerPlace(-26.0, 0.0, -4.5, yawToward(-12.0, 4.0), -0.02)
-	}
-	if scene == SceneOutskirts {
-		playerPlace(86.0, 0.0, 0.0, Pi * 0.5, -0.04)
-	}
-	if scene == SceneGirlBossBlue {
-		playerPlace(114.0, 0.0, 2.0, yawToward(GirlBossBlueX - 114.0, GirlBossBlueZ - 2.0), -0.1)
 	}
 	if scene == ScenePanLineup {
 		zombiesKillNear(0.0, -30.0, 40.0)
@@ -139,27 +127,22 @@ func sceneSetup() {
 			survivalState.area.survivors[k].panTier = k + 1
 			survivalState.area.survivors[k].scanWait = 60.0
 		}
-		playerPlace(0.0, 0.0, -21.0, Pi, -0.12)
 	}
 	if scene == SceneLedge {
 		// in front of the brick wall across the alley mouth, 3.3 m high
 		zombiesKillNear(-28.0, 6.0, 16.0)
-		playerPlace(-28.6, 0.0, 5.6, 0.0, 0.25)
 	}
 	if scene == SceneLadder {
 		// at the foot of the fire escape ladder
 		zombiesKillNear(-6.0, 20.0, 14.0)
-		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
 	}
 	if scene == SceneWalkway {
 		// on the Bellmore roof at the catwalk to the hotel ledge
 		zombiesKillNear(-25.0, 16.0, 20.0)
-		playerPlace(-25.3, 16.0, 15.7, 0.0 - Pi * 0.5, -0.1)
 	}
 	if scene == SceneZombieLadder {
 		// on the first landing, a zombie in the street below
 		zombiesKillNear(-6.0, 18.0, 22.0)
-		playerPlace(-7.4, 4.0, 15.5, yawToward(1.0, 5.0), -0.45)
 		zombieAdd(-2.5, 23.0, 2)
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = ZombieChase
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 1.8
@@ -171,21 +154,16 @@ func sceneSetup() {
 		survivalState.area.survivors[0].order = OrderFollow
 		survivalState.area.survivors[0].burst = BurstRun
 		survivalState.area.survivors[0].burstTime = 3.0
-		playerPlace(36.2, 5.0, 17.5, yawToward(-1.0, -0.6), -0.4)
 	}
 	if scene == SceneNightStreet {
 		zombiesKillNear(2.0, 10.0, 18.0)
-		playerPlace(2.5, 0.0, 6.0, yawToward(-0.55, 1.0), 0.06)
 	}
 	if scene == SceneRooftops {
 		zombiesKillNear(-10.0, 12.0, 30.0)
-		playerPlace(-11.0, 16.0, 21.0, yawToward(-1.0, -0.2), 0.3)
 	}
 	if scene == SceneFinisherDeath {
 		// a finisher the player does not live through: a second zombie
 		// lands one killing hit about 1.3 s in, while the first is held
-		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
-		survivalState.shared.player.weapon = WeaponFists
 		survivalState.shared.player.finisherNext = FinisherHead
 		survivalState.shared.player.hp = 9.0
 		zombieAdd(2.5, 32.0, 1)
@@ -203,8 +181,6 @@ func sceneSetup() {
 	if scene == SceneFinisherLateDeath {
 		// the same death, but after the finisher has already killed its
 		// target: the release must not revive a dying zombie
-		playerPlace(2.5, 0.0, 30.0, 0.0, -0.1)
-		survivalState.shared.player.weapon = WeaponFists
 		survivalState.shared.player.finisherNext = FinisherHead
 		survivalState.shared.player.hp = 9.0
 		zombieAdd(2.5, 32.0, 1)
@@ -223,7 +199,6 @@ func sceneSetup() {
 		// zombies that stand still around the player: one in reach in
 		// front, one behind, one to the right and one ahead out of reach
 		zombiesKillNear(23.0, 27.0, 14.0)
-		playerPlace(23.0, 0.0, 26.6, 0.0, -0.12)
 		survivalState.shared.player.axe = true
 		meleeDummyAdd(23.0, 27.95, "front")
 		meleeDummyAdd(23.0, 25.2, "behind")
@@ -233,13 +208,11 @@ func sceneSetup() {
 	if scene == SceneMeleeWall {
 		// at the alley wall, a zombie on its far side within reach
 		zombiesKillNear(-28.0, 6.0, 16.0)
-		playerPlace(-28.6, 0.0, 6.8, 0.0, -0.1)
 		meleeDummyAdd(-28.6, 8.0, "beyond")
 	}
 	if scene == SceneMeleeLadder {
 		// at the foot of the fire escape ladder with the axe
 		zombiesKillNear(-6.0, 20.0, 14.0)
-		playerPlace(-5.4, 0.0, 20.0, 0.0 - Pi * 0.5, 0.3)
 		survivalState.shared.player.axe = true
 		survivalState.shared.player.weapon = WeaponAxe
 	}
@@ -251,7 +224,6 @@ func sceneSetup() {
 		survivalState.area.survivors[1].order = OrderStay
 		survivalState.area.survivors[1].yaw = 0.0
 		survivalState.area.survivors[1].scanWait = 0.0
-		playerPlace(26.2, 0.0, 27.6, yawToward(-1.0, 0.0), -0.08)
 		meleeDummyAdd(23.0, 28.1, "front")
 	}
 	// sets up the scenes of the v4 features.
@@ -259,35 +231,21 @@ func sceneSetup() {
 		// on the base road outside the gate, a zombie inside comes at
 		// the soldiers
 		zombiesKillNear(128.0, -40.0, 14.0)
-		playerPlace(128.0, 0.0, -27.0, Pi, -0.04)
 		zombieAdd(128.0, -47.0, 2)
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = ZombieChase
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 1.2
 	}
-	if scene == SceneFood {
-		survivalState.shared.player.hp = 50.0
-		playerPlace(105.5, 0.0, -57.6, Pi, -0.6)
-	}
-	if scene == SceneFlashlight {
-		playerPlace(136.6, 0.0, -39.4, Pi, -0.5)
-	}
-	if scene == SceneSeismograph {
-		playerPlace(105.0, 0.0, -43.3, Pi, -0.55)
-	}
 	if scene == SceneManhole {
 		zombiesKillNear(3.0, -26.0, 14.0)
-		playerPlace(3.2, 0.0, -24.2, Pi, -0.6)
 		survivalState.area.manholeWait = 2.0
 	}
 	if scene == SceneTremor {
-		playerPlace(145.5, 0.0, -8.0, Pi, -0.1)
 		zombiesKillNear(145.0, -20.0, 22.0)
 	}
 	if scene == SceneBus || scene == SceneBusPlates || scene == SceneBusWindow || scene == SceneBusView {
 		// at the door of the bus in the motor pool, no soldiers firing
 		survivalState.area.soldierCount = 0
 		zombiesKillNear(128.0, -60.0, 26.0)
-		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
 	}
 	if scene == SceneBus {
 		zombieAdd(128.0, -52.0, 3)
@@ -308,13 +266,11 @@ func sceneSetup() {
 		playerPlace(121.0, 0.0, -66.0, yawToward(7.0, -7.0), -0.08)
 	}
 	if scene == SceneBaseBench {
-		playerPlace(111.0, 0.0, -65.3, Pi, -0.5)
 		survivalState.shared.inventory[ItemSteel] = 2
 		survivalState.shared.inventory[ItemBolts] = 1
 	}
 	if scene == SceneMetro || scene == SceneMetroDark {
 		zombiesKillNear(36.0, -8.0, 16.0)
-		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
 		if scene == SceneMetro {
 			survivalState.shared.inventory[ItemFlashlight] = 1
 		}
@@ -337,9 +293,6 @@ func sceneSetup() {
 		zombieAddAt(121.0, UnderFloor, 67.5, 4)
 		sceneUnderPlace(106.0, 64.5, yawToward(1.0, 0.25))
 	}
-	if scene == SceneBaseView {
-		playerPlace(119.0, 0.0, -37.0, yawToward(0.15, -1.0), 0.02)
-	}
 	if scene == SceneClueTrail {
 		survivalState.shared.game.trailStep = -1
 		survivalState.shared.game.trailWait = 0.5
@@ -354,15 +307,11 @@ func sceneSetup() {
 	if scene == SceneSlideWall {
 		// running at the alley wall, a zombie just behind it
 		zombiesKillNear(-28.0, 6.0, 16.0)
-		playerPlace(-28.6, 0.0, 3.0, 0.0, -0.1)
-		survivalState.shared.player.weapon = WeaponFists
 		meleeDummyAdd(-28.6, 7.8, "beyond")
 	}
 	if scene == SceneFinisherWall {
 		// a weak zombie between the player and the alley wall
 		zombiesKillNear(-28.0, 6.0, 16.0)
-		playerPlace(-28.6, 0.0, 6.0, 0.0, -0.1)
-		survivalState.shared.player.weapon = WeaponFists
 		survivalState.shared.player.finisherNext = FinisherStomp
 		zombieAdd(-28.6, 6.95, 2)
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].hp = 30.0
@@ -418,7 +367,6 @@ func sceneSetup() {
 	if scene == SceneInvasion || scene == SceneMole || scene == SceneZeppelin || scene == SceneTroopers || scene == SceneMoleKill {
 		// on the outskirts avenue, looking east down the road
 		zombiesKillNear(140.0, -2.0, 45.0)
-		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.0)
 		invasionSceneStart()
 	}
 	if scene == SceneInvasion {
@@ -427,7 +375,6 @@ func sceneSetup() {
 	}
 	if scene == SceneInvasionCity {
 		zombiesKillNear(2.0, 10.0, 16.0)
-		playerPlace(2.5, 0.0, 6.0, yawToward(-0.3, 1.0), 0.2)
 		invasionSceneStart()
 		invasionStage(true)
 	}
@@ -444,7 +391,6 @@ func sceneSetup() {
 	if scene == SceneZeppelin {
 		// one zeppelin ahead and low on health, in the sights; a second one
 		// coming from behind, which drops no bombs (task 00231)
-		survivalState.shared.player.weapon = WeaponPistol
 		survivalState.shared.player.ammo = 12
 		survivalState.shared.player.pitch = 0.9
 		zeppelinAt(0, 150.0, 32.0, -2.0, 0.0 - Pi * 0.5)
@@ -467,7 +413,6 @@ func sceneSetup() {
 	if scene == SceneBaseInvasion {
 		// invaders inside the gate, the soldiers fight them
 		zombiesKillNear(128.0, -45.0, 20.0)
-		playerPlace(128.0, 0.0, -27.0, Pi, -0.04)
 		invasionSceneStart()
 		trooperAdd(127.0, -46.0)
 		trooperAdd(130.0, -47.0)
@@ -475,7 +420,6 @@ func sceneSetup() {
 	if scene == SceneBusBomb {
 		survivalState.area.soldierCount = 0
 		zombiesKillNear(128.0, -60.0, 26.0)
-		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
 		survivalState.area.bus.mounted = true
 		survivalState.area.bus.lookYaw = 0.0
 		survivalState.area.bus.speed = 0.0
@@ -518,7 +462,6 @@ func sceneSetup() {
 	}
 	if scene == SceneTowerView {
 		// on the guard tower platform, looking out over the wire (00029)
-		playerPlace(134.5, 4.0, -36.0, 0.0, 0.0)
 		printf("@ev tower light below eye %d\n", roundI((survivalState.shared.player.y + survivalState.shared.player.eye - TowerLightTop) * 10.0))
 	}
 	if scene == SceneCompanionBus {
@@ -527,14 +470,12 @@ func sceneSetup() {
 		zombiesKillNear(128.0, -60.0, 26.0)
 		survivorPlace(0, 124.0, -71.4, true)
 		survivalState.area.survivors[0].order = OrderFollow
-		playerPlace(126.0, 0.0, -71.4, Pi * 0.5, -0.05)
 	}
 	if scene == SceneCompanionStairs {
 		zombiesKillNear(36.0, -8.0, 16.0)
 		survivorPlace(0, 36.5, -3.5, true)
 		survivalState.area.survivors[0].order = OrderFollow
 		survivalState.shared.inventory[ItemFlashlight] = 1
-		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
 	}
 	if scene == SceneZombieWake {
 		// a companion told to stay far from the player, a zombie asleep
@@ -546,7 +487,6 @@ func sceneSetup() {
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].state = ZombieIdle
 		survivalState.area.zombies[survivalState.area.zombieCount - 1].speed = 1.8
 		printf("@ev sleeper %d\n", survivalState.area.zombieCount - 1)
-		playerPlace(104.0, 0.0, -2.0, Pi * 0.5, 0.0)
 	}
 	if scene == SceneGirlBossView {
 		// she looks up the street; one zombie is in the player's view, a
@@ -554,14 +494,12 @@ func sceneSetup() {
 		zombiesKillNear(42.0, -10.0, 26.0)
 		survivalState.area.survivors[1].yaw = 0.0
 		survivalState.area.survivors[1].scanWait = 0.5
-		playerPlace(42.0, 0.0, -11.0, 0.0, 0.0)
 		meleeDummyAdd(40.0, -2.0, "seen")
 		meleeDummyAdd(48.0, -12.0, "unseen")
 	}
 	if scene == SceneInvasionView {
 		// for screenshots: the invasion on the avenue in view, nobody firing
 		zombiesKillNear(130.0, -2.0, 40.0)
-		playerPlace(150.0, 0.0, -2.0, 0.0 - Pi * 0.5, 0.16)
 		invasionSceneStart()
 		invasionStage(false)
 		survivalState.area.zeppelins[0].yaw = survivalState.area.zeppelins[0].yaw + Pi * 0.5
@@ -576,14 +514,12 @@ func sceneSetup() {
 	if scene == SceneBlastNear {
 		// a shell lands three meters in front of the player (00044)
 		zombiesKillNear(130.0, -2.0, 30.0)
-		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.05)
 		invasionSceneStart()
 		survivalState.shared.game.trailWait = 1.0
 	}
 	if scene == SceneZeppelinBelow {
 		// a zeppelin passes right over the player (00045)
 		zombiesKillNear(130.0, -2.0, 40.0)
-		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 1.25)
 		invasionSceneStart()
 		zeppelinAt(0, 142.0, 24.0, -2.0, 0.0 - Pi * 0.5)
 	}
@@ -598,11 +534,9 @@ func sceneSetup() {
 	}
 	if scene == SceneCoastView {
 		zombiesKillNear(10.0, 100.0, 40.0)
-		playerPlace(-6.0, 0.0, 109.0, yawToward(0.65, 1.0), 0.06)
 	}
 	if scene == SceneMarina {
 		zombiesKillNear(15.0, 110.0, 40.0)
-		playerPlace(PierDockX, PierTop, PierDockZ - 2.0, yawToward(1.0, 0.7), -0.1)
 	}
 	if scene == SceneBoatRide {
 		zombiesKillNear(15.0, 110.0, 40.0)
@@ -624,12 +558,8 @@ func sceneSetup() {
 		survivalState.area.boat.yaw = yawToward(BoatRigX - survivalState.area.boat.x, BoatRigZ - survivalState.area.boat.z)
 		boatSeat()
 	}
-	if scene == SceneRigView {
-		playerPlace(34.5, RigDeck, 190.0, yawToward(0.55, 1.0), 0.18)
-	}
 	if scene == SceneDrillLog {
 		zombiesKillNear(40.0, 200.0, 20.0)
-		playerPlace(DrillLogX - 0.6, RigDeck, DrillLogZ - 1.2, 0.0, -0.3)
 		survivalState.shared.game.trailStep = 0
 	}
 	if scene == SceneSecretBaseView || scene == SceneLeninView || scene == SceneLeninFight {
@@ -654,7 +584,6 @@ func sceneSetup() {
 		// the invasion in the city, ninety seconds on the street but four,
 		// so the placeholder call comes soon
 		zombiesKillNear(2.0, 10.0, 16.0)
-		playerPlace(2.5, 0.0, 6.0, yawToward(-0.3, 1.0), 0.2)
 		invasionSceneStart()
 		survivalState.area.story.surfaceTime = 86.0
 		survivalState.shared.game.trailStep = 0
@@ -680,20 +609,17 @@ func sceneSetup() {
 		survivorPlace(1, 66.0, -6.0, true)
 		survivalState.area.survivors[1].order = OrderFollow
 		survivalState.shared.inventory[ItemFlashlight] = 1
-		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
 	}
 	if scene == SceneRigLeave {
 		// on the rig deck at the cargo lift, the boat tied up at the rig dock
 		survivalState.area.boat.x = BoatRigX
 		survivalState.area.boat.z = BoatRigZ
 		survivalState.area.boat.yaw = Pi * 0.5
-		playerPlace(RigLiftX, RigDeck, 195.0, Pi, 0.0)
 	}
 	if scene == SceneTrooperLoot {
 		// three invaders close in front, holding fire, one shot from dying
 		zombiesKillNear(124.0, -2.0, 30.0)
 		invasionSceneStart()
-		playerPlace(121.0, 0.0, -2.0, Pi * 0.5, 0.0)
 		trooperAdd(124.5, -2.0)
 		trooperAdd(124.5, -3.2)
 		trooperAdd(124.5, -0.8)
@@ -703,14 +629,12 @@ func sceneSetup() {
 			survivalState.area.troopers[t].state = TrooperAim
 			survivalState.area.troopers[t].hp = 1.0
 		}
-		survivalState.shared.player.weapon = WeaponPistol
 		survivalState.shared.player.ammo = 12
 	}
 	if scene == SceneRally {
 		// south of the march, a clear view of the torches over the lawn
 		zombiesKillNear(176.0, 30.0, 40.0)
 		invasionSceneStart()
-		playerPlace(RallyX - 4.0, 0.0, RallyZ - 19.0, yawToward(0.3, 1.0), 0.12)
 	}
 	if scene == SceneRallyHigh || scene == SceneRallySide || scene == SceneRallyClose || scene == SceneRallyWide {
 		zombiesKillNear(176.0, 30.0, 40.0)
@@ -736,24 +660,15 @@ func sceneSetup() {
 		invasionSceneStart()
 		survivalState.area.survivors[1].yaw = 0.0
 		survivalState.area.survivors[1].scanWait = 0.5
-		playerPlace(42.0, 0.0, -11.0, 0.0, 0.0)
 		trooperAdd(42.0, -4.0)
 		survivalState.area.troopers[0].shotWait = 600.0
 	}
-	if scene == SceneBaseSignAvenue {
-		playerPlace(127.0, 0.0, -2.0, yawToward(0.0, -1.0), 0.1)
-	}
-	if scene == SceneBaseSignKiosk {
-		playerPlace(46.0, 0.0, -4.0, yawToward(-1.0, 0.0), 0.1)
-	}
 	if scene == SceneSoldierWarning {
 		zombiesKillNear(123.0, -36.0, 60.0)
-		playerPlace(123.4, 0.0, -33.4, yawToward(0.0, -1.0), 0.0)
 	}
 	if scene == SceneMoleView {
 		zombiesKillNear(125.0, -2.0, 30.0)
 		invasionSceneStart()
-		playerPlace(112.0, 0.0, -2.0, Pi * 0.5, -0.12)
 		moleAt(0, 125.0, -0.5, 0.0, MoleDrive)
 		survivalState.area.moles[0].y = 0.0
 		survivalState.area.moles[0].pitch = 0.0
@@ -770,18 +685,15 @@ func sceneSetup() {
 	if scene == SceneRallyGuard {
 		zombiesKillNear(176.0, 30.0, 40.0)
 		invasionSceneStart()
-		playerPlace(185.0, 0.0, 34.0, yawToward(-7.0, 11.0), 0.16)
 	}
 	if scene == SceneStreetBanners {
 		zombiesKillNear(0.0, 10.0, 30.0)
 		invasionSceneStart()
-		playerPlace(0.0, 0.0, -4.0, 0.0, 0.2)
 	}
 	if scene == SceneWolfSquad {
 		// a squad close in front, its wolf officer in the middle, holding fire
 		zombiesKillNear(132.0, -2.0, 30.0)
 		invasionSceneStart()
-		playerPlace(129.0, 0.0, -2.0, Pi * 0.5, 0.0)
 		trooperAdd(134.0, -2.0)
 		trooperAdd(134.6, -3.6)
 		trooperAdd(134.6, -0.4)

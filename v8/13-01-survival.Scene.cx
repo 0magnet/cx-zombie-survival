@@ -3,7 +3,7 @@ package main
 // CX Zombie Survival, v6. A working title until Synth names the game.
 //
 // The scene argument starts the game in a set place, which the browser
-// tests use to drive each feature and take screenshots. See sceneSetup.
+// tests use to drive each feature and take screenshots. See sceneLoad and sceneStartsInit.
 
 // task 00142 R06
 const SceneRoof i32 = 0

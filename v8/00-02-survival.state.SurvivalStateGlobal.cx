@@ -104,4 +104,6 @@ type SurvivalStateGlobal struct {
 	foodNames [4]str
 	game Game
 	perf Perf
+	// the start of each test scene, from sceneStartsInit
+	sceneStarts [108]SceneStart
 }

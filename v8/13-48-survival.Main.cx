@@ -7,6 +7,7 @@ import "sys/os"
 func main() {
 	global survivalState
 	survivalStateInit()
+	sceneStartsInit()
 	survivalState.shared.game.scene = argumentNumber(0, 0)
 	survivalState.shared.game.width = argumentNumber(1, 960)
 	survivalState.shared.game.height = argumentNumber(2, 540)
@@ -63,7 +64,7 @@ func main() {
 	invasionReset()
 	rallyReset()
 	playerReset()
-	sceneSetup()
+	sceneLoad()
 	printf("@ready\n")
 	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
 	os.OutputFlush()
