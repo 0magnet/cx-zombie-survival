@@ -1,0 +1,31 @@
+#!/bin/sh
+# sweep.sh DIR is the periodic sweep of R20 in docs/rules/RULES.md. It runs
+# every scan of docs/rules/CHECKLIST.md, files a task folder for each new
+# violation (scripts/tasks-from-scan.sh), and prints the count per rule.
+# Run it after every step and before every merge to main. It fails on a
+# unit test (R19) and on a files.txt that does not list the sources.
+set -eu
+dir=${1:-v8}
+root=$(cd "$(dirname "$0")/.." && pwd)
+before=$(ls "$root/tasks" | grep -E '^[0-9]{5}-' | sort)
+"$root/scripts/tasks-from-scan.sh" "$dir"
+after=$(ls "$root/tasks" | grep -E '^[0-9]{5}-' | sort)
+fail=0
+echo "sweep $dir: violations per rule"
+"$root/scripts/scan.sh" "$dir" | cut -f1 | sort | uniq -c
+made=$(printf '%s\n' "$after" | grep -vxF "$before" || true)
+if [ -n "$made" ]; then
+	echo "new task folders:"
+	printf '  %s\n' $made
+fi
+unit=$("$root/scripts/scan.sh" "$dir" R19)
+if [ -n "$unit" ]; then
+	echo "unit tests are banned (R19):"
+	printf '%s\n' "$unit"
+	fail=1
+fi
+if [ -f "$dir/files.txt" ] && ! (cd "$dir" && ls *.cx | diff -q - files.txt > /dev/null); then
+	echo "files.txt does not list the sources of $dir: run ls *.cx > files.txt there"
+	fail=1
+fi
+exit $fail

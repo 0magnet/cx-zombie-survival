@@ -259,6 +259,31 @@ package costs nothing measurable: 20000 updates of a 64 slot pool took
 61 to 67 ms through a global of an imported package and 65 to 77 ms
 through a global of the same package.
 
+## R19 Integration and functional tests only, no unit tests
+
+Synth (6873): "Integration tests. Functional testing. Unit tests banned."
+
+Every test is a play test in `vN/tests/<name>/`: its `steps.txt` opens
+the real game (`open /vN/index.html?scene=...`), drives it with keys and
+the mouse, and its `expect.txt` checks what the player sees (screenshots)
+and the `@ev` lines the game prints. No test calls a single function on
+its own: no `*_test.cx` or `test*.cx` source, no `test...` or `...Test`
+function, no test folder that does not open the game. The scan
+`scripts/scan.sh v8 R19` lists any, and `scripts/sweep.sh` fails on them.
+
+## R20 The periodic sweep
+
+Synth (6873): "Periodic sweeps to enforce code structuring and
+architecture rules."
+
+`scripts/sweep.sh v8` runs every scan of `CHECKLIST.md`, files a task
+folder for each new violation (R17), and prints the count per rule. It
+runs after every step and before every merge to main, as part of the
+quality run: the full play test suite, the sweep, the frame rate of scenes
+60 and 75 against v7, and screenshots of what changed. Main and the pages
+site only get builds that passed the quality run; work in progress stays
+on the `v8-work` branch.
+
 ## Where the rules conflict, and the choice made
 
 - One function per file (R02) and inlining (R14) agree: inlining removes

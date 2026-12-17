@@ -40,9 +40,10 @@ BEGIN {
 	short["R15"] = "names";         text["R15"] = "clear verbose names, no abbreviations"
 	short["R16"] = "hot-strings";   text["R16"] = "no string passing on the frame path"
 	short["R18"] = "numbered-no-cycles"; text["R18"] = "files numbered SS-FF in import and dependency order, no import or call cycles"
+	short["R19"] = "unit-tests";    text["R19"] = "tests are integration and functional play tests, no unit tests"
 	step["R01"] = 6; step["R02"] = 6; step["R03"] = 6; step["R04"] = 6; step["R05"] = 6; step["R06"] = 6; step["R07"] = 6
 	step["R08"] = 3; step["R09"] = 3; step["R10"] = 3; step["R11"] = 4; step["R12"] = 4; step["R13"] = 4; step["R14"] = 2
-	step["R15"] = 6; step["R16"] = 5; step["R18"] = 6
+	step["R15"] = 6; step["R16"] = 5; step["R18"] = 6; step["R19"] = 0
 	fix["R01"] = "Rename each function with the suffix the scan asks for (Fon writes state, draws, prints or calls a Fon; Fof does none of these)."
 	fix["R02"] = "Split each declaration into its own file, named as in docs/rules/NAMING.md."
 	fix["R03"] = "Move the declarations of the file to survival.<system>[.<object>].<Name>.cx files and delete the old file."
@@ -60,6 +61,7 @@ BEGIN {
 	fix["R15"] = "Rename with whole words."
 	fix["R16"] = "Pass a table index instead of a str; format text only in SurvivalSayFon."
 	fix["R18"] = "Number the files SS-FF in import and dependency order; break each call cycle (a lower system writes a request to its own outbox pool, the higher one reads it in its update)."
+	fix["R19"] = "Delete the unit test, or turn it into a play test that opens the game (tests/<name>/steps.txt with an open line) and checks what the player sees or the @ev lines."
 }
 FNR == NR { if ($0 ~ /^[0-9][0-9][0-9][0-9]+-/) { n = $0; sub(/-.*/, "", n); n += 0; if (n > last) last = n; k = $0; sub(/^[0-9]+-/, "", k); have[k] = $0 }; next }
 {

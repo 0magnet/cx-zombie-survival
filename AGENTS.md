@@ -51,15 +51,23 @@ import and dependency order with no import or call cycles (R18).
 
 ## Testing
 
+Tests are integration and functional only (R19): each folder of `v8/tests/`
+opens the real game, plays it and checks the screen and the `@ev` lines.
+Unit tests are banned; `scripts/scan.sh v8 R19` fails on one.
+
 `v8/tests/` holds a browser test per scene for `browsertest` of the CX
 playground (skycoin-cx-playground/browsertest). Run it with the
 repository as the site:
 
     browsertest -site . -tests v8/tests -run 'bus,pistol'
 
-Every change runs the tests it touches, and each refactor step all of
-them. Frame rate: `?fps` on scenes 0, 60 and 75 against the previous
-version.
+Every change runs the tests it touches. Before every push to main the
+quality run passes: the full suite, `scripts/sweep.sh v8` (R20, all rule
+scans, a task folder per new violation), the frame rate of scenes 60 and
+75 against v7, and screenshots of what changed. Every push to main goes
+live on the pages site, so work in progress stays on the `v8-work` branch
+and main is fast-forwarded only after a passing quality run. Frame rate:
+`?fps` on the scenes, median of several runs.
 
 From v8 on, `game.js` loads the sources that `files.txt` lists and hands
 cx their folder (one argument, so hundreds of files fit under the argv

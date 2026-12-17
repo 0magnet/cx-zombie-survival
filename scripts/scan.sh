@@ -5,7 +5,7 @@
 set -eu
 dir=$1
 shift
-rules=${*:-R01 R02 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R13 R14 R15 R16 R18}
+rules=${*:-R01 R02 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R13 R14 R15 R16 R18 R19}
 here=$(cd "$(dirname "$0")" && pwd)
 inv=$(mktemp)
 trap 'rm -f "$inv"' EXIT
@@ -16,6 +16,7 @@ trap 'rm -f "$inv"' EXIT
 systems_awk='
 function systemOf(f,   p) {
 	if (f ~ /^survival\./) { split(f, p, "."); return p[2] }
+	if (f ~ /^tests\//) return "tests"
 	if (f == "main.cx") return "survival"
 	if (f == "player.cx") return "player"
 	if (f ~ /^(render|view|signs)\.cx$/) return "render"
@@ -122,6 +123,16 @@ R18) # SS-FF numbered files; no import cycles; no call cycles
 			if (found) printf "R18\t%s\t%s\tin a call cycle\n", def[f], f
 		}
 	}' "$inv" | sort ;;
+R19) # tests drive the real game: no unit tests
+	for f in "$dir"/*.cx; do b=$(basename "$f")
+		case "$b" in test*|Test*|*_test.cx|*Test.cx|*.test.*|*Test.*) printf 'R19\t%s:1\t%s\ta unit test source\n' "$b" "$b" ;; esac
+		awk -v b="$b" '/^func ([Tt]est[A-Z_(]|[A-Za-z0-9_]*Test\()/ { n = $2; sub(/\(.*/, "", n); printf "R19\t%s:%d\t%s\ta unit test function\n", b, FNR, n }' "$f"
+	done
+	for d in "$dir"/tests/*/; do [ -d "$d" ] || continue; n=$(basename "$d")
+		if [ ! -f "$d/steps.txt" ] || ! grep -q '^open /' "$d/steps.txt"; then
+			printf 'R19\ttests/%s/steps.txt:1\t%s\tdoes not open the game, so it is not a play test\n' "$n" "$n"
+		fi
+	done ;;
 *) echo "scan.sh: unknown rule $rule" >&2; exit 2 ;;
 esac
 done

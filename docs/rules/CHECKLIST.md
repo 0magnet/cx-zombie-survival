@@ -55,4 +55,9 @@ one system; after the split it comes from the file name.
   no function in a call cycle: `scripts/scan.sh v8 R18` (the order of
   calls between files inside a system is checked by the split step's
   build: a file only uses lower `FF`)
+- [ ] R19 no unit tests, every test folder opens the game:
+  `scripts/scan.sh v8 R19`
+- [ ] R20 the sweep after every step and before every merge to main:
+  `scripts/sweep.sh v8` (files a task folder per new violation, fails on
+  R19 and on a stale `files.txt`)
 - [ ] `files.txt` lists every source (`cd v8 && ls *.cx | diff - files.txt`)
