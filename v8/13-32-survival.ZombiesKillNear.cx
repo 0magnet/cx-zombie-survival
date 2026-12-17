@@ -4,13 +4,13 @@ package main
 // scene starts without them.
 // task 00082 R01 Fon, 00130 R05
 func zombiesKillNear(x f32, z f32, radius f32) {
-	global zombies, zombieCount
+	global survivalState
 	var k i32
-	for k = 0; k < zombieCount; k++ {
-		if lengthXZ(zombies[k].x - x, zombies[k].z - z) < radius {
-			zombies[k].state = ZombieDead
-			zombies[k].fall = 1.0
-			zombies[k].x = zombies[k].x + 200.0
+	for k = 0; k < survivalState.area.zombieCount; k++ {
+		if lengthXZ(survivalState.area.zombies[k].x - x, survivalState.area.zombies[k].z - z) < radius {
+			survivalState.area.zombies[k].state = ZombieDead
+			survivalState.area.zombies[k].fall = 1.0
+			survivalState.area.zombies[k].x = survivalState.area.zombies[k].x + 200.0
 		}
 	}
 }

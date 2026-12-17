@@ -5,7 +5,7 @@ package main
 // plays out the blast.
 // task 00077 R01 Fon, 00125 R05
 func farmUpdate(dt f32) {
-	global farm, generator, zombies, zombieCount, farmVatX, farmVatZ, survivalState
+	global farm, generator, farmVatX, farmVatZ, survivalState
 	farm.hitFlash = f32.max(0.0, farm.hitFlash - dt)
 	farm.pump = farm.pump + dt
 	if generator.broken && !farm.doorOpen {
@@ -41,8 +41,8 @@ func farmUpdate(dt f32) {
 	farm.spawnWait = 8.0
 	var alive i32 = 0
 	var k i32
-	for k = 0; k < zombieCount; k++ {
-		if zombies[k].fromBelow && zombieHittable(k) && farmInside(zombies[k].x, zombies[k].z) && zombies[k].y < -1.0 {
+	for k = 0; k < survivalState.area.zombieCount; k++ {
+		if survivalState.area.zombies[k].fromBelow && zombieHittable(k) && farmInside(survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) && survivalState.area.zombies[k].y < -1.0 {
 			alive++
 		}
 	}
@@ -54,12 +54,12 @@ func farmUpdate(dt f32) {
 	if i < 0 {
 		return
 	}
-	zombies[i].x = farmVatX[v]
-	zombies[i].y = UnderFloor
-	zombies[i].z = farmVatZ[v] - 1.3
-	zombies[i].yaw = yawToward(survivalState.shared.player.x - zombies[i].x, survivalState.shared.player.z - zombies[i].z)
-	zombies[i].state = ZombieChase
-	zombies[i].fromBelow = true
+	survivalState.area.zombies[i].x = farmVatX[v]
+	survivalState.area.zombies[i].y = UnderFloor
+	survivalState.area.zombies[i].z = farmVatZ[v] - 1.3
+	survivalState.area.zombies[i].yaw = yawToward(survivalState.shared.player.x - survivalState.area.zombies[i].x, survivalState.shared.player.z - survivalState.area.zombies[i].z)
+	survivalState.area.zombies[i].state = ZombieChase
+	survivalState.area.zombies[i].fromBelow = true
 	printf("@sfx glass\n")
 	printf("@ev farm spawn %d\n", i)
 }

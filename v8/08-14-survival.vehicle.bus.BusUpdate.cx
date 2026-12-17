@@ -2,7 +2,7 @@ package main
 
 // task 00078 R01 Fon, 00126 R05
 func busUpdate(dt f32) {
-	global zombies, zombieCount, survivalState
+	global survivalState
 	survivalState.area.bus.bumpWait = survivalState.area.bus.bumpWait - dt
 	if !survivalState.area.bus.mounted {
 		// keeps the player and nearby zombies out of the parked bus.
@@ -12,10 +12,10 @@ func busUpdate(dt f32) {
 			busRamFx := f32.sin(survivalState.area.bus.yaw)
 			busRamFz := f32.cos(survivalState.area.bus.yaw)
 			var i i32
-			for i = 0; i < zombieCount; i++ {
-				var dx f32 = zombies[i].x - survivalState.area.bus.x
-				var dz f32 = zombies[i].z - survivalState.area.bus.z
-				if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && zombieHittable(i) && zombies[i].y > -1.0 {
+			for i = 0; i < survivalState.area.zombieCount; i++ {
+				var dx f32 = survivalState.area.zombies[i].x - survivalState.area.bus.x
+				var dz f32 = survivalState.area.zombies[i].z - survivalState.area.bus.z
+				if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && zombieHittable(i) && survivalState.area.zombies[i].y > -1.0 {
 					var along f32 = dx * busRamFx + dz * busRamFz
 					var left f32 = dx * busRamFz - dz * busRamFx
 					if f32.abs(left) < BusHalfWidth + 0.3 && along > BusBack - 0.3 && along < BusFront + 0.3 {
@@ -31,12 +31,12 @@ func busUpdate(dt f32) {
 						var outLeft f32 = side * (BusHalfWidth + 0.45)
 						var ox f32 = survivalState.area.bus.x + busRamFx * along + busRamFz * outLeft
 						var oz f32 = survivalState.area.bus.z + busRamFz * along - busRamFx * outLeft
-						if solidAt(ox, oz, 0.28, zombies[i].y + 0.45, zombies[i].y + 1.7) >= 0 {
+						if solidAt(ox, oz, 0.28, survivalState.area.zombies[i].y + 0.45, survivalState.area.zombies[i].y + 1.7) >= 0 {
 							ox = survivalState.area.bus.x + busRamFx * (BusFront + 0.6)
 							oz = survivalState.area.bus.z + busRamFz * (BusFront + 0.6)
 						}
-						zombies[i].x = ox
-						zombies[i].z = oz
+						survivalState.area.zombies[i].x = ox
+						survivalState.area.zombies[i].z = oz
 					}
 				}
 			}
@@ -126,10 +126,10 @@ func busUpdate(dt f32) {
 	fx := f32.sin(survivalState.area.bus.yaw)
 	fz := f32.cos(survivalState.area.bus.yaw)
 	var i i32
-	for i = 0; i < zombieCount; i++ {
-		var dx f32 = zombies[i].x - survivalState.area.bus.x
-		var dz f32 = zombies[i].z - survivalState.area.bus.z
-		if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && zombieHittable(i) && zombies[i].y > -1.0 {
+	for i = 0; i < survivalState.area.zombieCount; i++ {
+		var dx f32 = survivalState.area.zombies[i].x - survivalState.area.bus.x
+		var dz f32 = survivalState.area.zombies[i].z - survivalState.area.bus.z
+		if f32.abs(dx) < 6.0 && f32.abs(dz) < 6.0 && zombieHittable(i) && survivalState.area.zombies[i].y > -1.0 {
 			var along f32 = dx * fx + dz * fz
 			var left f32 = dx * fz - dz * fx
 			if f32.abs(left) < BusHalfWidth + 0.3 && along > BusBack - 0.3 && along < BusFront + 0.3 {
@@ -145,12 +145,12 @@ func busUpdate(dt f32) {
 				var outLeft f32 = side * (BusHalfWidth + 0.45)
 				var ox f32 = survivalState.area.bus.x + fx * along + fz * outLeft
 				var oz f32 = survivalState.area.bus.z + fz * along - fx * outLeft
-				if solidAt(ox, oz, 0.28, zombies[i].y + 0.45, zombies[i].y + 1.7) >= 0 {
+				if solidAt(ox, oz, 0.28, survivalState.area.zombies[i].y + 0.45, survivalState.area.zombies[i].y + 1.7) >= 0 {
 					ox = survivalState.area.bus.x + fx * (BusFront + 0.6)
 					oz = survivalState.area.bus.z + fz * (BusFront + 0.6)
 				}
-				zombies[i].x = ox
-				zombies[i].z = oz
+				survivalState.area.zombies[i].x = ox
+				survivalState.area.zombies[i].z = oz
 			}
 		}
 	}
@@ -165,10 +165,10 @@ func busUpdate(dt f32) {
 			busWindowsFz := f32.cos(survivalState.area.bus.yaw)
 			var reaching i32 = -1
 			var busWindowsI i32
-			for busWindowsI = 0; busWindowsI < zombieCount; busWindowsI++ {
-				if zombies[busWindowsI].state == ZombieChase && zombies[busWindowsI].y > -1.0 {
-					var dx f32 = zombies[busWindowsI].x - survivalState.area.bus.x
-					var dz f32 = zombies[busWindowsI].z - survivalState.area.bus.z
+			for busWindowsI = 0; busWindowsI < survivalState.area.zombieCount; busWindowsI++ {
+				if survivalState.area.zombies[busWindowsI].state == ZombieChase && survivalState.area.zombies[busWindowsI].y > -1.0 {
+					var dx f32 = survivalState.area.zombies[busWindowsI].x - survivalState.area.bus.x
+					var dz f32 = survivalState.area.zombies[busWindowsI].z - survivalState.area.bus.z
 					if f32.abs(dx) < 7.0 && f32.abs(dz) < 7.0 {
 						var along f32 = dx * busWindowsFx + dz * busWindowsFz
 						var left f32 = dx * busWindowsFz - dz * busWindowsFx

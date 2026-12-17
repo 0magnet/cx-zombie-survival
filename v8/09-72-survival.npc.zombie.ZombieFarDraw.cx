@@ -5,8 +5,8 @@ package main
 // one baked model (task 00043).
 // task 00086 R01 Fon, 00134 R05, 00183 R11
 func zombieFarDraw(i i32) {
-	global zombies
-	var zb Zombie = zombies[i]
+	global survivalState
+	var zb Zombie = survivalState.area.zombies[i]
 	lean := 0.12
 	if zb.fall > 0.0 {
 		lean = zb.fall * Pi * 0.5

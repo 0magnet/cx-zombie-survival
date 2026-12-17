@@ -2,7 +2,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05, 00216 R16
 func soldiersUpdate(dt f32) {
-	global soldiers, soldierCount, soldierLineWait, soldierCandidateWait, zombies, zombieCount, soldierCandidates, soldierCandidateCount, troopers, invasion, soldierLines, soldierLineLast, soldierWarnings, soldierWarningNext, survivalState
+	global soldiers, soldierCount, soldierLineWait, soldierCandidateWait, soldierCandidates, soldierCandidateCount, troopers, invasion, soldierLines, soldierLineLast, soldierWarnings, soldierWarningNext, survivalState
 	soldierLineWait = soldierLineWait - dt
 	if survivalState.shared.player.under || lengthXZ(survivalState.shared.player.x - BaseCenterX, survivalState.shared.player.z - BaseCenterZ) > 90.0 {
 		return
@@ -12,11 +12,11 @@ func soldiersUpdate(dt f32) {
 		soldierCandidateWait = 0.3
 		soldierCandidateCount = 0
 		var k i32
-		for k = 0; k < zombieCount; k++ {
-			var x f32 = zombies[k].x
-			var z f32 = zombies[k].z
+		for k = 0; k < survivalState.area.zombieCount; k++ {
+			var x f32 = survivalState.area.zombies[k].x
+			var z f32 = survivalState.area.zombies[k].z
 			if x > BaseMinX - SoldierRange && x < BaseMaxX + SoldierRange && z > BaseMinZ - SoldierRange && z < BaseMaxZ + SoldierRange {
-				if zombieHittable(k) && zombies[k].y > -1.0 {
+				if zombieHittable(k) && survivalState.area.zombies[k].y > -1.0 {
 					soldierCandidates[soldierCandidateCount] = k
 					soldierCandidateCount++
 				}
@@ -44,11 +44,11 @@ func soldiersUpdate(dt f32) {
 				var c i32
 				for c = 0; c < soldierCandidateCount; c++ {
 					var k i32 = soldierCandidates[c]
-					var dx f32 = zombies[k].x - sx
-					var dz f32 = zombies[k].z - sz
+					var dx f32 = survivalState.area.zombies[k].x - sx
+					var dz f32 = survivalState.area.zombies[k].z - sz
 					if f32.abs(dx) < SoldierRange && f32.abs(dz) < SoldierRange && zombieHittable(k) {
 						d := lengthXZ(dx, dz)
-						if d < bestDistance && (zombies[k].state == ZombieChase || d < SoldierCloseRange) {
+						if d < bestDistance && (survivalState.area.zombies[k].state == ZombieChase || d < SoldierCloseRange) {
 							best = k
 							bestDistance = d
 						}
@@ -77,8 +77,8 @@ func soldiersUpdate(dt f32) {
 						bx = troopers[best - 100].x
 						bz = troopers[best - 100].z
 					} else {
-						bx = zombies[best].x
-						bz = zombies[best].z
+						bx = survivalState.area.zombies[best].x
+						bz = survivalState.area.zombies[best].z
 					}
 					if !lineClear(sx, sy + 1.4, sz, bx, bz) && sy < 1.0 {
 						best = -1
@@ -114,8 +114,8 @@ func soldiersUpdate(dt f32) {
 					ax = troopers[aim - 100].x
 					az = troopers[aim - 100].z
 				} else {
-					ax = zombies[aim].x
-					az = zombies[aim].z
+					ax = survivalState.area.zombies[aim].x
+					az = survivalState.area.zombies[aim].z
 				}
 				var want f32 = yawToward(ax - sx, az - sz)
 				soldiers[s].yaw = turnToward(soldiers[s].yaw, want, dt * 4.0)

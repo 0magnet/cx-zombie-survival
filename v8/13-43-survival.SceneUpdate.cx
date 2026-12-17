@@ -2,19 +2,19 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func sceneUpdate() {
-	global game, zombieCount, story, farmTankHp, farm, boat, invasion, clueFound, generator, survivalState
+	global game, story, farmTankHp, farm, boat, invasion, clueFound, generator, survivalState
 	if game.sceneDone {
 		return
 	}
 	var scene i32 = game.scene
 	if ((scene >= SceneFinisherHead && scene <= SceneFinisherArm) || scene == SceneFinisherStomp || scene == SceneFinisherJaw || scene == SceneFinisherDeath || scene == SceneFinisherLateDeath) && game.time > 0.9 {
 		game.sceneDone = true
-		printf("@ev finisher target %d\n", zombieCount - 3)
-		finisherStart(zombieCount - 3)
+		printf("@ev finisher target %d\n", survivalState.area.zombieCount - 3)
+		finisherStart(survivalState.area.zombieCount - 3)
 	}
 	if scene == SceneFinisherWall && game.time > 0.9 {
 		game.sceneDone = true
-		finisherStart(zombieCount - 1)
+		finisherStart(survivalState.area.zombieCount - 1)
 	}
 	// drives the v5 scenes that move the player on: the farm
 	// scene walks from tank to tank and on to the shaft, and the bus scene

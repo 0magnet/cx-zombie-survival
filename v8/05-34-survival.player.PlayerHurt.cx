@@ -2,7 +2,7 @@ package main
 
 // task 00085 R01 Fon, 00133 R05
 func playerHurt(amount f32) {
-	global zombies, survivalState
+	global survivalState
 	if survivalState.shared.player.state == StateDead || amount <= 0.0 {
 		return
 	}
@@ -14,9 +14,9 @@ func playerHurt(amount f32) {
 		if survivalState.shared.player.state == StateFinisher {
 			// Let the held zombie go, or it stays held forever. Only while
 			// held: late in the finisher the target is already dying.
-			if zombies[survivalState.shared.player.finisherTarget].state == ZombieHeld {
-				zombies[survivalState.shared.player.finisherTarget].state = ZombieDown
-				zombies[survivalState.shared.player.finisherTarget].stateTime = 0.0
+			if survivalState.area.zombies[survivalState.shared.player.finisherTarget].state == ZombieHeld {
+				survivalState.area.zombies[survivalState.shared.player.finisherTarget].state = ZombieDown
+				survivalState.area.zombies[survivalState.shared.player.finisherTarget].stateTime = 0.0
 				printf("@ev release %d\n", survivalState.shared.player.finisherTarget)
 			}
 		}

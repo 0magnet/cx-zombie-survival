@@ -4,17 +4,17 @@ package main
 // shoulder at local x 0.23 y 1.3 by pitch and roll, the hand 0.48 down it.
 // task 00086 R01 Fon, 00134 R05
 func survivorPanDraw(i i32, pitch f32, roll f32, time f32) {
-	global survivors
-	var yaw f32 = survivors[i].yaw
-	var tier i32 = survivors[i].panTier
+	global survivalState
+	var yaw f32 = survivalState.area.survivors[i].yaw
+	var tier i32 = survivalState.area.survivors[i].panTier
 	if tier < 1 {
 		return
 	}
 	c := f32.cos(yaw)
 	s := f32.sin(yaw)
-	var x f32 = survivors[i].x + 0.23 * c
-	var y f32 = survivors[i].y + 1.3
-	var z f32 = survivors[i].z - 0.23 * s
+	var x f32 = survivalState.area.survivors[i].x + 0.23 * c
+	var y f32 = survivalState.area.survivors[i].y + 1.3
+	var z f32 = survivalState.area.survivors[i].z - 0.23 * s
 	objectSet(x, y, z, yaw, pitch, roll, false)
-	panDraw(tier, -0.48, time, survivors[i].panSwing >= 0.0 || survivors[i].burst == BurstAttack)
+	panDraw(tier, -0.48, time, survivalState.area.survivors[i].panSwing >= 0.0 || survivalState.area.survivors[i].burst == BurstAttack)
 }

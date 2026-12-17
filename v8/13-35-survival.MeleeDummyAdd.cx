@@ -4,12 +4,12 @@ package main
 // melee scenes, and prints its index under a name for the tests.
 // task 00082 R01 Fon, 00130 R05
 func meleeDummyAdd(x f32, z f32, name str) {
-	global zombies, zombieCount, survivalState
-	zombieAdd(x, z, zombieCount % 8)
-	var i i32 = zombieCount - 1
-	zombies[i].state = ZombieChase
-	zombies[i].speed = 0.0
-	zombies[i].hp = 1000.0
-	zombies[i].yaw = yawToward(survivalState.shared.player.x - x, survivalState.shared.player.z - z)
+	global survivalState
+	zombieAdd(x, z, survivalState.area.zombieCount % 8)
+	var i i32 = survivalState.area.zombieCount - 1
+	survivalState.area.zombies[i].state = ZombieChase
+	survivalState.area.zombies[i].speed = 0.0
+	survivalState.area.zombies[i].hp = 1000.0
+	survivalState.area.zombies[i].yaw = yawToward(survivalState.shared.player.x - x, survivalState.shared.player.z - z)
 	printf("@ev dummy %s %d\n", name, i)
 }

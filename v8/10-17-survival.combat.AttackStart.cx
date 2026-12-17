@@ -3,7 +3,7 @@ package main
 // attackStart starts the attack of the weapon in hand.
 // task 00079 R01 Fon, 00127 R05
 func attackStart() {
-	global zombies, zombieCount, generator, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone, survivalState
+	global generator, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone, survivalState
 	var pressed bool = survivalState.shared.input.attackPressed || keyPressed(KeyAttack)
 	survivalState.shared.input.attackPressed = false
 	if !pressed || survivalState.shared.player.swing >= 0.0 {
@@ -71,15 +71,15 @@ func attackStart() {
 		bestT := wall
 		headshot := false
 		var i i32
-		for i = 0; i < zombieCount; i++ {
+		for i = 0; i < survivalState.area.zombieCount; i++ {
 			if zombieHittable(i) {
-				th := raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 1.68, zombies[i].z, 0.2)
-				tb := raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 1.1, zombies[i].z, 0.38)
-				if zombies[i].state == ZombieDown {
+				th := raySphere(ox, oy, oz, dx, dy, dz, survivalState.area.zombies[i].x, survivalState.area.zombies[i].y + 1.68, survivalState.area.zombies[i].z, 0.2)
+				tb := raySphere(ox, oy, oz, dx, dy, dz, survivalState.area.zombies[i].x, survivalState.area.zombies[i].y + 1.1, survivalState.area.zombies[i].z, 0.38)
+				if survivalState.area.zombies[i].state == ZombieDown {
 					th = -1.0
-					tb = raySphere(ox, oy, oz, dx, dy, dz, zombies[i].x, zombies[i].y + 0.3, zombies[i].z, 0.6)
+					tb = raySphere(ox, oy, oz, dx, dy, dz, survivalState.area.zombies[i].x, survivalState.area.zombies[i].y + 0.3, survivalState.area.zombies[i].z, 0.6)
 				}
-				if !zombies[i].head {
+				if !survivalState.area.zombies[i].head {
 					th = -1.0
 				}
 				if th > 0.0 && th < bestT {

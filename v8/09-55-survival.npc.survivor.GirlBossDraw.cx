@@ -6,8 +6,8 @@ package main
 // do. Shouting, she pumps her left fist in the air.
 // task 00086 R01 Fon, 00134 R05, 00183 R11
 func girlBossDraw(i i32, time f32) {
-	global survivors
-	var sv Survivor = survivors[i]
+	global survivalState
+	var sv Survivor = survivalState.area.survivors[i]
 	lean := 0.0
 	if sv.hp <= 0.0 {
 		lean = 0.0 - Pi * 0.48

@@ -3,11 +3,11 @@ package main
 // zombiesAlert makes the zombies within radius of a noise chase.
 // task 00086 R01 Fon, 00134 R05
 func zombiesAlert(x f32, z f32, radius f32) {
-	global zombies, zombieCount
+	global survivalState
 	var i i32
-	for i = 0; i < zombieCount; i++ {
-		if zombies[i].state == ZombieIdle && lengthXZ(zombies[i].x - x, zombies[i].z - z) < radius {
-			zombies[i].state = ZombieChase
+	for i = 0; i < survivalState.area.zombieCount; i++ {
+		if survivalState.area.zombies[i].state == ZombieIdle && lengthXZ(survivalState.area.zombies[i].x - x, survivalState.area.zombies[i].z - z) < radius {
+			survivalState.area.zombies[i].state = ZombieChase
 		}
 	}
 }

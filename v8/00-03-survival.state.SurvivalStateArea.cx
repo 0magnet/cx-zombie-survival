@@ -62,4 +62,18 @@ type SurvivalStateArea struct {
 	axeTaken bool
 	bus Bus
 	glider Glider
+	marchers [10]Marcher
+	protestScattered bool
+	protestGroups [2]ProtestGroup
+	survivors [3]Survivor
+	survivorCount i32
+	preyCount i32
+	preyZ [3]f32
+	preyIndex [3]i32
+	zombieCount i32
+	// The survivors zombies may go for this frame.
+	preyX [3]f32
+	preyY [3]f32
+	groanWait f32
+	zombies [64]Zombie
 }

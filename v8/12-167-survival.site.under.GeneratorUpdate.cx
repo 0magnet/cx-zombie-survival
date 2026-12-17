@@ -4,7 +4,7 @@ package main
 // a zombie at its hatch every few seconds, up to three at a time.
 // task 00077 R01 Fon, 00125 R05
 func generatorUpdate(dt f32) {
-	global generator, zombies, zombieCount, survivalState
+	global generator, survivalState
 	generator.hitFlash = f32.max(0.0, generator.hitFlash - dt)
 	if generator.broken {
 		return
@@ -20,8 +20,8 @@ func generatorUpdate(dt f32) {
 	generator.spawnWait = 9.0
 	var alive i32 = 0
 	var k i32
-	for k = 0; k < zombieCount; k++ {
-		if zombies[k].fromBelow && zombieHittable(k) && zombies[k].y < -1.0 {
+	for k = 0; k < survivalState.area.zombieCount; k++ {
+		if survivalState.area.zombies[k].fromBelow && zombieHittable(k) && survivalState.area.zombies[k].y < -1.0 {
 			alive++
 		}
 	}
@@ -32,12 +32,12 @@ func generatorUpdate(dt f32) {
 	if i < 0 {
 		return
 	}
-	zombies[i].x = GeneratorX
-	zombies[i].y = UnderFloor
-	zombies[i].z = GeneratorZ - 2.2
-	zombies[i].yaw = Pi
-	zombies[i].state = ZombieChase
-	zombies[i].fromBelow = true
+	survivalState.area.zombies[i].x = GeneratorX
+	survivalState.area.zombies[i].y = UnderFloor
+	survivalState.area.zombies[i].z = GeneratorZ - 2.2
+	survivalState.area.zombies[i].yaw = Pi
+	survivalState.area.zombies[i].state = ZombieChase
+	survivalState.area.zombies[i].fromBelow = true
 	printf("@sfx groan\n")
 	printf("@ev generator spawn %d\n", i)
 }

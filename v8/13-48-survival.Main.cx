@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, perf, story, invasion, rallyReady, zombies, zombieCount, survivalState
+	global game, perf, story, invasion, rallyReady, survivalState
 	survivalStateInit()
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
@@ -92,9 +92,9 @@ func main() {
 		if survivalState.shared.player.state == StateDead && survivalState.shared.player.stateTime > 3.5 {
 			playerReset()
 			var i i32
-			for i = 0; i < zombieCount; i++ {
-				if zombies[i].state == ZombieChase && !zombies[i].far {
-					zombies[i].state = ZombieIdle
+			for i = 0; i < survivalState.area.zombieCount; i++ {
+				if survivalState.area.zombies[i].state == ZombieChase && !survivalState.area.zombies[i].far {
+					survivalState.area.zombies[i].state = ZombieIdle
 				}
 			}
 		}

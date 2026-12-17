@@ -4,7 +4,7 @@ package main
 // the rock track starts and the invasion begins (6670).
 // task 00077 R01 Fon, 00125 R05
 func farmDestroy() {
-	global farm, zombies, zombieCount, invasion, survivalState
+	global farm, invasion, survivalState
 	farm.destroyed = true
 	farm.blastTime = 0.0
 	var k i32
@@ -16,8 +16,8 @@ func farmDestroy() {
 	}
 	survivalState.area.lightPickWait = 0
 	// the zombies still in the vats' care fall where they stand
-	for k = 0; k < zombieCount; k++ {
-		if zombieHittable(k) && zombies[k].fromBelow && farmInside(zombies[k].x, zombies[k].z) && zombies[k].y < -1.0 {
+	for k = 0; k < survivalState.area.zombieCount; k++ {
+		if zombieHittable(k) && survivalState.area.zombies[k].fromBelow && farmInside(survivalState.area.zombies[k].x, survivalState.area.zombies[k].z) && survivalState.area.zombies[k].y < -1.0 {
 			zombieKill(k, 0.0, 0.0)
 		}
 	}

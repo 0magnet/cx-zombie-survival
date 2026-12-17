@@ -2,7 +2,7 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func hudSend(dt f32) {
-	global game, survivors, cluesFound, generator, farm, invasion, farmTankHp, boat, story, moles, zeppelins, survivalState
+	global game, cluesFound, generator, farm, invasion, farmTankHp, boat, story, moles, zeppelins, survivalState
 	game.hudWait = game.hudWait - dt
 	if game.hudWait > 0.0 {
 		return
@@ -13,10 +13,10 @@ func hudSend(dt f32) {
 		gliding = 1
 	}
 	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d yaw %d pitch %d rifle %d\n", f32.i32(survivalState.shared.player.hp + 0.5), survivalState.shared.player.weapon, survivalState.shared.player.ammo, gliding, f32.i32(survivalState.area.glider.fuel + 0.5), survivalState.shared.player.kills, survivalState.shared.player.state, roundI(survivalState.shared.player.x), roundI(survivalState.shared.player.y), roundI(survivalState.shared.player.z), f32.i32(game.time), game.frame, game.region, f32.i32(survivalState.shared.player.yaw * 1000.0), f32.i32(survivalState.shared.player.pitch * 1000.0), survivalState.shared.player.rifleAmmo)
-	var d0 f32 = lengthXZ(survivors[0].x - survivalState.shared.player.x, survivors[0].z - survivalState.shared.player.z)
-	var d1 f32 = lengthXZ(survivors[1].x - survivalState.shared.player.x, survivors[1].z - survivalState.shared.player.z)
-	var d2 f32 = lengthXZ(survivors[2].x - survivalState.shared.player.x, survivors[2].z - survivalState.shared.player.z)
-	printf("@hud f0 %d h0 %d p0 %d o0 %d d0 %d f1 %d h1 %d p1 %d o1 %d d1 %d f2 %d h2 %d p2 %d o2 %d d2 %d\n", boolNumber(survivors[0].found), f32.i32(survivors[0].hp + 0.5), survivors[0].panTier, survivors[0].order, f32.i32(d0), boolNumber(survivors[1].found), f32.i32(survivors[1].hp + 0.5), survivors[1].panTier, survivors[1].order, f32.i32(d1), boolNumber(survivors[2].found), f32.i32(survivors[2].hp + 0.5), survivors[2].panTier, survivors[2].order, f32.i32(d2))
+	var d0 f32 = lengthXZ(survivalState.area.survivors[0].x - survivalState.shared.player.x, survivalState.area.survivors[0].z - survivalState.shared.player.z)
+	var d1 f32 = lengthXZ(survivalState.area.survivors[1].x - survivalState.shared.player.x, survivalState.area.survivors[1].z - survivalState.shared.player.z)
+	var d2 f32 = lengthXZ(survivalState.area.survivors[2].x - survivalState.shared.player.x, survivalState.area.survivors[2].z - survivalState.shared.player.z)
+	printf("@hud f0 %d h0 %d p0 %d o0 %d d0 %d f1 %d h1 %d p1 %d o1 %d d1 %d f2 %d h2 %d p2 %d o2 %d d2 %d\n", boolNumber(survivalState.area.survivors[0].found), f32.i32(survivalState.area.survivors[0].hp + 0.5), survivalState.area.survivors[0].panTier, survivalState.area.survivors[0].order, f32.i32(d0), boolNumber(survivalState.area.survivors[1].found), f32.i32(survivalState.area.survivors[1].hp + 0.5), survivalState.area.survivors[1].panTier, survivalState.area.survivors[1].order, f32.i32(d1), boolNumber(survivalState.area.survivors[2].found), f32.i32(survivalState.area.survivors[2].hp + 0.5), survivalState.area.survivors[2].panTier, survivalState.area.survivors[2].order, f32.i32(d2))
 	printf("@hud i0 %d i1 %d i2 %d i3 %d i4 %d i5 %d i6 %d i7 %d i8 %d i9 %d\n", survivalState.shared.inventory[0], survivalState.shared.inventory[1], survivalState.shared.inventory[2], survivalState.shared.inventory[3], survivalState.shared.inventory[4], survivalState.shared.inventory[5], survivalState.shared.inventory[6], survivalState.shared.inventory[7], survivalState.shared.inventory[8], survivalState.shared.inventory[9])
 	printf("@hud i10 %d i11 %d i12 %d i13 %d i14 %d clues %d light %d bus %d plates %d under %d gen %d\n", survivalState.shared.inventory[10], survivalState.shared.inventory[11], survivalState.shared.inventory[12], survivalState.shared.inventory[13], survivalState.shared.inventory[14], cluesFound, boolNumber(survivalState.shared.player.flashlight && survivalState.shared.inventory[ItemFlashlight] > 0), boolNumber(survivalState.area.bus.mounted), boolNumber(survivalState.area.bus.plates), boolNumber(survivalState.shared.player.under), f32.i32(f32.max(0.0, generator.hp)))
 	var inFarm i32 = boolNumber(survivalState.shared.player.under && farmInside(survivalState.shared.player.x, survivalState.shared.player.z))

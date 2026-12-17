@@ -4,21 +4,21 @@ package main
 // something stands there.
 // task 00078 R01 Fon, 00126 R05
 func busLeave() {
-	global survivors, survivorCount, survivalState
+	global survivalState
 	if !survivalState.area.bus.mounted {
 		return
 	}
 	survivalState.area.bus.mounted = false
 	// lets them out of the door after the player.
 	var k i32
-	for k = 0; k < survivorCount; k++ {
-		if survivors[k].riding {
-			survivors[k].riding = false
-			var ox f32 = busPointX(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
-			var oz f32 = busPointZ(1.2 - i32.f32(survivors[k].row) * 1.2, -2.2)
-			survivors[k].x = ox
-			survivors[k].z = oz
-			survivors[k].y = groundAt(ox, oz, 0.3, 0.5, StepHeight)
+	for k = 0; k < survivalState.area.survivorCount; k++ {
+		if survivalState.area.survivors[k].riding {
+			survivalState.area.survivors[k].riding = false
+			var ox f32 = busPointX(1.2 - i32.f32(survivalState.area.survivors[k].row) * 1.2, -2.2)
+			var oz f32 = busPointZ(1.2 - i32.f32(survivalState.area.survivors[k].row) * 1.2, -2.2)
+			survivalState.area.survivors[k].x = ox
+			survivalState.area.survivors[k].z = oz
+			survivalState.area.survivors[k].y = groundAt(ox, oz, 0.3, 0.5, StepHeight)
 			printf("@ev companion unseat %d\n", k)
 		}
 	}

@@ -2,18 +2,18 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func survivorsDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
-	global survivors, survivorCount
+	global survivalState
 	var i i32
-	for i = 0; i < survivorCount; i++ {
-		var sx f32 = survivors[i].x
-		var sz f32 = survivors[i].z
+	for i = 0; i < survivalState.area.survivorCount; i++ {
+		var sx f32 = survivalState.area.survivors[i].x
+		var sz f32 = survivalState.area.survivors[i].z
 		dx := sx - cameraX
 		dz := sz - cameraZ
 		d := dx * dx + dz * dz
 		if d > 30.0 * 30.0 && d < 90.0 * 90.0 && inView(sx, sz, 2.0, cameraX, cameraZ, fx, fz) {
 			survivorFarDraw(i)
 		} else if d <= 30.0 * 30.0 && inView(sx, sz, 2.0, cameraX, cameraZ, fx, fz) {
-			if survivors[i].kind == SurvivorGirlBoss {
+			if survivalState.area.survivors[i].kind == SurvivorGirlBoss {
 				girlBossDraw(i, time)
 			} else {
 				panickyDraw(i, time)

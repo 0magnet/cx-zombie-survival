@@ -4,7 +4,7 @@ package main
 // shake, and damage that falls off to nothing at radius, to everyone.
 // task 00081 R01 Fon, 00129 R05
 func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
-	global invasion, zombies, zombieCount, troopers, moles, survivalState
+	global invasion, troopers, moles, survivalState
 	invasion.blasts++
 	var j i32
 	for j = 0; j < 6; j++ {
@@ -57,10 +57,10 @@ func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
 		}
 	}
 	var k i32
-	for k = 0; k < zombieCount; k++ {
-		if zombieHittable(k) && zombies[k].y > -1.0 {
-			var dx f32 = zombies[k].x - x
-			var dz f32 = zombies[k].z - z
+	for k = 0; k < survivalState.area.zombieCount; k++ {
+		if zombieHittable(k) && survivalState.area.zombies[k].y > -1.0 {
+			var dx f32 = survivalState.area.zombies[k].x - x
+			var dz f32 = survivalState.area.zombies[k].z - z
 			if f32.abs(dx) < radius && f32.abs(dz) < radius {
 				var d f32 = lengthXZ(dx, dz)
 				if d < radius {

@@ -2,13 +2,13 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func zombieKill(i i32, pushX f32, pushZ f32) {
-	global zombies, survivalState
-	if zombies[i].state == ZombieDying || zombies[i].state == ZombieDead {
+	global survivalState
+	if survivalState.area.zombies[i].state == ZombieDying || survivalState.area.zombies[i].state == ZombieDead {
 		return
 	}
-	zombies[i].hp = 0.0
-	zombies[i].state = ZombieDying
-	zombies[i].stateTime = 0.0
-	zombies[i].fallForward = pushX * f32.sin(zombies[i].yaw) + pushZ * f32.cos(zombies[i].yaw) > 0.0
+	survivalState.area.zombies[i].hp = 0.0
+	survivalState.area.zombies[i].state = ZombieDying
+	survivalState.area.zombies[i].stateTime = 0.0
+	survivalState.area.zombies[i].fallForward = pushX * f32.sin(survivalState.area.zombies[i].yaw) + pushZ * f32.cos(survivalState.area.zombies[i].yaw) > 0.0
 	survivalState.shared.player.kills++
 }

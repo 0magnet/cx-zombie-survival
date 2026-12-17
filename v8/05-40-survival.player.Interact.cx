@@ -3,7 +3,7 @@ package main
 // interact handles E and the prompt of what E would do now.
 // task 00085 R01 Fon, 00133 R05, 00214 R15, 00268 R16
 func interact() {
-	global farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, survivorCount, boat, story, zombies, zombieCount, survivalState
+	global farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, boat, story, survivalState
 	if survivalState.shared.player.state == StateDead || survivalState.shared.player.state == StateFinisher {
 		promptShow(PromptNone)
 		return
@@ -139,12 +139,12 @@ func interact() {
 	fz := forwardZ()
 	var zombieWeakInReachI i32
 	zombieWeakInReach = -1
-	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < zombieCount; zombieWeakInReachI++ {
-		if zombieHittable(zombieWeakInReachI) && zombies[zombieWeakInReachI].hp <= ZombieWeakHealth {
-			var dx f32 = zombies[zombieWeakInReachI].x - survivalState.shared.player.x
-			var dz f32 = zombies[zombieWeakInReachI].z - survivalState.shared.player.z
+	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < survivalState.area.zombieCount; zombieWeakInReachI++ {
+		if zombieHittable(zombieWeakInReachI) && survivalState.area.zombies[zombieWeakInReachI].hp <= ZombieWeakHealth {
+			var dx f32 = survivalState.area.zombies[zombieWeakInReachI].x - survivalState.shared.player.x
+			var dz f32 = survivalState.area.zombies[zombieWeakInReachI].z - survivalState.shared.player.z
 			d := lengthXZ(dx, dz)
-			if d < 2.0 && f32.abs(zombies[zombieWeakInReachI].y - survivalState.shared.player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
+			if d < 2.0 && f32.abs(survivalState.area.zombies[zombieWeakInReachI].y - survivalState.shared.player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
 				zombieWeakInReach = zombieWeakInReachI
 			}
 		}
@@ -176,11 +176,11 @@ func interact() {
 	} else {
 		var k i32
 		companionForPan = -1
-		for k = 0; companionForPan == -1 && k < survivorCount; k++ {
-			if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].panTier < best {
-				var x f32 = survivors[k].x
-				var y f32 = survivors[k].y
-				var z f32 = survivors[k].z
+		for k = 0; companionForPan == -1 && k < survivalState.area.survivorCount; k++ {
+			if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && survivalState.area.survivors[k].panTier < best {
+				var x f32 = survivalState.area.survivors[k].x
+				var y f32 = survivalState.area.survivors[k].y
+				var z f32 = survivalState.area.survivors[k].z
 				if nearPoint(x, y, z, 2.2) {
 					companionForPan = k
 				}
@@ -203,8 +203,8 @@ func interact() {
 		if pressed {
 			var i i32 = companion
 			survivalState.shared.inventory[ItemPan1 + tier - 1] = survivalState.shared.inventory[ItemPan1 + tier - 1] - 1
-			var old i32 = survivors[i].panTier
-			survivors[i].panTier = tier
+			var old i32 = survivalState.area.survivors[i].panTier
+			survivalState.area.survivors[i].panTier = tier
 			if old >= 1 {
 				survivalState.shared.inventory[ItemPan1 + old - 1] = survivalState.shared.inventory[ItemPan1 + old - 1] + 1
 			}
@@ -456,12 +456,12 @@ func interact() {
 			// puts the following survivors near the bus in its rows.
 			var row i32 = 0
 			var k i32
-			for k = 0; k < survivorCount; k++ {
-				if survivors[k].found && survivors[k].hp > 0.0 && survivors[k].order == OrderFollow {
-					if lengthXZ(survivors[k].x - survivalState.area.bus.x, survivors[k].z - survivalState.area.bus.z) < 16.0 {
-						survivors[k].riding = true
-						survivors[k].climb = false
-						survivors[k].row = row
+			for k = 0; k < survivalState.area.survivorCount; k++ {
+				if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && survivalState.area.survivors[k].order == OrderFollow {
+					if lengthXZ(survivalState.area.survivors[k].x - survivalState.area.bus.x, survivalState.area.survivors[k].z - survivalState.area.bus.z) < 16.0 {
+						survivalState.area.survivors[k].riding = true
+						survivalState.area.survivors[k].climb = false
+						survivalState.area.survivors[k].row = row
 						row++
 						printf("@ev companion seat %d\n", k)
 					}

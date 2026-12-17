@@ -4,15 +4,15 @@ package main
 // moves: one behind the other on the left, behind the driver.
 // task 00086 R01 Fon, 00134 R05
 func companionsRide() {
-	global survivors, survivorCount, survivalState
+	global survivalState
 	var k i32
-	for k = 0; k < survivorCount; k++ {
-		if survivors[k].riding {
-			var forward f32 = 0.6 - i32.f32(survivors[k].row) * 1.7
-			survivors[k].x = busPointX(forward, 0.6)
-			survivors[k].z = busPointZ(forward, 0.6)
-			survivors[k].y = 0.35
-			survivors[k].yaw = survivalState.area.bus.yaw
+	for k = 0; k < survivalState.area.survivorCount; k++ {
+		if survivalState.area.survivors[k].riding {
+			var forward f32 = 0.6 - i32.f32(survivalState.area.survivors[k].row) * 1.7
+			survivalState.area.survivors[k].x = busPointX(forward, 0.6)
+			survivalState.area.survivors[k].z = busPointZ(forward, 0.6)
+			survivalState.area.survivors[k].y = 0.35
+			survivalState.area.survivors[k].yaw = survivalState.area.bus.yaw
 		}
 	}
 }

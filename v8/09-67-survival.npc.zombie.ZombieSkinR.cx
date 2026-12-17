@@ -2,6 +2,6 @@ package main
 
 // task 00086 R01 Fof, 00134 R05
 func zombieSkinR(i i32) f32 {
-	global zombies
-	return 0.48 + i32.f32(zombies[i].look % 3) * 0.04
+	global survivalState
+	return 0.48 + i32.f32(survivalState.area.zombies[i].look % 3) * 0.04
 }

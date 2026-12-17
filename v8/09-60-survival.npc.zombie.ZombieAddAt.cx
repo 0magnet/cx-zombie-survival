@@ -4,7 +4,7 @@ package main
 // below the street.
 // task 00086 R01 Fon, 00134 R05
 func zombieAddAt(x f32, y f32, z f32, look i32) {
-	global zombies, zombieCount
+	global survivalState
 	zombieAdd(x, z, look)
-	zombies[zombieCount - 1].y = y
+	survivalState.area.zombies[survivalState.area.zombieCount - 1].y = y
 }

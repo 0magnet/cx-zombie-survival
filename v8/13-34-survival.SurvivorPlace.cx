@@ -2,11 +2,11 @@ package main
 
 // task 00082 R01 Fon, 00130 R05
 func survivorPlace(i i32, x f32, z f32, found bool) {
-	global survivors
-	survivors[i].x = x
-	survivors[i].y = 0.0
-	survivors[i].z = z
-	survivors[i].homeX = x
-	survivors[i].homeZ = z
-	survivors[i].found = found
+	global survivalState
+	survivalState.area.survivors[i].x = x
+	survivalState.area.survivors[i].y = 0.0
+	survivalState.area.survivors[i].z = z
+	survivalState.area.survivors[i].homeX = x
+	survivalState.area.survivors[i].homeZ = z
+	survivalState.area.survivors[i].found = found
 }

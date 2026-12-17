@@ -1,5 +1,0 @@
-package main
-
-// The survivors zombies may go for this frame.
-// task 00146 R06, 00183 R11, 00196 R13
-var preyX [3]f32
