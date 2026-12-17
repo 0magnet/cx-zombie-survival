@@ -8,7 +8,7 @@ package main
 // is the black banner of the Order of the Wolf with a red border.
 // task 00081 R01 Fon, 00129 R05
 func bannerParts(w f32, h f32, kind i32) {
-	global bannerSides, bannerCheap
+	global bannerSides, survivalState
 	var cr f32 = RedR
 	var cg f32 = RedG
 	var cb f32 = RedB
@@ -50,12 +50,12 @@ func bannerParts(w f32, h f32, kind i32) {
 		}
 		emblemPlace(0.0, cy, face, yaw, 0.0, size)
 		if kind == 1 {
-			if bannerCheap {
+			if survivalState.shared.bannerCheap {
 				wolfHeadDraw(0.0, 0.66, 0.66, 0.7)
 			} else {
 				wolfInsigniaDraw(0.0)
 			}
-		} else if bannerCheap {
+		} else if survivalState.shared.bannerCheap {
 			hammerSickleDraw(1.0, GoldR, GoldG, GoldB, MaterialGlow, 0)
 		} else {
 			emblemDisc(1.1, 0.0, 0.04, 0.035, 0.035, MaterialPlain)

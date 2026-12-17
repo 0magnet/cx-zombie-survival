@@ -4,12 +4,12 @@ import "sys/gl"
 
 // task 00081 R01 Fon, 00129 R05
 func rallyBakeStep() {
-	global rallyBakeNext, rallyReady, rallyArray, rallyBuffer, survivalState
-	if rallyReady {
+	global survivalState
+	if survivalState.shared.rallyReady {
 		return
 	}
-	var u i32 = rallyBakeNext
-	rallyBakeNext = u + 1
+	var u i32 = survivalState.shared.rallyBakeNext
+	survivalState.shared.rallyBakeNext = u + 1
 	if u == 0 {
 		var empty []ui8
 		survivalState.shared.capture.bytes = empty
@@ -277,10 +277,10 @@ func rallyBakeStep() {
 	survivalState.shared.capture.on = false
 	survivalState.shared.capture.local = false
 	if u == RallyBakeUnits - 1 {
-		rallyArray = gl.GenVertexArrays(1, 0)
-		gl.BindVertexArray(rallyArray)
-		rallyBuffer = gl.GenBuffers(1, 0)
-		gl.BindBuffer(gl.ARRAY_BUFFER, rallyBuffer)
+		survivalState.shared.rallyArray = gl.GenVertexArrays(1, 0)
+		gl.BindVertexArray(survivalState.shared.rallyArray)
+		survivalState.shared.rallyBuffer = gl.GenBuffers(1, 0)
+		gl.BindBuffer(gl.ARRAY_BUFFER, survivalState.shared.rallyBuffer)
 		gl.BufferData(gl.ARRAY_BUFFER, len(survivalState.shared.capture.bytes), survivalState.shared.capture.bytes, gl.STATIC_DRAW)
 		gl.EnableVertexAttribArray(0)
 		gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
@@ -291,7 +291,7 @@ func rallyBakeStep() {
 		gl.BindVertexArray(survivalState.shared.renderer.vertexArray)
 		var empty []ui8
 		survivalState.shared.capture.bytes = empty
-		rallyReady = true
+		survivalState.shared.rallyReady = true
 		printf("@ev rally baked models %d vertices %d\n", ModelRallyArms + RallyCrowdFrames, survivalState.shared.capture.vertices)
 	}
 }

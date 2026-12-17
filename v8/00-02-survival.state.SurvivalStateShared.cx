@@ -54,4 +54,20 @@ type SurvivalStateShared struct {
 	inventory [15]i32
 	recipeChoice i32
 	radio Radio
+	rallyBuffer i32
+	rallyBakeNext i32
+	bannerCheap bool
+	rallyArray i32
+	rallyReady bool
+	// v5: the open invasion that starts when the farm falls (6670, 6672):
+	// foot soldiers, mole tanks that come up through the ground and
+	// zeppelins with the hammer and sickle that drop bombs, in a loud cartoon
+	// cold war style. All of it is original. The invasion comes to wherever
+	// the player is on the surface. Whether it should cover the whole map at
+	// once is an open question for Synth (task 00042).
+	// ===================================================================
+	// WHAT THE INVADING SOLDIERS SHOUT. PLACEHOLDERS FOR SYNTH TO WRITE
+	// (tasks/0040). One is said at random, now and then, while they fight.
+	// ===================================================================
+	invaderLines [4]str
 }

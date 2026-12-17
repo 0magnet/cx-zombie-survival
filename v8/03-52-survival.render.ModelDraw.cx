@@ -6,10 +6,10 @@ import "sys/gl"
 // added to every color, for the white flash of a hit.
 // task 00088 R01 Fon, 00136 R05
 func modelDraw(id i32, x f32, y f32, z f32, yaw f32, pitch f32, roll f32, flash f32) {
-	global rallyArray, survivalState
+	global survivalState
 	var lazy bool = id >= ModelRallyGround
 	if lazy {
-		gl.BindVertexArray(rallyArray)
+		gl.BindVertexArray(survivalState.shared.rallyArray)
 	}
 	gl.Uniform4f(survivalState.shared.renderer.locationObject, x, y, z, yaw)
 	gl.Uniform4f(survivalState.shared.renderer.locationObjectTurn, pitch, roll, 0.0, 2.0)

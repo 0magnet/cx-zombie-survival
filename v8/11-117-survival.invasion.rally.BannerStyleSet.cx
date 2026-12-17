@@ -2,7 +2,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func bannerStyleSet(sides i32, cheap bool) {
-	global bannerSides, bannerCheap
+	global bannerSides, survivalState
 	bannerSides = sides
-	bannerCheap = cheap
+	survivalState.shared.bannerCheap = cheap
 }

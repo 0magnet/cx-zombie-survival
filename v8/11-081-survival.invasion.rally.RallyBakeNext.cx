@@ -1,4 +1,0 @@
-package main
-
-// task 00141 R06, 00178 R11, 00191 R13
-var rallyBakeNext i32

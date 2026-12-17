@@ -326,7 +326,6 @@
 11-054-survival.invasion.Mole.cx
 11-055-survival.invasion.Zeppelin.cx
 11-056-survival.invasion.Bomb.cx
-11-057-survival.invasion.InvaderLines.cx
 11-058-survival.invasion.InvasionInstance.cx
 11-059-survival.invasion.Troopers.cx
 11-060-survival.invasion.Moles.cx
@@ -349,11 +348,6 @@
 11-077-survival.invasion.rally.EmblemCy.cx
 11-078-survival.invasion.rally.EmblemSy.cx
 11-079-survival.invasion.rally.BannerSides.cx
-11-080-survival.invasion.rally.BannerCheap.cx
-11-081-survival.invasion.rally.RallyBakeNext.cx
-11-082-survival.invasion.rally.RallyReady.cx
-11-083-survival.invasion.rally.RallyArray.cx
-11-084-survival.invasion.rally.RallyBuffer.cx
 11-085-survival.invasion.rally.RallyTorchGone.cx
 11-086-survival.invasion.rally.RallyRankGone.cx
 11-087-survival.invasion.InvasionReset.cx

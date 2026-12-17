@@ -4,7 +4,7 @@ package main
 // within range, then it stops and fires. It looks again twice a second.
 // task 00081 R01 Fon, 00129 R05, 00217 R16
 func trooperThink(k i32, dt f32) {
-	global troopers, invasion, invaderLines, story, survivalState
+	global troopers, invasion, story, survivalState
 	var x f32 = troopers[k].x
 	var z f32 = troopers[k].z
 	var dx f32 = survivalState.shared.player.x - x
@@ -96,7 +96,7 @@ func trooperThink(k i32, dt f32) {
 			if invasion.lineWait <= 0.0 && d < 30.0 {
 				invasion.lineWait = 7.0
 				var n i32 = f32.i32(random01() * 3.99)
-				var line str = invaderLines[n]
+				var line str = survivalState.shared.invaderLines[n]
 				printf("@say Invader: \"%s\"\n", line)
 				printf("@sfx invader\n")
 				printf("@ev invader line %d\n", n)

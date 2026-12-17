@@ -391,4 +391,11 @@ void main() {
 	survivalState.area.benchY = [4]f32{0.0, 0.0, 28.0, 0.0}
 	survivalState.area.benchX = [4]f32{-25.0, 160.0, -36.0, 111.0}
 	survivalState.area.benchZ = [4]f32{-17.65, 8.25, 27.35, -66.35}
+	survivalState.shared.bannerCheap = false
+	survivalState.shared.invaderLines = [4]str{
+	"INVADER LINE 1",
+	"INVADER LINE 2",
+	"INVADER LINE 3",
+	"INVADER LINE 4",
+}
 }

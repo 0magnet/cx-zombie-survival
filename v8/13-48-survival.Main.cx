@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, perf, story, invasion, rallyReady, survivalState
+	global game, perf, story, invasion, survivalState
 	survivalStateInit()
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
@@ -132,8 +132,8 @@ func main() {
 		hudSend(dt)
 		// the farm, the hall and the rally draw baked props, so finish the bake
 		// before the first frame that can show one
-		if !rallyReady && (survivalState.shared.player.under || invasion.on) {
-			for !rallyReady {
+		if !survivalState.shared.rallyReady && (survivalState.shared.player.under || invasion.on) {
+			for !survivalState.shared.rallyReady {
 				rallyBakeStep()
 			}
 		}
