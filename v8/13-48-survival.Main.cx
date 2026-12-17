@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, player, glider, renderer, perf, story, invasion, rallyReady, zombies, zombieCount, survivalState
+	global game, player, glider, perf, story, invasion, rallyReady, zombies, zombieCount, survivalState
 	survivalStateInit()
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
@@ -76,7 +76,7 @@ func main() {
 		last = now
 		game.time = game.time + dt
 		game.frameTime = dt
-		renderer.time = game.time
+		survivalState.shared.renderer.time = game.time
 		game.frame++
 		inputRead()
 		sceneUpdate()

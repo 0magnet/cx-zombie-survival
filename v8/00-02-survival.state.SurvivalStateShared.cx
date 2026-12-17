@@ -6,4 +6,48 @@ type SurvivalStateShared struct {
 	randomState i32
 	keyCodes [22]i32
 	input Input
+	renderer Renderer
+	lightColorLocations [12]i32
+	lightPositionLocations [12]i32
+	// captureFaceFirst and captureFaceCount pick the faces a captured part
+	// keeps: all 36 corners, or from 24 the +z face (6) or both z faces (12),
+	// for flat plates whose edges never show. A part costs its corners.
+	captureFaceFirst i32
+	// Vertices keep their color as four bytes, red, green, blue and the
+	// material, and a model's corner as three, so a vertex is five appends
+	// instead of ten and the bake at startup takes half the time (task 00073).
+	cubeCornerPacked [8]ui32
+	captureFaceCount i32
+	// The corners of a cube are numbered x + 2 y + 4 z, 1 for the + side; these
+	// are the two triangles of each face.
+	cubeCorners [36]i32
+	vertexShaderSource str
+	// The fragment shader draws the city at night in a late 1990s low poly
+	// style: flat lit faces, textures made of 8 texels a meter, pools of light
+	// under the lamps and the neon, wet streets that reflect them, thick dark
+	// fog and 15 bit color with an ordered dither. The poster material keeps
+	// the 1950s two tone, halftone and ink line look for the cast and signs,
+	// and the sign and neon materials letter a board in a 5 by 7 font.
+	fragmentShaderSource str
+	modelFirst [96]i32
+	modelCount [96]i32
+	capture Capture
+	// signFloats holds each sign as the shader reads it: three lines of four
+	// floats, each float three glyph numbers of 6 bits.
+	signFloats [288]f32
+	// ===================================================================
+	// SIGN TEXTS OF THE STREET PROTEST GROUPS. FOR SYNTH TO FILL IN.
+	//
+	// Replace each placeholder with the text of one sign. A sign shows up to
+	// three lines of 12 letters, broken at spaces, and a word longer than 12
+	// letters is cut. The letters A to Z, the digits and ! ? . , ' - & : "
+	// are drawn, lower case is drawn as upper case and anything else shows as
+	// a space. Each marcher carries one sign, and there are 10 marchers.
+	// ===================================================================
+	signTexts [10]str
+	// The neon signs over the night streets, made up names. They are packed
+	// after the protest signs, from NeonSignFirst on.
+	neonTexts [8]str
+	// v4: the enamel name boards of the metro station, a made up name.
+	stationName str
 }

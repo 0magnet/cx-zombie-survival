@@ -2,6 +2,6 @@ package main
 
 // task 00088 R01 Fon, 00136 R05
 func modelEnd(id i32) {
-	global capture, modelFirst, modelCount
-	modelCount[id] = capture.vertices - modelFirst[id]
+	global survivalState
+	survivalState.shared.modelCount[id] = survivalState.shared.capture.vertices - survivalState.shared.modelFirst[id]
 }

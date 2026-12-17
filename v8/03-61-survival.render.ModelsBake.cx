@@ -7,12 +7,12 @@ import "sys/gl"
 // all together, once at startup (task 00043).
 // task 00088 R01 Fon, 00136 R05
 func modelsBake() {
-	global capture
+	global survivalState
 	var captureBeginEmpty []ui8
-	capture.bytes = captureBeginEmpty
-	capture.vertices = 0
-	capture.on = true
-	capture.local = true
+	survivalState.shared.capture.bytes = captureBeginEmpty
+	survivalState.shared.capture.vertices = 0
+	survivalState.shared.capture.on = true
+	survivalState.shared.capture.local = true
 	var bytes []ui8
 	h := 0.5
 	n := -0.5
@@ -34,6 +34,6 @@ func modelsBake() {
 	bytes = quadAppend(bytes, corner(0.0, n, h), corner(h, n, n), corner(h, h, n), corner(0.0, h, h))
 	bytes = quadAppend(bytes, corner(n, n, n), corner(h, n, n), corner(h, h, n), corner(n, h, n))
 	var meshBytes []ui8 = bytes
-	capture.bytes = meshBytes
-	capture.vertices = MeshWedgeFirst + MeshWedgeCount
+	survivalState.shared.capture.bytes = meshBytes
+	survivalState.shared.capture.vertices = MeshWedgeFirst + MeshWedgeCount
 }

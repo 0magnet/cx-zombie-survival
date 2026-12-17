@@ -5,14 +5,14 @@ import "sys/gl"
 // worldMeshDraw draws the captured world in one call.
 // task 00088 R01 Fon, 00136 R05
 func worldMeshDraw() {
-	global renderer
-	gl.BindVertexArray(renderer.worldArray)
-	gl.Uniform4f(renderer.locationObject, 0.0, 0.0, 0.0, 0.0)
-	gl.Uniform4f(renderer.locationObjectTurn, 0.0, 0.0, 0.0, 1.0)
-	gl.Uniform4f(renderer.locationPart, 0.0, 0.0, 0.0, 0.0)
-	gl.Uniform4f(renderer.locationPartTurn, 0.0, 0.0, 0.0, 0.0)
-	gl.Uniform4f(renderer.locationScale, 1.0, 1.0, 1.0, 0.0)
-	renderer.draws++
-	gl.DrawArrays(gl.TRIANGLES, 0, renderer.worldVertices)
-	gl.BindVertexArray(renderer.vertexArray)
+	global survivalState
+	gl.BindVertexArray(survivalState.shared.renderer.worldArray)
+	gl.Uniform4f(survivalState.shared.renderer.locationObject, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationObjectTurn, 0.0, 0.0, 0.0, 1.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationPart, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationPartTurn, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(survivalState.shared.renderer.locationScale, 1.0, 1.0, 1.0, 0.0)
+	survivalState.shared.renderer.draws++
+	gl.DrawArrays(gl.TRIANGLES, 0, survivalState.shared.renderer.worldVertices)
+	gl.BindVertexArray(survivalState.shared.renderer.vertexArray)
 }

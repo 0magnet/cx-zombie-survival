@@ -1,5 +1,0 @@
-package main
-
-// v4: the enamel name boards of the metro station, a made up name.
-// task 00148 R06, 00185 R11, 00198 R13
-var stationName str = "LARKSPUR ST"

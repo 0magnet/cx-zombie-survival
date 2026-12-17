@@ -7,6 +7,6 @@ import "sys/gl"
 // flashlight or the headlights from the effect uniform.
 // task 00088 R01 Fon, 00136 R05
 func effectSet(redFlash f32) {
-	global renderer
-	gl.Uniform4f(renderer.locationEffect, redFlash, renderer.time, renderer.dark, renderer.beam)
+	global survivalState
+	gl.Uniform4f(survivalState.shared.renderer.locationEffect, redFlash, survivalState.shared.renderer.time, survivalState.shared.renderer.dark, survivalState.shared.renderer.beam)
 }

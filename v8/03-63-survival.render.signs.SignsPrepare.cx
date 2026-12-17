@@ -2,16 +2,16 @@ package main
 
 // task 00088 R01 Fon, 00136 R05
 func signsPrepare() {
-	global signTexts, neonTexts, stationName
+	global survivalState
 	var s i32
 	for s = 0; s < SignCount; s++ {
-		var text str = signTexts[s]
+		var text str = survivalState.shared.signTexts[s]
 		signPack(s, text)
 	}
 	for s = 0; s < NeonSignCount; s++ {
-		var neon str = neonTexts[s]
+		var neon str = survivalState.shared.neonTexts[s]
 		signPack(NeonSignFirst + s, neon)
 	}
-	var station str = stationName
+	var station str = survivalState.shared.stationName
 	signPack(StationSignFirst, station)
 }

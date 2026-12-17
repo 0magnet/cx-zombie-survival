@@ -2,7 +2,7 @@ package main
 
 // task 00088 R01 Fon, 00136 R05
 func captureFacesSet(first i32, count i32) {
-	global captureFaceFirst, captureFaceCount
-	captureFaceFirst = first
-	captureFaceCount = count
+	global survivalState
+	survivalState.shared.captureFaceFirst = first
+	survivalState.shared.captureFaceCount = count
 }

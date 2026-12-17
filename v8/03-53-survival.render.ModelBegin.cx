@@ -4,15 +4,15 @@ package main
 // modelEnd go into it, placed in the model's own space.
 // task 00088 R01 Fon, 00136 R05
 func modelBegin(id i32) {
-	global capture, modelFirst
-	modelFirst[id] = capture.vertices
-	capture.x = 0.0
-	capture.y = 0.0
-	capture.z = 0.0
-	capture.yawCos = f32.cos(0.0)
-	capture.yawSin = f32.sin(0.0)
-	capture.pitchCos = f32.cos(0.0)
-	capture.pitchSin = f32.sin(0.0)
-	capture.rollCos = f32.cos(0.0)
-	capture.rollSin = f32.sin(0.0)
+	global survivalState
+	survivalState.shared.modelFirst[id] = survivalState.shared.capture.vertices
+	survivalState.shared.capture.x = 0.0
+	survivalState.shared.capture.y = 0.0
+	survivalState.shared.capture.z = 0.0
+	survivalState.shared.capture.yawCos = f32.cos(0.0)
+	survivalState.shared.capture.yawSin = f32.sin(0.0)
+	survivalState.shared.capture.pitchCos = f32.cos(0.0)
+	survivalState.shared.capture.pitchSin = f32.sin(0.0)
+	survivalState.shared.capture.rollCos = f32.cos(0.0)
+	survivalState.shared.capture.rollSin = f32.sin(0.0)
 }

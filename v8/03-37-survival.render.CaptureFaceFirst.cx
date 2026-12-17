@@ -1,7 +1,0 @@
-package main
-
-// captureFaceFirst and captureFaceCount pick the faces a captured part
-// keeps: all 36 corners, or from 24 the +z face (6) or both z faces (12),
-// for flat plates whose edges never show. A part costs its corners.
-// task 00148 R06, 00185 R11, 00198 R13
-var captureFaceFirst i32 = 0

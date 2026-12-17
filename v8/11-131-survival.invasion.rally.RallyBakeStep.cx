@@ -4,7 +4,7 @@ import "sys/gl"
 
 // task 00081 R01 Fon, 00129 R05
 func rallyBakeStep() {
-	global rallyBakeNext, rallyReady, capture, renderer, rallyArray, rallyBuffer
+	global rallyBakeNext, rallyReady, rallyArray, rallyBuffer, survivalState
 	if rallyReady {
 		return
 	}
@@ -12,11 +12,11 @@ func rallyBakeStep() {
 	rallyBakeNext = u + 1
 	if u == 0 {
 		var empty []ui8
-		capture.bytes = empty
-		capture.vertices = 0
+		survivalState.shared.capture.bytes = empty
+		survivalState.shared.capture.vertices = 0
 	}
-	capture.on = true
-	capture.local = true
+	survivalState.shared.capture.on = true
+	survivalState.shared.capture.local = true
 	if u == 0 {
 		modelBegin(ModelRallyGround)
 		// rallyGroundParts: the stepped plinth and its fire, the torch posts, the
@@ -274,24 +274,24 @@ func rallyBakeStep() {
 		}
 		modelEnd(ModelWolfRank)
 	}
-	capture.on = false
-	capture.local = false
+	survivalState.shared.capture.on = false
+	survivalState.shared.capture.local = false
 	if u == RallyBakeUnits - 1 {
 		rallyArray = gl.GenVertexArrays(1, 0)
 		gl.BindVertexArray(rallyArray)
 		rallyBuffer = gl.GenBuffers(1, 0)
 		gl.BindBuffer(gl.ARRAY_BUFFER, rallyBuffer)
-		gl.BufferData(gl.ARRAY_BUFFER, len(capture.bytes), capture.bytes, gl.STATIC_DRAW)
+		gl.BufferData(gl.ARRAY_BUFFER, len(survivalState.shared.capture.bytes), survivalState.shared.capture.bytes, gl.STATIC_DRAW)
 		gl.EnableVertexAttribArray(0)
 		gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
 		gl.EnableVertexAttribArray(1)
 		gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
 		gl.EnableVertexAttribArray(2)
 		gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
-		gl.BindVertexArray(renderer.vertexArray)
+		gl.BindVertexArray(survivalState.shared.renderer.vertexArray)
 		var empty []ui8
-		capture.bytes = empty
+		survivalState.shared.capture.bytes = empty
 		rallyReady = true
-		printf("@ev rally baked models %d vertices %d\n", ModelRallyArms + RallyCrowdFrames, capture.vertices)
+		printf("@ev rally baked models %d vertices %d\n", ModelRallyArms + RallyCrowdFrames, survivalState.shared.capture.vertices)
 	}
 }

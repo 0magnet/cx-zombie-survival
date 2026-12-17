@@ -6,7 +6,7 @@ import "sys/string"
 // packs it into signFloats.
 // task 00088 R01 Fon, 00136 R05
 func signPack(s i32, text str) {
-	global signFloats
+	global survivalState
 	var bytes []ui8 = string.BytesOfString(text)
 	var n i32 = len(bytes)
 	var glyphs [36]i32
@@ -82,7 +82,7 @@ func signPack(s i32, text str) {
 	for l = 0; l < 3; l++ {
 		var f i32
 		for f = 0; f < 4; f++ {
-			signFloats[s * 12 + l * 4 + f] = 0.0
+			survivalState.shared.signFloats[s * 12 + l * 4 + f] = 0.0
 		}
 	}
 	for l = 0; l < used; l++ {
@@ -97,7 +97,7 @@ func signPack(s i32, text str) {
 			for p = 0; p < at % 3; p++ {
 				power = power * 64
 			}
-			signFloats[slot] = signFloats[slot] + i32.f32(g * power)
+			survivalState.shared.signFloats[slot] = survivalState.shared.signFloats[slot] + i32.f32(g * power)
 		}
 	}
 }
