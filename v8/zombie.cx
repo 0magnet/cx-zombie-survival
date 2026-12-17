@@ -140,7 +140,12 @@ func zombiesSpawn() {
 	zombieAdd(195.0, 0.0, 0)
 	// v4: the Army base and below the street
 	zombiesBaseSpawn()
-	zombiesUnderSpawn()
+	// the sewer and the tunnels below the street
+	zombieAddAt(116.0, UnderFloor, 66.0, 5)
+	zombieAddAt(128.0, UnderFloor, 69.0, 2)
+	zombieAddAt(160.0, UnderFloor, 68.3, 7)
+	zombieAddAt(176.0, UnderFloor, 59.3, 1)
+	zombieAddAt(190.0, UnderFloor, 74.0, 6)
 	zombiesStuckCheck()
 }
 

@@ -165,10 +165,6 @@ const ModelLenin i32 = 44
 // v6 signs, packed after the station sign.
 // task 00089 R02, 00137 R06
 const SignMarina i32 = 19
-// task 00089 R02, 00137 R06
-const SignLeninPlaceholder i32 = 20
-// task 00089 R02, 00137 R06
-const SignLeninNeedsSynth i32 = 21
 // task 00137 R06
 const SignCove i32 = 22
 // task 00137 R06
@@ -901,7 +897,7 @@ func coastPromptText(p i32) bool {
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05
 func coastDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
-	global boat, player, story
+	global boat, player
 	if !player.under {
 		// the boat rides the swell
 		var bob f32 = f32.sin(boat.bob) * 0.05
@@ -914,10 +910,6 @@ func coastDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
 			signBoardDraw(SignRig, 40.0, RigDeck + 7.5, RigZ0 - 0.1, Pi, 5.0, 1.3, 0.95, 0.75, 0.2, MaterialNeon)
 		}
 		return
-	}
-	if story.inBase && cameraZ < 160.0 {
-		signBoardDraw(SignLeninPlaceholder, 40.0, SecretFloor + 9.0, 118.1, 0.0, 7.0, 1.3, 0.95, 0.92, 0.82, MaterialSign)
-		signBoardDraw(SignLeninNeedsSynth, 40.0, SecretFloor + 7.6, 118.1, 0.0, 7.0, 1.3, 0.95, 0.92, 0.82, MaterialSign)
 	}
 }
 
@@ -933,8 +925,6 @@ func signBoardDraw(sign i32, x f32, y f32, z f32, yaw f32, w f32, h f32, r f32, 
 // task 00077 R01 Fon, 00089 R02, 00125 R05
 func coastSignsPrepare() {
 	signPack(SignMarina, "GULL POINT MARINA")
-	signPack(SignLeninPlaceholder, "PLACEHOLDER: LENIN FIGURE")
-	signPack(SignLeninNeedsSynth, "LOOK & LINES NEED SYNTH")
 	signPack(SignCove, "COVE: NEEDS SYNTH 0052")
 	signPack(SignRig, "MERROW BANK 7")
 }

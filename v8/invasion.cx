@@ -514,7 +514,9 @@ func trooperThink(k i32, dt f32) {
 			bx, bz, backed := bodyMove(x, z, (0.0 - dx / d) * 1.6 * dt, (0.0 - dz / d) * 1.6 * dt, 0.3, troopers[k].y, 1.8, StepHeight)
 			troopers[k].x = bx
 			troopers[k].z = bz
-			troopers[k].walk = troopers[k].walk + boolF(!backed) * dt * 4.0
+			if !backed {
+				troopers[k].walk = troopers[k].walk + dt * 4.0
+			}
 		}
 		troopers[k].shotWait = troopers[k].shotWait - dt
 		if troopers[k].shotWait <= 0.0 && f32.abs(angleWrap(want - troopers[k].yaw)) < 0.3 {
@@ -698,7 +700,7 @@ func moleUpdate(k i32, dt f32) {
 		}
 		var flameX f32 = x + c * flameSide - sn * 1.6
 		var flameZ f32 = z - sn * flameSide - c * 1.6
-		particleAdd(flameX + randomBetween(-0.3, 0.3), moles[k].y + 1.7, flameZ + randomBetween(-0.5, 0.5), randomBetween(-0.4, 0.4), 3.5, randomBetween(-0.4, 0.4), 0.5, 0.45, 1.0, 0.55, 0.12, MaterialGlow)
+		particleAdd(flameX + randomBetween(-0.3, 0.3), moles[k].y + 1.85, flameZ + randomBetween(-0.5, 0.5), randomBetween(-0.4, 0.4), 3.5, randomBetween(-0.4, 0.4), 0.5, 0.45, 1.0, 0.55, 0.12, MaterialGlow)
 		if moles[k].burn <= 0.0 {
 			printf("@ev mole blast %d\n", k)
 			moleDamage(k, moles[k].hp + 1.0)
@@ -1086,7 +1088,7 @@ func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
 }
 
 // ---------------------------------------------------------------- the
-// player's hits. meleeHit and pistolFire call these.
+// player's hits. meleeHit and the shot in attackStart call these.
 
 // invasionMelee hits the nearest invader or feed tank in reach that is
 // nearer than limit, and reports whether it hit one.
@@ -1412,17 +1414,28 @@ func moleParts(spin f32, wreck bool) {
 		hG = 0.09
 		hB = 0.08
 	}
-	// the tracks as one block, the dark iron hull and a red band
-	partDraw(0.0, 0.0, -0.3, 0.0, 0.0, 0.0, 3.1, 0.9, 4.6, 0.5, 0.1, 0.1, 0.1, MaterialMetal)
-	partDraw(0.0, 0.5, -0.3, 0.0, 0.0, 0.0, 2.2, 1.3, 4.4, 0.5, hR, hG, hB, MaterialMetal)
-	partDraw(0.0, 0.95, -0.3, 0.0, 0.0, 0.0, 2.24, 0.5, 4.44, 0.5, RedR * 1.3, RedG, RedB, MaterialPlain)
-	partDraw(0.0, 1.45, -0.3, 0.0, 0.0, 0.0, 2.25, 0.06, 4.45, 0.0, GoldR, GoldG, GoldB, MaterialMetal)
+	// two tracks apart from the hull, each with a fender and five road
+	// wheels, then the belly, the dark iron hull and a red band
+	var s i32
+	for s = 0; s < 2; s++ {
+		var side f32 = i32.f32(s * 2 - 1)
+		partDraw(side * 1.36, 0.0, -0.3, 0.0, 0.0, 0.0, 0.56, 0.95, 4.7, 0.5, 0.06, 0.06, 0.06, MaterialMetal)
+		partDraw(side * 1.36, 0.95, -0.3, 0.0, 0.0, 0.0, 0.66, 0.08, 4.8, 0.5, hR, hG, hB, MaterialMetal)
+		var w i32
+		for w = 0; w < 5; w++ {
+			partDraw(side * 1.65, 0.42, -2.1 + i32.f32(w) * 0.9, 0.0, 0.0, 0.0, 0.06, 0.56, 0.56, 0.0, 0.32, 0.32, 0.3, MaterialMetal)
+		}
+	}
+	partDraw(0.0, 0.2, -0.3, 0.0, 0.0, 0.0, 2.1, 0.4, 4.3, 0.5, hR * 0.7, hG * 0.7, hB * 0.7, MaterialMetal)
+	partDraw(0.0, 0.5, -0.3, 0.0, 0.0, 0.0, 2.1, 1.3, 4.4, 0.5, hR, hG, hB, MaterialMetal)
+	partDraw(0.0, 0.95, -0.3, 0.0, 0.0, 0.0, 2.14, 0.5, 4.44, 0.5, RedR * 1.3, RedG, RedB, MaterialPlain)
+	partDraw(0.0, 1.45, -0.3, 0.0, 0.0, 0.0, 2.15, 0.06, 4.45, 0.0, GoldR, GoldG, GoldB, MaterialMetal)
 	// the gold hammer and sickle on a black disc on each side (task 0063)
 	if !wreck {
-		emblemPlace(1.12, 1.2, -0.6, Pi * 0.5, 0.0, 0.55)
+		emblemPlace(1.07, 1.2, -0.6, Pi * 0.5, 0.0, 0.55)
 		emblemDisc(1.0, 0.0, 0.04, 0.035, 0.035, MaterialPlain)
 		hammerSickleDraw(1.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
-		emblemPlace(-1.12, 1.2, -0.6, 0.0 - Pi * 0.5, 0.0, 0.55)
+		emblemPlace(-1.07, 1.2, -0.6, 0.0 - Pi * 0.5, 0.0, 0.55)
 		emblemDisc(1.0, 0.0, 0.04, 0.035, 0.035, MaterialPlain)
 		hammerSickleDraw(1.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
 		// a red flag on a staff behind the turret
@@ -1437,21 +1450,24 @@ func moleParts(spin f32, wreck bool) {
 	// a fuel tank on each side of the hull, yellow with black bands, that
 	// burns and blows when the mole is hit
 	if !wreck {
-		partDraw(1.32, 1.25, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, MaterialMetal)
-		partDraw(-1.32, 1.25, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, MaterialMetal)
-		partDraw(1.33, 1.25, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
-		partDraw(1.33, 1.25, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
-		partDraw(-1.33, 1.25, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
-		partDraw(-1.33, 1.25, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+		partDraw(1.32, 1.4, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, MaterialMetal)
+		partDraw(-1.32, 1.4, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, MaterialMetal)
+		partDraw(1.33, 1.4, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+		partDraw(1.33, 1.4, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+		partDraw(-1.33, 1.4, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+		partDraw(-1.33, 1.4, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
 	}
 	// the turret and its stubby cannon
 	partDraw(0.0, 1.8, -0.8, 0.0, 0.0, 0.0, 1.4, 0.6, 1.4, 0.5, hR * 0.9, hG * 0.9, hB * 0.9, MaterialMetal)
 	partDraw(0.0, 2.1, 0.4, 0.0, 0.0, 0.0, 0.26, 0.26, 1.6, 0.0, 0.15, 0.15, 0.15, MaterialMetal)
-	// the drill: three striped stages that turn, and the point
-	partDraw(0.0, 0.95, 2.1, 0.0, 0.0, spin, 1.8, 1.8, 0.6, 0.0, 0.7, 0.7, 0.66, MaterialMetal)
-	partDraw(0.0, 0.95, 2.7, 0.0, 0.0, spin + 0.5, 1.25, 1.25, 0.6, 0.0, 0.95, 0.95, 0.88, MaterialMetal)
-	partDraw(0.0, 0.95, 3.3, 0.0, 0.0, spin + 1.0, 0.7, 0.7, 0.6, 0.0, 0.7, 0.7, 0.66, MaterialMetal)
-	partDraw(0.0, 0.95, 3.8, 0.0, 0.0, spin, 0.25, 0.25, 0.6, 0.0, 0.95, 0.95, 0.88, MaterialMetal)
+	// the drill nose on its collar: five stages that taper to a point and
+	// turn, light and dark in turn so the stripes show
+	partDraw(0.0, 0.95, 2.05, 0.0, 0.0, 0.0, 1.3, 1.3, 0.3, 0.0, 0.25, 0.24, 0.22, MaterialMetal)
+	partDraw(0.0, 0.95, 2.4, 0.0, 0.0, spin, 1.15, 1.15, 0.4, 0.0, 0.8, 0.8, 0.75, MaterialMetal)
+	partDraw(0.0, 0.95, 2.8, 0.0, 0.0, spin + 0.4, 0.9, 0.9, 0.4, 0.0, 0.35, 0.34, 0.3, MaterialMetal)
+	partDraw(0.0, 0.95, 3.15, 0.0, 0.0, spin + 0.8, 0.64, 0.64, 0.35, 0.0, 0.8, 0.8, 0.75, MaterialMetal)
+	partDraw(0.0, 0.95, 3.45, 0.0, 0.0, spin + 1.2, 0.4, 0.4, 0.3, 0.0, 0.35, 0.34, 0.3, MaterialMetal)
+	partDraw(0.0, 0.95, 3.7, 0.0, 0.0, spin, 0.16, 0.16, 0.25, 0.0, 0.95, 0.95, 0.88, MaterialMetal)
 }
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05, 00178 R11

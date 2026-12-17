@@ -66,48 +66,6 @@ const SignTotal i32 = 24
 // task 00100 R02, 00148 R06, 00185 R11, 00198 R13
 var signFloats [288]f32
 
-// signGlyph is the number of a letter in the font of the sign shader.
-// task 00088 R01 Fof, 00100 R02, 00136 R05, 00210 R14
-func signGlyph(c i32) i32 {
-	if c >= 97 && c <= 122 {
-		c = c - 32
-	}
-	if c >= 65 && c <= 90 {
-		return c - 64
-	}
-	if c >= 48 && c <= 57 {
-		return c - 48 + 27
-	}
-	if c == 33 {
-		return 37
-	}
-	if c == 63 {
-		return 38
-	}
-	if c == 46 {
-		return 39
-	}
-	if c == 44 {
-		return 40
-	}
-	if c == 39 {
-		return 41
-	}
-	if c == 45 {
-		return 42
-	}
-	if c == 38 {
-		return 43
-	}
-	if c == 58 {
-		return 44
-	}
-	if c == 34 {
-		return 45
-	}
-	return 0
-}
-
 // signPack breaks the text of sign s into up to three centered lines and
 // packs it into signFloats.
 // task 00088 R01 Fon, 00100 R02, 00136 R05
@@ -138,7 +96,37 @@ func signPack(s i32, text str) {
 				var j i32
 				for j = 0; j < wordLength; j++ {
 					if col < SignColumns {
-						glyphs[line * SignColumns + col] = signGlyph(ui8.i32(bytes[start + j]))
+						// the glyph of the character: A to Z (lower case
+						// too) 1 to 26, 0 to 9 27 to 36, then ! ? . , ' - & : "
+						var character i32 = ui8.i32(bytes[start + j])
+						if character >= 97 && character <= 122 {
+							character = character - 32
+						}
+						var glyph i32 = 0
+						if character >= 65 && character <= 90 {
+							glyph = character - 64
+						} else if character >= 48 && character <= 57 {
+							glyph = character - 48 + 27
+						} else if character == 33 {
+							glyph = 37
+						} else if character == 63 {
+							glyph = 38
+						} else if character == 46 {
+							glyph = 39
+						} else if character == 44 {
+							glyph = 40
+						} else if character == 39 {
+							glyph = 41
+						} else if character == 45 {
+							glyph = 42
+						} else if character == 38 {
+							glyph = 43
+						} else if character == 58 {
+							glyph = 44
+						} else if character == 34 {
+							glyph = 45
+						}
+						glyphs[line * SignColumns + col] = glyph
 						col++
 					}
 				}

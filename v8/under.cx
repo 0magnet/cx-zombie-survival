@@ -156,16 +156,6 @@ func underBuild() {
 	rallyBuild()
 }
 
-// zombiesUnderSpawn adds the zombies of the station and the sewer.
-// task 00077 R01 Fon, 00089 R02, 00125 R05, 00199 R14
-func zombiesUnderSpawn() {
-	zombieAddAt(116.0, UnderFloor, 66.0, 5)
-	zombieAddAt(128.0, UnderFloor, 69.0, 2)
-	zombieAddAt(160.0, UnderFloor, 68.3, 7)
-	zombieAddAt(176.0, UnderFloor, 59.3, 1)
-	zombieAddAt(190.0, UnderFloor, 74.0, 6)
-}
-
 // generatorUpdate pumps and, while it runs and the player is near, makes
 // a zombie at its hatch every few seconds, up to three at a time.
 // task 00077 R01 Fon, 00089 R02, 00125 R05
@@ -206,47 +196,6 @@ func generatorUpdate(dt f32) {
 	zombies[i].fromBelow = true
 	printf("@sfx groan\n")
 	printf("@ev generator spawn %d\n", i)
-}
-
-// generatorInReach is whether the generator is in front of the player
-// within reach, for a melee hit.
-// task 00077 R01 Fof, 00089 R02, 00125 R05, 00199 R14
-func generatorInReach(reach f32) bool {
-	global player, generator
-	if generator.broken || !player.under {
-		return false
-	}
-	var dx f32 = GeneratorX - player.x
-	var dz f32 = GeneratorZ - player.z
-	d := lengthXZ(dx, dz)
-	return d < reach + 1.5 && dx * forwardX() + dz * forwardZ() > d * 0.5
-}
-
-// task 00077 R01 Fon, 00089 R02, 00125 R05, 00199 R14
-func generatorDamage(damage f32) {
-	global generator, lightPower
-	if generator.broken {
-		return
-	}
-	generator.hp = generator.hp - damage
-	generator.hitFlash = 0.15
-	printf("@sfx clang\n")
-	printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, generator.hp)))
-	var k i32
-	for k = 0; k < 6; k++ {
-		particleAdd(GeneratorX + randomBetween(-0.8, 0.8), UnderFloor + 2.0, GeneratorZ - 1.4, randomBetween(-2.0, 2.0), randomBetween(1.0, 4.0), randomBetween(-2.5, 0.0), 0.5, 0.05, 1.0, 0.9, 0.5, MaterialGlow)
-	}
-	if generator.hp <= 0.0 {
-		generator.broken = true
-		lightPower[generator.light] = 0.0
-		printf("@sfx tear\n")
-		printf("@ev generator broken\n")
-		printf("@say The vat cracks and the pumps die. No more of them from this one.\n")
-		var j i32
-		for j = 0; j < 30; j++ {
-			particleAdd(GeneratorX + randomBetween(-1.0, 1.0), UnderFloor + 2.5, GeneratorZ + randomBetween(-1.0, 1.0), randomBetween(-3.0, 3.0), randomBetween(1.0, 6.0), randomBetween(-3.0, 3.0), 1.2, 0.08, 0.35, 1.0, 0.3, MaterialGlow)
-		}
-	}
 }
 
 // underDraw draws what moves or changes below: the generator and the

@@ -144,14 +144,6 @@ func buildingAdd(x0 f32, z0 f32, w f32, d f32, h f32, r f32, g f32, b f32) {
 	decorAdd(x0 + 0.2, z0 + 0.2, w - 0.4, d - 0.4, h, 0.06, 0.3, 0.29, 0.28, MaterialRoof)
 }
 
-// task 00084 R01 Fon, 00096 R02, 00132 R05, 00206 R14
-func parapetAdd(x0 f32, z0 f32, w f32, d f32, top f32) {
-	solidAdd(x0, z0, w, 0.4, top, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
-	solidAdd(x0, z0 + d - 0.4, w, 0.4, top, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
-	solidAdd(x0, z0 + 0.4, 0.4, d - 0.8, top, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
-	solidAdd(x0 + w - 0.4, z0 + 0.4, 0.4, d - 0.8, top, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
-}
-
 // task 00084 R01 Fon, 00096 R02, 00132 R05
 func carAdd(centerX f32, centerZ f32, alongX bool, r f32, g f32, b f32) {
 	if alongX {
@@ -174,7 +166,11 @@ func cityBuild() {
 	lightCount = 0
 	// The start tower, its roof and what lies on it.
 	buildingAdd(-42.0, -42.0, 24.0, 24.0, RoofHeight, 0.62, 0.56, 0.48)
-	parapetAdd(-42.0, -42.0, 24.0, 24.0, RoofHeight)
+	// the parapet round the roof
+	solidAdd(-42.0, -42.0, 24.0, 0.4, RoofHeight, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(-42.0, -42.0 + 24.0 - 0.4, 24.0, 0.4, RoofHeight, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(-42.0, -42.0 + 0.4, 0.4, 24.0 - 0.8, RoofHeight, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
+	solidAdd(-42.0 + 24.0 - 0.4, -42.0 + 0.4, 0.4, 24.0 - 0.8, RoofHeight, 1.0, 0.5, 0.47, 0.44, MaterialPlain, KindBox)
 	solidAdd(-39.0, -39.0, 5.0, 5.0, RoofHeight, 3.2, 0.45, 0.42, 0.4, MaterialPlain, KindBox)
 	solidAdd(-28.0, -39.0, 2.6, 1.7, RoofHeight, 1.3, 0.62, 0.64, 0.62, MaterialPlain, KindBox)
 	solidAdd(-24.0, -38.5, 2.6, 1.7, RoofHeight, 1.3, 0.62, 0.64, 0.62, MaterialPlain, KindBox)
@@ -475,9 +471,18 @@ func rayHitDistance(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) f
 	var i i32
 	for i = 0; i < solidCount; i++ {
 		if solids[i].solid {
-			t := rayBoxDistance(ox, oy, oz, dx, dy, dz, solids[i].x0, solids[i].y0, solids[i].z0, solids[i].x1, solids[i].y1, solids[i].z1)
-			if t >= 0.0 && t < best {
-				best = t
+			// where the ray enters and leaves the box; a ray that starts
+			// inside hits at 0
+			ax, bx := slabEnter(ox, dx, solids[i].x0, solids[i].x1)
+			ay, by := slabEnter(oy, dy, solids[i].y0, solids[i].y1)
+			az, bz := slabEnter(oz, dz, solids[i].z0, solids[i].z1)
+			enter := f32.max(ax, f32.max(ay, az))
+			leave := f32.min(bx, f32.min(by, bz))
+			if enter <= leave && leave >= 0.0 {
+				t := f32.max(enter, 0.0)
+				if t < best {
+					best = t
+				}
 			}
 		}
 	}
@@ -498,22 +503,6 @@ func slabEnter(o f32, d f32, low f32, high f32) (f32, f32) {
 		return t1, t0
 	}
 	return t0, t1
-}
-
-// task 00084 R01 Fof, 00096 R02, 00132 R05, 00206 R14
-func rayBoxDistance(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, x0 f32, y0 f32, z0 f32, x1 f32, y1 f32, z1 f32) f32 {
-	ax, bx := slabEnter(ox, dx, x0, x1)
-	ay, by := slabEnter(oy, dy, y0, y1)
-	az, bz := slabEnter(oz, dz, z0, z1)
-	enter := f32.max(ax, f32.max(ay, az))
-	leave := f32.min(bx, f32.min(by, bz))
-	if enter > leave || leave < 0.0 {
-		return -1.0
-	}
-	if enter < 0.0 {
-		return 0.0
-	}
-	return enter
 }
 
 // inView reports whether a point with a radius can be in front of the
