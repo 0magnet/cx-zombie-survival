@@ -55,3 +55,4 @@ one system; after the split it comes from the file name.
   no function in a call cycle: `scripts/scan.sh v8 R18` (the order of
   calls between files inside a system is checked by the split step's
   build: a file only uses lower `FF`)
+- [ ] `files.txt` lists every source (`cd v8 && ls *.cx | diff - files.txt`)

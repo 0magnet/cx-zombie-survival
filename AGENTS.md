@@ -26,7 +26,8 @@ data) or `Fon` (modifies data); every name starts with its system; nouns
 and verbs apart; every noun in a pool held by `SurvivalState`, whose one
 instance main holds; global data apart from area data; init, update and
 teardown called only from main, never chained; one and two use functions
-inlined; no strings passed on the frame path.
+inlined; no strings passed on the frame path; files numbered `SS-FF-` in
+import and dependency order with no import or call cycles (R18).
 
 ## Tasks
 
@@ -59,6 +60,12 @@ repository as the site:
 Every change runs the tests it touches, and each refactor step all of
 them. Frame rate: `?fps` on scenes 0, 60 and 75 against the previous
 version.
+
+From v8 on, `game.js` loads the sources that `files.txt` lists and hands
+cx their folder (one argument, so hundreds of files fit under the argv
+cap of `wasm_exec.js`). After adding, removing or renaming a source file,
+run `ls *.cx > files.txt` in the version folder. `?files=a.cx,b.cx` runs
+only the files named.
 
 ## Commits
 
