@@ -15,19 +15,19 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 ## Violations
 
 - `invasion.cx:101` `Zeppelin`: type lacks system prefix Invasion
-- `invasion.cx:1055` `ModelTrooperWalk`: const lacks system prefix Invasion
-- `invasion.cx:1056` `ModelTrooperAim`: const lacks system prefix Invasion
-- `invasion.cx:1057` `ModelTrooperDown`: const lacks system prefix Invasion
-- `invasion.cx:1058` `ModelTrooperFar`: const lacks system prefix Invasion
-- `invasion.cx:1059` `ModelMole`: const lacks system prefix Invasion
-- `invasion.cx:1060` `ModelMoleWreck`: const lacks system prefix Invasion
-- `invasion.cx:1061` `ModelMoleFar`: const lacks system prefix Invasion
-- `invasion.cx:1062` `ModelZeppelin`: const lacks system prefix Invasion
-- `invasion.cx:1063` `ModelZeppelinFall`: const lacks system prefix Invasion
-- `invasion.cx:1064` `ModelZeppelinWreck`: const lacks system prefix Invasion
-- `invasion.cx:1066` `TrooperWalkFrames`: const lacks system prefix Invasion
-- `invasion.cx:1067` `MoleDrillFrames`: const lacks system prefix Invasion
-- `invasion.cx:1068` `ZeppelinPropFrames`: const lacks system prefix Invasion
+- `invasion.cx:1056` `ModelTrooperWalk`: const lacks system prefix Invasion
+- `invasion.cx:1057` `ModelTrooperAim`: const lacks system prefix Invasion
+- `invasion.cx:1058` `ModelTrooperDown`: const lacks system prefix Invasion
+- `invasion.cx:1059` `ModelTrooperFar`: const lacks system prefix Invasion
+- `invasion.cx:1060` `ModelMole`: const lacks system prefix Invasion
+- `invasion.cx:1061` `ModelMoleWreck`: const lacks system prefix Invasion
+- `invasion.cx:1062` `ModelMoleFar`: const lacks system prefix Invasion
+- `invasion.cx:1063` `ModelZeppelin`: const lacks system prefix Invasion
+- `invasion.cx:1064` `ModelZeppelinFall`: const lacks system prefix Invasion
+- `invasion.cx:1065` `ModelZeppelinWreck`: const lacks system prefix Invasion
+- `invasion.cx:1067` `TrooperWalkFrames`: const lacks system prefix Invasion
+- `invasion.cx:1068` `MoleDrillFrames`: const lacks system prefix Invasion
+- `invasion.cx:1069` `ZeppelinPropFrames`: const lacks system prefix Invasion
 - `invasion.cx:115` `Bomb`: type lacks system prefix Invasion
 - `invasion.cx:126` `invasion`: var lacks system prefix Invasion
 - `invasion.cx:127` `troopers`: var lacks system prefix Invasion

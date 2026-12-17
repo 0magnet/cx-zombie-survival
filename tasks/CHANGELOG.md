@@ -2,7 +2,7 @@
 
 One line per completed task or version step, newest first.
 
-- 2026-12-16 v8 phase 1: v8 copied from v7; code rules, naming, checklist and refactor plan in docs/rules/; rule scans in scripts/; rule tasks 00077 to 00218 and bug tasks 00219 to 00222 filed (tasks/INDEX.md)
+- 2026-12-16 v8 phase 1: v8 copied from v7; code rules, naming, checklist and refactor plan in docs/rules/; rule scans in scripts/; rule tasks 00077 to 00218 and bug tasks 00219 to 00223 filed (tasks/INDEX.md)
 - 2026-12-16 v7: tasks 0062 to 0073 done: hammer and sickle, brown shirts, the Order of the Wolf, the rally, street banners, farm banners, war drums and chant, the Lenin hall, a faster startup bake; three revision rounds each for the faction and the hall
 - 2026-12-16 design decisions recorded: open world, no story, no ending (0074, Synth 6742); three crises for v8 (0075, 6744, 6746, 6749); building destruction (0076)
 - 2026-12-16 v6 review filed tasks 0055 to 0061 for v7

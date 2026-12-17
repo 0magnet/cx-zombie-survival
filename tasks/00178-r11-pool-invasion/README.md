@@ -14,16 +14,16 @@ Move the global into a pool or singleton of SurvivalState; make local noun insta
 
 ## Violations
 
-- `invasion.cx:1138` `trooperDraw`: local struct instance outside a pool
-- `invasion.cx:1168` `trooperFarDraw`: local struct instance outside a pool
-- `invasion.cx:1229` `moleDraw`: local struct instance outside a pool
-- `invasion.cx:1250` `moleFarDraw`: local struct instance outside a pool
+- `invasion.cx:1139` `trooperDraw`: local struct instance outside a pool
+- `invasion.cx:1169` `trooperFarDraw`: local struct instance outside a pool
+- `invasion.cx:1230` `moleDraw`: local struct instance outside a pool
+- `invasion.cx:1251` `moleFarDraw`: local struct instance outside a pool
 - `invasion.cx:126` `invasion`: global outside the state pools
 - `invasion.cx:127` `troopers`: global outside the state pools
 - `invasion.cx:128` `moles`: global outside the state pools
 - `invasion.cx:129` `zeppelins`: global outside the state pools
 - `invasion.cx:130` `bombs`: global outside the state pools
-- `invasion.cx:1325` `zeppelinDraw`: local struct instance outside a pool
+- `invasion.cx:1326` `zeppelinDraw`: local struct instance outside a pool
 - `invasion.cx:14` `invaderLines`: global outside the state pools
 - `rally.cx:237` `bannerSides`: global outside the state pools
 - `rally.cx:238` `bannerCheap`: global outside the state pools

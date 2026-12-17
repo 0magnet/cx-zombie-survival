@@ -376,6 +376,7 @@ func troopersUpdate(dt f32) {
 			} else if s == TrooperDead {
 				if troopers[k].loot && lengthXZ(player.x - troopers[k].x, player.z - troopers[k].z) < 1.6 && f32.abs(player.y - troopers[k].y) < 1.5 {
 					troopers[k].loot = false
+					// task 00223: too little ammo, and no rifle drop
 					player.ammo = player.ammo + 4
 					printf("@sfx pickup\n")
 					printf("@ev loot ammo %d\n", player.ammo)

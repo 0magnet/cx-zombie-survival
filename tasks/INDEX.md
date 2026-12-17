@@ -175,3 +175,4 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00220-camera-glitch-weapons](00220-camera-glitch-weapons/README.md): The camera glitches with the gun, aiming and some weapons
 - [00221-finisher-stops-movement](00221-finisher-stops-movement/README.md): A finisher should not stop the player's movement
 - [00222-streets-too-dark](00222-streets-too-dark/README.md): Streets too dark, some areas unreadable
+- [00223-invader-ammo-and-rifle](00223-invader-ammo-and-rifle/README.md): Invaders drop too little ammo and never a rifle

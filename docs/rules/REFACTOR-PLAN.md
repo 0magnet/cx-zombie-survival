@@ -17,7 +17,7 @@ v8 copied from v7. `docs/rules/` written, `scripts/scan.sh` and
 `scripts/scan-inventory.sh` added, one task folder per rule and system
 under `tasks/`, a `// task` comment above each violating declaration in
 v8. No code change; the tests run as in v7. 142 rule task folders
-(00077 to 00218) and 4 bug task folders (00219 to 00222), listed in
+(00077 to 00218) and 5 bug task folders (00219 to 00223), listed in
 `tasks/INDEX.md`.
 
 ## Step 1: load the sources as a folder
@@ -28,7 +28,7 @@ folder to cx, and reads the file list from `v8/files.txt`, made by
 200 files (see `NAMING.md`). Test: all tests, plus the 501 file
 experiment of phase 1. Counts unchanged.
 
-## Step 1b: Synth's four gameplay bugs
+## Step 1b: Synth's gameplay bugs
 
 Fixed before the refactor, each with a new play test in `v8/tests`, so
 the tests then guard the refactor against bringing them back:
