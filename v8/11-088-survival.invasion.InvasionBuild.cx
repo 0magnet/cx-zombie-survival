@@ -3,7 +3,7 @@ package main
 // invasionBuild keeps a light for the flash of each blast.
 // task 00081 R01 Fon, 00129 R05
 func invasionBuild() {
-	global invasion, lightCount
-	invasion.blastLight = lightCount
+	global invasion, survivalState
+	invasion.blastLight = survivalState.area.lightCount
 	lightAdd(0.0, -200.0, 0.0, 14.0, 1.0, 0.55, 0.18, 0.0)
 }

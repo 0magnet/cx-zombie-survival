@@ -6,8 +6,8 @@ package main
 // until the invasion lights them.
 // task 00081 R01 Fon, 00129 R05
 func rallyBuild() {
-	global rallyLightFirst, rallyLightX, rallyLightY, rallyLightPower, lightCount, lightR, lightG, lightB
-	rallyLightFirst = lightCount
+	global rallyLightFirst, rallyLightX, rallyLightY, rallyLightPower, survivalState
+	rallyLightFirst = survivalState.area.lightCount
 	var lx [12]f32 = [12]f32{RallyX, RallyX, 180.0, 106.0, 126.0, 146.0, 166.0, 136.0, -7.3, 7.3, 0.0, 15.0}
 	var ly [12]f32 = [12]f32{4.5, 8.0, 6.0, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 6.0, 14.0}
 	var lz [12]f32 = [12]f32{RallyZ, RallyZ + 9.0, 15.0, -7.4, -7.4, -7.4, -7.4, 7.4, 20.0, 20.0, 44.0, 60.0}
@@ -22,10 +22,10 @@ func rallyBuild() {
 		}
 		lightAdd(lx[k], -200.0, lz[k], lr[k], 1.0, 0.38, 0.1, 0.0)
 	}
-	lightR[rallyLightFirst + 1] = 1.0
-	lightG[rallyLightFirst + 1] = 0.1
-	lightB[rallyLightFirst + 1] = 0.06
-	lightR[rallyLightFirst + 11] = 1.0
-	lightG[rallyLightFirst + 11] = 0.12
-	lightB[rallyLightFirst + 11] = 0.06
+	survivalState.area.lightR[rallyLightFirst + 1] = 1.0
+	survivalState.area.lightG[rallyLightFirst + 1] = 0.1
+	survivalState.area.lightB[rallyLightFirst + 1] = 0.06
+	survivalState.area.lightR[rallyLightFirst + 11] = 1.0
+	survivalState.area.lightG[rallyLightFirst + 11] = 0.12
+	survivalState.area.lightB[rallyLightFirst + 11] = 0.06
 }

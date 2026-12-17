@@ -1,4 +1,14 @@
 package main
 
 type SurvivalStateArea struct {
+	lightZ [160]f32
+	lightR [160]f32
+	lightRadius [160]f32
+	lightPickWait i32
+	lightY [160]f32
+	lightCount i32
+	lightG [160]f32
+	lightB [160]f32
+	lightX [160]f32
+	lightPower [160]f32
 }

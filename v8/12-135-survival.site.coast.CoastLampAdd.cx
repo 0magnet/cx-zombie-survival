@@ -4,10 +4,10 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func coastLampAdd(x f32, z f32, armX f32, armZ f32) {
-	global lightCount
+	global survivalState
 	solidAdd(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, armX, armZ, 0.0, MaterialPlain, KindLamp)
 	power := 1.35
-	if lightCount % 5 == 3 {
+	if survivalState.area.lightCount % 5 == 3 {
 		power = -1.35
 	}
 	lightAdd(x + armX * 1.1, 4.8, z + armZ * 1.1, 15.0, 1.0, 0.56, 0.22, power)

@@ -2,7 +2,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func rallyReset() {
-	global rallyLightOn, lightY, lightPower, rallyLightFirst, rallyTorchGone, rallyRankGone
+	global rallyLightOn, rallyLightFirst, rallyTorchGone, rallyRankGone, survivalState
 	rallyLightOn = false
 	var k i32
 	for k = 0; k < 24; k++ {
@@ -12,7 +12,7 @@ func rallyReset() {
 		rallyRankGone[k] = false
 	}
 	for k = 0; k < RallyLightCount; k++ {
-		lightY[rallyLightFirst + k] = -200.0
-		lightPower[rallyLightFirst + k] = 0.0
+		survivalState.area.lightY[rallyLightFirst + k] = -200.0
+		survivalState.area.lightPower[rallyLightFirst + k] = 0.0
 	}
 }

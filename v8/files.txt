@@ -33,16 +33,6 @@
 03-15-survival.render.view.Leg.cx
 03-16-survival.render.Renderer.cx
 03-17-survival.render.Capture.cx
-03-21-survival.render.LightX.cx
-03-22-survival.render.LightY.cx
-03-23-survival.render.LightZ.cx
-03-24-survival.render.LightRadius.cx
-03-25-survival.render.LightR.cx
-03-26-survival.render.LightG.cx
-03-27-survival.render.LightB.cx
-03-28-survival.render.LightPower.cx
-03-29-survival.render.LightCount.cx
-03-30-survival.render.LightPickWait.cx
 03-44-survival.render.VertexAppend.cx
 03-45-survival.render.QuadAppend.cx
 03-46-survival.render.Corner.cx

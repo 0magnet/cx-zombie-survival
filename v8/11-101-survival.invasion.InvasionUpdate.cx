@@ -2,16 +2,16 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func invasionUpdate(dt f32) {
-	global invasion, player, lightPower, lightPickWait, troopers, moles, zeppelins
+	global invasion, player, troopers, moles, zeppelins, survivalState
 	if !invasion.on {
 		return
 	}
 	invasion.time = invasion.time + dt
 	if invasion.blastGlow > 0.0 {
 		invasion.blastGlow = invasion.blastGlow - dt
-		lightPower[invasion.blastLight] = f32.max(0.0, invasion.blastPower * invasion.blastGlow / BlastGlowTime)
+		survivalState.area.lightPower[invasion.blastLight] = f32.max(0.0, invasion.blastPower * invasion.blastGlow / BlastGlowTime)
 		if invasion.blastGlow <= 0.0 {
-			lightPickWait = 0
+			survivalState.area.lightPickWait = 0
 		}
 	}
 	// tells the page once a second whether an invader is

@@ -4,7 +4,7 @@ package main
 // The vats, the tanks and the door change, so they are drawn each frame.
 // task 00077 R01 Fon, 00125 R05
 func farmBuild() {
-	global farm, lightCount, farmVatX, farmVatZ, farmTankX, farmTankZ, solidCount, solidAdded
+	global farm, farmVatX, farmVatZ, farmTankX, farmTankZ, solidCount, solidAdded, survivalState
 	var f f32 = UnderFloor
 	solidAdd(FarmMinX, FarmMinZ, 42.0, 25.0, f - 1.0, 1.0, 0.27, 0.27, 0.25, MaterialPavement, KindBox)
 	solidAdd(FarmMinX - 0.6, FarmMinZ - 0.6, 43.2, 0.6, f - 1.0, 11.0, 0.42, 0.4, 0.36, MaterialTile, KindBox)
@@ -47,7 +47,7 @@ func farmBuild() {
 	}
 	// the hatch on the lawn above, a round steel lid
 	decorAdd(FarmShaftX - 0.6, FarmShaftZ - 0.6, 1.2, 1.2, 0.0, 0.06, 0.25, 0.25, 0.24, MaterialMetal)
-	farm.lightFirst = lightCount
+	farm.lightFirst = survivalState.area.lightCount
 	lightAdd(160.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
 	lightAdd(184.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
 	lightAdd(166.0, f + 6.5, 37.0, 12.0, 0.45, 1.0, 0.4, 0.9)

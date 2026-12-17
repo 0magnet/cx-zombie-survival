@@ -4,7 +4,7 @@ package main
 // shake, and damage that falls off to nothing at radius, to everyone.
 // task 00081 R01 Fon, 00129 R05
 func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
-	global invasion, player, zombies, zombieCount, troopers, moles, lightX, lightY, lightZ, lightPower, lightPickWait, bus
+	global invasion, player, zombies, zombieCount, troopers, moles, bus, survivalState
 	invasion.blasts++
 	var j i32
 	for j = 0; j < 6; j++ {
@@ -13,17 +13,17 @@ func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
 	for j = 0; j < 3; j++ {
 		particleAdd(x + randomBetween(-1.0, 1.0), y + 0.6, z + randomBetween(-1.0, 1.0), randomBetween(-1.5, 1.5), randomBetween(5.0, 9.0), randomBetween(-1.5, 1.5), 1.3, randomBetween(0.6, 1.1), 0.1, 0.09, 0.09, MaterialPlain)
 	}
-	lightX[invasion.blastLight] = x
-	lightY[invasion.blastLight] = y + 2.5
-	lightZ[invasion.blastLight] = z
+	survivalState.area.lightX[invasion.blastLight] = x
+	survivalState.area.lightY[invasion.blastLight] = y + 2.5
+	survivalState.area.lightZ[invasion.blastLight] = z
 	// orange and short, and weaker the nearer the player is, so a near
 	// blast lights the street without flooding the view (task 00044)
 	var pdNear f32 = lengthXZ(player.x - x, player.z - z)
 	invasion.blastPower = 1.1 * clampF(pdNear / 14.0, 0.3, 1.0)
-	lightPower[invasion.blastLight] = invasion.blastPower
+	survivalState.area.lightPower[invasion.blastLight] = invasion.blastPower
 	printf("@ev blast light %d\n", f32.i32(invasion.blastPower * 100.0 + 0.5))
 	invasion.blastGlow = BlastGlowTime
-	lightPickWait = 0
+	survivalState.area.lightPickWait = 0
 	var pd f32 = lengthXZ(player.x - x, player.z - z)
 	printf("@ev blast %d %d %d\n", f32.i32(x), f32.i32(z), f32.i32(pd))
 	if pd < 90.0 {

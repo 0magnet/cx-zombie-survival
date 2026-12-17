@@ -1,4 +1,0 @@
-package main
-
-// task 00148 R06, 00156 R07, 00185 R11, 00198 R13
-var lightPickWait i32

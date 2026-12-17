@@ -4,22 +4,22 @@ package main
 // flicker, and tells the music when the player is near the rally.
 // task 00081 R01 Fon, 00129 R05
 func rallyUpdate(dt f32, time f32) {
-	global invasion, rallyLightOn, rallyNear, rallyLightY, rallyLightPower, lightY, lightPower, lightPickWait, rallyLightFirst, player, rallyTorchGone, rallyRankGone
+	global invasion, rallyLightOn, rallyNear, rallyLightY, rallyLightPower, rallyLightFirst, player, rallyTorchGone, rallyRankGone, survivalState
 	if !invasion.on {
 		return
 	}
 	if !rallyLightOn {
 		rallyLightOn = true
-		lightPickWait = 0
+		survivalState.area.lightPickWait = 0
 		var k i32
 		for k = 0; k < RallyLightCount; k++ {
-			lightY[rallyLightFirst + k] = rallyLightY[k]
+			survivalState.area.lightY[rallyLightFirst + k] = rallyLightY[k]
 		}
 		printf("@ev rally lit\n")
 	}
 	var j i32
 	for j = 0; j < RallyLightCount; j++ {
-		lightPower[rallyLightFirst + j] = rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1
+		survivalState.area.lightPower[rallyLightFirst + j] = rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1
 	}
 	// turns the torch marchers near the player into
 	// troopers.

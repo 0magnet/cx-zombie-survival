@@ -2,7 +2,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05
 func farmReset() {
-	global farm, farmTankHp, lightPower, lightR, lightG, lightB, solids
+	global farm, farmTankHp, solids, survivalState
 	var k i32
 	for k = 0; k < FarmTankCount; k++ {
 		farmTankHp[k] = FarmTankHealth
@@ -20,9 +20,9 @@ func farmReset() {
 		solids[farm.doorSolid].y1 = UnderFloor + 4.6
 	}
 	for k = 0; k < 4; k++ {
-		lightR[farm.lightFirst + k] = 0.45
-		lightG[farm.lightFirst + k] = 1.0
-		lightB[farm.lightFirst + k] = 0.4
-		lightPower[farm.lightFirst + k] = 0.9
+		survivalState.area.lightR[farm.lightFirst + k] = 0.45
+		survivalState.area.lightG[farm.lightFirst + k] = 1.0
+		survivalState.area.lightB[farm.lightFirst + k] = 0.4
+		survivalState.area.lightPower[farm.lightFirst + k] = 0.9
 	}
 }

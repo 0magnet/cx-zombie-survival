@@ -2,7 +2,7 @@ package main
 
 // task 00081 R01 Fon, 00129 R05
 func invasionReset() {
-	global invasion, troopers, moles, zeppelins, bombs, lightPower
+	global invasion, troopers, moles, zeppelins, bombs, survivalState
 	invasion.on = false
 	invasion.time = 0.0
 	invasion.surfaced = false
@@ -25,6 +25,6 @@ func invasionReset() {
 		bombs[k].live = false
 	}
 	if invasion.blastLight > 0 {
-		lightPower[invasion.blastLight] = 0.0
+		survivalState.area.lightPower[invasion.blastLight] = 0.0
 	}
 }

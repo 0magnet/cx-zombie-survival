@@ -4,7 +4,7 @@ package main
 // light under the head. Every fifth lamp flickers.
 // task 00084 R01 Fon, 00132 R05
 func lampAdd(x f32, z f32) {
-	global lightCount
+	global survivalState
 	roadX := 0.0
 	if x > 29.0 {
 		roadX = 58.0
@@ -38,7 +38,7 @@ func lampAdd(x f32, z f32) {
 	}
 	solidAdd(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, armX, armZ, 0.0, MaterialPlain, KindLamp)
 	power := 1.35
-	if lightCount % 5 == 3 {
+	if survivalState.area.lightCount % 5 == 3 {
 		power = -1.35
 	}
 	lightAdd(x + armX * 1.1, 4.8, z + armZ * 1.1, 15.0, 1.0, 0.56, 0.22, power)

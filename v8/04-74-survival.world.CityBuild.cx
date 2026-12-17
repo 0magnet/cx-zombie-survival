@@ -2,9 +2,9 @@ package main
 
 // task 00084 R01 Fon, 00132 R05
 func cityBuild() {
-	global solidCount, lightCount
+	global solidCount, survivalState
 	solidCount = 0
-	lightCount = 0
+	survivalState.area.lightCount = 0
 	// The start tower, its roof and what lies on it.
 	buildingAdd(-42.0, -42.0, 24.0, 24.0, RoofHeight, 0.62, 0.56, 0.48)
 	// the parapet round the roof

@@ -3,7 +3,7 @@ package main
 // attackStart starts the attack of the weapon in hand.
 // task 00079 R01 Fon, 00127 R05
 func attackStart() {
-	global player, zombies, zombieCount, generator, lightPower, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone, survivalState
+	global player, zombies, zombieCount, generator, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone, survivalState
 	var pressed bool = survivalState.shared.input.attackPressed || keyPressed(KeyAttack)
 	survivalState.shared.input.attackPressed = false
 	if !pressed || player.swing >= 0.0 {
@@ -306,7 +306,7 @@ func attackStart() {
 				}
 				if generator.hp <= 0.0 {
 					generator.broken = true
-					lightPower[generator.light] = 0.0
+					survivalState.area.lightPower[generator.light] = 0.0
 					printf("@sfx tear\n")
 					printf("@ev generator broken\n")
 					printf("@say The vat cracks and the pumps die. No more of them from this one.\n")
