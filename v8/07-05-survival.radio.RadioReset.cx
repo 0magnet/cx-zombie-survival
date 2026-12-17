@@ -2,6 +2,6 @@ package main
 
 // task 00087 R01 Fon, 00135 R05
 func radioReset() {
-	global radio
-	radio = Radio{channel: RadioSurvivorChannel}
+	global survivalState
+	survivalState.shared.radio = Radio{channel: RadioSurvivorChannel}
 }

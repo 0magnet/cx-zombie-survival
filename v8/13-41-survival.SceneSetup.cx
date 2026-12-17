@@ -3,7 +3,7 @@ package main
 // sceneSetup puts the player where a test scene starts.
 // task 00082 R01 Fon, 00130 R05
 func sceneSetup() {
-	global game, glider, zombies, zombieCount, radio, survivors, story, boat, marchers, generator, farm, bus, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount, survivalState
+	global game, glider, zombies, zombieCount, survivors, story, boat, marchers, generator, farm, bus, soldierCount, moles, troopers, zeppelins, manholeWait, farmTankHp, survivorCount, survivalState
 	var scene i32 = game.scene
 	if scene == SceneGlider {
 		gliderMount()
@@ -57,7 +57,7 @@ func sceneSetup() {
 	}
 	if scene == SceneRadio {
 		survivalState.shared.player.radioOut = true
-		radio.channel = RadioSurvivorChannel
+		survivalState.shared.radio.channel = RadioSurvivorChannel
 		survivalState.shared.player.yaw = yawToward(SurvivorStartX - survivalState.shared.player.x, SurvivorStartZ - survivalState.shared.player.z)
 		survivalState.shared.player.pitch = -0.15
 	}

@@ -176,7 +176,6 @@
 07-01-survival.radio.RadioConstants.cx
 07-02-survival.radio.RadioSurvivor.cx
 07-03-survival.radio.Radio.cx
-07-04-survival.radio.RadioInstance.cx
 07-05-survival.radio.RadioReset.cx
 07-06-survival.radio.RadioUpdate.cx
 08-01-survival.vehicle.bus.BusConstants.cx

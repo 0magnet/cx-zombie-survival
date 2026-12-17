@@ -53,4 +53,5 @@ type SurvivalStateShared struct {
 	player Player
 	inventory [15]i32
 	recipeChoice i32
+	radio Radio
 }
