@@ -59,6 +59,12 @@ func angleWrap(angle f32) f32 {
 	return a
 }
 
+// arcTangentUnit is atan of t for t from 0 to 1.
+// task 00083 R01 Fof, 00095 R02, 00131 R05, 00205 R14
+func arcTangentUnit(t f32) f32 {
+	return 0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t)
+}
+
 // angleOfVector is atan2(y, x).
 // task 00083 R01 Fof, 00095 R02, 00131 R05
 func angleOfVector(y f32, x f32) f32 {
@@ -68,14 +74,10 @@ func angleOfVector(y f32, x f32) f32 {
 		return 0.0
 	}
 	var r f32
-	// atan of t for t from 0 to 1
-	var t f32
 	if ax >= ay {
-		t = ay / ax
-		r = 0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t)
+		r = arcTangentUnit(ay / ax)
 	} else {
-		t = ax / ay
-		r = Pi * 0.5 - (0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t))
+		r = Pi * 0.5 - arcTangentUnit(ax / ay)
 	}
 	if x < 0.0 {
 		r = Pi - r
@@ -109,6 +111,15 @@ func turnToward(angle f32, target f32, step f32) f32 {
 		d = 0.0 - step
 	}
 	return angleWrap(angle + d)
+}
+
+// boolF is 1 for true and 0 for false.
+// task 00083 R01 Fof, 00095 R02, 00131 R05, 00205 R14, 00212 R15
+func boolF(b bool) f32 {
+	if b {
+		return 1.0
+	}
+	return 0.0
 }
 
 // fractOf is the part of x after the whole number, from 0 up to 1.

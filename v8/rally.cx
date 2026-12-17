@@ -537,26 +537,11 @@ func rallyBakeStep() {
 		modelEnd(ModelHall)
 	} else if u < 23 {
 		modelBegin(ModelHallFlames + u - 21)
-		// the fire bowls on the podium, the torch, the two torch lines
-		var frame i32 = u - 21
-		var f f32 = SecretFloor
-		flameParts(32.0, f + 2.6, 124.5, 1.0, frame * 2)
-		flameParts(48.0, f + 2.6, 124.5, 1.0, frame * 2 + 1)
-		flameParts(43.7, f + 22.3, 110.0, 0.9, frame * 2)
-		var j i32
-		for j = 0; j < 6; j++ {
-			flameParts(35.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j) % RallyFlameFrames)
-			flameParts(45.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j + 1) % RallyFlameFrames)
-		}
+		hallFlamesParts(u - 21)
 		modelEnd(ModelHallFlames + u - 21)
 	} else if u == 23 {
 		modelBegin(ModelWolfRank)
-		// a rank of five brown shirts of the Order of the Wolf
-		var k i32
-		for k = 0; k < 5; k++ {
-			objectSet((i32.f32(k) - 2.0) * 1.1, 0.0, 0.0, 0.0, 0.0, 0.0, false)
-			brownShirtParts(0.0, 0, true)
-		}
+		hallRankParts()
 		modelEnd(ModelWolfRank)
 	}
 	capture.on = false
@@ -972,13 +957,10 @@ const SceneTrooperLoot i32 = 97
 // outside the torch ring with a pistol, facing the first torch (task 00225)
 // task 00141 R06
 const SceneRallyFight i32 = 98
-// a mole tank at 14 m, side on, holding fire (task 00232)
-// task 00093 R02, 00141 R06
-const SceneMoleView i32 = 99
 
 // task 00081 R01 Fon, 00093 R02, 00129 R05, 00162 R08, 00173 R10, 00203 R14
 func sceneSetupV7(scene i32) {
-	global player, generator, farm, farmTankHp, troopers, survivors, inventory, boat, moles
+	global player, generator, farm, farmTankHp, troopers, survivors, inventory, boat
 	hallSceneSetup(scene)
 	if scene == SceneCompanionsStairs {
 		// the red haired girl boss follows from 30 m off, the panicky
@@ -1020,15 +1002,6 @@ func sceneSetupV7(scene i32) {
 		zombiesClear(176.0, 30.0, 40.0)
 		invasionSceneStart()
 		playerPlace(170.0, 0.0, 16.0, yawToward(8.0, 24.0), 0.1)
-	}
-	if scene == SceneMoleView {
-		zombiesClear(125.0, -2.0, 30.0)
-		invasionSceneStart()
-		playerPlace(112.0, 0.0, -2.0, Pi * 0.5, -0.12)
-		moleAt(0, 125.0, -0.5, 0.0, MoleDrive)
-		moles[0].y = 0.0
-		moles[0].pitch = 0.0
-		moles[0].shotWait = 600.0
 	}
 	if scene == SceneRallyFight {
 		zombiesClear(176.0, 30.0, 40.0)

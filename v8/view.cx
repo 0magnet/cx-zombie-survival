@@ -65,6 +65,22 @@ const StompHipZ f32 = 0.5
 // task 00100 R02, 00148 R06
 const LegLength f32 = 0.95
 
+// stompKneeRaise is how far the kicking leg is raised at finisher time t.
+// task 00088 R01 Fof, 00100 R02, 00136 R05, 00210 R14
+func stompKneeRaise(t f32) f32 {
+	return 0.3 + f32.sin(clampF(t / 0.45, 0.0, 1.0) * Pi) * 1.45
+}
+
+// viewPointShown is whether a point in camera space at y z is inside the
+// view from top to bottom, with zoom 1.45 as main.cx draws.
+// task 00088 R01 Fof, 00100 R02, 00136 R05, 00210 R14
+func viewPointShown(y f32, z f32) bool {
+	if z <= 0.05 {
+		return false
+	}
+	return f32.abs(y / z * 1.45) < 0.98
+}
+
 // task 00088 R01 Fon, 00100 R02, 00136 R05
 func legDraw(x f32, y f32, z f32, raise f32) {
 	viewObject(x, y, z, 0.0, 0.0, 0.0)
@@ -110,20 +126,9 @@ func viewDraw(time f32) {
 		return
 	}
 	var kind i32 = player.swingKind
-	// how long a swing of this kind takes
-	var swingTime f32 = 0.3
-	if kind == SwingPunch {
-		swingTime = 0.32
-	} else if kind == SwingKick || kind == SwingSlideKick {
-		swingTime = 0.5
-	} else if kind == SwingKnife {
-		swingTime = 0.34
-	} else if kind == SwingAxe {
-		swingTime = 0.62
-	}
 	s := 0.0
 	if player.swing >= 0.0 {
-		s = clampF(player.swing / swingTime, 0.0, 1.0)
+		s = clampF(player.swing / swingDuration(kind), 0.0, 1.0)
 	}
 	ext := f32.sin(s * Pi)
 	if player.swing >= 0.0 && (kind == SwingKick || kind == SwingSlideKick) {
@@ -337,7 +342,7 @@ func finisherDraw() {
 		// a kick to the knee, both hands on the head, a knee to the face,
 		// then a step and a stomp with the camera looking down
 		if t < 0.5 {
-			legDraw(StompHipX, StompHipY, StompHipZ, 0.3 + f32.sin(clampF(t / 0.45, 0.0, 1.0) * Pi) * 1.45)
+			legDraw(StompHipX, StompHipY, StompHipZ, stompKneeRaise(t))
 		}
 		if t >= 0.45 && t < 1.0 {
 			shake := f32.sin(t * 50.0) * 0.008
