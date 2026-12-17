@@ -5,7 +5,7 @@ package main
 // zeppelins with the hammer and sickle that drop bombs, in a loud cartoon
 // cold war style. All of it is original. The invasion comes to wherever
 // the player is on the surface. Whether it should cover the whole map at
-// once is an open question for Synth (task 0042).
+// once is an open question for Synth (task 00042).
 
 // ===================================================================
 // WHAT THE INVADING SOLDIERS SHOUT. PLACEHOLDERS FOR SYNTH TO WRITE
@@ -292,7 +292,7 @@ func trooperAdd(x f32, z f32) {
 		return
 	}
 	troopers[k] = Trooper{x: x, y: 0.0, z: z, yaw: yawToward(player.x - x, player.z - z), hp: TrooperHealth, state: TrooperWalk, t: 0.0, shotWait: randomBetween(1.5, 3.0), lookWait: random01() * 0.5, loot: true}
-	// one in three is an officer of the Order of the Wolf (task 0065)
+	// one in three is an officer of the Order of the Wolf (task 00065)
 	troopers[k].wolf = k % 3 == 0
 	printf("@ev invader spawn %d\n", k)
 }
@@ -336,7 +336,7 @@ func troopersUpdate(dt f32) {
 				}
 			} else {
 				// near soldiers think every frame, past 14 m every other frame
-				// and past 40 m every fourth (task 0043 follow up)
+				// and past 40 m every fourth (task 00043 follow up)
 				var far f32 = f32.abs(troopers[k].x - player.x) + f32.abs(troopers[k].z - player.z)
 				if far < 14.0 {
 					trooperThink(k, dt)
@@ -852,7 +852,7 @@ func invasionBlast(x f32, y f32, z f32, radius f32, damage f32) {
 	lightY[invasion.blastLight] = y + 2.5
 	lightZ[invasion.blastLight] = z
 	// orange and short, and weaker the nearer the player is, so a near
-	// blast lights the street without flooding the view (task 0044)
+	// blast lights the street without flooding the view (task 00044)
 	var pdNear f32 = lengthXZ(player.x - x, player.z - z)
 	invasion.blastPower = 1.1 * clampF(pdNear / 14.0, 0.3, 1.0)
 	lightPower[invasion.blastLight] = invasion.blastPower
@@ -1048,7 +1048,7 @@ func invasionDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
 	}
 }
 
-// The invaders draw as baked models (task 0043): every pose is placed
+// The invaders draw as baked models (task 00043): every pose is placed
 // once at startup and drawn with one call. Only the muzzle flash, the
 // heaving ground over a digging mole tank and the bombs are parts.
 
@@ -1117,7 +1117,7 @@ func invadersBake() {
 
 // trooperParts: a soldier of the invasion, original: a brown shirt with
 // a red armband, belt and cross strap, jackboots and a peaked cap (task
-// 0064), or a wolf officer in a black leather coat (task 0065), and a
+// 00064), or a wolf officer in a black leather coat (task 00065), and a
 // rifle. pose 0 walks with the rifle at the hip, 1 aims, 2 has fallen.
 func trooperParts(swing f32, pose i32, wolf bool) {
 	if pose == 2 {
@@ -1199,7 +1199,7 @@ func moleParts(spin f32, wreck bool) {
 	partDraw(0.0, 0.5, -0.3, 0.0, 0.0, 0.0, 2.2, 1.3, 4.4, 0.5, hR, hG, hB, MaterialMetal)
 	partDraw(0.0, 0.95, -0.3, 0.0, 0.0, 0.0, 2.24, 0.5, 4.44, 0.5, RedR * 1.3, RedG, RedB, MaterialPlain)
 	partDraw(0.0, 1.45, -0.3, 0.0, 0.0, 0.0, 2.25, 0.06, 4.45, 0.0, GoldR, GoldG, GoldB, MaterialMetal)
-	// the gold hammer and sickle on a black disc on each side (task 0063)
+	// the gold hammer and sickle on a black disc on each side (task 00063)
 	if !wreck {
 		emblemPlace(1.12, 1.2, -0.6, Pi * 0.5, 0.0, 0.55)
 		emblemDisc(1.0, 0.0, 0.04, 0.035, 0.035, MaterialPlain)
@@ -1259,7 +1259,7 @@ func moleFarDraw(k i32) {
 // zeppelinParts: a red cartoon airship lit from below by its own lamps,
 // with a gondola, two propellers and the hammer and sickle on its sides
 // (6672). v6 gives it a dark keel with a row of lamps and a big red star
-// underneath, so it reads from below too (task 0045).
+// underneath, so it reads from below too (task 00045).
 func zeppelinParts(prop f32, falling bool) {
 	var eR f32 = 0.5
 	var eG f32 = 0.06
@@ -1284,7 +1284,7 @@ func zeppelinParts(prop f32, falling bool) {
 		partDraw(1.71, -3.25, lz, 0.0, 0.0, 0.0, 0.04, 0.32, 0.8, 0.0, 1.0, 0.8, 0.42, MaterialGlow)
 		partDraw(-1.71, -3.25, lz, 0.0, 0.0, 0.0, 0.04, 0.32, 0.8, 0.0, 1.0, 0.8, 0.42, MaterialGlow)
 	}
-	// black bands round the envelope with gold edges (task 0063)
+	// black bands round the envelope with gold edges (task 00063)
 	for j = 0; j < 2; j++ {
 		var bz f32 = -5.5 + i32.f32(j) * 11.0
 		partDraw(0.0, 0.0, bz, 0.0, 0.0, 0.0, 5.3, 5.3, 1.4, 0.0, 0.05, 0.04, 0.04, MaterialPlain)
@@ -1310,7 +1310,7 @@ func zeppelinParts(prop f32, falling bool) {
 	partDraw(3.4, -2.4, -3.7, 0.0, 0.0, prop, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, MaterialMetal)
 	partDraw(-3.4, -2.4, -3.7, 0.0, 0.0, prop, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, MaterialMetal)
 	// the hammer and sickle on both sides, on a dark round field so the
-	// yellow reads against the red (task 0045)
+	// yellow reads against the red (task 00045)
 	emblemDraw(2.68, 0.2, 1.5)
 	emblemDraw(-2.68, 0.2, 1.5)
 	// two long banners hang from the gondola, last as they move the object
@@ -1421,7 +1421,7 @@ func zeppelinAt(k i32, x f32, y f32, z f32, yaw f32) {
 }
 
 // invasionMusicNear tells the page once a second whether an invader is
-// within 35 m, so the guitars drop out in a lull (task 0048).
+// within 35 m, so the guitars drop out in a lull (task 00048).
 func invasionMusicNear(dt f32) {
 	global invasion, troopers, moles, zeppelins, player
 	invasion.musicWait = invasion.musicWait - dt

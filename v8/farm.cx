@@ -323,7 +323,7 @@ func farmTankDraw(k i32, time f32) {
 	// rivet bands
 	partDraw(0.0, 1.1, 0.0, 0.0, 0.0, 0.0, 2.5, 0.12, 2.5, 0.5, 0.3, 0.28, 0.26, MaterialMetal)
 	partDraw(0.0, 2.7, 0.0, 0.0, 0.0, 0.0, 2.5, 0.12, 2.5, 0.5, 0.3, 0.28, 0.26, MaterialMetal)
-	// the gold hammer and sickle on the front (task 0068)
+	// the gold hammer and sickle on the front (task 00068)
 	emblemPlace(0.0, 1.9, 1.2, 0.0, 0.0, 0.42)
 	hammerSickleDraw(0.0, 0.95, 0.75, 0.15, MaterialPlain, 0)
 	// the pressure gauge, its needle trembles

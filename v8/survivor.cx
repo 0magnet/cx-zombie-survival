@@ -546,9 +546,9 @@ func girlBossUpdate(i i32, dt f32) {
 				var dx f32 = zombies[k].x - girlBossSpotSx
 				var dz f32 = zombies[k].z - girlBossSpotSz
 				d := lengthXZ(dx, dz)
-				// v5: past arm's length only a zombie the player sees too (6620, task 0026)
+				// v5: past arm's length only a zombie the player sees too (6620, task 00026)
 				// is whether x z is in the player's view: ahead within about
-				// 55 degrees either side, within 45 m, with no wall between (task 0026).
+				// 55 degrees either side, within 45 m, with no wall between (task 00026).
 				var playerSees bool
 				if d < bestDistance && d >= 5.0 && dx * ax + dz * az > d * 0.35 {
 					var playerSeesDx f32 = zombies[k].x - player.x

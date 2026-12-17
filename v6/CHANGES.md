@@ -12,7 +12,7 @@ Texts Synth has not written yet are placeholders. Each is marked in the
 game with `[PLACEHOLDER nnnn]` or `NEEDS SYNTH` and has a "needs Synth"
 task.
 
-## One draw per model (task 0043)
+## One draw per model (task 00043)
 
 - Troopers (eight walk frames, aim, down, far), mole tanks (six drill
   frames, wreck, far), zeppelins (four propeller frames, falling, wreck),
@@ -34,7 +34,7 @@ task.
 - The collision grid has 5 m cells instead of 10 m, so each check looks
   at fewer boxes.
 
-## Particles (task 0049)
+## Particles (task 00049)
 
 - Live particles are packed at the front of the array. Update and draw
   loop over the live ones only, and a dead one is replaced by the last
@@ -42,16 +42,16 @@ task.
 
 ## Fixes
 
-- 0044: a near blast no longer floods the view red. The blast light is
+- 00044: a near blast no longer floods the view red. The blast light is
   orange, short (0.28 s) and weaker the nearer the player is, and the
   hurt tint is strongest at the screen edges and light in the middle.
-- 0045: the zeppelin reads from below. A dark keel, six lamps and lit
+- 00045: the zeppelin reads from below. A dark keel, six lamps and lit
   side windows, a red star under the keel and an emblem on each side
   with a dark backing.
-- 0047: when the invasion starts the protesters drop their signs and
+- 00047: when the invasion starts the protesters drop their signs and
   run home, then leave the street. Whether some should join the fight
-  is task 0050.
-- 0048: M steps the music through full, half and off. In a lull, with
+  is task 00050.
+- 00048: M steps the music through full, half and off. In a lull, with
   no invader within 35 m (45 m for a zeppelin) or below the street, the
   guitars drop out.
 
@@ -61,26 +61,26 @@ task.
   benches and a sea wall. The sea starts at z 118. The north alleys of
   the city and the open outskirts lead to it.
 - Gull Point Marina: a hut, a neon sign and a pier on posts.
-- A smugglers' cove at the east end, empty for now (task 0052).
+- A smugglers' cove at the east end, empty for now (task 00052).
 - Walking into the sea is blocked. A player who lands in the bay, from
   the glider, is put back on the promenade.
 
-## The speed boat (task 0053)
+## The speed boat (task 00053)
 
 - A 1950s wooden runabout at the end of the pier. E takes it, W and S
   throttle, A and D steer, E at a dock ties up. The docks are the pier
   and the rig. A buoy channel with red lamps leads out to the rig.
 
-## The oil rig (task 0051)
+## The oil rig (task 00051)
 
 - Merrow Bank 7, a made up name: four legs, a railed deck 12 m up, a
   floating dock with a cargo lift, crew quarters, a drill shack, fuel
   tanks, a crane, a flare boom with a flickering flame and a lattice
   derrick with a red beacon over the drill shaft.
 - Three turned rig hands on the deck.
-- The drill log in the shack is a placeholder clue (task 0016).
+- The drill log in the shack is a placeholder clue (task 00016).
 
-## The secret base and the Lenin figure (tasks 0054, 0012)
+## The secret base and the Lenin figure (tasks 00054, 00012)
 
 - The lift down the drill shaft reaches a base 40 m under the bay: a
   lift room, a bored tunnel with rails and red lamps, and a command room
@@ -93,7 +93,7 @@ task.
   FIGURE and LOOK & LINES NEED SYNTH. His three lines are marked
   placeholders that repeat.
 
-## The route and the ending (tasks 0046, 0012)
+## The route and the ending (tasks 00046, 00012)
 
 - A placeholder trigger sends the player to the coast: once six invaders
   are down, or after 90 s of the invasion on the street, a radio call
@@ -110,9 +110,9 @@ Scenes 76 to 87, each with a test folder in `tests/`:
 
 | Scene | What | Test |
 | --- | --- | --- |
-| 76 | a shell lands 3 m from the player (0044) | blast-near |
-| 77 | a zeppelin passes overhead, seen from below (0045) | zeppelin-below |
-| 78 | the outskirts march when the invasion starts (0047) | protest-scatter |
+| 76 | a shell lands 3 m from the player (00044) | blast-near |
+| 77 | a zeppelin passes overhead, seen from below (00045) | zeppelin-below |
+| 78 | the outskirts march when the invasion starts (00047) | protest-scatter |
 | 79 | the promenade and the bay | coast-view |
 | 80 | the marina pier and the boat | marina-boat |
 | 81 | the boat aimed at the rig: ride, dock, lift up | boat-ride |

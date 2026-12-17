@@ -257,7 +257,7 @@ func zombiesUpdate(dt f32) {
 	var i i32
 	for i = 0; i < zombieCount; i++ {
 		// far zombies are in the fog, so they think every fourth frame, and
-		// near idle ones, who only wander, every other frame (task 0005)
+		// near idle ones, who only wander, every other frame (task 00005)
 		if !zombies[i].far {
 			if zombies[i].state == ZombieIdle {
 				if (i + game.frame) % 2 == 0 {
@@ -272,7 +272,7 @@ func zombiesUpdate(dt f32) {
 	}
 	// keep them from walking into each other, chasers near the player only,
 	// every other frame, from a list so the pairs loop does not visit the
-	// idle, the dead and the far (task 0005)
+	// idle, the dead and the far (task 00005)
 	if game.frame % 2 == 1 {
 		return
 	}
@@ -339,7 +339,7 @@ func zombieUpdate(i i32, dt f32) {
 	zombies[i].far = pd > 40.0
 	if pd > 60.0 && s == ZombieIdle {
 		// v5: a sleeper still wakes for a survivor or a soldier close by
-		// (task 0024). Far zombies come here every fourth frame only.
+		// (task 00024). Far zombies come here every fourth frame only.
 		if !zombieWakeNear(i) {
 			return
 		}
@@ -388,7 +388,7 @@ func zombieUpdate(i i32, dt f32) {
 		}
 	}
 	// v5: in and around the Army base the soldiers are prey too, as 100
-	// plus their number (task 0024)
+	// plus their number (task 00024)
 	var zx f32 = zombies[i].x
 	var zz f32 = zombies[i].z
 	if zx > BaseMinX - 12.0 && zx < BaseMaxX + 12.0 && zz > BaseMinZ - 12.0 && zz < BaseMaxZ + 12.0 {
@@ -619,7 +619,7 @@ func zombiesDraw(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
 
 // zombieFarDraw draws a far zombie as three blocks, which is all the fog
 // lets through, so a crowd far off costs little. With its head on it is
-// one baked model (task 0043).
+// one baked model (task 00043).
 func zombieFarDraw(i i32) {
 	global zombies
 	var zb Zombie = zombies[i]
@@ -789,7 +789,7 @@ func zombiesStuckCheck() {
 }
 
 // zombieWakeNear is whether a sleeping zombie has a survivor the zombies
-// go for, or a soldier on his feet, within 14 meters (task 0024).
+// go for, or a soldier on his feet, within 14 meters (task 00024).
 func zombieWakeNear(i i32) bool {
 	global zombies, preyX, preyY, preyZ, preyCount, soldiers, soldierCount
 	var zx f32 = zombies[i].x

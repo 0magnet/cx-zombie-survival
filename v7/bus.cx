@@ -409,7 +409,7 @@ func busDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
 
 // busHurt takes health off the bus, from blasts and rifle rounds in the
 // invasion; the plates take half of it. At none it is a wreck: the driver
-// is thrown out and it does not drive again (task 0033, the damage half).
+// is thrown out and it does not drive again (task 00033, the damage half).
 func busHurt(amount f32) {
 	global bus
 	if bus.wrecked {

@@ -45,8 +45,8 @@ one system; after the split it comes from the file name.
 - [ ] R16 no `str` parameter and no `%s` on the frame path but
   `SurvivalSayFon`: `scripts/scan.sh v8 R16`
 - [ ] R17 every open violation has a task folder and a `// task` comment,
-  and no folder is left for a fixed one: `ls tasks/ | grep -E '^[0-9]{5}-'`
-  against `tasks/INDEX.md`, and
+  and no folder is left for a fixed one: `ls tasks/ | grep -E '^[0-9]{6}-[0-9]{5}-'`
+  against `tasks/INDEX.txt`, and
   `grep -c '// task [0-9]\{5\}' v8/*.cx`
 - [ ] Every step: the browser tests pass,
   `browsertest -site . -tests v8/tests` from the playground, and the frame
@@ -59,5 +59,7 @@ one system; after the split it comes from the file name.
   `scripts/scan.sh v8 R19`
 - [ ] R20 the sweep after every step and before every merge to main:
   `scripts/sweep.sh v8` (files a task folder per new violation, fails on
-  R19 and on a stale `files.txt`)
+  R19, on a stale `files.txt` and on R21)
+- [ ] R21 every task is a folder `yymmdd-NNNNN-name` with a plain text
+  `task.txt`, no `.md` in `tasks/`: `scripts/scan-tasks.sh`
 - [ ] `files.txt` lists every source (`cd v8 && ls *.cx | diff - files.txt`)

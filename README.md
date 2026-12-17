@@ -110,9 +110,10 @@ for v2, `v3-*.png` for v3, `v4-*.png` for v4, `v5-*.png` for v5, `v6-*.png` for 
 
 ## Tasks
 
-`tasks/` holds the improvement loop Synth asked for in 6712: a file per
+`tasks/` holds the improvement loop Synth asked for in 6712: a folder per
 problem or area for improvement found in a review, its status and its
-result, and `tasks/CHANGELOG.md`, the change list.
+result in a plain text `task.txt`, named `yymmdd-NNNNN-name`, and
+`tasks/CHANGELOG.txt`, the change list.
 
 ## Design documents
 
@@ -124,6 +125,6 @@ apply to the version in progress.
 
 From v8 on the code follows Synth's rules in `docs/rules/` (rules,
 naming, checklist, refactor plan); `AGENTS.md` sums them up.
-`scripts/scan.sh v8` finds the violations and `tasks/INDEX.md` lists the
+`scripts/scan.sh v8` finds the violations and `tasks/INDEX.txt` lists the
 task folder for each. v8 is a work in progress and not linked from the
 top page yet.

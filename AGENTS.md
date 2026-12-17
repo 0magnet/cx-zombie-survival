@@ -31,23 +31,27 @@ import and dependency order with no import or call cycles (R18).
 
 ## Tasks
 
-- Each issue is a folder `tasks/NNNNN-<name>/` (five digits, never
-  reused) with a `README.md`: status, version, kind, the problem with its
-  evidence or repro, the plan. Rule violations are one folder per rule
-  and system, `tasks/NNNNN-rNN-<rule>-<system>/`.
+- Every task is a folder `tasks/yymmdd-NNNNN-<name>/` holding a plain
+  text `task.txt`: status, version, kind, the problem with its evidence
+  or repro, the plan. `yymmdd` is the day it was filed (UTC), `NNNNN` a
+  five digit number never reused, `<name>` lowercase words and dashes.
+  No markdown and no loose files in `tasks/` (Synth 6888, R21). Rule
+  violations are one folder per rule and system,
+  `tasks/yymmdd-NNNNN-rNN-<rule>-<system>/`.
 - `scripts/scan.sh v8` runs the rule scans. `scripts/tasks-from-scan.sh
   v8` makes a folder for each new rule and system it finds, puts a
   `// task NNNNN RNN` comment above each violating declaration, and
-  rewrites `tasks/INDEX.md`. Run it again whenever code changes.
-- Other issues (bugs, features) get a folder by hand and a comment
-  `// task NNNNN: what` above the code concerned.
+  rewrites `tasks/INDEX.txt`. Run it again whenever code changes.
+- Other issues (bugs, features) get a folder by hand, dated and numbered
+  the same way, and a comment `// task NNNNN: what` above the code
+  concerned.
 - Add a task as soon as a problem is found, during a scan, a review or a
   refactor step.
 - When a task is done, delete its folder (`git rm -r`) and its code
   comments in the commit with the fix, add a line to
-  `tasks/CHANGELOG.md`, and rewrite the index. Git history keeps the
-  record. The older four digit task files (0001 to 0076) stay as they
-  are.
+  `tasks/CHANGELOG.txt`, and rewrite the index. Git history keeps the
+  record. The done tasks 00001 to 00076 stay as the record of v1 to v7.
+- `scripts/scan-tasks.sh` checks the layout; `scripts/sweep.sh` runs it.
 
 ## Testing
 

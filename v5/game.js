@@ -493,7 +493,7 @@ let sayTimer = 0;
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
 	// gameState and the @perf lines go to gamePerfLines, so the many
-	// lines they make no longer push early events out (task 0031).
+	// lines they make no longer push early events out (task 00031).
 	if (line.startsWith("@perf")) {
 		window.gamePerfLines.push(line);
 	} else if (!line.startsWith("@hud")) {

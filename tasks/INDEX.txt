@@ -1,0 +1,272 @@
+Rule tasks
+
+One folder per issue, one rule in one system (R17 of docs/rules/RULES.md),
+named yymmdd-NNNNN-name (R21). Made by scripts/tasks-from-scan.sh v8;
+a fix deletes its folder.
+
+Count per rule
+
+rule    folders  violations
+R01          12         298
+R02          12         677
+R03          12          26
+R04          12          26
+R05          12         298
+R06          12         704
+R07          10          42
+R08           5          37
+R09           7          20
+R10           2           2
+R11          12         161
+R12           1           2
+R13          12         146
+R15           5           9
+R16           4           9
+R18          12          30
+
+Folders
+
+- 261217-00077-r01-suffix-site: R01, 59
+- 261217-00078-r01-suffix-vehicle: R01, 11
+- 261217-00079-r01-suffix-combat: R01, 12
+- 261217-00080-r01-suffix-item: R01, 6
+- 261217-00081-r01-suffix-invasion: R01, 53
+- 261217-00082-r01-suffix-survival: R01, 18
+- 261217-00083-r01-suffix-math: R01, 11
+- 261217-00084-r01-suffix-world: R01, 41
+- 261217-00085-r01-suffix-player: R01, 16
+- 261217-00086-r01-suffix-npc: R01, 39
+- 261217-00087-r01-suffix-radio: R01, 2
+- 261217-00088-r01-suffix-render: R01, 30
+- 261217-00089-r02-one-per-file-site: R02, 160
+- 261217-00090-r02-one-per-file-vehicle: R02, 18
+- 261217-00091-r02-one-per-file-combat: R02, 21
+- 261217-00092-r02-one-per-file-item: R02, 19
+- 261217-00093-r02-one-per-file-invasion: R02, 134
+- 261217-00094-r02-one-per-file-survival: R02, 47
+- 261217-00095-r02-one-per-file-math: R02, 13
+- 261217-00096-r02-one-per-file-world: R02, 80
+- 261217-00097-r02-one-per-file-player: R02, 41
+- 261217-00098-r02-one-per-file-npc: R02, 69
+- 261217-00099-r02-one-per-file-radio: R02, 5
+- 261217-00100-r02-one-per-file-render: R02, 70
+- 261217-00101-r03-file-name-site: R03, 6
+- 261217-00102-r03-file-name-vehicle: R03, 2
+- 261217-00103-r03-file-name-combat: R03, 1
+- 261217-00104-r03-file-name-item: R03, 1
+- 261217-00105-r03-file-name-invasion: R03, 2
+- 261217-00106-r03-file-name-survival: R03, 1
+- 261217-00107-r03-file-name-math: R03, 1
+- 261217-00108-r03-file-name-world: R03, 4
+- 261217-00109-r03-file-name-player: R03, 1
+- 261217-00110-r03-file-name-npc: R03, 3
+- 261217-00111-r03-file-name-radio: R03, 1
+- 261217-00112-r03-file-name-render: R03, 3
+- 261217-00113-r04-noun-verb-site: R04, 6
+- 261217-00114-r04-noun-verb-vehicle: R04, 2
+- 261217-00115-r04-noun-verb-combat: R04, 1
+- 261217-00116-r04-noun-verb-item: R04, 1
+- 261217-00117-r04-noun-verb-invasion: R04, 2
+- 261217-00118-r04-noun-verb-survival: R04, 1
+- 261217-00119-r04-noun-verb-math: R04, 1
+- 261217-00120-r04-noun-verb-world: R04, 4
+- 261217-00121-r04-noun-verb-player: R04, 1
+- 261217-00122-r04-noun-verb-npc: R04, 3
+- 261217-00123-r04-noun-verb-radio: R04, 1
+- 261217-00124-r04-noun-verb-render: R04, 3
+- 261217-00125-r05-verb-prefix-site: R05, 59
+- 261217-00126-r05-verb-prefix-vehicle: R05, 11
+- 261217-00127-r05-verb-prefix-combat: R05, 12
+- 261217-00128-r05-verb-prefix-item: R05, 6
+- 261217-00129-r05-verb-prefix-invasion: R05, 53
+- 261217-00130-r05-verb-prefix-survival: R05, 18
+- 261217-00131-r05-verb-prefix-math: R05, 11
+- 261217-00132-r05-verb-prefix-world: R05, 41
+- 261217-00133-r05-verb-prefix-player: R05, 16
+- 261217-00134-r05-verb-prefix-npc: R05, 39
+- 261217-00135-r05-verb-prefix-radio: R05, 2
+- 261217-00136-r05-verb-prefix-render: R05, 30
+- 261217-00137-r06-noun-prefix-site: R06, 177
+- 261217-00138-r06-noun-prefix-vehicle: R06, 12
+- 261217-00139-r06-noun-prefix-combat: R06, 19
+- 261217-00140-r06-noun-prefix-item: R06, 15
+- 261217-00141-r06-noun-prefix-invasion: R06, 124
+- 261217-00142-r06-noun-prefix-survival: R06, 80
+- 261217-00143-r06-noun-prefix-math: R06, 3
+- 261217-00144-r06-noun-prefix-world: R06, 70
+- 261217-00145-r06-noun-prefix-player: R06, 79
+- 261217-00146-r06-noun-prefix-npc: R06, 52
+- 261217-00147-r06-noun-prefix-radio: R06, 1
+- 261217-00148-r06-noun-prefix-render: R06, 72
+- 261217-00149-r07-owner-site: R07, 10
+- 261217-00150-r07-owner-vehicle: R07, 2
+- 261217-00151-r07-owner-item: R07, 3
+- 261217-00152-r07-owner-invasion: R07, 6
+- 261217-00153-r07-owner-survival: R07, 1
+- 261217-00154-r07-owner-player: R07, 4
+- 261217-00155-r07-owner-radio: R07, 1
+- 261217-00156-r07-owner-render: R07, 11
+- 261217-00157-r07-owner-npc: R07, 3
+- 261217-00158-r07-owner-world: R07, 1
+- 261217-00159-r08-init-chain-site: R08, 6
+- 261217-00160-r08-init-chain-survival: R08, 17
+- 261217-00161-r08-init-chain-player: R08, 1
+- 261217-00163-r08-init-chain-render: R08, 5
+- 261217-00164-r08-init-chain-world: R08, 8
+- 261217-00165-r09-update-chain-site: R09, 1
+- 261217-00166-r09-update-chain-combat: R09, 1
+- 261217-00167-r09-update-chain-invasion: R09, 7
+- 261217-00168-r09-update-chain-survival: R09, 2
+- 261217-00169-r09-update-chain-player: R09, 1
+- 261217-00170-r09-update-chain-npc: R09, 7
+- 261217-00171-r10-teardown-chain-site: R10, 1
+- 261217-00172-r10-teardown-chain-survival: R10, 1
+- 261217-00174-r11-pool-site: R11, 31
+- 261217-00175-r11-pool-vehicle: R11, 2
+- 261217-00176-r11-pool-combat: R11, 6
+- 261217-00177-r11-pool-item: R11, 7
+- 261217-00178-r11-pool-invasion: R11, 35
+- 261217-00179-r11-pool-survival: R11, 2
+- 261217-00180-r11-pool-math: R11, 1
+- 261217-00181-r11-pool-world: R11, 25
+- 261217-00182-r11-pool-player: R11, 5
+- 261217-00183-r11-pool-npc: R11, 20
+- 261217-00184-r11-pool-radio: R11, 1
+- 261217-00185-r11-pool-render: R11, 26
+- 261217-00186-r12-state-survival: R12, 2
+- 261217-00187-r13-global-area-site: R13, 29
+- 261217-00188-r13-global-area-vehicle: R13, 2
+- 261217-00189-r13-global-area-combat: R13, 4
+- 261217-00190-r13-global-area-item: R13, 7
+- 261217-00191-r13-global-area-invasion: R13, 30
+- 261217-00192-r13-global-area-survival: R13, 4
+- 261217-00193-r13-global-area-math: R13, 1
+- 261217-00194-r13-global-area-world: R13, 24
+- 261217-00195-r13-global-area-player: R13, 5
+- 261217-00196-r13-global-area-npc: R13, 13
+- 261217-00197-r13-global-area-radio: R13, 1
+- 261217-00198-r13-global-area-render: R13, 26
+- 261217-00211-r15-names-survival: R15, 1
+- 261217-00212-r15-names-math: R15, 4
+- 261217-00213-r15-names-world: R15, 2
+- 261217-00214-r15-names-player: R15, 1
+- 261217-00215-r15-names-render: R15, 1
+- 261217-00216-r16-hot-strings-site: R16, 4
+- 261217-00217-r16-hot-strings-invasion: R16, 1
+- 261217-00218-r16-hot-strings-npc: R16, 3
+- 261217-00235-r18-numbered-no-cycles-site: R18, 6
+- 261217-00236-r18-numbered-no-cycles-vehicle: R18, 3
+- 261217-00237-r18-numbered-no-cycles-combat: R18, 1
+- 261217-00238-r18-numbered-no-cycles-item: R18, 1
+- 261217-00239-r18-numbered-no-cycles-invasion: R18, 4
+- 261217-00240-r18-numbered-no-cycles-survival: R18, 1
+- 261217-00241-r18-numbered-no-cycles-math: R18, 1
+- 261217-00242-r18-numbered-no-cycles-world: R18, 4
+- 261217-00243-r18-numbered-no-cycles-player: R18, 2
+- 261217-00244-r18-numbered-no-cycles-npc: R18, 3
+- 261217-00245-r18-numbered-no-cycles-radio: R18, 1
+- 261217-00246-r18-numbered-no-cycles-render: R18, 3
+- 261217-00267-r09-update-chain-render: R09, 1
+- 261217-00268-r16-hot-strings-player: R16, 1
+
+Other tasks (bugs, features)
+
+- 261216-00001-stomp-knee-kick-below-view: Stomp finisher knee kick is drawn below the view
+- 261216-00002-slide-kick-through-walls: Slide contact kick hits through walls
+- 261216-00003-finisher-death-test-flaky: finisher-death test fails under load
+- 261216-00004-finisher-into-wall: Finisher can push the zombie and the player into a wall
+- 261216-00005-zombie-ai-cost: Zombie AI takes most of the frame in the city
+- 261216-00006-pan-knocks-off-ladder: Should the girl boss's pan knock a zombie off a ladder
+- 261216-00007-slide-double-hit: Slide kick hits a zombie twice
+- 261216-00008-melee-reach-2m: Melee reach of 2 m
+- 261216-00009-dsm-mstic: What "dsm mstic" means in 6672
+- 261216-00010-protest-sign-texts: Protest sign texts
+- 261216-00011-game-name: The game's name
+- 261216-00012-lenin-lines-and-ending: Lenin figure, his lines and the ending
+- 261216-00013-clue-trail: The clue trail through the city and outskirts
+- 261216-00014-army-base: The Army base with its soldiers and food
+- 261216-00015-battle-bus: The battle bus and its first upgrade
+- 261216-00016-clue-texts: Clue texts
+- 261216-00017-food-brand-names: Canned food names
+- 261216-00018-metro-sewer-generator: The first metro station, the sewer and the zombie generator
+- 261216-00019-station-name: The metro station's name
+- 261216-00020-soldiers-friendly: Are the soldiers friendly to the player
+- 261216-00021-bus-type-and-driving: The battle bus: type and how it drives
+- 261216-00022-base-commander-texts: Base texts beyond 6668
+- 261216-00023-hud-truncation: HUD positions truncate toward zero
+- 261216-00024-sleeping-zombies-ignore-survivors: Sleeping zombies ignore survivors and soldiers
+- 261216-00025-refuel-before-fly: E at the glider refuels before it flies
+- 261216-00026-girl-boss-leash: Girl boss charges by distance, not by the player's view
+- 261216-00027-wandering-squad: A wandering Army squad
+- 261216-00028-companions-in-bus-and-underground: Companions cannot ride the bus or follow below the street
+- 261216-00029-guard-tower-searchlight-blocks-view: The guard tower searchlight fills the view from the tower
+- 261216-00030-tests-depend-on-zombie-index: finisher-death checks a fixed zombie index
+- 261216-00031-test-line-buffer: Tests lose early events in long scenes
+- 261216-00032-soldier-scan-cost: Soldiers cost about 3 ms a frame near the base
+- 261216-00033-bus-damage-fuel-upgrades: The bus takes no damage and needs no fuel
+- 261216-00034-zombie-farm: The zombie farm in the sewers
+- 261216-00035-trigger-and-rock-track: The trigger and the rock battle track
+- 261216-00036-invasion-foot-soldiers: The invasion's foot soldiers
+- 261216-00037-mole-tanks: Mole tanks that come up through the ground
+- 261216-00038-zeppelins: Zeppelins that drop bombs
+- 261216-00039-invasion-draw-cost: The invasion has to stay playable
+- 261216-00040-invader-lines: What the invading soldiers shout
+- 261216-00041-farm-and-invasion-narration: The narration of the farm and the invasion
+- 261216-00042-invasion-where: Does the invasion cover the whole map or come to the player
+- 261216-00043-one-draw-per-model: Draw each model with one call, not one call per part
+- 261216-00044-blast-flash-floods-the-view: A near blast floods the whole view red
+- 261216-00045-zeppelin-from-below: The zeppelin reads as a red block from below
+- 261216-00046-invasion-has-no-end: The invasion has no goal or end
+- 261216-00047-protests-during-the-invasion: Street protests carry on during the invasion
+- 261216-00048-music-volume: The battle track has no volume control
+- 261216-00049-particle-loop-scans-all-slots: The particle update scans all 120 slots every frame
+- 261216-00050-protesters-join-the-fight: Do some protesters join the fight?
+- 261216-00051-oil-rig-crew-and-guards: Who is on the oil rig
+- 261216-00052-coves-and-who-lives-there: The coves on the shore
+- 261216-00053-speed-boats: The speed boats
+- 261216-00054-secret-base-location: Where the secret base is
+- 261216-00055-coast-walk-test: No test walks from the invasion to the coast
+- 261216-00056-coast-too-dark: The bay is hard to see at night
+- 261216-00057-rig-quarters-look-like-a-city-block: The rig's crew quarters look like a city building
+- 261216-00058-secret-base-guards-untested-in-a-fight: The secret base guards are never tested in a fight
+- 261216-00059-boat-feel: The speed boat has no wake and borrows the bus engine
+- 261216-00060-light-count-cost: v6 lights fill the old light table
+- 261216-00061-lenin-figure-still-statue: The Lenin figure stands still
+- 261216-00062-invaders-not-communist-enough: The invaders are not communist enough
+- 261216-00063-hammer-and-sickle-everywhere: Hammer and sickle on everything the invaders own
+- 261216-00064-brown-shirt-uniforms: Brown shirt uniforms
+- 261216-00065-order-of-the-wolf: The Order of the Wolf
+- 261216-00066-the-rally: The rally on the lawn over the farm
+- 261216-00067-street-banners-and-braziers: Banners of the revolution over the streets
+- 261216-00068-farm-trigger-staging: The farm hall shows who built it
+- 261216-00069-war-drums-and-chant: War drums and a chant
+- 261216-00070-revision-rounds: Three rounds of revision with screenshots
+- 261216-00071-lenin-hall: Deck out the Lenin hall, the final boss area
+- 261216-00072-lenin-hall-revision-rounds: Three rounds of revision on the Lenin hall
+- 261216-00073-bake-time: The v7 props must not slow the start
+- 261216-00074-open-world-no-story: Open world: no story, no ending
+- 261216-00075-world-structure-three-crises: World structure: three escalating crises
+- 261216-00076-building-destruction: Buildings that break, collapse and leave rubble
+- 261217-00230-rig-purpose: The oil rig does nothing (design, Synth picks)
+- 261217-00233-rule-numbered-files: Rule R18: numbered files, import order, no cycles
+- 261217-00234-system-call-cycles: Calls between systems in both directions
+- 261217-00247-sewer-no-flashlight-gate: Do not gate the sewers on the flashlight
+- 261217-00248-base-hard-to-find: The military base is too hard to find
+- 261217-00249-base-higher-ground: Raise the military base onto higher ground
+- 261217-00250-base-helicopters: Helicopters at the base, Chinooks drop troops
+- 261217-00251-base-humvees: Humvees with a machine gun position
+- 261217-00252-companions-fight-invaders: Companions fight invaders as well as zombies
+- 261217-00253-patrol-routes: Enemies patrol, zombies wander
+- 261217-00254-glider-stuck: The hang glider is glitchy and gets stuck
+- 261217-00255-glider-carry: Pick up the glider and move it
+- 261217-00256-nuclear-battery: A nuclear battery in the sewer powers the zombie vat
+- 261217-00257-glider-weapons: Glider machine gun and missiles from the base
+- 261217-00258-sewers-citywide: The sewers extend across the whole city
+- 261217-00259-soldier-communist-lines: Soldiers warn the player about communists
+- 261217-00260-water-plant: A water plant with communist flags, broken into
+- 261217-00261-rally-camera-clear: The rally view is blocked
+- 261217-00262-chinook-squads-claw-rockets: The Chinook drops two squads, one with claw rockets
+- 261217-00263-rally-torch-march: The torch march circles, then marches into the street
+- 261217-00264-rally-gunship-strike: Gunships strafe and blow up the march
+- 261217-00265-rig-airbase: The oil platform is the airbase
+- 261217-00266-attack-music: Original patriotic rock track for the attack

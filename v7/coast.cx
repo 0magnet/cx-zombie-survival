@@ -10,10 +10,10 @@ package main
 //
 // Much of this is not decided yet. Every text Synth has not written is in
 // the marked lists below, and each open question has a "needs Synth" task
-// in tasks/: the call that sends the player to the coast (0046), the
-// Lenin figure's look and lines and the ending (0012), the rig and its
-// guards (0051), the coves (0052), the speed boats (0053) and where the
-// secret base lies (0054). The game plays through to an end with these
+// in tasks/: the call that sends the player to the coast (00046), the
+// Lenin figure's look and lines and the ending (00012), the rig and its
+// guards (00051), the coves (00052), the speed boats (00053) and where the
+// secret base lies (00054). The game plays through to an end with these
 // placeholders.
 
 // ===================================================================
@@ -153,7 +153,7 @@ func coastReset() {
 	global story, boat, zombieCount
 	story = Story{goal: -1}
 	boat = Boat{x: BoatPierX, z: BoatPierZ, yaw: 0.0, engineSent: -1.0}
-	// three rig hands on the deck, turned (placeholder, 0051)
+	// three rig hands on the deck, turned (placeholder, 00051)
 	if zombieCount < ZombieMax - 3 {
 		zombieAddAt(33.5, RigDeck, 193.0, 2)
 		zombieAddAt(48.0, RigDeck, 191.5, 6)
@@ -227,7 +227,7 @@ func coastBuild() {
 }
 
 // coveBuild: a smugglers' cove at the east end of the shore, rocks, a
-// shack and crates. Who lives here is Synth's call (task 0052); it is
+// shack and crates. Who lives here is Synth's call (task 00052); it is
 // empty for now.
 func coveBuild() {
 	decorAdd(150.0, 103.0, 56.0, 14.3, 0.0, 0.05, 0.55, 0.5, 0.36, MaterialPlain)
@@ -304,7 +304,7 @@ func rigBuild() {
 
 // secretBaseBuild: under the bay floor, a lift room at the foot of the
 // drill shaft, a bored tunnel south and the command room with the
-// podium. Where the base lies is Synth's call (task 0054).
+// podium. Where the base lies is Synth's call (task 00054).
 func secretBaseBuild() {
 	var f f32 = SecretFloor
 	// the lift room
@@ -330,7 +330,7 @@ func secretBaseBuild() {
 	for k = 0; k < 4; k++ {
 		lightAdd(40.0, f + 3.8, 156.0 + i32.f32(k) * 10.0, 9.0, 1.0, 0.12, 0.08, 1.1)
 	}
-	// the Lenin hall (task 0071): a hall 28 m high with an apse behind the
+	// the Lenin hall (task 00071): a hall 28 m high with an apse behind the
 	// rostrum for the statue; columns, galleries, dome and banners are in
 	// hall.cx
 	solidAdd(22.0, 118.0, 36.0, 32.0, f - 1.0, 1.0, 0.2, 0.06, 0.05, MaterialTile, KindBox)
@@ -381,7 +381,7 @@ func v6KindDraw(kind i32, w f32, h f32, d f32, alongX bool, r f32, g f32, b f32)
 		partDraw(hx, h * 0.5, 0.0, 0.0 - slant, 0.0, 0.0, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, MaterialMetal)
 		partDraw(0.0, h - 0.1, 0.0, 0.0, 0.0, 0.0, w, 0.2, d, 0.0, r * 0.7, g * 0.7, b * 0.7, MaterialMetal)
 	} else if kind == KindBanner {
-		// a red banner with the gold hammer and sickle, facing +z (0063)
+		// a red banner with the gold hammer and sickle, facing +z (00063)
 		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, MaterialCanvas)
 		emblemPlace(0.0, h * 0.62, d * 0.5, 0.0, 0.0, w * 0.38)
 		emblemDisc(1.1, 0.0, 0.04, 0.035, 0.035, MaterialPlain)
@@ -422,7 +422,7 @@ func boatParts() {
 	partDraw(0.0, 1.0, 0.6, 0.0, 0.0, 0.0, 0.4, 0.06, 0.08, 0.0, 0.15, 0.15, 0.15, MaterialMetal)
 }
 
-// leninParts: the Lenin figure, a PLACEHOLDER look (task 0012). A big
+// leninParts: the Lenin figure, a PLACEHOLDER look (task 00012). A big
 // cartoon figure in a long grey coat with a red armband, a plain cap and
 // one arm thrown forward, as a loud cartoon leader (6670). Synth decides
 // the real look.
@@ -454,7 +454,7 @@ func coastUpdate(dt f32) {
 	if story.ended {
 		return
 	}
-	// the placeholder trigger that sends the player to the coast (0046):
+	// the placeholder trigger that sends the player to the coast (00046):
 	// six invaders down, or ninety seconds of the invasion on the street
 	if invasion.on && !player.under {
 		story.surfaceTime = story.surfaceTime + dt
@@ -780,7 +780,7 @@ func trooperAddAt(x f32, y f32, z f32) {
 	printf("@ev invader guard %d\n", k)
 }
 
-// storyEnd is the PLACEHOLDER ending (tasks 0012 and 0046): the player
+// storyEnd is the PLACEHOLDER ending (tasks 00012 and 00046): the player
 // faces the Lenin figure and the game ends with a card that says how it
 // went. How the game really ends is Synth's call.
 func storyEnd() {
@@ -903,14 +903,14 @@ func guardsHold() {
 func sceneSetupV6(scene i32) {
 	global game, story, boat, marchers, zeppelins
 	if scene == SceneBlastNear {
-		// a shell lands three meters in front of the player (0044)
+		// a shell lands three meters in front of the player (00044)
 		zombiesClear(130.0, -2.0, 30.0)
 		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 0.05)
 		invasionSceneStart()
 		game.trailWait = 1.0
 	}
 	if scene == SceneZeppelinBelow {
-		// a zeppelin passes right over the player (0045)
+		// a zeppelin passes right over the player (00045)
 		zombiesClear(130.0, -2.0, 40.0)
 		playerPlace(122.0, 0.0, -2.0, Pi * 0.5, 1.25)
 		invasionSceneStart()
@@ -919,7 +919,7 @@ func sceneSetupV6(scene i32) {
 	}
 	if scene == SceneProtestScatter {
 		// the outskirts march in front of the player when the invasion
-		// starts (0047)
+		// starts (00047)
 		var mx f32 = marchers[7].x
 		var mz f32 = marchers[7].z
 		zombiesClear(mx, mz, 30.0)

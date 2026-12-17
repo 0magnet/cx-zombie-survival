@@ -11,7 +11,7 @@ Everything is original: the names, the models, the sounds and the music.
 Texts Synth has not written yet are placeholders and each has a "needs
 Synth" task.
 
-## The zombie farm (task 0034)
+## The zombie farm (task 00034)
 
 - A hall south of the v4 sewer, behind a blast door by the plank bridge.
   The door is sealed while the zombie generator runs and opens when the
@@ -23,7 +23,7 @@ Synth" task.
 - Melee and the pistol break the feed tanks. The HUD counts the tanks
   left.
 
-## The trigger and the rock track (task 0035)
+## The trigger and the rock track (task 00035)
 
 - Breaking the third tank destroys the farm: the vats go dark, the lights
   turn to a red alarm flicker, the hall shakes and the invasion starts.
@@ -34,14 +34,14 @@ Synth" task.
 - New sounds made the same way: blasts, falling bomb whistles, tank
   cannon and the invaders' shouts.
 
-## The invasion (tasks 0036, 0037, 0038)
+## The invasion (tasks 00036, 00037, 00038)
 
 - Once the farm is down the surface is at war around wherever the player
-  is (task 0042 asks Synth whether it should cover the whole map). Below
+  is (task 00042 asks Synth whether it should cover the whole map). Below
   the street the player feels tremors.
 - Foot soldiers in squads of three: long brown greatcoats, tall fur hats
   with a red star, red sashes. They close in, stop and fire. A downed one
-  drops four pistol rounds. Their shouts are placeholders (task 0040).
+  drops four pistol rounds. Their shouts are placeholders (task 00040).
 - Mole tanks dig up through the ground: the earth heaves and shakes for
   two seconds, a squat tank with a huge turning drill noses out, two
   soldiers climb out, and it drives at the player and lobs shells.
@@ -51,32 +51,32 @@ Synth" task.
 - Blasts hurt the player, the bus, zombies and invaders alike. The Army
   soldiers at the base shoot invaders too.
 - Each kind has a near and a far look so the invasion stays playable
-  (task 0039).
+  (task 00039).
 
 ## Fixes from the v4 review
 
-- 0005: idle zombies near the player think every other frame and the
+- 00005: idle zombies near the player think every other frame and the
   crowd push runs on every other frame.
-- 0023: HUD positions round instead of truncating.
-- 0024: a sleeping zombie wakes for survivors and soldiers near it, not
+- 00023: HUD positions round instead of truncating.
+- 00024: a sleeping zombie wakes for survivors and soldiers near it, not
   only for the player.
-- 0025: the glider prompt says that the first E pours the fuel and the
+- 00025: the glider prompt says that the first E pours the fuel and the
   second flies.
-- 0026: the girl boss charges only a zombie the player can see, or one
+- 00026: the girl boss charges only a zombie the player can see, or one
   within arm's length; the 26 m home leash is gone.
-- 0028: following companions take seats in the bus and come along down
+- 00028: following companions take seats in the bus and come along down
   and up the station stairs and the farm shaft.
-- 0029: the guard tower searchlight hangs below the platform so it no
+- 00029: the guard tower searchlight hangs below the platform so it no
   longer fills the view from the tower.
-- 0030: the finisher scenes print the held zombie and the finisher-death
+- 00030: the finisher scenes print the held zombie and the finisher-death
   test checks the release against it.
-- 0031: `@hud` lines no longer fill the test log, `@perf` lines have
+- 00031: `@hud` lines no longer fill the test log, `@perf` lines have
   their own list, and the log holds 4000 lines.
-- 0032: soldiers share one list of zombies near the base, refreshed every
+- 00032: soldiers share one list of zombies near the base, refreshed every
   0.3 s; soldiers far from the player look less often and draw simpler.
-- 0033 (part): the bus has 100 health, the window plates halve damage,
+- 00033 (part): the bus has 100 health, the window plates halve damage,
   and a wrecked bus throws the driver out. Fuel and upgrades wait on
-  task 0021.
+  task 00021.
 
 ## Scenes
 

@@ -14,7 +14,7 @@ figure and the ending are v6. Each change below has a task file in
 Everything is original. Texts Synth has not written yet are placeholders
 and each has a "needs Synth" task.
 
-## The clue trail (task 0013)
+## The clue trail (task 00013)
 
 - Five clues, read with E: a burst manhole in the city that zombies climb
   out of every 30 s, a sunken lawn in the outskirts that shakes the
@@ -22,10 +22,10 @@ and each has a "needs Synth" task.
   command tent, a bore hole in the metro station that goes down further,
   and the maker's plate on the zombie generator.
 - The HUD counts the clues found. The clue texts are placeholders (task
-  0016).
+  00016).
 - Breaking the generator stops the manhole zombies.
 
-## The Army base (task 0014)
+## The Army base (task 00014)
 
 - A fenced base south of the outskirts road: barbed wire with a gate and
   a boom, a broken corner where zombies got in, sandbags, a guard tower
@@ -35,12 +35,12 @@ and each has a "needs Synth" task.
 - Five soldiers in olive drab at their posts. They shoot zombies that
   chase within 24 m, or any zombie within 9 m, when they have a clear
   line, and say Synth's four lines from 6668. They ignore the player
-  (task 0020 asks Synth what they should do).
+  (task 00020 asks Synth what they should do).
 - Food: canned food in the mess tent and in the city. V eats a can, which
-  heals 30 over five seconds. The labels are placeholders (task 0017).
+  heals 30 over five seconds. The labels are placeholders (task 00017).
 - The flashlight lies in the supply hut. L turns it on and off.
 
-## The battle bus (task 0015)
+## The battle bus (task 00015)
 
 - A 1950s school bus in the motor pool. E at its door gets in. W drives,
   S brakes and reverses, A D steer, the mouse looks around the cab, E
@@ -54,12 +54,12 @@ and each has a "needs Synth" task.
   on: steel over the side windows with a slit to see through and a grille
   over the windshield. Zombies then only bang on steel.
 
-## Below the street (task 0018)
+## Below the street (task 00018)
 
 - A metro kiosk in the city leads down. Without a flashlight the player
   will not go; with it, the stairs lead to a station.
 - The station: a tiled platform with the station's name on enamel
-  boards (a placeholder, task 0019), a stopped train, columns, benches, a
+  boards (a placeholder, task 00019), a stopped train, columns, benches, a
   few dim bulbs and the bore hole.
 - A corridor leads to a sewer: a channel of water with walkways on both
   sides, a bridge, pipes, and a chamber at the end with the zombie
@@ -73,12 +73,12 @@ and each has a "needs Synth" task.
 ## Fixes
 
 - The stomp finisher's knee kick now shows: the camera looks down at the
-  knee and the foot comes up into the view (task 0001).
-- The slide's contact kick no longer hits through walls (task 0002).
+  knee and the foot comes up into the view (task 00001).
+- The slide's contact kick no longer hits through walls (task 00002).
 - The finisher holds the zombie, and the stomp steps the player, short of
-  a wall instead of into it (task 0004).
+  a wall instead of into it (task 00004).
 - `finisher-death` and `finisher-late-death` wait on the game's state
-  instead of fixed times, so they pass on a busy machine (task 0003).
+  instead of fixed times, so they pass on a busy machine (task 00003).
 - A full solid list no longer flips the wrong solid when a decoration or
   a gable is added (`solidLastSet`, review findings section 2). The list
   grew from 420 to 960 solids for the base and the underground.
@@ -125,4 +125,4 @@ on the same scenes, 12 s each, average of the `@perf` samples:
 | 56, the plated bus | | 45.8 |
 
 One run each, so a few fps either way is noise. The zombie update is still
-the largest cost in the city (task 0005).
+the largest cost in the city (task 00005).

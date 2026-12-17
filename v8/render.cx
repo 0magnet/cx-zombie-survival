@@ -122,7 +122,7 @@ vec3 turnZ(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(p.
 void main() {
 	vec3 p = vertexPosition;
 	if (objectTurn.w > 1.5) {
-		// a baked model (task 0043): its parts are already placed in the
+		// a baked model (task 00043): its parts are already placed in the
 		// object, color adds the hit flash
 		tint = vec4(vertexColor.rgb + color.rgb, vertexColor.a * 255.0);
 		localPosition = vertexLocal - 0.5;
@@ -454,7 +454,7 @@ void main() {
 		lit = mix(lit, fog.rgb, clamp(f * (1.0 - 0.45 * glow), 0.0, 1.0));
 	}
 	// the hurt tint keeps to the edges of the view, so a hit never hides
-	// what is in front (task 0044)
+	// what is in front (task 00044)
 	vec2 screen = clipPosition.xy / clipPosition.z;
 	float edge = smoothstep(0.45, 1.25, length(screen * vec2(0.8, 1.0)));
 	lit = mix(lit, vec3(0.7, 0.0, 0.0), effect.x * (0.15 + 0.85 * edge));
@@ -693,7 +693,7 @@ func objectSet(x f32, y f32, z f32, yaw f32, pitch f32, roll f32, view bool) {
 	gl.Uniform4f(renderer.locationObjectTurn, pitch, roll, viewFlag, 0.0)
 }
 
-// The baked models (task 0043). A model is a figure or a vehicle in one
+// The baked models (task 00043). A model is a figure or a vehicle in one
 // pose, its parts placed once at startup into the shared mesh after the
 // unit cube, so it draws with one call instead of one call a part.
 // task 00100 R02, 00148 R06
@@ -894,7 +894,7 @@ func worldMeshDraw() {
 }
 
 // modelsBake captures every baked model after the unit cube and the wedge
-// and uploads them together, once at startup (task 0043).
+// and uploads them together, once at startup (task 00043).
 // task 00088 R01 Fon, 00100 R02, 00136 R05, 00163 R08
 func modelsBake() {
 	global capture, renderer
@@ -950,6 +950,6 @@ func modelsBake() {
 
 // Vertices keep their color as four bytes, red, green, blue and the
 // material, and a model's corner as three, so a vertex is five appends
-// instead of ten and the bake at startup takes half the time (task 0073).
+// instead of ten and the bake at startup takes half the time (task 00073).
 // task 00100 R02, 00148 R06, 00185 R11, 00198 R13
 var cubeCornerPacked [8]ui32 = [8]ui32{0, 255, 65280, 65535, 16711680, 16711935, 16776960, 16777215}

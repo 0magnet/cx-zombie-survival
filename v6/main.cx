@@ -909,7 +909,7 @@ func perfAdd(updateTime f32, aiTime f32, peopleTime f32, drawTime f32, dt f32) {
 }
 
 // roundI rounds to the nearest whole number, halves away from zero, where
-// f32.i32 truncates toward zero (task 0023).
+// f32.i32 truncates toward zero (task 00023).
 func roundI(v f32) i32 {
 	if v >= 0.0 {
 		return f32.i32(v + 0.5)
@@ -1035,12 +1035,12 @@ func sceneSetupV5(scene i32) {
 		game.trailWait = 1.0
 	}
 	if scene == SceneTowerView {
-		// on the guard tower platform, looking out over the wire (0029)
+		// on the guard tower platform, looking out over the wire (00029)
 		playerPlace(134.5, 4.0, -36.0, 0.0, 0.0)
 		printf("@ev tower light below eye %d\n", roundI((player.y + player.eye - TowerLightTop) * 10.0))
 	}
 	if scene == SceneCompanionBus {
-		// the panicky survivor follows the player to the bus door (0028)
+		// the panicky survivor follows the player to the bus door (00028)
 		soldierCount = 0
 		zombiesClear(128.0, -60.0, 26.0)
 		survivorPlace(0, 124.0, -71.4, true)
@@ -1056,7 +1056,7 @@ func sceneSetupV5(scene i32) {
 	}
 	if scene == SceneZombieWake {
 		// a companion told to stay far from the player, a zombie asleep
-		// beside her (0024)
+		// beside her (00024)
 		zombiesClear(42.0, -17.0, 20.0)
 		survivorPlace(1, 42.0, -17.0, true)
 		survivors[1].order = OrderStay
@@ -1068,7 +1068,7 @@ func sceneSetupV5(scene i32) {
 	}
 	if scene == SceneGirlBossView {
 		// she looks up the street; one zombie is in the player's view, a
-		// nearer one is behind the player (0026)
+		// nearer one is behind the player (00026)
 		zombiesClear(42.0, -10.0, 26.0)
 		survivors[1].yaw = 0.0
 		survivors[1].scanWait = 0.5

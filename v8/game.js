@@ -285,7 +285,7 @@ function musicNote(mv, into, type, hz, t, length, volume) {
 	return o;
 }
 
-// musicWarDrum is a low war drum under the track (task 0069): a deep
+// musicWarDrum is a low war drum under the track (task 00069): a deep
 // pitch drop with a thud of low noise.
 function musicWarDrum(mv, t, volume) {
 	const o = mv.ctx.createOscillator();
@@ -421,7 +421,7 @@ let music = null;
 window.gameMusic = "";
 window.musicBars = 0;
 // The music key M steps the track through full, half and off (task
-// 0048). With no invader near, the guitars drop out and only the bass and
+// 00048). With no invader near, the guitars drop out and only the bass and
 // the drums play on.
 const musicLevels = [1, 0.5, 0];
 const musicLevelNames = ["full", "half", "off"];
@@ -593,7 +593,7 @@ let sayTimer = 0;
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
 	// gameState and the @perf lines go to gamePerfLines, so the many
-	// lines they make no longer push early events out (task 0031).
+	// lines they make no longer push early events out (task 00031).
 	if (line.startsWith("@perf")) {
 		window.gamePerfLines.push(line);
 	} else if (!line.startsWith("@hud")) {
@@ -682,7 +682,7 @@ function lineHandle(line) {
 	}
 }
 
-// endingShow shows the PLACEHOLDER ending card (tasks 0012 and 0046).
+// endingShow shows the PLACEHOLDER ending card (tasks 00012 and 00046).
 // How the game really ends, and what the card says, is Synth's call.
 function endingShow([zombies, invaders, companions, seconds]) {
 	const minutes = Math.floor(seconds / 60);

@@ -139,7 +139,7 @@ func baseBuild() {
 	decorAdd(132.8, -38.2, 3.4, 3.4, 6.2, 0.15, 0.3, 0.34, 0.22, MaterialCanvas)
 	ladderAdd(134.5, -38.45, 0.0, 1.0, 0.0, 4.0, 134.5, -37.4)
 	// v5: the searchlight hangs at the outer corner below the platform, out
-	// of the eye of anyone on it (task 0029)
+	// of the eye of anyone on it (task 00029)
 	decorAdd(TowerLightX, TowerLightZ, 0.4, 0.4, TowerLightTop - 0.4, 0.4, 0.25, 0.25, 0.26, MaterialMetal)
 	decorAdd(TowerLightX + 0.15, TowerLightZ - 0.3, 0.1, 0.3, TowerLightTop - 0.1, 0.1, 0.25, 0.25, 0.26, MaterialMetal)
 	decorAdd(TowerLightX + 0.03, TowerLightZ + 0.4, 0.34, 0.05, TowerLightTop - 0.37, 0.34, 0.95, 0.95, 0.85, MaterialGlow)
@@ -224,8 +224,8 @@ func soldiersReset() {
 // turns to it and fires. A round takes a third of a zombie's health. They
 // only fight while the player is near the base, so far away they cost
 // nothing. v5: the zombies near the base are listed once for all five
-// soldiers (task 0032), the soldiers take on invaders, and zombies can
-// bring a soldier down (task 0024).
+// soldiers (task 00032), the soldiers take on invaders, and zombies can
+// bring a soldier down (task 00024).
 // task 00089 R02, 00137 R06, 00174 R11, 00187 R13
 var soldierCandidates [64]i32
 // task 00089 R02, 00137 R06, 00174 R11, 00187 R13
@@ -420,7 +420,7 @@ const ModelSoldier i32 = 41
 // task 00089 R02, 00137 R06
 const ModelSoldierFar i32 = 42
 
-// soldiersBake bakes the soldier near and far (task 0043).
+// soldiersBake bakes the soldier near and far (task 00043).
 // task 00077 R01 Fon, 00089 R02, 00125 R05
 func soldiersBake() {
 	modelBegin(ModelSoldier)

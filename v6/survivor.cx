@@ -447,7 +447,7 @@ func girlBossSpot(i i32) i32 {
 			var dx f32 = zombies[k].x - sx
 			var dz f32 = zombies[k].z - sz
 			d := lengthXZ(dx, dz)
-			// v5: past arm's length only a zombie the player sees too (6620, task 0026)
+			// v5: past arm's length only a zombie the player sees too (6620, task 00026)
 			if d < bestDistance && (d < 5.0 || (dx * ax + dz * az > d * 0.35 && playerSees(zombies[k].x, zombies[k].z))) {
 				if lineClear(sx, sy + 1.4, sz, zombies[k].x, zombies[k].z) {
 					best = k
@@ -852,7 +852,7 @@ func survivorFarDraw(i i32) {
 	partDraw(0.0, 1.55, -0.03, 0.0, 0.0, 0.0, 0.32, 0.14, 0.3, 0.5, hairR, hairG, hairB, MaterialPoster)
 }
 
-// v5: companions come along (task 0028). companionsBring takes the found
+// v5: companions come along (task 00028). companionsBring takes the found
 // survivors who follow and are near to where the player now stands, down
 // or up the stairs, and says which came.
 func companionsBring(x f32, y f32, z f32, fromX f32, fromZ f32, under bool) {
@@ -929,7 +929,7 @@ func companionsUnseat() {
 }
 
 // playerSees is whether x z is in the player's view: ahead within about
-// 55 degrees either side, within 45 m, with no wall between (task 0026).
+// 55 degrees either side, within 45 m, with no wall between (task 00026).
 func playerSees(x f32, z f32) bool {
 	global player
 	var dx f32 = x - player.x

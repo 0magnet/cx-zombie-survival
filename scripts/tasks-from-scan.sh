@@ -2,7 +2,7 @@
 # tasks-from-scan.sh DIR makes a task folder under tasks/ for each rule and
 # system that scripts/scan.sh DIR reports and that has no folder yet, puts
 # a "// task" comment above each violating declaration in DIR, and
-# rewrites tasks/INDEX.md. Run it again after a scan finds more. R17 of
+# rewrites tasks/INDEX.txt. Run it again after a scan finds more. R17 of
 # docs/rules/RULES.md.
 set -eu
 dir=$1
@@ -21,7 +21,7 @@ version=$(basename "$dir")
 # The system of each violation, the same table as scan.sh.
 systemOf=$(sed -n "/^systems_awk='/,/^'/p" "$root/scripts/scan.sh" | sed '1s/^systems_awk=.//; $d')
 
-awk -F'\t' -v root="$root" -v dir="$dir" -v version="$version" "$systemOf"'
+awk -F'\t' -v root="$root" -v dir="$dir" -v version="$version" -v day="$(TZ=UTC date +%y%m%d)" "$systemOf"'
 BEGIN {
 	short["R01"] = "suffix";        text["R01"] = "Fof and Fon suffix on every function and its file"
 	short["R02"] = "one-per-file";  text["R02"] = "one function, type, enum or constant group per file"
@@ -63,13 +63,13 @@ BEGIN {
 	fix["R18"] = "Number the files SS-FF in import and dependency order; break each call cycle (a lower system writes a request to its own outbox pool, the higher one reads it in its update)."
 	fix["R19"] = "Delete the unit test, or turn it into a play test that opens the game (tests/<name>/steps.txt with an open line) and checks what the player sees or the @ev lines."
 }
-FNR == NR { if ($0 ~ /^[0-9][0-9][0-9][0-9]+-/) { n = $0; sub(/-.*/, "", n); n += 0; if (n > last) last = n; k = $0; sub(/^[0-9]+-/, "", k); have[k] = $0 }; next }
+FNR == NR { if ($0 ~ /^[0-9]{6}-[0-9]{5}-/) { n = substr($0, 8, 5) + 0; if (n > last) last = n; k = substr($0, 14); have[k] = $0 }; next }
 {
 	r = $1; split($2, fl, ":"); sys = systemOf(fl[1]); if ($2 ~ /^main\.cx:1$/ && (r == "R12" || r == "R13") && $3 ~ /^(SurvivalState|SurvivalStateArea|survivalState)$/) sys = "survival"
 	k = tolower(r) "-" short[r] "-" sys
-	if (!(k in have) && !(k in made)) { last++; made[k] = sprintf("%05d-%s", last, k); order[++on] = k; have[k] = made[k] }
-	t = have[k]; num = substr(t, 1, index(t, "-") - 1)
-	items[k] = items[k] sprintf("- `%s` `%s`: %s\n", $2, $3, $4); count[k]++
+	if (!(k in have) && !(k in made)) { last++; made[k] = sprintf("%s-%05d-%s", day, last, k); order[++on] = k; have[k] = made[k] }
+	t = have[k]; num = substr(t, 8, 5)
+	items[k] = items[k] sprintf("- %s %s: %s\n", $2, $3, $4); count[k]++
 	tag = num " " r; if (r == "R01") { w = $4; sub(/.* wants /, "", w); tag = tag " " w }
 	if (!((fl[1], fl[2], num) in done)) { done[fl[1], fl[2], num] = 1; ln = fl[2]; if (r == "R03" || r == "R04" || r == "R12" || (r == "R13" && fl[2] == 1)) ln = 0; c = (fl[1] SUBSEP ln); tags[c] = (c in tags) ? tags[c] ", " tag : tag }
 	allk[k] = 1
@@ -78,8 +78,8 @@ END {
 	for (k in allk) {
 		t = have[k]; d = root "/tasks/" t; system("mkdir -p \"" d "\"")
 		split(k, kp, "-"); r = toupper(kp[1]); sys = kp[length(kp)]
-		f = d "/README.md"
-		printf "# %s %s: %s, system %s\n\n- Status: open\n- Version: %s\n- Kind: refactor (Synth rules 2026-12-16)\n- Rule: %s, %s. See docs/rules/RULES.md.\n- Plan step: %d of docs/rules/REFACTOR-PLAN.md\n- Found by: `scripts/scan.sh %s %s`\n- Count: %d (line numbers count without the `// task` comments)\n\n## Fix\n\n%s Delete this folder and the `// task %s` comments in the commit that fixes the last line below, and update tasks/INDEX.md.\n\n## Violations\n\n%s", substr(t, 1, 5), r, text[r], sys, version, r, text[r], step[r], dir, r, count[k], fix[r], substr(t, 1, 5), items[k] > f
+		f = d "/task.txt"
+		printf "%s %s: %s, system %s\n\n- Status: open\n- Version: %s\n- Kind: refactor (Synth rules 2026-12-16)\n- Rule: %s, %s. See docs/rules/RULES.md.\n- Plan step: %d of docs/rules/REFACTOR-PLAN.md\n- Found by: scripts/scan.sh %s %s\n- Count: %d (line numbers count without the // task comments)\n\nFix\n\n%s Delete this folder and the // task %s comments in the commit that fixes the last line below, and update tasks/INDEX.txt.\n\nViolations\n\n%s", substr(t, 8, 5), r, text[r], sys, version, r, text[r], step[r], dir, r, count[k], fix[r], substr(t, 8, 5), items[k] > f
 		close(f)
 		printf "%s\t%s\t%s\t%d\n", t, r, sys, count[k] > (root "/tasks/.index.tsv")
 	}
@@ -103,27 +103,27 @@ for f in "$dir"/*.cx; do
 	rm -f "$f.tmp"
 done
 
-# Index: one line per folder and the count per rule.
+# Index: one line per folder and the count per rule, plain text.
 {
-	echo "# Rule tasks"
+	echo "Rule tasks"
 	echo
-	echo "One folder per issue, one rule in one system (R17 of docs/rules/RULES.md)."
-	echo "Made by \`scripts/tasks-from-scan.sh $dir\`; a fix deletes its folder."
+	echo "One folder per issue, one rule in one system (R17 of docs/rules/RULES.md),"
+	echo "named yymmdd-NNNNN-name (R21). Made by scripts/tasks-from-scan.sh $dir;"
+	echo "a fix deletes its folder."
 	echo
-	echo "## Count per rule"
+	echo "Count per rule"
 	echo
-	echo "| rule | folders | violations |"
-	echo "|---|---|---|"
-	sort -t "$(printf '\t')" -k2,2 "$root/tasks/.index.tsv" | awk -F'\t' '{ f[$2]++; v[$2] += $4 } END { for (r in f) printf "| %s | %d | %d |\n", r, f[r], v[r] }' | sort
+	printf '%-6s %8s %11s\n' rule folders violations
+	sort -t "$(printf '\t')" -k2,2 "$root/tasks/.index.tsv" | awk -F'\t' '{ f[$2]++; v[$2] += $4 } END { for (r in f) printf "%-6s %8d %11d\n", r, f[r], v[r] }' | sort
 	echo
-	echo "## Folders"
+	echo "Folders"
 	echo
-	sort "$root/tasks/.index.tsv" | awk -F'\t' '{ printf "- [%s](%s/README.md): %s, %d\n", $1, $1, $2, $4 }'
+	sort -t- -k2,2 "$root/tasks/.index.tsv" | awk -F'\t' '{ printf "- %s: %s, %d\n", $1, $2, $4 }'
 	echo
-	echo "## Other tasks (bugs, features)"
+	echo "Other tasks (bugs, features)"
 	echo
-	ls "$root/tasks" | grep -E '^[0-9]{5}-' | grep -Ev '^[0-9]{5}-r[0-9]{2}-' | while read -r t; do
-		printf -- '- [%s](%s/README.md): %s\n' "$t" "$t" "$(sed -n '1s/^# [0-9]* //p' "$root/tasks/$t/README.md")"
+	ls "$root/tasks" | grep -E '^[0-9]{6}-[0-9]{5}-' | grep -Ev '^[0-9]{6}-[0-9]{5}-r[0-9]{2}-' | sort -t- -k2,2 | while read -r t; do
+		printf -- '- %s: %s\n' "$t" "$(sed -n '1s/^[0-9]* //p' "$root/tasks/$t/task.txt")"
 	done
-} > "$root/tasks/INDEX.md"
+} > "$root/tasks/INDEX.txt"
 rm -f "$root/tasks/.index.tsv" "$root/tasks/.comments.tsv"

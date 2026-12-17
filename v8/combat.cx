@@ -61,7 +61,7 @@ var particles [120]Particle
 var particleNext i32
 
 // The live particles sit packed at the front of the array, particleLive
-// of them, so the loops walk only those (task 0049). particleLast is the
+// of them, so the loops walk only those (task 00049). particleLast is the
 // slot of the newest, for the finishers that give it a shape.
 // task 00091 R02, 00139 R06, 00176 R11, 00189 R13
 var particleLive i32

@@ -18,7 +18,7 @@ v8 copied from v7. `docs/rules/` written, `scripts/scan.sh` and
 under `tasks/`, a `// task` comment above each violating declaration in
 v8. No code change; the tests run as in v7. 142 rule task folders
 (00077 to 00218) and 5 bug task folders (00219 to 00223), listed in
-`tasks/INDEX.md`.
+`tasks/INDEX.txt`.
 
 ## Step 1: load the sources as a folder
 
@@ -48,7 +48,7 @@ the tests then guard the refactor against bringing them back:
 - 00224 Lenin, the leader of the invaders, is a live boss in the command
   room under the rig (15 times a trooper's health, his guards, harder
   shots, calls more guards); defeating him stops the invasion's waves and
-  does not end the game (task 0074).
+  does not end the game (task 00074).
 - 00225 the torch marchers of the rally turn into troopers when shot or
   approached, so they can be killed.
 - 00226 a dead invader leaves a can of food 25 percent of the time.

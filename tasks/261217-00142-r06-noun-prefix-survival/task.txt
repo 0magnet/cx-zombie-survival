@@ -1,0 +1,96 @@
+00142 R06: nouns named <System>[<Object>]<Noun>, system survival
+
+- Status: open
+- Version: v8
+- Kind: refactor (Synth rules 2026-12-16)
+- Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
+- Plan step: 6 of docs/rules/REFACTOR-PLAN.md
+- Found by: scripts/scan.sh v8 R06
+- Count: 80 (line numbers count without the // task comments)
+
+Fix
+
+Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it to that system's package. Delete this folder and the // task 00142 comments in the commit that fixes the last line below, and update tasks/INDEX.txt.
+
+Violations
+
+- main.cx:1019 TrailSteps: const lacks system prefix Survival
+- main.cx:107 game: var lacks system prefix Survival
+- main.cx:12 SceneRoof: const lacks system prefix Survival
+- main.cx:1399 Perf: type lacks system prefix Survival
+- main.cx:13 SceneGlider: const lacks system prefix Survival
+- main.cx:1409 perf: var lacks system prefix Survival
+- main.cx:14 SceneFinisherHead: const lacks system prefix Survival
+- main.cx:15 SceneFinisherHeart: const lacks system prefix Survival
+- main.cx:16 SceneFinisherArm: const lacks system prefix Survival
+- main.cx:17 SceneRadio: const lacks system prefix Survival
+- main.cx:18 SceneSurvivor: const lacks system prefix Survival
+- main.cx:19 SceneGliderNoFuel: const lacks system prefix Survival
+- main.cx:20 SceneGliderCrash: const lacks system prefix Survival
+- main.cx:21 SceneVault: const lacks system prefix Survival
+- main.cx:22 SceneWallRun: const lacks system prefix Survival
+- main.cx:23 SceneSlide: const lacks system prefix Survival
+- main.cx:24 ScenePistol: const lacks system prefix Survival
+- main.cx:25 SceneGirlBoss: const lacks system prefix Survival
+- main.cx:26 SceneOrders: const lacks system prefix Survival
+- main.cx:27 SceneCraft: const lacks system prefix Survival
+- main.cx:28 ScenePans: const lacks system prefix Survival
+- main.cx:29 SceneProtest: const lacks system prefix Survival
+- main.cx:30 SceneFinisherStomp: const lacks system prefix Survival
+- main.cx:31 SceneFinisherJaw: const lacks system prefix Survival
+- main.cx:32 SceneOutskirts: const lacks system prefix Survival
+- main.cx:33 SceneGirlBossBlue: const lacks system prefix Survival
+- main.cx:34 ScenePanLineup: const lacks system prefix Survival
+- main.cx:35 SceneLedge: const lacks system prefix Survival
+- main.cx:36 SceneLadder: const lacks system prefix Survival
+- main.cx:37 SceneWalkway: const lacks system prefix Survival
+- main.cx:38 SceneZombieLadder: const lacks system prefix Survival
+- main.cx:39 SceneCompanionLadder: const lacks system prefix Survival
+- main.cx:40 SceneNightStreet: const lacks system prefix Survival
+- main.cx:41 SceneRooftops: const lacks system prefix Survival
+- main.cx:42 SceneFinisherDeath: const lacks system prefix Survival
+- main.cx:43 SceneFinisherLateDeath: const lacks system prefix Survival
+- main.cx:44 SceneMelee: const lacks system prefix Survival
+- main.cx:45 SceneMeleeWall: const lacks system prefix Survival
+- main.cx:46 SceneMeleeLadder: const lacks system prefix Survival
+- main.cx:47 SceneCompanionPan: const lacks system prefix Survival
+- main.cx:49 SceneBaseGate: const lacks system prefix Survival
+- main.cx:50 SceneFood: const lacks system prefix Survival
+- main.cx:51 SceneFlashlight: const lacks system prefix Survival
+- main.cx:52 SceneSeismograph: const lacks system prefix Survival
+- main.cx:53 SceneManhole: const lacks system prefix Survival
+- main.cx:54 SceneTremor: const lacks system prefix Survival
+- main.cx:55 SceneBus: const lacks system prefix Survival
+- main.cx:56 SceneBusPlates: const lacks system prefix Survival
+- main.cx:57 SceneBusWindow: const lacks system prefix Survival
+- main.cx:58 SceneBaseBench: const lacks system prefix Survival
+- main.cx:59 SceneMetro: const lacks system prefix Survival
+- main.cx:60 SceneMetroDark: const lacks system prefix Survival
+- main.cx:61 SceneGenerator: const lacks system prefix Survival
+- main.cx:62 SceneClueTrail: const lacks system prefix Survival
+- main.cx:63 SceneSlideWall: const lacks system prefix Survival
+- main.cx:64 SceneFinisherWall: const lacks system prefix Survival
+- main.cx:65 SceneBaseView: const lacks system prefix Survival
+- main.cx:66 SceneStationView: const lacks system prefix Survival
+- main.cx:67 SceneGeneratorSpawn: const lacks system prefix Survival
+- main.cx:68 SceneBusView: const lacks system prefix Survival
+- main.cx:70 SceneFarmDoor: const lacks system prefix Survival
+- main.cx:71 SceneFarm: const lacks system prefix Survival
+- main.cx:72 SceneFarmView: const lacks system prefix Survival
+- main.cx:73 SceneInvasion: const lacks system prefix Survival
+- main.cx:74 SceneMole: const lacks system prefix Survival
+- main.cx:75 SceneZeppelin: const lacks system prefix Survival
+- main.cx:76 SceneTroopers: const lacks system prefix Survival
+- main.cx:77 SceneFarmShaft: const lacks system prefix Survival
+- main.cx:78 SceneTowerView: const lacks system prefix Survival
+- main.cx:79 SceneCompanionBus: const lacks system prefix Survival
+- main.cx:80 SceneCompanionStairs: const lacks system prefix Survival
+- main.cx:81 SceneInvasionCity: const lacks system prefix Survival
+- main.cx:82 SceneBaseInvasion: const lacks system prefix Survival
+- main.cx:83 SceneZombieWake: const lacks system prefix Survival
+- main.cx:84 SceneGirlBossView: const lacks system prefix Survival
+- main.cx:85 SceneBusBomb: const lacks system prefix Survival
+- main.cx:86 SceneFarmWalk: const lacks system prefix Survival
+- main.cx:87 SceneMoleKill: const lacks system prefix Survival
+- main.cx:88 SceneInvasionView: const lacks system prefix Survival
+- main.cx:91 Game: type lacks system prefix Survival

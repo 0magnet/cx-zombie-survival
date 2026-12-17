@@ -276,9 +276,9 @@ func marcherDraw(k i32, time f32) {
 }
 
 // marchersFlee is the placeholder for the protests once the invasion has
-// begun (task 0047): every marcher drops the sign and runs off, away
+// begun (task 00047): every marcher drops the sign and runs off, away
 // from the player, and is gone after a while, home. Whether some should
-// join the fight instead is Synth's call (task 0050).
+// join the fight instead is Synth's call (task 00050).
 func marchersFlee(dt f32) {
 	global marchers, player, protestScattered
 	var k i32

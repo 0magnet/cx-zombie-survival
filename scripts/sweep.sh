@@ -4,20 +4,21 @@
 # violation (scripts/tasks-from-scan.sh), removes the folders of rules
 # that are done, and prints the count per rule.
 # Run it after every step and before every merge to main. It fails on a
-# unit test (R19) and on a files.txt that does not list the sources.
+# unit test (R19), on a files.txt that does not list the sources, and on a
+# task that breaks the tasks/ layout (R21, scripts/scan-tasks.sh).
 set -eu
 dir=${1:-v8}
 root=$(cd "$(dirname "$0")/.." && pwd)
-before=$(ls "$root/tasks" | grep -E '^[0-9]{5}-' | sort)
+before=$(ls "$root/tasks" | grep -E '^[0-9]{6}-[0-9]{5}-' | sort)
 "$root/scripts/tasks-from-scan.sh" "$dir"
 # a rule folder the scan no longer reports is done: it goes (R17)
-for t in $(ls "$root/tasks" | grep -E '^[0-9]{5}-r[0-9]{2}-'); do
-	if ! grep -q "^- \[$t\]" "$root/tasks/INDEX.md"; then
+for t in $(ls "$root/tasks" | grep -E '^[0-9]{6}-[0-9]{5}-r[0-9]{2}-'); do
+	if ! grep -q "^- $t:" "$root/tasks/INDEX.txt"; then
 		rm -r "${root:?}/tasks/$t"
 		echo "done, folder removed: $t"
 	fi
 done
-after=$(ls "$root/tasks" | grep -E '^[0-9]{5}-' | sort)
+after=$(ls "$root/tasks" | grep -E '^[0-9]{6}-[0-9]{5}-' | sort)
 fail=0
 echo "sweep $dir: violations per rule"
 "$root/scripts/scan.sh" "$dir" | cut -f1 | sort | uniq -c
@@ -34,6 +35,9 @@ if [ -n "$unit" ]; then
 fi
 if [ -f "$dir/files.txt" ] && ! (cd "$dir" && ls *.cx | diff -q - files.txt > /dev/null); then
 	echo "files.txt does not list the sources of $dir: run ls *.cx > files.txt there"
+	fail=1
+fi
+if ! "$root/scripts/scan-tasks.sh"; then
 	fail=1
 fi
 exit $fail

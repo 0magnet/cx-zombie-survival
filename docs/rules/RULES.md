@@ -224,11 +224,12 @@ create one task folder per issue ... put comment over things in code
 referencing the task ... delete tasks when done".
 
 `scripts/scan.sh <dir>` runs the scans. Each issue, one rule in one
-system, is a folder `tasks/NNNNN-rNN-<rule>-<system>/` with a README.md.
+system, is a folder `tasks/yymmdd-NNNNN-rNN-<rule>-<system>/` with a
+`task.txt` (R21).
 The code it covers carries a one line comment above each declaration,
 `// task NNNNN R01 Fon, NNNNN R02`, naming its tasks. A fix deletes the
 task folder and its comments in the same commit and updates
-`tasks/INDEX.md`. New violations found later get new folders.
+`tasks/INDEX.txt`. New violations found later get new folders.
 
 ## R18 Numbered files, import order, no cycles
 
@@ -283,6 +284,24 @@ quality run: the full play test suite, the sweep, the frame rate of scenes
 60 and 75 against v7, and screenshots of what changed. Main and the pages
 site only get builds that passed the quality run; work in progress stays
 on the `v8-work` branch.
+
+## R21 Task folders
+
+Synth (6888): "all tasks need folder; and yymmdd-NNNNN- etc and rename,
+and move the md to folders; and use .txt for tasks; not md as format".
+
+- Every task is a folder `tasks/yymmdd-NNNNN-<name>/`. `yymmdd` is the
+  day the task was filed, in UTC (for an old task, the day git first
+  saw its file). `NNNNN` is five digits and never reused. `<name>` is
+  lowercase words joined by dashes.
+- The folder holds `task.txt`, plain text with no markdown. Nothing in
+  `tasks/` is a `.md` file; the index and change list are `INDEX.txt`
+  and `CHANGELOG.txt`.
+- Code comments name a task by its number, `// task NNNNN`.
+
+`scripts/scan-tasks.sh` fails on a task that is a file, a folder whose
+name breaks the pattern, a folder without `task.txt`, a number used
+twice, or a `.md` file in `tasks/`. `scripts/sweep.sh` runs it.
 
 ## Where the rules conflict, and the choice made
 

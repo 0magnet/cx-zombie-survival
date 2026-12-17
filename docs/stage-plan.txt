@@ -84,7 +84,7 @@ Synth changed v3 on 12-16: "move graphics closer to vampire the masquade blood l
 - [CHECK] I run the checks above, compare the frame rate with v2 on the same scenes and take screenshots of the new look.
 
 SYNTH'S 6712 SPLIT
-Synth wrote on 12-16 (6712): "/goal continue on updated versions 3,4,5,6 and improvement loop recursive; with change list and identify problem, or area for improvement, create task folder; execute, etc". The plan's old v4 held too much, so it now runs over v4, v5 and v6. Every round reviews the newest version and files tasks in tasks/ at the repo root, one file per problem or area for improvement, and the next version executes them. tasks/CHANGELOG.md lists each finished task and version step.
+Synth wrote on 12-16 (6712): "/goal continue on updated versions 3,4,5,6 and improvement loop recursive; with change list and identify problem, or area for improvement, create task folder; execute, etc". The plan's old v4 held too much, so it now runs over v4, v5 and v6. Every round reviews the newest version and files tasks in tasks/ at the repo root, one file per problem or area for improvement, and the next version executes them. tasks/CHANGELOG.txt lists each finished task and version step.
 
 V4, THE CLUES, THE ARMY BASE, THE BUS AND THE FIRST GENERATOR
 - [SCOPE] v4 adds the clue trail through the city and the outskirts: a burst manhole, a sunken lawn that shakes, the seismograph at the base, a bore hole in the metro and the plate on the generator.

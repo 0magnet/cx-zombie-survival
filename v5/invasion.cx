@@ -5,7 +5,7 @@ package main
 // zeppelins with the hammer and sickle that drop bombs, in a loud cartoon
 // cold war style. All of it is original. The invasion comes to wherever
 // the player is on the surface. Whether it should cover the whole map at
-// once is an open question for Synth (task 0042).
+// once is an open question for Synth (task 00042).
 
 // ===================================================================
 // WHAT THE INVADING SOLDIERS SHOUT. PLACEHOLDERS FOR SYNTH TO WRITE
