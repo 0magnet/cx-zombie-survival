@@ -59,7 +59,9 @@ one system; after the split it comes from the file name.
   `scripts/scan.sh v8 R19`
 - [ ] R20 the sweep after every step and before every merge to main:
   `scripts/sweep.sh v8` (files a task folder per new violation, fails on
-  R19, on a stale `files.txt` and on R21)
+  R19, R21, R22 and on a stale `files.txt`)
 - [ ] R21 every task is a folder `yymmdd-NNNNN-name` with a plain text
   `task.txt`, no `.md` in `tasks/`: `scripts/scan-tasks.sh`
+- [ ] R22 no `.wasm` or CX runtime script in a version folder, the page
+  loads them from `runtime/cx/<version>/`: `scripts/scan.sh v8 R22`
 - [ ] `files.txt` lists every source (`cd v8 && ls *.cx | diff - files.txt`)

@@ -14,4 +14,4 @@ Main calls the teardown or unload verb directly; split a Reset into an unload an
 
 Violations
 
-- coast.cx:719 playThroughUpdate: calls zombiesClear
+- coast.cx:725 playThroughUpdate: calls zombiesClear

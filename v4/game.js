@@ -422,7 +422,7 @@ async function gameStart() {
 	started = true;
 	jsfs.mkdirp("/home/cx");
 	await Promise.all(sources.map((f) => fetch(f, {cache: "no-cache"}).then((r) => r.text()).then((t) => jsfs.writeFile("/home/cx/" + f, t + "\n"))));
-	proc.registerURL("/bin/cx", "cx.wasm");
+	proc.registerURL("/bin/cx", "../runtime/cx/sha1-d6d4e8abd0/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
 	// v3 and v4 draw at most 480 lines and the page scales them up without
 	// smoothing, for the chunky pixels of a late 1990s game.

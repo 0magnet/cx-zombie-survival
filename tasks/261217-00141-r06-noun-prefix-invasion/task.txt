@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 124 (line numbers count without the // task comments)
+- Count: 132 (line numbers count without the // task comments)
 
 Fix
 
@@ -134,7 +134,15 @@ Violations
 - rally.cx:907 SceneTrooperLoot: const lacks system prefix Invasion
 - rally.cx:909 SceneRallyFight: const lacks system prefix Invasion
 - rally.cx:911 SceneMoleView: const lacks system prefix Invasion
-- rally.cx:916 RallyMarcherFightRange: const lacks system prefix Invasion
-- rally.cx:917 rallyTorchGone: var lacks system prefix Invasion
-- rally.cx:918 rallyRankGone: var lacks system prefix Invasion
+- rally.cx:914 SceneSoldierWarning: const lacks system prefix Invasion
+- rally.cx:917 SceneCompanionInvader: const lacks system prefix Invasion
+- rally.cx:920 SceneRallyHigh: const lacks system prefix Invasion
+- rally.cx:921 SceneRallySide: const lacks system prefix Invasion
+- rally.cx:922 SceneRallyClose: const lacks system prefix Invasion
+- rally.cx:923 SceneRallyWide: const lacks system prefix Invasion
+- rally.cx:926 SceneBaseSignAvenue: const lacks system prefix Invasion
+- rally.cx:927 SceneBaseSignKiosk: const lacks system prefix Invasion
+- rally.cx:932 RallyMarcherFightRange: const lacks system prefix Invasion
+- rally.cx:933 rallyTorchGone: var lacks system prefix Invasion
+- rally.cx:934 rallyRankGone: var lacks system prefix Invasion
 - rally.cx:9 ModelTrooperWolfAim: const lacks system prefix Invasion

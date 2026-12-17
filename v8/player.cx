@@ -959,8 +959,6 @@ const PromptBusFit i32 = 13
 // task 00145 R06
 const PromptKiosk i32 = 14
 // task 00097 R02, 00145 R06
-const PromptKioskDark i32 = 15
-// task 00097 R02, 00145 R06
 const PromptStationUp i32 = 16
 // task 00145 R06
 const PromptClue i32 = 17
@@ -1010,8 +1008,6 @@ func promptShow(p i32) {
 		printf("@prompt E  bolt the plates over the bus windows\n")
 	} else if p == PromptKiosk {
 		printf("@prompt E  take the stairs down into the station\n")
-	} else if p == PromptKioskDark {
-		printf("@prompt The stairs go down into the dark. A flashlight would do it\n")
 	} else if p == PromptStationUp {
 		printf("@prompt E  take the stairs up to the street\n")
 	} else if p == PromptClue {
@@ -1589,14 +1585,6 @@ func interact() {
 		return
 	}
 	if !player.under && nearPoint(KioskX, 0.0, KioskZ, 2.4) {
-		if inventory[ItemFlashlight] <= 0 {
-			promptShow(PromptKioskDark)
-			if pressed {
-				printf("@say It is pitch black down there. Not without a light.\n")
-				printf("@ev kiosk dark\n")
-			}
-			return
-		}
 		promptShow(PromptKiosk)
 		if pressed {
 			player.x = StationStairsX + 2.0
@@ -1610,7 +1598,7 @@ func interact() {
 			player.radioOut = false
 			undergroundSet(true)
 			companionsBring(true)
-			if !player.flashlight {
+			if !player.flashlight && inventory[ItemFlashlight] > 0 {
 				player.flashlight = true
 				printf("@ev flashlight 1\n")
 			}

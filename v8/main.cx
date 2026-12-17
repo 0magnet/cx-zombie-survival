@@ -1026,10 +1026,48 @@ func sceneSetup() {
 		player.ammo = 12
 	}
 	if scene == SceneRally {
-		// on the lawn south of the rally, looking at the fire
+		// south of the march, a clear view of the torches over the lawn
 		zombiesClear(176.0, 30.0, 40.0)
 		invasionSceneStart()
-		playerPlace(170.0, 0.0, 16.0, yawToward(8.0, 24.0), 0.1)
+		playerPlace(RallyX - 4.0, 0.0, RallyZ - 19.0, yawToward(0.3, 1.0), 0.12)
+	}
+	if scene == SceneRallyHigh || scene == SceneRallySide || scene == SceneRallyClose || scene == SceneRallyWide {
+		zombiesClear(176.0, 30.0, 40.0)
+		invasionSceneStart()
+		if scene == SceneRallyHigh {
+			gliderMount()
+			glider.x = RallyX - 26.0
+			glider.y = 20.0
+			glider.z = RallyZ - 26.0
+			glider.yaw = yawToward(1.0, 1.0)
+			glider.pitch = -0.3
+			glider.fuel = 50.0
+		} else if scene == SceneRallyWide {
+			playerPlace(RallyX - 7.0, 0.0, RallyZ - 30.0, yawToward(0.25, 1.0), 0.08)
+		} else if scene == SceneRallySide {
+			playerPlace(RallyX + 19.0, 0.0, RallyZ + 2.0, yawToward(-1.0, -0.1), 0.08)
+		} else {
+			playerPlace(RallyX - 2.0, 0.0, RallyZ - 16.8, yawToward(0.2, 1.0), 0.16)
+		}
+	}
+	if scene == SceneCompanionInvader {
+		zombiesClear(42.0, -10.0, 40.0)
+		invasionSceneStart()
+		survivors[1].yaw = 0.0
+		survivors[1].scanWait = 0.5
+		playerPlace(42.0, 0.0, -11.0, 0.0, 0.0)
+		trooperAdd(42.0, -4.0)
+		troopers[0].shotWait = 600.0
+	}
+	if scene == SceneBaseSignAvenue {
+		playerPlace(127.0, 0.0, -2.0, yawToward(0.0, -1.0), 0.1)
+	}
+	if scene == SceneBaseSignKiosk {
+		playerPlace(46.0, 0.0, -4.0, yawToward(-1.0, 0.0), 0.1)
+	}
+	if scene == SceneSoldierWarning {
+		zombiesClear(123.0, -36.0, 60.0)
+		playerPlace(123.4, 0.0, -33.4, yawToward(0.0, -1.0), 0.0)
 	}
 	if scene == SceneMoleView {
 		zombiesClear(125.0, -2.0, 30.0)

@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 79 (line numbers count without the // task comments)
+- Count: 78 (line numbers count without the // task comments)
 
 Fix
 
@@ -74,22 +74,21 @@ Violations
 - player.cx:881 PromptBusLeave: const lacks system prefix Player
 - player.cx:882 PromptBusFit: const lacks system prefix Player
 - player.cx:883 PromptKiosk: const lacks system prefix Player
-- player.cx:884 PromptKioskDark: const lacks system prefix Player
-- player.cx:885 PromptStationUp: const lacks system prefix Player
-- player.cx:886 PromptClue: const lacks system prefix Player
-- player.cx:887 PromptFarmDoor: const lacks system prefix Player
-- player.cx:888 PromptShaftUp: const lacks system prefix Player
-- player.cx:889 PromptShaftDown: const lacks system prefix Player
-- player.cx:890 PromptPickup: const lacks system prefix Player
-- player.cx:891 PromptCraft: const lacks system prefix Player
-- player.cx:892 PromptGive: const lacks system prefix Player
+- player.cx:884 PromptStationUp: const lacks system prefix Player
+- player.cx:885 PromptClue: const lacks system prefix Player
+- player.cx:886 PromptFarmDoor: const lacks system prefix Player
+- player.cx:887 PromptShaftUp: const lacks system prefix Player
+- player.cx:888 PromptShaftDown: const lacks system prefix Player
+- player.cx:889 PromptPickup: const lacks system prefix Player
+- player.cx:890 PromptCraft: const lacks system prefix Player
+- player.cx:891 PromptGive: const lacks system prefix Player
 - player.cx:8 StateWallRun: const lacks system prefix Player
-- player.cx:978 axeTaken: var lacks system prefix Player
-- player.cx:979 ammoTaken: var lacks system prefix Player
-- player.cx:980 AxeX: const lacks system prefix Player
-- player.cx:981 AxeZ: const lacks system prefix Player
-- player.cx:982 AmmoX: const lacks system prefix Player
-- player.cx:983 AmmoZ: const lacks system prefix Player
-- player.cx:984 StairsX: const lacks system prefix Player
-- player.cx:985 StairsZ: const lacks system prefix Player
+- player.cx:975 axeTaken: var lacks system prefix Player
+- player.cx:976 ammoTaken: var lacks system prefix Player
+- player.cx:977 AxeX: const lacks system prefix Player
+- player.cx:978 AxeZ: const lacks system prefix Player
+- player.cx:979 AmmoX: const lacks system prefix Player
+- player.cx:980 AmmoZ: const lacks system prefix Player
+- player.cx:981 StairsX: const lacks system prefix Player
+- player.cx:982 StairsZ: const lacks system prefix Player
 - player.cx:9 StateSlide: const lacks system prefix Player

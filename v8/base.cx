@@ -93,6 +93,23 @@ var soldierLines [4]str = [4]str{
 }
 // ===================================================================
 
+// ===================================================================
+// THE SOLDIERS' WARNINGS to a player close by, the first five word for
+// word as Synth wrote them; the last sends the player on.
+// ===================================================================
+// task 00089 R02, 00137 R06, 00174 R11, 00187 R13
+var soldierWarnings [6]str = [6]str{
+	"watch out for communists",
+	"i know the communists are behind this",
+	"keep your eyes out for communists",
+	"i cant prove the zombies are communists but I know they are behind this somehow",
+	"if i were communist. I would be poisoning our precious bodily fluids",
+	"check the water plant and the sewers for communists",
+}
+// task 00089 R02, 00137 R06, 00174 R11, 00187 R13
+var soldierWarningNext i32
+// ===================================================================
+
 // wireAdd adds a wire fence 2.7 m high from x0 z0, w long along x or d
 // along z: posts, strands and barbed wire on top. Too high to climb over
 // but from a hang.
@@ -208,10 +225,11 @@ func soldierAdd(x f32, y f32, z f32, yaw f32) {
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05
 func soldiersReset() {
-	global soldierCount, soldierLineWait, soldierLineLast
+	global soldierCount, soldierLineWait, soldierLineLast, soldierWarningNext
 	soldierCount = 0
 	soldierLineWait = 0.0
 	soldierLineLast = -1
+	soldierWarningNext = 0
 	soldierAdd(123.4, 0.0, -36.4, 0.0)
 	soldierAdd(132.4, 0.0, -36.8, 0.2)
 	soldierAdd(134.5, 4.0, -36.5, 0.0)
@@ -235,7 +253,7 @@ var soldierCandidateWait f32
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05, 00216 R16
 func soldiersUpdate(dt f32) {
-	global soldiers, soldierCount, player, soldierLineWait, soldierCandidateWait, zombies, zombieCount, soldierCandidates, soldierCandidateCount, troopers, invasion, soldierLines, soldierLineLast
+	global soldiers, soldierCount, player, soldierLineWait, soldierCandidateWait, zombies, zombieCount, soldierCandidates, soldierCandidateCount, troopers, invasion, soldierLines, soldierLineLast, soldierWarnings, soldierWarningNext
 	soldierLineWait = soldierLineWait - dt
 	if player.under || lengthXZ(player.x - BaseCenterX, player.z - BaseCenterZ) > 90.0 {
 		return
@@ -332,6 +350,14 @@ func soldiersUpdate(dt f32) {
 			}
 			if aim < 0 {
 				soldiers[s].yaw = turnToward(soldiers[s].yaw, soldiers[s].homeYaw, dt * 1.5)
+				// with nothing to shoot, a soldier warns a player close by
+				if soldierLineWait <= 0.0 && lengthXZ(player.x - sx, player.z - sz) < 6.0 && f32.abs(player.y - sy) < 2.0 {
+					soldierLineWait = 9.0
+					var warning str = soldierWarnings[soldierWarningNext]
+					printf("@say Soldier: \"%s\"\n", warning)
+					printf("@ev soldier warning %d\n", soldierWarningNext)
+					soldierWarningNext = (soldierWarningNext + 1) % 6
+				}
 			} else {
 				var ax f32 = 0.0
 				var az f32 = 0.0
@@ -377,9 +403,30 @@ func soldiersUpdate(dt f32) {
 
 // task 00077 R01 Fon, 00089 R02, 00125 R05
 func soldiersDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
-	global soldiers, soldierCount, player
+	global soldiers, soldierCount, player, game
 	if player.under {
 		return
+	}
+	// two searchlights sweep the sky over the base, seen from
+	// the streets, so the player can find it
+	if inView(TowerLightX, TowerLightZ, 40.0, cameraX, cameraZ, fx, fz) {
+		var beam i32
+		for beam = 0; beam < 2; beam++ {
+			var sweep f32 = game.time * 0.35 + i32.f32(beam) * Pi
+			objectSet(TowerLightX, TowerLightTop + 0.4, TowerLightZ, sweep, 0.0, 0.0, false)
+			partDraw(0.0, 0.0, 0.0, -0.45, 0.0, 0.0, 0.5, 90.0, 0.5, 0.5, 0.2, 0.21, 0.24, MaterialGlow)
+		}
+	}
+	// road signs to the gate, on the avenue and by the metro kiosk
+	if lengthXZ(127.0 - cameraX, -9.0 - cameraZ) < 70.0 && inView(127.0, -9.0, 2.0, cameraX, cameraZ, fx, fz) {
+		objectSet(127.0, 0.0, -9.0, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 3.0, 0.12, 0.5, 0.3, 0.3, 0.32, MaterialMetal)
+		signBoardDraw(SignBaseSouth, 127.0, 3.4, -9.0, 0.0, 2.6, 1.0, 0.2, 0.45, 0.25, MaterialSign)
+	}
+	if lengthXZ(40.0 - cameraX, -4.0 - cameraZ) < 70.0 && inView(40.0, -4.0, 2.0, cameraX, cameraZ, fx, fz) {
+		objectSet(40.0, 0.0, -4.0, 0.0, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 3.0, 0.12, 0.5, 0.3, 0.3, 0.32, MaterialMetal)
+		signBoardDraw(SignBaseEast, 40.0, 3.4, -4.0, Pi * 0.5, 2.6, 1.0, 0.2, 0.45, 0.25, MaterialSign)
 	}
 	var s i32
 	for s = 0; s < soldierCount; s++ {

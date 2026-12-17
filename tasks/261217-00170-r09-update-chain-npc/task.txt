@@ -16,7 +16,7 @@ Violations
 
 - protest.cx:42 protestReset: calls protestUpdate
 - survivor.cx:217 panickyUpdate: calls survivorStep
-- survivor.cx:459 girlBossUpdate: calls survivorStep
+- survivor.cx:513 girlBossUpdate: calls survivorStep
 - survivor.cx:98 survivorsUpdate: calls girlBossUpdate
 - survivor.cx:98 survivorsUpdate: calls panickyUpdate
 - survivor.cx:98 survivorsUpdate: calls survivorPanUpdate

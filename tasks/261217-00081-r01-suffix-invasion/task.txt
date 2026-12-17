@@ -65,5 +65,5 @@ Violations
 - rally.cx:867 rallyDraw: no suffix, wants Fon
 - rally.cx:86 emblemBar: no suffix, wants Fon
 - rally.cx:91 emblemDisc: no suffix, wants Fon
-- rally.cx:922 rallyMarcherFight: no suffix, wants Fon
-- rally.cx:937 rallyMarchersUpdate: no suffix, wants Fon
+- rally.cx:938 rallyMarcherFight: no suffix, wants Fon
+- rally.cx:953 rallyMarchersUpdate: no suffix, wants Fon

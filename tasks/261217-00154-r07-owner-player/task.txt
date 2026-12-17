@@ -16,5 +16,5 @@ Violations
 
 - player.cx:133 player: written by systems vehicle site combat invasion survival player radio npc
 - player.cx:69 input: written by systems combat survival player
-- player.cx:978 axeTaken: written by systems survival player
-- player.cx:979 ammoTaken: written by systems survival player
+- player.cx:975 axeTaken: written by systems survival player
+- player.cx:976 ammoTaken: written by systems survival player

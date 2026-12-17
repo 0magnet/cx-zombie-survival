@@ -1,0 +1,2 @@
+contains check.txt "crashes":1
+contains lines.txt @ev glider dragged

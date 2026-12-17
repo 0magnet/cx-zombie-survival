@@ -14,9 +14,9 @@ Main calls the init verb directly; the caller no longer chains it. Delete this f
 
 Violations
 
-- coast.cx:191 coastBuild: calls coveBuild
-- coast.cx:191 coastBuild: calls rigBuild
-- coast.cx:191 coastBuild: calls secretBaseBuild
+- coast.cx:195 coastBuild: calls coveBuild
+- coast.cx:195 coastBuild: calls rigBuild
+- coast.cx:195 coastBuild: calls secretBaseBuild
 - under.cx:42 underBuild: calls farmBuild
 - under.cx:42 underBuild: calls invasionBuild
 - under.cx:42 underBuild: calls rallyBuild

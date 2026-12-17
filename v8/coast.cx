@@ -170,6 +170,12 @@ const SignCove i32 = 22
 // task 00137 R06
 const SignRig i32 = 23
 
+// the road signs to the army base
+// task 00089 R02, 00137 R06
+const SignBaseSouth i32 = 20
+// task 00137 R06
+const SignBaseEast i32 = 21
+
 // task 00089 R02, 00137 R06
 type Story struct {
 	called bool
@@ -767,6 +773,8 @@ func coastSignsPrepare() {
 	signPack(SignMarina, "GULL POINT MARINA")
 	signPack(SignCove, "COVE: NEEDS SYNTH 00052")
 	signPack(SignRig, "MERROW BANK 7")
+	signPack(SignBaseSouth, "ARMY BASE SOUTH")
+	signPack(SignBaseEast, "ARMY BASE EAST")
 }
 
 // ---------------------------------------------------------------- scenes

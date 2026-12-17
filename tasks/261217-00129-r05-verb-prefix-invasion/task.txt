@@ -65,5 +65,5 @@ Violations
 - rally.cx:867 rallyDraw: verb lacks system prefix Invasion
 - rally.cx:86 emblemBar: verb lacks system prefix Invasion
 - rally.cx:91 emblemDisc: verb lacks system prefix Invasion
-- rally.cx:922 rallyMarcherFight: verb lacks system prefix Invasion
-- rally.cx:937 rallyMarchersUpdate: verb lacks system prefix Invasion
+- rally.cx:938 rallyMarcherFight: verb lacks system prefix Invasion
+- rally.cx:953 rallyMarchersUpdate: verb lacks system prefix Invasion

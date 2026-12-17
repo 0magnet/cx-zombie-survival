@@ -303,6 +303,23 @@ and move the md to folders; and use .txt for tasks; not md as format".
 name breaks the pattern, a folder without `task.txt`, a number used
 twice, or a `.md` file in `tasks/`. `scripts/sweep.sh` runs it.
 
+## R22 The CX runtime lives apart from the game sources
+
+Synth (6884): "standardize the wasm should go somewhere; and not in cx
+folders/files".
+
+- `cx.wasm` and the scripts that run it in the page (`wasm_exec.js`,
+  `jsfs.js`, `fsbridge.js`, `proc.js`) live in `runtime/cx/<version>/`,
+  one folder per build. `<version>` is the CX release or commit when it
+  is known, else `sha1-` and the first ten hex digits of the sha1 of
+  `cx.wasm`.
+- A version folder holds only its `.cx` files, `files.txt`, its page
+  (`index.html`, `game.js`), its `CHANGES.md` and its tests. The page
+  loads the runtime by a relative path, `../runtime/cx/<version>/`.
+
+`scripts/scan.sh v8 R22` reports a `.wasm` file or a runtime script in a
+version folder, and `scripts/sweep.sh` fails on one.
+
 ## Where the rules conflict, and the choice made
 
 - One function per file (R02) and inlining (R14) agree: inlining removes

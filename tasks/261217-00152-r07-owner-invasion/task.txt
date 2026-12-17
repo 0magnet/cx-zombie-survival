@@ -18,5 +18,5 @@ Violations
 - invasion.cx:160 troopers: written by systems site invasion survival
 - invasion.cx:161 moles: written by systems invasion survival
 - invasion.cx:162 zeppelins: written by systems combat invasion survival
-- rally.cx:917 rallyTorchGone: written by systems combat invasion
-- rally.cx:918 rallyRankGone: written by systems combat invasion
+- rally.cx:933 rallyTorchGone: written by systems combat invasion
+- rally.cx:934 rallyRankGone: written by systems combat invasion

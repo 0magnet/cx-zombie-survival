@@ -17,7 +17,7 @@ Violations
 - player.cx:135 mouseButtonEvent: verb lacks system prefix Player
 - player.cx:147 inputRead: verb lacks system prefix Player
 - player.cx:173 keyDown: verb lacks system prefix Player
-- player.cx:1762 weaponSelect: verb lacks system prefix Player
+- player.cx:1751 weaponSelect: verb lacks system prefix Player
 - player.cx:178 keyPressed: verb lacks system prefix Player
 - player.cx:183 keyAxis: verb lacks system prefix Player
 - player.cx:194 playerReset: verb lacks system prefix Player
@@ -27,6 +27,6 @@ Violations
 - player.cx:260 playerHeal: verb lacks system prefix Player
 - player.cx:265 playerUpdate: verb lacks system prefix Player
 - player.cx:834 bodyStep: verb lacks system prefix Player
-- player.cx:894 promptShow: verb lacks system prefix Player
-- player.cx:987 nearPoint: verb lacks system prefix Player
-- player.cx:993 interact: verb lacks system prefix Player
+- player.cx:893 promptShow: verb lacks system prefix Player
+- player.cx:984 nearPoint: verb lacks system prefix Player
+- player.cx:990 interact: verb lacks system prefix Player

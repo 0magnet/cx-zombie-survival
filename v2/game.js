@@ -405,7 +405,7 @@ async function gameStart() {
 	started = true;
 	jsfs.mkdirp("/home/cx");
 	await Promise.all(sources.map((f) => fetch(f, {cache: "no-cache"}).then((r) => r.text()).then((t) => jsfs.writeFile("/home/cx/" + f, t + "\n"))));
-	proc.registerURL("/bin/cx", "cx.wasm");
+	proc.registerURL("/bin/cx", "../runtime/cx/sha1-d6d4e8abd0/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
 	const height = Math.min(720, Math.max(360, window.innerHeight));
 	const width = Math.round(height * ratio);

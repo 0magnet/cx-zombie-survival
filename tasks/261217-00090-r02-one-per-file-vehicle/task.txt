@@ -25,10 +25,10 @@ Violations
 - bus.cx:50 func busPointZ: declaration 9 of 12 in the file
 - bus.cx:57 func busLeave: declaration 10 of 12 in the file
 - bus.cx:99 func busUpdate: declaration 11 of 12 in the file
+- glider.cx:109 func gliderLeave: declaration 6 of 8 in the file
 - glider.cx:10 type Glider: declaration 2 of 8 in the file
-- glider.cx:177 func gliderDraw: declaration 8 of 8 in the file
+- glider.cx:140 func gliderUpdate: declaration 7 of 8 in the file
+- glider.cx:236 func gliderDraw: declaration 8 of 8 in the file
 - glider.cx:27 var glider: declaration 3 of 8 in the file
 - glider.cx:29 func gliderReset: declaration 4 of 8 in the file
 - glider.cx:34 func gliderMount: declaration 5 of 8 in the file
-- glider.cx:51 func gliderLeave: declaration 6 of 8 in the file
-- glider.cx:82 func gliderUpdate: declaration 7 of 8 in the file

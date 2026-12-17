@@ -7,19 +7,19 @@ a fix deletes its folder.
 Count per rule
 
 rule    folders  violations
-R01          12         298
-R02          12         677
+R01          12         300
+R02          12         684
 R03          12          26
 R04          12          26
-R05          12         298
-R06          12         704
+R05          12         300
+R06          12         715
 R07          10          42
 R08           5          37
 R09           7          20
 R10           2           2
-R11          12         161
+R11          12         163
 R12           1           2
-R13          12         146
+R13          12         148
 R15           5           9
 R16           4           9
 R18          12          30
@@ -35,19 +35,19 @@ Folders
 - 261217-00083-r01-suffix-math: R01, 11
 - 261217-00084-r01-suffix-world: R01, 41
 - 261217-00085-r01-suffix-player: R01, 16
-- 261217-00086-r01-suffix-npc: R01, 39
+- 261217-00086-r01-suffix-npc: R01, 41
 - 261217-00087-r01-suffix-radio: R01, 2
 - 261217-00088-r01-suffix-render: R01, 30
-- 261217-00089-r02-one-per-file-site: R02, 160
+- 261217-00089-r02-one-per-file-site: R02, 163
 - 261217-00090-r02-one-per-file-vehicle: R02, 18
 - 261217-00091-r02-one-per-file-combat: R02, 21
 - 261217-00092-r02-one-per-file-item: R02, 19
-- 261217-00093-r02-one-per-file-invasion: R02, 134
+- 261217-00093-r02-one-per-file-invasion: R02, 137
 - 261217-00094-r02-one-per-file-survival: R02, 47
 - 261217-00095-r02-one-per-file-math: R02, 13
 - 261217-00096-r02-one-per-file-world: R02, 80
-- 261217-00097-r02-one-per-file-player: R02, 41
-- 261217-00098-r02-one-per-file-npc: R02, 69
+- 261217-00097-r02-one-per-file-player: R02, 40
+- 261217-00098-r02-one-per-file-npc: R02, 71
 - 261217-00099-r02-one-per-file-radio: R02, 5
 - 261217-00100-r02-one-per-file-render: R02, 70
 - 261217-00101-r03-file-name-site: R03, 6
@@ -83,18 +83,18 @@ Folders
 - 261217-00131-r05-verb-prefix-math: R05, 11
 - 261217-00132-r05-verb-prefix-world: R05, 41
 - 261217-00133-r05-verb-prefix-player: R05, 16
-- 261217-00134-r05-verb-prefix-npc: R05, 39
+- 261217-00134-r05-verb-prefix-npc: R05, 41
 - 261217-00135-r05-verb-prefix-radio: R05, 2
 - 261217-00136-r05-verb-prefix-render: R05, 30
-- 261217-00137-r06-noun-prefix-site: R06, 177
+- 261217-00137-r06-noun-prefix-site: R06, 181
 - 261217-00138-r06-noun-prefix-vehicle: R06, 12
 - 261217-00139-r06-noun-prefix-combat: R06, 19
 - 261217-00140-r06-noun-prefix-item: R06, 15
-- 261217-00141-r06-noun-prefix-invasion: R06, 124
+- 261217-00141-r06-noun-prefix-invasion: R06, 132
 - 261217-00142-r06-noun-prefix-survival: R06, 80
 - 261217-00143-r06-noun-prefix-math: R06, 3
 - 261217-00144-r06-noun-prefix-world: R06, 70
-- 261217-00145-r06-noun-prefix-player: R06, 79
+- 261217-00145-r06-noun-prefix-player: R06, 78
 - 261217-00146-r06-noun-prefix-npc: R06, 52
 - 261217-00147-r06-noun-prefix-radio: R06, 1
 - 261217-00148-r06-noun-prefix-render: R06, 72
@@ -121,7 +121,7 @@ Folders
 - 261217-00170-r09-update-chain-npc: R09, 7
 - 261217-00171-r10-teardown-chain-site: R10, 1
 - 261217-00172-r10-teardown-chain-survival: R10, 1
-- 261217-00174-r11-pool-site: R11, 31
+- 261217-00174-r11-pool-site: R11, 33
 - 261217-00175-r11-pool-vehicle: R11, 2
 - 261217-00176-r11-pool-combat: R11, 6
 - 261217-00177-r11-pool-item: R11, 7
@@ -134,7 +134,7 @@ Folders
 - 261217-00184-r11-pool-radio: R11, 1
 - 261217-00185-r11-pool-render: R11, 26
 - 261217-00186-r12-state-survival: R12, 2
-- 261217-00187-r13-global-area-site: R13, 29
+- 261217-00187-r13-global-area-site: R13, 31
 - 261217-00188-r13-global-area-vehicle: R13, 2
 - 261217-00189-r13-global-area-combat: R13, 4
 - 261217-00190-r13-global-area-item: R13, 7
@@ -250,21 +250,15 @@ Other tasks (bugs, features)
 - 261217-00230-rig-purpose: The oil rig does nothing (design, Synth picks)
 - 261217-00233-rule-numbered-files: Rule R18: numbered files, import order, no cycles
 - 261217-00234-system-call-cycles: Calls between systems in both directions
-- 261217-00247-sewer-no-flashlight-gate: Do not gate the sewers on the flashlight
-- 261217-00248-base-hard-to-find: The military base is too hard to find
 - 261217-00249-base-higher-ground: Raise the military base onto higher ground
 - 261217-00250-base-helicopters: Helicopters at the base, Chinooks drop troops
 - 261217-00251-base-humvees: Humvees with a machine gun position
-- 261217-00252-companions-fight-invaders: Companions fight invaders as well as zombies
 - 261217-00253-patrol-routes: Enemies patrol, zombies wander
-- 261217-00254-glider-stuck: The hang glider is glitchy and gets stuck
 - 261217-00255-glider-carry: Pick up the glider and move it
 - 261217-00256-nuclear-battery: A nuclear battery in the sewer powers the zombie vat
 - 261217-00257-glider-weapons: Glider machine gun and missiles from the base
 - 261217-00258-sewers-citywide: The sewers extend across the whole city
-- 261217-00259-soldier-communist-lines: Soldiers warn the player about communists
 - 261217-00260-water-plant: A water plant with communist flags, broken into
-- 261217-00261-rally-camera-clear: The rally view is blocked
 - 261217-00262-chinook-squads-claw-rockets: The Chinook drops two squads, one with claw rockets
 - 261217-00263-rally-torch-march: The torch march circles, then marches into the street
 - 261217-00264-rally-gunship-strike: Gunships strafe and blow up the march

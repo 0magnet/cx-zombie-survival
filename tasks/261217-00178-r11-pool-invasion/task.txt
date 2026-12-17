@@ -47,5 +47,5 @@ Violations
 - rally.cx:55 emblemSp: global outside the state pools
 - rally.cx:56 emblemCy: global outside the state pools
 - rally.cx:57 emblemSy: global outside the state pools
-- rally.cx:917 rallyTorchGone: global outside the state pools
-- rally.cx:918 rallyRankGone: global outside the state pools
+- rally.cx:933 rallyTorchGone: global outside the state pools
+- rally.cx:934 rallyRankGone: global outside the state pools

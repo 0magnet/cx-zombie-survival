@@ -17,5 +17,5 @@ Violations
 - player.cx:133 player: global outside the state pools
 - player.cx:69 input: global outside the state pools
 - player.cx:70 keyCodes: global outside the state pools
-- player.cx:978 axeTaken: global outside the state pools
-- player.cx:979 ammoTaken: global outside the state pools
+- player.cx:975 axeTaken: global outside the state pools
+- player.cx:976 ammoTaken: global outside the state pools

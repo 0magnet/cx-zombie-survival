@@ -994,6 +994,30 @@ const SceneRallyFight i32 = 98
 // task 00093 R02, 00141 R06
 const SceneMoleView i32 = 99
 
+// SceneSoldierWarning: beside the soldier at the base gate, nothing to shoot
+// task 00093 R02, 00141 R06
+const SceneSoldierWarning i32 = 100
+
+// SceneCompanionInvader: the red girl boss with an invader up the street in the player's view
+// task 00093 R02, 00141 R06
+const SceneCompanionInvader i32 = 101
+
+// the torch march from three more angles, for screenshots
+// task 00141 R06
+const SceneRallyHigh i32 = 102
+// task 00141 R06
+const SceneRallySide i32 = 103
+// task 00141 R06
+const SceneRallyClose i32 = 104
+// task 00141 R06
+const SceneRallyWide i32 = 105
+
+// the way to the army base: the avenue sign with the searchlights behind it, and the kiosk sign
+// task 00093 R02, 00141 R06
+const SceneBaseSignAvenue i32 = 106
+// task 00141 R06
+const SceneBaseSignKiosk i32 = 107
+
 // The torch marchers of the rally are baked figures until the player
 // shoots one or comes within RallyMarcherFightRange: then it leaves the
 // baked rally and fights as a trooper, so it can be killed like one.

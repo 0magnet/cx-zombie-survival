@@ -5,7 +5,7 @@
 set -eu
 dir=$1
 shift
-rules=${*:-R01 R02 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R13 R14 R15 R16 R18 R19}
+rules=${*:-R01 R02 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R13 R14 R15 R16 R18 R19 R22}
 here=$(cd "$(dirname "$0")" && pwd)
 inv=$(mktemp)
 trap 'rm -f "$inv"' EXIT
@@ -132,6 +132,11 @@ R19) # tests drive the real game: no unit tests
 		if [ ! -f "$d/steps.txt" ] || ! grep -q '^open /' "$d/steps.txt"; then
 			printf 'R19\ttests/%s/steps.txt:1\t%s\tdoes not open the game, so it is not a play test\n' "$n" "$n"
 		fi
+	done ;;
+R22) # the CX runtime lives in runtime/cx/<version>/, not in a game folder
+	for f in "$dir"/*.wasm "$dir"/wasm_exec*.js "$dir"/jsfs.js "$dir"/fsbridge.js "$dir"/proc.js; do
+		[ -f "$f" ] || continue; b=$(basename "$f")
+		printf 'R22\t%s:1\t%s\ta runtime file in a game source folder, move it to runtime/cx/<version>/\n' "$b" "$b"
 	done ;;
 *) echo "scan.sh: unknown rule $rule" >&2; exit 2 ;;
 esac

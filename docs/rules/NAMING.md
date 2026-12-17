@@ -106,7 +106,7 @@ global: an area load picks which models it draws, it does not rebake.
 ## What CX allows (measured 2026-12-16)
 
 Experiments in native cx built from the playground's `web` module (same
-skycoin-cx as `v7/cx.wasm`) and in the browser with `v7/cx.wasm`:
+skycoin-cx as `runtime/cx/sha1-d6d4e8abd0/cx.wasm`) and in the browser with that `cx.wasm`:
 
 - Dots in file names: allowed (`d.npc.zombie.NpcZombieMoveFon.cx` built).
 - Dots or slashes in package names: not allowed (`package npc.zombie` is a

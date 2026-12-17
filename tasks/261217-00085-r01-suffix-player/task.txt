@@ -17,7 +17,7 @@ Violations
 - player.cx:135 mouseButtonEvent: no suffix, wants Fon
 - player.cx:147 inputRead: no suffix, wants Fon
 - player.cx:173 keyDown: no suffix, wants Fof
-- player.cx:1762 weaponSelect: no suffix, wants Fon
+- player.cx:1751 weaponSelect: no suffix, wants Fon
 - player.cx:178 keyPressed: no suffix, wants Fof
 - player.cx:183 keyAxis: no suffix, wants Fof
 - player.cx:194 playerReset: no suffix, wants Fon
@@ -27,6 +27,6 @@ Violations
 - player.cx:260 playerHeal: no suffix, wants Fon
 - player.cx:265 playerUpdate: no suffix, wants Fon
 - player.cx:834 bodyStep: no suffix, wants Fon
-- player.cx:894 promptShow: no suffix, wants Fon
-- player.cx:987 nearPoint: no suffix, wants Fof
-- player.cx:993 interact: no suffix, wants Fon
+- player.cx:893 promptShow: no suffix, wants Fon
+- player.cx:984 nearPoint: no suffix, wants Fof
+- player.cx:990 interact: no suffix, wants Fon

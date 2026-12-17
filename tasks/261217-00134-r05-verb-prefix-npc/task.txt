@@ -6,7 +6,7 @@
 - Rule: R05, verbs named <System>[<Object>]<Verb>Fof|Fon. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R05
-- Count: 39 (line numbers count without the // task comments)
+- Count: 41 (line numbers count without the // task comments)
 
 Fix
 
@@ -19,19 +19,21 @@ Violations
 - protest.cx:266 marcherDraw: verb lacks system prefix Npc
 - protest.cx:42 protestReset: verb lacks system prefix Npc
 - protest.cx:64 protestUpdate: verb lacks system prefix Npc
-- survivor.cx:1010 companionsRide: verb lacks system prefix Npc
+- survivor.cx:1020 survivorFarDraw: verb lacks system prefix Npc
+- survivor.cx:1065 companionsBring: verb lacks system prefix Npc
+- survivor.cx:1094 companionsRide: verb lacks system prefix Npc
 - survivor.cx:217 panickyUpdate: verb lacks system prefix Npc
-- survivor.cx:410 survivorPanUpdate: verb lacks system prefix Npc
-- survivor.cx:459 girlBossUpdate: verb lacks system prefix Npc
-- survivor.cx:613 survivorStep: verb lacks system prefix Npc
-- survivor.cx:725 survivorsDraw: verb lacks system prefix Npc
-- survivor.cx:748 survivorPanDraw: verb lacks system prefix Npc
-- survivor.cx:767 panickyDraw: verb lacks system prefix Npc
+- survivor.cx:430 companionTargetAlive: verb lacks system prefix Npc
+- survivor.cx:443 companionTargetSpot: verb lacks system prefix Npc
+- survivor.cx:460 survivorPanUpdate: verb lacks system prefix Npc
+- survivor.cx:513 girlBossUpdate: verb lacks system prefix Npc
+- survivor.cx:697 survivorStep: verb lacks system prefix Npc
+- survivor.cx:809 survivorsDraw: verb lacks system prefix Npc
+- survivor.cx:832 survivorPanDraw: verb lacks system prefix Npc
 - survivor.cx:84 survivorsReset: verb lacks system prefix Npc
-- survivor.cx:854 girlBossDraw: verb lacks system prefix Npc
+- survivor.cx:851 panickyDraw: verb lacks system prefix Npc
 - survivor.cx:92 survivorSay: verb lacks system prefix Npc
-- survivor.cx:936 survivorFarDraw: verb lacks system prefix Npc
-- survivor.cx:981 companionsBring: verb lacks system prefix Npc
+- survivor.cx:938 girlBossDraw: verb lacks system prefix Npc
 - survivor.cx:98 survivorsUpdate: verb lacks system prefix Npc
 - zombie.cx:102 zombiesAlert: verb lacks system prefix Npc
 - zombie.cx:112 zombieHittable: verb lacks system prefix Npc

@@ -6,7 +6,7 @@
 - Rule: R01, Fof and Fon suffix on every function and its file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R01
-- Count: 39 (line numbers count without the // task comments)
+- Count: 41 (line numbers count without the // task comments)
 
 Fix
 
@@ -19,19 +19,21 @@ Violations
 - protest.cx:266 marcherDraw: no suffix, wants Fon
 - protest.cx:42 protestReset: no suffix, wants Fon
 - protest.cx:64 protestUpdate: no suffix, wants Fon
-- survivor.cx:1010 companionsRide: no suffix, wants Fon
+- survivor.cx:1020 survivorFarDraw: no suffix, wants Fon
+- survivor.cx:1065 companionsBring: no suffix, wants Fon
+- survivor.cx:1094 companionsRide: no suffix, wants Fon
 - survivor.cx:217 panickyUpdate: no suffix, wants Fon
-- survivor.cx:410 survivorPanUpdate: no suffix, wants Fon
-- survivor.cx:459 girlBossUpdate: no suffix, wants Fon
-- survivor.cx:613 survivorStep: no suffix, wants Fon
-- survivor.cx:725 survivorsDraw: no suffix, wants Fon
-- survivor.cx:748 survivorPanDraw: no suffix, wants Fon
-- survivor.cx:767 panickyDraw: no suffix, wants Fon
+- survivor.cx:430 companionTargetAlive: no suffix, wants Fof
+- survivor.cx:443 companionTargetSpot: no suffix, wants Fof
+- survivor.cx:460 survivorPanUpdate: no suffix, wants Fon
+- survivor.cx:513 girlBossUpdate: no suffix, wants Fon
+- survivor.cx:697 survivorStep: no suffix, wants Fon
+- survivor.cx:809 survivorsDraw: no suffix, wants Fon
+- survivor.cx:832 survivorPanDraw: no suffix, wants Fon
 - survivor.cx:84 survivorsReset: no suffix, wants Fon
-- survivor.cx:854 girlBossDraw: no suffix, wants Fon
+- survivor.cx:851 panickyDraw: no suffix, wants Fon
 - survivor.cx:92 survivorSay: no suffix, wants Fon
-- survivor.cx:936 survivorFarDraw: no suffix, wants Fon
-- survivor.cx:981 companionsBring: no suffix, wants Fon
+- survivor.cx:938 girlBossDraw: no suffix, wants Fon
 - survivor.cx:98 survivorsUpdate: no suffix, wants Fon
 - zombie.cx:102 zombiesAlert: no suffix, wants Fon
 - zombie.cx:112 zombieHittable: no suffix, wants Fof

@@ -20,8 +20,8 @@ Violations
 - bus.cx:50 busPointZ: no suffix, wants Fof
 - bus.cx:57 busLeave: no suffix, wants Fon
 - bus.cx:99 busUpdate: no suffix, wants Fon
-- glider.cx:177 gliderDraw: no suffix, wants Fon
+- glider.cx:109 gliderLeave: no suffix, wants Fon
+- glider.cx:140 gliderUpdate: no suffix, wants Fon
+- glider.cx:236 gliderDraw: no suffix, wants Fon
 - glider.cx:29 gliderReset: no suffix, wants Fon
 - glider.cx:34 gliderMount: no suffix, wants Fon
-- glider.cx:51 gliderLeave: no suffix, wants Fon
-- glider.cx:82 gliderUpdate: no suffix, wants Fon

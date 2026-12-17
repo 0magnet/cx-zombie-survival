@@ -6,7 +6,7 @@
 - Rule: R06, nouns named <System>[<Object>]<Noun>. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R06
-- Count: 177 (line numbers count without the // task comments)
+- Count: 181 (line numbers count without the // task comments)
 
 Fix
 
@@ -22,11 +22,11 @@ Violations
 - base.cx:16 KindTrainCar: const lacks system prefix Site
 - base.cx:17 KindBoreHole: const lacks system prefix Site
 - base.cx:18 KindPit: const lacks system prefix Site
-- base.cx:194 soldierCandidates: var lacks system prefix Site
-- base.cx:195 soldierCandidateCount: var lacks system prefix Site
-- base.cx:196 soldierCandidateWait: var lacks system prefix Site
 - base.cx:19 KindHidden: const lacks system prefix Site
 - base.cx:20 KindHut: const lacks system prefix Site
+- base.cx:210 soldierCandidates: var lacks system prefix Site
+- base.cx:211 soldierCandidateCount: var lacks system prefix Site
+- base.cx:212 soldierCandidateWait: var lacks system prefix Site
 - base.cx:22 BaseMinX: const lacks system prefix Site
 - base.cx:23 BaseMaxX: const lacks system prefix Site
 - base.cx:24 BaseMinZ: const lacks system prefix Site
@@ -40,13 +40,15 @@ Violations
 - base.cx:33 SoldierRange: const lacks system prefix Site
 - base.cx:34 SoldierCloseRange: const lacks system prefix Site
 - base.cx:36 Soldier: type lacks system prefix Site
-- base.cx:377 ModelSoldier: const lacks system prefix Site
-- base.cx:378 ModelSoldierFar: const lacks system prefix Site
+- base.cx:422 ModelSoldier: const lacks system prefix Site
+- base.cx:423 ModelSoldierFar: const lacks system prefix Site
 - base.cx:50 soldiers: var lacks system prefix Site
 - base.cx:51 soldierCount: var lacks system prefix Site
 - base.cx:52 soldierLineWait: var lacks system prefix Site
 - base.cx:53 soldierLineLast: var lacks system prefix Site
 - base.cx:58 soldierLines: var lacks system prefix Site
+- base.cx:70 soldierWarnings: var lacks system prefix Site
+- base.cx:78 soldierWarningNext: var lacks system prefix Site
 - clues.cx:10 ClueCount: const lacks system prefix Site
 - clues.cx:115 foodNames: var lacks system prefix Site
 - clues.cx:11 ClueManhole: const lacks system prefix Site
@@ -85,10 +87,12 @@ Violations
 - coast.cx:111 SignMarina: const lacks system prefix Site
 - coast.cx:112 SignCove: const lacks system prefix Site
 - coast.cx:113 SignRig: const lacks system prefix Site
-- coast.cx:115 Story: type lacks system prefix Site
-- coast.cx:131 story: var lacks system prefix Site
-- coast.cx:133 Boat: type lacks system prefix Site
-- coast.cx:147 boat: var lacks system prefix Site
+- coast.cx:116 SignBaseSouth: const lacks system prefix Site
+- coast.cx:117 SignBaseEast: const lacks system prefix Site
+- coast.cx:119 Story: type lacks system prefix Site
+- coast.cx:135 story: var lacks system prefix Site
+- coast.cx:137 Boat: type lacks system prefix Site
+- coast.cx:151 boat: var lacks system prefix Site
 - coast.cx:23 storyLines: var lacks system prefix Site
 - coast.cx:32 leninLines: var lacks system prefix Site
 - coast.cx:38 goalLines: var lacks system prefix Site
@@ -110,19 +114,19 @@ Violations
 - coast.cx:64 WaterY: const lacks system prefix Site
 - coast.cx:67 SecretFloor: const lacks system prefix Site
 - coast.cx:68 LeninX: const lacks system prefix Site
-- coast.cx:692 SceneBlastNear: const lacks system prefix Site
-- coast.cx:693 SceneZeppelinBelow: const lacks system prefix Site
-- coast.cx:694 SceneProtestScatter: const lacks system prefix Site
-- coast.cx:695 SceneCoastView: const lacks system prefix Site
-- coast.cx:696 SceneMarina: const lacks system prefix Site
-- coast.cx:697 SceneBoatRide: const lacks system prefix Site
-- coast.cx:698 SceneRigView: const lacks system prefix Site
-- coast.cx:699 SceneDrillLog: const lacks system prefix Site
+- coast.cx:698 SceneBlastNear: const lacks system prefix Site
+- coast.cx:699 SceneZeppelinBelow: const lacks system prefix Site
 - coast.cx:69 LeninZ: const lacks system prefix Site
-- coast.cx:700 SceneSecretBaseView: const lacks system prefix Site
-- coast.cx:701 SceneLeninView: const lacks system prefix Site
-- coast.cx:702 SceneLeninFight: const lacks system prefix Site
-- coast.cx:703 ScenePlayThrough: const lacks system prefix Site
+- coast.cx:700 SceneProtestScatter: const lacks system prefix Site
+- coast.cx:701 SceneCoastView: const lacks system prefix Site
+- coast.cx:702 SceneMarina: const lacks system prefix Site
+- coast.cx:703 SceneBoatRide: const lacks system prefix Site
+- coast.cx:704 SceneRigView: const lacks system prefix Site
+- coast.cx:705 SceneDrillLog: const lacks system prefix Site
+- coast.cx:706 SceneSecretBaseView: const lacks system prefix Site
+- coast.cx:707 SceneLeninView: const lacks system prefix Site
+- coast.cx:708 SceneLeninFight: const lacks system prefix Site
+- coast.cx:709 ScenePlayThrough: const lacks system prefix Site
 - coast.cx:70 PodiumTop: const lacks system prefix Site
 - coast.cx:73 BoatPierX: const lacks system prefix Site
 - coast.cx:74 BoatPierZ: const lacks system prefix Site

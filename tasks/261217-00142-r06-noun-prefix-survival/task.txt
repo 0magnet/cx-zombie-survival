@@ -14,12 +14,12 @@ Rename each noun to <System>[<Object>]<Noun> with its owning system, and move it
 
 Violations
 
-- main.cx:1019 TrailSteps: const lacks system prefix Survival
+- main.cx:1057 TrailSteps: const lacks system prefix Survival
 - main.cx:107 game: var lacks system prefix Survival
 - main.cx:12 SceneRoof: const lacks system prefix Survival
-- main.cx:1399 Perf: type lacks system prefix Survival
 - main.cx:13 SceneGlider: const lacks system prefix Survival
-- main.cx:1409 perf: var lacks system prefix Survival
+- main.cx:1437 Perf: type lacks system prefix Survival
+- main.cx:1447 perf: var lacks system prefix Survival
 - main.cx:14 SceneFinisherHead: const lacks system prefix Survival
 - main.cx:15 SceneFinisherHeart: const lacks system prefix Survival
 - main.cx:16 SceneFinisherArm: const lacks system prefix Survival

@@ -14,26 +14,26 @@ Split each declaration into its own file, named as in docs/rules/NAMING.md. Dele
 
 Violations
 
-- main.cx:1007 func sceneUnderPlace: declaration 33 of 48 in the file
-- main.cx:1019 enum Trail: declaration 34 of 48 in the file
-- main.cx:1021 func trailUpdate: declaration 35 of 48 in the file
-- main.cx:1079 func meleeDummyAdd: declaration 36 of 48 in the file
+- main.cx:1045 func sceneUnderPlace: declaration 33 of 48 in the file
+- main.cx:1057 enum Trail: declaration 34 of 48 in the file
+- main.cx:1059 func trailUpdate: declaration 35 of 48 in the file
 - main.cx:107 var game: declaration 26 of 48 in the file
-- main.cx:1090 func sceneUpdate: declaration 37 of 48 in the file
 - main.cx:109 func argumentNumber: declaration 27 of 48 in the file
-- main.cx:1166 func regionUpdate: declaration 38 of 48 in the file
-- main.cx:1192 func boolNumber: declaration 39 of 48 in the file
-- main.cx:1199 func hudSend: declaration 40 of 48 in the file
+- main.cx:1117 func meleeDummyAdd: declaration 36 of 48 in the file
+- main.cx:1128 func sceneUpdate: declaration 37 of 48 in the file
+- main.cx:1204 func regionUpdate: declaration 38 of 48 in the file
+- main.cx:1230 func boolNumber: declaration 39 of 48 in the file
+- main.cx:1237 func hudSend: declaration 40 of 48 in the file
 - main.cx:123 func worldReset: declaration 28 of 48 in the file
-- main.cx:1246 func main: declaration 41 of 48 in the file
-- main.cx:1375 func pickupsDraw: declaration 42 of 48 in the file
-- main.cx:1399 type Perf: declaration 43 of 48 in the file
-- main.cx:1409 var perf: declaration 44 of 48 in the file
-- main.cx:1411 func perfAdd: declaration 45 of 48 in the file
-- main.cx:1435 func roundI: declaration 46 of 48 in the file
-- main.cx:1444 func invasionSceneStart: declaration 47 of 48 in the file
-- main.cx:1466 func invasionStage: declaration 48 of 48 in the file
+- main.cx:1284 func main: declaration 41 of 48 in the file
+- main.cx:1413 func pickupsDraw: declaration 42 of 48 in the file
+- main.cx:1437 type Perf: declaration 43 of 48 in the file
+- main.cx:1447 var perf: declaration 44 of 48 in the file
+- main.cx:1449 func perfAdd: declaration 45 of 48 in the file
+- main.cx:1473 func roundI: declaration 46 of 48 in the file
+- main.cx:1482 func invasionSceneStart: declaration 47 of 48 in the file
 - main.cx:14 enum SceneFinisher: declaration 2 of 48 in the file
+- main.cx:1504 func invasionStage: declaration 48 of 48 in the file
 - main.cx:19 enum SceneGliderNo: declaration 3 of 48 in the file
 - main.cx:20 enum SceneGlider: declaration 4 of 48 in the file
 - main.cx:221 func zombiesClear: declaration 29 of 48 in the file

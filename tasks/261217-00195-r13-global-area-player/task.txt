@@ -17,5 +17,5 @@ Violations
 - player.cx:133 player: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - player.cx:69 input: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
 - player.cx:70 keyCodes: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- player.cx:978 axeTaken: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
-- player.cx:979 ammoTaken: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- player.cx:975 axeTaken: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea
+- player.cx:976 ammoTaken: unclassified global, not in SurvivalStateGlobal or SurvivalStateArea

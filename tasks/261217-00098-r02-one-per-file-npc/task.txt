@@ -6,7 +6,7 @@
 - Rule: R02, one function, type, enum or constant group per file. See docs/rules/RULES.md.
 - Plan step: 6 of docs/rules/REFACTOR-PLAN.md
 - Found by: scripts/scan.sh v8 R02
-- Count: 69 (line numbers count without the // task comments)
+- Count: 71 (line numbers count without the // task comments)
 
 Fix
 
@@ -26,31 +26,33 @@ Violations
 - protest.cx:40 var protestScattered: declaration 8 of 13 in the file
 - protest.cx:42 func protestReset: declaration 9 of 13 in the file
 - protest.cx:64 func protestUpdate: declaration 10 of 13 in the file
-- survivor.cx:1010 func companionsRide: declaration 26 of 26 in the file
-- survivor.cx:14 enum SurvivorGirl: declaration 2 of 26 in the file
-- survivor.cx:15 enum Hair: declaration 3 of 26 in the file
-- survivor.cx:19 enum PanTier: declaration 4 of 26 in the file
-- survivor.cx:217 func panickyUpdate: declaration 16 of 26 in the file
-- survivor.cx:23 enum Order: declaration 5 of 26 in the file
-- survivor.cx:26 enum Burst: declaration 6 of 26 in the file
-- survivor.cx:35 enum SurvivorStart: declaration 7 of 26 in the file
-- survivor.cx:40 enum GirlBossRed: declaration 8 of 26 in the file
-- survivor.cx:410 func survivorPanUpdate: declaration 17 of 26 in the file
-- survivor.cx:42 enum GirlBossBlue: declaration 9 of 26 in the file
-- survivor.cx:459 func girlBossUpdate: declaration 18 of 26 in the file
-- survivor.cx:45 type Survivor: declaration 10 of 26 in the file
-- survivor.cx:613 func survivorStep: declaration 19 of 26 in the file
-- survivor.cx:725 func survivorsDraw: declaration 20 of 26 in the file
-- survivor.cx:748 func survivorPanDraw: declaration 21 of 26 in the file
-- survivor.cx:767 func panickyDraw: declaration 22 of 26 in the file
-- survivor.cx:81 var survivors: declaration 11 of 26 in the file
-- survivor.cx:82 var survivorCount: declaration 12 of 26 in the file
-- survivor.cx:84 func survivorsReset: declaration 13 of 26 in the file
-- survivor.cx:854 func girlBossDraw: declaration 23 of 26 in the file
-- survivor.cx:92 func survivorSay: declaration 14 of 26 in the file
-- survivor.cx:936 func survivorFarDraw: declaration 24 of 26 in the file
-- survivor.cx:981 func companionsBring: declaration 25 of 26 in the file
-- survivor.cx:98 func survivorsUpdate: declaration 15 of 26 in the file
+- survivor.cx:1020 func survivorFarDraw: declaration 26 of 28 in the file
+- survivor.cx:1065 func companionsBring: declaration 27 of 28 in the file
+- survivor.cx:1094 func companionsRide: declaration 28 of 28 in the file
+- survivor.cx:14 enum SurvivorGirl: declaration 2 of 28 in the file
+- survivor.cx:15 enum Hair: declaration 3 of 28 in the file
+- survivor.cx:19 enum PanTier: declaration 4 of 28 in the file
+- survivor.cx:217 func panickyUpdate: declaration 16 of 28 in the file
+- survivor.cx:23 enum Order: declaration 5 of 28 in the file
+- survivor.cx:26 enum Burst: declaration 6 of 28 in the file
+- survivor.cx:35 enum SurvivorStart: declaration 7 of 28 in the file
+- survivor.cx:40 enum GirlBossRed: declaration 8 of 28 in the file
+- survivor.cx:42 enum GirlBossBlue: declaration 9 of 28 in the file
+- survivor.cx:430 func companionTargetAlive: declaration 17 of 28 in the file
+- survivor.cx:443 func companionTargetSpot: declaration 18 of 28 in the file
+- survivor.cx:45 type Survivor: declaration 10 of 28 in the file
+- survivor.cx:460 func survivorPanUpdate: declaration 19 of 28 in the file
+- survivor.cx:513 func girlBossUpdate: declaration 20 of 28 in the file
+- survivor.cx:697 func survivorStep: declaration 21 of 28 in the file
+- survivor.cx:809 func survivorsDraw: declaration 22 of 28 in the file
+- survivor.cx:81 var survivors: declaration 11 of 28 in the file
+- survivor.cx:82 var survivorCount: declaration 12 of 28 in the file
+- survivor.cx:832 func survivorPanDraw: declaration 23 of 28 in the file
+- survivor.cx:84 func survivorsReset: declaration 13 of 28 in the file
+- survivor.cx:851 func panickyDraw: declaration 24 of 28 in the file
+- survivor.cx:92 func survivorSay: declaration 14 of 28 in the file
+- survivor.cx:938 func girlBossDraw: declaration 25 of 28 in the file
+- survivor.cx:98 func survivorsUpdate: declaration 15 of 28 in the file
 - zombie.cx:102 func zombiesAlert: declaration 15 of 33 in the file
 - zombie.cx:112 func zombieHittable: declaration 16 of 33 in the file
 - zombie.cx:118 func zombieDamage: declaration 17 of 33 in the file

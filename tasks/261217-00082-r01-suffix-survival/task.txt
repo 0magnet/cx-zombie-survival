@@ -14,20 +14,20 @@ Rename each function with the suffix the scan asks for (Fon writes state, draws,
 
 Violations
 
-- main.cx:1007 sceneUnderPlace: no suffix, wants Fon
-- main.cx:1021 trailUpdate: no suffix, wants Fon
-- main.cx:1079 meleeDummyAdd: no suffix, wants Fon
-- main.cx:1090 sceneUpdate: no suffix, wants Fon
+- main.cx:1045 sceneUnderPlace: no suffix, wants Fon
+- main.cx:1059 trailUpdate: no suffix, wants Fon
 - main.cx:109 argumentNumber: no suffix, wants Fof
-- main.cx:1166 regionUpdate: no suffix, wants Fon
-- main.cx:1192 boolNumber: no suffix, wants Fof
-- main.cx:1199 hudSend: no suffix, wants Fon
+- main.cx:1117 meleeDummyAdd: no suffix, wants Fon
+- main.cx:1128 sceneUpdate: no suffix, wants Fon
+- main.cx:1204 regionUpdate: no suffix, wants Fon
+- main.cx:1230 boolNumber: no suffix, wants Fof
+- main.cx:1237 hudSend: no suffix, wants Fon
 - main.cx:123 worldReset: no suffix, wants Fon
-- main.cx:1375 pickupsDraw: no suffix, wants Fon
-- main.cx:1411 perfAdd: no suffix, wants Fon
-- main.cx:1435 roundI: no suffix, wants Fof
-- main.cx:1444 invasionSceneStart: no suffix, wants Fon
-- main.cx:1466 invasionStage: no suffix, wants Fon
+- main.cx:1413 pickupsDraw: no suffix, wants Fon
+- main.cx:1449 perfAdd: no suffix, wants Fon
+- main.cx:1473 roundI: no suffix, wants Fof
+- main.cx:1482 invasionSceneStart: no suffix, wants Fon
+- main.cx:1504 invasionStage: no suffix, wants Fon
 - main.cx:221 zombiesClear: no suffix, wants Fon
 - main.cx:233 playerPlace: no suffix, wants Fon
 - main.cx:242 survivorPlace: no suffix, wants Fon

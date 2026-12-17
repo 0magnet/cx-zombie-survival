@@ -59,13 +59,13 @@ the tests then guard the refactor against bringing them back:
   burns and explodes when hit.
 - 00230 (what the rig is for) waits for Synth's pick.
 
-## Step 2: inline the one and two use functions (R14)
+## Step 2 (done): inline the one and two use functions (R14)
 
 Inline the 174 functions that `R14` lists into their callers, one
 source file per commit. Functions 468 to about 294. Doing this first
 means the later renames and splits touch fewer functions.
 
-## Step 2b: Synth's second bug batch
+## Step 2b (done): Synth's second bug batch
 
 Synth, 2026-12-16: bugs and small changes from his second batch, one task
 folder each: 00247 (no flashlight gate on the sewers), 00248 (the base is
@@ -73,6 +73,33 @@ hard to find), 00252 (companions fight invaders), 00254 (the glider
 sticks), 00259 (the soldiers' communist lines, verbatim), 00261 (the rally
 camera). His features from the same batch (00249 to 00251, 00253, 00255
 to 00258, 00260) are built after step 8.
+
+## Step 2c (done): task folders and the runtime folder (R21, R22)
+
+Synth 6888: every task is a folder `tasks/yymmdd-NNNNN-name/` with a
+plain text `task.txt`; the old four digit files became folders 00001 to
+00076. Synth 6884: `cx.wasm` and the runtime scripts moved out of the
+version folders into `runtime/cx/sha1-d6d4e8abd0/`, which v1 to v8 all
+load. `scripts/scan-tasks.sh` and `scripts/scan.sh v8 R22` keep it so,
+and the sweep fails on either.
+
+## Step 2d: split v8 into numbered files, one declaration each (R18, R02, R03)
+
+Synth 6886: "the files should be prefixed with NN-NN etc scheme for
+project.system and import order; for all; even retroactively and max
+of one object per file". Done now, before the steps below, one system
+per commit in import order: each declaration goes to its own file
+`SS-FF-survival.<system>[.<object>].<Name>.cx`, systems numbered in
+import order, the call cycles broken (task 00234 and the r18 tasks), and
+`files.txt` lists them in that order. The full suite and the sweep run
+before each merge to main. The names inside stay as they are until step
+6 renames them (step 6 then renames files, it no longer splits them).
+
+## Step 2e: v1 to v7 split the same way
+
+First each of v1 to v7 gets the `files.txt` folder loader of v8 step 1,
+then the same split. Each version must still pass its own suite; one
+that cannot is left as it is and reported to Synth.
 
 ## Step 3: main calls init, update and teardown (R08, R09, R10)
 
@@ -107,22 +134,19 @@ Text tables go to `SurvivalStateGlobal`; `SurvivalSayFon(table, line)`
 is the one place that formats them. `survivorSay` and the other say
 verbs pass indexes. R16 9 to 0.
 
-## Step 6: packages, names, numbers and one thing per file (R01 to R07, R15, R18)
+## Step 6: packages and names (R01, R04 to R07, R15)
 
 One system per commit, same order as step 4:
 
 1. move its functions to `package <system>` and its nouns to `package state`,
 2. rename them to the `NAMING.md` scheme with the Fof or Fon suffix,
-3. split them into one file each, `SS-FF-survival.<system>[.<object>].<Name>.cx`,
-   numbered in import and dependency order, and break the call cycles
-   (task 00234 and the r18 tasks),
+3. rename their files to match (the split itself is step 2d),
 4. update every caller and `files.txt`.
 
-After the last system the 26 v7 files are gone. Target: about 300 verb
-files, 55 type files (26 types, about 25 pools, the 3 state types) and
-about 80 enum and constant group files, so about 435 files in all.
-R01 467, R02 827, R03 26, R04 26, R05 467, R06 672, R07 32, R15 10 and
-R18 30 (26 file names, 4 functions in call cycles) to 0.
+Target after step 2d: about 300 verb files, 55 type files (26 types,
+about 25 pools, the 3 state types) and about 80 enum and constant
+group files, so about 435 files in all.
+Step 6 takes R01, R04 to R07 and R15 to 0.
 
 ## Step 7: save and load (R13)
 

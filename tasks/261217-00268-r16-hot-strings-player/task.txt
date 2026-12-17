@@ -14,4 +14,4 @@ Pass a table index instead of a str; format text only in SurvivalSayFon. Delete 
 
 Violations
 
-- player.cx:993 interact: str value formatted on the frame path
+- player.cx:990 interact: str value formatted on the frame path

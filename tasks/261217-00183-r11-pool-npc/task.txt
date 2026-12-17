@@ -19,11 +19,11 @@ Violations
 - protest.cx:38 protestGroups: global outside the state pools
 - protest.cx:39 marchers: global outside the state pools
 - protest.cx:40 protestScattered: global outside the state pools
-- survivor.cx:767 panickyDraw: local struct instance outside a pool
+- survivor.cx:1020 survivorFarDraw: local struct instance outside a pool
 - survivor.cx:81 survivors: global outside the state pools
 - survivor.cx:82 survivorCount: global outside the state pools
-- survivor.cx:854 girlBossDraw: local struct instance outside a pool
-- survivor.cx:936 survivorFarDraw: local struct instance outside a pool
+- survivor.cx:851 panickyDraw: local struct instance outside a pool
+- survivor.cx:938 girlBossDraw: local struct instance outside a pool
 - zombie.cx:49 zombies: global outside the state pools
 - zombie.cx:52 preyX: global outside the state pools
 - zombie.cx:53 preyY: global outside the state pools

@@ -20,8 +20,8 @@ Violations
 - bus.cx:50 busPointZ: verb lacks system prefix Vehicle
 - bus.cx:57 busLeave: verb lacks system prefix Vehicle
 - bus.cx:99 busUpdate: verb lacks system prefix Vehicle
-- glider.cx:177 gliderDraw: verb lacks system prefix Vehicle
+- glider.cx:109 gliderLeave: verb lacks system prefix Vehicle
+- glider.cx:140 gliderUpdate: verb lacks system prefix Vehicle
+- glider.cx:236 gliderDraw: verb lacks system prefix Vehicle
 - glider.cx:29 gliderReset: verb lacks system prefix Vehicle
 - glider.cx:34 gliderMount: verb lacks system prefix Vehicle
-- glider.cx:51 gliderLeave: verb lacks system prefix Vehicle
-- glider.cx:82 gliderUpdate: verb lacks system prefix Vehicle
