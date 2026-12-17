@@ -4,10 +4,10 @@ package main
 // kind, if it was added.
 // task 00084 R01 Fon, 00132 R05
 func solidLastSet(solid bool, kind i32) {
-	global solids, solidCount, solidAdded
-	if !solidAdded {
+	global survivalState
+	if !survivalState.area.solidAdded {
 		return
 	}
-	solids[solidCount - 1].solid = solid
-	solids[solidCount - 1].kind = kind
+	survivalState.area.solids[survivalState.area.solidCount - 1].solid = solid
+	survivalState.area.solids[survivalState.area.solidCount - 1].kind = kind
 }

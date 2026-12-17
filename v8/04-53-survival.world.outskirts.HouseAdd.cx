@@ -5,13 +5,13 @@ package main
 // road, and toward tells which side that is: 1 for +z, -1 for -z.
 // task 00084 R01 Fon, 00132 R05
 func houseAdd(x0 f32, z0 f32, w f32, d f32, r f32, g f32, b f32, front f32, toward f32) {
-	global solids, solidCount, solidAdded
+	global survivalState
 	solidAdd(x0, z0, w, d, 0.0, 3.4, r, g, b, MaterialPlain, KindBox)
 	// the pitched roof, a gable that does not block
 	solidAdd(x0, z0, w, d, 3.4, 2.3, 0.42, 0.3, 0.28, MaterialRoof, KindGable)
-	if solidAdded {
-		solids[solidCount - 1].solid = false
-		solids[solidCount - 1].alongX = true
+	if survivalState.area.solidAdded {
+		survivalState.area.solids[survivalState.area.solidCount - 1].solid = false
+		survivalState.area.solids[survivalState.area.solidCount - 1].alongX = true
 	}
 	middle := x0 + w * 0.5
 	out := front + toward * 0.06

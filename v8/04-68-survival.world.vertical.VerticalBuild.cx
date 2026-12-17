@@ -7,8 +7,8 @@ package main
 // the end of the ledge reaches the hotel roof with its workbench.
 // task 00084 R01 Fon, 00132 R05
 func verticalBuild() {
-	global ladderCount
-	ladderCount = 0
+	global survivalState
+	survivalState.area.ladderCount = 0
 	// The fire escape on the east face of the Bellmore (x -8), three
 	// landings and four ladders, the last one up to the roof at 16 m.
 	gratingAdd(-8.0, 11.0, 1.3, 10.0, 4.0)

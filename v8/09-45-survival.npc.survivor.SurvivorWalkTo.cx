@@ -4,7 +4,7 @@ package main
 // she heads for a ladder up, and with none in reach she says she waits.
 // task 00086 R01 Fon, 00134 R05
 func survivorWalkTo(i i32, x f32, y f32, z f32, speed f32, dt f32) {
-	global survivors, solids, ladderX, ladderZ, ladderBottom, ladderTop, ladderCount
+	global survivors, survivalState
 	var sy f32 = survivors[i].y
 	if y > sy + 1.5 && survivors[i].found {
 		// steers a companion whose target is above her to a
@@ -19,9 +19,9 @@ func survivorWalkTo(i i32, x f32, y f32, z f32, speed f32, dt f32) {
 		var best i32 = -1
 		var bestDistance f32 = 30.0
 		var ladderForL i32
-		for ladderForL = 0; ladderForL < ladderCount; ladderForL++ {
-			if f32.abs(ladderBottom[ladderForL] - survivorUpwardSy) < 0.7 && ladderTop[ladderForL] <= y + 0.7 {
-				d := lengthXZ(ladderX[ladderForL] - sx, ladderZ[ladderForL] - sz)
+		for ladderForL = 0; ladderForL < survivalState.area.ladderCount; ladderForL++ {
+			if f32.abs(survivalState.area.ladderBottom[ladderForL] - survivorUpwardSy) < 0.7 && survivalState.area.ladderTop[ladderForL] <= y + 0.7 {
+				d := lengthXZ(survivalState.area.ladderX[ladderForL] - sx, survivalState.area.ladderZ[ladderForL] - sz)
 				if d < bestDistance {
 					best = ladderForL
 					bestDistance = d
@@ -38,8 +38,8 @@ func survivorWalkTo(i i32, x f32, y f32, z f32, speed f32, dt f32) {
 			}
 			survivorUpward = false
 		} else {
-			var lx f32 = ladderX[l]
-			var lz f32 = ladderZ[l]
+			var lx f32 = survivalState.area.ladderX[l]
+			var lz f32 = survivalState.area.ladderZ[l]
 			if lengthXZ(lx - sx, lz - sz) < 0.5 {
 				survivors[i].climb = true
 				survivors[i].ladder = l
@@ -62,7 +62,7 @@ func survivorWalkTo(i i32, x f32, y f32, z f32, speed f32, dt f32) {
 					if blocked && survivorUpwardSy > survivorWalkSy + 0.5 {
 						k := solidAt(survivorWalkSx + dx / d * 0.6, survivorWalkSz + dz / d * 0.6, 0.2, survivorWalkSy + 0.3, survivorWalkSy + 2.7)
 						if k >= 0 {
-							var top f32 = solids[k].y1
+							var top f32 = survivalState.area.solids[k].y1
 							if top - survivorWalkSy < 2.7 && solidAt(survivorWalkSx + dx / d * 0.8, survivorWalkSz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
 								survivors[i].y = top
 								nx = survivorWalkSx + dx / d * 0.8
@@ -100,7 +100,7 @@ func survivorWalkTo(i i32, x f32, y f32, z f32, speed f32, dt f32) {
 		if blocked && y > survivorWalkSy + 0.5 {
 			k := solidAt(sx + dx / d * 0.6, sz + dz / d * 0.6, 0.2, survivorWalkSy + 0.3, survivorWalkSy + 2.7)
 			if k >= 0 {
-				var top f32 = solids[k].y1
+				var top f32 = survivalState.area.solids[k].y1
 				if top - survivorWalkSy < 2.7 && solidAt(sx + dx / d * 0.8, sz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
 					survivors[i].y = top
 					nx = sx + dx / d * 0.8

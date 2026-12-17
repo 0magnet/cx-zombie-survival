@@ -4,16 +4,16 @@ package main
 // solid box is, up to limit.
 // task 00084 R01 Fof, 00132 R05
 func rayHitDistance(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, limit f32) f32 {
-	global solids, solidCount
+	global survivalState
 	best := limit
 	var i i32
-	for i = 0; i < solidCount; i++ {
-		if solids[i].solid {
+	for i = 0; i < survivalState.area.solidCount; i++ {
+		if survivalState.area.solids[i].solid {
 			// where the ray enters and leaves the box; a ray that starts
 			// inside hits at 0
-			ax, bx := slabEnter(ox, dx, solids[i].x0, solids[i].x1)
-			ay, by := slabEnter(oy, dy, solids[i].y0, solids[i].y1)
-			az, bz := slabEnter(oz, dz, solids[i].z0, solids[i].z1)
+			ax, bx := slabEnter(ox, dx, survivalState.area.solids[i].x0, survivalState.area.solids[i].x1)
+			ay, by := slabEnter(oy, dy, survivalState.area.solids[i].y0, survivalState.area.solids[i].y1)
+			az, bz := slabEnter(oz, dz, survivalState.area.solids[i].z0, survivalState.area.solids[i].z1)
 			enter := f32.max(ax, f32.max(ay, az))
 			leave := f32.min(bx, f32.min(by, bz))
 			if enter <= leave && leave >= 0.0 {

@@ -4,21 +4,21 @@ package main
 // yaw, lettered with neon sign k, and its colored light in front.
 // task 00084 R01 Fon, 00132 R05
 func neonAdd(k i32, x f32, y f32, z f32, yaw f32, w f32, h f32, r f32, g f32, b f32, radius f32) {
-	global neonX, neonY, neonZ, neonYaw, neonW, neonH, neonR, neonG, neonB, neonCount
-	if neonCount >= NeonMax {
+	global survivalState
+	if survivalState.area.neonCount >= NeonMax {
 		return
 	}
-	var n i32 = neonCount
-	neonX[n] = x
-	neonY[n] = y
-	neonZ[n] = z
-	neonYaw[n] = yaw
-	neonW[n] = w
-	neonH[n] = h
-	neonR[n] = r
-	neonG[n] = g
-	neonB[n] = b
-	neonCount++
+	var n i32 = survivalState.area.neonCount
+	survivalState.area.neonX[n] = x
+	survivalState.area.neonY[n] = y
+	survivalState.area.neonZ[n] = z
+	survivalState.area.neonYaw[n] = yaw
+	survivalState.area.neonW[n] = w
+	survivalState.area.neonH[n] = h
+	survivalState.area.neonR[n] = r
+	survivalState.area.neonG[n] = g
+	survivalState.area.neonB[n] = b
+	survivalState.area.neonCount++
 	power := 1.6
 	if k == 6 {
 		power = -1.6

@@ -2,16 +2,16 @@ package main
 
 // task 00084 R01 Fon, 00132 R05
 func solidAdd(x0 f32, z0 f32, w f32, d f32, y0 f32, h f32, r f32, g f32, b f32, material f32, kind i32) {
-	global solids, solidCount, solidAdded
-	if solidCount >= SolidMax {
-		if solidAdded {
+	global survivalState
+	if survivalState.area.solidCount >= SolidMax {
+		if survivalState.area.solidAdded {
 			printf("@log the solid list is full at %d\n", SolidMax)
 		}
-		solidAdded = false
+		survivalState.area.solidAdded = false
 		return
 	}
-	i := solidCount
-	solids[i] = Solid{x0: x0, y0: y0, z0: z0, x1: x0 + w, y1: y0 + h, z1: z0 + d, r: r, g: g, b: b, material: material, kind: kind, solid: true, alongX: w > d}
-	solidCount++
-	solidAdded = true
+	i := survivalState.area.solidCount
+	survivalState.area.solids[i] = Solid{x0: x0, y0: y0, z0: z0, x1: x0 + w, y1: y0 + h, z1: z0 + d, r: r, g: g, b: b, material: material, kind: kind, solid: true, alongX: w > d}
+	survivalState.area.solidCount++
+	survivalState.area.solidAdded = true
 }

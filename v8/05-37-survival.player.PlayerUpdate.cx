@@ -2,7 +2,7 @@ package main
 
 // task 00085 R01 Fon, 00133 R05
 func playerUpdate(dt f32) {
-	global player, zombies, zombieCount, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, solids, ladderX, ladderZ, ladderCount, gridStart, gridItems, survivalState
+	global player, zombies, zombieCount, survivalState
 	player.hurt = f32.max(0.0, player.hurt - dt * 0.9)
 	player.dip = f32.max(0.0, player.dip - dt * 3.0)
 	player.muzzle = f32.max(0.0, player.muzzle - dt)
@@ -111,8 +111,8 @@ func playerUpdate(dt f32) {
 		// ladderMove: W climbs, S goes down, Space jumps off backwards. At the top
 		// the player steps off as in a climb, at the foot they stand.
 		var l i32 = player.ladder
-		var faceX f32 = ladderFaceX[l]
-		var faceZ f32 = ladderFaceZ[l]
+		var faceX f32 = survivalState.area.ladderFaceX[l]
+		var faceZ f32 = survivalState.area.ladderFaceZ[l]
 		if keyPressed(KeyJump) {
 			player.vx = 0.0 - faceX * 3.5
 			player.vz = 0.0 - faceZ * 3.5
@@ -130,16 +130,16 @@ func playerUpdate(dt f32) {
 			}
 			player.y = player.y + up * speed * dt
 			player.bob = player.bob + f32.abs(up) * dt * 7.0
-			var top f32 = ladderTop[l]
-			var bottom f32 = ladderBottom[l]
+			var top f32 = survivalState.area.ladderTop[l]
+			var bottom f32 = survivalState.area.ladderBottom[l]
 			if player.y >= top {
 				player.y = top
 				player.fromX = player.x
 				player.fromY = top - 0.4
 				player.fromZ = player.z
-				player.toX = ladderExitX[l]
+				player.toX = survivalState.area.ladderExitX[l]
 				player.toY = top
-				player.toZ = ladderExitZ[l]
+				player.toZ = survivalState.area.ladderExitZ[l]
 				player.state = StateClimb
 				player.stateTime = 0.3
 				printf("@ev ladder top %d\n", l)
@@ -209,7 +209,7 @@ func playerUpdate(dt f32) {
 						hangEnded = true
 					}
 					if !hangEnded {
-						if f32.abs(solids[k].y1 - top) > 0.12 {
+						if f32.abs(survivalState.area.solids[k].y1 - top) > 0.12 {
 							hangEnded = true
 						}
 						if !hangEnded {
@@ -311,13 +311,13 @@ func playerUpdate(dt f32) {
 				ladderGrabTryFz := forwardZ()
 				var l i32
 				ladderGrabTry = false
-				for l = 0; !ladderGrabTry && l < ladderCount; l++ {
-					if lengthXZ(player.x - ladderX[l], player.z - ladderZ[l]) < 0.6 && player.y > ladderBottom[l] - 0.4 && player.y < ladderTop[l] - 0.5 && ladderGrabTryFx * ladderFaceX[l] + ladderGrabTryFz * ladderFaceZ[l] > 0.5 {
+				for l = 0; !ladderGrabTry && l < survivalState.area.ladderCount; l++ {
+					if lengthXZ(player.x - survivalState.area.ladderX[l], player.z - survivalState.area.ladderZ[l]) < 0.6 && player.y > survivalState.area.ladderBottom[l] - 0.4 && player.y < survivalState.area.ladderTop[l] - 0.5 && ladderGrabTryFx * survivalState.area.ladderFaceX[l] + ladderGrabTryFz * survivalState.area.ladderFaceZ[l] > 0.5 {
 						player.state = StateLadder
 						player.stateTime = 0.0
 						player.ladder = l
-						player.x = ladderX[l]
-						player.z = ladderZ[l]
+						player.x = survivalState.area.ladderX[l]
+						player.z = survivalState.area.ladderZ[l]
 						player.vx = 0.0
 						player.vy = 0.0
 						player.vz = 0.0
@@ -343,17 +343,17 @@ func playerUpdate(dt f32) {
 					if k < 0 {
 						ledgeGrabTry = false
 					} else {
-						var top f32 = solids[k].y1
+						var top f32 = survivalState.area.solids[k].y1
 						rise := top - player.y
 						if rise < 1.55 || rise > 2.3 {
 							ledgeGrabTry = false
 						} else if solidAt(px, pz, 0.2, top + 0.05, top + 1.6) >= 0 {
 							ledgeGrabTry = false
 						} else {
-							var x0 f32 = solids[k].x0
-							var x1 f32 = solids[k].x1
-							var z0 f32 = solids[k].z0
-							var z1 f32 = solids[k].z1
+							var x0 f32 = survivalState.area.solids[k].x0
+							var x1 f32 = survivalState.area.solids[k].x1
+							var z0 f32 = survivalState.area.solids[k].z0
+							var z1 f32 = survivalState.area.solids[k].z1
 							ox := f32.max(x0 - player.x, player.x - x1)
 							oz := f32.max(z0 - player.z, player.z - z1)
 							normalX := 0.0
@@ -415,7 +415,7 @@ func playerUpdate(dt f32) {
 				if k < 0 {
 					parkourStart = false
 				} else {
-					var top f32 = solids[k].y1
+					var top f32 = survivalState.area.solids[k].y1
 					rise := top - player.y
 					parkourStartFx := forwardX()
 					parkourStartFz := forwardZ()
@@ -520,20 +520,20 @@ func playerUpdate(dt f32) {
 							// is the solid whose top the body at x y z stands on, or -1.
 							var solidUnder i32
 							cell := gridCellX(player.x) * GridCellsZ + gridCellZ(player.z)
-							last := gridStart[cell + 1]
+							last := survivalState.area.gridStart[cell + 1]
 							var solidUnderK i32
 							solidUnder = -1
-							for solidUnderK = gridStart[cell]; solidUnder == -1 && solidUnderK < last; solidUnderK++ {
-								i := gridItems[solidUnderK]
-								if player.x + 0.1 > solids[i].x0 && player.x - 0.1 < solids[i].x1 && player.z + 0.1 > solids[i].z0 && player.z - 0.1 < solids[i].z1 {
-									if f32.abs(solids[i].y1 - player.y) < 0.05 {
+							for solidUnderK = survivalState.area.gridStart[cell]; solidUnder == -1 && solidUnderK < last; solidUnderK++ {
+								i := survivalState.area.gridItems[solidUnderK]
+								if player.x + 0.1 > survivalState.area.solids[i].x0 && player.x - 0.1 < survivalState.area.solids[i].x1 && player.z + 0.1 > survivalState.area.solids[i].z0 && player.z - 0.1 < survivalState.area.solids[i].z1 {
+									if f32.abs(survivalState.area.solids[i].y1 - player.y) < 0.05 {
 										solidUnder = i
 									}
 								}
 							}
 							k := solidUnder
 							if k >= 0 {
-								kind = solids[k].kind
+								kind = survivalState.area.solids[k].kind
 							}
 							if !(kind == player.surface) {
 								player.surface = kind

@@ -2,8 +2,8 @@ package main
 
 // task 00084 R01 Fon, 00132 R05, 00181 R11
 func solidDraw(i i32, centerX f32, centerZ f32, time f32) {
-	global solids
-	var s Solid = solids[i]
+	global survivalState
+	var s Solid = survivalState.area.solids[i]
 	w := s.x1 - s.x0
 	h := s.y1 - s.y0
 	d := s.z1 - s.z0

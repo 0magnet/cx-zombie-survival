@@ -1,4 +1,0 @@
-package main
-
-// task 00144 R06, 00181 R11, 00194 R13
-var gridStart [4027]i32

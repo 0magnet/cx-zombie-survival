@@ -4,8 +4,8 @@ package main
 // names on the signs are made up.
 // task 00084 R01 Fon, 00132 R05
 func nightBuild() {
-	global neonCount
-	neonCount = 0
+	global survivalState
+	survivalState.area.neonCount = 0
 	// the roof of the start tower: a caged bulb over the stairs door and
 	// a red beacon on the water tank
 	decorAdd(-33.98, -36.8, 0.14, 0.6, RoofHeight + 2.55, 0.16, 1.0, 0.8, 0.5, MaterialGlow)

@@ -6,7 +6,7 @@ import "sys/gl"
 // The city never moves, so it is built once and drawn in one call.
 // task 00084 R01 Fon, 00132 R05
 func worldMeshBuild() {
-	global solids, solidCount, survivalState
+	global survivalState
 	var captureBeginEmpty []ui8
 	survivalState.shared.capture.bytes = captureBeginEmpty
 	survivalState.shared.capture.vertices = 0
@@ -22,9 +22,9 @@ func worldMeshBuild() {
 	partDraw(0.0, -6.5, (ShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 1.0, 300.0 - ShoreZ, 0.0, 0.2, 0.2, 0.18, MaterialPlain)
 	partDraw(0.0, WaterY - 0.06, (ShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 0.12, 300.0 - ShoreZ, 0.0, 0.1, 0.13, 0.12, MaterialWater)
 	var i i32
-	for i = 0; i < solidCount; i++ {
-		centerX := (solids[i].x0 + solids[i].x1) * 0.5
-		centerZ := (solids[i].z0 + solids[i].z1) * 0.5
+	for i = 0; i < survivalState.area.solidCount; i++ {
+		centerX := (survivalState.area.solids[i].x0 + survivalState.area.solids[i].x1) * 0.5
+		centerZ := (survivalState.area.solids[i].z0 + survivalState.area.solids[i].z1) * 0.5
 		solidDraw(i, centerX, centerZ, 0.0)
 	}
 	// uploads what was captured as the world mesh.

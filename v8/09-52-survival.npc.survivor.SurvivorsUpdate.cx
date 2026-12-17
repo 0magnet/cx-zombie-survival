@@ -2,7 +2,7 @@ package main
 
 // task 00086 R01 Fon, 00134 R05, 00218 R16
 func survivorsUpdate(dt f32) {
-	global survivors, survivorCount, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, player, zombies, zombieCount, troopers
+	global survivors, survivorCount, player, zombies, zombieCount, troopers, survivalState
 	if keyPressed(KeyFollow) {
 		// gives an order to every found survivor in earshot. The
 		// panicky type does as told, the girl boss the opposite.
@@ -86,15 +86,15 @@ func survivorsUpdate(dt f32) {
 		} else if survivors[i].climb {
 			// moves a companion up her ladder and off the top.
 			var l i32 = survivors[i].ladder
-			survivors[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+			survivors[i].yaw = yawToward(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
 			survivors[i].y = survivors[i].y + LadderSurvivorSpeed * dt
 			survivors[i].walk = survivors[i].walk + dt * 4.0
 			survivors[i].vy = 0.0
 			survivors[i].moving = true
-			if survivors[i].y >= ladderTop[l] {
-				survivors[i].y = ladderTop[l]
-				survivors[i].x = ladderExitX[l]
-				survivors[i].z = ladderExitZ[l]
+			if survivors[i].y >= survivalState.area.ladderTop[l] {
+				survivors[i].y = survivalState.area.ladderTop[l]
+				survivors[i].x = survivalState.area.ladderExitX[l]
+				survivors[i].z = survivalState.area.ladderExitZ[l]
 				survivors[i].climb = false
 				printf("@ev survivor ladder top %d %d\n", i, l)
 			}

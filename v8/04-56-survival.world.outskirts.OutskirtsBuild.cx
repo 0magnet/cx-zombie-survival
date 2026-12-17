@@ -2,7 +2,7 @@ package main
 
 // task 00084 R01 Fon, 00132 R05
 func outskirtsBuild() {
-	global solids, solidCount, solidAdded
+	global survivalState
 	// the avenue and the lawns on both sides
 	decorAdd(88.0, -6.0, 120.0, 12.0, 0.0, 0.03, 0.2, 0.2, 0.22, MaterialRoadAcross)
 	decorAdd(90.0, -88.0, 118.0, 80.0, 0.0, 0.02, 0.34, 0.45, 0.25, MaterialRoof)
@@ -81,9 +81,9 @@ func outskirtsBuild() {
 	solidAdd(176.0, -36.0, 10.0, 8.0, 0.0, 3.4, 0.52, 0.36, 0.24, MaterialPlain, KindBox)
 	// the pitched roof, a gable that does not block
 	solidAdd(176.0, -36.0, 10.0, 8.0, 3.4, 2.0, 0.35, 0.3, 0.28, MaterialRoof, KindGable)
-	if solidAdded {
-		solids[solidCount - 1].solid = false
-		solids[solidCount - 1].alongX = true
+	if survivalState.area.solidAdded {
+		survivalState.area.solids[survivalState.area.solidCount - 1].solid = false
+		survivalState.area.solids[survivalState.area.solidCount - 1].alongX = true
 	}
 	decorAdd(180.2, -28.06, 1.6, 0.14, 0.0, 2.4, 0.3, 0.2, 0.12, MaterialPlain)
 	carAdd(160.0, -15.5, true, 0.32, 0.42, 0.3)

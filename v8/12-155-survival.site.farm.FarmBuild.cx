@@ -4,7 +4,7 @@ package main
 // The vats, the tanks and the door change, so they are drawn each frame.
 // task 00077 R01 Fon, 00125 R05
 func farmBuild() {
-	global farm, farmVatX, farmVatZ, farmTankX, farmTankZ, solidCount, solidAdded, survivalState
+	global farm, farmVatX, farmVatZ, farmTankX, farmTankZ, survivalState
 	var f f32 = UnderFloor
 	solidAdd(FarmMinX, FarmMinZ, 42.0, 25.0, f - 1.0, 1.0, 0.27, 0.27, 0.25, MaterialPavement, KindBox)
 	solidAdd(FarmMinX - 0.6, FarmMinZ - 0.6, 43.2, 0.6, f - 1.0, 11.0, 0.42, 0.4, 0.36, MaterialTile, KindBox)
@@ -36,9 +36,9 @@ func farmBuild() {
 	}
 	// the blast door in the sewer wall, and the shaft up to the lawns
 	solidAdd(FarmDoorX, FarmMaxZ, 2.4, 0.6, f - 1.0, 1.0, 0.27, 0.27, 0.25, MaterialPavement, KindBox)
-	farm.doorSolid = solidCount
+	farm.doorSolid = survivalState.area.solidCount
 	solidAdd(FarmDoorX, FarmDoorZ, 2.4, 0.8, f, 4.6, 0.0, 0.0, 0.0, MaterialPlain, KindHidden)
-	if !solidAdded {
+	if !survivalState.area.solidAdded {
 		farm.doorSolid = -1
 	}
 	decorAdd(FarmShaftX - 0.9, FarmShaftZ - 0.9, 1.8, 0.1, f, 9.0, 0.2, 0.2, 0.19, MaterialMetal)

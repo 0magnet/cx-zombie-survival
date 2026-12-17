@@ -3,7 +3,7 @@ package main
 // interact handles E and the prompt of what E would do now.
 // task 00085 R01 Fon, 00133 R05, 00214 R15, 00268 R16
 func interact() {
-	global player, axeTaken, ammoTaken, glider, inventory, pickups, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, recipeChoice, ladderX, ladderZ, ladderTop, ladderFaceX, ladderFaceZ, survivorCount, boat, story, pickupCount, benchX, benchY, benchZ, ladderCount, zombies, zombieCount
+	global player, axeTaken, ammoTaken, glider, inventory, pickups, bus, farm, clueFound, cluesFound, clueX, clueY, clueZ, foodNames, foodNext, survivors, recipeChoice, survivorCount, boat, story, pickupCount, benchX, benchY, benchZ, zombies, zombieCount, survivalState
 	if player.state == StateDead || player.state == StateFinisher {
 		promptShow(PromptNone)
 		return
@@ -608,8 +608,8 @@ func interact() {
 	var ladderDownNear i32
 	var ladderDownNearL i32
 	ladderDownNear = -1
-	for ladderDownNearL = 0; ladderDownNear == -1 && ladderDownNearL < ladderCount; ladderDownNearL++ {
-		if lengthXZ(player.x - ladderX[ladderDownNearL], player.z - ladderZ[ladderDownNearL]) < 1.8 && f32.abs(player.y - ladderTop[ladderDownNearL]) < 0.35 {
+	for ladderDownNearL = 0; ladderDownNear == -1 && ladderDownNearL < survivalState.area.ladderCount; ladderDownNearL++ {
+		if lengthXZ(player.x - survivalState.area.ladderX[ladderDownNearL], player.z - survivalState.area.ladderZ[ladderDownNearL]) < 1.8 && f32.abs(player.y - survivalState.area.ladderTop[ladderDownNearL]) < 0.35 {
 			ladderDownNear = ladderDownNearL
 		}
 	}
@@ -621,10 +621,10 @@ func interact() {
 			player.state = StateLadder
 			player.stateTime = 0.0
 			player.ladder = l
-			player.x = ladderX[l]
-			player.z = ladderZ[l]
-			player.y = ladderTop[l] - 0.7
-			player.yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+			player.x = survivalState.area.ladderX[l]
+			player.z = survivalState.area.ladderZ[l]
+			player.y = survivalState.area.ladderTop[l] - 0.7
+			player.yaw = yawToward(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
 			player.vx = 0.0
 			player.vy = 0.0
 			player.vz = 0.0

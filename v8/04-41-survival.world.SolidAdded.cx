@@ -1,7 +1,0 @@
-package main
-
-// solidAdded is false when the last solidAdd found the list full, so the
-// callers that change the solid they just added leave the one before it
-// alone.
-// task 00144 R06, 00181 R11, 00194 R13
-var solidAdded bool

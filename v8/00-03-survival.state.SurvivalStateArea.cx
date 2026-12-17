@@ -11,4 +11,33 @@ type SurvivalStateArea struct {
 	lightB [160]f32
 	lightX [160]f32
 	lightPower [160]f32
+	solidCount i32
+	// solidAdded is false when the last solidAdd found the list full, so the
+	// callers that change the solid they just added leave the one before it
+	// alone.
+	solidAdded bool
+	solids [960]Solid
+	gridItems [40000]i32
+	gridStart [4027]i32
+	neonR [8]f32
+	neonX [8]f32
+	neonG [8]f32
+	neonY [8]f32
+	neonH [8]f32
+	neonZ [8]f32
+	neonCount i32
+	neonB [8]f32
+	neonYaw [8]f32
+	neonW [8]f32
+	ladderTop [16]f32
+	ladderFaceX [16]f32
+	ladderBottom [16]f32
+	ladderExitX [16]f32
+	ladderFaceZ [16]f32
+	// A ladder is where a climber stands, the way the climber faces, the
+	// heights of its foot and top, and where the climber steps off at the top.
+	ladderX [16]f32
+	ladderExitZ [16]f32
+	ladderZ [16]f32
+	ladderCount i32
 }

@@ -1,4 +1,0 @@
-package main
-
-// task 00144 R06, 00181 R11, 00194 R13
-var ladderExitZ [16]f32

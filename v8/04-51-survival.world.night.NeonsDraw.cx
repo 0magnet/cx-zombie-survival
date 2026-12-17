@@ -4,17 +4,17 @@ package main
 // so they are not in the world mesh.
 // task 00084 R01 Fon, 00132 R05
 func neonsDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
-	global neonX, neonY, neonZ, neonYaw, neonW, neonH, neonR, neonG, neonB, neonCount
+	global survivalState
 	var n i32
-	for n = 0; n < neonCount; n++ {
-		var x f32 = neonX[n]
-		var z f32 = neonZ[n]
+	for n = 0; n < survivalState.area.neonCount; n++ {
+		var x f32 = survivalState.area.neonX[n]
+		var z f32 = survivalState.area.neonZ[n]
 		dx := x - cameraX
 		dz := z - cameraZ
-		if dx * dx + dz * dz < 110.0 * 110.0 && inView(x, z, neonW[n], cameraX, cameraZ, fx, fz) {
+		if dx * dx + dz * dz < 110.0 * 110.0 && inView(x, z, survivalState.area.neonW[n], cameraX, cameraZ, fx, fz) {
 			signSet(NeonSignFirst + n)
-			objectSet(x, neonY[n], z, neonYaw[n], 0.0, 0.0, false)
-			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, neonW[n], neonH[n], 0.12, 0.0, neonR[n], neonG[n], neonB[n], MaterialNeon)
+			objectSet(x, survivalState.area.neonY[n], z, survivalState.area.neonYaw[n], 0.0, 0.0, false)
+			partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, survivalState.area.neonW[n], survivalState.area.neonH[n], 0.12, 0.0, survivalState.area.neonR[n], survivalState.area.neonG[n], survivalState.area.neonB[n], MaterialNeon)
 		}
 	}
 }

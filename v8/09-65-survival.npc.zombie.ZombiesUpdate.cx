@@ -2,7 +2,7 @@ package main
 
 // task 00086 R01 Fon, 00134 R05
 func zombiesUpdate(dt f32) {
-	global player, zombies, zombieCount, groanWait, game, survivors, survivorCount, preyX, preyY, preyZ, preyIndex, preyCount, ladderX, ladderZ, soldiers, soldierCount, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, ladderBottom, ladderCount
+	global player, zombies, zombieCount, groanWait, game, survivors, survivorCount, preyX, preyY, preyZ, preyIndex, preyCount, soldiers, soldierCount, survivalState
 	groanWait = groanWait - dt
 	// the survivors a zombie may go for, found once a frame, not per zombie
 	preyCount = 0
@@ -177,14 +177,14 @@ func zombiesUpdate(dt f32) {
 								if zombies[i].climb {
 									// moves a zombie up its ladder, slowly, and off the top.
 									var l i32 = zombies[i].ladder
-									zombies[i].yaw = yawToward(ladderFaceX[l], ladderFaceZ[l])
+									zombies[i].yaw = yawToward(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
 									zombies[i].y = zombies[i].y + LadderZombieSpeed * zombieDt
 									zombies[i].walk = zombies[i].walk + zombieDt * 2.0
 									zombies[i].vy = 0.0
-									if zombies[i].y >= ladderTop[l] {
-										zombies[i].y = ladderTop[l]
-										zombies[i].x = ladderExitX[l]
-										zombies[i].z = ladderExitZ[l]
+									if zombies[i].y >= survivalState.area.ladderTop[l] {
+										zombies[i].y = survivalState.area.ladderTop[l]
+										zombies[i].x = survivalState.area.ladderExitX[l]
+										zombies[i].z = survivalState.area.ladderExitZ[l]
 										zombies[i].climb = false
 										printf("@ev zombie ladder top %d\n", l)
 									}
@@ -193,9 +193,9 @@ func zombiesUpdate(dt f32) {
 										var best i32 = -1
 										var bestDistance f32 = 18.0
 										var ladderForL i32
-										for ladderForL = 0; ladderForL < ladderCount; ladderForL++ {
-											if f32.abs(ladderBottom[ladderForL] - zombies[i].y) < 0.7 && ladderTop[ladderForL] <= ty + 0.7 {
-												d := lengthXZ(ladderX[ladderForL] - zombies[i].x, ladderZ[ladderForL] - zombies[i].z)
+										for ladderForL = 0; ladderForL < survivalState.area.ladderCount; ladderForL++ {
+											if f32.abs(survivalState.area.ladderBottom[ladderForL] - zombies[i].y) < 0.7 && survivalState.area.ladderTop[ladderForL] <= ty + 0.7 {
+												d := lengthXZ(survivalState.area.ladderX[ladderForL] - zombies[i].x, survivalState.area.ladderZ[ladderForL] - zombies[i].z)
 												if d < bestDistance {
 													best = ladderForL
 													bestDistance = d
@@ -205,8 +205,8 @@ func zombiesUpdate(dt f32) {
 										var ladderFor i32 = best
 										var l i32 = ladderFor
 										if l >= 0 {
-											var lx f32 = ladderX[l]
-											var lz f32 = ladderZ[l]
+											var lx f32 = survivalState.area.ladderX[l]
+											var lz f32 = survivalState.area.ladderZ[l]
 											if lengthXZ(lx - zombies[i].x, lz - zombies[i].z) < 0.6 {
 												zombies[i].climb = true
 												zombies[i].ladder = l

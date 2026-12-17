@@ -3,20 +3,20 @@ package main
 // ladderAdd adds a ladder and its rails and rungs, which do not block.
 // task 00084 R01 Fon, 00132 R05
 func ladderAdd(x f32, z f32, faceX f32, faceZ f32, bottom f32, top f32, exitX f32, exitZ f32) {
-	global ladderX, ladderZ, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, ladderCount
-	if ladderCount >= LadderMax {
+	global survivalState
+	if survivalState.area.ladderCount >= LadderMax {
 		return
 	}
-	var l i32 = ladderCount
-	ladderX[l] = x
-	ladderZ[l] = z
-	ladderBottom[l] = bottom
-	ladderTop[l] = top
-	ladderFaceX[l] = faceX
-	ladderFaceZ[l] = faceZ
-	ladderExitX[l] = exitX
-	ladderExitZ[l] = exitZ
-	ladderCount++
+	var l i32 = survivalState.area.ladderCount
+	survivalState.area.ladderX[l] = x
+	survivalState.area.ladderZ[l] = z
+	survivalState.area.ladderBottom[l] = bottom
+	survivalState.area.ladderTop[l] = top
+	survivalState.area.ladderFaceX[l] = faceX
+	survivalState.area.ladderFaceZ[l] = faceZ
+	survivalState.area.ladderExitX[l] = exitX
+	survivalState.area.ladderExitZ[l] = exitZ
+	survivalState.area.ladderCount++
 	railX := x + faceX * 0.32
 	railZ := z + faceZ * 0.32
 	if faceX != 0.0 {
