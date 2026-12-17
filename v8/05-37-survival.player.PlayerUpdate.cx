@@ -2,7 +2,7 @@ package main
 
 // task 00085 R01 Fon, 00133 R05
 func playerUpdate(dt f32) {
-	global player, input, zombies, zombieCount, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, solids, ladderX, ladderZ, ladderCount, gridStart, gridItems
+	global player, zombies, zombieCount, ladderBottom, ladderTop, ladderFaceX, ladderFaceZ, ladderExitX, ladderExitZ, solids, ladderX, ladderZ, ladderCount, gridStart, gridItems, survivalState
 	player.hurt = f32.max(0.0, player.hurt - dt * 0.9)
 	player.dip = f32.max(0.0, player.dip - dt * 3.0)
 	player.muzzle = f32.max(0.0, player.muzzle - dt)
@@ -17,7 +17,7 @@ func playerUpdate(dt f32) {
 	// During a finisher the player still turns and walks; the finisher
 	// keeps the held zombie in front and animates the pitch.
 	if player.state == StateFinisher {
-		player.yaw = angleWrap(player.yaw - input.lookX * 0.0024)
+		player.yaw = angleWrap(player.yaw - survivalState.shared.input.lookX * 0.0024)
 		fx := forwardX()
 		fz := forwardZ()
 		ahead := keyAxis(KeyForward, KeyBack)
@@ -43,8 +43,8 @@ func playerUpdate(dt f32) {
 		return
 	}
 	var scale f32 = 1.0
-	player.yaw = angleWrap(player.yaw - input.lookX * 0.0024 * scale)
-	player.pitch = clampF(player.pitch - input.lookY * 0.0024 * scale, -1.45, 1.45)
+	player.yaw = angleWrap(player.yaw - survivalState.shared.input.lookX * 0.0024 * scale)
+	player.pitch = clampF(player.pitch - survivalState.shared.input.lookY * 0.0024 * scale, -1.45, 1.45)
 	eyeTarget := 1.65
 	rollTarget := 0.0
 	if player.state == StateVault || player.state == StateClimb {

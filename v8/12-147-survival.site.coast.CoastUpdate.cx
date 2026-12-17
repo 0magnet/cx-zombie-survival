@@ -4,7 +4,7 @@ package main
 
 // task 00077 R01 Fon, 00125 R05, 00216 R16
 func coastUpdate(dt f32) {
-	global story, player, invasion, leninLines, boat, input
+	global story, player, invasion, leninLines, boat, survivalState
 	boat.bob = boat.bob + dt * 2.2
 	boat.bumpWait = boat.bumpWait - dt
 	if boat.mounted {
@@ -13,8 +13,8 @@ func coastUpdate(dt f32) {
 			printf("@engine 0\n")
 			boat.engineSent = 0.0
 		} else {
-			boat.lookYaw = clampF(boat.lookYaw - input.lookX * 0.0024, -1.9, 1.9)
-			player.pitch = clampF(player.pitch - input.lookY * 0.0024, -0.9, 0.9)
+			boat.lookYaw = clampF(boat.lookYaw - survivalState.shared.input.lookX * 0.0024, -1.9, 1.9)
+			player.pitch = clampF(player.pitch - survivalState.shared.input.lookY * 0.0024, -0.9, 0.9)
 			ahead := keyAxis(KeyForward, KeyBack)
 			if ahead > 0.0 {
 				boat.speed = f32.min(14.0, boat.speed + 4.5 * dt)

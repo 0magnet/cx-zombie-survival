@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, input, player, glider, renderer, perf, story, invasion, rallyReady, zombies, zombieCount
+	global game, player, glider, renderer, perf, story, invasion, rallyReady, zombies, zombieCount, survivalState
 	survivalStateInit()
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
@@ -15,9 +15,9 @@ func main() {
 		game.slow = 1.0
 	}
 	glfw.Init()
-	input.window = glfw.CreateWindow(game.width, game.height, "CX Zombie Survival")
-	glfw.MakeContextCurrent(input.window)
-	glfw.SetMouseButtonCallback(input.window, mouseButtonEvent)
+	survivalState.shared.input.window = glfw.CreateWindow(game.width, game.height, "CX Zombie Survival")
+	glfw.MakeContextCurrent(survivalState.shared.input.window)
+	glfw.SetMouseButtonCallback(survivalState.shared.input.window, mouseButtonEvent)
 	rendererInit()
 	bakeStart := glfw.GetTime()
 	modelsBake()
@@ -69,7 +69,7 @@ func main() {
 	os.OutputFlush()
 	aspect := i32.f32(game.width) / i32.f32(game.height)
 	last := glfw.GetTime()
-	for !glfw.ShouldClose(input.window) {
+	for !glfw.ShouldClose(survivalState.shared.input.window) {
 		now := glfw.GetTime()
 		frameTime := f64.f32(now - last)
 		dt := clampF(frameTime, 0.001, 0.05) / game.slow
@@ -193,6 +193,6 @@ func main() {
 		perfAdd(f64.f32(drawStart - now), f64.f32(zombieTime), f64.f32(aiTime - zombieTime), f64.f32(glfw.GetTime() - drawStart), frameTime)
 		os.OutputFlush()
 		glfw.PollEvents()
-		glfw.SwapBuffers(input.window)
+		glfw.SwapBuffers(survivalState.shared.input.window)
 	}
 }

@@ -3,9 +3,9 @@ package main
 // attackStart starts the attack of the weapon in hand.
 // task 00079 R01 Fon, 00127 R05
 func attackStart() {
-	global player, input, zombies, zombieCount, generator, lightPower, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone
-	var pressed bool = input.attackPressed || keyPressed(KeyAttack)
-	input.attackPressed = false
+	global player, zombies, zombieCount, generator, lightPower, troopers, moles, invasion, game, farm, farmTankHp, farmTankX, farmTankZ, zeppelins, rallyTorchGone, rallyRankGone, survivalState
+	var pressed bool = survivalState.shared.input.attackPressed || keyPressed(KeyAttack)
+	survivalState.shared.input.attackPressed = false
 	if !pressed || player.swing >= 0.0 {
 		return
 	}

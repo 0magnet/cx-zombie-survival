@@ -2,7 +2,7 @@ package main
 
 // task 00078 R01 Fon, 00126 R05
 func busUpdate(dt f32) {
-	global bus, input, player, zombies, zombieCount
+	global bus, player, zombies, zombieCount, survivalState
 	bus.bumpWait = bus.bumpWait - dt
 	if !bus.mounted {
 		// keeps the player and nearby zombies out of the parked bus.
@@ -57,8 +57,8 @@ func busUpdate(dt f32) {
 		}
 		return
 	}
-	bus.lookYaw = clampF(bus.lookYaw - input.lookX * 0.0024, -1.7, 1.7)
-	player.pitch = clampF(player.pitch - input.lookY * 0.0024, -0.9, 0.7)
+	bus.lookYaw = clampF(bus.lookYaw - survivalState.shared.input.lookX * 0.0024, -1.7, 1.7)
+	player.pitch = clampF(player.pitch - survivalState.shared.input.lookY * 0.0024, -0.9, 0.7)
 	ahead := keyAxis(KeyForward, KeyBack)
 	if ahead > 0.0 {
 		bus.speed = f32.min(BusTopSpeed, bus.speed + 5.0 * dt)

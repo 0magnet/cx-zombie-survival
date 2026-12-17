@@ -2,7 +2,7 @@ package main
 
 // task 00078 R01 Fon, 00126 R05
 func gliderUpdate(dt f32) {
-	global glider, input, player, solids, game
+	global glider, player, solids, game, survivalState
 	glider.propeller = glider.propeller + dt * (4.0 + glider.throttle * 40.0)
 	if !glider.mounted {
 		return
@@ -13,10 +13,10 @@ func gliderUpdate(dt f32) {
 		return
 	}
 	// mouse and A D bank and turn, mouse up and down pitch
-	glider.roll = clampF(glider.roll + input.lookX * 0.0035 + keyAxis(KeyRight, KeyLeft) * dt * 1.2, -0.75, 0.75)
+	glider.roll = clampF(glider.roll + survivalState.shared.input.lookX * 0.0035 + keyAxis(KeyRight, KeyLeft) * dt * 1.2, -0.75, 0.75)
 	glider.roll = glider.roll * clampF(1.0 - dt * 0.6, 0.0, 1.0)
 	glider.yaw = angleWrap(glider.yaw - glider.roll * 1.15 * dt)
-	glider.pitch = clampF(glider.pitch - input.lookY * 0.0025, -0.6, 0.38)
+	glider.pitch = clampF(glider.pitch - survivalState.shared.input.lookY * 0.0025, -0.6, 0.38)
 	glider.pitch = mixF(glider.pitch, -0.04, clampF(dt * 0.4, 0.0, 1.0))
 	glider.throttle = 0.0
 	if (keyDown(KeyForward) || game.throttleHeld) && glider.fuel > 0.0 {
