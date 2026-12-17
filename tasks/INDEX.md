@@ -199,3 +199,8 @@ Made by `scripts/tasks-from-scan.sh v8`; a fix deletes its folder.
 - [00259-soldier-communist-lines](00259-soldier-communist-lines/README.md): Soldiers warn the player about communists
 - [00260-water-plant](00260-water-plant/README.md): A water plant with communist flags, broken into
 - [00261-rally-camera-clear](00261-rally-camera-clear/README.md): The rally view is blocked
+- [00262-chinook-squads-claw-rockets](00262-chinook-squads-claw-rockets/README.md): The Chinook drops two squads, one with claw rockets
+- [00263-rally-torch-march](00263-rally-torch-march/README.md): The torch march circles, then marches into the street
+- [00264-rally-gunship-strike](00264-rally-gunship-strike/README.md): Gunships strafe and blow up the march
+- [00265-rig-airbase](00265-rig-airbase/README.md): The oil platform is the airbase
+- [00266-attack-music](00266-attack-music/README.md): Original patriotic rock track for the attack

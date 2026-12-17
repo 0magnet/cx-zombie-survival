@@ -17,3 +17,7 @@ Three options for Synth to pick from; nothing is built until he picks.
 3. The key to Lenin: the drill shaft lift needs a power fuse that the player has to find on the rig (in the control room, behind a locked door whose code is in the drill log), so the drill log and the rig are the clue that opens the way to Lenin's command room.
 
 They combine: 3 with 1 makes a short level, 2 makes the rig worth a return trip.
+
+## Answer (Synth, 6867)
+
+The rig becomes the airbase: the gunships, attack helicopters and VTOL "flying death fortresses" take off from it (task 00265). That fits option 1 (the garrison holds the deck and the airbase) and leaves 2 and 3 open. This task closes when 00265 is built.
