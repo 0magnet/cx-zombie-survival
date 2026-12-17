@@ -5,7 +5,7 @@ package main
 // task 00086 R01 Fon, 00134 R05, 00183 R11
 func marcherDraw(k i32, time f32) {
 	global survivalState
-	var m Marcher = survivalState.area.marchers[k]
+	var m *Marcher = &survivalState.area.marchers[k]
 	bob := f32.abs(f32.sin(m.walk)) * 0.04
 	objectSet(m.x, bob, m.z, m.yaw, 0.0, 0.0, false)
 	// the clothes of the look, main and second color and a dress or not,

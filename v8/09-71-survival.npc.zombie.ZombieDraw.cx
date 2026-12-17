@@ -3,7 +3,7 @@ package main
 // task 00086 R01 Fon, 00134 R05, 00183 R11
 func zombieDraw(i i32, time f32) {
 	global survivalState
-	var zb Zombie = survivalState.area.zombies[i]
+	var zb *Zombie = &survivalState.area.zombies[i]
 	lean := 0.12
 	if zb.fall > 0.0 {
 		if zb.fallForward {

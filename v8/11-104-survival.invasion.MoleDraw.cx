@@ -3,7 +3,7 @@ package main
 // task 00081 R01 Fon, 00129 R05, 00178 R11
 func moleDraw(k i32, time f32) {
 	global survivalState
-	var m Mole = survivalState.area.moles[k]
+	var m *Mole = &survivalState.area.moles[k]
 	if m.state == MoleDig {
 		// the ground heaves over it
 		var u f32 = clampF(m.t / 2.0, 0.0, 1.0)

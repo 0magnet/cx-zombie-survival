@@ -9,8 +9,7 @@ func particlesUpdate(dt f32) {
 		if life <= 0.0 {
 			// the last live one moves into the slot
 			survivalState.area.particleLive--
-			var moved Particle = survivalState.area.particles[survivalState.area.particleLive]
-			survivalState.area.particles[i] = moved
+			survivalState.area.particles[i] = survivalState.area.particles[survivalState.area.particleLive]
 			survivalState.area.particles[survivalState.area.particleLive].life = 0.0
 			if survivalState.area.particleLast == survivalState.area.particleLive {
 				survivalState.area.particleLast = i

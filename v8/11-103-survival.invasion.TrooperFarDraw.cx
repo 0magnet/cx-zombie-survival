@@ -4,7 +4,7 @@ package main
 // task 00081 R01 Fon, 00129 R05, 00178 R11
 func trooperFarDraw(k i32) {
 	global survivalState
-	var t Trooper = survivalState.area.troopers[k]
+	var t *Trooper = &survivalState.area.troopers[k]
 	var lean f32 = 0.0
 	if t.state == TrooperDead || t.state == TrooperDying {
 		lean = Pi * 0.48

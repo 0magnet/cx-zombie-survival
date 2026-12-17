@@ -83,7 +83,7 @@ R12) # one state type holds every pool; main holds its one instance
 	grep -q '^type SurvivalState struct' "$dir"/*.cx || printf 'R12\tmain.cx:1\tSurvivalState\tno state type\n'
 	grep -q '^var survivalState SurvivalState' "$dir"/*.cx || printf 'R12\tmain.cx:1\tsurvivalState\tmain holds no state instance\n' ;;
 R13) # global (singleton) and instance (per area) data are apart
-	awk -F'\t' '$1 == "var" { printf "R13\t%s:%s\t%s\tunclassified global, not in SurvivalStateGlobal or SurvivalStateArea\n", $2, $3, $4 }' "$inv" | sort
+	awk -F'\t' '$1 == "var" && $4 != "survivalState" { printf "R13\t%s:%s\t%s\tunclassified global, not in SurvivalStateGlobal or SurvivalStateArea\n", $2, $3, $4 }' "$inv" | sort
 	grep -Eq 'func [A-Z][a-z]+AreaUnloadFon' "$dir"/*.cx || printf 'R13\tmain.cx:1\tSurvivalStateArea\tno area load and unload\n'
 	grep -Eq 'func SurvivalState(Save|Load)Fon' "$dir"/*.cx || printf 'R13\tmain.cx:1\tSurvivalState\tno state save and load\n' ;;
 R14) # a function called once or twice is inlined, except main level entry verbs

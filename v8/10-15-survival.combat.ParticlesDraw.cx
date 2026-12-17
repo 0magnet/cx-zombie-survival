@@ -6,7 +6,7 @@ func particlesDraw(cameraX f32, cameraZ f32, fx f32, fz f32) {
 	var i i32
 	for i = 0; i < survivalState.area.particleLive; i++ {
 		if inView(survivalState.area.particles[i].x, survivalState.area.particles[i].z, 1.0, cameraX, cameraZ, fx, fz) {
-			var p Particle = survivalState.area.particles[i]
+			var p *Particle = &survivalState.area.particles[i]
 			objectSet(p.x, p.y, p.z, p.spin, p.spin * 0.7, 0.0, false)
 			if p.shape == 1 {
 				headDraw(0.0, 0.0, 0.0, p.r, p.g, p.b, 0, 0.0)

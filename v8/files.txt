@@ -1,5 +1,5 @@
 00-01-survival.state.SurvivalState.cx
-00-02-survival.state.SurvivalStateShared.cx
+00-02-survival.state.SurvivalStateGlobal.cx
 00-03-survival.state.SurvivalStateArea.cx
 00-04-survival.state.SurvivalStateInstance.cx
 00-05-survival.state.SurvivalStateInit.cx
