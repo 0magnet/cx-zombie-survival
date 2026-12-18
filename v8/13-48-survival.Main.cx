@@ -80,9 +80,13 @@ func main() {
 	invasion.InvasionResetFon()
 	invasion.InvasionRallyResetFon()
 	player.PlayerResetFon()
-	SurvivalRequestsRunFon()
+	if state.survivalState.shared.requestCount > 0 {
+		SurvivalRequestsRunFon()
+	}
 	SurvivalSceneLoadFon()
-	SurvivalRequestsRunFon()
+	if state.survivalState.shared.requestCount > 0 {
+		SurvivalRequestsRunFon()
+	}
 	printf("@ready\n")
 	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
 	os.OutputFlush()
@@ -98,9 +102,15 @@ func main() {
 		render.RenderTimeSetFon(state.survivalState.shared.game.time)
 		state.survivalState.shared.game.frame++
 		player.PlayerInputReadFon()
-		SurvivalRequestsRunFon()
+		// a call costs about 10 us in the browser cx, and more for a big
+		// function, so main runs the outbox only when it holds requests
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		SurvivalSceneUpdateFon()
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		// a load reads the save first, so a missing save leaves the area as it is
 		if state.survivalState.shared.game.loadWanted {
 			state.SurvivalStateLoadFon()
@@ -132,80 +142,143 @@ func main() {
 			state.survivalState.shared.game.loadWanted = false
 		}
 		player.PlayerWeaponSelectFon()
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		player.PlayerInteractFon()
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		item.ItemCraftBandageUseFon()
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		radio.RadioUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		combat.CombatAttackStartFon()
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		combat.CombatAttackUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		player.PlayerUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		// the player wakes 3.5 s after death and every chasing zombie near him
 		// goes back to shambling
 		if state.survivalState.shared.player.state == state.PlayerStateDead && state.survivalState.shared.player.stateTime > 3.5 {
 			player.PlayerResetFon()
-			SurvivalRequestsRunFon()
+			if state.survivalState.shared.requestCount > 0 {
+				SurvivalRequestsRunFon()
+			}
 			npc.NpcZombiesCalmFon()
 		}
 		vehicle.VehicleGliderUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		combat.CombatFinisherUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		aiStart := glfw.GetTime()
 		npc.NpcZombiesUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		zombieTime := glfw.GetTime() - aiStart
 		npc.NpcSurvivorsUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		npc.NpcProtestUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		site.SiteBaseSoldiersUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		vehicle.VehicleBusUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		site.SiteCoastUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		site.SiteUnderGeneratorUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		site.SiteFarmUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		invasionClock := glfw.GetTime()
 		invasion.InvasionUpdateFon(dt)
-		SurvivalRequestsRunFon()
-		invasion.InvasionBombsUpdateFon(dt)
-		SurvivalRequestsRunFon()
-		invasion.InvasionTroopersUpdateFon(dt)
-		SurvivalRequestsRunFon()
-		invasion.InvasionMolesUpdateFon(dt)
-		SurvivalRequestsRunFon()
-		invasion.InvasionZeppelinsUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
+		// the slots only fill during the invasion, as in v7
+		if state.survivalState.area.invasion.on {
+			invasion.InvasionBombsUpdateFon(dt)
+			if state.survivalState.shared.requestCount > 0 {
+				SurvivalRequestsRunFon()
+			}
+			invasion.InvasionTroopersUpdateFon(dt)
+			if state.survivalState.shared.requestCount > 0 {
+				SurvivalRequestsRunFon()
+			}
+			invasion.InvasionMolesUpdateFon(dt)
+			if state.survivalState.shared.requestCount > 0 {
+				SurvivalRequestsRunFon()
+			}
+			invasion.InvasionZeppelinsUpdateFon(dt)
+			if state.survivalState.shared.requestCount > 0 {
+				SurvivalRequestsRunFon()
+			}
+		}
 		invasion.InvasionWavesUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		// the rally props bake a part a frame once they can show, so early
 		// scenes keep a steady frame
 		if state.survivalState.area.invasion.on || state.survivalState.area.story.inBase {
 			invasion.InvasionRallyBakeStepFon()
 		}
 		invasion.InvasionRallyUpdateFon(dt, state.survivalState.shared.game.time)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		state.survivalState.shared.perf.invasion = state.survivalState.shared.perf.invasion + f64.f32(glfw.GetTime() - invasionClock)
 		site.SiteCluesUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		site.SiteCluesFoodUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		aiTime := glfw.GetTime() - aiStart
 		combat.CombatParticlesUpdateFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		SurvivalRegionUpdateFon()
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		SurvivalHudSendFon(dt)
-		SurvivalRequestsRunFon()
+		if state.survivalState.shared.requestCount > 0 {
+			SurvivalRequestsRunFon()
+		}
 		// the farm, the hall and the rally draw baked props, so finish the bake
 		// before the first frame that can show one
 		if !state.survivalState.shared.rallyReady && (state.survivalState.shared.player.under || state.survivalState.area.invasion.on) {

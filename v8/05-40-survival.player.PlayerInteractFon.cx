@@ -138,9 +138,10 @@ func PlayerInteractFon() {
 	var zombieWeakInReachI i32
 	zombieWeakInReach = -1
 	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < state.survivalState.area.zombieCount; zombieWeakInReachI++ {
-		if PlayerZombieHittableFof(zombieWeakInReachI) && state.survivalState.area.zombies[zombieWeakInReachI].hp <= state.NpcZombieWeakHealth {
-			var dx f32 = state.survivalState.area.zombies[zombieWeakInReachI].x - state.survivalState.shared.player.x
-			var dz f32 = state.survivalState.area.zombies[zombieWeakInReachI].z - state.survivalState.shared.player.z
+		// the distance first, so the far zombies cost two subtractions
+		var dx f32 = state.survivalState.area.zombies[zombieWeakInReachI].x - state.survivalState.shared.player.x
+		var dz f32 = state.survivalState.area.zombies[zombieWeakInReachI].z - state.survivalState.shared.player.z
+		if dx * dx + dz * dz < 4.0 && PlayerZombieHittableFof(zombieWeakInReachI) && state.survivalState.area.zombies[zombieWeakInReachI].hp <= state.NpcZombieWeakHealth {
 			var d f32 = math.MathLengthXZFof(dx, dz)
 			if d < 2.0 && f32.abs(state.survivalState.area.zombies[zombieWeakInReachI].y - state.survivalState.shared.player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
 				zombieWeakInReach = zombieWeakInReachI
@@ -223,7 +224,8 @@ func PlayerInteractFon() {
 			var x f32 = state.survivalState.area.pickups[pickupNearK].x
 			var y f32 = state.survivalState.area.pickups[pickupNearK].y
 			var z f32 = state.survivalState.area.pickups[pickupNearK].z
-			if PlayerNearPointFof(x, y, z, 1.7) {
+			// two abs tests first, so far pickups cost no call
+			if f32.abs(x - state.survivalState.shared.player.x) < 1.7 && f32.abs(z - state.survivalState.shared.player.z) < 1.7 && PlayerNearPointFof(x, y, z, 1.7) {
 				pickupNear = pickupNearK
 			}
 		}
@@ -556,7 +558,9 @@ func PlayerInteractFon() {
 	var ladderDownNearL i32
 	ladderDownNear = -1
 	for ladderDownNearL = 0; ladderDownNear == -1 && ladderDownNearL < state.survivalState.area.ladderCount; ladderDownNearL++ {
-		if math.MathLengthXZFof(state.survivalState.shared.player.x - state.survivalState.area.ladderX[ladderDownNearL], state.survivalState.shared.player.z - state.survivalState.area.ladderZ[ladderDownNearL]) < 1.8 && f32.abs(state.survivalState.shared.player.y - state.survivalState.area.ladderTop[ladderDownNearL]) < 0.35 {
+		var ladderDx f32 = state.survivalState.shared.player.x - state.survivalState.area.ladderX[ladderDownNearL]
+		var ladderDz f32 = state.survivalState.shared.player.z - state.survivalState.area.ladderZ[ladderDownNearL]
+		if ladderDx * ladderDx + ladderDz * ladderDz < 3.24 && f32.abs(state.survivalState.shared.player.y - state.survivalState.area.ladderTop[ladderDownNearL]) < 0.35 {
 			ladderDownNear = ladderDownNearL
 		}
 	}
