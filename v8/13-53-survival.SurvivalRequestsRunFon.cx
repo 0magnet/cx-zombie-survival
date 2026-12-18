@@ -97,5 +97,5 @@ func SurvivalRequestsRunFon() {
 			site.SiteFarmDestroyFon()
 		}
 	}
-	state.survivalState.shared.requestCount = 0
+	state.SurvivalStateRequestsDropFon()
 }

@@ -14,13 +14,7 @@ func InvasionRallyBakeStepFon() {
 	}
 	var u i32 = state.survivalState.shared.rallyBakeNext
 	state.survivalState.shared.rallyBakeNext = u + 1
-	if u == 0 {
-		var empty []ui8
-		state.survivalState.shared.capture.bytes = empty
-		state.survivalState.shared.capture.vertices = 0
-	}
-	state.survivalState.shared.capture.on = true
-	state.survivalState.shared.capture.local = true
+	render.RenderCaptureBeginFon(true, u == 0)
 	if u == 0 {
 		render.RenderModelBeginFon(state.InvasionRallyModelRallyGround)
 		// rallyGroundParts: the stepped plinth and its fire, the torch posts, the
@@ -278,8 +272,7 @@ func InvasionRallyBakeStepFon() {
 		}
 		render.RenderModelEndFon(state.SiteHallModelWolfRank)
 	}
-	state.survivalState.shared.capture.on = false
-	state.survivalState.shared.capture.local = false
+	render.RenderCaptureEndFon()
 	if u == rallyBakeUnits - 1 {
 		state.survivalState.shared.rallyArray = gl.GenVertexArrays(1, 0)
 		gl.BindVertexArray(state.survivalState.shared.rallyArray)
@@ -293,8 +286,7 @@ func InvasionRallyBakeStepFon() {
 		gl.EnableVertexAttribArray(2)
 		gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
 		gl.BindVertexArray(state.survivalState.shared.renderer.vertexArray)
-		var empty []ui8
-		state.survivalState.shared.capture.bytes = empty
+		render.RenderCaptureBytesReleaseFon()
 		state.survivalState.shared.rallyReady = true
 		printf("@ev rally baked models %d vertices %d\n", state.InvasionRallyModelRallyArms + rallyCrowdFrames, state.survivalState.shared.capture.vertices)
 	}

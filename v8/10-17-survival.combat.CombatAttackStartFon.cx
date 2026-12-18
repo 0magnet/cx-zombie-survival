@@ -3,6 +3,7 @@ package combat
 import "math"
 import "npc"
 import "player"
+import "render"
 import "state"
 import "world"
 
@@ -312,7 +313,7 @@ func CombatAttackStartFon() {
 				}
 				if state.survivalState.area.generator.hp <= 0.0 {
 					state.survivalState.area.generator.broken = true
-					state.survivalState.area.lightPower[state.survivalState.area.generator.light] = 0.0
+					render.RenderLightPowerSetFon(state.survivalState.area.generator.light, 0.0)
 					printf("@sfx tear\n")
 					printf("@ev generator broken\n")
 					printf("@say The vat cracks and the pumps die. No more of them from this one.\n")

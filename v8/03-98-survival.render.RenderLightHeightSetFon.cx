@@ -1,0 +1,8 @@
+package render
+
+import "state"
+
+func RenderLightHeightSetFon(k i32, y f32) {
+	global state.survivalState
+	state.survivalState.area.lightY[k] = y
+}

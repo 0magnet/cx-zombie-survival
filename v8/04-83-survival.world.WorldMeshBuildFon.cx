@@ -3,16 +3,11 @@ package world
 import "render"
 import "state"
 
-import "sys/gl"
-
 // worldMeshBuild captures the ground and every solid into the world mesh.
 // The city never moves, so it is built once and drawn in one call.
 func WorldMeshBuildFon() {
 	global state.survivalState
-	var captureBeginEmpty []ui8
-	state.survivalState.shared.capture.bytes = captureBeginEmpty
-	state.survivalState.shared.capture.vertices = 0
-	state.survivalState.shared.capture.on = true
+	render.RenderCaptureBeginFon(false, true)
 	render.RenderObjectSetFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false)
 	// the land ends at the shore; beyond it the bay, its floor 6 m down.
 	// The land is four slabs round the hole of the kiosk stairwell.
@@ -29,19 +24,5 @@ func WorldMeshBuildFon() {
 		var centerZ f32 = (state.survivalState.area.solids[i].z0 + state.survivalState.area.solids[i].z1) * 0.5
 		WorldSolidDrawFon(i, centerX, centerZ, 0.0)
 	}
-	// uploads what was captured as the world mesh.
-	state.survivalState.shared.capture.on = false
-	state.survivalState.shared.renderer.worldArray = gl.GenVertexArrays(1, 0)
-	gl.BindVertexArray(state.survivalState.shared.renderer.worldArray)
-	state.survivalState.shared.renderer.worldBuffer = gl.GenBuffers(1, 0)
-	gl.BindBuffer(gl.ARRAY_BUFFER, state.survivalState.shared.renderer.worldBuffer)
-	gl.BufferData(gl.ARRAY_BUFFER, len(state.survivalState.shared.capture.bytes), state.survivalState.shared.capture.bytes, gl.STATIC_DRAW)
-	gl.EnableVertexAttribArray(0)
-	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 16, 0)
-	gl.EnableVertexAttribArray(1)
-	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 16, 12)
-	state.survivalState.shared.renderer.worldVertices = state.survivalState.shared.capture.vertices
-	var empty []ui8
-	state.survivalState.shared.capture.bytes = empty
-	gl.BindVertexArray(state.survivalState.shared.renderer.vertexArray)
+	render.RenderWorldMeshUploadFon()
 }

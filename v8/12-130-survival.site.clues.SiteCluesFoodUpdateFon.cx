@@ -2,6 +2,7 @@ package site
 
 import "math"
 import "player"
+import "render"
 import "state"
 
 // foodUpdate eats a can on V and heals slowly, so finishers stay the fast
@@ -35,11 +36,11 @@ func SiteCluesFoodUpdateFon(dt f32) {
 			printf("@ev flashlight %d\n", math.MathBoolNumberFof(state.survivalState.shared.player.flashlight))
 		}
 	}
-	state.survivalState.shared.renderer.beam = 0.0
+	render.RenderBeamSetFon(0.0)
 	if state.survivalState.shared.player.flashlight && state.survivalState.shared.inventory[state.ItemCraftFlashlight] > 0 {
-		state.survivalState.shared.renderer.beam = 1.0
+		render.RenderBeamSetFon(1.0)
 	}
 	if state.survivalState.area.bus.mounted {
-		state.survivalState.shared.renderer.beam = 1.7
+		render.RenderBeamSetFon(1.7)
 	}
 }

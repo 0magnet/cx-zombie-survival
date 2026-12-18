@@ -1,5 +1,6 @@
 package invasion
 
+import "render"
 import "state"
 
 func InvasionResetFon() {
@@ -26,6 +27,6 @@ func InvasionResetFon() {
 		state.survivalState.area.bombs[k].live = false
 	}
 	if state.survivalState.area.invasion.blastLight > 0 {
-		state.survivalState.area.lightPower[state.survivalState.area.invasion.blastLight] = 0.0
+		render.RenderLightPowerSetFon(state.survivalState.area.invasion.blastLight, 0.0)
 	}
 }

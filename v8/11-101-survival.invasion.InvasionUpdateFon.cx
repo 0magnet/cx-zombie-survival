@@ -1,6 +1,7 @@
 package invasion
 
 import "math"
+import "render"
 import "state"
 
 func InvasionUpdateFon(dt f32) {
@@ -11,9 +12,9 @@ func InvasionUpdateFon(dt f32) {
 	state.survivalState.area.invasion.time = state.survivalState.area.invasion.time + dt
 	if state.survivalState.area.invasion.blastGlow > 0.0 {
 		state.survivalState.area.invasion.blastGlow = state.survivalState.area.invasion.blastGlow - dt
-		state.survivalState.area.lightPower[state.survivalState.area.invasion.blastLight] = f32.max(0.0, state.survivalState.area.invasion.blastPower * state.survivalState.area.invasion.blastGlow / state.InvasionBlastGlowTime)
+		render.RenderLightPowerSetFon(state.survivalState.area.invasion.blastLight, f32.max(0.0, state.survivalState.area.invasion.blastPower * state.survivalState.area.invasion.blastGlow / state.InvasionBlastGlowTime))
 		if state.survivalState.area.invasion.blastGlow <= 0.0 {
-			state.survivalState.area.lightPickWait = 0
+			render.RenderLightsPickNowFon()
 		}
 	}
 	// tells the page once a second whether an invader is

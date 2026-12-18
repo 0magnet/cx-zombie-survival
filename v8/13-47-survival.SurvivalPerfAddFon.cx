@@ -1,5 +1,6 @@
 package main
 
+import "render"
 import "state"
 
 func SurvivalPerfAddFon(updateTime f32, aiTime f32, peopleTime f32, drawTime f32, dt f32) {
@@ -21,5 +22,5 @@ func SurvivalPerfAddFon(updateTime f32, aiTime f32, peopleTime f32, drawTime f32
 		state.survivalState.shared.perf.draw = 0.0
 		state.survivalState.shared.perf.wait = 0.0
 	}
-	state.survivalState.shared.renderer.draws = 0
+	render.RenderDrawCountRestartFon()
 }

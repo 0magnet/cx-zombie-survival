@@ -6,7 +6,8 @@
 #   lines    length of the declaration in lines
 #   params   the parameter list of a func, spaces as _
 #   globals  the names in its global statements, comma separated
-#   writes   globals it assigns to (name = , name.x = , name[i] = , name++)
+#   writes   globals it assigns to (name = , name.x = , name[i] = , name++),
+#            for the state the field (survivalState.area.zombies)
 #   calls    the functions it calls, comma separated, repeats kept
 #   flags    gl (calls gl.), print (calls printf or *.print), strparam,
 #            ptrparam, localstruct (declares a local of a struct type),
@@ -63,8 +64,10 @@ infunc && gsub(/`/, "`") % 2 == 1 { inraw = 1 }
 	if (match(line, /^[ \t]*var [A-Za-z0-9_]+ [A-Za-z0-9_]+/)) { split(substr(line, RSTART, RLENGTH), vv, " "); if (vv[3] in structType && flags !~ /localstruct/) flags = add(flags, "localstruct") }
 	# assignment targets: the leading identifier of a statement that assigns
 	if (match(line, /^[ \t]*[A-Za-z_][A-Za-z0-9_]*([.\[][^=]*)?[ \t]*([-+*\/]?=[^=]|\+\+|--)/)) {
-		tgt = substr(line, RSTART, RLENGTH); sub(/^[ \t]*/, "", tgt); sub(/[^A-Za-z0-9_].*/, "", tgt)
-		if (tgt in g && ("," writes ",") !~ ("," tgt ",")) writes = add(writes, tgt)
+		tgt = substr(line, RSTART, RLENGTH); sub(/^[ \t]*/, "", tgt); full = tgt; sub(/[^A-Za-z0-9_].*/, "", tgt)
+		# a write to the state names the field it writes
+		if (tgt == "survivalState" && match(full, /^survivalState\.[a-z]+\.[A-Za-z0-9_]+/)) tgt = substr(full, RSTART, RLENGTH)
+		if ((tgt in g || tgt ~ /^survivalState\./) && ("," writes ",") !~ ("," tgt ",")) writes = add(writes, tgt)
 	}
 	rest = line
 	while (match(rest, /[A-Za-z_][A-Za-z0-9_.]*\(/)) {

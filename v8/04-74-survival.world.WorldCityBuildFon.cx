@@ -1,11 +1,12 @@
 package world
 
+import "render"
 import "state"
 
 func WorldCityBuildFon() {
 	global state.survivalState
 	state.survivalState.area.solidCount = 0
-	state.survivalState.area.lightCount = 0
+	render.RenderLightsRemoveAllFon()
 	// The start tower, its roof and what lies on it.
 	WorldBuildingAddFon(-42.0, -42.0, 24.0, 24.0, state.WorldRoofHeight, 0.62, 0.56, 0.48)
 	// the parapet round the roof

@@ -1,5 +1,6 @@
 package invasion
 
+import "render"
 import "state"
 
 func InvasionRallyResetFon() {
@@ -13,7 +14,7 @@ func InvasionRallyResetFon() {
 		state.survivalState.area.rallyRankGone[k] = false
 	}
 	for k = 0; k < state.InvasionRallyLightCount; k++ {
-		state.survivalState.area.lightY[state.survivalState.area.rallyLightFirst + k] = -200.0
-		state.survivalState.area.lightPower[state.survivalState.area.rallyLightFirst + k] = 0.0
+		render.RenderLightHeightSetFon(state.survivalState.area.rallyLightFirst + k, -200.0)
+		render.RenderLightPowerSetFon(state.survivalState.area.rallyLightFirst + k, 0.0)
 	}
 }

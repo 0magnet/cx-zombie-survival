@@ -2,6 +2,7 @@ package invasion
 
 import "combat"
 import "math"
+import "render"
 import "state"
 
 // rallyUpdate lights the fires when the invasion starts and makes them
@@ -14,16 +15,16 @@ func InvasionRallyUpdateFon(dt f32, time f32) {
 	}
 	if !state.survivalState.area.rallyLightOn {
 		state.survivalState.area.rallyLightOn = true
-		state.survivalState.area.lightPickWait = 0
+		render.RenderLightsPickNowFon()
 		var k i32
 		for k = 0; k < state.InvasionRallyLightCount; k++ {
-			state.survivalState.area.lightY[state.survivalState.area.rallyLightFirst + k] = state.survivalState.area.rallyLightY[k]
+			render.RenderLightHeightSetFon(state.survivalState.area.rallyLightFirst + k, state.survivalState.area.rallyLightY[k])
 		}
 		printf("@ev rally lit\n")
 	}
 	var j i32
 	for j = 0; j < state.InvasionRallyLightCount; j++ {
-		state.survivalState.area.lightPower[state.survivalState.area.rallyLightFirst + j] = state.survivalState.area.rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1
+		render.RenderLightPowerSetFon(state.survivalState.area.rallyLightFirst + j, state.survivalState.area.rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1)
 	}
 	// turns the torch marchers near the player into
 	// troopers.

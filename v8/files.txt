@@ -44,6 +44,7 @@
 00-044-survival.state.survival.SurvivalGame.cx
 00-045-survival.state.survival.SurvivalPerf.cx
 00-046-survival.state.survival.SurvivalSceneStart.cx
+00-047-survival.state.SurvivalStateRequestsDropFon.cx
 01-04-survival.math.MathRandomUnitFon.cx
 01-05-survival.math.MathRandomBetweenFon.cx
 01-06-survival.math.MathClampFof.cx
@@ -56,6 +57,7 @@
 01-13-survival.math.MathTurnTowardFof.cx
 01-15-survival.math.MathBoolNumberFof.cx
 01-16-survival.math.MathRoundFof.cx
+01-17-survival.math.MathRandomSeedFon.cx
 03-44-survival.render.RenderVertexAppendFon.cx
 03-45-survival.render.RenderQuadAppendFon.cx
 03-46-survival.render.RenderCornerFof.cx
@@ -97,6 +99,20 @@
 03-82-survival.render.RenderHammerSickleDrawFon.cx
 03-83-survival.render.RenderEmblemBarFon.cx
 03-84-survival.render.RenderEmblemBoxFon.cx
+03-85-survival.render.RenderCaptureBeginFon.cx
+03-86-survival.render.RenderCaptureEndFon.cx
+03-87-survival.render.RenderCaptureBytesReleaseFon.cx
+03-88-survival.render.RenderWorldMeshUploadFon.cx
+03-89-survival.render.RenderLightColorSetFon.cx
+03-90-survival.render.RenderLightPowerSetFon.cx
+03-91-survival.render.RenderLightMoveFon.cx
+03-92-survival.render.RenderLightsPickNowFon.cx
+03-93-survival.render.RenderLightsRemoveAllFon.cx
+03-94-survival.render.RenderBeamSetFon.cx
+03-95-survival.render.RenderDarkSetFon.cx
+03-96-survival.render.RenderTimeSetFon.cx
+03-97-survival.render.RenderDrawCountRestartFon.cx
+03-98-survival.render.RenderLightHeightSetFon.cx
 04-44-survival.world.WorldSolidAddFon.cx
 04-45-survival.world.night.WorldNightLampAddFon.cx
 04-46-survival.world.night.WorldNightNeonAddFon.cx
@@ -145,6 +161,7 @@
 04-89-survival.world.WorldJeepDrawFon.cx
 04-90-survival.world.WorldTrainCarDrawFon.cx
 04-91-survival.world.WorldTruckDrawFon.cx
+04-92-survival.world.WorldSolidHeightSetFon.cx
 05-27-survival.player.PlayerInputReadFon.cx
 05-28-survival.player.PlayerKeyDownFof.cx
 05-29-survival.player.PlayerKeyPressedFof.cx

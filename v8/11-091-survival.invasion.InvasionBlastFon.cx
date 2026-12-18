@@ -4,6 +4,7 @@ import "combat"
 import "math"
 import "npc"
 import "player"
+import "render"
 import "state"
 import "vehicle"
 
@@ -19,17 +20,15 @@ func InvasionBlastFon(x f32, y f32, z f32, radius f32, damage f32) {
 	for j = 0; j < 3; j++ {
 		combat.CombatParticleAddFon(x + math.MathRandomBetweenFon(-1.0, 1.0), y + 0.6, z + math.MathRandomBetweenFon(-1.0, 1.0), math.MathRandomBetweenFon(-1.5, 1.5), math.MathRandomBetweenFon(5.0, 9.0), math.MathRandomBetweenFon(-1.5, 1.5), 1.3, math.MathRandomBetweenFon(0.6, 1.1), 0.1, 0.09, 0.09, state.RenderMaterialPlain)
 	}
-	state.survivalState.area.lightX[state.survivalState.area.invasion.blastLight] = x
-	state.survivalState.area.lightY[state.survivalState.area.invasion.blastLight] = y + 2.5
-	state.survivalState.area.lightZ[state.survivalState.area.invasion.blastLight] = z
+	render.RenderLightMoveFon(state.survivalState.area.invasion.blastLight, x, y + 2.5, z)
 	// orange and short, and weaker the nearer the player is, so a near
 	// blast lights the street without flooding the view (task 00044)
 	var pdNear f32 = math.MathLengthXZFof(state.survivalState.shared.player.x - x, state.survivalState.shared.player.z - z)
 	state.survivalState.area.invasion.blastPower = 1.1 * math.MathClampFof(pdNear / 14.0, 0.3, 1.0)
-	state.survivalState.area.lightPower[state.survivalState.area.invasion.blastLight] = state.survivalState.area.invasion.blastPower
+	render.RenderLightPowerSetFon(state.survivalState.area.invasion.blastLight, state.survivalState.area.invasion.blastPower)
 	printf("@ev blast light %d\n", f32.i32(state.survivalState.area.invasion.blastPower * 100.0 + 0.5))
 	state.survivalState.area.invasion.blastGlow = state.InvasionBlastGlowTime
-	state.survivalState.area.lightPickWait = 0
+	render.RenderLightsPickNowFon()
 	var pd f32 = math.MathLengthXZFof(state.survivalState.shared.player.x - x, state.survivalState.shared.player.z - z)
 	printf("@ev blast %d %d %d\n", f32.i32(x), f32.i32(z), f32.i32(pd))
 	if pd < 90.0 {

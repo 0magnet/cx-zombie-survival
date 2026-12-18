@@ -2,6 +2,7 @@ package site
 
 import "npc"
 import "player"
+import "render"
 import "state"
 
 // farmDestroy is the trigger: the vats die, the lights turn to alarm red,
@@ -12,12 +13,10 @@ func SiteFarmDestroyFon() {
 	state.survivalState.area.farm.blastTime = 0.0
 	var k i32
 	for k = 0; k < 4; k++ {
-		state.survivalState.area.lightR[state.survivalState.area.farm.lightFirst + k] = 1.0
-		state.survivalState.area.lightG[state.survivalState.area.farm.lightFirst + k] = 0.12
-		state.survivalState.area.lightB[state.survivalState.area.farm.lightFirst + k] = 0.08
-		state.survivalState.area.lightPower[state.survivalState.area.farm.lightFirst + k] = -1.2
+		render.RenderLightColorSetFon(state.survivalState.area.farm.lightFirst + k, 1.0, 0.12, 0.08)
+		render.RenderLightPowerSetFon(state.survivalState.area.farm.lightFirst + k, -1.2)
 	}
-	state.survivalState.area.lightPickWait = 0
+	render.RenderLightsPickNowFon()
 	// the zombies still in the vats' care fall where they stand
 	for k = 0; k < state.survivalState.area.zombieCount; k++ {
 		if player.PlayerZombieHittableFof(k) && state.survivalState.area.zombies[k].fromBelow && SiteFarmInsideFof(state.survivalState.area.zombies[k].x, state.survivalState.area.zombies[k].z) && state.survivalState.area.zombies[k].y < -1.0 {

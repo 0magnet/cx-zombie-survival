@@ -20,6 +20,7 @@ import "sys/os"
 func main() {
 	global state.survivalState
 	state.SurvivalStateInitFon()
+	math.MathRandomSeedFon(20261215)
 	SurvivalSceneStartsInitFon()
 	state.survivalState.shared.game.scene = SurvivalArgumentNumberFof(0, 0)
 	state.survivalState.shared.game.width = SurvivalArgumentNumberFof(1, 960)
@@ -92,7 +93,7 @@ func main() {
 		last = now
 		state.survivalState.shared.game.time = state.survivalState.shared.game.time + dt
 		state.survivalState.shared.game.frameTime = dt
-		state.survivalState.shared.renderer.time = state.survivalState.shared.game.time
+		render.RenderTimeSetFon(state.survivalState.shared.game.time)
 		state.survivalState.shared.game.frame++
 		player.PlayerInputReadFon()
 		SurvivalRequestsRunFon()

@@ -1,0 +1,9 @@
+package render
+
+import "state"
+
+// RenderDarkSetFon sets the darkness, 1 underground and 0 in the open.
+func RenderDarkSetFon(dark f32) {
+	global state.survivalState
+	state.survivalState.shared.renderer.dark = dark
+}

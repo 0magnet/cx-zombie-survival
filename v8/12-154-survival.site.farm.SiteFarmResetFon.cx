@@ -1,6 +1,8 @@
 package site
 
+import "render"
 import "state"
+import "world"
 
 func SiteFarmResetFon() {
 	global state.survivalState
@@ -17,13 +19,10 @@ func SiteFarmResetFon() {
 	state.survivalState.area.farm.hitFlash = 0.0
 	state.survivalState.area.farm.warned = false
 	if state.survivalState.area.farm.doorSolid >= 0 {
-		state.survivalState.area.solids[state.survivalState.area.farm.doorSolid].y0 = state.WorldUnderFloor
-		state.survivalState.area.solids[state.survivalState.area.farm.doorSolid].y1 = state.WorldUnderFloor + 4.6
+		world.WorldSolidHeightSetFon(state.survivalState.area.farm.doorSolid, state.WorldUnderFloor, state.WorldUnderFloor + 4.6)
 	}
 	for k = 0; k < 4; k++ {
-		state.survivalState.area.lightR[state.survivalState.area.farm.lightFirst + k] = 0.45
-		state.survivalState.area.lightG[state.survivalState.area.farm.lightFirst + k] = 1.0
-		state.survivalState.area.lightB[state.survivalState.area.farm.lightFirst + k] = 0.4
-		state.survivalState.area.lightPower[state.survivalState.area.farm.lightFirst + k] = 0.9
+		render.RenderLightColorSetFon(state.survivalState.area.farm.lightFirst + k, 0.45, 1.0, 0.4)
+		render.RenderLightPowerSetFon(state.survivalState.area.farm.lightFirst + k, 0.9)
 	}
 }

@@ -7,6 +7,7 @@ import "sys/gl"
 func RenderRendererInitFon() {
 	global state.survivalState
 	gl.Init()
+	RenderCaptureFacesSetFon(0, 36)
 	program := gl.CreateProgram()
 	vertexShader := gl.CreateShader(gl.VERTEX_SHADER)
 	gl.ShaderSource(vertexShader, 1, state.survivalState.shared.vertexShaderSource)

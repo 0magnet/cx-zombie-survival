@@ -1,5 +1,6 @@
 package site
 
+import "render"
 import "state"
 
 func SiteUnderGeneratorResetFon() {
@@ -10,6 +11,6 @@ func SiteUnderGeneratorResetFon() {
 	state.survivalState.area.generator.spawnWait = 6.0
 	state.survivalState.area.generator.hitFlash = 0.0
 	if state.survivalState.area.generator.light >= 0 {
-		state.survivalState.area.lightPower[state.survivalState.area.generator.light] = -1.4
+		render.RenderLightPowerSetFon(state.survivalState.area.generator.light, -1.4)
 	}
 }

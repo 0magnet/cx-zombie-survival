@@ -24,10 +24,6 @@ func InvasionRallyBuildFon() {
 		}
 		render.RenderLightAddFon(lx[k], -200.0, lz[k], lr[k], 1.0, 0.38, 0.1, 0.0)
 	}
-	state.survivalState.area.lightR[state.survivalState.area.rallyLightFirst + 1] = 1.0
-	state.survivalState.area.lightG[state.survivalState.area.rallyLightFirst + 1] = 0.1
-	state.survivalState.area.lightB[state.survivalState.area.rallyLightFirst + 1] = 0.06
-	state.survivalState.area.lightR[state.survivalState.area.rallyLightFirst + 11] = 1.0
-	state.survivalState.area.lightG[state.survivalState.area.rallyLightFirst + 11] = 0.12
-	state.survivalState.area.lightB[state.survivalState.area.rallyLightFirst + 11] = 0.06
+	render.RenderLightColorSetFon(state.survivalState.area.rallyLightFirst + 1, 1.0, 0.1, 0.06)
+	render.RenderLightColorSetFon(state.survivalState.area.rallyLightFirst + 11, 1.0, 0.12, 0.06)
 }
