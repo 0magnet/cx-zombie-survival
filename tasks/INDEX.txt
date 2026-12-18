@@ -109,3 +109,4 @@ Other tasks (bugs, features)
 - 261218-00273-player-hitscan-tracer: Player shots hit at once, with a tracer and impact effects
 - 261218-00274-enemy-projectile-hit-indicator: Enemy shots fly slow and visible, and the HUD shows where a hit came from
 - 261218-00275-enemy-aim-cone: Enemy aim spreads in a cone, so hits depend on distance
+- 261218-00276-save-booths-respawn: Save booths at the park, the military base and the pier, and death returns the player to the last booth
