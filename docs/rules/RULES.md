@@ -193,7 +193,8 @@ shared by every area: settings, input, renderer and baked models, the
 random state, the player, the radio, the inventory and the text tables.
 `SurvivalStateArea` holds what one area loads and unloads: the world
 geometry and every pool of people, vehicles, pickups and sites. Each
-system has `AreaLoadFon` and `AreaUnloadFon` for its part, and the state
+system that owns area fields has `AreaUnloadFon`, each system that owns
+saved fields has `StateLoadFon`, and the state
 has `SurvivalStateSaveFon` and `SurvivalStateLoadFon`. Main calls them
 all (R08, R10).
 

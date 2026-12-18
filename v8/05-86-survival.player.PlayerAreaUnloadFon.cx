@@ -1,0 +1,11 @@
+package player
+
+import "state"
+
+// PlayerAreaUnloadFon empties the area fields player owns.
+func PlayerAreaUnloadFon() {
+	global state.survivalState
+	state.survivalState.area.ammoTaken = false
+	state.survivalState.area.axeTaken = false
+	state.survivalState.area.foodNext = 0
+}

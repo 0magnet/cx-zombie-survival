@@ -168,4 +168,18 @@ func SurvivalSceneUpdateFon() {
 			}
 		}
 	}
+	// saves, moves the player off, asks main to unload the area and load the
+	// save, then prints the same fields again for the test to compare
+	if scene == state.SurvivalSceneSaveLoad && !state.survivalState.shared.game.loadWanted && state.survivalState.shared.game.time > 1.0 {
+		var last i32 = state.survivalState.area.zombieCount - 1
+		printf("@ev saveload %d player %f %f %f zombies %d %f %f solids %d farm %f %f\n", state.survivalState.shared.game.trailStep, state.survivalState.shared.player.x, state.survivalState.shared.player.z, state.survivalState.shared.player.hp, state.survivalState.area.zombieCount, state.survivalState.area.zombies[last].x, state.survivalState.area.zombies[last].z, state.survivalState.area.solidCount, state.survivalState.area.farmTankX[0], state.survivalState.area.farmTankHp[0])
+		if state.survivalState.shared.game.trailStep == 0 {
+			state.SurvivalStateSaveFon()
+			player.PlayerPositionXZSetFon(0.0, 0.0)
+			state.survivalState.shared.game.loadWanted = true
+			state.survivalState.shared.game.trailStep = 1
+		} else {
+			state.survivalState.shared.game.sceneDone = true
+		}
+	}
 }

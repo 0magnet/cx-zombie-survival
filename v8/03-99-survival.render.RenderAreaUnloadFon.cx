@@ -1,0 +1,31 @@
+package render
+
+import "state"
+
+// RenderAreaUnloadFon empties the area fields render owns.
+func RenderAreaUnloadFon() {
+	global state.survivalState
+	state.survivalState.area.emblemCp = 0.0
+	state.survivalState.area.emblemCy = 0.0
+	state.survivalState.area.emblemPitch = 0.0
+	state.survivalState.area.emblemSize = 0.0
+	state.survivalState.area.emblemSp = 0.0
+	state.survivalState.area.emblemSy = 0.0
+	state.survivalState.area.emblemX = 0.0
+	state.survivalState.area.emblemY = 0.0
+	state.survivalState.area.emblemYaw = 0.0
+	state.survivalState.area.emblemZ = 0.0
+	state.survivalState.area.lightCount = 0
+	state.survivalState.area.lightPickWait = 0
+	var k i32
+	for k = 0; k < 160; k++ {
+		state.survivalState.area.lightB[k] = 0.0
+		state.survivalState.area.lightG[k] = 0.0
+		state.survivalState.area.lightPower[k] = 0.0
+		state.survivalState.area.lightR[k] = 0.0
+		state.survivalState.area.lightRadius[k] = 0.0
+		state.survivalState.area.lightX[k] = 0.0
+		state.survivalState.area.lightY[k] = 0.0
+		state.survivalState.area.lightZ[k] = 0.0
+	}
+}

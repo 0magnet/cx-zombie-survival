@@ -104,11 +104,16 @@ type SurvivalStateGlobal struct {
 	game SurvivalGame
 	perf SurvivalPerf
 	// the start of each test scene, from sceneStartsInit
-	sceneStarts [108]SurvivalSceneStart
+	sceneStarts [109]SurvivalSceneStart
 	soldierWarnings [6]str
 	// what survivors say, indexed by the SurvivorLine constants
 	survivorLines [10]str
 	// the outbox of SurvivalStateRequestPushFon, run by SurvivalRequestsRunFon
 	requests [256]SurvivalStateRequest
 	requestCount i32
+	// the last save, written and read by SurvivalStateSaveFon and
+	// SurvivalStateLoadFon, and its encoded bytes (R13)
+	save SurvivalStateSave
+	saveBytes [262144]ui8
+	saveLoaded bool
 }

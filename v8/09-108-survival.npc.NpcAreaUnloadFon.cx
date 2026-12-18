@@ -1,0 +1,30 @@
+package npc
+
+import "state"
+
+// NpcAreaUnloadFon empties the area fields npc owns.
+func NpcAreaUnloadFon() {
+	global state.survivalState
+	state.survivalState.area.groanWait = 0.0
+	state.survivalState.area.preyCount = 0
+	state.survivalState.area.protestScattered = false
+	state.survivalState.area.survivorCount = 0
+	state.survivalState.area.zombieCount = 0
+	var k i32
+	for k = 0; k < 10; k++ {
+		state.survivalState.area.marchers[k] = state.NpcProtestMarcher{}
+	}
+	for k = 0; k < 3; k++ {
+		state.survivalState.area.preyIndex[k] = 0
+		state.survivalState.area.preyX[k] = 0.0
+		state.survivalState.area.preyY[k] = 0.0
+		state.survivalState.area.preyZ[k] = 0.0
+		state.survivalState.area.survivors[k] = state.NpcSurvivor{}
+	}
+	for k = 0; k < 2; k++ {
+		state.survivalState.area.protestGroups[k] = state.NpcProtestGroup{}
+	}
+	for k = 0; k < 64; k++ {
+		state.survivalState.area.zombies[k] = state.NpcZombie{}
+	}
+}

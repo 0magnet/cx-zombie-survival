@@ -113,6 +113,7 @@ const SurvivalSceneRallyClose i32 = 104
 const SurvivalSceneRallyWide i32 = 105
 const SurvivalSceneRallyBaseSignAvenue i32 = 106
 const SurvivalSceneRallyBaseSignKiosk i32 = 107
+const SurvivalSceneSaveLoad i32 = 108
 
 // the text tables a Say request reads, one constant per table
 const SurvivalSayStory i32 = 0

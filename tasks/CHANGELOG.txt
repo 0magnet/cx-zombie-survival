@@ -1,6 +1,7 @@
 Change list
 
 One line per completed task or version step, newest first.
+- 2026-12-17 v8 step 7: state save and load through local storage, area unload per system, R13 at 0 and the whole scan clean
 - 2026-12-17 v8 step 6d: one owner system per state field, R07 at 0
 - 2026-12-17 v8 step 6c: one CX package per system, nouns in package state
 - 2026-12-17 v8 locality (Synth 6919): one GlobalSettings file per system, one reader constants local, review in docs/rules/LOCALITY.md

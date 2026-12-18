@@ -21,6 +21,11 @@ version=$(basename "$dir")
 # The system of each violation, the same table as scan.sh.
 systemOf=$(sed -n "/^systems_awk='/,/^'/p" "$root/scripts/scan.sh" | sed '1s/^systems_awk=.//; $d')
 
+# a clean scan writes no rows. The comment list gets a row that names no
+# file, since the awk below reads it as its first file and an empty one
+# would make it read the source as the list
+: > "$root/tasks/.index.tsv"
+printf -- "-\t-1\t-\n" > "$root/tasks/.comments.tsv"
 awk -F'\t' -v root="$root" -v dir="$dir" -v version="$version" -v day="$(TZ=UTC date +%y%m%d)" "$systemOf"'
 BEGIN {
 	short["R01"] = "suffix";        text["R01"] = "Fof and Fon suffix on every function and its file"

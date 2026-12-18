@@ -45,6 +45,11 @@
 00-045-survival.state.survival.SurvivalPerf.cx
 00-046-survival.state.survival.SurvivalSceneStart.cx
 00-047-survival.state.SurvivalStateRequestsDropFon.cx
+00-048-survival.state.SurvivalStateSave.cx
+00-049-survival.state.SurvivalStateSaveFon.cx
+00-050-survival.state.SurvivalStateLoadFon.cx
+00-051-survival.state.SurvivalStateAreaUnloadFon.cx
+00-052-survival.state.SurvivalStateAreaLoadFon.cx
 01-04-survival.math.MathRandomUnitFon.cx
 01-05-survival.math.MathRandomBetweenFon.cx
 01-06-survival.math.MathClampFof.cx
@@ -58,6 +63,7 @@
 01-15-survival.math.MathBoolNumberFof.cx
 01-16-survival.math.MathRoundFof.cx
 01-17-survival.math.MathRandomSeedFon.cx
+03-100-survival.render.RenderStateLoadFon.cx
 03-44-survival.render.RenderVertexAppendFon.cx
 03-45-survival.render.RenderQuadAppendFon.cx
 03-46-survival.render.RenderCornerFof.cx
@@ -113,6 +119,7 @@
 03-96-survival.render.RenderTimeSetFon.cx
 03-97-survival.render.RenderDrawCountRestartFon.cx
 03-98-survival.render.RenderLightHeightSetFon.cx
+03-99-survival.render.RenderAreaUnloadFon.cx
 04-44-survival.world.WorldSolidAddFon.cx
 04-45-survival.world.night.WorldNightLampAddFon.cx
 04-46-survival.world.night.WorldNightNeonAddFon.cx
@@ -162,6 +169,8 @@
 04-90-survival.world.WorldTrainCarDrawFon.cx
 04-91-survival.world.WorldTruckDrawFon.cx
 04-92-survival.world.WorldSolidHeightSetFon.cx
+04-93-survival.world.WorldAreaUnloadFon.cx
+04-94-survival.world.WorldStateLoadFon.cx
 05-27-survival.player.PlayerInputReadFon.cx
 05-28-survival.player.PlayerKeyDownFof.cx
 05-29-survival.player.PlayerKeyPressedFof.cx
@@ -221,6 +230,8 @@
 05-83-survival.player.PlayerRadioOutSetFon.cx
 05-84-survival.player.PlayerRifleAmmoSetFon.cx
 05-85-survival.player.PlayerYawSetFon.cx
+05-86-survival.player.PlayerAreaUnloadFon.cx
+05-87-survival.player.PlayerStateLoadFon.cx
 06-15-survival.item.craft.ItemCraftPickupAddFon.cx
 06-16-survival.item.craft.ItemCraftResetFon.cx
 06-17-survival.item.craft.ItemCraftBandageUseFon.cx
@@ -231,9 +242,12 @@
 06-22-survival.item.craft.ItemCraftCountSetFon.cx
 06-23-survival.item.craft.ItemCraftRecipeMakeFon.cx
 06-24-survival.item.craft.ItemCraftPickupTakeFon.cx
+06-25-survival.item.ItemAreaUnloadFon.cx
+06-26-survival.item.ItemStateLoadFon.cx
 07-05-survival.radio.RadioResetFon.cx
 07-06-survival.radio.RadioUpdateFon.cx
 07-07-survival.radio.RadioChannelSetFon.cx
+07-08-survival.radio.RadioStateLoadFon.cx
 08-10-survival.vehicle.bus.VehicleBusResetFon.cx
 08-13-survival.vehicle.bus.VehicleBusLeaveFon.cx
 08-14-survival.vehicle.bus.VehicleBusUpdateFon.cx
@@ -255,6 +269,8 @@
 08-30-survival.vehicle.glider.VehicleGliderYawSetFon.cx
 08-31-survival.vehicle.glider.VehicleGliderYSetFon.cx
 08-32-survival.vehicle.glider.VehicleGliderZSetFon.cx
+08-33-survival.vehicle.VehicleAreaUnloadFon.cx
+08-34-survival.vehicle.VehicleStateLoadFon.cx
 09-034-survival.npc.protest.NpcProtestUpdateFon.cx
 09-035-survival.npc.protest.NpcProtestResetFon.cx
 09-036-survival.npc.protest.NpcProtestMarcherDrawFon.cx
@@ -319,6 +335,8 @@
 09-105-survival.npc.zombie.NpcZombieHpSetFon.cx
 09-106-survival.npc.zombie.NpcZombieSpeedSetFon.cx
 09-107-survival.npc.zombie.NpcZombieYawSetFon.cx
+09-108-survival.npc.NpcAreaUnloadFon.cx
+09-109-survival.npc.NpcStateLoadFon.cx
 10-11-survival.combat.CombatParticleAddFon.cx
 10-12-survival.combat.CombatBloodBurstFon.cx
 10-13-survival.combat.CombatParticlesUpdateFon.cx
@@ -330,6 +348,8 @@
 10-20-survival.combat.CombatFinisherStartFon.cx
 10-22-survival.combat.CombatFinisherUpdateFon.cx
 10-23-survival.combat.CombatRallyOuterAngleFof.cx
+10-24-survival.combat.CombatAreaUnloadFon.cx
+10-25-survival.combat.CombatStateLoadFon.cx
 11-087-survival.invasion.InvasionResetFon.cx
 11-088-survival.invasion.InvasionBuildFon.cx
 11-089-survival.invasion.InvasionTrooperDamageFon.cx
@@ -398,6 +418,8 @@
 11-159-survival.invasion.InvasionTrooperStateSetFon.cx
 11-160-survival.invasion.InvasionZeppelinHpSetFon.cx
 11-161-survival.invasion.InvasionZeppelinYawSetFon.cx
+11-162-survival.invasion.InvasionAreaUnloadFon.cx
+11-163-survival.invasion.InvasionStateLoadFon.cx
 12-111-survival.site.base.SiteBaseWireAddFon.cx
 12-112-survival.site.base.SiteBaseTableAddFon.cx
 12-113-survival.site.base.SiteBaseBuildFon.cx
@@ -462,6 +484,8 @@
 12-187-survival.site.clues.SiteCluesManholeWaitSetFon.cx
 12-188-survival.site.base.SiteBaseSoldierCountSetFon.cx
 12-189-survival.site.coast.SiteCoastStorySurfaceTimeSetFon.cx
+12-190-survival.site.SiteAreaUnloadFon.cx
+12-191-survival.site.SiteStateLoadFon.cx
 13-30-survival.SurvivalArgumentNumberFof.cx
 13-31-survival.SurvivalWorldResetFon.cx
 13-36-survival.SurvivalSceneUnderPlaceFon.cx

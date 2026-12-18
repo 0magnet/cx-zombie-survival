@@ -1,0 +1,32 @@
+package site
+
+import "state"
+
+// SiteAreaUnloadFon empties the area fields site owns.
+func SiteAreaUnloadFon() {
+	global state.survivalState
+	state.survivalState.area.boat = state.SiteCoastBoat{}
+	state.survivalState.area.cluesFound = 0
+	state.survivalState.area.farm = state.SiteFarm{}
+	state.survivalState.area.generator = state.SiteUnderGenerator{}
+	state.survivalState.area.manholeWait = 0.0
+	state.survivalState.area.soldierCandidateCount = 0
+	state.survivalState.area.soldierCandidateWait = 0.0
+	state.survivalState.area.soldierCount = 0
+	state.survivalState.area.soldierLineLast = 0
+	state.survivalState.area.soldierLineWait = 0.0
+	state.survivalState.area.soldierWarningNext = 0
+	state.survivalState.area.story = state.SiteCoastStory{}
+	state.survivalState.area.tremorDone = false
+	var k i32
+	for k = 0; k < 5; k++ {
+		state.survivalState.area.clueFound[k] = false
+		state.survivalState.area.soldiers[k] = state.SiteBaseSoldier{}
+	}
+	for k = 0; k < 3; k++ {
+		state.survivalState.area.farmTankHp[k] = 0.0
+	}
+	for k = 0; k < 64; k++ {
+		state.survivalState.area.soldierCandidates[k] = 0
+	}
+}

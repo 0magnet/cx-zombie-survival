@@ -83,4 +83,5 @@ func SurvivalSceneStartsInitFon() {
 	state.survivalState.shared.sceneStarts[state.SurvivalSceneRallyGuard] = state.SurvivalSceneStart{placed: true, x: 185.0, y: 0.0, z: 34.0, yaw: math.MathYawTowardFof(-7.0, 11.0), pitch: 0.16}
 	state.survivalState.shared.sceneStarts[state.SurvivalSceneRallyStreetBanners] = state.SurvivalSceneStart{placed: true, x: 0.0, y: 0.0, z: -4.0, yaw: 0.0, pitch: 0.2}
 	state.survivalState.shared.sceneStarts[state.SurvivalSceneRallyWolfSquad] = state.SurvivalSceneStart{placed: true, x: 129.0, y: 0.0, z: -2.0, yaw: state.MathPi * 0.5, pitch: 0.0}
+	state.survivalState.shared.sceneStarts[state.SurvivalSceneSaveLoad] = state.SurvivalSceneStart{placed: true, x: 104.0, y: 0.0, z: -2.0, yaw: state.MathPi * 0.5, pitch: 0.0}
 }

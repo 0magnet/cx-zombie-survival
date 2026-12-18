@@ -14,4 +14,6 @@ type SurvivalGame struct {
 	trailStep i32
 	trailWait f32
 	frameTime f32
+	// main unloads the area and loads the save at the end of the frame
+	loadWanted bool
 }

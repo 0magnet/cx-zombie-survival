@@ -1,0 +1,28 @@
+package render
+
+import "state"
+
+// RenderStateLoadFon copies the fields render owns back from the loaded save.
+func RenderStateLoadFon() {
+	global state.survivalState
+	state.survivalState.area.emblemCp = state.survivalState.shared.save.area.emblemCp
+	state.survivalState.area.emblemCy = state.survivalState.shared.save.area.emblemCy
+	state.survivalState.area.emblemPitch = state.survivalState.shared.save.area.emblemPitch
+	state.survivalState.area.emblemSize = state.survivalState.shared.save.area.emblemSize
+	state.survivalState.area.emblemSp = state.survivalState.shared.save.area.emblemSp
+	state.survivalState.area.emblemSy = state.survivalState.shared.save.area.emblemSy
+	state.survivalState.area.emblemX = state.survivalState.shared.save.area.emblemX
+	state.survivalState.area.emblemY = state.survivalState.shared.save.area.emblemY
+	state.survivalState.area.emblemYaw = state.survivalState.shared.save.area.emblemYaw
+	state.survivalState.area.emblemZ = state.survivalState.shared.save.area.emblemZ
+	state.survivalState.area.lightB = state.survivalState.shared.save.area.lightB
+	state.survivalState.area.lightCount = state.survivalState.shared.save.area.lightCount
+	state.survivalState.area.lightG = state.survivalState.shared.save.area.lightG
+	state.survivalState.area.lightPickWait = state.survivalState.shared.save.area.lightPickWait
+	state.survivalState.area.lightPower = state.survivalState.shared.save.area.lightPower
+	state.survivalState.area.lightR = state.survivalState.shared.save.area.lightR
+	state.survivalState.area.lightRadius = state.survivalState.shared.save.area.lightRadius
+	state.survivalState.area.lightX = state.survivalState.shared.save.area.lightX
+	state.survivalState.area.lightY = state.survivalState.shared.save.area.lightY
+	state.survivalState.area.lightZ = state.survivalState.shared.save.area.lightZ
+}

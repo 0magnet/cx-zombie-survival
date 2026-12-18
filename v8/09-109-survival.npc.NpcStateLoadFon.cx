@@ -1,0 +1,21 @@
+package npc
+
+import "state"
+
+// NpcStateLoadFon copies the fields npc owns back from the loaded save.
+func NpcStateLoadFon() {
+	global state.survivalState
+	state.survivalState.area.groanWait = state.survivalState.shared.save.area.groanWait
+	state.survivalState.area.marchers = state.survivalState.shared.save.area.marchers
+	state.survivalState.area.preyCount = state.survivalState.shared.save.area.preyCount
+	state.survivalState.area.preyIndex = state.survivalState.shared.save.area.preyIndex
+	state.survivalState.area.preyX = state.survivalState.shared.save.area.preyX
+	state.survivalState.area.preyY = state.survivalState.shared.save.area.preyY
+	state.survivalState.area.preyZ = state.survivalState.shared.save.area.preyZ
+	state.survivalState.area.protestGroups = state.survivalState.shared.save.area.protestGroups
+	state.survivalState.area.protestScattered = state.survivalState.shared.save.area.protestScattered
+	state.survivalState.area.survivorCount = state.survivalState.shared.save.area.survivorCount
+	state.survivalState.area.survivors = state.survivalState.shared.save.area.survivors
+	state.survivalState.area.zombieCount = state.survivalState.shared.save.area.zombieCount
+	state.survivalState.area.zombies = state.survivalState.shared.save.area.zombies
+}

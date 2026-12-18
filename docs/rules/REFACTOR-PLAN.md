@@ -240,6 +240,22 @@ unload of step 3 that gives a clean save, load, init and teardown.
 Test: a new scene that saves, unloads, loads and checks the player, the
 zombie pool and a site.
 
+Step 7 took R13 to 0, and with it the whole scan. `SurvivalStateSaveFon`
+copies the area and the player, the inventory, the radio and the recipe
+choice into `SurvivalStateSave`, encodes it with the CX serialize
+library (244 KB) and writes `survival-save.bin`. The page copies that
+file to local storage on the `@save` line and puts it back before the
+next start. A load is asked with `game.loadWanted` and run by main at
+the end of the frame. `SurvivalStateLoadFon` reads and decodes the file
+first, so a missing save leaves the area as it is. Then each system
+empties its area fields with `<System>AreaUnloadFon` and copies its
+saved fields back with `<System>StateLoadFon`, so R07 stays at 0. The
+page now runs cx with `--enable=graphics,reflect,serialize,file`.
+Scene 108 and the test `save-load` save, move the player off, unload,
+load, and check that the player, the zombie pool, the solids and a
+farm tank are as they were. `tasks-from-scan.sh` no longer empties
+every source when the scan is clean.
+
 ## Step 8: v8 live
 
 Full scan at zero, every task folder of R01 to R16 deleted, all tests

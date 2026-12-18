@@ -42,3 +42,6 @@ const SurvivalStateRequestKindGliderRefuel i32 = 38
 
 // the size of the request pool
 const SurvivalStateRequestMax i32 = 256
+
+// the save file, in the working folder of cx (R13)
+const SurvivalStateSavePath str = "survival-save.bin"

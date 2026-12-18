@@ -101,6 +101,36 @@ func main() {
 		SurvivalRequestsRunFon()
 		SurvivalSceneUpdateFon()
 		SurvivalRequestsRunFon()
+		// a load reads the save first, so a missing save leaves the area as it is
+		if state.survivalState.shared.game.loadWanted {
+			state.SurvivalStateLoadFon()
+			if state.survivalState.shared.saveLoaded {
+				state.SurvivalStateAreaUnloadFon()
+				render.RenderAreaUnloadFon()
+				world.WorldAreaUnloadFon()
+				player.PlayerAreaUnloadFon()
+				item.ItemAreaUnloadFon()
+				vehicle.VehicleAreaUnloadFon()
+				npc.NpcAreaUnloadFon()
+				combat.CombatAreaUnloadFon()
+				invasion.InvasionAreaUnloadFon()
+				site.SiteAreaUnloadFon()
+				printf("@ev save unloaded zombies %d solids %d\n", state.survivalState.area.zombieCount, state.survivalState.area.solidCount)
+				state.SurvivalStateAreaLoadFon()
+				render.RenderStateLoadFon()
+				world.WorldStateLoadFon()
+				player.PlayerStateLoadFon()
+				item.ItemStateLoadFon()
+				radio.RadioStateLoadFon()
+				vehicle.VehicleStateLoadFon()
+				npc.NpcStateLoadFon()
+				combat.CombatStateLoadFon()
+				invasion.InvasionStateLoadFon()
+				site.SiteStateLoadFon()
+			}
+			printf("@ev save loaded %v\n", state.survivalState.shared.saveLoaded)
+			state.survivalState.shared.game.loadWanted = false
+		}
 		player.PlayerWeaponSelectFon()
 		SurvivalRequestsRunFon()
 		player.PlayerInteractFon()

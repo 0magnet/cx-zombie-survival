@@ -590,6 +590,8 @@ function chant() {
 // are events. Anything else goes to the log panel.
 const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol", 4: "Rifle"};
 let sayTimer = 0;
+const savePath = "/home/cx/survival-save.bin";
+const saveKey = "cx-zombie-survival-v8-save";
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
 	// gameState and the @perf lines go to gamePerfLines, so the many
@@ -643,6 +645,19 @@ function lineHandle(line) {
 			setTimeout(() => { $("flash").style.opacity = 0; }, 50);
 		}
 		break;
+	case "@save": {
+		// the game wrote its save file; keep it in local storage for the next
+		// visit (R13)
+		const bytes = jsfs.readFile(savePath);
+		if (bytes) {
+			let text = "";
+			for (let i = 0; i < bytes.length; i += 32768) {
+				text += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+			}
+			try { localStorage.setItem(saveKey, btoa(text)); } catch (e) { logAdd("the save did not fit in local storage"); }
+		}
+		break;
+	}
 	case "@say":
 		$("say").textContent = rest;
 		$("say").style.display = "block";
@@ -823,7 +838,11 @@ async function gameStart() {
 			pending = pending.slice(i + 1);
 		}
 	};
-	const argv = ["cx", "--file-system=os", "--enable=graphics", "/home/cx/src", "++" + scene, "++" + width, "++" + height, "++" + slow];
+	const saved = localStorage.getItem(saveKey);
+	if (saved) {
+		jsfs.writeFile(savePath, Uint8Array.from(atob(saved), (c) => c.charCodeAt(0)));
+	}
+	const argv = ["cx", "--file-system=os", "--enable=graphics,reflect,serialize,file", "/home/cx/src", "++" + scene, "++" + width, "++" + height, "++" + slow];
 	const h = proc.spawn({argv, env: {PATH: "/bin", HOME: "/home/cx"}, cwd: "/home/cx", stdout: sink, stderr: sink});
 	window.gameProcess = h;
 	h.exited.then((c) => { logAdd("cx exited with status " + c); window.gameExit = c; $("go").textContent = "The game stopped, status " + c + ". Reload to play again."; });
