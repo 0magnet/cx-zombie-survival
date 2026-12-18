@@ -212,6 +212,14 @@ A verb that another system calls stays a function even with one use: it
 is the owner's verb that R07 asks for, and inlining it would put the
 write back in the caller's system.
 
+Exceptions (Synth 6987, 2026-12-18, his default as he did not answer):
+a call costs about 10 us in the browser cx, and more when the callee has
+a big frame, because every call sets up the whole frame. So a cold branch
+of a function that runs many times a frame stays a function of its own,
+and the hot function keeps a small frame. `scripts/r14-exceptions.txt`
+lists each one and why, and the scan skips them. Inlining code that runs
+on every call stays the rule, as it saves the call.
+
 ## R15 Clear verbose names
 
 "standardize on java type lexigraphic verbose prefix naming; with clear

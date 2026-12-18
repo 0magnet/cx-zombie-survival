@@ -64,6 +64,8 @@
 01-16-survival.math.MathRoundFof.cx
 01-17-survival.math.MathRandomSeedFon.cx
 03-100-survival.render.RenderStateLoadFon.cx
+03-101-survival.render.RenderPartCaptureFon.cx
+03-102-survival.render.RenderObjectCaptureFon.cx
 03-44-survival.render.RenderVertexAppendFon.cx
 03-45-survival.render.RenderQuadAppendFon.cx
 03-46-survival.render.RenderCornerFof.cx

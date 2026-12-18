@@ -1,6 +1,5 @@
 package npc
 
-import "math"
 import "state"
 import "world"
 
@@ -17,7 +16,8 @@ func NpcZombieSlideFon(i i32, dt f32) {
 	}
 	state.survivalState.area.zombies[i].x = nx
 	state.survivalState.area.zombies[i].z = nz
-	var decay f32 = math.MathClampFof(1.0 - dt * 5.0, 0.0, 1.0)
+	// the clamp written out, as a call costs more than the work in the browser cx
+	var decay f32 = f32.min(f32.max(1.0 - dt * 5.0, 0.0), 1.0)
 	state.survivalState.area.zombies[i].vx = state.survivalState.area.zombies[i].vx * decay
 	state.survivalState.area.zombies[i].vz = state.survivalState.area.zombies[i].vz * decay
 	var ground f32 = world.WorldGroundAtFof(state.survivalState.area.zombies[i].x, state.survivalState.area.zombies[i].z, 0.28, state.survivalState.area.zombies[i].y, state.PlayerStepHeight)

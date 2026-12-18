@@ -1,6 +1,5 @@
 package render
 
-import "math"
 import "state"
 
 import "sys/gl"
@@ -11,48 +10,7 @@ import "sys/gl"
 func RenderPartDrawFon(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
 	global state.survivalState
 	if state.survivalState.shared.capture.on {
-		ptc := f32.cos(tz)
-		pts := f32.sin(tz)
-		pxc := f32.cos(tx)
-		pxs := f32.sin(tx)
-		pyc := f32.cos(ty)
-		pys := f32.sin(ty)
-		var xs [8]f32
-		var ys [8]f32
-		var zs [8]f32
-		var k i32
-		for k = 0; k < 8; k++ {
-			cornerX := (i32.f32(k % 2) - 0.5) * sx
-			cornerY := (i32.f32((k / 2) % 2) - 0.5 + anchor) * sy
-			cornerZ := (i32.f32(k / 4) - 0.5) * sz
-			ax, ay, az := RenderPointTurnFof(cornerX, cornerY, cornerZ, ptc, pts, pxc, pxs, pyc, pys)
-			var bx f32
-			var by f32
-			var bz f32
-			bx, by, bz = RenderPointTurnFof(ax + px, ay + py, az + pz, state.survivalState.shared.capture.rollCos, state.survivalState.shared.capture.rollSin, state.survivalState.shared.capture.pitchCos, state.survivalState.shared.capture.pitchSin, state.survivalState.shared.capture.yawCos, state.survivalState.shared.capture.yawSin)
-			xs[k] = bx + state.survivalState.shared.capture.x
-			ys[k] = by + state.survivalState.shared.capture.y
-			zs[k] = bz + state.survivalState.shared.capture.z
-		}
-		var ri i32 = f32.i32(math.MathClampFof(r, 0.0, 1.0) * 255.0 + 0.5)
-		var gi i32 = f32.i32(math.MathClampFof(g, 0.0, 1.0) * 255.0 + 0.5)
-		var bi i32 = f32.i32(math.MathClampFof(b, 0.0, 1.0) * 255.0 + 0.5)
-		var mi i32 = f32.i32(material + 0.5)
-		var colorPack ui32 = i32.ui32(ri + gi * 256 + bi * 65536 + mi * 16777216)
-		var packed ui32 = colorPack
-		for k = state.survivalState.shared.captureFaceFirst; k < state.survivalState.shared.captureFaceFirst + state.survivalState.shared.captureFaceCount; k++ {
-			var c i32 = state.survivalState.shared.cubeCorners[k]
-			state.survivalState.shared.capture.bytes = gl.AppendF32(state.survivalState.shared.capture.bytes, xs[c])
-			state.survivalState.shared.capture.bytes = gl.AppendF32(state.survivalState.shared.capture.bytes, ys[c])
-			state.survivalState.shared.capture.bytes = gl.AppendF32(state.survivalState.shared.capture.bytes, zs[c])
-			state.survivalState.shared.capture.bytes = gl.AppendUI32(state.survivalState.shared.capture.bytes, packed)
-			if state.survivalState.shared.capture.local {
-				// a model vertex also keeps its corner of the unit cube, for
-				// the ink edge and the lettering of the poster style
-				state.survivalState.shared.capture.bytes = gl.AppendUI32(state.survivalState.shared.capture.bytes, state.survivalState.shared.cubeCornerPacked[c])
-			}
-		}
-		state.survivalState.shared.capture.vertices = state.survivalState.shared.capture.vertices + state.survivalState.shared.captureFaceCount
+		RenderPartCaptureFon(px, py, pz, tx, ty, tz, sx, sy, sz, anchor, r, g, b, material)
 		return
 	}
 	gl.Uniform4f(state.survivalState.shared.renderer.locationPart, px, py, pz, 0.0)

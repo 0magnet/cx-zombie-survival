@@ -95,11 +95,12 @@ R13) # global (singleton) and instance (per area) data are apart
 	grep -Eq 'func [A-Z][a-z]+AreaUnloadFon' "$dir"/*.cx || printf 'R13\tmain.cx:1\tSurvivalStateArea\tno area load and unload\n'
 	grep -Eq 'func SurvivalState(Save|Load)Fon' "$dir"/*.cx || printf 'R13\tmain.cx:1\tSurvivalState\tno state save and load\n' ;;
 R14) # a function called once or twice is inlined, except main level entry verbs and verbs other systems call
-	awk -F'\t' -v entry='(Init|Reset|Setup|Prepare|Bake|Build|Load|Update|Step|Draw|Teardown|Unload)(Fon|Fof)?$' "$systems_awk"'
+	hot=$(grep -v "^#" "$(dirname "$0")/r14-exceptions.txt" | cut -f1 | paste -sd"|" -)
+	awk -F'\t' -v hot="^(${hot:-none})$" -v entry='(Init|Reset|Setup|Prepare|Bake|Build|Load|Update|Step|Draw|Teardown|Unload)(Fon|Fof)?$' "$systems_awk"'
 	$1 == "func" { def[$4] = $2 ":" $3; sys[$4] = systemOf($2); n++; caller[n] = $4; calls[n] = $9 }
 	END {
 		for (k = 1; k <= n; k++) { m = split(calls[k], c, ","); for (i = 1; i <= m; i++) { uses[c[i]]++; if (caller[k] == "main") frommain[c[i]] = 1; if (c[i] == caller[k]) rec[c[i]] = 1; if ((c[i] in sys) && sys[c[i]] != sys[caller[k]]) foreign[c[i]] = 1 } }
-		for (f in def) if (f != "main" && !(f in frommain) && !(f in rec) && !(f in foreign) && f !~ entry && uses[f] >= 1 && uses[f] <= 2) printf "R14\t%s\t%s\t%d use(s), inline\n", def[f], f, uses[f] }' "$inv" | sort ;;
+		for (f in def) if (f != "main" && !(f in frommain) && !(f in rec) && !(f in foreign) && f !~ hot && f !~ entry && uses[f] >= 1 && uses[f] <= 2) printf "R14\t%s\t%s\t%d use(s), inline\n", def[f], f, uses[f] }' "$inv" | sort ;;
 R15) # names are whole words: no one letter tail, no bare short names
 	awk -F'\t' '{ n = $4; w = gsub(/[A-Z]/, "&", n) }
 	($4 ~ /[a-z][A-Z]$/ && $4 !~ /[a-z][XYZRGB]$/ || $4 ~ /(^|[a-z])(Tmp|Temp|Misc|Util|Helper|Data|Info|Do|Num|Cnt|Idx|Pos|Dir|Vec)([A-Z]|$)/ || ($1 == "func" && w == 0 && $4 != "main")) { printf "R15\t%s:%s\t%s\tunclear or abbreviated name\n", $2, $3, $4 }' "$inv" | sort ;;

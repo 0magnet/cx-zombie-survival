@@ -60,7 +60,7 @@ func NpcZombiesUpdateFon(dt f32) {
 					// far away zombies wait, which saves time each frame
 					var pdx f32 = state.survivalState.shared.player.x - state.survivalState.area.zombies[i].x
 					var pdz f32 = state.survivalState.shared.player.z - state.survivalState.area.zombies[i].z
-					var pd f32 = math.MathLengthXZFof(pdx, pdz)
+					var pd f32 = f32.sqrt(pdx * pdx + pdz * pdz)
 					state.survivalState.area.zombies[i].far = pd > 40.0
 					if pd > 60.0 && s == state.NpcZombieIdle {
 						// v5: a sleeper still wakes for a survivor or a soldier close by
@@ -125,7 +125,9 @@ func NpcZombiesUpdateFon(dt f32) {
 						for zombieUpdateK = 0; zombieUpdateK < state.survivalState.area.preyCount; zombieUpdateK++ {
 							var sx f32 = state.survivalState.area.preyX[zombieUpdateK]
 							var sz f32 = state.survivalState.area.preyZ[zombieUpdateK]
-							var sd f32 = math.MathLengthXZFof(sx - state.survivalState.area.zombies[i].x, sz - state.survivalState.area.zombies[i].z)
+							var sdx f32 = sx - state.survivalState.area.zombies[i].x
+							var sdz f32 = sz - state.survivalState.area.zombies[i].z
+							var sd f32 = f32.sqrt(sdx * sdx + sdz * sdz)
 							if sd < pd || !targetPlayer {
 								tx = sx
 								ty = state.survivalState.area.preyY[zombieUpdateK]
