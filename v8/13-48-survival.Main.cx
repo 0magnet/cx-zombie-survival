@@ -31,7 +31,7 @@ func main() {
 		state.survivalState.shared.game.slow = 1.0
 	}
 	glfw.Init()
-	var window i32 = glfw.CreateWindow(state.survivalState.shared.game.width, state.survivalState.shared.game.height, "CX Zombie Survival")
+	var window i32 = glfw.CreateWindow(state.survivalState.shared.game.width, state.survivalState.shared.game.height, "Untitled Zombie Game")
 	player.PlayerInputWindowSetFon(window)
 	glfw.MakeContextCurrent(state.survivalState.shared.input.window)
 	glfw.SetMouseButtonCallback(state.survivalState.shared.input.window, SurvivalMouseButtonEventFon)

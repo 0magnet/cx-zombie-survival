@@ -261,3 +261,13 @@ every source when the scan is clean.
 Full scan at zero, every task folder of R01 to R16 deleted, all tests
 pass, frame rate within 5% of v7, `v8/CHANGES.md` written, v8 linked from
 the top page.
+
+Step 8 linked v8 from the top page. The scan is at zero and the suite
+passes. The frame rate is not within 5% of v7: on scene 0 on a shared
+machine (load 2.5 to 3.9), v8 has a median of 33 fps against 36.5 for v7,
+about 10% slower. The performance step found no single cause. A call
+costs about 10 us in the browser cx and more for a big callee, and the
+refactor added calls and frame size in many places. 090e4e5 and 9938c2e
+took back what could be found without breaking a rule, with one R14
+exception for the capture branches (Synth 6987). The user asked to put
+v8 live with the gap stated.

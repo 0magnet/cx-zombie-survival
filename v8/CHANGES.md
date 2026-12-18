@@ -1,10 +1,20 @@
 # v8 changes
 
-v8 is a copy of v7 that is being refactored to the rules in
-`docs/rules/RULES.md` (Synth, 12-16). v7 stays as it was.
-Phase 1 adds only the rules, the naming scheme, the plan, the
-violation tasks with a `// task` comment over each violation, and five
-bug tasks; the code stayed v7 code until step 1.
+v8 is v7 rebuilt to the rules in `docs/rules/RULES.md` (Synth, 12-16).
+v7 stays as it was. The scan of every rule is at zero:
+
+- One declaration per numbered file, named System[Object]Name, and one
+  CX package per system. Calls go only down the system order, and calls
+  up go through an outbox that main runs.
+- All state is in one instance, `survivalState`, split into shared and
+  area parts. Every field has one owner system, which alone writes it.
+- Main calls every init, update and teardown. The game saves to local
+  storage and loads back, and each system unloads its own area fields.
+- Synth's bug and change rounds from v7 play are in as well, each with a
+  play test. There are 107 browser tests, and all pass.
+- v8 runs about 10% below v7 on scene 0 (see the last lines below).
+
+The steps, newest last:
 
 - 2026-12-17 v8 step 1b: Synth's bugs and changes 00219 to 00229, 00231 and 00232 done, each with a play test: girl bosses drawn underground, no camera jump on a click, a finisher no longer stops the player, brighter night streets, more ammo and a rifle from dead invaders (12 rounds, a rifle 34 percent of the time, 10 rifle rounds), Lenin a live boss under the rig whose defeat ends the invasion but not the game, torch marchers fight and die like troopers, food from 25 percent of dead invaders, companions come along at every above and below ground move, real stairs in the metro kiosk, the rig lift leaves you at the boat, zeppelins drop no bombs but their load adds to the crash blast, mole tanks with a fuel tank that burns and blows; rule R18 and tasks 00230 and 00233 to 00246 filed
 - 2026-12-17 v8 step 1: the sources load from files.txt as one folder
@@ -22,3 +32,5 @@ bug tasks; the code stayed v7 code until step 1.
 - 2026-12-17 v8 step 6c: one package per system, every type and constant in package state, verbs in package <system>, survival in main; 166 := declarations that name another package now typed, because CX gets them wrong across packages; the mouse callback lives in main
 - 2026-12-17 v8 step 6d (R07): every state field has one owner system, which alone writes it; other systems call the owner's verbs, or push an outbox request when they sit below the owner (38 request kinds); duplicated damage code went into one owner verb each, and the test scenes set fields through owner setters
 - 2026-12-17 v8 step 7 (R13): the game saves the area and the player, inventory, radio and recipe choice to local storage and loads them back; every system has an area unload and a load verb for its own fields, run by main; scene 108 and the save-load test check a save, unload and load
+- 2026-12-18 v8 performance: the invasion slot updates run only during the invasion as in v7, main runs the request outbox only when it holds requests, interact and the zombie update use cheaper checks, and the capture branches of the part and object draws are functions of their own again (R14 exception, Synth 6987)
+- 2026-12-18 v8 step 8: v8 is live and linked from the top page. On scene 0 it runs about 10% below v7 (median 33 against 36.5 fps on a shared machine); the refactor added calls and frame size in many places, and a call costs about 10 us in the browser cx

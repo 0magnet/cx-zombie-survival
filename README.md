@@ -11,12 +11,12 @@ changed and why.
 
 ## Running it locally
 
-Serve the repository folder with any static file server and open `v7/`.
+Serve the repository folder with any static file server and open `v8/`.
 With the skywire CLI:
 
     skywire cli util serve -a 127.0.0.1:8080 .
 
-Then open http://localhost:8080/v7/. `?fps` shows the frame rate in the
+Then open http://localhost:8080/v8/. `?fps` shows the frame rate in the
 log. `?slow=N` runs the game N times slower, for frame by frame
 screenshots. `?scene=N` starts a test scene:
 
@@ -83,12 +83,18 @@ screenshots. `?scene=N` starts a test scene:
 | 90, 91 | v7: banners over the city avenue, a squad with its wolf officer |
 | 92 | v7: the farm the moment it blows |
 | 93, 94 | v7: the Lenin hall from the door, the statue and the rostrum |
+| 95, 96 | v8: companions on the metro kiosk stairs, the rig lift leaving the player at the boat |
+| 97, 98 | v8: rounds and a rifle from a dead invader, torch marchers in a fight |
+| 99, 100, 101 | v8: a mole tank in view, a soldier's warning, a companion against an invader |
+| 102 to 105 | v8: the torch march from high, from the side, close and wide |
+| 106, 107 | v8: the road signs to the base on the avenue and at the metro kiosk |
+| 108 | v8: save, unload the area and load it back |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94, v8 scenes 0 to 108.
 
 ## Tests
 
-`v7/tests/` holds a test per scene for the browser test driver in the
+`v7/tests/` and `v8/tests/` hold a test per scene for the browser test driver in the
 [CX playground](https://github.com/skycoin/skycoin-cx-playground)
 (`browsertest`). Each test drives the scene with key presses and checks the
 events the game prints.

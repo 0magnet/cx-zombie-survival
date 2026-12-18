@@ -1,6 +1,8 @@
 Change list
 
 One line per completed task or version step, newest first.
+- 2026-12-18 v8 step 8: v8 live and linked from the top page; scene 0 runs about 10% below v7 (33 against 36.5 fps, median), stated in REFACTOR-PLAN.md
+- 2026-12-18 v8 performance: invasion slot updates gated as in v7, the outbox runs only when it holds requests, cheaper checks in interact and the zombie update, capture branches kept apart (R14 exception, Synth 6987)
 - 2026-12-17 v8 step 7: state save and load through local storage, area unload per system, R13 at 0 and the whole scan clean
 - 2026-12-17 v8 step 6d: one owner system per state field, R07 at 0
 - 2026-12-17 v8 step 6c: one CX package per system, nouns in package state
