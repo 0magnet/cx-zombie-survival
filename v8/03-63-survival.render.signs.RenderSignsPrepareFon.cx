@@ -1,16 +1,18 @@
-package main
+package render
+
+import "state"
 
 func RenderSignsPrepareFon() {
-	global survivalState
+	global state.survivalState
 	var s i32
-	for s = 0; s < RenderSignsSignCount; s++ {
-		var text str = survivalState.shared.signTexts[s]
+	for s = 0; s < state.RenderSignsSignCount; s++ {
+		var text str = state.survivalState.shared.signTexts[s]
 		RenderSignsSignPackFon(s, text)
 	}
-	for s = 0; s < RenderSignsNeonSignCount; s++ {
-		var neon str = survivalState.shared.neonTexts[s]
-		RenderSignsSignPackFon(RenderSignsNeonSignFirst + s, neon)
+	for s = 0; s < state.RenderSignsNeonSignCount; s++ {
+		var neon str = state.survivalState.shared.neonTexts[s]
+		RenderSignsSignPackFon(state.RenderSignsNeonSignFirst + s, neon)
 	}
-	var station str = survivalState.shared.stationName
-	RenderSignsSignPackFon(RenderSignsStationSignFirst, station)
+	var station str = state.survivalState.shared.stationName
+	RenderSignsSignPackFon(state.RenderSignsStationSignFirst, station)
 }

@@ -1,0 +1,22 @@
+package state
+
+type InvasionTrooper struct {
+	x f32
+	y f32
+	z f32
+	yaw f32
+	hp f32
+	state i32
+	t f32
+	shotWait f32
+	lookWait f32
+	flash f32
+	walk f32
+	see bool
+	loot bool
+	dodge f32
+	wolf bool
+	lootFood bool
+	lootRifle bool
+	leader bool
+}

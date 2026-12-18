@@ -1,9 +1,12 @@
-package main
+package invasion
+
+import "render"
+import "state"
 
 // torchPostParts places an iron torch post h high at x z.
 func InvasionRallyTorchPostPartsFon(x f32, z f32, h f32) {
-	RenderObjectSetFon(x, 0.0, z, 0.0, 0.0, 0.0, false)
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.3, 0.4, 0.5, 0.12, 0.11, 0.1, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, h, 0.12, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, h - 0.1, 0.0, 0.0, MathPi * 0.25, 0.0, 0.36, 0.3, 0.36, 0.5, 0.12, 0.11, 0.1, RenderMaterialMetal)
+	render.RenderObjectSetFon(x, 0.0, z, 0.0, 0.0, 0.0, false)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.3, 0.4, 0.5, 0.12, 0.11, 0.1, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, h, 0.12, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, h - 0.1, 0.0, 0.0, state.MathPi * 0.25, 0.0, 0.36, 0.3, 0.36, 0.5, 0.12, 0.11, 0.1, state.RenderMaterialMetal)
 }

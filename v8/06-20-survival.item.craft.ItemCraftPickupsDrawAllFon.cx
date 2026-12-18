@@ -1,20 +1,24 @@
-package main
+package item
+
+import "render"
+import "state"
+import "world"
 
 func ItemCraftPickupsDrawAllFon(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
-	global survivalState
+	global state.survivalState
 	var k i32
-	for k = 0; k < survivalState.area.pickupCount; k++ {
-		if !survivalState.area.pickups[k].taken {
-			var x f32 = survivalState.area.pickups[k].x
-			var y f32 = survivalState.area.pickups[k].y
-			var z f32 = survivalState.area.pickups[k].z
+	for k = 0; k < state.survivalState.area.pickupCount; k++ {
+		if !state.survivalState.area.pickups[k].taken {
+			var x f32 = state.survivalState.area.pickups[k].x
+			var y f32 = state.survivalState.area.pickups[k].y
+			var z f32 = state.survivalState.area.pickups[k].z
 			dx := x - cameraX
 			dz := z - cameraZ
-			if dx * dx + dz * dz < 36.0 * 36.0 && WorldInViewFof(x, z, 1.0, cameraX, cameraZ, fx, fz) {
-				var item i32 = survivalState.area.pickups[k].item
-				ItemCraftDrawFon(item, x, y, z, 0.4 + i32.f32(k), time)
-				RenderObjectSetFon(x, y + 0.75 + f32.sin(time * 3.0 + i32.f32(k)) * 0.08, z, time, 0.0, 0.0, false)
-				RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, RenderMaterialGlow)
+			if dx * dx + dz * dz < 36.0 * 36.0 && world.WorldInViewFof(x, z, 1.0, cameraX, cameraZ, fx, fz) {
+				var kind i32 = state.survivalState.area.pickups[k].item
+				ItemCraftDrawFon(kind, x, y, z, 0.4 + i32.f32(k), time)
+				render.RenderObjectSetFon(x, y + 0.75 + f32.sin(time * 3.0 + i32.f32(k)) * 0.08, z, time, 0.0, 0.0, false)
+				render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.08, 0.08, 0.0, 1.0, 0.85, 0.4, state.RenderMaterialGlow)
 			}
 		}
 	}

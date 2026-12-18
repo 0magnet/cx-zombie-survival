@@ -1,6 +1,8 @@
-package main
+package world
+
+import "state"
 
 // planksAdd adds a walkway of planks with its top at top.
 func WorldVerticalPlanksAddFon(x0 f32, z0 f32, w f32, d f32, top f32) {
-	WorldSolidAddFon(x0, z0, w, d, top - 0.16, 0.16, 0.42, 0.3, 0.2, RenderMaterialWood, WorldVerticalKindCatwalk)
+	WorldSolidAddFon(x0, z0, w, d, top - 0.16, 0.16, 0.42, 0.3, 0.2, state.RenderMaterialWood, state.WorldVerticalKindCatwalk)
 }

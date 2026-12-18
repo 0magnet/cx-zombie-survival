@@ -1,5 +1,7 @@
-package main
+package site
+
+import "state"
 
 func SiteCoastStorySayFon(k i32) {
-	SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayStory, false, 0.0, 0.0, 0.0, 0.0, 0.0, k)
+	state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindSay, state.SurvivalSayStory, false, 0.0, 0.0, 0.0, 0.0, 0.0, k)
 }

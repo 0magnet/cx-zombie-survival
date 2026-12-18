@@ -1,13 +1,15 @@
-package main
+package site
+
+import "state"
 
 func SiteUnderGeneratorResetFon() {
-	global survivalState
+	global state.survivalState
 	var underGeneratorHealth f32 = 300.0
-	survivalState.area.generator.hp = underGeneratorHealth
-	survivalState.area.generator.broken = false
-	survivalState.area.generator.spawnWait = 6.0
-	survivalState.area.generator.hitFlash = 0.0
-	if survivalState.area.generator.light >= 0 {
-		survivalState.area.lightPower[survivalState.area.generator.light] = -1.4
+	state.survivalState.area.generator.hp = underGeneratorHealth
+	state.survivalState.area.generator.broken = false
+	state.survivalState.area.generator.spawnWait = 6.0
+	state.survivalState.area.generator.hitFlash = 0.0
+	if state.survivalState.area.generator.light >= 0 {
+		state.survivalState.area.lightPower[state.survivalState.area.generator.light] = -1.4
 	}
 }

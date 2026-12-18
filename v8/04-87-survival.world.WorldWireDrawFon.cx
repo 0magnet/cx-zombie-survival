@@ -1,4 +1,7 @@
-package main
+package world
+
+import "render"
+import "state"
 
 // wireDraw draws a wire fence along its long side: posts every 3 m, nine
 // strands and a coil of barbed wire on top.
@@ -12,25 +15,25 @@ func WorldWireDrawFon(w f32, h f32, d f32, alongX bool) {
 	for k = 0; k <= count; k++ {
 		at := 0.0 - length * 0.5 + i32.f32(k) * length / i32.f32(count)
 		if alongX {
-			RenderPartDrawFon(at, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, h, 0.08, 0.5, 0.3, 0.3, 0.28, RenderMaterialMetal)
-			RenderPartDrawFon(at, h - 0.1, 0.12, -0.6, 0.0, 0.0, 0.05, 0.5, 0.05, 0.5, 0.3, 0.3, 0.28, RenderMaterialMetal)
+			render.RenderPartDrawFon(at, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, h, 0.08, 0.5, 0.3, 0.3, 0.28, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(at, h - 0.1, 0.12, -0.6, 0.0, 0.0, 0.05, 0.5, 0.05, 0.5, 0.3, 0.3, 0.28, state.RenderMaterialMetal)
 		} else {
-			RenderPartDrawFon(0.0, 0.0, at, 0.0, 0.0, 0.0, 0.08, h, 0.08, 0.5, 0.3, 0.3, 0.28, RenderMaterialMetal)
-			RenderPartDrawFon(0.12, h - 0.1, at, 0.0, 0.0, 0.6, 0.05, 0.5, 0.05, 0.5, 0.3, 0.3, 0.28, RenderMaterialMetal)
+			render.RenderPartDrawFon(0.0, 0.0, at, 0.0, 0.0, 0.0, 0.08, h, 0.08, 0.5, 0.3, 0.3, 0.28, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(0.12, h - 0.1, at, 0.0, 0.0, 0.6, 0.05, 0.5, 0.05, 0.5, 0.3, 0.3, 0.28, state.RenderMaterialMetal)
 		}
 	}
 	var s i32
 	for s = 0; s < 9; s++ {
 		y := 0.2 + i32.f32(s) * 0.27
 		if alongX {
-			RenderPartDrawFon(0.0, y, 0.0, 0.0, 0.0, 0.0, length, 0.012, 0.012, 0.0, 0.45, 0.45, 0.44, RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, y, 0.0, 0.0, 0.0, 0.0, length, 0.012, 0.012, 0.0, 0.45, 0.45, 0.44, state.RenderMaterialPlain)
 		} else {
-			RenderPartDrawFon(0.0, y, 0.0, 0.0, 0.0, 0.0, 0.012, 0.012, length, 0.0, 0.45, 0.45, 0.44, RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, y, 0.0, 0.0, 0.0, 0.0, 0.012, 0.012, length, 0.0, 0.45, 0.45, 0.44, state.RenderMaterialPlain)
 		}
 	}
 	if alongX {
-		RenderPartDrawFon(0.0, h + 0.15, 0.15, 0.0, 0.0, 0.0, length, 0.22, 0.22, 0.0, 0.22, 0.22, 0.21, RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, h + 0.15, 0.15, 0.0, 0.0, 0.0, length, 0.22, 0.22, 0.0, 0.22, 0.22, 0.21, state.RenderMaterialMetal)
 	} else {
-		RenderPartDrawFon(0.15, h + 0.15, 0.0, 0.0, 0.0, 0.0, 0.22, 0.22, length, 0.0, 0.22, 0.22, 0.21, RenderMaterialMetal)
+		render.RenderPartDrawFon(0.15, h + 0.15, 0.0, 0.0, 0.0, 0.0, 0.22, 0.22, length, 0.0, 0.22, 0.22, 0.21, state.RenderMaterialMetal)
 	}
 }

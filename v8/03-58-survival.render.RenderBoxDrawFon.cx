@@ -1,4 +1,4 @@
-package main
+package render
 
 // boxDraw draws an axis aligned box in the world from its lowest corner.
 func RenderBoxDrawFon(x f32, y f32, z f32, sx f32, sy f32, sz f32, r f32, g f32, b f32, material f32) {

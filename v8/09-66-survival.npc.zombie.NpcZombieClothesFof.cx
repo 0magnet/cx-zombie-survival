@@ -1,4 +1,4 @@
-package main
+package npc
 
 // The looks: torn clothes of a 1950s city. Each is its own original mix.
 func NpcZombieClothesFof(look i32) (f32, f32, f32, f32, f32, f32) {

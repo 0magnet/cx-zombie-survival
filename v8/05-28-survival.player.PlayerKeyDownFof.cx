@@ -1,6 +1,8 @@
-package main
+package player
+
+import "state"
 
 func PlayerKeyDownFof(k i32) bool {
-	global survivalState
-	return survivalState.shared.input.keysNow[k]
+	global state.survivalState
+	return state.survivalState.shared.input.keysNow[k]
 }

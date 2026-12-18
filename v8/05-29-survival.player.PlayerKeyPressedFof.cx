@@ -1,6 +1,8 @@
-package main
+package player
+
+import "state"
 
 func PlayerKeyPressedFof(k i32) bool {
-	global survivalState
-	return survivalState.shared.input.keysNow[k] && !survivalState.shared.input.keysBefore[k]
+	global state.survivalState
+	return state.survivalState.shared.input.keysNow[k] && !state.survivalState.shared.input.keysBefore[k]
 }

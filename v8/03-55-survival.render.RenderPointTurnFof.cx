@@ -1,4 +1,4 @@
-package main
+package render
 
 // pointTurn turns a point as the shader does: on z by roll, then on x by
 // pitch, then on y by yaw.

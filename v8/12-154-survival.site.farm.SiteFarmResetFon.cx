@@ -1,27 +1,29 @@
-package main
+package site
+
+import "state"
 
 func SiteFarmResetFon() {
-	global survivalState
+	global state.survivalState
 	var k i32
-	for k = 0; k < SiteFarmTankCount; k++ {
-		survivalState.area.farmTankHp[k] = SiteFarmTankHealth
+	for k = 0; k < state.SiteFarmTankCount; k++ {
+		state.survivalState.area.farmTankHp[k] = state.SiteFarmTankHealth
 	}
-	survivalState.area.farm.doorOpen = false
-	survivalState.area.farm.doorLift = 0.0
-	survivalState.area.farm.hatchOpen = false
-	survivalState.area.farm.destroyed = false
-	survivalState.area.farm.blastTime = 0.0
-	survivalState.area.farm.spawnWait = 5.0
-	survivalState.area.farm.hitFlash = 0.0
-	survivalState.area.farm.warned = false
-	if survivalState.area.farm.doorSolid >= 0 {
-		survivalState.area.solids[survivalState.area.farm.doorSolid].y0 = WorldUnderFloor
-		survivalState.area.solids[survivalState.area.farm.doorSolid].y1 = WorldUnderFloor + 4.6
+	state.survivalState.area.farm.doorOpen = false
+	state.survivalState.area.farm.doorLift = 0.0
+	state.survivalState.area.farm.hatchOpen = false
+	state.survivalState.area.farm.destroyed = false
+	state.survivalState.area.farm.blastTime = 0.0
+	state.survivalState.area.farm.spawnWait = 5.0
+	state.survivalState.area.farm.hitFlash = 0.0
+	state.survivalState.area.farm.warned = false
+	if state.survivalState.area.farm.doorSolid >= 0 {
+		state.survivalState.area.solids[state.survivalState.area.farm.doorSolid].y0 = state.WorldUnderFloor
+		state.survivalState.area.solids[state.survivalState.area.farm.doorSolid].y1 = state.WorldUnderFloor + 4.6
 	}
 	for k = 0; k < 4; k++ {
-		survivalState.area.lightR[survivalState.area.farm.lightFirst + k] = 0.45
-		survivalState.area.lightG[survivalState.area.farm.lightFirst + k] = 1.0
-		survivalState.area.lightB[survivalState.area.farm.lightFirst + k] = 0.4
-		survivalState.area.lightPower[survivalState.area.farm.lightFirst + k] = 0.9
+		state.survivalState.area.lightR[state.survivalState.area.farm.lightFirst + k] = 0.45
+		state.survivalState.area.lightG[state.survivalState.area.farm.lightFirst + k] = 1.0
+		state.survivalState.area.lightB[state.survivalState.area.farm.lightFirst + k] = 0.4
+		state.survivalState.area.lightPower[state.survivalState.area.farm.lightFirst + k] = 0.9
 	}
 }

@@ -1,23 +1,25 @@
 package main
 
+import "state"
+
 func SurvivalPerfAddFon(updateTime f32, aiTime f32, peopleTime f32, drawTime f32, dt f32) {
-	global survivalState
-	survivalState.shared.perf.frames++
-	survivalState.shared.perf.update = survivalState.shared.perf.update + updateTime
-	survivalState.shared.perf.ai = survivalState.shared.perf.ai + aiTime
-	survivalState.shared.perf.people = survivalState.shared.perf.people + peopleTime
-	survivalState.shared.perf.draw = survivalState.shared.perf.draw + drawTime
-	survivalState.shared.perf.wait = survivalState.shared.perf.wait + dt
-	if survivalState.shared.perf.wait >= 2.0 {
-		n := i32.f32(survivalState.shared.perf.frames)
-		printf("@perf fps %d update %f zombies %f people %f draw %f draws %d invasion %f\n", f32.i32(n / survivalState.shared.perf.wait + 0.5), survivalState.shared.perf.update / n * 1000.0, survivalState.shared.perf.ai / n * 1000.0, survivalState.shared.perf.people / n * 1000.0, survivalState.shared.perf.draw / n * 1000.0, survivalState.shared.renderer.draws, survivalState.shared.perf.invasion / n * 1000.0)
-		survivalState.shared.perf.invasion = 0.0
-		survivalState.shared.perf.frames = 0
-		survivalState.shared.perf.update = 0.0
-		survivalState.shared.perf.ai = 0.0
-		survivalState.shared.perf.people = 0.0
-		survivalState.shared.perf.draw = 0.0
-		survivalState.shared.perf.wait = 0.0
+	global state.survivalState
+	state.survivalState.shared.perf.frames++
+	state.survivalState.shared.perf.update = state.survivalState.shared.perf.update + updateTime
+	state.survivalState.shared.perf.ai = state.survivalState.shared.perf.ai + aiTime
+	state.survivalState.shared.perf.people = state.survivalState.shared.perf.people + peopleTime
+	state.survivalState.shared.perf.draw = state.survivalState.shared.perf.draw + drawTime
+	state.survivalState.shared.perf.wait = state.survivalState.shared.perf.wait + dt
+	if state.survivalState.shared.perf.wait >= 2.0 {
+		var n f32 = i32.f32(state.survivalState.shared.perf.frames)
+		printf("@perf fps %d update %f zombies %f people %f draw %f draws %d invasion %f\n", f32.i32(n / state.survivalState.shared.perf.wait + 0.5), state.survivalState.shared.perf.update / n * 1000.0, state.survivalState.shared.perf.ai / n * 1000.0, state.survivalState.shared.perf.people / n * 1000.0, state.survivalState.shared.perf.draw / n * 1000.0, state.survivalState.shared.renderer.draws, state.survivalState.shared.perf.invasion / n * 1000.0)
+		state.survivalState.shared.perf.invasion = 0.0
+		state.survivalState.shared.perf.frames = 0
+		state.survivalState.shared.perf.update = 0.0
+		state.survivalState.shared.perf.ai = 0.0
+		state.survivalState.shared.perf.people = 0.0
+		state.survivalState.shared.perf.draw = 0.0
+		state.survivalState.shared.perf.wait = 0.0
 	}
-	survivalState.shared.renderer.draws = 0
+	state.survivalState.shared.renderer.draws = 0
 }

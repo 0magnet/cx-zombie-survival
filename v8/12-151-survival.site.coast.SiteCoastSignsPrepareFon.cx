@@ -1,9 +1,12 @@
-package main
+package site
+
+import "render"
+import "state"
 
 func SiteCoastSignsPrepareFon() {
-	RenderSignsSignPackFon(SiteCoastSignMarina, "GULL POINT MARINA")
-	RenderSignsSignPackFon(SiteCoastSignCove, "COVE: NEEDS SYNTH 00052")
-	RenderSignsSignPackFon(SiteCoastSignRig, "MERROW BANK 7")
-	RenderSignsSignPackFon(SiteCoastSignBaseSouth, "ARMY BASE SOUTH")
-	RenderSignsSignPackFon(SiteCoastSignBaseEast, "ARMY BASE EAST")
+	render.RenderSignsSignPackFon(state.SiteCoastSignMarina, "GULL POINT MARINA")
+	render.RenderSignsSignPackFon(state.SiteCoastSignCove, "COVE: NEEDS SYNTH 00052")
+	render.RenderSignsSignPackFon(state.SiteCoastSignRig, "MERROW BANK 7")
+	render.RenderSignsSignPackFon(state.SiteCoastSignBaseSouth, "ARMY BASE SOUTH")
+	render.RenderSignsSignPackFon(state.SiteCoastSignBaseEast, "ARMY BASE EAST")
 }

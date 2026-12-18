@@ -1,4 +1,7 @@
-package main
+package site
+
+import "state"
+import "world"
 
 // ===================================================================
 
@@ -6,5 +9,5 @@ package main
 // along z: posts, strands and barbed wire on top. Too high to climb over
 // but from a hang.
 func SiteBaseWireAddFon(x0 f32, z0 f32, w f32, d f32) {
-	WorldSolidAddFon(x0, z0, w, d, 0.0, 2.7, 0.32, 0.32, 0.3, RenderMaterialMetal, SiteBaseKindWire)
+	world.WorldSolidAddFon(x0, z0, w, d, 0.0, 2.7, 0.32, 0.32, 0.3, state.RenderMaterialMetal, state.SiteBaseKindWire)
 }

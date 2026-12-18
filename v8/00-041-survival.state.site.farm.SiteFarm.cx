@@ -1,0 +1,15 @@
+package state
+
+type SiteFarm struct {
+	doorSolid i32
+	doorOpen bool
+	doorLift f32
+	hatchOpen bool
+	destroyed bool
+	blastTime f32
+	spawnWait f32
+	hitFlash f32
+	pump f32
+	lightFirst i32
+	warned bool
+}

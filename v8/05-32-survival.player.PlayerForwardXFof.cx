@@ -1,6 +1,8 @@
-package main
+package player
+
+import "state"
 
 func PlayerForwardXFof() f32 {
-	global survivalState
-	return f32.sin(survivalState.shared.player.yaw)
+	global state.survivalState
+	return f32.sin(state.survivalState.shared.player.yaw)
 }

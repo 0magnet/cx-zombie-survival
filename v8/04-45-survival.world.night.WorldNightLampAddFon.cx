@@ -1,9 +1,12 @@
-package main
+package world
+
+import "render"
+import "state"
 
 // lampAdd adds a street lamp with its arm over the nearest road and its
 // light under the head. Every fifth lamp flickers.
 func WorldNightLampAddFon(x f32, z f32) {
-	global survivalState
+	global state.survivalState
 	roadX := 0.0
 	if x > 29.0 {
 		roadX = 58.0
@@ -35,10 +38,10 @@ func WorldNightLampAddFon(x f32, z f32) {
 			armZ = -1.0
 		}
 	}
-	WorldSolidAddFon(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, armX, armZ, 0.0, RenderMaterialPlain, WorldKindLamp)
+	WorldSolidAddFon(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, armX, armZ, 0.0, state.RenderMaterialPlain, state.WorldKindLamp)
 	power := 1.35
-	if survivalState.area.lightCount % 5 == 3 {
+	if state.survivalState.area.lightCount % 5 == 3 {
 		power = -1.35
 	}
-	RenderLightAddFon(x + armX * 1.1, 4.8, z + armZ * 1.1, 15.0, 1.0, 0.56, 0.22, power)
+	render.RenderLightAddFon(x + armX * 1.1, 4.8, z + armZ * 1.1, 15.0, 1.0, 0.56, 0.22, power)
 }

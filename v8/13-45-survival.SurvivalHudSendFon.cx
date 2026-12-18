@@ -1,48 +1,54 @@
 package main
 
+import "invasion"
+import "math"
+import "player"
+import "site"
+import "state"
+
 func SurvivalHudSendFon(dt f32) {
-	global survivalState
-	survivalState.shared.game.hudWait = survivalState.shared.game.hudWait - dt
-	if survivalState.shared.game.hudWait > 0.0 {
+	global state.survivalState
+	state.survivalState.shared.game.hudWait = state.survivalState.shared.game.hudWait - dt
+	if state.survivalState.shared.game.hudWait > 0.0 {
 		return
 	}
-	survivalState.shared.game.hudWait = 0.1
+	state.survivalState.shared.game.hudWait = 0.1
 	gliding := 0
-	if survivalState.shared.player.state == PlayerStateGlide {
+	if state.survivalState.shared.player.state == state.PlayerStateGlide {
 		gliding = 1
 	}
-	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d yaw %d pitch %d rifle %d\n", f32.i32(survivalState.shared.player.hp + 0.5), survivalState.shared.player.weapon, survivalState.shared.player.ammo, gliding, f32.i32(survivalState.area.glider.fuel + 0.5), survivalState.shared.player.kills, survivalState.shared.player.state, MathRoundFof(survivalState.shared.player.x), MathRoundFof(survivalState.shared.player.y), MathRoundFof(survivalState.shared.player.z), f32.i32(survivalState.shared.game.time), survivalState.shared.game.frame, survivalState.shared.game.region, f32.i32(survivalState.shared.player.yaw * 1000.0), f32.i32(survivalState.shared.player.pitch * 1000.0), survivalState.shared.player.rifleAmmo)
-	var d0 f32 = MathLengthXZFof(survivalState.area.survivors[0].x - survivalState.shared.player.x, survivalState.area.survivors[0].z - survivalState.shared.player.z)
-	var d1 f32 = MathLengthXZFof(survivalState.area.survivors[1].x - survivalState.shared.player.x, survivalState.area.survivors[1].z - survivalState.shared.player.z)
-	var d2 f32 = MathLengthXZFof(survivalState.area.survivors[2].x - survivalState.shared.player.x, survivalState.area.survivors[2].z - survivalState.shared.player.z)
-	printf("@hud f0 %d h0 %d p0 %d o0 %d d0 %d f1 %d h1 %d p1 %d o1 %d d1 %d f2 %d h2 %d p2 %d o2 %d d2 %d\n", MathBoolNumberFof(survivalState.area.survivors[0].found), f32.i32(survivalState.area.survivors[0].hp + 0.5), survivalState.area.survivors[0].panTier, survivalState.area.survivors[0].order, f32.i32(d0), MathBoolNumberFof(survivalState.area.survivors[1].found), f32.i32(survivalState.area.survivors[1].hp + 0.5), survivalState.area.survivors[1].panTier, survivalState.area.survivors[1].order, f32.i32(d1), MathBoolNumberFof(survivalState.area.survivors[2].found), f32.i32(survivalState.area.survivors[2].hp + 0.5), survivalState.area.survivors[2].panTier, survivalState.area.survivors[2].order, f32.i32(d2))
-	printf("@hud i0 %d i1 %d i2 %d i3 %d i4 %d i5 %d i6 %d i7 %d i8 %d i9 %d\n", survivalState.shared.inventory[0], survivalState.shared.inventory[1], survivalState.shared.inventory[2], survivalState.shared.inventory[3], survivalState.shared.inventory[4], survivalState.shared.inventory[5], survivalState.shared.inventory[6], survivalState.shared.inventory[7], survivalState.shared.inventory[8], survivalState.shared.inventory[9])
-	printf("@hud i10 %d i11 %d i12 %d i13 %d i14 %d clues %d light %d bus %d plates %d under %d gen %d\n", survivalState.shared.inventory[10], survivalState.shared.inventory[11], survivalState.shared.inventory[12], survivalState.shared.inventory[13], survivalState.shared.inventory[14], survivalState.area.cluesFound, MathBoolNumberFof(survivalState.shared.player.flashlight && survivalState.shared.inventory[ItemCraftFlashlight] > 0), MathBoolNumberFof(survivalState.area.bus.mounted), MathBoolNumberFof(survivalState.area.bus.plates), MathBoolNumberFof(survivalState.shared.player.under), f32.i32(f32.max(0.0, survivalState.area.generator.hp)))
-	var inFarm i32 = MathBoolNumberFof(survivalState.shared.player.under && SiteFarmInsideFof(survivalState.shared.player.x, survivalState.shared.player.z))
+	printf("@hud hp %d weapon %d ammo %d glider %d fuel %d kills %d state %d px %d py %d pz %d t %d frames %d region %d yaw %d pitch %d rifle %d\n", f32.i32(state.survivalState.shared.player.hp + 0.5), state.survivalState.shared.player.weapon, state.survivalState.shared.player.ammo, gliding, f32.i32(state.survivalState.area.glider.fuel + 0.5), state.survivalState.shared.player.kills, state.survivalState.shared.player.state, math.MathRoundFof(state.survivalState.shared.player.x), math.MathRoundFof(state.survivalState.shared.player.y), math.MathRoundFof(state.survivalState.shared.player.z), f32.i32(state.survivalState.shared.game.time), state.survivalState.shared.game.frame, state.survivalState.shared.game.region, f32.i32(state.survivalState.shared.player.yaw * 1000.0), f32.i32(state.survivalState.shared.player.pitch * 1000.0), state.survivalState.shared.player.rifleAmmo)
+	var d0 f32 = math.MathLengthXZFof(state.survivalState.area.survivors[0].x - state.survivalState.shared.player.x, state.survivalState.area.survivors[0].z - state.survivalState.shared.player.z)
+	var d1 f32 = math.MathLengthXZFof(state.survivalState.area.survivors[1].x - state.survivalState.shared.player.x, state.survivalState.area.survivors[1].z - state.survivalState.shared.player.z)
+	var d2 f32 = math.MathLengthXZFof(state.survivalState.area.survivors[2].x - state.survivalState.shared.player.x, state.survivalState.area.survivors[2].z - state.survivalState.shared.player.z)
+	printf("@hud f0 %d h0 %d p0 %d o0 %d d0 %d f1 %d h1 %d p1 %d o1 %d d1 %d f2 %d h2 %d p2 %d o2 %d d2 %d\n", math.MathBoolNumberFof(state.survivalState.area.survivors[0].found), f32.i32(state.survivalState.area.survivors[0].hp + 0.5), state.survivalState.area.survivors[0].panTier, state.survivalState.area.survivors[0].order, f32.i32(d0), math.MathBoolNumberFof(state.survivalState.area.survivors[1].found), f32.i32(state.survivalState.area.survivors[1].hp + 0.5), state.survivalState.area.survivors[1].panTier, state.survivalState.area.survivors[1].order, f32.i32(d1), math.MathBoolNumberFof(state.survivalState.area.survivors[2].found), f32.i32(state.survivalState.area.survivors[2].hp + 0.5), state.survivalState.area.survivors[2].panTier, state.survivalState.area.survivors[2].order, f32.i32(d2))
+	printf("@hud i0 %d i1 %d i2 %d i3 %d i4 %d i5 %d i6 %d i7 %d i8 %d i9 %d\n", state.survivalState.shared.inventory[0], state.survivalState.shared.inventory[1], state.survivalState.shared.inventory[2], state.survivalState.shared.inventory[3], state.survivalState.shared.inventory[4], state.survivalState.shared.inventory[5], state.survivalState.shared.inventory[6], state.survivalState.shared.inventory[7], state.survivalState.shared.inventory[8], state.survivalState.shared.inventory[9])
+	printf("@hud i10 %d i11 %d i12 %d i13 %d i14 %d clues %d light %d bus %d plates %d under %d gen %d\n", state.survivalState.shared.inventory[10], state.survivalState.shared.inventory[11], state.survivalState.shared.inventory[12], state.survivalState.shared.inventory[13], state.survivalState.shared.inventory[14], state.survivalState.area.cluesFound, math.MathBoolNumberFof(state.survivalState.shared.player.flashlight && state.survivalState.shared.inventory[state.ItemCraftFlashlight] > 0), math.MathBoolNumberFof(state.survivalState.area.bus.mounted), math.MathBoolNumberFof(state.survivalState.area.bus.plates), math.MathBoolNumberFof(state.survivalState.shared.player.under), f32.i32(f32.max(0.0, state.survivalState.area.generator.hp)))
+	var inFarm i32 = math.MathBoolNumberFof(state.survivalState.shared.player.under && site.SiteFarmInsideFof(state.survivalState.shared.player.x, state.survivalState.shared.player.z))
 	var tanksLeft i32 = 0
 	var tank i32
-	for tank = 0; tank < SiteFarmTankCount; tank++ {
-		if survivalState.area.farmTankHp[tank] > 0.0 {
+	for tank = 0; tank < state.SiteFarmTankCount; tank++ {
+		if state.survivalState.area.farmTankHp[tank] > 0.0 {
 			tanksLeft++
 		}
 	}
 	var n i32 = 0
 	var k i32
-	for k = 0; k < InvasionMoleMax; k++ {
-		if survivalState.area.moles[k].state == InvasionMoleDig || survivalState.area.moles[k].state == InvasionMoleRise || survivalState.area.moles[k].state == InvasionMoleDrive {
+	for k = 0; k < state.InvasionMoleMax; k++ {
+		if state.survivalState.area.moles[k].state == state.InvasionMoleDig || state.survivalState.area.moles[k].state == state.InvasionMoleRise || state.survivalState.area.moles[k].state == state.InvasionMoleDrive {
 			n++
 		}
 	}
 	var molesActive i32 = n
 	var zeppelinsActiveN i32 = 0
 	var zeppelinsActiveK i32
-	for zeppelinsActiveK = 0; zeppelinsActiveK < InvasionZeppelinMax; zeppelinsActiveK++ {
-		if survivalState.area.zeppelins[zeppelinsActiveK].state == InvasionZeppelinFly || survivalState.area.zeppelins[zeppelinsActiveK].state == InvasionZeppelinFall {
+	for zeppelinsActiveK = 0; zeppelinsActiveK < state.InvasionZeppelinMax; zeppelinsActiveK++ {
+		if state.survivalState.area.zeppelins[zeppelinsActiveK].state == state.InvasionZeppelinFly || state.survivalState.area.zeppelins[zeppelinsActiveK].state == state.InvasionZeppelinFall {
 			zeppelinsActiveN++
 		}
 	}
 	var zeppelinsActive i32 = zeppelinsActiveN
-	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, tanksLeft, MathBoolNumberFof(survivalState.area.farm.destroyed), MathBoolNumberFof(survivalState.area.invasion.on), InvasionTroopersActiveFof(), molesActive, zeppelinsActive, survivalState.area.invasion.kills, survivalState.area.invasion.blasts, MathRoundFof(survivalState.area.bus.hp))
+	printf("@hud farm %d tanks %d farmdown %d inv %d troopers %d moles %d zeps %d ikills %d blasts %d bushp %d\n", inFarm, tanksLeft, math.MathBoolNumberFof(state.survivalState.area.farm.destroyed), math.MathBoolNumberFof(state.survivalState.area.invasion.on), invasion.InvasionTroopersActiveFof(), molesActive, zeppelinsActive, state.survivalState.area.invasion.kills, state.survivalState.area.invasion.blasts, math.MathRoundFof(state.survivalState.area.bus.hp))
 	// sends the boat, the dock it is at and the goal.
-	printf("@hud boat %d dock %d bs %d goal %d base %d\n", MathBoolNumberFof(survivalState.area.boat.mounted), PlayerBoatNearDockFof(), f32.i32(survivalState.area.boat.speed), survivalState.area.story.goal, MathBoolNumberFof(survivalState.area.story.inBase))
+	printf("@hud boat %d dock %d bs %d goal %d base %d\n", math.MathBoolNumberFof(state.survivalState.area.boat.mounted), player.PlayerBoatNearDockFof(), f32.i32(state.survivalState.area.boat.speed), state.survivalState.area.story.goal, math.MathBoolNumberFof(state.survivalState.area.story.inBase))
 }

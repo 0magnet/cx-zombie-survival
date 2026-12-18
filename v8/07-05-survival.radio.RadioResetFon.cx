@@ -1,6 +1,8 @@
-package main
+package radio
+
+import "state"
 
 func RadioResetFon() {
-	global survivalState
-	survivalState.shared.radio = Radio{channel: RadioSurvivorChannel}
+	global state.survivalState
+	state.survivalState.shared.radio = state.Radio{channel: state.RadioSurvivorChannel}
 }

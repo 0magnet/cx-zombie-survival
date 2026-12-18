@@ -1,53 +1,56 @@
-package main
+package item
 
-// itemDraw draws an item lying at x y z.
-func ItemCraftDrawFon(item i32, x f32, y f32, z f32, yaw f32, time f32) {
-	if item >= ItemCraftPan1 && item <= ItemCraftPan3 {
-		RenderObjectSetFon(x, y + 0.03, z, yaw, MathPi * 0.5, 0.0, false)
-		ItemCraftPanDrawFon(item - ItemCraftPan1 + 1, 0.0, time, false)
+import "render"
+import "state"
+
+// ItemCraftDrawFon draws an item of the given kind lying at x y z.
+func ItemCraftDrawFon(kind i32, x f32, y f32, z f32, yaw f32, time f32) {
+	if kind >= state.ItemCraftPan1 && kind <= state.ItemCraftPan3 {
+		render.RenderObjectSetFon(x, y + 0.03, z, yaw, state.MathPi * 0.5, 0.0, false)
+		ItemCraftPanDrawFon(kind - state.ItemCraftPan1 + 1, 0.0, time, false)
 		return
 	}
-	RenderObjectSetFon(x, y, z, yaw, 0.0, 0.0, false)
-	if item == ItemCraftCloth {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.42, 0.08, 0.32, 0.5, 0.92, 0.9, 0.84, RenderMaterialPlain)
-		RenderPartDrawFon(0.04, 0.08, 0.02, 0.0, 0.3, 0.0, 0.3, 0.05, 0.24, 0.5, 0.88, 0.3, 0.3, RenderMaterialPlain)
-	} else if item == ItemCraftBottle {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.24, 0.1, 0.5, 0.55, 0.75, 0.65, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.24, 0.0, 0.0, 0.0, 0.0, 0.04, 0.08, 0.04, 0.5, 0.55, 0.75, 0.65, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.08, 0.0, 0.0, 0.0, 0.0, 0.105, 0.08, 0.105, 0.5, 0.95, 0.92, 0.8, RenderMaterialPlain)
-	} else if item == ItemCraftBlades {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.12, 0.3, 0.5, 0.75, 0.3, 0.15, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.12, 0.0, 0.0, 0.5, 0.0, 0.55, 0.02, 0.06, 0.5, 0.8, 0.82, 0.84, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.14, 0.0, 0.0, -0.4, 0.0, 0.55, 0.02, 0.06, 0.5, 0.8, 0.82, 0.84, RenderMaterialPlain)
-	} else if item == ItemCraftChain {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.03, 0.18, 0.5, 0.35, 0.35, 0.38, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.035, 0.1, 0.5, 0.2, 0.2, 0.22, RenderMaterialPlain)
-	} else if item == ItemCraftMotor {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.32, 0.26, 0.24, 0.5, 0.85, 0.35, 0.12, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.26, 0.0, 0.0, 0.0, 0.0, 0.2, 0.08, 0.16, 0.5, 0.2, 0.2, 0.22, RenderMaterialPlain)
-		RenderPartDrawFon(0.2, 0.12, 0.0, 0.0, 0.0, 0.0, 0.1, 0.12, 0.12, 0.5, 0.15, 0.15, 0.15, RenderMaterialPlain)
-	} else if item == ItemCraftBandage {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.14, 0.1, 0.14, 0.5, 0.96, 0.95, 0.92, RenderMaterialPlain)
-	} else if item == ItemCraftSteel || item == ItemCraftPlates {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 0.03, 0.6, 0.5, 0.45, 0.46, 0.48, RenderMaterialMetal)
-		if item == ItemCraftPlates {
-			RenderPartDrawFon(0.0, 0.03, 0.04, 0.0, 0.0, 0.0, 0.88, 0.03, 0.58, 0.5, 0.4, 0.41, 0.42, RenderMaterialMetal)
-			RenderPartDrawFon(0.0, 0.06, 0.1, 0.0, 0.0, 0.0, 0.5, 0.01, 0.05, 0.5, 0.05, 0.05, 0.05, RenderMaterialPlain)
+	render.RenderObjectSetFon(x, y, z, yaw, 0.0, 0.0, false)
+	if kind == state.ItemCraftCloth {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.42, 0.08, 0.32, 0.5, 0.92, 0.9, 0.84, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.04, 0.08, 0.02, 0.0, 0.3, 0.0, 0.3, 0.05, 0.24, 0.5, 0.88, 0.3, 0.3, state.RenderMaterialPlain)
+	} else if kind == state.ItemCraftBottle {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.24, 0.1, 0.5, 0.55, 0.75, 0.65, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.24, 0.0, 0.0, 0.0, 0.0, 0.04, 0.08, 0.04, 0.5, 0.55, 0.75, 0.65, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.08, 0.0, 0.0, 0.0, 0.0, 0.105, 0.08, 0.105, 0.5, 0.95, 0.92, 0.8, state.RenderMaterialPlain)
+	} else if kind == state.ItemCraftBlades {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.12, 0.3, 0.5, 0.75, 0.3, 0.15, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.12, 0.0, 0.0, 0.5, 0.0, 0.55, 0.02, 0.06, 0.5, 0.8, 0.82, 0.84, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.14, 0.0, 0.0, -0.4, 0.0, 0.55, 0.02, 0.06, 0.5, 0.8, 0.82, 0.84, state.RenderMaterialPlain)
+	} else if kind == state.ItemCraftChain {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.03, 0.18, 0.5, 0.35, 0.35, 0.38, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.035, 0.1, 0.5, 0.2, 0.2, 0.22, state.RenderMaterialPlain)
+	} else if kind == state.ItemCraftMotor {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.32, 0.26, 0.24, 0.5, 0.85, 0.35, 0.12, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.26, 0.0, 0.0, 0.0, 0.0, 0.2, 0.08, 0.16, 0.5, 0.2, 0.2, 0.22, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.2, 0.12, 0.0, 0.0, 0.0, 0.0, 0.1, 0.12, 0.12, 0.5, 0.15, 0.15, 0.15, state.RenderMaterialPlain)
+	} else if kind == state.ItemCraftBandage {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.14, 0.1, 0.14, 0.5, 0.96, 0.95, 0.92, state.RenderMaterialPlain)
+	} else if kind == state.ItemCraftSteel || kind == state.ItemCraftPlates {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 0.03, 0.6, 0.5, 0.45, 0.46, 0.48, state.RenderMaterialMetal)
+		if kind == state.ItemCraftPlates {
+			render.RenderPartDrawFon(0.0, 0.03, 0.04, 0.0, 0.0, 0.0, 0.88, 0.03, 0.58, 0.5, 0.4, 0.41, 0.42, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(0.0, 0.06, 0.1, 0.0, 0.0, 0.0, 0.5, 0.01, 0.05, 0.5, 0.05, 0.05, 0.05, state.RenderMaterialPlain)
 		}
-	} else if item == ItemCraftBolts {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.24, 0.12, 0.16, 0.5, 0.25, 0.35, 0.55, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.12, 0.0, 0.0, 0.0, 0.0, 0.2, 0.03, 0.12, 0.5, 0.65, 0.66, 0.68, RenderMaterialMetal)
-	} else if item == ItemCraftFood {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.11, 0.15, 0.11, 0.5, 0.72, 0.73, 0.75, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.115, 0.1, 0.115, 0.5, 0.85, 0.28, 0.16, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.116, 0.03, 0.116, 0.3, 0.98, 0.86, 0.4, RenderMaterialPlain)
-	} else if item == ItemCraftFlashlight {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, 0.06, 0.26, 0.5, 0.2, 0.32, 0.22, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, -0.01, 0.15, 0.0, 0.0, 0.0, 0.09, 0.09, 0.06, 0.5, 0.65, 0.66, 0.68, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 0.0, 0.185, 0.0, 0.0, 0.0, 0.07, 0.07, 0.01, 0.5, 1.0, 0.95, 0.75, RenderMaterialGlow)
+	} else if kind == state.ItemCraftBolts {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.24, 0.12, 0.16, 0.5, 0.25, 0.35, 0.55, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.12, 0.0, 0.0, 0.0, 0.0, 0.2, 0.03, 0.12, 0.5, 0.65, 0.66, 0.68, state.RenderMaterialMetal)
+	} else if kind == state.ItemCraftFood {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.11, 0.15, 0.11, 0.5, 0.72, 0.73, 0.75, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.115, 0.1, 0.115, 0.5, 0.85, 0.28, 0.16, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.116, 0.03, 0.116, 0.3, 0.98, 0.86, 0.4, state.RenderMaterialPlain)
+	} else if kind == state.ItemCraftFlashlight {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, 0.06, 0.26, 0.5, 0.2, 0.32, 0.22, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, -0.01, 0.15, 0.0, 0.0, 0.0, 0.09, 0.09, 0.06, 0.5, 0.65, 0.66, 0.68, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.0, 0.185, 0.0, 0.0, 0.0, 0.07, 0.07, 0.01, 0.5, 1.0, 0.95, 0.75, state.RenderMaterialGlow)
 	} else {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 0.44, 0.18, 0.5, 0.78, 0.14, 0.1, RenderMaterialPlain)
-		RenderPartDrawFon(0.08, 0.44, 0.0, 0.0, 0.0, 0.0, 0.07, 0.08, 0.07, 0.5, 0.75, 0.72, 0.2, RenderMaterialPlain)
-		RenderPartDrawFon(-0.04, 0.48, 0.0, 0.0, 0.0, 0.0, 0.16, 0.04, 0.04, 0.5, 0.2, 0.2, 0.2, RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 0.44, 0.18, 0.5, 0.78, 0.14, 0.1, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.08, 0.44, 0.0, 0.0, 0.0, 0.0, 0.07, 0.08, 0.07, 0.5, 0.75, 0.72, 0.2, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(-0.04, 0.48, 0.0, 0.0, 0.0, 0.0, 0.16, 0.04, 0.04, 0.5, 0.2, 0.2, 0.2, state.RenderMaterialPlain)
 	}
 }

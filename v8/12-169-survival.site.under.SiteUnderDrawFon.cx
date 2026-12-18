@@ -1,23 +1,27 @@
-package main
+package site
+
+import "math"
+import "render"
+import "state"
 
 // underDraw draws what moves or changes below: the generator and the
 // station name boards.
 func SiteUnderDrawFon(cameraX f32, cameraZ f32, time f32) {
-	global survivalState
-	if !survivalState.shared.player.under {
+	global state.survivalState
+	if !state.survivalState.shared.player.under {
 		return
 	}
-	var f f32 = WorldUnderFloor
+	var f f32 = state.WorldUnderFloor
 	if cameraX < 143.0 {
-		RenderSignsSignSetFon(RenderSignsStationSignFirst)
-		RenderObjectSetFon(112.0, f + 2.4, 71.93, 0.0, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, RenderMaterialSign)
-		RenderObjectSetFon(127.0, f + 2.4, 71.93, 0.0, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, RenderMaterialSign)
-		RenderObjectSetFon(120.0, f + 2.4, 50.17, 0.0, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, RenderMaterialSign)
+		render.RenderSignsSignSetFon(state.RenderSignsStationSignFirst)
+		render.RenderObjectSetFon(112.0, f + 2.4, 71.93, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, state.RenderMaterialSign)
+		render.RenderObjectSetFon(127.0, f + 2.4, 71.93, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, state.RenderMaterialSign)
+		render.RenderObjectSetFon(120.0, f + 2.4, 50.17, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.8, 0.1, 0.0, 0.85, 0.82, 0.7, state.RenderMaterialSign)
 	}
-	if MathLengthXZFof(SiteUnderGeneratorX - cameraX, SiteUnderGeneratorZ - cameraZ) > 40.0 {
+	if math.MathLengthXZFof(state.SiteUnderGeneratorX - cameraX, state.SiteUnderGeneratorZ - cameraZ) > 40.0 {
 		return
 	}
 	SiteUnderGeneratorDrawFon(time)

@@ -1,22 +1,25 @@
-package main
+package site
+
+import "render"
+import "state"
 
 // hallDraw draws the hall, its fires and the ranks: two blocks on the
 // floor flanking the aisle facing the rostrum, and ranks on the galleries.
 func SiteHallDrawFon(time f32) {
-	RenderModelDrawFon(SiteHallModelHall, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
-	RenderModelDrawFon(SiteHallModelHallFlames + f32.i32(time * 9.0) % 2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
-	var f f32 = SiteCoastSecretFloor
+	render.RenderModelDrawFon(state.SiteHallModelHall, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	render.RenderModelDrawFon(state.SiteHallModelHallFlames + f32.i32(time * 9.0) % 2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+	var f f32 = state.SiteCoastSecretFloor
 	var j i32
 	for j = 0; j < 5; j++ {
 		var z f32 = 130.0 + i32.f32(j) * 3.2
-		RenderModelDrawFon(SiteHallModelWolfRank, 31.8, f, z, MathPi, 0.0, 0.0, 0.0)
-		RenderModelDrawFon(SiteHallModelWolfRank, 48.2, f, z, MathPi, 0.0, 0.0, 0.0)
+		render.RenderModelDrawFon(state.SiteHallModelWolfRank, 31.8, f, z, state.MathPi, 0.0, 0.0, 0.0)
+		render.RenderModelDrawFon(state.SiteHallModelWolfRank, 48.2, f, z, state.MathPi, 0.0, 0.0, 0.0)
 	}
 	for j = 0; j < 4; j++ {
 		var z f32 = 124.0 + i32.f32(j) * 7.0
-		RenderModelDrawFon(SiteHallModelWolfRank, 23.6, f + 8.0, z, MathPi * 0.5, 0.0, 0.0, 0.0)
-		RenderModelDrawFon(SiteHallModelWolfRank, 56.4, f + 8.0, z, 0.0 - MathPi * 0.5, 0.0, 0.0, 0.0)
-		RenderModelDrawFon(SiteHallModelWolfRank, 23.6, f + 15.0, z, MathPi * 0.5, 0.0, 0.0, 0.0)
-		RenderModelDrawFon(SiteHallModelWolfRank, 56.4, f + 15.0, z, 0.0 - MathPi * 0.5, 0.0, 0.0, 0.0)
+		render.RenderModelDrawFon(state.SiteHallModelWolfRank, 23.6, f + 8.0, z, state.MathPi * 0.5, 0.0, 0.0, 0.0)
+		render.RenderModelDrawFon(state.SiteHallModelWolfRank, 56.4, f + 8.0, z, 0.0 - state.MathPi * 0.5, 0.0, 0.0, 0.0)
+		render.RenderModelDrawFon(state.SiteHallModelWolfRank, 23.6, f + 15.0, z, state.MathPi * 0.5, 0.0, 0.0, 0.0)
+		render.RenderModelDrawFon(state.SiteHallModelWolfRank, 56.4, f + 15.0, z, 0.0 - state.MathPi * 0.5, 0.0, 0.0, 0.0)
 	}
 }

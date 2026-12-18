@@ -1,21 +1,24 @@
-package main
+package npc
+
+import "render"
+import "state"
 
 // zombieFarDraw draws a far zombie as three blocks, which is all the fog
 // lets through, so a crowd far off costs little. With its head on it is
 // one baked model (task 00043).
 func NpcZombieFarDrawFon(i i32) {
-	global survivalState
-	var zb *NpcZombie = &survivalState.area.zombies[i]
+	global state.survivalState
+	var zb *state.NpcZombie = &state.survivalState.area.zombies[i]
 	lean := 0.12
 	if zb.fall > 0.0 {
-		lean = zb.fall * MathPi * 0.5
+		lean = zb.fall * state.MathPi * 0.5
 	}
 	if zb.head {
-		RenderModelDrawFon(NpcZombieModelZombieFar + zb.look % 8, zb.x, zb.y, zb.z, zb.yaw, lean, 0.0, 0.0)
+		render.RenderModelDrawFon(state.NpcZombieModelZombieFar + zb.look % 8, zb.x, zb.y, zb.z, zb.yaw, lean, 0.0, 0.0)
 		return
 	}
-	RenderObjectSetFon(zb.x, zb.y, zb.z, zb.yaw, lean, 0.0, false)
+	render.RenderObjectSetFon(zb.x, zb.y, zb.z, zb.yaw, lean, 0.0, false)
 	shirtR, shirtG, shirtB, legR, legG, legB := NpcZombieClothesFof(zb.look)
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.46, 0.9, 0.24, 0.5, legR, legG, legB, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.56, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.46, 0.9, 0.24, 0.5, legR, legG, legB, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.56, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, state.RenderMaterialPlain)
 }

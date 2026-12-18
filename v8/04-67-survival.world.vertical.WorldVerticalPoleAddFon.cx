@@ -1,6 +1,8 @@
-package main
+package world
+
+import "state"
 
 func WorldVerticalPoleAddFon(x f32, z f32, top f32) {
-	WorldDecorAddFon(x - 0.05, z - 0.05, 0.1, 0.1, 0.0, top, 0.25, 0.24, 0.22, RenderMaterialMetal)
-	WorldSolidLastSetFon(false, WorldVerticalKindPole)
+	WorldDecorAddFon(x - 0.05, z - 0.05, 0.1, 0.1, 0.0, top, 0.25, 0.24, 0.22, state.RenderMaterialMetal)
+	WorldSolidLastSetFon(false, state.WorldVerticalKindPole)
 }

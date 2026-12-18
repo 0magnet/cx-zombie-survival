@@ -1,29 +1,31 @@
-package main
+package player
+
+import "state"
 
 func PlayerWeaponSelectFon() {
-	global survivalState
-	if PlayerKeyPressedFof(PlayerKeyFists) {
-		survivalState.shared.player.weapon = PlayerWeaponFists
+	global state.survivalState
+	if PlayerKeyPressedFof(state.PlayerKeyFists) {
+		state.survivalState.shared.player.weapon = state.PlayerWeaponFists
 	}
-	if PlayerKeyPressedFof(PlayerKeyKnife) {
-		survivalState.shared.player.weapon = PlayerWeaponKnife
+	if PlayerKeyPressedFof(state.PlayerKeyKnife) {
+		state.survivalState.shared.player.weapon = state.PlayerWeaponKnife
 	}
-	if PlayerKeyPressedFof(PlayerKeyAxe) && survivalState.shared.player.axe {
-		survivalState.shared.player.weapon = PlayerWeaponAxe
+	if PlayerKeyPressedFof(state.PlayerKeyAxe) && state.survivalState.shared.player.axe {
+		state.survivalState.shared.player.weapon = state.PlayerWeaponAxe
 	}
-	if PlayerKeyPressedFof(PlayerKeyPistol) {
-		survivalState.shared.player.weapon = PlayerWeaponPistol
+	if PlayerKeyPressedFof(state.PlayerKeyPistol) {
+		state.survivalState.shared.player.weapon = state.PlayerWeaponPistol
 	}
-	if PlayerKeyPressedFof(PlayerKeyRifle) && survivalState.shared.player.rifle {
-		survivalState.shared.player.weapon = PlayerWeaponRifle
+	if PlayerKeyPressedFof(state.PlayerKeyRifle) && state.survivalState.shared.player.rifle {
+		state.survivalState.shared.player.weapon = state.PlayerWeaponRifle
 	}
-	if PlayerKeyPressedFof(PlayerKeyCycle) {
-		survivalState.shared.player.weapon = (survivalState.shared.player.weapon + 1) % 5
-		if survivalState.shared.player.weapon == PlayerWeaponAxe && !survivalState.shared.player.axe {
-			survivalState.shared.player.weapon = PlayerWeaponPistol
+	if PlayerKeyPressedFof(state.PlayerKeyCycle) {
+		state.survivalState.shared.player.weapon = (state.survivalState.shared.player.weapon + 1) % 5
+		if state.survivalState.shared.player.weapon == state.PlayerWeaponAxe && !state.survivalState.shared.player.axe {
+			state.survivalState.shared.player.weapon = state.PlayerWeaponPistol
 		}
-		if survivalState.shared.player.weapon == PlayerWeaponRifle && !survivalState.shared.player.rifle {
-			survivalState.shared.player.weapon = PlayerWeaponFists
+		if state.survivalState.shared.player.weapon == state.PlayerWeaponRifle && !state.survivalState.shared.player.rifle {
+			state.survivalState.shared.player.weapon = state.PlayerWeaponFists
 		}
 	}
 }

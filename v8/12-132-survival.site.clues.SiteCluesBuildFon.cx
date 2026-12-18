@@ -1,4 +1,8 @@
-package main
+package site
+
+import "render"
+import "state"
+import "world"
 
 // cluesBuild adds what of the trail never moves: the dropped lawn in the
 // outskirts and the metro kiosk at the corner of the park.
@@ -8,33 +12,33 @@ func SiteCluesBuildFon() {
 	var cluesKioskStairsBottom f32 = -2.6
 	// the lawn: a round pit, a ring of turned up dirt and a split in the
 	// turf toward the base
-	WorldSolidAddFon(142.8, -27.7, 3.4, 3.4, -0.3, 0.33, 0.05, 0.04, 0.03, RenderMaterialPlain, SiteBaseKindPit)
-	WorldSolidLastSetFon(false, SiteBaseKindPit)
-	WorldDecorAddFon(141.4, -28.4, 1.2, 0.6, 0.0, 0.25, 0.3, 0.22, 0.14, RenderMaterialPlain)
-	WorldDecorAddFon(146.0, -25.0, 1.0, 1.2, 0.0, 0.3, 0.3, 0.22, 0.14, RenderMaterialPlain)
-	WorldDecorAddFon(143.6, -24.0, 1.5, 0.7, 0.0, 0.22, 0.28, 0.2, 0.13, RenderMaterialPlain)
-	WorldDecorAddFon(144.0, -31.0, 0.25, 3.0, 0.0, 0.035, 0.08, 0.06, 0.04, RenderMaterialPlain)
+	world.WorldSolidAddFon(142.8, -27.7, 3.4, 3.4, -0.3, 0.33, 0.05, 0.04, 0.03, state.RenderMaterialPlain, state.SiteBaseKindPit)
+	world.WorldSolidLastSetFon(false, state.SiteBaseKindPit)
+	world.WorldDecorAddFon(141.4, -28.4, 1.2, 0.6, 0.0, 0.25, 0.3, 0.22, 0.14, state.RenderMaterialPlain)
+	world.WorldDecorAddFon(146.0, -25.0, 1.0, 1.2, 0.0, 0.3, 0.3, 0.22, 0.14, state.RenderMaterialPlain)
+	world.WorldDecorAddFon(143.6, -24.0, 1.5, 0.7, 0.0, 0.22, 0.28, 0.2, 0.13, state.RenderMaterialPlain)
+	world.WorldDecorAddFon(144.0, -31.0, 0.25, 3.0, 0.0, 0.035, 0.08, 0.06, 0.04, state.RenderMaterialPlain)
 	// the kiosk: green iron rails round a stairwell that goes down under
 	// the street from the open side on the avenue (task 00228), and two
 	// globe lamps
-	var tread f32 = (SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0) / i32.f32(cluesKioskStairsSteps)
+	var tread f32 = (state.SiteCluesKioskStairsZ1 - state.SiteCluesKioskStairsZ0) / i32.f32(cluesKioskStairsSteps)
 	var s i32
 	for s = 0; s < cluesKioskStairsSteps; s++ {
 		var top f32 = 0.0 - i32.f32(s + 1) * cluesKioskStairsRise
 		var shade f32 = 0.3 - i32.f32(s) * 0.04
-		WorldDecorAddFon(SiteCluesKioskStairsX0, SiteCluesKioskStairsZ1 - i32.f32(s + 1) * tread, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0, tread, cluesKioskStairsBottom, top - cluesKioskStairsBottom, shade, shade * 0.97, shade * 0.92, RenderMaterialPlain)
+		world.WorldDecorAddFon(state.SiteCluesKioskStairsX0, state.SiteCluesKioskStairsZ1 - i32.f32(s + 1) * tread, state.SiteCluesKioskStairsX1 - state.SiteCluesKioskStairsX0, tread, cluesKioskStairsBottom, top - cluesKioskStairsBottom, shade, shade * 0.97, shade * 0.92, state.RenderMaterialPlain)
 	}
-	WorldDecorAddFon(SiteCluesKioskStairsX0 - 0.1, SiteCluesKioskStairsZ0, 0.1, SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
-	WorldDecorAddFon(SiteCluesKioskStairsX1, SiteCluesKioskStairsZ0, 0.1, SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
-	WorldDecorAddFon(SiteCluesKioskStairsX0 - 0.1, SiteCluesKioskStairsZ0 - 0.1, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0 + 0.2, 0.1, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
+	world.WorldDecorAddFon(state.SiteCluesKioskStairsX0 - 0.1, state.SiteCluesKioskStairsZ0, 0.1, state.SiteCluesKioskStairsZ1 - state.SiteCluesKioskStairsZ0, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, state.RenderMaterialTile)
+	world.WorldDecorAddFon(state.SiteCluesKioskStairsX1, state.SiteCluesKioskStairsZ0, 0.1, state.SiteCluesKioskStairsZ1 - state.SiteCluesKioskStairsZ0, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, state.RenderMaterialTile)
+	world.WorldDecorAddFon(state.SiteCluesKioskStairsX0 - 0.1, state.SiteCluesKioskStairsZ0 - 0.1, state.SiteCluesKioskStairsX1 - state.SiteCluesKioskStairsX0 + 0.2, 0.1, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, state.RenderMaterialTile)
 	// the passage on into the dark at the foot of the stairs
-	WorldDecorAddFon(SiteCluesKioskStairsX0 + 0.5, SiteCluesKioskStairsZ0 - 0.02, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0 - 1.0, 0.04, 0.0 - i32.f32(cluesKioskStairsSteps) * cluesKioskStairsRise, 1.7, 0.01, 0.01, 0.012, RenderMaterialPlain)
-	WorldSolidAddFon(34.5, -10.0, 4.0, 0.08, 0.0, 1.1, 0.12, 0.28, 0.2, RenderMaterialMetal, WorldVerticalKindRail)
-	WorldSolidAddFon(34.5, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, RenderMaterialMetal, WorldVerticalKindRail)
-	WorldSolidAddFon(38.42, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, RenderMaterialMetal, WorldVerticalKindRail)
-	WorldDecorAddFon(34.45, -7.7, 0.12, 0.12, 0.0, 2.6, 0.12, 0.28, 0.2, RenderMaterialMetal)
-	WorldDecorAddFon(38.43, -7.7, 0.12, 0.12, 0.0, 2.6, 0.12, 0.28, 0.2, RenderMaterialMetal)
-	WorldDecorAddFon(34.33, -7.82, 0.36, 0.36, 2.6, 0.36, 0.55, 1.0, 0.6, RenderMaterialGlow)
-	WorldDecorAddFon(38.31, -7.82, 0.36, 0.36, 2.6, 0.36, 0.55, 1.0, 0.6, RenderMaterialGlow)
-	RenderLightAddFon(36.5, 2.8, -7.6, 9.0, 0.5, 1.0, 0.55, 1.0)
+	world.WorldDecorAddFon(state.SiteCluesKioskStairsX0 + 0.5, state.SiteCluesKioskStairsZ0 - 0.02, state.SiteCluesKioskStairsX1 - state.SiteCluesKioskStairsX0 - 1.0, 0.04, 0.0 - i32.f32(cluesKioskStairsSteps) * cluesKioskStairsRise, 1.7, 0.01, 0.01, 0.012, state.RenderMaterialPlain)
+	world.WorldSolidAddFon(34.5, -10.0, 4.0, 0.08, 0.0, 1.1, 0.12, 0.28, 0.2, state.RenderMaterialMetal, state.WorldVerticalKindRail)
+	world.WorldSolidAddFon(34.5, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, state.RenderMaterialMetal, state.WorldVerticalKindRail)
+	world.WorldSolidAddFon(38.42, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, state.RenderMaterialMetal, state.WorldVerticalKindRail)
+	world.WorldDecorAddFon(34.45, -7.7, 0.12, 0.12, 0.0, 2.6, 0.12, 0.28, 0.2, state.RenderMaterialMetal)
+	world.WorldDecorAddFon(38.43, -7.7, 0.12, 0.12, 0.0, 2.6, 0.12, 0.28, 0.2, state.RenderMaterialMetal)
+	world.WorldDecorAddFon(34.33, -7.82, 0.36, 0.36, 2.6, 0.36, 0.55, 1.0, 0.6, state.RenderMaterialGlow)
+	world.WorldDecorAddFon(38.31, -7.82, 0.36, 0.36, 2.6, 0.36, 0.55, 1.0, 0.6, state.RenderMaterialGlow)
+	render.RenderLightAddFon(36.5, 2.8, -7.6, 9.0, 0.5, 1.0, 0.55, 1.0)
 }

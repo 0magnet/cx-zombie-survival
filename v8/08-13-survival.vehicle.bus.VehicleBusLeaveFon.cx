@@ -1,45 +1,49 @@
-package main
+package vehicle
+
+import "player"
+import "state"
+import "world"
 
 // busLeave lets the player out by the door, or by the other side when
 // something stands there.
 func VehicleBusLeaveFon() {
-	global survivalState
-	if !survivalState.area.bus.mounted {
+	global state.survivalState
+	if !state.survivalState.area.bus.mounted {
 		return
 	}
-	survivalState.area.bus.mounted = false
+	state.survivalState.area.bus.mounted = false
 	// lets them out of the door after the player.
 	var k i32
-	for k = 0; k < survivalState.area.survivorCount; k++ {
-		if survivalState.area.survivors[k].riding {
-			survivalState.area.survivors[k].riding = false
-			var ox f32 = PlayerBusPointXFof(1.2 - i32.f32(survivalState.area.survivors[k].row) * 1.2, -2.2)
-			var oz f32 = PlayerBusPointZFof(1.2 - i32.f32(survivalState.area.survivors[k].row) * 1.2, -2.2)
-			survivalState.area.survivors[k].x = ox
-			survivalState.area.survivors[k].z = oz
-			survivalState.area.survivors[k].y = WorldGroundAtFof(ox, oz, 0.3, 0.5, PlayerStepHeight)
+	for k = 0; k < state.survivalState.area.survivorCount; k++ {
+		if state.survivalState.area.survivors[k].riding {
+			state.survivalState.area.survivors[k].riding = false
+			var ox f32 = player.PlayerBusPointXFof(1.2 - i32.f32(state.survivalState.area.survivors[k].row) * 1.2, -2.2)
+			var oz f32 = player.PlayerBusPointZFof(1.2 - i32.f32(state.survivalState.area.survivors[k].row) * 1.2, -2.2)
+			state.survivalState.area.survivors[k].x = ox
+			state.survivalState.area.survivors[k].z = oz
+			state.survivalState.area.survivors[k].y = world.WorldGroundAtFof(ox, oz, 0.3, 0.5, state.PlayerStepHeight)
 			printf("@ev companion unseat %d\n", k)
 		}
 	}
-	survivalState.area.bus.speed = 0.0
+	state.survivalState.area.bus.speed = 0.0
 	printf("@engine 0\n")
-	survivalState.area.bus.engineSent = 0.0
-	if survivalState.shared.player.state == PlayerStateDead {
+	state.survivalState.area.bus.engineSent = 0.0
+	if state.survivalState.shared.player.state == state.PlayerStateDead {
 		return
 	}
-	survivalState.shared.player.state = PlayerStateWalk
-	var ox f32 = PlayerBusPointXFof(2.6, -2.0)
-	var oz f32 = PlayerBusPointZFof(2.6, -2.0)
-	if WorldSolidAtFof(ox, oz, PlayerBodyRadius, 0.4, 1.7) >= 0 {
-		ox = PlayerBusPointXFof(2.6, 2.0)
-		oz = PlayerBusPointZFof(2.6, 2.0)
+	state.survivalState.shared.player.state = state.PlayerStateWalk
+	var ox f32 = player.PlayerBusPointXFof(2.6, -2.0)
+	var oz f32 = player.PlayerBusPointZFof(2.6, -2.0)
+	if world.WorldSolidAtFof(ox, oz, state.PlayerBodyRadius, 0.4, 1.7) >= 0 {
+		ox = player.PlayerBusPointXFof(2.6, 2.0)
+		oz = player.PlayerBusPointZFof(2.6, 2.0)
 	}
-	survivalState.shared.player.x = ox
-	survivalState.shared.player.z = oz
-	survivalState.shared.player.y = WorldGroundAtFof(ox, oz, PlayerBodyRadius, 0.5, PlayerStepHeight)
-	survivalState.shared.player.yaw = survivalState.area.bus.yaw
-	survivalState.shared.player.vx = 0.0
-	survivalState.shared.player.vz = 0.0
-	survivalState.shared.player.vy = 0.0
+	state.survivalState.shared.player.x = ox
+	state.survivalState.shared.player.z = oz
+	state.survivalState.shared.player.y = world.WorldGroundAtFof(ox, oz, state.PlayerBodyRadius, 0.5, state.PlayerStepHeight)
+	state.survivalState.shared.player.yaw = state.survivalState.area.bus.yaw
+	state.survivalState.shared.player.vx = 0.0
+	state.survivalState.shared.player.vz = 0.0
+	state.survivalState.shared.player.vy = 0.0
 	printf("@ev bus leave\n")
 }

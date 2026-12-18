@@ -1,14 +1,17 @@
-package main
+package invasion
+
+import "math"
+import "state"
 
 // rallyMarcherFight puts a trooper where a torch marcher stood and gives
 // it damage, 0 when it only turns to fight.
 func InvasionRallyMarcherFightFon(x f32, z f32, damage f32, pushX f32, pushZ f32) {
-	global survivalState
+	global state.survivalState
 	var k i32 = InvasionTrooperSlotFof()
 	if k < 0 {
 		return
 	}
-	survivalState.area.troopers[k] = InvasionTrooper{x: x, y: 0.0, z: z, yaw: MathYawTowardFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z), hp: InvasionTrooperHealth, state: InvasionTrooperAim, t: 0.0, shotWait: MathRandomBetweenFon(1.0, 2.0), lookWait: 0.0, loot: true, see: true}
+	state.survivalState.area.troopers[k] = state.InvasionTrooper{x: x, y: 0.0, z: z, yaw: math.MathYawTowardFof(state.survivalState.shared.player.x - x, state.survivalState.shared.player.z - z), hp: state.InvasionTrooperHealth, state: state.InvasionTrooperAim, t: 0.0, shotWait: math.MathRandomBetweenFon(1.0, 2.0), lookWait: 0.0, loot: true, see: true}
 	printf("@ev rally fight %d\n", k)
 	if damage > 0.0 {
 		InvasionTrooperDamageFon(k, damage, pushX, pushZ)

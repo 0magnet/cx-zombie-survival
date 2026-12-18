@@ -1,11 +1,13 @@
-package main
+package site
+
+import "state"
 
 func SiteCoastGoalSetFon(k i32) {
-	global survivalState
-	if survivalState.area.story.goal == k {
+	global state.survivalState
+	if state.survivalState.area.story.goal == k {
 		return
 	}
-	survivalState.area.story.goal = k
-	SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayGoal, false, 0.0, 0.0, 0.0, 0.0, 0.0, k)
+	state.survivalState.area.story.goal = k
+	state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindSay, state.SurvivalSayGoal, false, 0.0, 0.0, 0.0, 0.0, 0.0, k)
 	printf("@ev goal %d\n", k)
 }

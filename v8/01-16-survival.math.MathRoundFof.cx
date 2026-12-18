@@ -1,4 +1,4 @@
-package main
+package math
 
 // roundI rounds to the nearest whole number, halves away from zero, where
 // f32.i32 truncates toward zero (task 00023).

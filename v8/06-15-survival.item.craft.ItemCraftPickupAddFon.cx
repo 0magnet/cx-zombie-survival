@@ -1,10 +1,12 @@
-package main
+package item
 
-func ItemCraftPickupAddFon(x f32, y f32, z f32, item i32) {
-	global survivalState
-	if survivalState.area.pickupCount >= ItemCraftPickupMax {
+import "state"
+
+func ItemCraftPickupAddFon(x f32, y f32, z f32, kind i32) {
+	global state.survivalState
+	if state.survivalState.area.pickupCount >= state.ItemCraftPickupMax {
 		return
 	}
-	survivalState.area.pickups[survivalState.area.pickupCount] = ItemCraftPickup{x: x, y: y, z: z, item: item}
-	survivalState.area.pickupCount++
+	state.survivalState.area.pickups[state.survivalState.area.pickupCount] = state.ItemCraftPickup{x: x, y: y, z: z, item: kind}
+	state.survivalState.area.pickupCount++
 }

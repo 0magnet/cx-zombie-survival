@@ -1,11 +1,13 @@
-package main
+package site
+
+import "state"
 
 // undergroundSet tells the renderer to drop the moon and the sky.
 func SiteCluesUndergroundSetFon(under bool) {
-	global survivalState
-	survivalState.shared.player.under = under
-	survivalState.shared.renderer.dark = 0.0
+	global state.survivalState
+	state.survivalState.shared.player.under = under
+	state.survivalState.shared.renderer.dark = 0.0
 	if under {
-		survivalState.shared.renderer.dark = 1.0
+		state.survivalState.shared.renderer.dark = 1.0
 	}
 }

@@ -45,6 +45,13 @@ infunc && gsub(/`/, "`") % 2 == 1 { inraw = 1 }
 	if (kind != "") end = FNR
 	if (!infunc) next
 	line = $0; sub(/\/\/.*/, "", line)
+	# a name from another package of the game counts as the name itself
+	pl = ""
+	while (match(line, /(^|[^A-Za-z0-9_.])(state|math|render|world|player|item|radio|vehicle|npc|combat|invasion|site)\.[A-Za-z_]/)) {
+		hit = substr(line, RSTART, RLENGTH); lead = (hit ~ /^[a-z]/) ? "" : substr(hit, 1, 1)
+		pl = pl substr(line, 1, RSTART - 1) lead; line = substr(line, RSTART + RLENGTH - 1)
+	}
+	line = pl line
 	if (line ~ /^[ \t]*global /) {
 		gl = line; sub(/^[ \t]*global[ \t]+/, "", gl); gsub(/[ \t]/, "", gl)
 		m = split(gl, gs, ","); for (i = 1; i <= m; i++) { g[gs[i]] = 1; globals = add(globals, gs[i]) }

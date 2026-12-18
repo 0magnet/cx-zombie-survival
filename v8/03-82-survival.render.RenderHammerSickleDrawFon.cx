@@ -1,4 +1,4 @@
-package main
+package render
 
 // hammerSickleDraw draws the hammer and sickle in the placed plane:
 // the sickle's blade curves from its point at the right over the top and

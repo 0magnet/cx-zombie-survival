@@ -1,8 +1,11 @@
-package main
+package player
+
+import "math"
+import "state"
 
 // interact handles E and the prompt of what E would do now.
 func PlayerInteractFon() {
-	global survivalState
+	global state.survivalState
 	var stairsX f32 = -33.5
 	var stairsZ f32 = -36.5
 	var cluesKioskX f32 = 36.5
@@ -11,78 +14,78 @@ func PlayerInteractFon() {
 	var cluesStationStairsZ f32 = 70.4
 	var coastRigDockX f32 = 40.0
 	var coastRigDockZ f32 = 185.0
-	if survivalState.shared.player.state == PlayerStateDead || survivalState.shared.player.state == PlayerStateFinisher {
-		PlayerPromptShowFon(PlayerPromptNone)
+	if state.survivalState.shared.player.state == state.PlayerStateDead || state.survivalState.shared.player.state == state.PlayerStateFinisher {
+		PlayerPromptShowFon(state.PlayerPromptNone)
 		return
 	}
-	pressed := PlayerKeyPressedFof(PlayerKeyUse)
-	if survivalState.shared.player.state == PlayerStateGlide {
-		PlayerPromptShowFon(PlayerPromptLeave)
+	var pressed bool = PlayerKeyPressedFof(state.PlayerKeyUse)
+	if state.survivalState.shared.player.state == state.PlayerStateGlide {
+		PlayerPromptShowFon(state.PlayerPromptLeave)
 		if pressed {
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindGliderLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindGliderLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}
-	if survivalState.shared.player.state == SiteCoastStateBoat {
+	if state.survivalState.shared.player.state == state.SiteCoastStateBoat {
 		var coastInteract bool
-		if survivalState.shared.player.state == SiteCoastStateBoat {
+		if state.survivalState.shared.player.state == state.SiteCoastStateBoat {
 			if PlayerBoatNearDockFof() > 0 {
-				PlayerPromptShowFon(SiteCoastPromptBoatDock)
+				PlayerPromptShowFon(state.SiteCoastPromptBoatDock)
 				if pressed {
 					// ties up at the dock the boat is beside and puts the player
 					// on it.
 					var dock i32 = PlayerBoatNearDockFof()
-					if dock != 0 && f32.abs(survivalState.area.boat.speed) <= 3.0 {
-						survivalState.area.boat.mounted = false
-						survivalState.area.boat.speed = 0.0
+					if dock != 0 && f32.abs(state.survivalState.area.boat.speed) <= 3.0 {
+						state.survivalState.area.boat.mounted = false
+						state.survivalState.area.boat.speed = 0.0
 						printf("@engine 0\n")
-						survivalState.area.boat.engineSent = 0.0
-						survivalState.shared.player.state = PlayerStateWalk
+						state.survivalState.area.boat.engineSent = 0.0
+						state.survivalState.shared.player.state = state.PlayerStateWalk
 						if dock == 1 {
-							survivalState.area.boat.x = SiteCoastBoatPierX
-							survivalState.area.boat.z = SiteCoastBoatPierZ
-							survivalState.area.boat.yaw = 0.0
-							PlayerPlaceFon(SiteCoastPierDockX, SiteCoastPierTop, SiteCoastPierDockZ, 0.0 - MathPi * 0.5, 0.0)
+							state.survivalState.area.boat.x = state.SiteCoastBoatPierX
+							state.survivalState.area.boat.z = state.SiteCoastBoatPierZ
+							state.survivalState.area.boat.yaw = 0.0
+							PlayerPlaceFon(state.SiteCoastPierDockX, state.SiteCoastPierTop, state.SiteCoastPierDockZ, 0.0 - state.MathPi * 0.5, 0.0)
 						} else {
-							survivalState.area.boat.x = SiteCoastBoatRigX
-							survivalState.area.boat.z = SiteCoastBoatRigZ
-							survivalState.area.boat.yaw = MathPi * 0.5
-							PlayerPlaceFon(coastRigDockX, SiteCoastDockTop, coastRigDockZ, 0.0, 0.0)
+							state.survivalState.area.boat.x = state.SiteCoastBoatRigX
+							state.survivalState.area.boat.z = state.SiteCoastBoatRigZ
+							state.survivalState.area.boat.yaw = state.MathPi * 0.5
+							PlayerPlaceFon(coastRigDockX, state.SiteCoastDockTop, coastRigDockZ, 0.0, 0.0)
 						}
-						survivalState.shared.player.vx = 0.0
-						survivalState.shared.player.vz = 0.0
-						survivalState.shared.player.vy = 0.0
+						state.survivalState.shared.player.vx = 0.0
+						state.survivalState.shared.player.vz = 0.0
+						state.survivalState.shared.player.vy = 0.0
 						printf("@ev boat leave %d\n", dock)
 					}
 				}
 			} else {
-				PlayerPromptShowFon(SiteCoastPromptBoatDrive)
+				PlayerPromptShowFon(state.SiteCoastPromptBoatDrive)
 			}
 			coastInteract = true
-		} else if !survivalState.shared.player.under && !survivalState.area.boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && MathLengthXZFof(survivalState.shared.player.x - survivalState.area.boat.x, survivalState.shared.player.z - survivalState.area.boat.z) < 4.2 {
-			PlayerPromptShowFon(SiteCoastPromptBoat)
+		} else if !state.survivalState.shared.player.under && !state.survivalState.area.boat.mounted && state.survivalState.shared.player.y > -0.5 && state.survivalState.shared.player.y < 1.0 && math.MathLengthXZFof(state.survivalState.shared.player.x - state.survivalState.area.boat.x, state.survivalState.shared.player.z - state.survivalState.area.boat.z) < 4.2 {
+			PlayerPromptShowFon(state.SiteCoastPromptBoat)
 			if pressed {
-				survivalState.area.boat.mounted = true
-				survivalState.area.boat.lookYaw = 0.0
-				survivalState.area.boat.speed = 0.0
-				survivalState.area.boat.dock = PlayerBoatNearDockFof()
-				survivalState.shared.player.state = SiteCoastStateBoat
-				survivalState.shared.player.stateTime = 0.0
-				survivalState.shared.player.radioOut = false
-				survivalState.shared.player.swing = -1.0
-				survivalState.shared.player.pitch = -0.05
-				survivalState.shared.player.vx = 0.0
-				survivalState.shared.player.vz = 0.0
-				survivalState.shared.player.vy = 0.0
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindBoatSeat, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				state.survivalState.area.boat.mounted = true
+				state.survivalState.area.boat.lookYaw = 0.0
+				state.survivalState.area.boat.speed = 0.0
+				state.survivalState.area.boat.dock = PlayerBoatNearDockFof()
+				state.survivalState.shared.player.state = state.SiteCoastStateBoat
+				state.survivalState.shared.player.stateTime = 0.0
+				state.survivalState.shared.player.radioOut = false
+				state.survivalState.shared.player.swing = -1.0
+				state.survivalState.shared.player.pitch = -0.05
+				state.survivalState.shared.player.vx = 0.0
+				state.survivalState.shared.player.vz = 0.0
+				state.survivalState.shared.player.vy = 0.0
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBoatSeat, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx land\n")
 				printf("@ev boat mount\n")
 			}
 			coastInteract = true
-		} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastDockTop, 186.6, 2.6) {
-			PlayerPromptShowFon(SiteCoastPromptRigLiftUp)
+		} else if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastRigLiftX, state.SiteCoastDockTop, 186.6, 2.6) {
+			PlayerPromptShowFon(state.SiteCoastPromptRigLiftUp)
 			if pressed {
-				PlayerPlaceFon(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
+				PlayerPlaceFon(state.SiteCoastRigLiftX, state.SiteCoastRigDeck, state.SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
 				printf("@sfx rumble\n")
 				printf("@ev rig lift up\n")
 			}
@@ -90,36 +93,36 @@ func PlayerInteractFon() {
 		} else {
 			// the reach covers the cage at the rail and where the lift up leaves the
 			// player; the lift down leaves the player at the boat (task 00229)
-			if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ, 2.0) {
-				PlayerPromptShowFon(SiteCoastPromptRigLiftDown)
+			if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastRigLiftX, state.SiteCoastRigDeck, state.SiteCoastRigLiftZ, 2.0) {
+				PlayerPromptShowFon(state.SiteCoastPromptRigLiftDown)
 				if pressed {
-					PlayerPlaceFon(SiteCoastRigLiftX, SiteCoastDockTop, 184.4, MathPi, 0.0)
+					PlayerPlaceFon(state.SiteCoastRigLiftX, state.SiteCoastDockTop, 184.4, state.MathPi, 0.0)
 					printf("@sfx rumble\n")
 					printf("@ev rig lift down\n")
 				}
 				coastInteract = true
-			} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastDrillLogX, SiteCoastRigDeck, SiteCoastDrillLogZ, 1.9) {
-				PlayerPromptShowFon(SiteCoastPromptDrillLog)
-				if pressed && !survivalState.area.story.logRead {
-					survivalState.area.story.logRead = true
+			} else if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastDrillLogX, state.SiteCoastRigDeck, state.SiteCoastDrillLogZ, 1.9) {
+				PlayerPromptShowFon(state.SiteCoastPromptDrillLog)
+				if pressed && !state.survivalState.area.story.logRead {
+					state.survivalState.area.story.logRead = true
 					printf("@sfx pickup\n")
-					SurvivalStateRequestPushFon(SurvivalStateRequestKindStorySay, 3, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindStorySay, 3, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					printf("@ev clue drill log\n")
 				}
 				coastInteract = true
-			} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ, 2.0) {
-				PlayerPromptShowFon(SiteCoastPromptShaftLift)
+			} else if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastShaftLiftX, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ, 2.0) {
+				PlayerPromptShowFon(state.SiteCoastPromptShaftLift)
 				if pressed {
-					SurvivalStateRequestPushFon(SurvivalStateRequestKindBaseEnter, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBaseEnter, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				}
 				coastInteract = true
-			} else if survivalState.shared.player.under && survivalState.area.story.inBase && PlayerNearPointFof(40.0, SiteCoastSecretFloor, SiteCoastBaseLiftZ + 1.6, 1.6) {
-				PlayerPromptShowFon(SiteCoastPromptBaseLiftUp)
+			} else if state.survivalState.shared.player.under && state.survivalState.area.story.inBase && PlayerNearPointFof(40.0, state.SiteCoastSecretFloor, state.SiteCoastBaseLiftZ + 1.6, 1.6) {
+				PlayerPromptShowFon(state.SiteCoastPromptBaseLiftUp)
 				if pressed {
-					SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-					survivalState.area.story.inBase = false
-					PlayerPlaceFon(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ - 2.8, MathPi, 0.0)
-					SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+					state.survivalState.area.story.inBase = false
+					PlayerPlaceFon(state.SiteCoastShaftLiftX, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ - 2.8, state.MathPi, 0.0)
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					printf("@sfx rumble\n")
 					printf("@ev base leave\n")
 				}
@@ -133,10 +136,10 @@ func PlayerInteractFon() {
 		}
 		return
 	}
-	if survivalState.shared.player.state == PlayerStateBus {
-		PlayerPromptShowFon(PlayerPromptBusLeave)
+	if state.survivalState.shared.player.state == state.PlayerStateBus {
+		PlayerPromptShowFon(state.PlayerPromptBusLeave)
 		if pressed {
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindBusLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBusLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}
@@ -146,21 +149,21 @@ func PlayerInteractFon() {
 	fz := PlayerForwardZFof()
 	var zombieWeakInReachI i32
 	zombieWeakInReach = -1
-	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < survivalState.area.zombieCount; zombieWeakInReachI++ {
-		if PlayerZombieHittableFof(zombieWeakInReachI) && survivalState.area.zombies[zombieWeakInReachI].hp <= NpcZombieWeakHealth {
-			var dx f32 = survivalState.area.zombies[zombieWeakInReachI].x - survivalState.shared.player.x
-			var dz f32 = survivalState.area.zombies[zombieWeakInReachI].z - survivalState.shared.player.z
-			d := MathLengthXZFof(dx, dz)
-			if d < 2.0 && f32.abs(survivalState.area.zombies[zombieWeakInReachI].y - survivalState.shared.player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
+	for zombieWeakInReachI = 0; zombieWeakInReach == -1 && zombieWeakInReachI < state.survivalState.area.zombieCount; zombieWeakInReachI++ {
+		if PlayerZombieHittableFof(zombieWeakInReachI) && state.survivalState.area.zombies[zombieWeakInReachI].hp <= state.NpcZombieWeakHealth {
+			var dx f32 = state.survivalState.area.zombies[zombieWeakInReachI].x - state.survivalState.shared.player.x
+			var dz f32 = state.survivalState.area.zombies[zombieWeakInReachI].z - state.survivalState.shared.player.z
+			var d f32 = math.MathLengthXZFof(dx, dz)
+			if d < 2.0 && f32.abs(state.survivalState.area.zombies[zombieWeakInReachI].y - state.survivalState.shared.player.y) < 1.2 && dx * fx + dz * fz > d * 0.4 {
 				zombieWeakInReach = zombieWeakInReachI
 			}
 		}
 	}
 	weak := zombieWeakInReach
 	if weak >= 0 {
-		PlayerPromptShowFon(PlayerPromptFinisher)
+		PlayerPromptShowFon(state.PlayerPromptFinisher)
 		if pressed {
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindFinisherStart, weak, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindFinisherStart, weak, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}
@@ -169,11 +172,11 @@ func PlayerInteractFon() {
 	var companionForPan i32
 	// is the best pan the player carries, 0 for none.
 	var best i32
-	if survivalState.shared.inventory[ItemCraftPan3] > 0 {
+	if state.survivalState.shared.inventory[state.ItemCraftPan3] > 0 {
 		best = 3
-	} else if survivalState.shared.inventory[ItemCraftPan2] > 0 {
+	} else if state.survivalState.shared.inventory[state.ItemCraftPan2] > 0 {
 		best = 2
-	} else if survivalState.shared.inventory[ItemCraftPan1] > 0 {
+	} else if state.survivalState.shared.inventory[state.ItemCraftPan1] > 0 {
 		best = 1
 	} else {
 		best = 0
@@ -183,11 +186,11 @@ func PlayerInteractFon() {
 	} else {
 		var k i32
 		companionForPan = -1
-		for k = 0; companionForPan == -1 && k < survivalState.area.survivorCount; k++ {
-			if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && survivalState.area.survivors[k].panTier < best {
-				var x f32 = survivalState.area.survivors[k].x
-				var y f32 = survivalState.area.survivors[k].y
-				var z f32 = survivalState.area.survivors[k].z
+		for k = 0; companionForPan == -1 && k < state.survivalState.area.survivorCount; k++ {
+			if state.survivalState.area.survivors[k].found && state.survivalState.area.survivors[k].hp > 0.0 && state.survivalState.area.survivors[k].panTier < best {
+				var x f32 = state.survivalState.area.survivors[k].x
+				var y f32 = state.survivalState.area.survivors[k].y
+				var z f32 = state.survivalState.area.survivors[k].z
 				if PlayerNearPointFof(x, y, z, 2.2) {
 					companionForPan = k
 				}
@@ -197,23 +200,23 @@ func PlayerInteractFon() {
 	var companion i32 = companionForPan
 	if companion >= 0 {
 		var tier i32
-		if survivalState.shared.inventory[ItemCraftPan3] > 0 {
+		if state.survivalState.shared.inventory[state.ItemCraftPan3] > 0 {
 			tier = 3
-		} else if survivalState.shared.inventory[ItemCraftPan2] > 0 {
+		} else if state.survivalState.shared.inventory[state.ItemCraftPan2] > 0 {
 			tier = 2
-		} else if survivalState.shared.inventory[ItemCraftPan1] > 0 {
+		} else if state.survivalState.shared.inventory[state.ItemCraftPan1] > 0 {
 			tier = 1
 		} else {
 			tier = 0
 		}
-		PlayerPromptShowFon(PlayerPromptGive + tier)
+		PlayerPromptShowFon(state.PlayerPromptGive + tier)
 		if pressed {
 			var i i32 = companion
-			survivalState.shared.inventory[ItemCraftPan1 + tier - 1] = survivalState.shared.inventory[ItemCraftPan1 + tier - 1] - 1
-			var old i32 = survivalState.area.survivors[i].panTier
-			survivalState.area.survivors[i].panTier = tier
+			state.survivalState.shared.inventory[state.ItemCraftPan1 + tier - 1] = state.survivalState.shared.inventory[state.ItemCraftPan1 + tier - 1] - 1
+			var old i32 = state.survivalState.area.survivors[i].panTier
+			state.survivalState.area.survivors[i].panTier = tier
 			if old >= 1 {
-				survivalState.shared.inventory[ItemCraftPan1 + old - 1] = survivalState.shared.inventory[ItemCraftPan1 + old - 1] + 1
+				state.survivalState.shared.inventory[state.ItemCraftPan1 + old - 1] = state.survivalState.shared.inventory[state.ItemCraftPan1 + old - 1] + 1
 			}
 			printf("@sfx pickup\n")
 			printf("@ev give %d %d\n", i, tier)
@@ -232,54 +235,54 @@ func PlayerInteractFon() {
 	var pickupNear i32
 	var pickupNearK i32
 	pickupNear = -1
-	for pickupNearK = 0; pickupNear == -1 && pickupNearK < survivalState.area.pickupCount; pickupNearK++ {
-		if !survivalState.area.pickups[pickupNearK].taken {
-			var x f32 = survivalState.area.pickups[pickupNearK].x
-			var y f32 = survivalState.area.pickups[pickupNearK].y
-			var z f32 = survivalState.area.pickups[pickupNearK].z
+	for pickupNearK = 0; pickupNear == -1 && pickupNearK < state.survivalState.area.pickupCount; pickupNearK++ {
+		if !state.survivalState.area.pickups[pickupNearK].taken {
+			var x f32 = state.survivalState.area.pickups[pickupNearK].x
+			var y f32 = state.survivalState.area.pickups[pickupNearK].y
+			var z f32 = state.survivalState.area.pickups[pickupNearK].z
 			if PlayerNearPointFof(x, y, z, 1.7) {
 				pickupNear = pickupNearK
 			}
 		}
 	}
-	var item i32 = pickupNear
-	if item >= 0 {
-		PlayerPromptShowFon(PlayerPromptPickup + survivalState.area.pickups[item].item)
+	var pickupIndex i32 = pickupNear
+	if pickupIndex >= 0 {
+		PlayerPromptShowFon(state.PlayerPromptPickup + state.survivalState.area.pickups[pickupIndex].item)
 		if pressed {
-			var k i32 = item
-			survivalState.area.pickups[k].taken = true
-			var pickedItem i32 = survivalState.area.pickups[k].item
-			survivalState.shared.inventory[pickedItem] = survivalState.shared.inventory[pickedItem] + 1
+			var k i32 = pickupIndex
+			state.survivalState.area.pickups[k].taken = true
+			var pickedItem i32 = state.survivalState.area.pickups[k].item
+			state.survivalState.shared.inventory[pickedItem] = state.survivalState.shared.inventory[pickedItem] + 1
 			printf("@sfx pickup\n")
 			printf("@ev pickup %d\n", pickedItem)
-			if pickedItem == ItemCraftCloth {
+			if pickedItem == state.ItemCraftCloth {
 				printf("@say Clean cloth.\n")
-			} else if pickedItem == ItemCraftBottle {
+			} else if pickedItem == state.ItemCraftBottle {
 				printf("@say A bottle of rubbing alcohol.\n")
-			} else if pickedItem == ItemCraftBlades {
+			} else if pickedItem == state.ItemCraftBlades {
 				printf("@say A box of mower blades.\n")
-			} else if pickedItem == ItemCraftChain {
+			} else if pickedItem == state.ItemCraftChain {
 				printf("@say A saw chain.\n")
-			} else if pickedItem == ItemCraftMotor {
+			} else if pickedItem == state.ItemCraftMotor {
 				printf("@say A small two stroke motor.\n")
-			} else if pickedItem == ItemCraftPan1 {
+			} else if pickedItem == state.ItemCraftPan1 {
 				printf("@say A frying pan. A companion could use it.\n")
-			} else if pickedItem == ItemCraftPan2 {
+			} else if pickedItem == state.ItemCraftPan2 {
 				printf("@say A frying pan with blades and spikes on it.\n")
-			} else if pickedItem == ItemCraftPan3 {
+			} else if pickedItem == state.ItemCraftPan3 {
 				printf("@say A frying pan with a chainsaw on it.\n")
-			} else if pickedItem == ItemCraftBandage {
+			} else if pickedItem == state.ItemCraftBandage {
 				printf("@say A bandage.\n")
-			} else if pickedItem == ItemCraftSteel {
+			} else if pickedItem == state.ItemCraftSteel {
 				printf("@say A sheet of steel from the motor pool.\n")
-			} else if pickedItem == ItemCraftBolts {
+			} else if pickedItem == state.ItemCraftBolts {
 				printf("@say A box of bolts.\n")
-			} else if pickedItem == ItemCraftPlates {
+			} else if pickedItem == state.ItemCraftPlates {
 				printf("@say Window plates for the bus.\n")
-			} else if pickedItem == ItemCraftFood {
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayFood, false, 0.0, 0.0, 0.0, 0.0, 0.0, survivalState.area.foodNext % 4)
-				survivalState.area.foodNext++
-			} else if pickedItem == ItemCraftFlashlight {
+			} else if pickedItem == state.ItemCraftFood {
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindSay, state.SurvivalSayFood, false, 0.0, 0.0, 0.0, 0.0, 0.0, state.survivalState.area.foodNext % 4)
+				state.survivalState.area.foodNext++
+			} else if pickedItem == state.ItemCraftFlashlight {
 				printf("@say A flashlight. L switches it on and off.\n")
 			} else {
 				printf("@say A can of fuel for the glider.\n")
@@ -287,89 +290,89 @@ func PlayerInteractFon() {
 		}
 		return
 	}
-	if !survivalState.area.axeTaken && PlayerNearPointFof(PlayerAxeX, WorldRoofHeight, PlayerAxeZ, 1.9) {
-		PlayerPromptShowFon(PlayerPromptAxe)
+	if !state.survivalState.area.axeTaken && PlayerNearPointFof(state.PlayerAxeX, state.WorldRoofHeight, state.PlayerAxeZ, 1.9) {
+		PlayerPromptShowFon(state.PlayerPromptAxe)
 		if pressed {
-			survivalState.area.axeTaken = true
-			survivalState.shared.player.axe = true
-			survivalState.shared.player.weapon = PlayerWeaponAxe
-			survivalState.shared.player.radioOut = false
+			state.survivalState.area.axeTaken = true
+			state.survivalState.shared.player.axe = true
+			state.survivalState.shared.player.weapon = state.PlayerWeaponAxe
+			state.survivalState.shared.player.radioOut = false
 			printf("@sfx pickup\n")
 			printf("@say An axe. Better than a knife.\n")
 			printf("@ev pickup axe\n")
 		}
 		return
 	}
-	if !survivalState.area.ammoTaken && PlayerNearPointFof(PlayerAmmoX, 0.0, PlayerAmmoZ, 1.8) {
-		PlayerPromptShowFon(PlayerPromptAmmo)
+	if !state.survivalState.area.ammoTaken && PlayerNearPointFof(state.PlayerAmmoX, 0.0, state.PlayerAmmoZ, 1.8) {
+		PlayerPromptShowFon(state.PlayerPromptAmmo)
 		if pressed {
-			survivalState.area.ammoTaken = true
-			survivalState.shared.player.ammo = survivalState.shared.player.ammo + 10
+			state.survivalState.area.ammoTaken = true
+			state.survivalState.shared.player.ammo = state.survivalState.shared.player.ammo + 10
 			printf("@sfx pickup\n")
 			printf("@say Ten pistol rounds.\n")
-			printf("@ev pickup ammo %d\n", survivalState.shared.player.ammo)
+			printf("@ev pickup ammo %d\n", state.survivalState.shared.player.ammo)
 		}
 		return
 	}
 	var coastInteract bool
-	if survivalState.shared.player.state == SiteCoastStateBoat {
+	if state.survivalState.shared.player.state == state.SiteCoastStateBoat {
 		if PlayerBoatNearDockFof() > 0 {
-			PlayerPromptShowFon(SiteCoastPromptBoatDock)
+			PlayerPromptShowFon(state.SiteCoastPromptBoatDock)
 			if pressed {
 				// ties up at the dock the boat is beside and puts the player
 				// on it.
 				var dock i32 = PlayerBoatNearDockFof()
-				if dock != 0 && f32.abs(survivalState.area.boat.speed) <= 3.0 {
-					survivalState.area.boat.mounted = false
-					survivalState.area.boat.speed = 0.0
+				if dock != 0 && f32.abs(state.survivalState.area.boat.speed) <= 3.0 {
+					state.survivalState.area.boat.mounted = false
+					state.survivalState.area.boat.speed = 0.0
 					printf("@engine 0\n")
-					survivalState.area.boat.engineSent = 0.0
-					survivalState.shared.player.state = PlayerStateWalk
+					state.survivalState.area.boat.engineSent = 0.0
+					state.survivalState.shared.player.state = state.PlayerStateWalk
 					if dock == 1 {
-						survivalState.area.boat.x = SiteCoastBoatPierX
-						survivalState.area.boat.z = SiteCoastBoatPierZ
-						survivalState.area.boat.yaw = 0.0
-						PlayerPlaceFon(SiteCoastPierDockX, SiteCoastPierTop, SiteCoastPierDockZ, 0.0 - MathPi * 0.5, 0.0)
+						state.survivalState.area.boat.x = state.SiteCoastBoatPierX
+						state.survivalState.area.boat.z = state.SiteCoastBoatPierZ
+						state.survivalState.area.boat.yaw = 0.0
+						PlayerPlaceFon(state.SiteCoastPierDockX, state.SiteCoastPierTop, state.SiteCoastPierDockZ, 0.0 - state.MathPi * 0.5, 0.0)
 					} else {
-						survivalState.area.boat.x = SiteCoastBoatRigX
-						survivalState.area.boat.z = SiteCoastBoatRigZ
-						survivalState.area.boat.yaw = MathPi * 0.5
-						PlayerPlaceFon(coastRigDockX, SiteCoastDockTop, coastRigDockZ, 0.0, 0.0)
+						state.survivalState.area.boat.x = state.SiteCoastBoatRigX
+						state.survivalState.area.boat.z = state.SiteCoastBoatRigZ
+						state.survivalState.area.boat.yaw = state.MathPi * 0.5
+						PlayerPlaceFon(coastRigDockX, state.SiteCoastDockTop, coastRigDockZ, 0.0, 0.0)
 					}
-					survivalState.shared.player.vx = 0.0
-					survivalState.shared.player.vz = 0.0
-					survivalState.shared.player.vy = 0.0
+					state.survivalState.shared.player.vx = 0.0
+					state.survivalState.shared.player.vz = 0.0
+					state.survivalState.shared.player.vy = 0.0
 					printf("@ev boat leave %d\n", dock)
 				}
 			}
 		} else {
-			PlayerPromptShowFon(SiteCoastPromptBoatDrive)
+			PlayerPromptShowFon(state.SiteCoastPromptBoatDrive)
 		}
 		coastInteract = true
-	} else if !survivalState.shared.player.under && !survivalState.area.boat.mounted && survivalState.shared.player.y > -0.5 && survivalState.shared.player.y < 1.0 && MathLengthXZFof(survivalState.shared.player.x - survivalState.area.boat.x, survivalState.shared.player.z - survivalState.area.boat.z) < 4.2 {
-		PlayerPromptShowFon(SiteCoastPromptBoat)
+	} else if !state.survivalState.shared.player.under && !state.survivalState.area.boat.mounted && state.survivalState.shared.player.y > -0.5 && state.survivalState.shared.player.y < 1.0 && math.MathLengthXZFof(state.survivalState.shared.player.x - state.survivalState.area.boat.x, state.survivalState.shared.player.z - state.survivalState.area.boat.z) < 4.2 {
+		PlayerPromptShowFon(state.SiteCoastPromptBoat)
 		if pressed {
-			survivalState.area.boat.mounted = true
-			survivalState.area.boat.lookYaw = 0.0
-			survivalState.area.boat.speed = 0.0
-			survivalState.area.boat.dock = PlayerBoatNearDockFof()
-			survivalState.shared.player.state = SiteCoastStateBoat
-			survivalState.shared.player.stateTime = 0.0
-			survivalState.shared.player.radioOut = false
-			survivalState.shared.player.swing = -1.0
-			survivalState.shared.player.pitch = -0.05
-			survivalState.shared.player.vx = 0.0
-			survivalState.shared.player.vz = 0.0
-			survivalState.shared.player.vy = 0.0
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindBoatSeat, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.survivalState.area.boat.mounted = true
+			state.survivalState.area.boat.lookYaw = 0.0
+			state.survivalState.area.boat.speed = 0.0
+			state.survivalState.area.boat.dock = PlayerBoatNearDockFof()
+			state.survivalState.shared.player.state = state.SiteCoastStateBoat
+			state.survivalState.shared.player.stateTime = 0.0
+			state.survivalState.shared.player.radioOut = false
+			state.survivalState.shared.player.swing = -1.0
+			state.survivalState.shared.player.pitch = -0.05
+			state.survivalState.shared.player.vx = 0.0
+			state.survivalState.shared.player.vz = 0.0
+			state.survivalState.shared.player.vy = 0.0
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBoatSeat, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			printf("@sfx land\n")
 			printf("@ev boat mount\n")
 		}
 		coastInteract = true
-	} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastDockTop, 186.6, 2.6) {
-		PlayerPromptShowFon(SiteCoastPromptRigLiftUp)
+	} else if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastRigLiftX, state.SiteCoastDockTop, 186.6, 2.6) {
+		PlayerPromptShowFon(state.SiteCoastPromptRigLiftUp)
 		if pressed {
-			PlayerPlaceFon(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
+			PlayerPlaceFon(state.SiteCoastRigLiftX, state.SiteCoastRigDeck, state.SiteCoastRigLiftZ + 1.4, 0.0, 0.0)
 			printf("@sfx rumble\n")
 			printf("@ev rig lift up\n")
 		}
@@ -377,36 +380,36 @@ func PlayerInteractFon() {
 	} else {
 		// the reach covers the cage at the rail and where the lift up leaves the
 		// player; the lift down leaves the player at the boat (task 00229)
-		if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastRigLiftX, SiteCoastRigDeck, SiteCoastRigLiftZ, 2.0) {
-			PlayerPromptShowFon(SiteCoastPromptRigLiftDown)
+		if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastRigLiftX, state.SiteCoastRigDeck, state.SiteCoastRigLiftZ, 2.0) {
+			PlayerPromptShowFon(state.SiteCoastPromptRigLiftDown)
 			if pressed {
-				PlayerPlaceFon(SiteCoastRigLiftX, SiteCoastDockTop, 184.4, MathPi, 0.0)
+				PlayerPlaceFon(state.SiteCoastRigLiftX, state.SiteCoastDockTop, 184.4, state.MathPi, 0.0)
 				printf("@sfx rumble\n")
 				printf("@ev rig lift down\n")
 			}
 			coastInteract = true
-		} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastDrillLogX, SiteCoastRigDeck, SiteCoastDrillLogZ, 1.9) {
-			PlayerPromptShowFon(SiteCoastPromptDrillLog)
-			if pressed && !survivalState.area.story.logRead {
-				survivalState.area.story.logRead = true
+		} else if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastDrillLogX, state.SiteCoastRigDeck, state.SiteCoastDrillLogZ, 1.9) {
+			PlayerPromptShowFon(state.SiteCoastPromptDrillLog)
+			if pressed && !state.survivalState.area.story.logRead {
+				state.survivalState.area.story.logRead = true
 				printf("@sfx pickup\n")
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindStorySay, 3, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindStorySay, 3, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@ev clue drill log\n")
 			}
 			coastInteract = true
-		} else if !survivalState.shared.player.under && PlayerNearPointFof(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ, 2.0) {
-			PlayerPromptShowFon(SiteCoastPromptShaftLift)
+		} else if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastShaftLiftX, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ, 2.0) {
+			PlayerPromptShowFon(state.SiteCoastPromptShaftLift)
 			if pressed {
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindBaseEnter, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBaseEnter, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			}
 			coastInteract = true
-		} else if survivalState.shared.player.under && survivalState.area.story.inBase && PlayerNearPointFof(40.0, SiteCoastSecretFloor, SiteCoastBaseLiftZ + 1.6, 1.6) {
-			PlayerPromptShowFon(SiteCoastPromptBaseLiftUp)
+		} else if state.survivalState.shared.player.under && state.survivalState.area.story.inBase && PlayerNearPointFof(40.0, state.SiteCoastSecretFloor, state.SiteCoastBaseLiftZ + 1.6, 1.6) {
+			PlayerPromptShowFon(state.SiteCoastPromptBaseLiftUp)
 			if pressed {
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-				survivalState.area.story.inBase = false
-				PlayerPlaceFon(SiteCoastShaftLiftX, SiteCoastRigDeck, SiteCoastShaftLiftZ - 2.8, MathPi, 0.0)
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				state.survivalState.area.story.inBase = false
+				PlayerPlaceFon(state.SiteCoastShaftLiftX, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ - 2.8, state.MathPi, 0.0)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx rumble\n")
 				printf("@ev base leave\n")
 			}
@@ -420,62 +423,62 @@ func PlayerInteractFon() {
 	}
 	// v4: the clues, the kiosk, the farm shaft, the station stairs and the bus
 	var busDoorNear bool
-	if survivalState.area.bus.mounted || survivalState.area.bus.wrecked {
+	if state.survivalState.area.bus.mounted || state.survivalState.area.bus.wrecked {
 		busDoorNear = false
 	} else {
 		var dx f32 = PlayerBusPointXFof(2.6, -2.0)
 		var dz f32 = PlayerBusPointZFof(2.6, -2.0)
 		busDoorNear = PlayerNearPointFof(dx, 0.0, dz, 1.7)
 	}
-	if !survivalState.shared.player.under && busDoorNear {
-		if survivalState.shared.inventory[ItemCraftPlates] > 0 && !survivalState.area.bus.plates {
-			PlayerPromptShowFon(PlayerPromptBusFit)
+	if !state.survivalState.shared.player.under && busDoorNear {
+		if state.survivalState.shared.inventory[state.ItemCraftPlates] > 0 && !state.survivalState.area.bus.plates {
+			PlayerPromptShowFon(state.PlayerPromptBusFit)
 			if pressed {
-				survivalState.shared.inventory[ItemCraftPlates] = survivalState.shared.inventory[ItemCraftPlates] - 1
-				survivalState.area.bus.plates = true
+				state.survivalState.shared.inventory[state.ItemCraftPlates] = state.survivalState.shared.inventory[state.ItemCraftPlates] - 1
+				state.survivalState.area.bus.plates = true
 				printf("@sfx craft\n")
 				printf("@ev bus upgrade 1\n")
 				printf("@say Steel over every window and a grille on the windshield. Let them knock.\n")
 			}
 			return
 		}
-		PlayerPromptShowFon(PlayerPromptBus)
+		PlayerPromptShowFon(state.PlayerPromptBus)
 		if pressed {
-			survivalState.area.bus.mounted = true
-			survivalState.area.bus.lookYaw = 0.0
-			survivalState.area.bus.speed = 0.0
-			survivalState.area.bus.windowWait = 1.0
-			survivalState.shared.player.state = PlayerStateBus
-			survivalState.shared.player.stateTime = 0.0
-			survivalState.shared.player.radioOut = false
-			survivalState.shared.player.swing = -1.0
-			survivalState.shared.player.pitch = -0.08
-			survivalState.shared.player.vx = 0.0
-			survivalState.shared.player.vz = 0.0
-			survivalState.shared.player.vy = 0.0
+			state.survivalState.area.bus.mounted = true
+			state.survivalState.area.bus.lookYaw = 0.0
+			state.survivalState.area.bus.speed = 0.0
+			state.survivalState.area.bus.windowWait = 1.0
+			state.survivalState.shared.player.state = state.PlayerStateBus
+			state.survivalState.shared.player.stateTime = 0.0
+			state.survivalState.shared.player.radioOut = false
+			state.survivalState.shared.player.swing = -1.0
+			state.survivalState.shared.player.pitch = -0.08
+			state.survivalState.shared.player.vx = 0.0
+			state.survivalState.shared.player.vz = 0.0
+			state.survivalState.shared.player.vy = 0.0
 			// puts the player in the driver's seat.
-			survivalState.shared.player.x = PlayerBusPointXFof(2.4, 0.6)
-			survivalState.shared.player.z = PlayerBusPointZFof(2.4, 0.6)
-			survivalState.shared.player.y = 0.35
-			survivalState.shared.player.yaw = MathAngleWrapFof(survivalState.area.bus.yaw + survivalState.area.bus.lookYaw)
-			survivalState.shared.player.grounded = true
+			state.survivalState.shared.player.x = PlayerBusPointXFof(2.4, 0.6)
+			state.survivalState.shared.player.z = PlayerBusPointZFof(2.4, 0.6)
+			state.survivalState.shared.player.y = 0.35
+			state.survivalState.shared.player.yaw = math.MathAngleWrapFof(state.survivalState.area.bus.yaw + state.survivalState.area.bus.lookYaw)
+			state.survivalState.shared.player.grounded = true
 			// puts the following survivors near the bus in its rows.
 			var row i32 = 0
 			var k i32
-			for k = 0; k < survivalState.area.survivorCount; k++ {
-				if survivalState.area.survivors[k].found && survivalState.area.survivors[k].hp > 0.0 && survivalState.area.survivors[k].order == NpcSurvivorOrderFollow {
-					if MathLengthXZFof(survivalState.area.survivors[k].x - survivalState.area.bus.x, survivalState.area.survivors[k].z - survivalState.area.bus.z) < 16.0 {
-						survivalState.area.survivors[k].riding = true
-						survivalState.area.survivors[k].climb = false
-						survivalState.area.survivors[k].row = row
+			for k = 0; k < state.survivalState.area.survivorCount; k++ {
+				if state.survivalState.area.survivors[k].found && state.survivalState.area.survivors[k].hp > 0.0 && state.survivalState.area.survivors[k].order == state.NpcSurvivorOrderFollow {
+					if math.MathLengthXZFof(state.survivalState.area.survivors[k].x - state.survivalState.area.bus.x, state.survivalState.area.survivors[k].z - state.survivalState.area.bus.z) < 16.0 {
+						state.survivalState.area.survivors[k].riding = true
+						state.survivalState.area.survivors[k].climb = false
+						state.survivalState.area.survivors[k].row = row
 						row++
 						printf("@ev companion seat %d\n", k)
 					}
 				}
 			}
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsRide, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsRide, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			printf("@sfx land\n")
-			printf("@ev bus mount %d\n", MathBoolNumberFof(survivalState.area.bus.plates))
+			printf("@ev bus mount %d\n", math.MathBoolNumberFof(state.survivalState.area.bus.plates))
 			printf("@say The keys are in it. The engine catches on the second try.\n")
 		}
 		return
@@ -483,25 +486,25 @@ func PlayerInteractFon() {
 	// the clue in reach that is not found yet, or -1
 	var k i32 = -1
 	var c i32
-	for c = 0; c < SiteCluesClueCount; c++ {
-		if k < 0 && !survivalState.area.clueFound[c] && PlayerNearPointFof(survivalState.area.clueX[c], survivalState.area.clueY[c], survivalState.area.clueZ[c], 2.2) {
+	for c = 0; c < state.SiteCluesClueCount; c++ {
+		if k < 0 && !state.survivalState.area.clueFound[c] && PlayerNearPointFof(state.survivalState.area.clueX[c], state.survivalState.area.clueY[c], state.survivalState.area.clueZ[c], 2.2) {
 			k = c
 		}
 	}
 	if k >= 0 {
-		PlayerPromptShowFon(PlayerPromptClue)
+		PlayerPromptShowFon(state.PlayerPromptClue)
 		if pressed {
-			survivalState.area.clueFound[k] = true
-			survivalState.area.cluesFound++
+			state.survivalState.area.clueFound[k] = true
+			state.survivalState.area.cluesFound++
 			printf("@sfx pickup\n")
-			printf("@ev clue %d %d\n", k + 1, survivalState.area.cluesFound)
-			if k == SiteCluesClueManhole {
+			printf("@ev clue %d %d\n", k + 1, state.survivalState.area.cluesFound)
+			if k == state.SiteCluesClueManhole {
 				printf("@say The cover was pushed up from below, not pried from above. Claw marks, and grey grit like from a drill. Out past the motel the ground is said to shake.\n")
-			} else if k == SiteCluesClueLawn {
+			} else if k == state.SiteCluesClueLawn {
 				printf("@say The lawn has dropped a foot into a round hole. The ground hums under it. The Army base south of here would have felt this.\n")
-			} else if k == SiteCluesClueSeismograph {
+			} else if k == state.SiteCluesClueSeismograph {
 				printf("@say The seismograph trace jumps every few minutes. Pencilled on the paper: epicenter under the Larkspur St metro line, see the kiosk at the park.\n")
-			} else if k == SiteCluesClueBoreHole {
+			} else if k == state.SiteCluesClueBoreHole {
 				printf("@say A round hole bored clean through the tiles, smooth as glass. Tracks in the grit lead to the sewer door.\n")
 			} else {
 				printf("@say A machine that makes them. The plate on it is stamped with a red star and letters you cannot read.\n")
@@ -509,22 +512,22 @@ func PlayerInteractFon() {
 		}
 		return
 	}
-	if !survivalState.shared.player.under && PlayerNearPointFof(cluesKioskX, 0.0, cluesKioskZ, 2.4) {
-		PlayerPromptShowFon(PlayerPromptKiosk)
+	if !state.survivalState.shared.player.under && PlayerNearPointFof(cluesKioskX, 0.0, cluesKioskZ, 2.4) {
+		PlayerPromptShowFon(state.PlayerPromptKiosk)
 		if pressed {
-			survivalState.shared.player.x = cluesStationStairsX + 2.0
-			survivalState.shared.player.y = WorldUnderFloor
-			survivalState.shared.player.z = cluesStationStairsZ - 1.0
-			survivalState.shared.player.yaw = MathPi * 0.5
-			survivalState.shared.player.pitch = 0.0
-			survivalState.shared.player.vx = 0.0
-			survivalState.shared.player.vy = 0.0
-			survivalState.shared.player.vz = 0.0
-			survivalState.shared.player.radioOut = false
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-			if !survivalState.shared.player.flashlight && survivalState.shared.inventory[ItemCraftFlashlight] > 0 {
-				survivalState.shared.player.flashlight = true
+			state.survivalState.shared.player.x = cluesStationStairsX + 2.0
+			state.survivalState.shared.player.y = state.WorldUnderFloor
+			state.survivalState.shared.player.z = cluesStationStairsZ - 1.0
+			state.survivalState.shared.player.yaw = state.MathPi * 0.5
+			state.survivalState.shared.player.pitch = 0.0
+			state.survivalState.shared.player.vx = 0.0
+			state.survivalState.shared.player.vy = 0.0
+			state.survivalState.shared.player.vz = 0.0
+			state.survivalState.shared.player.radioOut = false
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsBring, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			if !state.survivalState.shared.player.flashlight && state.survivalState.shared.inventory[state.ItemCraftFlashlight] > 0 {
+				state.survivalState.shared.player.flashlight = true
 				printf("@ev flashlight 1\n")
 			}
 			printf("@sfx land\n")
@@ -534,8 +537,8 @@ func PlayerInteractFon() {
 		return
 	}
 	// v5: the blast door of the farm and the shaft up from it
-	if survivalState.shared.player.under && !survivalState.area.farm.doorOpen && PlayerNearPointFof(SiteFarmDoorX + 1.2, WorldUnderFloor, SiteFarmDoorZ + 1.8, 2.2) {
-		PlayerPromptShowFon(PlayerPromptFarmDoor)
+	if state.survivalState.shared.player.under && !state.survivalState.area.farm.doorOpen && PlayerNearPointFof(state.SiteFarmDoorX + 1.2, state.WorldUnderFloor, state.SiteFarmDoorZ + 1.8, 2.2) {
+		PlayerPromptShowFon(state.PlayerPromptFarmDoor)
 		if pressed {
 			printf("@ev farm door locked\n")
 			printf("@say A blast door with a red star. A cable runs from its lock back toward the pumping in the chamber.\n")
@@ -543,47 +546,47 @@ func PlayerInteractFon() {
 		return
 	}
 	// the farm shaft: from below always, from the lawn once the hatch is open
-	var shaftNear bool = survivalState.area.farm.hatchOpen && PlayerNearPointFof(SiteFarmShaftX, 0.0, SiteFarmShaftZ, 2.0)
-	if survivalState.shared.player.under {
-		shaftNear = PlayerNearPointFof(SiteFarmShaftX, WorldUnderFloor, SiteFarmShaftZ, 2.0)
+	var shaftNear bool = state.survivalState.area.farm.hatchOpen && PlayerNearPointFof(state.SiteFarmShaftX, 0.0, state.SiteFarmShaftZ, 2.0)
+	if state.survivalState.shared.player.under {
+		shaftNear = PlayerNearPointFof(state.SiteFarmShaftX, state.WorldUnderFloor, state.SiteFarmShaftZ, 2.0)
 	}
 	if shaftNear {
-		if survivalState.shared.player.under {
-			PlayerPromptShowFon(PlayerPromptShaftUp)
+		if state.survivalState.shared.player.under {
+			PlayerPromptShowFon(state.PlayerPromptShaftUp)
 		} else {
-			PlayerPromptShowFon(PlayerPromptShaftDown)
+			PlayerPromptShowFon(state.PlayerPromptShaftDown)
 		}
 		if pressed {
-			survivalState.shared.player.vx = 0.0
-			survivalState.shared.player.vy = 0.0
-			survivalState.shared.player.vz = 0.0
-			if survivalState.shared.player.under {
-				survivalState.area.farm.hatchOpen = true
-				survivalState.shared.player.x = SiteFarmShaftX - 1.6
-				survivalState.shared.player.y = 0.0
-				survivalState.shared.player.z = SiteFarmShaftZ
-				survivalState.shared.player.yaw = 0.0 - MathPi * 0.5
-				survivalState.shared.player.pitch = 0.0
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.survivalState.shared.player.vx = 0.0
+			state.survivalState.shared.player.vy = 0.0
+			state.survivalState.shared.player.vz = 0.0
+			if state.survivalState.shared.player.under {
+				state.survivalState.area.farm.hatchOpen = true
+				state.survivalState.shared.player.x = state.SiteFarmShaftX - 1.6
+				state.survivalState.shared.player.y = 0.0
+				state.survivalState.shared.player.z = state.SiteFarmShaftZ
+				state.survivalState.shared.player.yaw = 0.0 - state.MathPi * 0.5
+				state.survivalState.shared.player.pitch = 0.0
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx clang\n")
 				printf("@ev underground 0\n")
 				printf("@ev farm shaft up\n")
-				if survivalState.area.farm.destroyed {
+				if state.survivalState.area.farm.destroyed {
 					printf("@say Up the shaft and out through a hatch in the lawn. The sky is full of them.\n")
 				} else {
 					printf("@say Up the shaft and out through a hatch in the lawn.\n")
 				}
 			} else {
-				survivalState.shared.player.x = SiteFarmShaftX - 1.4
-				survivalState.shared.player.y = WorldUnderFloor
-				survivalState.shared.player.z = SiteFarmShaftZ + 0.6
-				survivalState.shared.player.yaw = 0.0 - MathPi * 0.5
-				survivalState.shared.player.pitch = 0.0
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-				if !survivalState.shared.player.flashlight {
-					survivalState.shared.player.flashlight = true
+				state.survivalState.shared.player.x = state.SiteFarmShaftX - 1.4
+				state.survivalState.shared.player.y = state.WorldUnderFloor
+				state.survivalState.shared.player.z = state.SiteFarmShaftZ + 0.6
+				state.survivalState.shared.player.yaw = 0.0 - state.MathPi * 0.5
+				state.survivalState.shared.player.pitch = 0.0
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsBring, 0, true, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				if !state.survivalState.shared.player.flashlight {
+					state.survivalState.shared.player.flashlight = true
 					printf("@ev flashlight 1\n")
 				}
 				printf("@ev underground 1\n")
@@ -592,19 +595,19 @@ func PlayerInteractFon() {
 		}
 		return
 	}
-	if survivalState.shared.player.under && PlayerNearPointFof(cluesStationStairsX, WorldUnderFloor, cluesStationStairsZ, 2.4) {
-		PlayerPromptShowFon(PlayerPromptStationUp)
+	if state.survivalState.shared.player.under && PlayerNearPointFof(cluesStationStairsX, state.WorldUnderFloor, cluesStationStairsZ, 2.4) {
+		PlayerPromptShowFon(state.PlayerPromptStationUp)
 		if pressed {
-			survivalState.shared.player.x = cluesKioskX
-			survivalState.shared.player.y = 0.0
-			survivalState.shared.player.z = cluesKioskZ + 0.6
-			survivalState.shared.player.yaw = 0.0
-			survivalState.shared.player.pitch = 0.0
-			survivalState.shared.player.vx = 0.0
-			survivalState.shared.player.vy = 0.0
-			survivalState.shared.player.vz = 0.0
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.survivalState.shared.player.x = cluesKioskX
+			state.survivalState.shared.player.y = 0.0
+			state.survivalState.shared.player.z = cluesKioskZ + 0.6
+			state.survivalState.shared.player.yaw = 0.0
+			state.survivalState.shared.player.pitch = 0.0
+			state.survivalState.shared.player.vx = 0.0
+			state.survivalState.shared.player.vy = 0.0
+			state.survivalState.shared.player.vz = 0.0
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			printf("@ev underground 0\n")
 			printf("@say Back up into the night air.\n")
 		}
@@ -614,26 +617,26 @@ func PlayerInteractFon() {
 	var ladderDownNear i32
 	var ladderDownNearL i32
 	ladderDownNear = -1
-	for ladderDownNearL = 0; ladderDownNear == -1 && ladderDownNearL < survivalState.area.ladderCount; ladderDownNearL++ {
-		if MathLengthXZFof(survivalState.shared.player.x - survivalState.area.ladderX[ladderDownNearL], survivalState.shared.player.z - survivalState.area.ladderZ[ladderDownNearL]) < 1.8 && f32.abs(survivalState.shared.player.y - survivalState.area.ladderTop[ladderDownNearL]) < 0.35 {
+	for ladderDownNearL = 0; ladderDownNear == -1 && ladderDownNearL < state.survivalState.area.ladderCount; ladderDownNearL++ {
+		if math.MathLengthXZFof(state.survivalState.shared.player.x - state.survivalState.area.ladderX[ladderDownNearL], state.survivalState.shared.player.z - state.survivalState.area.ladderZ[ladderDownNearL]) < 1.8 && f32.abs(state.survivalState.shared.player.y - state.survivalState.area.ladderTop[ladderDownNearL]) < 0.35 {
 			ladderDownNear = ladderDownNearL
 		}
 	}
 	var ladderDown i32 = ladderDownNear
-	if ladderDown >= 0 && survivalState.shared.player.grounded && survivalState.shared.player.state == PlayerStateWalk {
-		PlayerPromptShowFon(PlayerPromptLadderDown)
+	if ladderDown >= 0 && state.survivalState.shared.player.grounded && state.survivalState.shared.player.state == state.PlayerStateWalk {
+		PlayerPromptShowFon(state.PlayerPromptLadderDown)
 		if pressed {
 			var l i32 = ladderDown
-			survivalState.shared.player.state = PlayerStateLadder
-			survivalState.shared.player.stateTime = 0.0
-			survivalState.shared.player.ladder = l
-			survivalState.shared.player.x = survivalState.area.ladderX[l]
-			survivalState.shared.player.z = survivalState.area.ladderZ[l]
-			survivalState.shared.player.y = survivalState.area.ladderTop[l] - 0.7
-			survivalState.shared.player.yaw = MathYawTowardFof(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
-			survivalState.shared.player.vx = 0.0
-			survivalState.shared.player.vy = 0.0
-			survivalState.shared.player.vz = 0.0
+			state.survivalState.shared.player.state = state.PlayerStateLadder
+			state.survivalState.shared.player.stateTime = 0.0
+			state.survivalState.shared.player.ladder = l
+			state.survivalState.shared.player.x = state.survivalState.area.ladderX[l]
+			state.survivalState.shared.player.z = state.survivalState.area.ladderZ[l]
+			state.survivalState.shared.player.y = state.survivalState.area.ladderTop[l] - 0.7
+			state.survivalState.shared.player.yaw = math.MathYawTowardFof(state.survivalState.area.ladderFaceX[l], state.survivalState.area.ladderFaceZ[l])
+			state.survivalState.shared.player.vx = 0.0
+			state.survivalState.shared.player.vy = 0.0
+			state.survivalState.shared.player.vz = 0.0
 			printf("@ev ladder down %d\n", l)
 		}
 		return
@@ -642,30 +645,30 @@ func PlayerInteractFon() {
 	var benchNear i32
 	var b i32
 	benchNear = -1
-	for b = 0; benchNear == -1 && b < ItemCraftBenchCount; b++ {
-		if PlayerNearPointFof(survivalState.area.benchX[b], survivalState.area.benchY[b], survivalState.area.benchZ[b], 1.9) {
+	for b = 0; benchNear == -1 && b < state.ItemCraftBenchCount; b++ {
+		if PlayerNearPointFof(state.survivalState.area.benchX[b], state.survivalState.area.benchY[b], state.survivalState.area.benchZ[b], 1.9) {
 			benchNear = b
 		}
 	}
 	if benchNear >= 0 {
 		// handles E and T at a workbench and shows the prompt.
-		if PlayerKeyPressedFof(PlayerKeyTune) {
+		if PlayerKeyPressedFof(state.PlayerKeyTune) {
 			// is the first recipe from start on that is ready, or -1.
-			var start i32 = survivalState.shared.recipeChoice + 1
+			var start i32 = state.survivalState.shared.recipeChoice + 1
 			var recipeNext i32
 			var recipeNextK i32
 			recipeNext = -1
-			for recipeNextK = 0; recipeNext == -1 && recipeNextK < ItemCraftRecipeCount; recipeNextK++ {
-				var r i32 = (start + recipeNextK) % ItemCraftRecipeCount
+			for recipeNextK = 0; recipeNext == -1 && recipeNextK < state.ItemCraftRecipeCount; recipeNextK++ {
+				var r i32 = (start + recipeNextK) % state.ItemCraftRecipeCount
 				var recipeReady bool
-				if r == ItemCraftRecipeBandage {
-					recipeReady = survivalState.shared.inventory[ItemCraftCloth] > 0 && survivalState.shared.inventory[ItemCraftBottle] > 0
-				} else if r == ItemCraftRecipePanBladed {
-					recipeReady = survivalState.shared.inventory[ItemCraftPan1] > 0 && survivalState.shared.inventory[ItemCraftBlades] > 0
-				} else if r == ItemCraftRecipePlates {
-					recipeReady = survivalState.shared.inventory[ItemCraftSteel] > 1 && survivalState.shared.inventory[ItemCraftBolts] > 0
+				if r == state.ItemCraftRecipeBandage {
+					recipeReady = state.survivalState.shared.inventory[state.ItemCraftCloth] > 0 && state.survivalState.shared.inventory[state.ItemCraftBottle] > 0
+				} else if r == state.ItemCraftRecipePanBladed {
+					recipeReady = state.survivalState.shared.inventory[state.ItemCraftPan1] > 0 && state.survivalState.shared.inventory[state.ItemCraftBlades] > 0
+				} else if r == state.ItemCraftRecipePlates {
+					recipeReady = state.survivalState.shared.inventory[state.ItemCraftSteel] > 1 && state.survivalState.shared.inventory[state.ItemCraftBolts] > 0
 				} else {
-					recipeReady = survivalState.shared.inventory[ItemCraftPan2] > 0 && survivalState.shared.inventory[ItemCraftChain] > 0 && survivalState.shared.inventory[ItemCraftMotor] > 0
+					recipeReady = state.survivalState.shared.inventory[state.ItemCraftPan2] > 0 && state.survivalState.shared.inventory[state.ItemCraftChain] > 0 && state.survivalState.shared.inventory[state.ItemCraftMotor] > 0
 				}
 				if recipeReady {
 					recipeNext = r
@@ -673,24 +676,24 @@ func PlayerInteractFon() {
 			}
 			var other i32 = recipeNext
 			if other >= 0 {
-				survivalState.shared.recipeChoice = other
+				state.survivalState.shared.recipeChoice = other
 				printf("@sfx click\n")
 			}
 		}
 		var recipeNext i32
 		var recipeNextK i32
 		recipeNext = -1
-		for recipeNextK = 0; recipeNext == -1 && recipeNextK < ItemCraftRecipeCount; recipeNextK++ {
-			var r i32 = (survivalState.shared.recipeChoice + recipeNextK) % ItemCraftRecipeCount
+		for recipeNextK = 0; recipeNext == -1 && recipeNextK < state.ItemCraftRecipeCount; recipeNextK++ {
+			var r i32 = (state.survivalState.shared.recipeChoice + recipeNextK) % state.ItemCraftRecipeCount
 			var recipeReady bool
-			if r == ItemCraftRecipeBandage {
-				recipeReady = survivalState.shared.inventory[ItemCraftCloth] > 0 && survivalState.shared.inventory[ItemCraftBottle] > 0
-			} else if r == ItemCraftRecipePanBladed {
-				recipeReady = survivalState.shared.inventory[ItemCraftPan1] > 0 && survivalState.shared.inventory[ItemCraftBlades] > 0
-			} else if r == ItemCraftRecipePlates {
-				recipeReady = survivalState.shared.inventory[ItemCraftSteel] > 1 && survivalState.shared.inventory[ItemCraftBolts] > 0
+			if r == state.ItemCraftRecipeBandage {
+				recipeReady = state.survivalState.shared.inventory[state.ItemCraftCloth] > 0 && state.survivalState.shared.inventory[state.ItemCraftBottle] > 0
+			} else if r == state.ItemCraftRecipePanBladed {
+				recipeReady = state.survivalState.shared.inventory[state.ItemCraftPan1] > 0 && state.survivalState.shared.inventory[state.ItemCraftBlades] > 0
+			} else if r == state.ItemCraftRecipePlates {
+				recipeReady = state.survivalState.shared.inventory[state.ItemCraftSteel] > 1 && state.survivalState.shared.inventory[state.ItemCraftBolts] > 0
 			} else {
-				recipeReady = survivalState.shared.inventory[ItemCraftPan2] > 0 && survivalState.shared.inventory[ItemCraftChain] > 0 && survivalState.shared.inventory[ItemCraftMotor] > 0
+				recipeReady = state.survivalState.shared.inventory[state.ItemCraftPan2] > 0 && state.survivalState.shared.inventory[state.ItemCraftChain] > 0 && state.survivalState.shared.inventory[state.ItemCraftMotor] > 0
 			}
 			if recipeReady {
 				recipeNext = r
@@ -698,73 +701,73 @@ func PlayerInteractFon() {
 		}
 		var r i32 = recipeNext
 		if r < 0 {
-			PlayerPromptShowFon(PlayerPromptBenchEmpty)
+			PlayerPromptShowFon(state.PlayerPromptBenchEmpty)
 		} else {
-			survivalState.shared.recipeChoice = r
-			PlayerPromptShowFon(PlayerPromptCraft + r)
+			state.survivalState.shared.recipeChoice = r
+			PlayerPromptShowFon(state.PlayerPromptCraft + r)
 			if pressed {
-				if r == ItemCraftRecipeBandage {
-					survivalState.shared.inventory[ItemCraftCloth] = survivalState.shared.inventory[ItemCraftCloth] - 1
-					survivalState.shared.inventory[ItemCraftBottle] = survivalState.shared.inventory[ItemCraftBottle] - 1
-					survivalState.shared.inventory[ItemCraftBandage] = survivalState.shared.inventory[ItemCraftBandage] + 1
+				if r == state.ItemCraftRecipeBandage {
+					state.survivalState.shared.inventory[state.ItemCraftCloth] = state.survivalState.shared.inventory[state.ItemCraftCloth] - 1
+					state.survivalState.shared.inventory[state.ItemCraftBottle] = state.survivalState.shared.inventory[state.ItemCraftBottle] - 1
+					state.survivalState.shared.inventory[state.ItemCraftBandage] = state.survivalState.shared.inventory[state.ItemCraftBandage] + 1
 					printf("@say Cloth and alcohol: a bandage. B to use it.\n")
-				} else if r == ItemCraftRecipePanBladed {
-					survivalState.shared.inventory[ItemCraftPan1] = survivalState.shared.inventory[ItemCraftPan1] - 1
-					survivalState.shared.inventory[ItemCraftBlades] = survivalState.shared.inventory[ItemCraftBlades] - 1
-					survivalState.shared.inventory[ItemCraftPan2] = survivalState.shared.inventory[ItemCraftPan2] + 1
+				} else if r == state.ItemCraftRecipePanBladed {
+					state.survivalState.shared.inventory[state.ItemCraftPan1] = state.survivalState.shared.inventory[state.ItemCraftPan1] - 1
+					state.survivalState.shared.inventory[state.ItemCraftBlades] = state.survivalState.shared.inventory[state.ItemCraftBlades] - 1
+					state.survivalState.shared.inventory[state.ItemCraftPan2] = state.survivalState.shared.inventory[state.ItemCraftPan2] + 1
 					printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
-				} else if r == ItemCraftRecipePlates {
-					survivalState.shared.inventory[ItemCraftSteel] = survivalState.shared.inventory[ItemCraftSteel] - 2
-					survivalState.shared.inventory[ItemCraftBolts] = survivalState.shared.inventory[ItemCraftBolts] - 1
-					survivalState.shared.inventory[ItemCraftPlates] = survivalState.shared.inventory[ItemCraftPlates] + 1
+				} else if r == state.ItemCraftRecipePlates {
+					state.survivalState.shared.inventory[state.ItemCraftSteel] = state.survivalState.shared.inventory[state.ItemCraftSteel] - 2
+					state.survivalState.shared.inventory[state.ItemCraftBolts] = state.survivalState.shared.inventory[state.ItemCraftBolts] - 1
+					state.survivalState.shared.inventory[state.ItemCraftPlates] = state.survivalState.shared.inventory[state.ItemCraftPlates] + 1
 					printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
 				} else {
-					survivalState.shared.inventory[ItemCraftPan2] = survivalState.shared.inventory[ItemCraftPan2] - 1
-					survivalState.shared.inventory[ItemCraftChain] = survivalState.shared.inventory[ItemCraftChain] - 1
-					survivalState.shared.inventory[ItemCraftMotor] = survivalState.shared.inventory[ItemCraftMotor] - 1
-					survivalState.shared.inventory[ItemCraftPan3] = survivalState.shared.inventory[ItemCraftPan3] + 1
+					state.survivalState.shared.inventory[state.ItemCraftPan2] = state.survivalState.shared.inventory[state.ItemCraftPan2] - 1
+					state.survivalState.shared.inventory[state.ItemCraftChain] = state.survivalState.shared.inventory[state.ItemCraftChain] - 1
+					state.survivalState.shared.inventory[state.ItemCraftMotor] = state.survivalState.shared.inventory[state.ItemCraftMotor] - 1
+					state.survivalState.shared.inventory[state.ItemCraftPan3] = state.survivalState.shared.inventory[state.ItemCraftPan3] + 1
 					printf("@say A motor and a saw chain on the bladed pan: a tier 3 chainsaw pan.\n")
 				}
 				printf("@sfx craft\n")
 				printf("@ev craft %d\n", r)
-				survivalState.shared.player.prompt = -1
+				state.survivalState.shared.player.prompt = -1
 			}
 		}
 		return
 	}
-	if PlayerNearPointFof(survivalState.area.glider.x, survivalState.area.glider.y, survivalState.area.glider.z, 2.6) {
-		if survivalState.area.glider.fuel < 95.0 && survivalState.shared.inventory[ItemCraftFuelCan] > 0 {
-			PlayerPromptShowFon(PlayerPromptRefuel)
+	if PlayerNearPointFof(state.survivalState.area.glider.x, state.survivalState.area.glider.y, state.survivalState.area.glider.z, 2.6) {
+		if state.survivalState.area.glider.fuel < 95.0 && state.survivalState.shared.inventory[state.ItemCraftFuelCan] > 0 {
+			PlayerPromptShowFon(state.PlayerPromptRefuel)
 			if pressed {
-				survivalState.shared.inventory[ItemCraftFuelCan] = survivalState.shared.inventory[ItemCraftFuelCan] - 1
-				survivalState.area.glider.fuel = f32.min(100.0, survivalState.area.glider.fuel + 45.0)
+				state.survivalState.shared.inventory[state.ItemCraftFuelCan] = state.survivalState.shared.inventory[state.ItemCraftFuelCan] - 1
+				state.survivalState.area.glider.fuel = f32.min(100.0, state.survivalState.area.glider.fuel + 45.0)
 				printf("@sfx pickup\n")
 				printf("@say Fuel in the tank.\n")
-				printf("@ev refuel %d\n", f32.i32(survivalState.area.glider.fuel))
+				printf("@ev refuel %d\n", f32.i32(state.survivalState.area.glider.fuel))
 			}
 			return
 		}
-		if survivalState.area.glider.fuel <= 0.0 && survivalState.area.glider.y < 1.0 {
-			PlayerPromptShowFon(PlayerPromptNoFuel)
+		if state.survivalState.area.glider.fuel <= 0.0 && state.survivalState.area.glider.y < 1.0 {
+			PlayerPromptShowFon(state.PlayerPromptNoFuel)
 			return
 		}
-		PlayerPromptShowFon(PlayerPromptGlider)
+		PlayerPromptShowFon(state.PlayerPromptGlider)
 		if pressed {
-			SurvivalStateRequestPushFon(SurvivalStateRequestKindGliderMount, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindGliderMount, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}
-	if PlayerNearPointFof(stairsX, WorldRoofHeight, stairsZ, 2.4) {
-		PlayerPromptShowFon(PlayerPromptStairs)
+	if PlayerNearPointFof(stairsX, state.WorldRoofHeight, stairsZ, 2.4) {
+		PlayerPromptShowFon(state.PlayerPromptStairs)
 		if pressed {
-			survivalState.shared.player.x = -30.0
-			survivalState.shared.player.y = 0.0
-			survivalState.shared.player.z = -16.0
-			survivalState.shared.player.yaw = 0.0
-			survivalState.shared.player.vy = 0.0
+			state.survivalState.shared.player.x = -30.0
+			state.survivalState.shared.player.y = 0.0
+			state.survivalState.shared.player.z = -16.0
+			state.survivalState.shared.player.yaw = 0.0
+			state.survivalState.shared.player.vy = 0.0
 			printf("@say Down sixty floors of stairs. The street is quiet... for now.\n")
 		}
 		return
 	}
-	PlayerPromptShowFon(PlayerPromptNone)
+	PlayerPromptShowFon(state.PlayerPromptNone)
 }

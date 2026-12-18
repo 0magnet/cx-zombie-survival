@@ -1,4 +1,4 @@
-package main
+package combat
 
 func CombatRaySphereFof(ox f32, oy f32, oz f32, dx f32, dy f32, dz f32, sx f32, sy f32, sz f32, radius f32) f32 {
 	lx := sx - ox

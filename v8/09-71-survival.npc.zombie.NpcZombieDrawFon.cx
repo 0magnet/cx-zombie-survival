@@ -1,78 +1,81 @@
-package main
+package npc
+
+import "render"
+import "state"
 
 func NpcZombieDrawFon(i i32, time f32) {
-	global survivalState
-	var zb *NpcZombie = &survivalState.area.zombies[i]
+	global state.survivalState
+	var zb *state.NpcZombie = &state.survivalState.area.zombies[i]
 	lean := 0.12
 	if zb.fall > 0.0 {
 		if zb.fallForward {
-			lean = zb.fall * MathPi * 0.5
+			lean = zb.fall * state.MathPi * 0.5
 		} else {
-			lean = 0.0 - zb.fall * MathPi * 0.48
+			lean = 0.0 - zb.fall * state.MathPi * 0.48
 		}
 	}
 	kneelLegs := zb.kneel * 1.3
-	RenderObjectSetFon(zb.x, zb.y - zb.kneel * 0.45, zb.z, zb.yaw, lean, 0.0, false)
+	render.RenderObjectSetFon(zb.x, zb.y - zb.kneel * 0.45, zb.z, zb.yaw, lean, 0.0, false)
 	shirtR, shirtG, shirtB, legR, legG, legB := NpcZombieClothesFof(zb.look)
-	skinR := RenderZombieSkinRFof(i)
-	skinG := RenderZombieSkinGFof(i)
-	skinB := RenderZombieSkinBFof(i)
-	moving := zb.state == NpcZombieChase || zb.state == NpcZombieIdle
+	var skinR f32 = render.RenderZombieSkinRFof(i)
+	var skinG f32 = render.RenderZombieSkinGFof(i)
+	var skinB f32 = render.RenderZombieSkinBFof(i)
+	var moving bool = zb.state == state.NpcZombieChase || zb.state == state.NpcZombieIdle
 	swing := 0.0
 	if moving {
 		swing = f32.sin(zb.walk) * 0.5
 	}
 	limp := 0.0
-	if zb.hp <= NpcZombieWeakHealth && moving {
+	if zb.hp <= state.NpcZombieWeakHealth && moving {
 		limp = 0.25
 	}
-	baked := zb.head && zb.state != NpcZombieDying && zb.state != NpcZombieDead
+	var baked bool = zb.head && zb.state != state.NpcZombieDying && zb.state != state.NpcZombieDead
 	// legs
-	RenderPartDrawFon(-0.13, 0.9, 0.0, swing + kneelLegs, 0.0, 0.0, 0.2, 0.9, 0.22, -0.5, legR, legG, legB, RenderMaterialPlain)
-	RenderPartDrawFon(0.13, 0.9, 0.0, 0.0 - swing + limp + kneelLegs, 0.0, 0.0, 0.2, 0.9, 0.22, -0.5, legR, legG, legB, RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.13, 0.9, 0.0, swing + kneelLegs, 0.0, 0.0, 0.2, 0.9, 0.22, -0.5, legR, legG, legB, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.13, 0.9, 0.0, 0.0 - swing + limp + kneelLegs, 0.0, 0.0, 0.2, 0.9, 0.22, -0.5, legR, legG, legB, state.RenderMaterialPlain)
 	if !baked {
 		if zb.look == 3 || zb.look == 4 {
-			RenderPartDrawFon(0.0, 0.42, 0.0, 0.0, 0.0, 0.0, 0.6, 0.55, 0.4, 0.5, shirtR, shirtG, shirtB, RenderMaterialPlain)
-			RenderPartDrawFon(-0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, RenderMaterialSkin)
-			RenderPartDrawFon(0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, RenderMaterialSkin)
+			render.RenderPartDrawFon(0.0, 0.42, 0.0, 0.0, 0.0, 0.0, 0.6, 0.55, 0.4, 0.5, shirtR, shirtG, shirtB, state.RenderMaterialPlain)
+			render.RenderPartDrawFon(-0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, state.RenderMaterialSkin)
+			render.RenderPartDrawFon(0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, state.RenderMaterialSkin)
 		}
-		RenderPartDrawFon(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.52, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, RenderMaterialPlain)
-		RenderPartDrawFon(0.12, 0.86, 0.12, 0.0, 0.0, 0.3, 0.18, 0.12, 0.08, 0.5, skinR * 0.8, skinG * 0.7, skinB * 0.7, RenderMaterialSkin)
+		render.RenderPartDrawFon(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.52, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.12, 0.86, 0.12, 0.0, 0.0, 0.3, 0.18, 0.12, 0.08, 0.5, skinR * 0.8, skinG * 0.7, skinB * 0.7, state.RenderMaterialSkin)
 		if zb.look == 7 {
-			RenderPartDrawFon(0.0, 0.7, 0.15, 0.0, 0.0, 0.0, 0.4, 0.6, 0.04, 0.5, 0.95, 0.95, 0.92, RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 0.7, 0.15, 0.0, 0.0, 0.0, 0.4, 0.6, 0.04, 0.5, 0.95, 0.95, 0.92, state.RenderMaterialPlain)
 		}
 		if zb.look == 1 {
-			RenderPartDrawFon(0.0, 1.3, 0.155, 0.0, 0.0, 0.0, 0.1, 0.1, 0.02, 0.5, 0.1, 0.1, 0.1, RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 1.3, 0.155, 0.0, 0.0, 0.0, 0.1, 0.1, 0.02, 0.5, 0.1, 0.1, 0.1, state.RenderMaterialPlain)
 		}
 	}
 	if !zb.heart {
-		RenderPartDrawFon(-0.08, 1.15, 0.15, 0.0, 0.0, 0.0, 0.18, 0.18, 0.04, 0.5, 0.4, 0.02, 0.03, RenderMaterialBlood)
+		render.RenderPartDrawFon(-0.08, 1.15, 0.15, 0.0, 0.0, 0.0, 0.18, 0.18, 0.04, 0.5, 0.4, 0.02, 0.03, state.RenderMaterialBlood)
 	}
 	// arms reach forward, and strike down when attacking
 	reach := -1.35
 	if zb.attackWind > 0.0 {
-		reach = -1.35 - f32.sin((0.45 - zb.attackWind) / 0.45 * MathPi) * 0.9
+		reach = -1.35 - f32.sin((0.45 - zb.attackWind) / 0.45 * state.MathPi) * 0.9
 	}
-	if !moving && zb.state != NpcZombieHeld {
+	if !moving && zb.state != state.NpcZombieHeld {
 		reach = -0.4
 	}
-	if zb.state == NpcZombieHeld {
+	if zb.state == state.NpcZombieHeld {
 		reach = -0.9
 	}
 	sway := f32.sin(zb.walk * 0.5 + i32.f32(i)) * 0.12
 	if zb.armLeft {
-		RenderPartDrawFon(-0.34, 1.48, 0.0, reach + sway, 0.0, 0.0, 0.14, 0.7, 0.14, -0.5, skinR, skinG, skinB, RenderMaterialSkin)
-		RenderPartDrawFon(-0.34, 1.48, 0.0, reach + sway, 0.0, 0.0, 0.17, 0.32, 0.17, -0.5, shirtR, shirtG, shirtB, RenderMaterialPlain)
+		render.RenderPartDrawFon(-0.34, 1.48, 0.0, reach + sway, 0.0, 0.0, 0.14, 0.7, 0.14, -0.5, skinR, skinG, skinB, state.RenderMaterialSkin)
+		render.RenderPartDrawFon(-0.34, 1.48, 0.0, reach + sway, 0.0, 0.0, 0.17, 0.32, 0.17, -0.5, shirtR, shirtG, shirtB, state.RenderMaterialPlain)
 	}
 	if zb.armRight {
-		RenderPartDrawFon(0.34, 1.48, 0.0, reach - sway, 0.0, 0.0, 0.14, 0.7, 0.14, -0.5, skinR, skinG, skinB, RenderMaterialSkin)
-		RenderPartDrawFon(0.34, 1.48, 0.0, reach - sway, 0.0, 0.0, 0.17, 0.32, 0.17, -0.5, shirtR, shirtG, shirtB, RenderMaterialPlain)
+		render.RenderPartDrawFon(0.34, 1.48, 0.0, reach - sway, 0.0, 0.0, 0.14, 0.7, 0.14, -0.5, skinR, skinG, skinB, state.RenderMaterialSkin)
+		render.RenderPartDrawFon(0.34, 1.48, 0.0, reach - sway, 0.0, 0.0, 0.17, 0.32, 0.17, -0.5, shirtR, shirtG, shirtB, state.RenderMaterialPlain)
 	} else {
-		RenderPartDrawFon(0.32, 1.42, 0.0, 0.0, 0.0, 0.0, 0.16, 0.12, 0.16, 0.5, 0.42, 0.02, 0.03, RenderMaterialBlood)
+		render.RenderPartDrawFon(0.32, 1.42, 0.0, 0.0, 0.0, 0.0, 0.16, 0.12, 0.16, 0.5, 0.42, 0.02, 0.03, state.RenderMaterialBlood)
 	}
 	if zb.head {
 		if !zb.jaw {
-			RenderPartDrawFon(0.0, 1.53, 0.16, 0.0, 0.0, 0.0, 0.27, 0.12, 0.1, 0.0, 0.42, 0.02, 0.03, RenderMaterialBlood)
+			render.RenderPartDrawFon(0.0, 1.53, 0.16, 0.0, 0.0, 0.0, 0.27, 0.12, 0.1, 0.0, 0.42, 0.02, 0.03, state.RenderMaterialBlood)
 		}
 		if !baked {
 			hat := 0
@@ -83,15 +86,15 @@ func NpcZombieDrawFon(i i32, time f32) {
 			} else if zb.look == 3 {
 				hat = 3
 			}
-			RenderHeadDrawFon(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, 0.0)
+			render.RenderHeadDrawFon(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, 0.0)
 			if zb.look == 3 || zb.look == 4 {
-				RenderPartDrawFon(0.0, 1.66, -0.1, 0.0, 0.0, 0.0, 0.34, 0.3, 0.18, 0.5, 0.35, 0.25, 0.15, RenderMaterialPlain)
+				render.RenderPartDrawFon(0.0, 1.66, -0.1, 0.0, 0.0, 0.0, 0.34, 0.3, 0.18, 0.5, 0.35, 0.25, 0.15, state.RenderMaterialPlain)
 			}
 		}
 	} else {
-		RenderPartDrawFon(0.0, 1.54, 0.02, 0.0, 0.0, 0.0, 0.16, 0.08, 0.16, 0.5, 0.42, 0.02, 0.03, RenderMaterialBlood)
+		render.RenderPartDrawFon(0.0, 1.54, 0.02, 0.0, 0.0, 0.0, 0.16, 0.08, 0.16, 0.5, 0.42, 0.02, 0.03, state.RenderMaterialBlood)
 	}
 	if baked {
-		RenderModelDrawFon(NpcZombieModelZombie + zb.look % 8, zb.x, zb.y - zb.kneel * 0.45, zb.z, zb.yaw, lean, 0.0, 0.0)
+		render.RenderModelDrawFon(state.NpcZombieModelZombie + zb.look % 8, zb.x, zb.y - zb.kneel * 0.45, zb.z, zb.yaw, lean, 0.0, 0.0)
 	}
 }

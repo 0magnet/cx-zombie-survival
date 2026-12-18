@@ -1,54 +1,58 @@
-package main
+package site
+
+import "render"
+import "state"
+import "world"
 
 // farmBuild adds the hall, its walls and the static pipes to the world.
 // The vats, the tanks and the door change, so they are drawn each frame.
 func SiteFarmBuildFon() {
-	global survivalState
-	var f f32 = WorldUnderFloor
-	WorldSolidAddFon(SiteFarmMinX, SiteFarmMinZ, 42.0, 25.0, f - 1.0, 1.0, 0.27, 0.27, 0.25, RenderMaterialPavement, WorldKindBox)
-	WorldSolidAddFon(SiteFarmMinX - 0.6, SiteFarmMinZ - 0.6, 43.2, 0.6, f - 1.0, 11.0, 0.42, 0.4, 0.36, RenderMaterialTile, WorldKindBox)
-	WorldSolidAddFon(SiteFarmMinX - 0.6, SiteFarmMinZ, 0.6, 25.0, f - 1.0, 11.0, 0.42, 0.4, 0.36, RenderMaterialTile, WorldKindBox)
-	WorldSolidAddFon(SiteFarmMaxX, SiteFarmMinZ, 0.6, 25.0, f - 1.0, 11.0, 0.42, 0.4, 0.36, RenderMaterialTile, WorldKindBox)
+	global state.survivalState
+	var f f32 = state.WorldUnderFloor
+	world.WorldSolidAddFon(state.SiteFarmMinX, state.SiteFarmMinZ, 42.0, 25.0, f - 1.0, 1.0, 0.27, 0.27, 0.25, state.RenderMaterialPavement, state.WorldKindBox)
+	world.WorldSolidAddFon(state.SiteFarmMinX - 0.6, state.SiteFarmMinZ - 0.6, 43.2, 0.6, f - 1.0, 11.0, 0.42, 0.4, 0.36, state.RenderMaterialTile, state.WorldKindBox)
+	world.WorldSolidAddFon(state.SiteFarmMinX - 0.6, state.SiteFarmMinZ, 0.6, 25.0, f - 1.0, 11.0, 0.42, 0.4, 0.36, state.RenderMaterialTile, state.WorldKindBox)
+	world.WorldSolidAddFon(state.SiteFarmMaxX, state.SiteFarmMinZ, 0.6, 25.0, f - 1.0, 11.0, 0.42, 0.4, 0.36, state.RenderMaterialTile, state.WorldKindBox)
 	// the sewer wall ends at the sewer's ceiling, the hall goes higher
-	WorldSolidAddFon(SiteFarmMinX, SiteFarmMaxZ, 42.0, 0.6, f + 5.0, 5.0, 0.42, 0.4, 0.36, RenderMaterialTile, WorldKindBox)
-	WorldDecorAddFon(SiteFarmMinX - 0.6, SiteFarmMinZ - 0.6, 43.2, 26.2, f + 9.0, 0.4, 0.12, 0.12, 0.11, RenderMaterialPlain)
+	world.WorldSolidAddFon(state.SiteFarmMinX, state.SiteFarmMaxZ, 42.0, 0.6, f + 5.0, 5.0, 0.42, 0.4, 0.36, state.RenderMaterialTile, state.WorldKindBox)
+	world.WorldDecorAddFon(state.SiteFarmMinX - 0.6, state.SiteFarmMinZ - 0.6, 43.2, 26.2, f + 9.0, 0.4, 0.12, 0.12, 0.11, state.RenderMaterialPlain)
 	// a red band and white stencilled bays, the farm is a state works
-	WorldDecorAddFon(SiteFarmMinX, SiteFarmMinZ, 0.05, 25.0, f + 2.0, 0.5, 0.6, 0.08, 0.06, RenderMaterialPlain)
-	WorldDecorAddFon(SiteFarmMaxX - 0.05, SiteFarmMinZ, 0.05, 25.0, f + 2.0, 0.5, 0.6, 0.08, 0.06, RenderMaterialPlain)
-	WorldDecorAddFon(SiteFarmMinX, SiteFarmMinZ, 42.0, 0.05, f + 2.0, 0.5, 0.6, 0.08, 0.06, RenderMaterialPlain)
-	WorldDecorAddFon(169.6, SiteFarmMinZ, 4.8, 25.0, f, 0.01, 0.62, 0.55, 0.2, RenderMaterialPlain)
+	world.WorldDecorAddFon(state.SiteFarmMinX, state.SiteFarmMinZ, 0.05, 25.0, f + 2.0, 0.5, 0.6, 0.08, 0.06, state.RenderMaterialPlain)
+	world.WorldDecorAddFon(state.SiteFarmMaxX - 0.05, state.SiteFarmMinZ, 0.05, 25.0, f + 2.0, 0.5, 0.6, 0.08, 0.06, state.RenderMaterialPlain)
+	world.WorldDecorAddFon(state.SiteFarmMinX, state.SiteFarmMinZ, 42.0, 0.05, f + 2.0, 0.5, 0.6, 0.08, 0.06, state.RenderMaterialPlain)
+	world.WorldDecorAddFon(169.6, state.SiteFarmMinZ, 4.8, 25.0, f, 0.01, 0.62, 0.55, 0.2, state.RenderMaterialPlain)
 	// the feed main: a pipe from the tanks up the aisle to the vats
-	WorldDecorAddFon(155.0, 39.4, 35.0, 0.5, f + 4.0, 0.5, 0.34, 0.2, 0.12, RenderMaterialMetal)
-	WorldDecorAddFon(155.0, 46.4, 35.0, 0.4, f + 4.4, 0.4, 0.34, 0.2, 0.12, RenderMaterialMetal)
-	WorldDecorAddFon(155.0, 53.4, 35.0, 0.4, f + 4.4, 0.4, 0.34, 0.2, 0.12, RenderMaterialMetal)
-	WorldDecorAddFon(171.8, 39.4, 0.4, 14.4, f + 4.6, 0.4, 0.34, 0.2, 0.12, RenderMaterialMetal)
+	world.WorldDecorAddFon(155.0, 39.4, 35.0, 0.5, f + 4.0, 0.5, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
+	world.WorldDecorAddFon(155.0, 46.4, 35.0, 0.4, f + 4.4, 0.4, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
+	world.WorldDecorAddFon(155.0, 53.4, 35.0, 0.4, f + 4.4, 0.4, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
+	world.WorldDecorAddFon(171.8, 39.4, 0.4, 14.4, f + 4.6, 0.4, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
 	var k i32
-	for k = 0; k < SiteFarmVatCount; k++ {
-		var vx f32 = survivalState.area.farmVatX[k]
-		var vz f32 = survivalState.area.farmVatZ[k]
-		WorldSolidAddFon(vx - 0.9, vz - 0.9, 1.8, 1.8, f, 3.6, 0.0, 0.0, 0.0, RenderMaterialPlain, SiteBaseKindHidden)
-		WorldDecorAddFon(vx - 0.1, vz - 0.1, 0.2, 0.2, f + 3.6, 1.0, 0.34, 0.2, 0.12, RenderMaterialMetal)
+	for k = 0; k < state.SiteFarmVatCount; k++ {
+		var vx f32 = state.survivalState.area.farmVatX[k]
+		var vz f32 = state.survivalState.area.farmVatZ[k]
+		world.WorldSolidAddFon(vx - 0.9, vz - 0.9, 1.8, 1.8, f, 3.6, 0.0, 0.0, 0.0, state.RenderMaterialPlain, state.SiteBaseKindHidden)
+		world.WorldDecorAddFon(vx - 0.1, vz - 0.1, 0.2, 0.2, f + 3.6, 1.0, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
 	}
-	for k = 0; k < SiteFarmTankCount; k++ {
-		WorldSolidAddFon(survivalState.area.farmTankX[k] - 1.4, survivalState.area.farmTankZ[k] - 1.4, 2.8, 2.8, f, 4.0, 0.0, 0.0, 0.0, RenderMaterialPlain, SiteBaseKindHidden)
-		WorldDecorAddFon(survivalState.area.farmTankX[k] - 0.2, survivalState.area.farmTankZ[k] + 1.2, 0.4, 3.8, f + 3.6, 0.4, 0.34, 0.2, 0.12, RenderMaterialMetal)
+	for k = 0; k < state.SiteFarmTankCount; k++ {
+		world.WorldSolidAddFon(state.survivalState.area.farmTankX[k] - 1.4, state.survivalState.area.farmTankZ[k] - 1.4, 2.8, 2.8, f, 4.0, 0.0, 0.0, 0.0, state.RenderMaterialPlain, state.SiteBaseKindHidden)
+		world.WorldDecorAddFon(state.survivalState.area.farmTankX[k] - 0.2, state.survivalState.area.farmTankZ[k] + 1.2, 0.4, 3.8, f + 3.6, 0.4, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
 	}
 	// the blast door in the sewer wall, and the shaft up to the lawns
-	WorldSolidAddFon(SiteFarmDoorX, SiteFarmMaxZ, 2.4, 0.6, f - 1.0, 1.0, 0.27, 0.27, 0.25, RenderMaterialPavement, WorldKindBox)
-	survivalState.area.farm.doorSolid = survivalState.area.solidCount
-	WorldSolidAddFon(SiteFarmDoorX, SiteFarmDoorZ, 2.4, 0.8, f, 4.6, 0.0, 0.0, 0.0, RenderMaterialPlain, SiteBaseKindHidden)
-	if !survivalState.area.solidAdded {
-		survivalState.area.farm.doorSolid = -1
+	world.WorldSolidAddFon(state.SiteFarmDoorX, state.SiteFarmMaxZ, 2.4, 0.6, f - 1.0, 1.0, 0.27, 0.27, 0.25, state.RenderMaterialPavement, state.WorldKindBox)
+	state.survivalState.area.farm.doorSolid = state.survivalState.area.solidCount
+	world.WorldSolidAddFon(state.SiteFarmDoorX, state.SiteFarmDoorZ, 2.4, 0.8, f, 4.6, 0.0, 0.0, 0.0, state.RenderMaterialPlain, state.SiteBaseKindHidden)
+	if !state.survivalState.area.solidAdded {
+		state.survivalState.area.farm.doorSolid = -1
 	}
-	WorldDecorAddFon(SiteFarmShaftX - 0.9, SiteFarmShaftZ - 0.9, 1.8, 0.1, f, 9.0, 0.2, 0.2, 0.19, RenderMaterialMetal)
+	world.WorldDecorAddFon(state.SiteFarmShaftX - 0.9, state.SiteFarmShaftZ - 0.9, 1.8, 0.1, f, 9.0, 0.2, 0.2, 0.19, state.RenderMaterialMetal)
 	for k = 0; k < 12; k++ {
-		WorldDecorAddFon(SiteFarmShaftX - 0.3, SiteFarmShaftZ - 0.8, 0.6, 0.08, f + 0.4 + i32.f32(k) * 0.7, 0.06, 0.55, 0.5, 0.4, RenderMaterialMetal)
+		world.WorldDecorAddFon(state.SiteFarmShaftX - 0.3, state.SiteFarmShaftZ - 0.8, 0.6, 0.08, f + 0.4 + i32.f32(k) * 0.7, 0.06, 0.55, 0.5, 0.4, state.RenderMaterialMetal)
 	}
 	// the hatch on the lawn above, a round steel lid
-	WorldDecorAddFon(SiteFarmShaftX - 0.6, SiteFarmShaftZ - 0.6, 1.2, 1.2, 0.0, 0.06, 0.25, 0.25, 0.24, RenderMaterialMetal)
-	survivalState.area.farm.lightFirst = survivalState.area.lightCount
-	RenderLightAddFon(160.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
-	RenderLightAddFon(184.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
-	RenderLightAddFon(166.0, f + 6.5, 37.0, 12.0, 0.45, 1.0, 0.4, 0.9)
-	RenderLightAddFon(178.0, f + 6.5, 37.0, 12.0, 0.45, 1.0, 0.4, 0.9)
+	world.WorldDecorAddFon(state.SiteFarmShaftX - 0.6, state.SiteFarmShaftZ - 0.6, 1.2, 1.2, 0.0, 0.06, 0.25, 0.25, 0.24, state.RenderMaterialMetal)
+	state.survivalState.area.farm.lightFirst = state.survivalState.area.lightCount
+	render.RenderLightAddFon(160.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
+	render.RenderLightAddFon(184.0, f + 7.5, 46.5, 13.0, 0.45, 1.0, 0.4, 0.9)
+	render.RenderLightAddFon(166.0, f + 6.5, 37.0, 12.0, 0.45, 1.0, 0.4, 0.9)
+	render.RenderLightAddFon(178.0, f + 6.5, 37.0, 12.0, 0.45, 1.0, 0.4, 0.9)
 }

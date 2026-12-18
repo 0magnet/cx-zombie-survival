@@ -1,26 +1,29 @@
-package main
+package vehicle
+
+import "render"
+import "state"
 
 // gliderDraw draws the glider in the world: the wing, the frame, the
 // engine and its propeller behind the pilot.
 func VehicleGliderDrawFon(time f32) {
-	global survivalState
-	RenderObjectSetFon(survivalState.area.glider.x, survivalState.area.glider.y, survivalState.area.glider.z, survivalState.area.glider.yaw, survivalState.area.glider.pitch, survivalState.area.glider.roll, false)
+	global state.survivalState
+	render.RenderObjectSetFon(state.survivalState.area.glider.x, state.survivalState.area.glider.y, state.survivalState.area.glider.z, state.survivalState.area.glider.yaw, state.survivalState.area.glider.pitch, state.survivalState.area.glider.roll, false)
 	// sail: cream with a red band, a wedge pointed forward
-	RenderWedgeDrawFon(0.0, 1.9, 0.3, 0.0, 0.0, 0.0, 10.0, 0.06, 3.8, 0.93, 0.88, 0.76)
-	RenderWedgeDrawFon(0.0, 1.87, 0.1, 0.0, 0.0, 0.0, 6.4, 0.06, 2.3, 0.78, 0.2, 0.16)
-	RenderPartDrawFon(0.0, 1.95, 0.0, 0.0, 0.0, 0.0, 0.07, 0.07, 3.9, 0.0, 0.7, 0.72, 0.74, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 1.95, 0.0, 0.0, 0.0, 0.0, 9.0, 0.05, 0.05, 0.0, 0.7, 0.72, 0.74, RenderMaterialPlain)
-	if !survivalState.area.glider.mounted {
+	render.RenderWedgeDrawFon(0.0, 1.9, 0.3, 0.0, 0.0, 0.0, 10.0, 0.06, 3.8, 0.93, 0.88, 0.76)
+	render.RenderWedgeDrawFon(0.0, 1.87, 0.1, 0.0, 0.0, 0.0, 6.4, 0.06, 2.3, 0.78, 0.2, 0.16)
+	render.RenderPartDrawFon(0.0, 1.95, 0.0, 0.0, 0.0, 0.0, 0.07, 0.07, 3.9, 0.0, 0.7, 0.72, 0.74, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.95, 0.0, 0.0, 0.0, 0.0, 9.0, 0.05, 0.05, 0.0, 0.7, 0.72, 0.74, state.RenderMaterialPlain)
+	if !state.survivalState.area.glider.mounted {
 		// A frame and control bar, drawn in view while flying
-		RenderPartDrawFon(-0.62, 0.05, 0.55, 0.0, 0.0, -0.3, 0.05, 2.0, 0.05, 0.5, 0.7, 0.72, 0.74, RenderMaterialPlain)
-		RenderPartDrawFon(0.62, 0.05, 0.55, 0.0, 0.0, 0.3, 0.05, 2.0, 0.05, 0.5, 0.7, 0.72, 0.74, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.05, 0.55, 0.0, 0.0, 0.0, 1.35, 0.05, 0.05, 0.0, 0.7, 0.72, 0.74, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.7, -0.3, 0.0, 0.0, 0.0, 0.5, 0.25, 1.1, 0.0, 0.3, 0.26, 0.2, RenderMaterialPlain)
+		render.RenderPartDrawFon(-0.62, 0.05, 0.55, 0.0, 0.0, -0.3, 0.05, 2.0, 0.05, 0.5, 0.7, 0.72, 0.74, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.62, 0.05, 0.55, 0.0, 0.0, 0.3, 0.05, 2.0, 0.05, 0.5, 0.7, 0.72, 0.74, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.05, 0.55, 0.0, 0.0, 0.0, 1.35, 0.05, 0.05, 0.0, 0.7, 0.72, 0.74, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.7, -0.3, 0.0, 0.0, 0.0, 0.5, 0.25, 1.1, 0.0, 0.3, 0.26, 0.2, state.RenderMaterialPlain)
 	}
 	// engine, tank and propeller
-	RenderPartDrawFon(0.0, 1.3, -1.2, 0.0, 0.0, 0.0, 0.36, 0.36, 0.6, 0.0, 0.25, 0.25, 0.27, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 1.32, -0.75, 0.0, 0.0, 0.0, 0.3, 0.3, 0.32, 0.0, 0.8, 0.3, 0.12, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 1.3, -1.55, 0.0, 0.0, survivalState.area.glider.propeller, 1.5, 0.1, 0.04, 0.0, 0.35, 0.28, 0.2, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 1.3, -1.55, 0.0, 0.0, survivalState.area.glider.propeller + MathPi * 0.5, 1.5, 0.1, 0.04, 0.0, 0.35, 0.28, 0.2, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 1.58, -0.9, 0.0, 0.0, 0.0, 0.05, 0.5, 0.05, 0.0, 0.7, 0.72, 0.74, RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.3, -1.2, 0.0, 0.0, 0.0, 0.36, 0.36, 0.6, 0.0, 0.25, 0.25, 0.27, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.32, -0.75, 0.0, 0.0, 0.0, 0.3, 0.3, 0.32, 0.0, 0.8, 0.3, 0.12, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.3, -1.55, 0.0, 0.0, state.survivalState.area.glider.propeller, 1.5, 0.1, 0.04, 0.0, 0.35, 0.28, 0.2, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.3, -1.55, 0.0, 0.0, state.survivalState.area.glider.propeller + state.MathPi * 0.5, 1.5, 0.1, 0.04, 0.0, 0.35, 0.28, 0.2, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.58, -0.9, 0.0, 0.0, 0.0, 0.05, 0.5, 0.05, 0.0, 0.7, 0.72, 0.74, state.RenderMaterialPlain)
 }

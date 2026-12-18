@@ -1,4 +1,7 @@
-package main
+package world
+
+import "render"
+import "state"
 
 // sawhorseDraw draws a striped road barrier.
 func WorldOutskirtsSawhorseDrawFon(w f32, h f32, d f32, alongX bool) {
@@ -18,16 +21,16 @@ func WorldOutskirtsSawhorseDrawFon(w f32, h f32, d f32, alongX bool) {
 			b = 0.15
 		}
 		if alongX {
-			RenderPartDrawFon(at, h - 0.3, 0.0, 0.0, 0.0, 0.0, length / 6.0, 0.25, 0.06, 0.0, r, g, b, RenderMaterialPlain)
+			render.RenderPartDrawFon(at, h - 0.3, 0.0, 0.0, 0.0, 0.0, length / 6.0, 0.25, 0.06, 0.0, r, g, b, state.RenderMaterialPlain)
 		} else {
-			RenderPartDrawFon(0.0, h - 0.3, at, 0.0, 0.0, 0.0, 0.06, 0.25, length / 6.0, 0.0, r, g, b, RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, h - 0.3, at, 0.0, 0.0, 0.0, 0.06, 0.25, length / 6.0, 0.0, r, g, b, state.RenderMaterialPlain)
 		}
 	}
 	if alongX {
-		RenderPartDrawFon(0.0 - length * 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, h - 0.15, 0.5, 0.5, 0.4, 0.3, 0.2, RenderMaterialPlain)
-		RenderPartDrawFon(length * 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, h - 0.15, 0.5, 0.5, 0.4, 0.3, 0.2, RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0 - length * 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, h - 0.15, 0.5, 0.5, 0.4, 0.3, 0.2, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(length * 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, h - 0.15, 0.5, 0.5, 0.4, 0.3, 0.2, state.RenderMaterialPlain)
 	} else {
-		RenderPartDrawFon(0.0, 0.0, 0.0 - length * 0.4, 0.0, 0.0, 0.0, 0.5, h - 0.15, 0.08, 0.5, 0.4, 0.3, 0.2, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.0, length * 0.4, 0.0, 0.0, 0.0, 0.5, h - 0.15, 0.08, 0.5, 0.4, 0.3, 0.2, RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0 - length * 0.4, 0.0, 0.0, 0.0, 0.5, h - 0.15, 0.08, 0.5, 0.4, 0.3, 0.2, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, length * 0.4, 0.0, 0.0, 0.0, 0.5, h - 0.15, 0.08, 0.5, 0.4, 0.3, 0.2, state.RenderMaterialPlain)
 	}
 }

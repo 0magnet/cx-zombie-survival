@@ -1,11 +1,13 @@
-package main
+package render
+
+import "state"
 
 import "sys/string"
 
 // signPack breaks the text of sign s into up to three centered lines and
 // packs it into signFloats.
 func RenderSignsSignPackFon(s i32, text str) {
-	global survivalState
+	global state.survivalState
 	var signsSignColumns i32 = 12
 	var bytes []ui8 = string.BytesOfString(text)
 	var n i32 = len(bytes)
@@ -82,7 +84,7 @@ func RenderSignsSignPackFon(s i32, text str) {
 	for l = 0; l < 3; l++ {
 		var f i32
 		for f = 0; f < 4; f++ {
-			survivalState.shared.signFloats[s * 12 + l * 4 + f] = 0.0
+			state.survivalState.shared.signFloats[s * 12 + l * 4 + f] = 0.0
 		}
 	}
 	for l = 0; l < used; l++ {
@@ -97,7 +99,7 @@ func RenderSignsSignPackFon(s i32, text str) {
 			for p = 0; p < at % 3; p++ {
 				power = power * 64
 			}
-			survivalState.shared.signFloats[slot] = survivalState.shared.signFloats[slot] + i32.f32(g * power)
+			state.survivalState.shared.signFloats[slot] = state.survivalState.shared.signFloats[slot] + i32.f32(g * power)
 		}
 	}
 }

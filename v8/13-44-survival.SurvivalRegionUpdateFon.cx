@@ -1,28 +1,30 @@
 package main
 
+import "state"
+
 // regionUpdate tells the player when they cross from the city into the
 // outskirts and back.
 func SurvivalRegionUpdateFon() {
-	global survivalState
+	global state.survivalState
 	var outskirtsStartX f32 = 88.0
-	var region i32 = WorldRegionCity
-	if survivalState.shared.player.x > outskirtsStartX + 2.0 {
-		region = WorldRegionOutskirts
+	var region i32 = state.WorldRegionCity
+	if state.survivalState.shared.player.x > outskirtsStartX + 2.0 {
+		region = state.WorldRegionOutskirts
 	}
-	if survivalState.shared.player.x > SiteBaseMinX && survivalState.shared.player.x < SiteBaseMaxX && survivalState.shared.player.z > SiteBaseMinZ && survivalState.shared.player.z < SiteBaseMaxZ {
-		region = WorldRegionBase
+	if state.survivalState.shared.player.x > state.SiteBaseMinX && state.survivalState.shared.player.x < state.SiteBaseMaxX && state.survivalState.shared.player.z > state.SiteBaseMinZ && state.survivalState.shared.player.z < state.SiteBaseMaxZ {
+		region = state.WorldRegionBase
 	}
-	if survivalState.shared.player.under {
-		region = WorldRegionUnderground
+	if state.survivalState.shared.player.under {
+		region = state.WorldRegionUnderground
 	}
-	if region != survivalState.shared.game.region {
-		var before i32 = survivalState.shared.game.region
-		survivalState.shared.game.region = region
-		if region == WorldRegionOutskirts && before != WorldRegionBase {
+	if region != state.survivalState.shared.game.region {
+		var before i32 = state.survivalState.shared.game.region
+		state.survivalState.shared.game.region = region
+		if region == state.WorldRegionOutskirts && before != state.WorldRegionBase {
 			printf("@say The outskirts. Lawns, picket fences and a diner, and more of them.\n")
-		} else if region == WorldRegionBase {
+		} else if region == state.WorldRegionBase {
 			printf("@say The Army base. Wire, sandbags and soldiers who have had a long night.\n")
-		} else if region == WorldRegionCity && before != WorldRegionUnderground {
+		} else if region == state.WorldRegionCity && before != state.WorldRegionUnderground {
 			printf("@say Back into the city.\n")
 		}
 		printf("@ev region %d\n", region)

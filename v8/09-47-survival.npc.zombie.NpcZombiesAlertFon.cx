@@ -1,12 +1,15 @@
-package main
+package npc
+
+import "math"
+import "state"
 
 // zombiesAlert makes the zombies within radius of a noise chase.
 func NpcZombiesAlertFon(x f32, z f32, radius f32) {
-	global survivalState
+	global state.survivalState
 	var i i32
-	for i = 0; i < survivalState.area.zombieCount; i++ {
-		if survivalState.area.zombies[i].state == NpcZombieIdle && MathLengthXZFof(survivalState.area.zombies[i].x - x, survivalState.area.zombies[i].z - z) < radius {
-			survivalState.area.zombies[i].state = NpcZombieChase
+	for i = 0; i < state.survivalState.area.zombieCount; i++ {
+		if state.survivalState.area.zombies[i].state == state.NpcZombieIdle && math.MathLengthXZFof(state.survivalState.area.zombies[i].x - x, state.survivalState.area.zombies[i].z - z) < radius {
+			state.survivalState.area.zombies[i].state = state.NpcZombieChase
 		}
 	}
 }

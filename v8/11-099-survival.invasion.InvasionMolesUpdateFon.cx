@@ -1,139 +1,147 @@
-package main
+package invasion
+
+import "combat"
+import "math"
+import "state"
+import "world"
 
 // ---------------------------------------------------------------- mole tanks
 
 func InvasionMolesUpdateFon(dt f32) {
-	global survivalState
+	global state.survivalState
 	var moleBlastRadius f32 = 8.0
 	var moleBlastDamage f32 = 60.0
 	var k i32
-	for k = 0; k < InvasionMoleMax; k++ {
-		var s i32 = survivalState.area.moles[k].state
-		if s != InvasionMoleNone {
+	for k = 0; k < state.InvasionMoleMax; k++ {
+		var s i32 = state.survivalState.area.moles[k].state
+		if s != state.InvasionMoleNone {
 			// a tank driving or wrecked past 24 m updates every other frame
-			var far f32 = f32.abs(survivalState.area.moles[k].x - survivalState.shared.player.x) + f32.abs(survivalState.area.moles[k].z - survivalState.shared.player.z)
+			var far f32 = f32.abs(state.survivalState.area.moles[k].x - state.survivalState.shared.player.x) + f32.abs(state.survivalState.area.moles[k].z - state.survivalState.shared.player.z)
 			var moleDt f32 = 0.0
-			if far < 24.0 || s == InvasionMoleDig || s == InvasionMoleRise {
+			if far < 24.0 || s == state.InvasionMoleDig || s == state.InvasionMoleRise {
 				moleDt = dt
-			} else if (k + survivalState.shared.game.frame) % 2 == 0 {
+			} else if (k + state.survivalState.shared.game.frame) % 2 == 0 {
 				moleDt = dt * 2.0
 			}
 			if moleDt > 0.0 {
 				var moleUpdateDone bool
-				survivalState.area.moles[k].t = survivalState.area.moles[k].t + moleDt
-				survivalState.area.moles[k].hitFlash = f32.max(0.0, survivalState.area.moles[k].hitFlash - moleDt)
-				var moleUpdateS i32 = survivalState.area.moles[k].state
-				var x f32 = survivalState.area.moles[k].x
-				var z f32 = survivalState.area.moles[k].z
-				var dx f32 = survivalState.shared.player.x - x
-				var dz f32 = survivalState.shared.player.z - z
-				var d f32 = MathLengthXZFof(dx, dz)
-				if survivalState.area.moles[k].burn > 0.0 && (moleUpdateS == InvasionMoleDrive || moleUpdateS == InvasionMoleRise) {
-					survivalState.area.moles[k].burn = survivalState.area.moles[k].burn - moleDt
-					var c f32 = f32.cos(survivalState.area.moles[k].yaw)
-					var sn f32 = f32.sin(survivalState.area.moles[k].yaw)
+				state.survivalState.area.moles[k].t = state.survivalState.area.moles[k].t + moleDt
+				state.survivalState.area.moles[k].hitFlash = f32.max(0.0, state.survivalState.area.moles[k].hitFlash - moleDt)
+				var moleUpdateS i32 = state.survivalState.area.moles[k].state
+				var x f32 = state.survivalState.area.moles[k].x
+				var z f32 = state.survivalState.area.moles[k].z
+				var dx f32 = state.survivalState.shared.player.x - x
+				var dz f32 = state.survivalState.shared.player.z - z
+				var d f32 = math.MathLengthXZFof(dx, dz)
+				if state.survivalState.area.moles[k].burn > 0.0 && (moleUpdateS == state.InvasionMoleDrive || moleUpdateS == state.InvasionMoleRise) {
+					state.survivalState.area.moles[k].burn = state.survivalState.area.moles[k].burn - moleDt
+					var c f32 = f32.cos(state.survivalState.area.moles[k].yaw)
+					var sn f32 = f32.sin(state.survivalState.area.moles[k].yaw)
 					var flameSide f32 = 1.32
-					if MathRandomUnitFon() < 0.5 {
+					if math.MathRandomUnitFon() < 0.5 {
 						flameSide = -1.32
 					}
 					var flameX f32 = x + c * flameSide - sn * 1.6
 					var flameZ f32 = z - sn * flameSide - c * 1.6
-					CombatParticleAddFon(flameX + MathRandomBetweenFon(-0.3, 0.3), survivalState.area.moles[k].y + 1.85, flameZ + MathRandomBetweenFon(-0.5, 0.5), MathRandomBetweenFon(-0.4, 0.4), 3.5, MathRandomBetweenFon(-0.4, 0.4), 0.5, 0.45, 1.0, 0.55, 0.12, RenderMaterialGlow)
-					if survivalState.area.moles[k].burn <= 0.0 {
+					combat.CombatParticleAddFon(flameX + math.MathRandomBetweenFon(-0.3, 0.3), state.survivalState.area.moles[k].y + 1.85, flameZ + math.MathRandomBetweenFon(-0.5, 0.5), math.MathRandomBetweenFon(-0.4, 0.4), 3.5, math.MathRandomBetweenFon(-0.4, 0.4), 0.5, 0.45, 1.0, 0.55, 0.12, state.RenderMaterialGlow)
+					if state.survivalState.area.moles[k].burn <= 0.0 {
 						printf("@ev mole blast %d\n", k)
-						InvasionMoleDamageFon(k, survivalState.area.moles[k].hp + 1.0)
+						InvasionMoleDamageFon(k, state.survivalState.area.moles[k].hp + 1.0)
 						moleUpdateDone = true
 					}
 				}
 				if !moleUpdateDone {
-					if moleUpdateS == InvasionMoleWreck {
-						if survivalState.area.moles[k].blastPending {
-							survivalState.area.moles[k].blastPending = false
+					if moleUpdateS == state.InvasionMoleWreck {
+						if state.survivalState.area.moles[k].blastPending {
+							state.survivalState.area.moles[k].blastPending = false
 							InvasionBlastFon(x, 1.5, z, moleBlastRadius, moleBlastDamage)
 						}
-						survivalState.area.moles[k].dirtWait = survivalState.area.moles[k].dirtWait - moleDt
-						if survivalState.area.moles[k].dirtWait <= 0.0 && survivalState.area.moles[k].t < 20.0 && d < 60.0 {
-							survivalState.area.moles[k].dirtWait = 0.25
-							CombatParticleAddFon(x + MathRandomBetweenFon(-0.6, 0.6), 1.6, z + MathRandomBetweenFon(-0.6, 0.6), MathRandomBetweenFon(-0.3, 0.3), 3.0, MathRandomBetweenFon(-0.3, 0.3), 0.9, 0.35, 0.12, 0.11, 0.1, RenderMaterialPlain)
+						state.survivalState.area.moles[k].dirtWait = state.survivalState.area.moles[k].dirtWait - moleDt
+						if state.survivalState.area.moles[k].dirtWait <= 0.0 && state.survivalState.area.moles[k].t < 20.0 && d < 60.0 {
+							state.survivalState.area.moles[k].dirtWait = 0.25
+							combat.CombatParticleAddFon(x + math.MathRandomBetweenFon(-0.6, 0.6), 1.6, z + math.MathRandomBetweenFon(-0.6, 0.6), math.MathRandomBetweenFon(-0.3, 0.3), 3.0, math.MathRandomBetweenFon(-0.3, 0.3), 0.9, 0.35, 0.12, 0.11, 0.1, state.RenderMaterialPlain)
 						}
 					} else if d > 110.0 {
-						survivalState.area.moles[k].state = InvasionMoleNone
+						state.survivalState.area.moles[k].state = state.InvasionMoleNone
 					} else {
-						survivalState.area.moles[k].drill = survivalState.area.moles[k].drill + moleDt * 14.0
-						if moleUpdateS == InvasionMoleDig || moleUpdateS == InvasionMoleRise {
-							survivalState.area.moles[k].dirtWait = survivalState.area.moles[k].dirtWait - moleDt
-							if survivalState.area.moles[k].dirtWait <= 0.0 {
-								survivalState.area.moles[k].dirtWait = 0.12
-								CombatParticleAddFon(x + MathRandomBetweenFon(-1.4, 1.4), 0.2, z + MathRandomBetweenFon(-1.4, 1.4), MathRandomBetweenFon(-2.5, 2.5), MathRandomBetweenFon(3.0, 6.0), MathRandomBetweenFon(-2.5, 2.5), 1.0, MathRandomBetweenFon(0.15, 0.3), 0.3, 0.22, 0.14, RenderMaterialPlain)
+						state.survivalState.area.moles[k].drill = state.survivalState.area.moles[k].drill + moleDt * 14.0
+						if moleUpdateS == state.InvasionMoleDig || moleUpdateS == state.InvasionMoleRise {
+							state.survivalState.area.moles[k].dirtWait = state.survivalState.area.moles[k].dirtWait - moleDt
+							if state.survivalState.area.moles[k].dirtWait <= 0.0 {
+								state.survivalState.area.moles[k].dirtWait = 0.12
+								combat.CombatParticleAddFon(x + math.MathRandomBetweenFon(-1.4, 1.4), 0.2, z + math.MathRandomBetweenFon(-1.4, 1.4), math.MathRandomBetweenFon(-2.5, 2.5), math.MathRandomBetweenFon(3.0, 6.0), math.MathRandomBetweenFon(-2.5, 2.5), 1.0, math.MathRandomBetweenFon(0.15, 0.3), 0.3, 0.22, 0.14, state.RenderMaterialPlain)
 							}
 							if d < 45.0 {
-								survivalState.shared.player.shake = f32.max(survivalState.shared.player.shake, 1.0 - d / 45.0)
+								state.survivalState.shared.player.shake = f32.max(state.survivalState.shared.player.shake, 1.0 - d / 45.0)
 							}
 						}
-						if moleUpdateS == InvasionMoleDig {
-							if survivalState.area.moles[k].t > 2.0 {
-								survivalState.area.moles[k].state = InvasionMoleRise
-								survivalState.area.moles[k].t = 0.0
+						if moleUpdateS == state.InvasionMoleDig {
+							if state.survivalState.area.moles[k].t > 2.0 {
+								state.survivalState.area.moles[k].state = state.InvasionMoleRise
+								state.survivalState.area.moles[k].t = 0.0
 							}
-						} else if moleUpdateS == InvasionMoleRise {
-							var u f32 = MathClampFof(survivalState.area.moles[k].t / 1.6, 0.0, 1.0)
-							survivalState.area.moles[k].y = -3.4 + 3.4 * u
-							survivalState.area.moles[k].pitch = -0.9 * (1.0 - u)
+						} else if moleUpdateS == state.InvasionMoleRise {
+							var u f32 = math.MathClampFof(state.survivalState.area.moles[k].t / 1.6, 0.0, 1.0)
+							state.survivalState.area.moles[k].y = -3.4 + 3.4 * u
+							state.survivalState.area.moles[k].pitch = -0.9 * (1.0 - u)
 							if u >= 1.0 {
-								survivalState.area.moles[k].state = InvasionMoleDrive
-								survivalState.area.moles[k].t = 0.0
-								survivalState.area.moles[k].y = 0.0
-								survivalState.area.moles[k].pitch = 0.0
+								state.survivalState.area.moles[k].state = state.InvasionMoleDrive
+								state.survivalState.area.moles[k].t = 0.0
+								state.survivalState.area.moles[k].y = 0.0
+								state.survivalState.area.moles[k].pitch = 0.0
 								printf("@sfx clang\n")
 								printf("@ev mole surfaced %d\n", k)
 								// the hatch opens and two soldiers climb out
-								var fx f32 = f32.sin(survivalState.area.moles[k].yaw)
-								var fz f32 = f32.cos(survivalState.area.moles[k].yaw)
+								var fx f32 = f32.sin(state.survivalState.area.moles[k].yaw)
+								var fz f32 = f32.cos(state.survivalState.area.moles[k].yaw)
 								var j i32
 								for j = 0; j < 2; j++ {
 									var side f32 = i32.f32(j * 2 - 1) * 2.4
 									var tx f32 = x + fz * side - fx * 1.5
 									var tz f32 = z - fx * side - fz * 1.5
-									if WorldSolidAtFof(tx, tz, 0.3, 0.05, 1.8) < 0 {
+									if world.WorldSolidAtFof(tx, tz, 0.3, 0.05, 1.8) < 0 {
 										InvasionTrooperAddFon(tx, tz)
 									}
 								}
 							}
 						} else {
 							// drive at the player and stop to shell from range
-							if !(survivalState.shared.player.under || survivalState.shared.player.state == PlayerStateDead) {
-								var want f32 = MathYawTowardFof(dx, dz)
-								survivalState.area.moles[k].yaw = MathTurnTowardFof(survivalState.area.moles[k].yaw, want, moleDt * 0.9)
-								if d > 14.0 && f32.abs(MathAngleWrapFof(want - survivalState.area.moles[k].yaw)) < 0.8 {
-									var fx f32 = f32.sin(survivalState.area.moles[k].yaw)
-									var fz f32 = f32.cos(survivalState.area.moles[k].yaw)
-									nx, nz, blocked := WorldBodyMoveFof(x, z, fx * 3.2 * moleDt, fz * 3.2 * moleDt, 1.0, 0.0, 2.4, PlayerStepHeight)
-									survivalState.area.moles[k].x = nx
-									survivalState.area.moles[k].z = nz
+							if !(state.survivalState.shared.player.under || state.survivalState.shared.player.state == state.PlayerStateDead) {
+								var want f32 = math.MathYawTowardFof(dx, dz)
+								state.survivalState.area.moles[k].yaw = math.MathTurnTowardFof(state.survivalState.area.moles[k].yaw, want, moleDt * 0.9)
+								if d > 14.0 && f32.abs(math.MathAngleWrapFof(want - state.survivalState.area.moles[k].yaw)) < 0.8 {
+									var fx f32 = f32.sin(state.survivalState.area.moles[k].yaw)
+									var fz f32 = f32.cos(state.survivalState.area.moles[k].yaw)
+									var nx f32
+									var nz f32
+									var blocked bool
+									nx, nz, blocked = world.WorldBodyMoveFof(x, z, fx * 3.2 * moleDt, fz * 3.2 * moleDt, 1.0, 0.0, 2.4, state.PlayerStepHeight)
+									state.survivalState.area.moles[k].x = nx
+									state.survivalState.area.moles[k].z = nz
 									if blocked {
-										survivalState.area.moles[k].yaw = MathAngleWrapFof(survivalState.area.moles[k].yaw + 0.8 * moleDt)
+										state.survivalState.area.moles[k].yaw = math.MathAngleWrapFof(state.survivalState.area.moles[k].yaw + 0.8 * moleDt)
 									}
 								}
-								survivalState.area.moles[k].shotWait = survivalState.area.moles[k].shotWait - moleDt
-								if survivalState.area.moles[k].shotWait <= 0.0 && d < 42.0 {
-									survivalState.area.moles[k].shotWait = 5.0
-									if WorldLineOpenFof(x, 2.4, z, survivalState.shared.player.x, survivalState.shared.player.z) {
-										var tx f32 = survivalState.shared.player.x + MathRandomBetweenFon(-2.5, 2.5)
-										var tz f32 = survivalState.shared.player.z + MathRandomBetweenFon(-2.5, 2.5)
+								state.survivalState.area.moles[k].shotWait = state.survivalState.area.moles[k].shotWait - moleDt
+								if state.survivalState.area.moles[k].shotWait <= 0.0 && d < 42.0 {
+									state.survivalState.area.moles[k].shotWait = 5.0
+									if world.WorldLineOpenFof(x, 2.4, z, state.survivalState.shared.player.x, state.survivalState.shared.player.z) {
+										var tx f32 = state.survivalState.shared.player.x + math.MathRandomBetweenFon(-2.5, 2.5)
+										var tz f32 = state.survivalState.shared.player.z + math.MathRandomBetweenFon(-2.5, 2.5)
 										var bombSlot i32
 										var bombSlotK i32
 										bombSlot = -1
-										for bombSlotK = 0; bombSlot == -1 && bombSlotK < InvasionBombMax; bombSlotK++ {
-											if !survivalState.area.bombs[bombSlotK].live {
+										for bombSlotK = 0; bombSlot == -1 && bombSlotK < state.InvasionBombMax; bombSlotK++ {
+											if !state.survivalState.area.bombs[bombSlotK].live {
 												bombSlot = bombSlotK
 											}
 										}
 										var shellFireK i32 = bombSlot
 										if !(shellFireK < 0) {
 											var flight f32 = 1.3
-											survivalState.area.bombs[shellFireK] = InvasionBomb{x: x, y: 2.6, z: z, vx: (tx - x) / flight, vy: (0.0 - 2.6) / flight + PlayerGravity * flight * 0.5, vz: (tz - z) / flight, live: true, shell: true}
+											state.survivalState.area.bombs[shellFireK] = state.InvasionBomb{x: x, y: 2.6, z: z, vx: (tx - x) / flight, vy: (0.0 - 2.6) / flight + state.PlayerGravity * flight * 0.5, vz: (tz - z) / flight, live: true, shell: true}
 											printf("@sfx cannon\n")
-											CombatParticleAddFon(x, 2.6, z, 0.0, 1.0, 0.0, 0.3, 0.6, 1.0, 0.8, 0.4, RenderMaterialGlow)
+											combat.CombatParticleAddFon(x, 2.6, z, 0.0, 1.0, 0.0, 0.3, 0.6, 1.0, 0.8, 0.4, state.RenderMaterialGlow)
 										}
 										printf("@ev mole shell %d\n", k)
 									}

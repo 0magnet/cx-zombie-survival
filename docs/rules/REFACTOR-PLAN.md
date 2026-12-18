@@ -203,6 +203,25 @@ list in survival, and `MathFractOfFof` moved to invasion, its only
 caller. 568 files to 339. The rule is in `NAMING.md` (Locality), the
 review in `LOCALITY.md`.
 
+Step 6c (done): one CX package per system. Every noun (the types, the
+`GlobalSettings` files and the state) is in package `state`, system 00,
+with its owner system after `state` in the file name
+(`00-028-survival.state.npc.zombie.NpcZombie.cx`). Verbs are in package
+`math`, `render`, `world`, `player`, `item`, `radio`, `vehicle`, `npc`,
+`combat`, `invasion` and `site`; survival stays package `main`. Calls
+only go down the system order, so no package imports a higher one.
+The constants went to `state` too, because 210 reads of a constant went
+up the order (player reads site constants, for one). The mouse callback
+moved to main as `SurvivalMouseButtonEventFon`, because glfw calls it
+there. 166 `:=` declarations that name another package became typed `var` (see NAMING.md, What CX
+allows).
+
+R07 is still 1: the scan counts the state as one noun. Field by field,
+50 of the 150 state fields are written by more than one system (the
+player by 8, the zombie pool by 6), mostly by survival's scene setup.
+Step 6d gives each field one owner and sends the other writes through
+the owner's verbs or the outbox.
+
 ## Step 7: save and load (R13)
 
 `SurvivalStateSaveFon` writes `survivalState` to the browser's local

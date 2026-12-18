@@ -1,15 +1,18 @@
-package main
+package npc
+
+import "render"
+import "state"
 
 // survivorFarDraw draws a far survivor as four blocks in her colours, as
 // zombieFarDraw does for zombies.
 func NpcSurvivorFarDrawFon(i i32) {
-	global survivalState
-	var sv *NpcSurvivor = &survivalState.area.survivors[i]
+	global state.survivalState
+	var sv *state.NpcSurvivor = &state.survivalState.area.survivors[i]
 	lean := 0.0
 	if sv.hp <= 0.0 {
-		lean = 0.0 - MathPi * 0.48
+		lean = 0.0 - state.MathPi * 0.48
 	}
-	RenderObjectSetFon(sv.x, sv.y, sv.z, sv.yaw, lean, 0.0, false)
+	render.RenderObjectSetFon(sv.x, sv.y, sv.z, sv.yaw, lean, 0.0, false)
 	legR := 0.96
 	legG := 0.8
 	legB := 0.68
@@ -19,7 +22,7 @@ func NpcSurvivorFarDrawFon(i i32) {
 	hairR := 0.55
 	hairG := 0.35
 	hairB := 0.16
-	if sv.kind == NpcSurvivorGirlBoss {
+	if sv.kind == state.NpcSurvivorGirlBoss {
 		legR = 0.18
 		legG = 0.2
 		legB = 0.32
@@ -29,7 +32,7 @@ func NpcSurvivorFarDrawFon(i i32) {
 		hairR = 0.84
 		hairG = 0.13
 		hairB = 0.09
-		if sv.hair == NpcSurvivorHairBlue {
+		if sv.hair == state.NpcSurvivorHairBlue {
 			shirtR = 0.96
 			shirtG = 0.76
 			shirtB = 0.2
@@ -38,8 +41,8 @@ func NpcSurvivorFarDrawFon(i i32) {
 			hairB = 0.88
 		}
 	}
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.34, 0.9, 0.2, 0.5, legR, legG, legB, RenderMaterialPoster)
-	RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.42, 0.45, 0.26, 0.5, shirtR, shirtG, shirtB, RenderMaterialPoster)
-	RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 0.26, 0.28, 0.26, 0.5, 0.97, 0.79, 0.66, RenderMaterialPoster)
-	RenderPartDrawFon(0.0, 1.55, -0.03, 0.0, 0.0, 0.0, 0.32, 0.14, 0.3, 0.5, hairR, hairG, hairB, RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.34, 0.9, 0.2, 0.5, legR, legG, legB, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.42, 0.45, 0.26, 0.5, shirtR, shirtG, shirtB, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 0.26, 0.28, 0.26, 0.5, 0.97, 0.79, 0.66, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 1.55, -0.03, 0.0, 0.0, 0.0, 0.32, 0.14, 0.3, 0.5, hairR, hairG, hairB, state.RenderMaterialPoster)
 }

@@ -1,7 +1,9 @@
-package main
+package player
+
+import "state"
 
 func PlayerZombieHittableFof(i i32) bool {
-	global survivalState
-	var s i32 = survivalState.area.zombies[i].state
-	return s == NpcZombieIdle || s == NpcZombieChase || s == NpcZombieStagger || s == NpcZombieDown
+	global state.survivalState
+	var s i32 = state.survivalState.area.zombies[i].state
+	return s == state.NpcZombieIdle || s == state.NpcZombieChase || s == state.NpcZombieStagger || s == state.NpcZombieDown
 }

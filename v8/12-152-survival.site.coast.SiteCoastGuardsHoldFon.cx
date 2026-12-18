@@ -1,11 +1,13 @@
-package main
+package site
+
+import "state"
 
 // guardsHold keeps the guards of the base from firing, for the scenes
 // that look at the base.
 func SiteCoastGuardsHoldFon() {
-	global survivalState
+	global state.survivalState
 	var k i32
-	for k = 0; k < InvasionTrooperMax; k++ {
-		survivalState.area.troopers[k].shotWait = 600.0
+	for k = 0; k < state.InvasionTrooperMax; k++ {
+		state.survivalState.area.troopers[k].shotWait = 600.0
 	}
 }

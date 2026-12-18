@@ -1,6 +1,8 @@
-package main
+package render
+
+import "state"
 
 func RenderModelEndFon(id i32) {
-	global survivalState
-	survivalState.shared.modelCount[id] = survivalState.shared.capture.vertices - survivalState.shared.modelFirst[id]
+	global state.survivalState
+	state.survivalState.shared.modelCount[id] = state.survivalState.shared.capture.vertices - state.survivalState.shared.modelFirst[id]
 }

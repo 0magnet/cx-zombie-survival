@@ -1,0 +1,33 @@
+package state
+
+// Crafting: materials lie around the city and the outskirts. At a
+// workbench E combines them, T picks another recipe. A pan and blades make
+// the bladed pan, that and a saw chain and a motor make the chainsaw pan,
+// cloth and a bottle make a bandage. B uses a bandage. Pans are for the
+// companions: E beside one hands over a better pan.
+const ItemCraftCloth i32 = 0
+const ItemCraftRecipeBandage i32 = 0
+const ItemCraftBottle i32 = 1
+const ItemCraftRecipePanBladed i32 = 1
+const ItemCraftBlades i32 = 2
+const ItemCraftRecipePanChainsaw i32 = 2
+const ItemCraftChain i32 = 3
+const ItemCraftRecipePlates i32 = 3
+const ItemCraftMotor i32 = 4
+const ItemCraftRecipeCount i32 = 4
+const ItemCraftBenchCount i32 = 4
+const ItemCraftPan1 i32 = 5
+const ItemCraftPan2 i32 = 6
+const ItemCraftPan3 i32 = 7
+const ItemCraftBandage i32 = 8
+const ItemCraftFuelCan i32 = 9
+// v4: steel sheets and a box of bolts make the window plates of the
+// battle bus, canned food heals slowly, and the flashlight lights the
+// metro and the sewer.
+const ItemCraftSteel i32 = 10
+const ItemCraftBolts i32 = 11
+const ItemCraftPlates i32 = 12
+const ItemCraftFood i32 = 13
+const ItemCraftFlashlight i32 = 14
+const ItemCraftCount i32 = 15
+const ItemCraftPickupMax i32 = 48

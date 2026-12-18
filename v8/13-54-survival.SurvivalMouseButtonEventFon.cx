@@ -1,0 +1,17 @@
+package main
+
+import "state"
+
+import "sys/glfw"
+
+func SurvivalMouseButtonEventFon(window i32, button i32, action i32, mods i32) {
+	global state.survivalState
+	if button == glfw.MouseButtonLeft {
+		if action == glfw.Press {
+			state.survivalState.shared.input.attackPressed = true
+			state.survivalState.shared.input.attackHeld = true
+		} else {
+			state.survivalState.shared.input.attackHeld = false
+		}
+	}
+}

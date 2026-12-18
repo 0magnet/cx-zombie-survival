@@ -1,22 +1,24 @@
 package main
 
+import "state"
+
 // invasionSceneStart starts the invasion for a test scene with no waves,
 // so the scene places what it tests.
 func SurvivalInvasionSceneStartFon() {
-	global survivalState
-	survivalState.area.invasion.on = true
-	survivalState.area.invasion.time = 0.0
-	survivalState.area.invasion.squadWait = 2.0
-	survivalState.area.invasion.moleWait = 6.0
-	survivalState.area.invasion.zeppelinWait = 3.0
-	survivalState.area.invasion.tremorWait = 4.0
-	survivalState.area.invasion.lineWait = 4.0
-	survivalState.area.invasion.musicNear = 1
-	survivalState.area.invasion.musicWait = 1.0
+	global state.survivalState
+	state.survivalState.area.invasion.on = true
+	state.survivalState.area.invasion.time = 0.0
+	state.survivalState.area.invasion.squadWait = 2.0
+	state.survivalState.area.invasion.moleWait = 6.0
+	state.survivalState.area.invasion.zeppelinWait = 3.0
+	state.survivalState.area.invasion.tremorWait = 4.0
+	state.survivalState.area.invasion.lineWait = 4.0
+	state.survivalState.area.invasion.musicNear = 1
+	state.survivalState.area.invasion.musicWait = 1.0
 	printf("@music battle\n")
 	printf("@ev invasion start\n")
-	survivalState.area.invasion.surfaced = true
-	survivalState.area.invasion.squadWait = 600.0
-	survivalState.area.invasion.moleWait = 600.0
-	survivalState.area.invasion.zeppelinWait = 600.0
+	state.survivalState.area.invasion.surfaced = true
+	state.survivalState.area.invasion.squadWait = 600.0
+	state.survivalState.area.invasion.moleWait = 600.0
+	state.survivalState.area.invasion.zeppelinWait = 600.0
 }

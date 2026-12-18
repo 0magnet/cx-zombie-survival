@@ -1,32 +1,35 @@
-package main
+package item
+
+import "render"
+import "state"
 
 // panDraw draws a frying pan of a tier in the current object, its handle
 // from y base down and the pan below it. Tier 2 adds blades round the rim
 // and spikes out of both faces, tier 3 a saw chain on a bar and a motor.
 func ItemCraftPanDrawFon(tier i32, base f32, time f32, running bool) {
 	b := base
-	RenderPartDrawFon(0.0, b - 0.15, 0.0, 0.0, 0.0, 0.0, 0.04, 0.3, 0.04, 0.0, 0.12, 0.1, 0.1, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, b - 0.45, 0.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.045, 0.0, 0.16, 0.16, 0.17, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, b - 0.45, 0.0, 0.0, 0.0, MathPi * 0.25, 0.3, 0.3, 0.04, 0.0, 0.16, 0.16, 0.17, RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, b - 0.15, 0.0, 0.0, 0.0, 0.0, 0.04, 0.3, 0.04, 0.0, 0.12, 0.1, 0.1, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, b - 0.45, 0.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.045, 0.0, 0.16, 0.16, 0.17, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, b - 0.45, 0.0, 0.0, 0.0, state.MathPi * 0.25, 0.3, 0.3, 0.04, 0.0, 0.16, 0.16, 0.17, state.RenderMaterialPlain)
 	if tier < 2 {
 		return
 	}
 	var k i32
 	for k = 0; k < 4; k++ {
-		angle := i32.f32(k) * MathPi * 0.5 + MathPi * 0.25
+		var angle f32 = i32.f32(k) * state.MathPi * 0.5 + state.MathPi * 0.25
 		bx := f32.sin(angle) * 0.22
 		by := b - 0.45 - f32.cos(angle) * 0.22
-		RenderPartDrawFon(bx, by, 0.0, 0.0, 0.0, 0.0 - angle, 0.035, 0.16, 0.012, 0.3, 0.82, 0.84, 0.86, RenderMaterialPlain)
+		render.RenderPartDrawFon(bx, by, 0.0, 0.0, 0.0, 0.0 - angle, 0.035, 0.16, 0.012, 0.3, 0.82, 0.84, 0.86, state.RenderMaterialPlain)
 	}
-	RenderPartDrawFon(0.06, b - 0.4, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, RenderMaterialPlain)
-	RenderPartDrawFon(-0.07, b - 0.5, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, b - 0.56, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, RenderMaterialPlain)
+	render.RenderPartDrawFon(0.06, b - 0.4, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.07, b - 0.5, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, b - 0.56, 0.0, 0.0, 0.0, 0.0, 0.03, 0.03, 0.2, 0.0, 0.7, 0.7, 0.72, state.RenderMaterialPlain)
 	if tier < 3 {
 		return
 	}
-	RenderPartDrawFon(0.0, b - 0.2, 0.07, 0.0, 0.0, 0.0, 0.13, 0.16, 0.1, 0.0, 0.86, 0.36, 0.12, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, b - 0.13, 0.12, 0.0, 0.0, 0.0, 0.06, 0.05, 0.04, 0.0, 0.2, 0.2, 0.2, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, b - 0.84, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.02, 0.0, 0.3, 0.3, 0.33, RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, b - 0.2, 0.07, 0.0, 0.0, 0.0, 0.13, 0.16, 0.1, 0.0, 0.86, 0.36, 0.12, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, b - 0.13, 0.12, 0.0, 0.0, 0.0, 0.06, 0.05, 0.04, 0.0, 0.2, 0.2, 0.2, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, b - 0.84, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.02, 0.0, 0.3, 0.3, 0.33, state.RenderMaterialPlain)
 	speed := 1.0
 	if running {
 		speed = 9.0
@@ -36,10 +39,10 @@ func ItemCraftPanDrawFon(tier i32, base f32, time f32, running bool) {
 	var t i32
 	for t = 0; t < 5; t++ {
 		step := (i32.f32(t) + shift) * 0.09
-		RenderPartDrawFon(0.05, b - 0.62 - step, 0.0, 0.0, 0.0, 0.0, 0.025, 0.04, 0.03, 0.0, 0.75, 0.75, 0.78, RenderMaterialPlain)
-		RenderPartDrawFon(-0.05, b - 1.06 + step, 0.0, 0.0, 0.0, 0.0, 0.025, 0.04, 0.03, 0.0, 0.75, 0.75, 0.78, RenderMaterialPlain)
+		render.RenderPartDrawFon(0.05, b - 0.62 - step, 0.0, 0.0, 0.0, 0.0, 0.025, 0.04, 0.03, 0.0, 0.75, 0.75, 0.78, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(-0.05, b - 1.06 + step, 0.0, 0.0, 0.0, 0.0, 0.025, 0.04, 0.03, 0.0, 0.75, 0.75, 0.78, state.RenderMaterialPlain)
 	}
 	if running {
-		RenderPartDrawFon(0.0, b - 0.12, 0.17, 0.0, 0.0, time * 30.0, 0.05, 0.05, 0.05, 0.0, 1.0, 0.6, 0.2, RenderMaterialGlow)
+		render.RenderPartDrawFon(0.0, b - 0.12, 0.17, 0.0, 0.0, time * 30.0, 0.05, 0.05, 0.05, 0.0, 1.0, 0.6, 0.2, state.RenderMaterialGlow)
 	}
 }

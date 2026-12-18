@@ -1,4 +1,4 @@
-package main
+package math
 
 // yawToward is the yaw that faces the direction dx dz. Yaw 0 faces +z and
 // the forward vector is (sin yaw, cos yaw).

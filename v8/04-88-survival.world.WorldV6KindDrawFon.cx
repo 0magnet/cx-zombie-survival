@@ -1,34 +1,38 @@
-package main
+package world
+
+import "math"
+import "render"
+import "state"
 
 // v6KindDraw draws the v6 props of the world mesh.
 func WorldV6KindDrawFon(kind i32, w f32, h f32, d f32, alongX bool, r f32, g f32, b f32) {
-	if kind == SiteCoastKindLattice {
+	if kind == state.SiteCoastKindLattice {
 		// four corner posts and cross braces of one tier of the derrick
 		var hx f32 = w * 0.5 - 0.15
 		var hz f32 = d * 0.5 - 0.15
-		RenderPartDrawFon(0.0 - hx, 0.0, 0.0 - hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, RenderMaterialMetal)
-		RenderPartDrawFon(hx, 0.0, 0.0 - hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, RenderMaterialMetal)
-		RenderPartDrawFon(0.0 - hx, 0.0, hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, RenderMaterialMetal)
-		RenderPartDrawFon(hx, 0.0, hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, RenderMaterialMetal)
-		var slant f32 = MathAngleOfVectorFof(w, h)
+		render.RenderPartDrawFon(0.0 - hx, 0.0, 0.0 - hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(hx, 0.0, 0.0 - hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0 - hx, 0.0, hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(hx, 0.0, hz, 0.0, 0.0, 0.0, 0.3, h, 0.3, 0.5, r, g, b, state.RenderMaterialMetal)
+		var slant f32 = math.MathAngleOfVectorFof(w, h)
 		var span f32 = f32.sqrt(h * h + w * w)
-		RenderPartDrawFon(0.0, h * 0.5, 0.0 - hz, 0.0, 0.0, slant, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, h * 0.5, hz, 0.0, 0.0, 0.0 - slant, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, RenderMaterialMetal)
-		RenderPartDrawFon(0.0 - hx, h * 0.5, 0.0, slant, 0.0, 0.0, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, RenderMaterialMetal)
-		RenderPartDrawFon(hx, h * 0.5, 0.0, 0.0 - slant, 0.0, 0.0, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, h - 0.1, 0.0, 0.0, 0.0, 0.0, w, 0.2, d, 0.0, r * 0.7, g * 0.7, b * 0.7, RenderMaterialMetal)
-	} else if kind == SiteCoastKindBanner {
+		render.RenderPartDrawFon(0.0, h * 0.5, 0.0 - hz, 0.0, 0.0, slant, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, h * 0.5, hz, 0.0, 0.0, 0.0 - slant, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0 - hx, h * 0.5, 0.0, slant, 0.0, 0.0, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(hx, h * 0.5, 0.0, 0.0 - slant, 0.0, 0.0, 0.16, span, 0.16, 0.0, r * 0.8, g * 0.8, b * 0.8, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, h - 0.1, 0.0, 0.0, 0.0, 0.0, w, 0.2, d, 0.0, r * 0.7, g * 0.7, b * 0.7, state.RenderMaterialMetal)
+	} else if kind == state.SiteCoastKindBanner {
 		// a red banner with the gold hammer and sickle, facing +z (00063)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, RenderMaterialCanvas)
-		RenderEmblemPlaceFon(0.0, h * 0.62, d * 0.5, 0.0, 0.0, w * 0.38)
-		RenderEmblemDiscFon(1.1, 0.0, 0.04, 0.035, 0.035, RenderMaterialPlain)
-		RenderHammerSickleDrawFon(1.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
-	} else if kind == SiteCoastKindBuoy {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h * 0.7, d, 0.5, r, g, b, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, h * 0.7, 0.0, 0.0, 0.0, 0.0, w * 0.3, h * 0.3, d * 0.3, 0.5, 0.2, 0.2, 0.2, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, h, 0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.2, 0.0, 1.0, 0.15, 0.1, RenderMaterialGlow)
-	} else if kind == SiteCoastKindRock {
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.3, 0.0, w, h, d, 0.5, r, g, b, RenderMaterialPlain)
-		RenderPartDrawFon(w * 0.15, h * 0.6, 0.0, 0.2, 0.9, 0.1, w * 0.7, h * 0.6, d * 0.7, 0.5, r * 1.1, g * 1.1, b * 1.1, RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h, d, 0.5, r, g, b, state.RenderMaterialCanvas)
+		render.RenderEmblemPlaceFon(0.0, h * 0.62, d * 0.5, 0.0, 0.0, w * 0.38)
+		render.RenderEmblemDiscFon(1.1, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+	} else if kind == state.SiteCoastKindBuoy {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w, h * 0.7, d, 0.5, r, g, b, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, h * 0.7, 0.0, 0.0, 0.0, 0.0, w * 0.3, h * 0.3, d * 0.3, 0.5, 0.2, 0.2, 0.2, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, h, 0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.2, 0.0, 1.0, 0.15, 0.1, state.RenderMaterialGlow)
+	} else if kind == state.SiteCoastKindRock {
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.3, 0.0, w, h, d, 0.5, r, g, b, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(w * 0.15, h * 0.6, 0.0, 0.2, 0.9, 0.1, w * 0.7, h * 0.6, d * 0.7, 0.5, r * 1.1, g * 1.1, b * 1.1, state.RenderMaterialPlain)
 	}
 }

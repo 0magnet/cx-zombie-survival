@@ -1,0 +1,20 @@
+package state
+
+// Capture records parts into one vertex buffer instead of drawing them, so
+// the city, which never moves, is drawn with a single draw call. Each vertex
+// holds its world position and its color with the material in alpha.
+type RenderCapture struct {
+	on bool
+	local bool
+	bytes []ui8
+	vertices i32
+	x f32
+	y f32
+	z f32
+	yawCos f32
+	yawSin f32
+	pitchCos f32
+	pitchSin f32
+	rollCos f32
+	rollSin f32
+}

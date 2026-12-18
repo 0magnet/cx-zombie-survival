@@ -1,6 +1,9 @@
-package main
+package player
+
+import "math"
+import "state"
 
 func PlayerNearPointFof(x f32, y f32, z f32, reach f32) bool {
-	global survivalState
-	return MathLengthXZFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < reach && f32.abs(survivalState.shared.player.y - y) < 1.5
+	global state.survivalState
+	return math.MathLengthXZFof(state.survivalState.shared.player.x - x, state.survivalState.shared.player.z - z) < reach && f32.abs(state.survivalState.shared.player.y - y) < 1.5
 }

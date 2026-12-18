@@ -1,20 +1,23 @@
-package main
+package world
+
+import "render"
+import "state"
 
 // carDraw draws a rounded old sedan with tail fins and chrome.
 func WorldCarDrawFon(centerX f32, centerZ f32, yaw f32, r f32, g f32, b f32) {
-	RenderObjectSetFon(centerX, 0.0, centerZ, yaw, 0.0, 0.0, false)
-	RenderPartDrawFon(0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 1.9, 0.55, 4.6, 0.5, r, g, b, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.8, -0.2, 0.0, 0.0, 0.0, 1.6, 0.5, 2.2, 0.5, r * 0.95, g * 0.95, b * 0.95, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.85, -0.2, 0.0, 0.0, 0.0, 1.64, 0.38, 2.0, 0.5, 0.18, 0.22, 0.26, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 1.32, -0.2, 0.0, 0.0, 0.0, 1.5, 0.06, 1.9, 0.0, 0.92, 0.9, 0.84, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.32, 2.32, 0.0, 0.0, 0.0, 1.95, 0.2, 0.12, 0.0, 0.8, 0.8, 0.82, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.32, -2.32, 0.0, 0.0, 0.0, 1.95, 0.2, 0.12, 0.0, 0.8, 0.8, 0.82, RenderMaterialPlain)
-	RenderPartDrawFon(0.62, 0.55, 2.3, 0.0, 0.0, 0.0, 0.3, 0.2, 0.06, 0.0, 1.0, 0.95, 0.7, RenderMaterialGlow)
-	RenderPartDrawFon(-0.62, 0.55, 2.3, 0.0, 0.0, 0.0, 0.3, 0.2, 0.06, 0.0, 1.0, 0.95, 0.7, RenderMaterialGlow)
-	RenderPartDrawFon(0.85, 0.8, -1.9, -0.5, 0.0, 0.0, 0.08, 0.35, 0.9, 0.0, r, g, b, RenderMaterialPlain)
-	RenderPartDrawFon(-0.85, 0.8, -1.9, -0.5, 0.0, 0.0, 0.08, 0.35, 0.9, 0.0, r, g, b, RenderMaterialPlain)
-	RenderPartDrawFon(0.9, 0.18, 1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, RenderMaterialPlain)
-	RenderPartDrawFon(-0.9, 0.18, 1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, RenderMaterialPlain)
-	RenderPartDrawFon(0.9, 0.18, -1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, RenderMaterialPlain)
-	RenderPartDrawFon(-0.9, 0.18, -1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, RenderMaterialPlain)
+	render.RenderObjectSetFon(centerX, 0.0, centerZ, yaw, 0.0, 0.0, false)
+	render.RenderPartDrawFon(0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 1.9, 0.55, 4.6, 0.5, r, g, b, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.8, -0.2, 0.0, 0.0, 0.0, 1.6, 0.5, 2.2, 0.5, r * 0.95, g * 0.95, b * 0.95, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.85, -0.2, 0.0, 0.0, 0.0, 1.64, 0.38, 2.0, 0.5, 0.18, 0.22, 0.26, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.32, -0.2, 0.0, 0.0, 0.0, 1.5, 0.06, 1.9, 0.0, 0.92, 0.9, 0.84, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.32, 2.32, 0.0, 0.0, 0.0, 1.95, 0.2, 0.12, 0.0, 0.8, 0.8, 0.82, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.32, -2.32, 0.0, 0.0, 0.0, 1.95, 0.2, 0.12, 0.0, 0.8, 0.8, 0.82, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.62, 0.55, 2.3, 0.0, 0.0, 0.0, 0.3, 0.2, 0.06, 0.0, 1.0, 0.95, 0.7, state.RenderMaterialGlow)
+	render.RenderPartDrawFon(-0.62, 0.55, 2.3, 0.0, 0.0, 0.0, 0.3, 0.2, 0.06, 0.0, 1.0, 0.95, 0.7, state.RenderMaterialGlow)
+	render.RenderPartDrawFon(0.85, 0.8, -1.9, -0.5, 0.0, 0.0, 0.08, 0.35, 0.9, 0.0, r, g, b, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.85, 0.8, -1.9, -0.5, 0.0, 0.0, 0.08, 0.35, 0.9, 0.0, r, g, b, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.9, 0.18, 1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.9, 0.18, 1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.9, 0.18, -1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.9, 0.18, -1.45, 0.0, 0.0, 0.0, 0.25, 0.5, 0.6, 0.0, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
 }

@@ -1,12 +1,14 @@
-package main
+package world
+
+import "state"
 
 func WorldGridCellZFof(v f32) i32 {
-	c := f32.i32((v - WorldMapMinZ + 2.0) / WorldGridSize)
+	var c i32 = f32.i32((v - state.WorldMapMinZ + 2.0) / state.WorldGridSize)
 	if c < 0 {
 		return 0
 	}
-	if c >= WorldGridCellsZ {
-		return WorldGridCellsZ - 1
+	if c >= state.WorldGridCellsZ {
+		return state.WorldGridCellsZ - 1
 	}
 	return c
 }

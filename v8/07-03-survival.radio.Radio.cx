@@ -1,9 +1,0 @@
-package main
-
-type Radio struct {
-	channel i32
-	voice f32
-	noise f32
-	sendWait f32
-	sentOn bool
-}

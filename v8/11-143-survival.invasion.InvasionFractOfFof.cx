@@ -1,4 +1,4 @@
-package main
+package invasion
 
 // InvasionFractOfFof is the part of x after the whole number, from 0 up to 1.
 func InvasionFractOfFof(x f32) f32 {

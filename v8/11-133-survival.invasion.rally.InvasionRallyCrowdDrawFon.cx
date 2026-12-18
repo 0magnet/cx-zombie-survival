@@ -1,20 +1,24 @@
-package main
+package invasion
+
+import "combat"
+import "render"
+import "state"
 
 // rallyCrowdDraw: eighteen in a circle facing the fire, fists up on the
 // beat, twenty four with torches round them, and four wolf officers by
 // the standard.
 func InvasionRallyCrowdDrawFon(beat i32, flicker i32) {
-	global survivalState
+	global state.survivalState
 	var j i32
 	for j = 0; j < 18; j++ {
-		var rallyInnerAngle f32 = MathPi * 0.18 + i32.f32(j) * (MathPi * 1.64 / 17.0)
+		var rallyInnerAngle f32 = state.MathPi * 0.18 + i32.f32(j) * (state.MathPi * 1.64 / 17.0)
 		var a f32 = rallyInnerAngle
-		RenderModelDrawFon(InvasionRallyModelRallyCrowd + beat, InvasionRallyX + f32.sin(a) * 6.2, 0.0, InvasionRallyZ + f32.cos(a) * 6.2, a + MathPi, 0.0, 0.0, 0.0)
+		render.RenderModelDrawFon(state.InvasionRallyModelRallyCrowd + beat, state.InvasionRallyX + f32.sin(a) * 6.2, 0.0, state.InvasionRallyZ + f32.cos(a) * 6.2, a + state.MathPi, 0.0, 0.0, 0.0)
 	}
 	for j = 0; j < 24; j++ {
-		var a f32 = CombatRallyOuterAngleFof(j)
-		if !survivalState.area.rallyTorchGone[j] {
-			RenderModelDrawFon(InvasionRallyModelRallyArms + (flicker + j) % 2, InvasionRallyX + f32.sin(a) * 8.6, 0.0, InvasionRallyZ + f32.cos(a) * 8.6, a + MathPi, 0.0, 0.0, 0.0)
+		var a f32 = combat.CombatRallyOuterAngleFof(j)
+		if !state.survivalState.area.rallyTorchGone[j] {
+			render.RenderModelDrawFon(state.InvasionRallyModelRallyArms + (flicker + j) % 2, state.InvasionRallyX + f32.sin(a) * 8.6, 0.0, state.InvasionRallyZ + f32.cos(a) * 8.6, a + state.MathPi, 0.0, 0.0, 0.0)
 		}
 	}
 	for j = 0; j < 4; j++ {
@@ -22,6 +26,6 @@ func InvasionRallyCrowdDrawFon(beat i32, flicker i32) {
 		if j < 2 {
 			side = -1.0
 		}
-		RenderModelDrawFon(InvasionRallyModelTrooperWolfDown, InvasionRallyX + side * (1.3 + i32.f32(j % 2) * 1.3), 0.0, InvasionRallyZ + 4.2, MathPi, 0.0, 0.0, 0.0)
+		render.RenderModelDrawFon(state.InvasionRallyModelTrooperWolfDown, state.InvasionRallyX + side * (1.3 + i32.f32(j % 2) * 1.3), 0.0, state.InvasionRallyZ + 4.2, state.MathPi, 0.0, 0.0, 0.0)
 	}
 }

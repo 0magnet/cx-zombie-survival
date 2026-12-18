@@ -1,12 +1,14 @@
-package main
+package invasion
+
+import "state"
 
 // trooperSlot is a free slot for a soldier, or one long dead, or -1.
 func InvasionTrooperSlotFof() i32 {
-	global survivalState
+	global state.survivalState
 	var k i32
-	for k = 0; k < InvasionTrooperMax; k++ {
-		var s i32 = survivalState.area.troopers[k].state
-		if s == InvasionTrooperNone || (s == InvasionTrooperDead && survivalState.area.troopers[k].t > 6.0) {
+	for k = 0; k < state.InvasionTrooperMax; k++ {
+		var s i32 = state.survivalState.area.troopers[k].state
+		if s == state.InvasionTrooperNone || (s == state.InvasionTrooperDead && state.survivalState.area.troopers[k].t > 6.0) {
 			return k
 		}
 	}

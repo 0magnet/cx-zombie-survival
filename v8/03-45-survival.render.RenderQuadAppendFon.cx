@@ -1,4 +1,4 @@
-package main
+package render
 
 // quadAppend appends the two triangles of the quad a b c d.
 func RenderQuadAppendFon(bytes []ui8, a [3]f32, b [3]f32, c [3]f32, d [3]f32) []ui8 {

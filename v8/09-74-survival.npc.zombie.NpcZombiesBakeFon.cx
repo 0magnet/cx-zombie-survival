@@ -1,4 +1,7 @@
-package main
+package npc
+
+import "render"
+import "state"
 
 // zombiesBake bakes the still parts of each of the eight looks: the body
 // with its clothes and the head with its hat and glowing eyes. Legs and
@@ -11,20 +14,20 @@ func NpcZombiesBakeFon() {
 		var skinR f32 = 0.48 + i32.f32(look % 3) * 0.04
 		var skinG f32 = 0.58
 		var skinB f32 = 0.44
-		RenderModelBeginFon(NpcZombieModelZombie + look)
+		render.RenderModelBeginFon(state.NpcZombieModelZombie + look)
 		if look == 3 || look == 4 {
-			RenderPartDrawFon(0.0, 0.42, 0.0, 0.0, 0.0, 0.0, 0.6, 0.55, 0.4, 0.5, shirtR, shirtG, shirtB, RenderMaterialPlain)
-			RenderPartDrawFon(-0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, RenderMaterialSkin)
-			RenderPartDrawFon(0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, RenderMaterialSkin)
+			render.RenderPartDrawFon(0.0, 0.42, 0.0, 0.0, 0.0, 0.0, 0.6, 0.55, 0.4, 0.5, shirtR, shirtG, shirtB, state.RenderMaterialPlain)
+			render.RenderPartDrawFon(-0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, state.RenderMaterialSkin)
+			render.RenderPartDrawFon(0.13, 0.0, 0.02, 0.0, 0.0, 0.0, 0.14, 0.45, 0.14, 0.5, skinR, skinG, skinB, state.RenderMaterialSkin)
 		}
 		// zombieBodyParts: the torso, torn at the hem, and what goes with a look.
-		RenderPartDrawFon(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.52, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, RenderMaterialPlain)
-		RenderPartDrawFon(0.12, 0.86, 0.12, 0.0, 0.0, 0.3, 0.18, 0.12, 0.08, 0.5, skinR * 0.8, skinG * 0.7, skinB * 0.7, RenderMaterialSkin)
+		render.RenderPartDrawFon(0.0, 0.88, 0.0, 0.0, 0.0, 0.0, 0.52, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.12, 0.86, 0.12, 0.0, 0.0, 0.3, 0.18, 0.12, 0.08, 0.5, skinR * 0.8, skinG * 0.7, skinB * 0.7, state.RenderMaterialSkin)
 		if look == 7 {
-			RenderPartDrawFon(0.0, 0.7, 0.15, 0.0, 0.0, 0.0, 0.4, 0.6, 0.04, 0.5, 0.95, 0.95, 0.92, RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 0.7, 0.15, 0.0, 0.0, 0.0, 0.4, 0.6, 0.04, 0.5, 0.95, 0.95, 0.92, state.RenderMaterialPlain)
 		}
 		if look == 1 {
-			RenderPartDrawFon(0.0, 1.3, 0.155, 0.0, 0.0, 0.0, 0.1, 0.1, 0.02, 0.5, 0.1, 0.1, 0.1, RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 1.3, 0.155, 0.0, 0.0, 0.0, 0.1, 0.1, 0.02, 0.5, 0.1, 0.1, 0.1, state.RenderMaterialPlain)
 		}
 		// zombieHeadParts: the head with the hat of the look and its hair.
 		hat := 0
@@ -35,15 +38,15 @@ func NpcZombiesBakeFon() {
 		} else if look == 3 {
 			hat = 3
 		}
-		RenderHeadDrawFon(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, 0.6)
+		render.RenderHeadDrawFon(0.0, 1.54, 0.04, skinR, skinG, skinB, hat, 0.6)
 		if look == 3 || look == 4 {
-			RenderPartDrawFon(0.0, 1.66, -0.1, 0.0, 0.0, 0.0, 0.34, 0.3, 0.18, 0.5, 0.35, 0.25, 0.15, RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 1.66, -0.1, 0.0, 0.0, 0.0, 0.34, 0.3, 0.18, 0.5, 0.35, 0.25, 0.15, state.RenderMaterialPlain)
 		}
-		RenderModelEndFon(NpcZombieModelZombie + look)
-		RenderModelBeginFon(NpcZombieModelZombieFar + look)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.46, 0.9, 0.24, 0.5, legR, legG, legB, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.56, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, RenderMaterialPlain)
-		RenderPartDrawFon(0.0, 1.56, 0.0, 0.0, 0.0, 0.0, 0.3, 0.32, 0.3, 0.5, skinR, skinG, skinB, RenderMaterialPlain)
-		RenderModelEndFon(NpcZombieModelZombieFar + look)
+		render.RenderModelEndFon(state.NpcZombieModelZombie + look)
+		render.RenderModelBeginFon(state.NpcZombieModelZombieFar + look)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.46, 0.9, 0.24, 0.5, legR, legG, legB, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 0.56, 0.66, 0.3, 0.5, shirtR, shirtG, shirtB, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 1.56, 0.0, 0.0, 0.0, 0.0, 0.3, 0.32, 0.3, 0.5, skinR, skinG, skinB, state.RenderMaterialPlain)
+		render.RenderModelEndFon(state.NpcZombieModelZombieFar + look)
 	}
 }

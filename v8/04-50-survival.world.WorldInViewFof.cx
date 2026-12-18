@@ -1,4 +1,4 @@
-package main
+package world
 
 // inView reports whether a point with a radius can be in front of the
 // camera, so what is behind it is not drawn.

@@ -1,4 +1,4 @@
-package main
+package math
 
 // turnToward turns angle toward target by at most step.
 func MathTurnTowardFof(angle f32, target f32, step f32) f32 {

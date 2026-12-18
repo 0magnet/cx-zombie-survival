@@ -1,4 +1,4 @@
-package main
+package render
 
 // viewObject places the next parts in camera space. The shader mirrors x
 // in camera space back, so x is to the right here.

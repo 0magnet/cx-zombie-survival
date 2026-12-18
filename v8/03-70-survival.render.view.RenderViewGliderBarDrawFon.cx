@@ -1,21 +1,24 @@
-package main
+package render
+
+import "math"
+import "state"
 
 // gliderBarDraw draws the control bar with both hands on it and the fuel
 // gauge clamped to its middle.
 func RenderViewGliderBarDrawFon(time f32) {
-	global survivalState
-	var shake f32 = f32.sin(time * 50.0) * 0.002 * survivalState.area.glider.throttle
-	RenderViewObjectFon(0.0, -0.36 + shake, 0.66, 0.0, 0.0, 0.0 - survivalState.area.glider.roll * 0.3)
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.1, 0.025, 0.025, 0.0, 0.72, 0.74, 0.76, RenderMaterialPlain)
-	RenderPartDrawFon(-0.55, 0.0, 0.0, -0.35, 0.0, -0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, RenderMaterialPlain)
-	RenderPartDrawFon(0.55, 0.0, 0.0, -0.35, 0.0, 0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, RenderMaterialPlain)
+	global state.survivalState
+	var shake f32 = f32.sin(time * 50.0) * 0.002 * state.survivalState.area.glider.throttle
+	RenderViewObjectFon(0.0, -0.36 + shake, 0.66, 0.0, 0.0, 0.0 - state.survivalState.area.glider.roll * 0.3)
+	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.1, 0.025, 0.025, 0.0, 0.72, 0.74, 0.76, state.RenderMaterialPlain)
+	RenderPartDrawFon(-0.55, 0.0, 0.0, -0.35, 0.0, -0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, state.RenderMaterialPlain)
+	RenderPartDrawFon(0.55, 0.0, 0.0, -0.35, 0.0, 0.25, 0.025, 1.6, 0.025, 0.5, 0.72, 0.74, 0.76, state.RenderMaterialPlain)
 	// fuel gauge: a dark housing and a bar from red to green, fed from the left
-	f := MathClampFof(survivalState.area.glider.fuel / 100.0, 0.0, 1.0)
-	RenderPartDrawFon(0.0, 0.04, -0.005, 0.0, 0.0, 0.0, 0.13, 0.045, 0.03, 0.0, 0.08, 0.08, 0.09, RenderMaterialPlain)
+	var f f32 = math.MathClampFof(state.survivalState.area.glider.fuel / 100.0, 0.0, 1.0)
+	RenderPartDrawFon(0.0, 0.04, -0.005, 0.0, 0.0, 0.0, 0.13, 0.045, 0.03, 0.0, 0.08, 0.08, 0.09, state.RenderMaterialPlain)
 	width := 0.11 * f + 0.001
-	RenderPartDrawFon(-0.055 + width * 0.5, 0.04, -0.022, 0.0, 0.0, 0.0, width, 0.022, 0.003, 0.0, 1.0 - f, 0.25 + f * 0.75, 0.15, RenderMaterialGlow)
-	RenderPartDrawFon(-0.055, 0.04, -0.023, 0.0, 0.0, 0.0, 0.003, 0.03, 0.003, 0.0, 0.9, 0.2, 0.15, RenderMaterialGlow)
-	RenderPartDrawFon(0.0, 0.072, -0.01, 0.0, 0.0, 0.0, 0.04, 0.014, 0.01, 0.0, 0.9, 0.82, 0.6, RenderMaterialPlain)
+	RenderPartDrawFon(-0.055 + width * 0.5, 0.04, -0.022, 0.0, 0.0, 0.0, width, 0.022, 0.003, 0.0, 1.0 - f, 0.25 + f * 0.75, 0.15, state.RenderMaterialGlow)
+	RenderPartDrawFon(-0.055, 0.04, -0.023, 0.0, 0.0, 0.0, 0.003, 0.03, 0.003, 0.0, 0.9, 0.2, 0.15, state.RenderMaterialGlow)
+	RenderPartDrawFon(0.0, 0.072, -0.01, 0.0, 0.0, 0.0, 0.04, 0.014, 0.01, 0.0, 0.9, 0.82, 0.6, state.RenderMaterialPlain)
 	RenderViewHandDrawFon(0.27, -0.35 + shake, 0.64, -0.5, 0.0)
 	RenderViewHandDrawFon(-0.27, -0.35 + shake, 0.64, -0.5, 0.0)
 }

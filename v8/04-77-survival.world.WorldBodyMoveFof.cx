@@ -1,4 +1,7 @@
-package main
+package world
+
+import "math"
+import "state"
 
 // bodyMove moves a body of half size radius from x z by dx dz, one axis at
 // a time so it slides along walls, and steps up ledges up to step high. It
@@ -16,7 +19,7 @@ func WorldBodyMoveFof(x f32, z f32, dx f32, dz f32, radius f32, feet f32, height
 		nz = z
 		blocked = true
 	}
-	if nz > SiteCoastShoreZ && WorldSeaBlockedFof(nx, nz, feet) {
+	if nz > state.SiteCoastShoreZ && WorldSeaBlockedFof(nx, nz, feet) {
 		if !WorldSeaBlockedFof(x, nz, feet) {
 			nx = x
 		} else if !WorldSeaBlockedFof(nx, z, feet) {
@@ -27,7 +30,7 @@ func WorldBodyMoveFof(x f32, z f32, dx f32, dz f32, radius f32, feet f32, height
 		}
 		blocked = true
 	}
-	nx = MathClampFof(nx, WorldMapMinX, WorldMapMaxX)
-	nz = MathClampFof(nz, WorldMapMinZ, WorldMapMaxZ)
+	nx = math.MathClampFof(nx, state.WorldMapMinX, state.WorldMapMaxX)
+	nz = math.MathClampFof(nz, state.WorldMapMinZ, state.WorldMapMaxZ)
 	return nx, nz, blocked
 }

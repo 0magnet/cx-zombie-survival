@@ -1,4 +1,4 @@
-package main
+package render
 
 func RenderCornerFof(x f32, y f32, z f32) [3]f32 {
 	return [3]f32{x, y, z}

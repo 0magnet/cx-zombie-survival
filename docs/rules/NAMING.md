@@ -26,7 +26,7 @@ Every noun lives in system 00 `state` (R18), with its owner's name after
 | `00-02-survival.state.StateInstance.cx` | `var survivalState SurvivalState` |
 | `00-31-survival.state.npc.zombie.Zombie.cx` | `type NpcZombie` |
 | `00-32-survival.state.npc.zombie.ZombiePool.cx` | `type NpcZombiePool` |
-| `09-01-survival.npc.GlobalSettingsNpc.cx` | every global constant of npc: enums by value, then settings by category |
+| `00-024-survival.state.npc.GlobalSettingsNpc.cx` | every global constant of npc: enums by value, then settings by category |
 | `09-02-survival.npc.AreaLoadFon.cx` | `func NpcAreaLoadFon` |
 | `09-05-survival.npc.zombie.ZombieSlotFreeFof.cx` | `func NpcZombieSlotFreeFof` |
 | `09-14-survival.npc.zombie.ZombiesUpdateFon.cx` | `func NpcZombiesUpdateFon` |
@@ -89,7 +89,7 @@ it is shared. The full review and the list of moved files is
   function, `var fogDensity f32 = 0.0115`, named without the system
   prefix. CX has no `const` inside a function.
 - A constant read by two or more functions is global, in the one
-  `SS-FF-survival.<system>.GlobalSettings<System>.cx` of its system,
+  `00-NNN-survival.state.<system>.GlobalSettings<System>.cx` of its system (package state since step 6c),
   sorted by category, an enum sorted by value. It keeps its full
   `<System>...` name. No file holds a single constant.
 - An enum member, an array size that mirrors a state array literal, and
@@ -157,3 +157,16 @@ skycoin-cx as `runtime/cx/sha1-d6d4e8abd0/cx.wasm`) and in the browser with that
   skycoin-cx #874 (36fffdda) fixes it, and v8 runs on that build
   (`runtime/cx/sha1-0c0c9010c4`), but `x := s.p` with a pointer field is
   still broken there, so the game keeps writing `var x T = expr`.
+- `:=` from a call into another user package breaks in three ways
+  (2026-12-17, both runtimes): a name declared again with `:=` in a later
+  block "does not exist", a multi value `a, b := pkg.F()` gives every
+  variable type UNUSED, and `x := pkg.F() - y` leaves `x` undeclared. A
+  plain `x := pkg.F()` compiles, but in the game it still went wrong:
+  `ground := world.WorldGroundAtFof(...)` left the player standing 0.5 m
+  under the street, and 29 tests failed. Step 6c therefore writes every
+  declaration that names another package with its type, 166 in all:
+  `var x T = ...`, and `var a T` then `a, b = pkg.F()`. A minimal repro
+  of the three compile errors went to the coordinator for skycoin-cx.
+- Reading the state from another package costs nothing: 2000 updates of
+  a 64 zombie pool took 15 to 18 ms through `state.survivalState` and 16
+  to 22 ms in one package (2026-12-17).

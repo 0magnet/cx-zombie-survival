@@ -1,4 +1,6 @@
-package main
+package render
+
+import "state"
 
 import "sys/gl"
 
@@ -6,12 +8,12 @@ import "sys/gl"
 // and leaves the capture on for the other bakes; modelsUpload sends them
 // all together, once at startup (task 00043).
 func RenderModelsBakeFon() {
-	global survivalState
+	global state.survivalState
 	var captureBeginEmpty []ui8
-	survivalState.shared.capture.bytes = captureBeginEmpty
-	survivalState.shared.capture.vertices = 0
-	survivalState.shared.capture.on = true
-	survivalState.shared.capture.local = true
+	state.survivalState.shared.capture.bytes = captureBeginEmpty
+	state.survivalState.shared.capture.vertices = 0
+	state.survivalState.shared.capture.on = true
+	state.survivalState.shared.capture.local = true
 	var bytes []ui8
 	h := 0.5
 	n := -0.5
@@ -33,6 +35,6 @@ func RenderModelsBakeFon() {
 	bytes = RenderQuadAppendFon(bytes, RenderCornerFof(0.0, n, h), RenderCornerFof(h, n, n), RenderCornerFof(h, h, n), RenderCornerFof(0.0, h, h))
 	bytes = RenderQuadAppendFon(bytes, RenderCornerFof(n, n, n), RenderCornerFof(h, n, n), RenderCornerFof(h, h, n), RenderCornerFof(n, h, n))
 	var meshBytes []ui8 = bytes
-	survivalState.shared.capture.bytes = meshBytes
-	survivalState.shared.capture.vertices = RenderMeshWedgeFirst + RenderMeshWedgeCount
+	state.survivalState.shared.capture.bytes = meshBytes
+	state.survivalState.shared.capture.vertices = state.RenderMeshWedgeFirst + state.RenderMeshWedgeCount
 }

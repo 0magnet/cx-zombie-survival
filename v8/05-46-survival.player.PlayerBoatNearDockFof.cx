@@ -1,11 +1,14 @@
-package main
+package player
+
+import "math"
+import "state"
 
 func PlayerBoatNearDockFof() i32 {
-	global survivalState
-	if MathLengthXZFof(survivalState.area.boat.x - SiteCoastBoatPierX, survivalState.area.boat.z - SiteCoastBoatPierZ) < 5.0 {
+	global state.survivalState
+	if math.MathLengthXZFof(state.survivalState.area.boat.x - state.SiteCoastBoatPierX, state.survivalState.area.boat.z - state.SiteCoastBoatPierZ) < 5.0 {
 		return 1
 	}
-	if MathLengthXZFof(survivalState.area.boat.x - SiteCoastBoatRigX, survivalState.area.boat.z - SiteCoastBoatRigZ) < 5.0 {
+	if math.MathLengthXZFof(state.survivalState.area.boat.x - state.SiteCoastBoatRigX, state.survivalState.area.boat.z - state.SiteCoastBoatRigZ) < 5.0 {
 		return 2
 	}
 	return 0

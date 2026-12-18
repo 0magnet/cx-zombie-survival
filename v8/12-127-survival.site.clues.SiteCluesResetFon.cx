@@ -1,12 +1,14 @@
-package main
+package site
+
+import "state"
 
 func SiteCluesResetFon() {
-	global survivalState
+	global state.survivalState
 	var k i32
-	for k = 0; k < SiteCluesClueCount; k++ {
-		survivalState.area.clueFound[k] = false
+	for k = 0; k < state.SiteCluesClueCount; k++ {
+		state.survivalState.area.clueFound[k] = false
 	}
-	survivalState.area.cluesFound = 0
-	survivalState.area.tremorDone = false
-	survivalState.area.manholeWait = 12.0
+	state.survivalState.area.cluesFound = 0
+	state.survivalState.area.tremorDone = false
+	state.survivalState.area.manholeWait = 12.0
 }

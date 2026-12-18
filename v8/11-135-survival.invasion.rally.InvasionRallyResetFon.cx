@@ -1,17 +1,19 @@
-package main
+package invasion
+
+import "state"
 
 func InvasionRallyResetFon() {
-	global survivalState
-	survivalState.area.rallyLightOn = false
+	global state.survivalState
+	state.survivalState.area.rallyLightOn = false
 	var k i32
 	for k = 0; k < 24; k++ {
-		survivalState.area.rallyTorchGone[k] = false
+		state.survivalState.area.rallyTorchGone[k] = false
 	}
-	for k = 0; k < InvasionRallyRanks; k++ {
-		survivalState.area.rallyRankGone[k] = false
+	for k = 0; k < state.InvasionRallyRanks; k++ {
+		state.survivalState.area.rallyRankGone[k] = false
 	}
-	for k = 0; k < InvasionRallyLightCount; k++ {
-		survivalState.area.lightY[survivalState.area.rallyLightFirst + k] = -200.0
-		survivalState.area.lightPower[survivalState.area.rallyLightFirst + k] = 0.0
+	for k = 0; k < state.InvasionRallyLightCount; k++ {
+		state.survivalState.area.lightY[state.survivalState.area.rallyLightFirst + k] = -200.0
+		state.survivalState.area.lightPower[state.survivalState.area.rallyLightFirst + k] = 0.0
 	}
 }

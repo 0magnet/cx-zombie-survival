@@ -1,12 +1,15 @@
-package main
+package site
+
+import "math"
+import "state"
 
 // ---------------------------------------------------------------- boat
 
 func SiteCoastBoatSeatFon() {
-	global survivalState
-	survivalState.shared.player.x = survivalState.area.boat.x - f32.sin(survivalState.area.boat.yaw) * 1.2
-	survivalState.shared.player.z = survivalState.area.boat.z - f32.cos(survivalState.area.boat.yaw) * 1.2
-	survivalState.shared.player.y = SiteCoastWaterY + 0.15 + f32.sin(survivalState.area.boat.bob) * 0.05
-	survivalState.shared.player.yaw = MathAngleWrapFof(survivalState.area.boat.yaw + survivalState.area.boat.lookYaw)
-	survivalState.shared.player.grounded = true
+	global state.survivalState
+	state.survivalState.shared.player.x = state.survivalState.area.boat.x - f32.sin(state.survivalState.area.boat.yaw) * 1.2
+	state.survivalState.shared.player.z = state.survivalState.area.boat.z - f32.cos(state.survivalState.area.boat.yaw) * 1.2
+	state.survivalState.shared.player.y = state.SiteCoastWaterY + 0.15 + f32.sin(state.survivalState.area.boat.bob) * 0.05
+	state.survivalState.shared.player.yaw = math.MathAngleWrapFof(state.survivalState.area.boat.yaw + state.survivalState.area.boat.lookYaw)
+	state.survivalState.shared.player.grounded = true
 }

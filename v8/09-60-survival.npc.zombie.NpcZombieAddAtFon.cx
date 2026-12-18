@@ -1,9 +1,11 @@
-package main
+package npc
+
+import "state"
 
 // zombieAddAt adds a zombie standing at height y, on a floor above or
 // below the street.
 func NpcZombieAddAtFon(x f32, y f32, z f32, look i32) {
-	global survivalState
+	global state.survivalState
 	NpcZombieAddFon(x, z, look)
-	survivalState.area.zombies[survivalState.area.zombieCount - 1].y = y
+	state.survivalState.area.zombies[state.survivalState.area.zombieCount - 1].y = y
 }

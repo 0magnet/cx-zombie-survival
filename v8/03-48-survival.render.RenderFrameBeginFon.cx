@@ -1,47 +1,49 @@
-package main
+package render
+
+import "state"
 
 import "sys/gl"
 
 func RenderFrameBeginFon(cameraX f32, cameraY f32, cameraZ f32, yaw f32, pitch f32, roll f32, aspect f32, zoom f32) {
-	global survivalState
+	global state.survivalState
 	var fogR f32 = 0.105
 	var fogG f32 = 0.1
 	var fogB f32 = 0.118
 	var fogDensity f32 = 0.0115
-	if survivalState.shared.renderer.dark > 0.5 {
+	if state.survivalState.shared.renderer.dark > 0.5 {
 		// underground: no moon and a close, near black haze
 		gl.ClearColor(0.012, 0.012, 0.01, 1.0)
 		gl.Clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-		gl.Uniform4f(survivalState.shared.renderer.locationFog, 0.012, 0.012, 0.01, 0.028)
+		gl.Uniform4f(state.survivalState.shared.renderer.locationFog, 0.012, 0.012, 0.01, 0.028)
 	} else {
 		gl.ClearColor(fogR, fogG, fogB, 1.0)
 		gl.Clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-		gl.Uniform4f(survivalState.shared.renderer.locationFog, fogR, fogG, fogB, fogDensity)
+		gl.Uniform4f(state.survivalState.shared.renderer.locationFog, fogR, fogG, fogB, fogDensity)
 	}
-	gl.Uniform4f(survivalState.shared.renderer.locationCamera, cameraX, cameraY, cameraZ, roll)
-	gl.Uniform4f(survivalState.shared.renderer.locationCameraTurn, yaw, pitch, aspect, zoom)
-	gl.Uniform4f(survivalState.shared.renderer.locationEffect, 0.0, survivalState.shared.renderer.time, survivalState.shared.renderer.dark, survivalState.shared.renderer.beam)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationCamera, cameraX, cameraY, cameraZ, roll)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationCameraTurn, yaw, pitch, aspect, zoom)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationEffect, 0.0, state.survivalState.shared.renderer.time, state.survivalState.shared.renderer.dark, state.survivalState.shared.renderer.beam)
 	// sends the lights nearest the camera to the shader. A light
 	// counts nearer by its radius, so a big neon sign wins over a far lamp.
-	survivalState.area.lightPickWait = survivalState.area.lightPickWait - 1
-	if survivalState.area.lightPickWait <= 0 {
-		survivalState.area.lightPickWait = 12
+	state.survivalState.area.lightPickWait = state.survivalState.area.lightPickWait - 1
+	if state.survivalState.area.lightPickWait <= 0 {
+		state.survivalState.area.lightPickWait = 12
 		var best [12]i32
 		var bestScore [12]f32
 		var used i32 = 0
 		var k i32
-		for k = 0; k < survivalState.area.lightCount; k++ {
-			var dx f32 = survivalState.area.lightX[k] - cameraX
-			var dy f32 = survivalState.area.lightY[k] - cameraY
-			var dz f32 = survivalState.area.lightZ[k] - cameraZ
-			var score f32 = dx * dx + dy * dy + dz * dz - survivalState.area.lightRadius[k] * survivalState.area.lightRadius[k] * 4.0
+		for k = 0; k < state.survivalState.area.lightCount; k++ {
+			var dx f32 = state.survivalState.area.lightX[k] - cameraX
+			var dy f32 = state.survivalState.area.lightY[k] - cameraY
+			var dz f32 = state.survivalState.area.lightZ[k] - cameraZ
+			var score f32 = dx * dx + dy * dy + dz * dz - state.survivalState.area.lightRadius[k] * state.survivalState.area.lightRadius[k] * 4.0
 			var worst f32 = 1000000000.0
-			if used == RenderLightShaderCount {
-				worst = bestScore[RenderLightShaderCount - 1]
+			if used == state.RenderLightShaderCount {
+				worst = bestScore[state.RenderLightShaderCount - 1]
 			}
 			if score < worst {
 				var at i32 = used
-				if used == RenderLightShaderCount {
+				if used == state.RenderLightShaderCount {
 					at = used - 1
 				} else {
 					used++
@@ -55,13 +57,13 @@ func RenderFrameBeginFon(cameraX f32, cameraY f32, cameraZ f32, yaw f32, pitch f
 				bestScore[at] = score
 			}
 		}
-		for k = 0; k < RenderLightShaderCount; k++ {
+		for k = 0; k < state.RenderLightShaderCount; k++ {
 			if k < used {
 				var i i32 = best[k]
-				gl.Uniform4f(survivalState.shared.lightPositionLocations[k], survivalState.area.lightX[i], survivalState.area.lightY[i], survivalState.area.lightZ[i], survivalState.area.lightRadius[i])
-				gl.Uniform4f(survivalState.shared.lightColorLocations[k], survivalState.area.lightR[i], survivalState.area.lightG[i], survivalState.area.lightB[i], survivalState.area.lightPower[i])
+				gl.Uniform4f(state.survivalState.shared.lightPositionLocations[k], state.survivalState.area.lightX[i], state.survivalState.area.lightY[i], state.survivalState.area.lightZ[i], state.survivalState.area.lightRadius[i])
+				gl.Uniform4f(state.survivalState.shared.lightColorLocations[k], state.survivalState.area.lightR[i], state.survivalState.area.lightG[i], state.survivalState.area.lightB[i], state.survivalState.area.lightPower[i])
 			} else {
-				gl.Uniform4f(survivalState.shared.lightPositionLocations[k], 0.0, 0.0, 0.0, 0.0)
+				gl.Uniform4f(state.survivalState.shared.lightPositionLocations[k], 0.0, 0.0, 0.0, 0.0)
 			}
 		}
 	}

@@ -1,8 +1,10 @@
-package main
+package render
+
+import "state"
 
 // handDraw draws a fist at x y z with its forearm reaching back and down.
 func RenderViewHandDrawFon(x f32, y f32, z f32, pitch f32, yaw f32) {
 	RenderViewObjectFon(x, y, z, yaw, pitch, 0.0)
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.065, 0.07, 0.085, 0.0, RenderViewHandR, RenderViewHandG, RenderViewHandB, RenderMaterialSkin)
-	RenderPartDrawFon(0.0, -0.01, -0.03, 0.95, 0.0, 0.0, 0.075, 0.3, 0.075, -0.5, RenderViewSleeveR, RenderViewSleeveG, RenderViewSleeveB, RenderMaterialPlain)
+	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.065, 0.07, 0.085, 0.0, state.RenderViewHandR, state.RenderViewHandG, state.RenderViewHandB, state.RenderMaterialSkin)
+	RenderPartDrawFon(0.0, -0.01, -0.03, 0.95, 0.0, 0.0, 0.075, 0.3, 0.075, -0.5, state.RenderViewSleeveR, state.RenderViewSleeveG, state.RenderViewSleeveB, state.RenderMaterialPlain)
 }

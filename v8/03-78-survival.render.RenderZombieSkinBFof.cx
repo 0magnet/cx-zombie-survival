@@ -1,4 +1,4 @@
-package main
+package render
 
 func RenderZombieSkinBFof(i i32) f32 {
 	return 0.44

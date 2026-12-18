@@ -1,4 +1,4 @@
-package main
+package math
 
 func MathBoolNumberFof(b bool) i32 {
 	if b {

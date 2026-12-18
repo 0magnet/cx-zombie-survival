@@ -1,134 +1,139 @@
-package main
+package site
+
+import "math"
+import "player"
+import "state"
+import "world"
 
 // ---------------------------------------------------------------- playing
 
 func SiteCoastUpdateFon(dt f32) {
-	global survivalState
-	survivalState.area.boat.bob = survivalState.area.boat.bob + dt * 2.2
-	survivalState.area.boat.bumpWait = survivalState.area.boat.bumpWait - dt
-	if survivalState.area.boat.mounted {
-		if survivalState.shared.player.state != SiteCoastStateBoat {
-			survivalState.area.boat.mounted = false
+	global state.survivalState
+	state.survivalState.area.boat.bob = state.survivalState.area.boat.bob + dt * 2.2
+	state.survivalState.area.boat.bumpWait = state.survivalState.area.boat.bumpWait - dt
+	if state.survivalState.area.boat.mounted {
+		if state.survivalState.shared.player.state != state.SiteCoastStateBoat {
+			state.survivalState.area.boat.mounted = false
 			printf("@engine 0\n")
-			survivalState.area.boat.engineSent = 0.0
+			state.survivalState.area.boat.engineSent = 0.0
 		} else {
-			survivalState.area.boat.lookYaw = MathClampFof(survivalState.area.boat.lookYaw - survivalState.shared.input.lookX * 0.0024, -1.9, 1.9)
-			survivalState.shared.player.pitch = MathClampFof(survivalState.shared.player.pitch - survivalState.shared.input.lookY * 0.0024, -0.9, 0.9)
-			ahead := PlayerKeyAxisFof(PlayerKeyForward, PlayerKeyBack)
+			state.survivalState.area.boat.lookYaw = math.MathClampFof(state.survivalState.area.boat.lookYaw - state.survivalState.shared.input.lookX * 0.0024, -1.9, 1.9)
+			state.survivalState.shared.player.pitch = math.MathClampFof(state.survivalState.shared.player.pitch - state.survivalState.shared.input.lookY * 0.0024, -0.9, 0.9)
+			var ahead f32 = player.PlayerKeyAxisFof(state.PlayerKeyForward, state.PlayerKeyBack)
 			if ahead > 0.0 {
-				survivalState.area.boat.speed = f32.min(14.0, survivalState.area.boat.speed + 4.5 * dt)
+				state.survivalState.area.boat.speed = f32.min(14.0, state.survivalState.area.boat.speed + 4.5 * dt)
 			} else if ahead < 0.0 {
-				survivalState.area.boat.speed = f32.max(-3.0, survivalState.area.boat.speed - 6.0 * dt)
+				state.survivalState.area.boat.speed = f32.max(-3.0, state.survivalState.area.boat.speed - 6.0 * dt)
 			} else {
-				survivalState.area.boat.speed = survivalState.area.boat.speed * MathClampFof(1.0 - dt * 0.9, 0.0, 1.0)
-				if f32.abs(survivalState.area.boat.speed) < 0.05 {
-					survivalState.area.boat.speed = 0.0
+				state.survivalState.area.boat.speed = state.survivalState.area.boat.speed * math.MathClampFof(1.0 - dt * 0.9, 0.0, 1.0)
+				if f32.abs(state.survivalState.area.boat.speed) < 0.05 {
+					state.survivalState.area.boat.speed = 0.0
 				}
 			}
-			steer := PlayerKeyAxisFof(PlayerKeyRight, PlayerKeyLeft)
-			var yaw f32 = MathAngleWrapFof(survivalState.area.boat.yaw - steer * (0.5 + f32.abs(survivalState.area.boat.speed) * 0.08) * dt)
-			var nx f32 = survivalState.area.boat.x + f32.sin(yaw) * survivalState.area.boat.speed * dt
-			var nz f32 = survivalState.area.boat.z + f32.cos(yaw) * survivalState.area.boat.speed * dt
+			var steer f32 = player.PlayerKeyAxisFof(state.PlayerKeyRight, state.PlayerKeyLeft)
+			var yaw f32 = math.MathAngleWrapFof(state.survivalState.area.boat.yaw - steer * (0.5 + f32.abs(state.survivalState.area.boat.speed) * 0.08) * dt)
+			var nx f32 = state.survivalState.area.boat.x + f32.sin(yaw) * state.survivalState.area.boat.speed * dt
+			var nz f32 = state.survivalState.area.boat.z + f32.cos(yaw) * state.survivalState.area.boat.speed * dt
 			var bowX f32 = nx + f32.sin(yaw) * 2.4
 			var bowZ f32 = nz + f32.cos(yaw) * 2.4
-			if survivalState.area.boat.speed < 0.0 {
+			if state.survivalState.area.boat.speed < 0.0 {
 				bowX = nx - f32.sin(yaw) * 2.4
 				bowZ = nz - f32.cos(yaw) * 2.4
 			}
 			var boatBlocked bool
-			if bowZ < SiteCoastShoreZ + 2.0 || bowX < WorldMapMinX + 3.0 || bowX > WorldMapMaxX - 3.0 || bowZ > WorldMapMaxZ - 3.0 {
+			if bowZ < state.SiteCoastShoreZ + 2.0 || bowX < state.WorldMapMinX + 3.0 || bowX > state.WorldMapMaxX - 3.0 || bowZ > state.WorldMapMaxZ - 3.0 {
 				boatBlocked = true
 			} else {
-				boatBlocked = WorldSolidAtFof(bowX, bowZ, 1.0, SiteCoastWaterY - 0.3, SiteCoastWaterY + 1.0) >= 0
+				boatBlocked = world.WorldSolidAtFof(bowX, bowZ, 1.0, state.SiteCoastWaterY - 0.3, state.SiteCoastWaterY + 1.0) >= 0
 			}
 			if boatBlocked {
-				if f32.abs(survivalState.area.boat.speed) > 2.0 && survivalState.area.boat.bumpWait <= 0.0 {
-					survivalState.area.boat.bumpWait = 0.5
+				if f32.abs(state.survivalState.area.boat.speed) > 2.0 && state.survivalState.area.boat.bumpWait <= 0.0 {
+					state.survivalState.area.boat.bumpWait = 0.5
 					printf("@sfx hit\n")
-					printf("@ev boat bump %d\n", f32.i32(f32.abs(survivalState.area.boat.speed)))
+					printf("@ev boat bump %d\n", f32.i32(f32.abs(state.survivalState.area.boat.speed)))
 				}
-				survivalState.area.boat.speed = 0.0 - survivalState.area.boat.speed * 0.2
+				state.survivalState.area.boat.speed = 0.0 - state.survivalState.area.boat.speed * 0.2
 			} else {
-				survivalState.area.boat.x = nx
-				survivalState.area.boat.z = nz
-				survivalState.area.boat.yaw = yaw
+				state.survivalState.area.boat.x = nx
+				state.survivalState.area.boat.z = nz
+				state.survivalState.area.boat.yaw = yaw
 			}
 			SiteCoastBoatSeatFon()
-			var dock i32 = PlayerBoatNearDockFof()
-			if dock != survivalState.area.boat.dock {
-				survivalState.area.boat.dock = dock
+			var dock i32 = player.PlayerBoatNearDockFof()
+			if dock != state.survivalState.area.boat.dock {
+				state.survivalState.area.boat.dock = dock
 				printf("@ev boat dock %d\n", dock)
 			}
-			survivalState.area.boat.engineWait = survivalState.area.boat.engineWait - dt
-			if survivalState.area.boat.engineWait <= 0.0 {
-				survivalState.area.boat.engineWait = 0.2
-				level := 0.25 + f32.abs(survivalState.area.boat.speed) / 14.0 * 0.6
-				if level != survivalState.area.boat.engineSent {
-					survivalState.area.boat.engineSent = level
+			state.survivalState.area.boat.engineWait = state.survivalState.area.boat.engineWait - dt
+			if state.survivalState.area.boat.engineWait <= 0.0 {
+				state.survivalState.area.boat.engineWait = 0.2
+				var level f32 = 0.25 + f32.abs(state.survivalState.area.boat.speed) / 14.0 * 0.6
+				if level != state.survivalState.area.boat.engineSent {
+					state.survivalState.area.boat.engineSent = level
 					printf("@engine %f\n", level)
 				}
 			}
 		}
 	}
-	if survivalState.area.story.inBase && !survivalState.shared.player.under {
+	if state.survivalState.area.story.inBase && !state.survivalState.shared.player.under {
 		// the player died below and woke on the roof
-		survivalState.area.story.inBase = false
+		state.survivalState.area.story.inBase = false
 	}
-	if survivalState.area.story.ended {
+	if state.survivalState.area.story.ended {
 		return
 	}
 	// the placeholder trigger that sends the player to the coast (00046):
 	// six invaders down, or ninety seconds of the invasion on the street
-	if survivalState.area.invasion.on && !survivalState.shared.player.under {
-		survivalState.area.story.surfaceTime = survivalState.area.story.surfaceTime + dt
+	if state.survivalState.area.invasion.on && !state.survivalState.shared.player.under {
+		state.survivalState.area.story.surfaceTime = state.survivalState.area.story.surfaceTime + dt
 	}
-	if survivalState.area.invasion.on && !survivalState.area.story.called && !survivalState.shared.player.under && (survivalState.area.invasion.kills >= 6 || survivalState.area.story.surfaceTime >= 90.0) {
-		survivalState.area.story.called = true
+	if state.survivalState.area.invasion.on && !state.survivalState.area.story.called && !state.survivalState.shared.player.under && (state.survivalState.area.invasion.kills >= 6 || state.survivalState.area.story.surfaceTime >= 90.0) {
+		state.survivalState.area.story.called = true
 		printf("@sfx radio\n")
 		SiteCoastStorySayFon(0)
-		printf("@ev story call %d %d\n", survivalState.area.invasion.kills, f32.i32(survivalState.area.story.surfaceTime))
+		printf("@ev story call %d %d\n", state.survivalState.area.invasion.kills, f32.i32(state.survivalState.area.story.surfaceTime))
 		SiteCoastGoalSetFon(0)
 	}
-	if !survivalState.area.story.marina && !survivalState.shared.player.under && survivalState.shared.player.z > 100.0 && survivalState.shared.player.x > 0.0 && survivalState.shared.player.x < 30.0 {
-		survivalState.area.story.marina = true
+	if !state.survivalState.area.story.marina && !state.survivalState.shared.player.under && state.survivalState.shared.player.z > 100.0 && state.survivalState.shared.player.x > 0.0 && state.survivalState.shared.player.x < 30.0 {
+		state.survivalState.area.story.marina = true
 		printf("@ev story marina\n")
 		SiteCoastStorySayFon(1)
-		if survivalState.area.story.called {
+		if state.survivalState.area.story.called {
 			SiteCoastGoalSetFon(1)
 		}
 	}
-	if !survivalState.area.story.rig && !survivalState.shared.player.under && survivalState.shared.player.y > SiteCoastRigDeck - 1.0 && survivalState.shared.player.x > SiteCoastRigX0 && survivalState.shared.player.x < SiteCoastRigX1 && survivalState.shared.player.z > SiteCoastRigZ0 && survivalState.shared.player.z < SiteCoastRigZ1 {
-		survivalState.area.story.rig = true
+	if !state.survivalState.area.story.rig && !state.survivalState.shared.player.under && state.survivalState.shared.player.y > state.SiteCoastRigDeck - 1.0 && state.survivalState.shared.player.x > state.SiteCoastRigX0 && state.survivalState.shared.player.x < state.SiteCoastRigX1 && state.survivalState.shared.player.z > state.SiteCoastRigZ0 && state.survivalState.shared.player.z < state.SiteCoastRigZ1 {
+		state.survivalState.area.story.rig = true
 		printf("@ev story rig\n")
 		SiteCoastStorySayFon(2)
 		SiteCoastGoalSetFon(2)
 	}
-	if survivalState.area.story.inBase && survivalState.shared.player.under {
-		if survivalState.shared.player.z < 150.0 && !survivalState.area.story.commandRoom {
-			survivalState.area.story.commandRoom = true
+	if state.survivalState.area.story.inBase && state.survivalState.shared.player.under {
+		if state.survivalState.shared.player.z < 150.0 && !state.survivalState.area.story.commandRoom {
+			state.survivalState.area.story.commandRoom = true
 			printf("@ev story command room\n")
 			SiteCoastStorySayFon(5)
 			SiteCoastGoalSetFon(3)
-			survivalState.area.story.lineWait = 3.5
+			state.survivalState.area.story.lineWait = 3.5
 		}
-		if survivalState.area.story.commandRoom && survivalState.area.invasion.leaderAlive {
-			survivalState.area.story.lineWait = survivalState.area.story.lineWait - dt
-			if survivalState.area.story.lineWait <= 0.0 {
-				survivalState.area.story.lineWait = 7.0
-				var n i32 = survivalState.area.story.lineNext % 3
-				SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSayLenin, false, 0.0, 0.0, 0.0, 0.0, 0.0, n)
+		if state.survivalState.area.story.commandRoom && state.survivalState.area.invasion.leaderAlive {
+			state.survivalState.area.story.lineWait = state.survivalState.area.story.lineWait - dt
+			if state.survivalState.area.story.lineWait <= 0.0 {
+				state.survivalState.area.story.lineWait = 7.0
+				var n i32 = state.survivalState.area.story.lineNext % 3
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindSay, state.SurvivalSayLenin, false, 0.0, 0.0, 0.0, 0.0, 0.0, n)
 				printf("@sfx invader\n")
 				printf("@ev lenin line %d\n", n)
-				survivalState.area.story.lineNext = survivalState.area.story.lineNext + 1
+				state.survivalState.area.story.lineNext = state.survivalState.area.story.lineNext + 1
 			}
 		}
 	}
 	// the player came down in the bay, from the glider: back on the shore
-	survivalState.area.story.waterWait = survivalState.area.story.waterWait - dt
-	if !survivalState.shared.player.under && survivalState.shared.player.state == PlayerStateWalk && survivalState.shared.player.grounded && survivalState.shared.player.z > SiteCoastShoreZ && survivalState.area.story.waterWait <= 0.0 && WorldSeaBlockedFof(survivalState.shared.player.x, survivalState.shared.player.z, survivalState.shared.player.y) {
-		survivalState.area.story.waterWait = 1.0
-		PlayerPlaceFon(19.0, 0.0, 112.0, MathPi, 0.0)
-		survivalState.shared.player.vy = 0.0
+	state.survivalState.area.story.waterWait = state.survivalState.area.story.waterWait - dt
+	if !state.survivalState.shared.player.under && state.survivalState.shared.player.state == state.PlayerStateWalk && state.survivalState.shared.player.grounded && state.survivalState.shared.player.z > state.SiteCoastShoreZ && state.survivalState.area.story.waterWait <= 0.0 && world.WorldSeaBlockedFof(state.survivalState.shared.player.x, state.survivalState.shared.player.z, state.survivalState.shared.player.y) {
+		state.survivalState.area.story.waterWait = 1.0
+		player.PlayerPlaceFon(19.0, 0.0, 112.0, state.MathPi, 0.0)
+		state.survivalState.shared.player.vy = 0.0
 		printf("@say You haul yourself out of the cold water.\n")
 		printf("@ev water out\n")
 	}

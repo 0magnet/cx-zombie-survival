@@ -1,168 +1,171 @@
-package main
+package invasion
+
+import "render"
+import "state"
 
 import "sys/gl"
 
 func InvasionRallyBakeStepFon() {
-	global survivalState
+	global state.survivalState
 	var rallyCrowdFrames i32 = 2
 	var rallyBakeUnits i32 = 25
-	if survivalState.shared.rallyReady {
+	if state.survivalState.shared.rallyReady {
 		return
 	}
-	var u i32 = survivalState.shared.rallyBakeNext
-	survivalState.shared.rallyBakeNext = u + 1
+	var u i32 = state.survivalState.shared.rallyBakeNext
+	state.survivalState.shared.rallyBakeNext = u + 1
 	if u == 0 {
 		var empty []ui8
-		survivalState.shared.capture.bytes = empty
-		survivalState.shared.capture.vertices = 0
+		state.survivalState.shared.capture.bytes = empty
+		state.survivalState.shared.capture.vertices = 0
 	}
-	survivalState.shared.capture.on = true
-	survivalState.shared.capture.local = true
+	state.survivalState.shared.capture.on = true
+	state.survivalState.shared.capture.local = true
 	if u == 0 {
-		RenderModelBeginFon(InvasionRallyModelRallyGround)
+		render.RenderModelBeginFon(state.InvasionRallyModelRallyGround)
 		// rallyGroundParts: the stepped plinth and its fire, the torch posts, the
 		// banner masts round the circle, the standard and backdrop of the Order
 		// of the Wolf and the banner down the water tower.
 		var j i32
 		if 0 == 0 {
-		RenderObjectSetFon(InvasionRallyX, 0.0, InvasionRallyZ, 0.0, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.4, 0.45, 6.4, 0.5, 0.2, 0.19, 0.18, RenderMaterialPavement)
-		RenderPartDrawFon(0.0, 0.45, 0.0, 0.0, 0.0, 0.0, 4.6, 0.45, 4.6, 0.5, 0.17, 0.16, 0.15, RenderMaterialPavement)
-		RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 3.0, 0.45, 3.0, 0.5, 0.15, 0.14, 0.13, RenderMaterialPavement)
+		render.RenderObjectSetFon(state.InvasionRallyX, 0.0, state.InvasionRallyZ, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.4, 0.45, 6.4, 0.5, 0.2, 0.19, 0.18, state.RenderMaterialPavement)
+		render.RenderPartDrawFon(0.0, 0.45, 0.0, 0.0, 0.0, 0.0, 4.6, 0.45, 4.6, 0.5, 0.17, 0.16, 0.15, state.RenderMaterialPavement)
+		render.RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 3.0, 0.45, 3.0, 0.5, 0.15, 0.14, 0.13, state.RenderMaterialPavement)
 		// red cloth over each face of the lower steps, with a gold edge
 		for j = 0; j < 4; j++ {
-			var a f32 = i32.f32(j) * MathPi * 0.5
-			RenderObjectSetFon(InvasionRallyX + f32.sin(a) * 3.22, 0.0, InvasionRallyZ + f32.cos(a) * 3.22, a, 0.0, 0.0, false)
-			RenderPartDrawFon(0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 4.0, 0.4, 0.04, 0.5, InvasionRallyRedR, InvasionRallyRedG, InvasionRallyRedB, RenderMaterialCanvas)
-			RenderEmblemPlaceFon(0.0, 0.25, 0.03, 0.0, 0.0, 0.17)
-			RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 0)
+			var a f32 = i32.f32(j) * state.MathPi * 0.5
+			render.RenderObjectSetFon(state.InvasionRallyX + f32.sin(a) * 3.22, 0.0, state.InvasionRallyZ + f32.cos(a) * 3.22, a, 0.0, 0.0, false)
+			render.RenderPartDrawFon(0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 4.0, 0.4, 0.04, 0.5, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialCanvas)
+			render.RenderEmblemPlaceFon(0.0, 0.25, 0.03, 0.0, 0.0, 0.17)
+			render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 0)
 		}
-		InvasionRallyBrazierPartsFon(InvasionRallyX, InvasionRallyZ, 2.4)
-		RenderObjectSetFon(InvasionRallyX, 0.0, InvasionRallyZ, 0.0, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, MathPi * 0.25, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, RenderMaterialMetal)
+		InvasionRallyBrazierPartsFon(state.InvasionRallyX, state.InvasionRallyZ, 2.4)
+		render.RenderObjectSetFon(state.InvasionRallyX, 0.0, state.InvasionRallyZ, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, state.MathPi * 0.25, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, state.RenderMaterialMetal)
 		for j = 0; j < 10; j++ {
-			var a f32 = i32.f32(j) * MathPi * 0.2 + 0.31
-			InvasionRallyTorchPostPartsFon(InvasionRallyX + f32.sin(a) * 11.5, InvasionRallyZ + f32.cos(a) * 11.5, 3.6)
+			var a f32 = i32.f32(j) * state.MathPi * 0.2 + 0.31
+			InvasionRallyTorchPostPartsFon(state.InvasionRallyX + f32.sin(a) * 11.5, state.InvasionRallyZ + f32.cos(a) * 11.5, 3.6)
 		}
 		// four masts on the corners, facing the fire
 		for j = 0; j < 4; j++ {
-			var a f32 = MathPi * 0.25 + i32.f32(j) * MathPi * 0.5
-			InvasionRallyBannerMastPartsFon(InvasionRallyX + f32.sin(a) * 19.0, InvasionRallyZ + f32.cos(a) * 19.0, a + MathPi, 12.0, 3.4, j % 2)
+			var a f32 = state.MathPi * 0.25 + i32.f32(j) * state.MathPi * 0.5
+			InvasionRallyBannerMastPartsFon(state.InvasionRallyX + f32.sin(a) * 19.0, state.InvasionRallyZ + f32.cos(a) * 19.0, a + state.MathPi, 12.0, 3.4, j % 2)
 		}
 		}
 		if 0 == 1 {
 		// the backdrop north of the fire: a frame with three tall banners
-		var bz f32 = InvasionRallyZ + 11.0
-		RenderObjectSetFon(InvasionRallyX, 0.0, bz, MathPi, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 15.0, 1.2, 3.0, 0.5, 0.18, 0.17, 0.16, RenderMaterialPavement)
-		RenderPartDrawFon(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-		RenderPartDrawFon(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-		RenderEmblemPlaceFon(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
-		RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
-		RenderEmblemPlaceFon(0.0, 17.2, 0.0, MathPi, 0.0, 1.8)
-		RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
+		var bz f32 = state.InvasionRallyZ + 11.0
+		render.RenderObjectSetFon(state.InvasionRallyX, 0.0, bz, state.MathPi, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 15.0, 1.2, 3.0, 0.5, 0.18, 0.17, 0.16, state.RenderMaterialPavement)
+		render.RenderPartDrawFon(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		render.RenderEmblemPlaceFon(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
+		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderEmblemPlaceFon(0.0, 17.2, 0.0, state.MathPi, 0.0, 1.8)
+		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
 		for j = 0; j < 3; j++ {
 			var kind i32 = 0
 			if j == 1 {
 				kind = 1
 			}
-			RenderObjectSetFon(InvasionRallyX + (i32.f32(j) - 1.0) * 4.6, 14.6, bz, MathPi, 0.0, 0.0, false)
+			render.RenderObjectSetFon(state.InvasionRallyX + (i32.f32(j) - 1.0) * 4.6, 14.6, bz, state.MathPi, 0.0, 0.0, false)
 			InvasionRallyBannerPartsFon(3.8, 13.0, kind)
 		}
 		// searchlight beams rise from a ring round the rally into the night
 		for j = 0; j < 8; j++ {
-			var a f32 = i32.f32(j) * MathPi * 0.25 + MathPi * 0.125
-			RenderObjectSetFon(InvasionRallyX + f32.sin(a) * 24.0, 0.0, InvasionRallyZ + f32.cos(a) * 24.0, a, 0.0, 0.0, false)
-			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 0.8, 1.2, 0.5, 0.12, 0.11, 0.1, RenderMaterialMetal)
-			RenderPartDrawFon(0.0, 0.8, 0.0, -0.16, 0.0, 0.0, 0.45, 70.0, 0.45, 0.5, 0.22, 0.2, 0.17, RenderMaterialGlow)
+			var a f32 = i32.f32(j) * state.MathPi * 0.25 + state.MathPi * 0.125
+			render.RenderObjectSetFon(state.InvasionRallyX + f32.sin(a) * 24.0, 0.0, state.InvasionRallyZ + f32.cos(a) * 24.0, a, 0.0, 0.0, false)
+			render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 0.8, 1.2, 0.5, 0.12, 0.11, 0.1, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(0.0, 0.8, 0.0, -0.16, 0.0, 0.0, 0.45, 70.0, 0.45, 0.5, 0.22, 0.2, 0.17, state.RenderMaterialGlow)
 		}
 		// the standard of the Order of the Wolf in front of the backdrop
-		RenderObjectSetFon(InvasionRallyX, 0.0, InvasionRallyZ + 4.4, MathPi, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 5.4, 0.12, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-		RenderEmblemPlaceFon(0.0, 5.9, 0.0, 0.0, 0.0, 0.5)
+		render.RenderObjectSetFon(state.InvasionRallyX, 0.0, state.InvasionRallyZ + 4.4, state.MathPi, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 5.4, 0.12, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		render.RenderEmblemPlaceFon(0.0, 5.9, 0.0, 0.0, 0.0, 0.5)
 		InvasionRallyWolfInsigniaDrawFon(0.0)
-		RenderEmblemPlaceFon(0.0, 5.9, 0.0, MathPi, 0.0, 0.5)
+		render.RenderEmblemPlaceFon(0.0, 5.9, 0.0, state.MathPi, 0.0, 0.5)
 		InvasionRallyWolfInsigniaDrawFon(0.0)
-		RenderObjectSetFon(InvasionRallyX, 5.2, InvasionRallyZ + 4.4, MathPi, 0.0, 0.0, false)
+		render.RenderObjectSetFon(state.InvasionRallyX, 5.2, state.InvasionRallyZ + 4.4, state.MathPi, 0.0, 0.0, false)
 		InvasionRallyBannerPartsFon(1.4, 2.6, 1)
 		// down the water tower's tank, facing the avenue
-		RenderObjectSetFon(179.5 + 0.5, 15.6, 21.5 + 0.5 - 3.35, MathPi, 0.0, 0.0, false)
+		render.RenderObjectSetFon(179.5 + 0.5, 15.6, 21.5 + 0.5 - 3.35, state.MathPi, 0.0, 0.0, false)
 		InvasionRallyBannerPartsFon(3.0, 10.5, 0)
 		}
 	} else if u == 1 {
 		var j i32
 		if 1 == 0 {
-		RenderObjectSetFon(InvasionRallyX, 0.0, InvasionRallyZ, 0.0, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.4, 0.45, 6.4, 0.5, 0.2, 0.19, 0.18, RenderMaterialPavement)
-		RenderPartDrawFon(0.0, 0.45, 0.0, 0.0, 0.0, 0.0, 4.6, 0.45, 4.6, 0.5, 0.17, 0.16, 0.15, RenderMaterialPavement)
-		RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 3.0, 0.45, 3.0, 0.5, 0.15, 0.14, 0.13, RenderMaterialPavement)
+		render.RenderObjectSetFon(state.InvasionRallyX, 0.0, state.InvasionRallyZ, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.4, 0.45, 6.4, 0.5, 0.2, 0.19, 0.18, state.RenderMaterialPavement)
+		render.RenderPartDrawFon(0.0, 0.45, 0.0, 0.0, 0.0, 0.0, 4.6, 0.45, 4.6, 0.5, 0.17, 0.16, 0.15, state.RenderMaterialPavement)
+		render.RenderPartDrawFon(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 3.0, 0.45, 3.0, 0.5, 0.15, 0.14, 0.13, state.RenderMaterialPavement)
 		// red cloth over each face of the lower steps, with a gold edge
 		for j = 0; j < 4; j++ {
-			var a f32 = i32.f32(j) * MathPi * 0.5
-			RenderObjectSetFon(InvasionRallyX + f32.sin(a) * 3.22, 0.0, InvasionRallyZ + f32.cos(a) * 3.22, a, 0.0, 0.0, false)
-			RenderPartDrawFon(0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 4.0, 0.4, 0.04, 0.5, InvasionRallyRedR, InvasionRallyRedG, InvasionRallyRedB, RenderMaterialCanvas)
-			RenderEmblemPlaceFon(0.0, 0.25, 0.03, 0.0, 0.0, 0.17)
-			RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 0)
+			var a f32 = i32.f32(j) * state.MathPi * 0.5
+			render.RenderObjectSetFon(state.InvasionRallyX + f32.sin(a) * 3.22, 0.0, state.InvasionRallyZ + f32.cos(a) * 3.22, a, 0.0, 0.0, false)
+			render.RenderPartDrawFon(0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 4.0, 0.4, 0.04, 0.5, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialCanvas)
+			render.RenderEmblemPlaceFon(0.0, 0.25, 0.03, 0.0, 0.0, 0.17)
+			render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 0)
 		}
-		InvasionRallyBrazierPartsFon(InvasionRallyX, InvasionRallyZ, 2.4)
-		RenderObjectSetFon(InvasionRallyX, 0.0, InvasionRallyZ, 0.0, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, MathPi * 0.25, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, RenderMaterialMetal)
+		InvasionRallyBrazierPartsFon(state.InvasionRallyX, state.InvasionRallyZ, 2.4)
+		render.RenderObjectSetFon(state.InvasionRallyX, 0.0, state.InvasionRallyZ, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 1.35, 0.0, 0.0, state.MathPi * 0.25, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, state.RenderMaterialMetal)
 		for j = 0; j < 10; j++ {
-			var a f32 = i32.f32(j) * MathPi * 0.2 + 0.31
-			InvasionRallyTorchPostPartsFon(InvasionRallyX + f32.sin(a) * 11.5, InvasionRallyZ + f32.cos(a) * 11.5, 3.6)
+			var a f32 = i32.f32(j) * state.MathPi * 0.2 + 0.31
+			InvasionRallyTorchPostPartsFon(state.InvasionRallyX + f32.sin(a) * 11.5, state.InvasionRallyZ + f32.cos(a) * 11.5, 3.6)
 		}
 		// four masts on the corners, facing the fire
 		for j = 0; j < 4; j++ {
-			var a f32 = MathPi * 0.25 + i32.f32(j) * MathPi * 0.5
-			InvasionRallyBannerMastPartsFon(InvasionRallyX + f32.sin(a) * 19.0, InvasionRallyZ + f32.cos(a) * 19.0, a + MathPi, 12.0, 3.4, j % 2)
+			var a f32 = state.MathPi * 0.25 + i32.f32(j) * state.MathPi * 0.5
+			InvasionRallyBannerMastPartsFon(state.InvasionRallyX + f32.sin(a) * 19.0, state.InvasionRallyZ + f32.cos(a) * 19.0, a + state.MathPi, 12.0, 3.4, j % 2)
 		}
 		}
 		if 1 == 1 {
 		// the backdrop north of the fire: a frame with three tall banners
-		var bz f32 = InvasionRallyZ + 11.0
-		RenderObjectSetFon(InvasionRallyX, 0.0, bz, MathPi, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 15.0, 1.2, 3.0, 0.5, 0.18, 0.17, 0.16, RenderMaterialPavement)
-		RenderPartDrawFon(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-		RenderPartDrawFon(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-		RenderEmblemPlaceFon(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
-		RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
-		RenderEmblemPlaceFon(0.0, 17.2, 0.0, MathPi, 0.0, 1.8)
-		RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
+		var bz f32 = state.InvasionRallyZ + 11.0
+		render.RenderObjectSetFon(state.InvasionRallyX, 0.0, bz, state.MathPi, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 15.0, 1.2, 3.0, 0.5, 0.18, 0.17, 0.16, state.RenderMaterialPavement)
+		render.RenderPartDrawFon(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		render.RenderEmblemPlaceFon(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
+		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderEmblemPlaceFon(0.0, 17.2, 0.0, state.MathPi, 0.0, 1.8)
+		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
 		for j = 0; j < 3; j++ {
 			var kind i32 = 0
 			if j == 1 {
 				kind = 1
 			}
-			RenderObjectSetFon(InvasionRallyX + (i32.f32(j) - 1.0) * 4.6, 14.6, bz, MathPi, 0.0, 0.0, false)
+			render.RenderObjectSetFon(state.InvasionRallyX + (i32.f32(j) - 1.0) * 4.6, 14.6, bz, state.MathPi, 0.0, 0.0, false)
 			InvasionRallyBannerPartsFon(3.8, 13.0, kind)
 		}
 		// searchlight beams rise from a ring round the rally into the night
 		for j = 0; j < 8; j++ {
-			var a f32 = i32.f32(j) * MathPi * 0.25 + MathPi * 0.125
-			RenderObjectSetFon(InvasionRallyX + f32.sin(a) * 24.0, 0.0, InvasionRallyZ + f32.cos(a) * 24.0, a, 0.0, 0.0, false)
-			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 0.8, 1.2, 0.5, 0.12, 0.11, 0.1, RenderMaterialMetal)
-			RenderPartDrawFon(0.0, 0.8, 0.0, -0.16, 0.0, 0.0, 0.45, 70.0, 0.45, 0.5, 0.22, 0.2, 0.17, RenderMaterialGlow)
+			var a f32 = i32.f32(j) * state.MathPi * 0.25 + state.MathPi * 0.125
+			render.RenderObjectSetFon(state.InvasionRallyX + f32.sin(a) * 24.0, 0.0, state.InvasionRallyZ + f32.cos(a) * 24.0, a, 0.0, 0.0, false)
+			render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 0.8, 1.2, 0.5, 0.12, 0.11, 0.1, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(0.0, 0.8, 0.0, -0.16, 0.0, 0.0, 0.45, 70.0, 0.45, 0.5, 0.22, 0.2, 0.17, state.RenderMaterialGlow)
 		}
 		// the standard of the Order of the Wolf in front of the backdrop
-		RenderObjectSetFon(InvasionRallyX, 0.0, InvasionRallyZ + 4.4, MathPi, 0.0, 0.0, false)
-		RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 5.4, 0.12, 0.5, 0.06, 0.055, 0.05, RenderMaterialMetal)
-		RenderEmblemPlaceFon(0.0, 5.9, 0.0, 0.0, 0.0, 0.5)
+		render.RenderObjectSetFon(state.InvasionRallyX, 0.0, state.InvasionRallyZ + 4.4, state.MathPi, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 5.4, 0.12, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		render.RenderEmblemPlaceFon(0.0, 5.9, 0.0, 0.0, 0.0, 0.5)
 		InvasionRallyWolfInsigniaDrawFon(0.0)
-		RenderEmblemPlaceFon(0.0, 5.9, 0.0, MathPi, 0.0, 0.5)
+		render.RenderEmblemPlaceFon(0.0, 5.9, 0.0, state.MathPi, 0.0, 0.5)
 		InvasionRallyWolfInsigniaDrawFon(0.0)
-		RenderObjectSetFon(InvasionRallyX, 5.2, InvasionRallyZ + 4.4, MathPi, 0.0, 0.0, false)
+		render.RenderObjectSetFon(state.InvasionRallyX, 5.2, state.InvasionRallyZ + 4.4, state.MathPi, 0.0, 0.0, false)
 		InvasionRallyBannerPartsFon(1.4, 2.6, 1)
 		// down the water tower's tank, facing the avenue
-		RenderObjectSetFon(179.5 + 0.5, 15.6, 21.5 + 0.5 - 3.35, MathPi, 0.0, 0.0, false)
+		render.RenderObjectSetFon(179.5 + 0.5, 15.6, 21.5 + 0.5 - 3.35, state.MathPi, 0.0, 0.0, false)
 		InvasionRallyBannerPartsFon(3.0, 10.5, 0)
 		}
-		RenderModelEndFon(InvasionRallyModelRallyGround)
+		render.RenderModelEndFon(state.InvasionRallyModelRallyGround)
 	} else if u < 4 {
-		RenderModelBeginFon(InvasionRallyModelRallyCrowd + u - 2)
+		render.RenderModelBeginFon(state.InvasionRallyModelRallyCrowd + u - 2)
 		// rallyCrowdParts: eighteen brown shirts in a circle round the fire, all
 		// facing it, fists raised in frame 1, and four wolf officers guarding the
 		// standard, facing out.
@@ -172,57 +175,57 @@ func InvasionRallyBakeStepFon() {
 		// are wolf officers.
 		var frame i32 = u - 2
 		InvasionRallyBrownShirtPartsFon(0.0, frame, false)
-		RenderModelEndFon(InvasionRallyModelRallyCrowd + u - 2)
+		render.RenderModelEndFon(state.InvasionRallyModelRallyCrowd + u - 2)
 	} else if u < 6 {
-		RenderModelBeginFon(InvasionRallyModelRallyArms + u - 4)
+		render.RenderModelBeginFon(state.InvasionRallyModelRallyArms + u - 4)
 		var frame i32 = u - 4
 		InvasionRallyBrownShirtPartsFon(0.0, 2, false)
 		InvasionRallyFlamePartsFon(0.36, 2.3, 0.48, 0.34, frame * 2)
-		RenderModelEndFon(InvasionRallyModelRallyArms + u - 4)
+		render.RenderModelEndFon(state.InvasionRallyModelRallyArms + u - 4)
 	} else if u < 10 {
-		RenderModelBeginFon(InvasionRallyModelRallyFlames + u - 6)
+		render.RenderModelBeginFon(state.InvasionRallyModelRallyFlames + u - 6)
 		var frame i32 = u - 6
-		InvasionRallyFlamePartsFon(InvasionRallyX, 2.4, InvasionRallyZ, 1.6, frame)
+		InvasionRallyFlamePartsFon(state.InvasionRallyX, 2.4, state.InvasionRallyZ, 1.6, frame)
 		var j i32
 		for j = 0; j < 10; j++ {
-			var a f32 = i32.f32(j) * MathPi * 0.2 + 0.31
-			InvasionRallyFlamePartsFon(InvasionRallyX + f32.sin(a) * 11.5, 3.75, InvasionRallyZ + f32.cos(a) * 11.5, 0.55, (frame + j) % InvasionRallyFlameFrames)
+			var a f32 = i32.f32(j) * state.MathPi * 0.2 + 0.31
+			InvasionRallyFlamePartsFon(state.InvasionRallyX + f32.sin(a) * 11.5, 3.75, state.InvasionRallyZ + f32.cos(a) * 11.5, 0.55, (frame + j) % state.InvasionRallyFlameFrames)
 		}
 		for j = 0; j < 4; j++ {
-			InvasionRallyFlamePartsFon(106.0 + i32.f32(j) * 20.0, 1.25, -7.4, 0.8, (frame + j) % InvasionRallyFlameFrames)
-			InvasionRallyFlamePartsFon(116.0 + i32.f32(j) * 20.0, 1.25, 7.4, 0.8, (frame + j + 1) % InvasionRallyFlameFrames)
+			InvasionRallyFlamePartsFon(106.0 + i32.f32(j) * 20.0, 1.25, -7.4, 0.8, (frame + j) % state.InvasionRallyFlameFrames)
+			InvasionRallyFlamePartsFon(116.0 + i32.f32(j) * 20.0, 1.25, 7.4, 0.8, (frame + j + 1) % state.InvasionRallyFlameFrames)
 		}
 		InvasionRallyFlamePartsFon(-7.3, 1.25, 20.0, 0.8, frame)
-		InvasionRallyFlamePartsFon(7.3, 1.25, 20.0, 0.8, (frame + 1) % InvasionRallyFlameFrames)
-		InvasionRallyFlamePartsFon(-7.3, 1.25, 44.0, 0.8, (frame + 2) % InvasionRallyFlameFrames)
-		InvasionRallyFlamePartsFon(7.3, 1.25, 44.0, 0.8, (frame + 3) % InvasionRallyFlameFrames)
-		RenderModelEndFon(InvasionRallyModelRallyFlames + u - 6)
+		InvasionRallyFlamePartsFon(7.3, 1.25, 20.0, 0.8, (frame + 1) % state.InvasionRallyFlameFrames)
+		InvasionRallyFlamePartsFon(-7.3, 1.25, 44.0, 0.8, (frame + 2) % state.InvasionRallyFlameFrames)
+		InvasionRallyFlamePartsFon(7.3, 1.25, 44.0, 0.8, (frame + 3) % state.InvasionRallyFlameFrames)
+		render.RenderModelEndFon(state.InvasionRallyModelRallyFlames + u - 6)
 	} else if u < 14 {
 		// rallyRankParts: a rank of the torch procession, two men side by side.
 		var f i32 = u - 10
-		var swing f32 = f32.sin((i32.f32(f) + 0.5) / i32.f32(InvasionRallyRankFrames) * MathPi * 2.0) * 0.5
-		RenderModelBeginFon(InvasionRallyModelRallyRank + f)
+		var swing f32 = f32.sin((i32.f32(f) + 0.5) / i32.f32(state.InvasionRallyRankFrames) * state.MathPi * 2.0) * 0.5
+		render.RenderModelBeginFon(state.InvasionRallyModelRallyRank + f)
 		var j i32
 		for j = 0; j < 2; j++ {
 			var x f32 = (i32.f32(j) - 0.5) * 1.3
-			RenderObjectSetFon(x, 0.0, 0.0, 0.0, 0.0, 0.0, false)
+			render.RenderObjectSetFon(x, 0.0, 0.0, 0.0, 0.0, 0.0, false)
 			InvasionRallyBrownShirtPartsFon(swing, 2, false)
-			InvasionRallyFlamePartsFon(x + 0.36, 2.3, 0.48, 0.34, f % InvasionRallyFlameFrames)
+			InvasionRallyFlamePartsFon(x + 0.36, 2.3, 0.48, 0.34, f % state.InvasionRallyFlameFrames)
 		}
-		RenderModelEndFon(InvasionRallyModelRallyRank + f)
+		render.RenderModelEndFon(state.InvasionRallyModelRallyRank + f)
 	} else if u == 14 {
-		RenderModelBeginFon(InvasionRallyModelStreetDressing)
+		render.RenderModelBeginFon(state.InvasionRallyModelStreetDressing)
 		InvasionRallyStreetDressingPartsFon(0)
 	} else if u == 15 {
 		InvasionRallyStreetDressingPartsFon(1)
 	} else if u == 16 {
 		InvasionRallyStreetDressingPartsFon(2)
-		RenderModelEndFon(InvasionRallyModelStreetDressing)
+		render.RenderModelEndFon(state.InvasionRallyModelStreetDressing)
 	} else if u == 17 {
-		RenderModelBeginFon(InvasionRallyModelFarmDressing)
+		render.RenderModelBeginFon(state.InvasionRallyModelFarmDressing)
 		// farmDressingParts: the hall of the farm shows who built it, banners on
 		// the wall behind the feed tanks and on the ends of the hall.
-		var f f32 = WorldUnderFloor
+		var f f32 = state.WorldUnderFloor
 		var j i32
 		// four banners hang from the ceiling over the aisle, in front of the
 		// feed main, so the tanks are seen under them
@@ -235,64 +238,64 @@ func InvasionRallyBakeStepFon() {
 			if j > 1 {
 				x = x + 1.4
 			}
-			RenderObjectSetFon(x, f + 9.0, 42.4, 0.0, 0.0, 0.0, false)
-			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.0, 0.06, 0.055, 0.05, RenderMaterialMetal)
-			RenderObjectSetFon(x, f + 8.6, 42.4, 0.0, 0.0, 0.0, false)
+			render.RenderObjectSetFon(x, f + 9.0, 42.4, 0.0, 0.0, 0.0, false)
+			render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.0, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+			render.RenderObjectSetFon(x, f + 8.6, 42.4, 0.0, 0.0, 0.0, false)
 			InvasionRallyBannerPartsFon(2.8, 4.6, kind)
 		}
-		InvasionRallyFacadeBannerPartsFon(SiteFarmMinX + 0.3, f + 8.7, 46.0, MathPi * 0.5, 2.8, 4.2, 0)
-		InvasionRallyFacadeBannerPartsFon(SiteFarmMaxX - 0.3, f + 8.7, 46.0, 0.0 - MathPi * 0.5, 2.8, 4.2, 1)
-		RenderModelEndFon(InvasionRallyModelFarmDressing)
+		InvasionRallyFacadeBannerPartsFon(state.SiteFarmMinX + 0.3, f + 8.7, 46.0, state.MathPi * 0.5, 2.8, 4.2, 0)
+		InvasionRallyFacadeBannerPartsFon(state.SiteFarmMaxX - 0.3, f + 8.7, 46.0, 0.0 - state.MathPi * 0.5, 2.8, 4.2, 1)
+		render.RenderModelEndFon(state.InvasionRallyModelFarmDressing)
 	} else if u == 18 {
-		RenderModelBeginFon(SiteHallModelHall)
+		render.RenderModelBeginFon(state.SiteHallModelHall)
 		InvasionRallyHallPartsFon(0)
 	} else if u == 19 {
 		InvasionRallyHallPartsFon(1)
 	} else if u == 20 {
 		InvasionRallyHallPartsFon(2)
-		RenderModelEndFon(SiteHallModelHall)
+		render.RenderModelEndFon(state.SiteHallModelHall)
 	} else if u < 23 {
-		RenderModelBeginFon(SiteHallModelHallFlames + u - 21)
+		render.RenderModelBeginFon(state.SiteHallModelHallFlames + u - 21)
 		// the fire bowls on the podium, the torch, the two torch lines
 		var frame i32 = u - 21
-		var f f32 = SiteCoastSecretFloor
+		var f f32 = state.SiteCoastSecretFloor
 		InvasionRallyFlamePartsFon(32.0, f + 2.6, 124.5, 1.0, frame * 2)
 		InvasionRallyFlamePartsFon(48.0, f + 2.6, 124.5, 1.0, frame * 2 + 1)
 		InvasionRallyFlamePartsFon(43.7, f + 22.3, 110.0, 0.9, frame * 2)
 		var j i32
 		for j = 0; j < 6; j++ {
-			InvasionRallyFlamePartsFon(35.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j) % InvasionRallyFlameFrames)
-			InvasionRallyFlamePartsFon(45.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j + 1) % InvasionRallyFlameFrames)
+			InvasionRallyFlamePartsFon(35.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j) % state.InvasionRallyFlameFrames)
+			InvasionRallyFlamePartsFon(45.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j + 1) % state.InvasionRallyFlameFrames)
 		}
-		RenderModelEndFon(SiteHallModelHallFlames + u - 21)
+		render.RenderModelEndFon(state.SiteHallModelHallFlames + u - 21)
 	} else if u == 23 {
-		RenderModelBeginFon(SiteHallModelWolfRank)
+		render.RenderModelBeginFon(state.SiteHallModelWolfRank)
 		// a rank of five brown shirts of the Order of the Wolf
 		var k i32
 		for k = 0; k < 5; k++ {
-			RenderObjectSetFon((i32.f32(k) - 2.0) * 1.1, 0.0, 0.0, 0.0, 0.0, 0.0, false)
+			render.RenderObjectSetFon((i32.f32(k) - 2.0) * 1.1, 0.0, 0.0, 0.0, 0.0, 0.0, false)
 			InvasionRallyBrownShirtPartsFon(0.0, 0, true)
 		}
-		RenderModelEndFon(SiteHallModelWolfRank)
+		render.RenderModelEndFon(state.SiteHallModelWolfRank)
 	}
-	survivalState.shared.capture.on = false
-	survivalState.shared.capture.local = false
+	state.survivalState.shared.capture.on = false
+	state.survivalState.shared.capture.local = false
 	if u == rallyBakeUnits - 1 {
-		survivalState.shared.rallyArray = gl.GenVertexArrays(1, 0)
-		gl.BindVertexArray(survivalState.shared.rallyArray)
-		survivalState.shared.rallyBuffer = gl.GenBuffers(1, 0)
-		gl.BindBuffer(gl.ARRAY_BUFFER, survivalState.shared.rallyBuffer)
-		gl.BufferData(gl.ARRAY_BUFFER, len(survivalState.shared.capture.bytes), survivalState.shared.capture.bytes, gl.STATIC_DRAW)
+		state.survivalState.shared.rallyArray = gl.GenVertexArrays(1, 0)
+		gl.BindVertexArray(state.survivalState.shared.rallyArray)
+		state.survivalState.shared.rallyBuffer = gl.GenBuffers(1, 0)
+		gl.BindBuffer(gl.ARRAY_BUFFER, state.survivalState.shared.rallyBuffer)
+		gl.BufferData(gl.ARRAY_BUFFER, len(state.survivalState.shared.capture.bytes), state.survivalState.shared.capture.bytes, gl.STATIC_DRAW)
 		gl.EnableVertexAttribArray(0)
 		gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
 		gl.EnableVertexAttribArray(1)
 		gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
 		gl.EnableVertexAttribArray(2)
 		gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
-		gl.BindVertexArray(survivalState.shared.renderer.vertexArray)
+		gl.BindVertexArray(state.survivalState.shared.renderer.vertexArray)
 		var empty []ui8
-		survivalState.shared.capture.bytes = empty
-		survivalState.shared.rallyReady = true
-		printf("@ev rally baked models %d vertices %d\n", InvasionRallyModelRallyArms + rallyCrowdFrames, survivalState.shared.capture.vertices)
+		state.survivalState.shared.capture.bytes = empty
+		state.survivalState.shared.rallyReady = true
+		printf("@ev rally baked models %d vertices %d\n", state.InvasionRallyModelRallyArms + rallyCrowdFrames, state.survivalState.shared.capture.vertices)
 	}
 }

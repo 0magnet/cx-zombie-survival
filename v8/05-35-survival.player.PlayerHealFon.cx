@@ -1,6 +1,9 @@
-package main
+package player
+
+import "math"
+import "state"
 
 func PlayerHealFon(amount f32) {
-	global survivalState
-	survivalState.shared.player.hp = MathClampFof(survivalState.shared.player.hp + amount, 0.0, 100.0)
+	global state.survivalState
+	state.survivalState.shared.player.hp = math.MathClampFof(state.survivalState.shared.player.hp + amount, 0.0, 100.0)
 }

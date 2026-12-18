@@ -1,4 +1,6 @@
-package main
+package math
+
+import "state"
 
 // angleOfVector is atan2(y, x).
 func MathAngleOfVectorFof(y f32, x f32) f32 {
@@ -15,10 +17,10 @@ func MathAngleOfVectorFof(y f32, x f32) f32 {
 		r = 0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t)
 	} else {
 		t = ax / ay
-		r = MathPi * 0.5 - (0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t))
+		r = state.MathPi * 0.5 - (0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t))
 	}
 	if x < 0.0 {
-		r = MathPi - r
+		r = state.MathPi - r
 	}
 	if y < 0.0 {
 		r = 0.0 - r

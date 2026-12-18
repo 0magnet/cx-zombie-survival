@@ -1,13 +1,15 @@
-package main
+package invasion
+
+import "state"
 
 // ---------------------------------------------------------------- troopers
 
 func InvasionTroopersActiveFof() i32 {
-	global survivalState
+	global state.survivalState
 	var n i32 = 0
 	var k i32
-	for k = 0; k < InvasionTrooperMax; k++ {
-		if survivalState.area.troopers[k].state == InvasionTrooperWalk || survivalState.area.troopers[k].state == InvasionTrooperAim {
+	for k = 0; k < state.InvasionTrooperMax; k++ {
+		if state.survivalState.area.troopers[k].state == state.InvasionTrooperWalk || state.survivalState.area.troopers[k].state == state.InvasionTrooperAim {
 			n++
 		}
 	}

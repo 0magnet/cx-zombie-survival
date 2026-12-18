@@ -1,23 +1,25 @@
-package main
+package npc
+
+import "state"
 
 func NpcZombieDamageFon(i i32, damage f32, pushX f32, pushZ f32, knockDown bool) {
-	global survivalState
-	survivalState.area.zombies[i].hp = survivalState.area.zombies[i].hp - damage
-	survivalState.area.zombies[i].climb = false
-	survivalState.area.zombies[i].vx = survivalState.area.zombies[i].vx + pushX
-	survivalState.area.zombies[i].vz = survivalState.area.zombies[i].vz + pushZ
+	global state.survivalState
+	state.survivalState.area.zombies[i].hp = state.survivalState.area.zombies[i].hp - damage
+	state.survivalState.area.zombies[i].climb = false
+	state.survivalState.area.zombies[i].vx = state.survivalState.area.zombies[i].vx + pushX
+	state.survivalState.area.zombies[i].vz = state.survivalState.area.zombies[i].vz + pushZ
 	printf("@sfx hit\n")
-	SurvivalStateRequestPushFon(SurvivalStateRequestKindBloodBurst, 0, false, survivalState.area.zombies[i].x, survivalState.area.zombies[i].y + 1.3, survivalState.area.zombies[i].z, 1.4, 0.0, 6)
-	if survivalState.area.zombies[i].hp <= 0.0 {
+	state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBloodBurst, 0, false, state.survivalState.area.zombies[i].x, state.survivalState.area.zombies[i].y + 1.3, state.survivalState.area.zombies[i].z, 1.4, 0.0, 6)
+	if state.survivalState.area.zombies[i].hp <= 0.0 {
 		NpcZombieKillFon(i, pushX, pushZ)
 		return
 	}
-	survivalState.area.zombies[i].attackWind = 0.0
+	state.survivalState.area.zombies[i].attackWind = 0.0
 	if knockDown {
-		survivalState.area.zombies[i].state = NpcZombieDown
-		survivalState.area.zombies[i].fallForward = false
-	} else if survivalState.area.zombies[i].state != NpcZombieDown {
-		survivalState.area.zombies[i].state = NpcZombieStagger
+		state.survivalState.area.zombies[i].state = state.NpcZombieDown
+		state.survivalState.area.zombies[i].fallForward = false
+	} else if state.survivalState.area.zombies[i].state != state.NpcZombieDown {
+		state.survivalState.area.zombies[i].state = state.NpcZombieStagger
 	}
-	survivalState.area.zombies[i].stateTime = 0.0
+	state.survivalState.area.zombies[i].stateTime = 0.0
 }

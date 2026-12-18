@@ -1,23 +1,26 @@
-package main
+package render
+
+import "math"
+import "state"
 
 // finisherDraw draws the hands of the finisher at its time.
 func RenderViewFinisherDrawFon() {
-	global survivalState
-	var t f32 = survivalState.shared.player.stateTime
-	var kind i32 = survivalState.shared.player.finisherKind
-	var i i32 = survivalState.shared.player.finisherTarget
+	global state.survivalState
+	var t f32 = state.survivalState.shared.player.stateTime
+	var kind i32 = state.survivalState.shared.player.finisherKind
+	var i i32 = state.survivalState.shared.player.finisherTarget
 	skinR := RenderZombieSkinRFof(i)
 	skinG := RenderZombieSkinGFof(i)
 	skinB := RenderZombieSkinBFof(i)
-	if kind == CombatFinisherHead {
-		rise := MathEaseFof(t, 0.0, 0.35)
-		twist := MathEaseFof(t, 0.35, 0.95)
-		pull := MathEaseFof(t, 0.95, 1.3)
-		drop := MathEaseFof(t, 1.3, 1.7)
-		lx := MathMixFof(-0.3, -0.17, rise)
-		ly := MathMixFof(-0.55, 0.0, rise)
-		lz := MathMixFof(0.35, 0.92, rise)
-		turn := twist * 0.9 + f32.sin(twist * MathPi * 3.0) * 0.08
+	if kind == state.CombatFinisherHead {
+		var rise f32 = math.MathEaseFof(t, 0.0, 0.35)
+		var twist f32 = math.MathEaseFof(t, 0.35, 0.95)
+		var pull f32 = math.MathEaseFof(t, 0.95, 1.3)
+		var drop f32 = math.MathEaseFof(t, 1.3, 1.7)
+		var lx f32 = math.MathMixFof(-0.3, -0.17, rise)
+		var ly f32 = math.MathMixFof(-0.55, 0.0, rise)
+		var lz f32 = math.MathMixFof(0.35, 0.92, rise)
+		var turn f32 = twist * 0.9 + f32.sin(twist * state.MathPi * 3.0) * 0.08
 		holdX := f32.sin(turn) * 0.04
 		holdY := ly + pull * 0.18 - drop * 0.6
 		holdZ := lz - pull * 0.28
@@ -31,79 +34,79 @@ func RenderViewFinisherDrawFon() {
 		if t >= 0.95 && t < 1.3 {
 			RenderViewObjectFon(holdX + hx, holdY - 0.05, holdZ + 0.03, turn, 0.0, turn * 0.5)
 			RenderHeadDrawFon(0.0, -0.1, 0.0, skinR, skinG, skinB, 0, 0.0)
-			RenderPartDrawFon(0.0, -0.12, 0.0, 0.0, 0.0, 0.0, 0.14, 0.05, 0.14, 0.0, 0.45, 0.02, 0.03, RenderMaterialBlood)
+			RenderPartDrawFon(0.0, -0.12, 0.0, 0.0, 0.0, 0.0, 0.14, 0.05, 0.14, 0.0, 0.45, 0.02, 0.03, state.RenderMaterialBlood)
 		}
 		return
 	}
-	if kind == CombatFinisherHeart {
+	if kind == state.CombatFinisherHeart {
 		RenderViewHandDrawFon(-0.17, -0.06, 0.74, 0.0, 0.0)
-		back := MathEaseFof(t, 0.0, 0.3)
-		thrust := MathEaseFof(t, 0.3, 0.45)
-		out := MathEaseFof(t, 0.95, 1.2)
-		rx := MathMixFof(MathMixFof(0.25, 0.2, back), 0.04, thrust)
-		ry := MathMixFof(MathMixFof(-0.45, -0.32, back), -0.2, thrust)
-		rz := MathMixFof(MathMixFof(0.35, 0.3, back), 0.86, thrust)
+		var back f32 = math.MathEaseFof(t, 0.0, 0.3)
+		var thrust f32 = math.MathEaseFof(t, 0.3, 0.45)
+		var out f32 = math.MathEaseFof(t, 0.95, 1.2)
+		var rx f32 = math.MathMixFof(math.MathMixFof(0.25, 0.2, back), 0.04, thrust)
+		var ry f32 = math.MathMixFof(math.MathMixFof(-0.45, -0.32, back), -0.2, thrust)
+		var rz f32 = math.MathMixFof(math.MathMixFof(0.35, 0.3, back), 0.86, thrust)
 		if t > 0.45 && t < 0.95 {
 			rx = rx + f32.sin(t * 60.0) * 0.006
 		}
-		rx = MathMixFof(rx, 0.12, out)
-		ry = MathMixFof(ry, -0.13, out)
-		rz = MathMixFof(rz, 0.5, out)
+		rx = math.MathMixFof(rx, 0.12, out)
+		ry = math.MathMixFof(ry, -0.13, out)
+		rz = math.MathMixFof(rz, 0.5, out)
 		RenderViewHandDrawFon(rx, ry, rz, 0.0, 0.0)
 		if t >= 0.95 {
 			beat := 1.0 + f32.abs(f32.sin(t * 14.0)) * 0.25
-			squeeze := 1.0 - MathEaseFof(t, 1.25, 1.55) * 0.6
+			var squeeze f32 = 1.0 - math.MathEaseFof(t, 1.25, 1.55) * 0.6
 			RenderViewObjectFon(rx, ry + 0.07, rz + 0.02, 0.4, 0.2, 0.0)
-			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1 * beat * squeeze, 0.11 * beat, 0.09 * beat * squeeze, 0.0, 0.55, 0.04, 0.06, RenderMaterialBlood)
-			RenderPartDrawFon(0.02, 0.06, 0.0, 0.3, 0.0, 0.0, 0.03, 0.05, 0.03, 0.0, 0.45, 0.05, 0.08, RenderMaterialBlood)
+			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1 * beat * squeeze, 0.11 * beat, 0.09 * beat * squeeze, 0.0, 0.55, 0.04, 0.06, state.RenderMaterialBlood)
+			RenderPartDrawFon(0.02, 0.06, 0.0, 0.3, 0.0, 0.0, 0.03, 0.05, 0.03, 0.0, 0.45, 0.05, 0.08, state.RenderMaterialBlood)
 		}
 		return
 	}
-	if kind == CombatFinisherStomp {
+	if kind == state.CombatFinisherStomp {
 		// a kick to the knee, both hands on the head, a knee to the face,
 		// then a step and a stomp with the camera looking down
 		if t < 0.5 {
-			RenderViewLegDrawFon(RenderViewStompHipX, RenderViewStompHipY, RenderViewStompHipZ, 0.3 + f32.sin(MathClampFof(t / 0.45, 0.0, 1.0) * MathPi) * 1.45)
+			RenderViewLegDrawFon(state.RenderViewStompHipX, state.RenderViewStompHipY, state.RenderViewStompHipZ, 0.3 + f32.sin(math.MathClampFof(t / 0.45, 0.0, 1.0) * state.MathPi) * 1.45)
 		}
 		if t >= 0.45 && t < 1.0 {
 			shake := f32.sin(t * 50.0) * 0.008
-			grip := MathEaseFof(t, 0.45, 0.6)
-			RenderViewHandDrawFon(MathMixFof(-0.3, -0.14, grip), MathMixFof(-0.5, -0.16, grip) + shake, MathMixFof(0.4, 0.78, grip), 0.0, 0.0)
-			RenderViewHandDrawFon(MathMixFof(0.3, 0.14, grip), MathMixFof(-0.5, -0.16, grip) - shake, MathMixFof(0.4, 0.78, grip), 0.0, 0.0)
+			var grip f32 = math.MathEaseFof(t, 0.45, 0.6)
+			RenderViewHandDrawFon(math.MathMixFof(-0.3, -0.14, grip), math.MathMixFof(-0.5, -0.16, grip) + shake, math.MathMixFof(0.4, 0.78, grip), 0.0, 0.0)
+			RenderViewHandDrawFon(math.MathMixFof(0.3, 0.14, grip), math.MathMixFof(-0.5, -0.16, grip) - shake, math.MathMixFof(0.4, 0.78, grip), 0.0, 0.0)
 		}
 		if t >= 0.7 && t < 1.0 {
-			RenderViewLegDrawFon(0.06, -0.95, 0.3, 0.3 + f32.sin(MathClampFof((t - 0.7) / 0.3, 0.0, 1.0) * MathPi) * 1.3)
+			RenderViewLegDrawFon(0.06, -0.95, 0.3, 0.3 + f32.sin(math.MathClampFof((t - 0.7) / 0.3, 0.0, 1.0) * state.MathPi) * 1.3)
 		}
 		if t >= 1.25 && t < 1.85 {
-			lift := MathEaseFof(t, 1.25, 1.42)
-			slam := MathEaseFof(t, 1.42, 1.55)
-			RenderViewLegDrawFon(0.1, MathMixFof(-0.75, -0.45, lift) - slam * 0.35, 0.35, MathMixFof(0.3, 1.0, lift) - slam * 0.75)
+			var lift f32 = math.MathEaseFof(t, 1.25, 1.42)
+			var slam f32 = math.MathEaseFof(t, 1.42, 1.55)
+			RenderViewLegDrawFon(0.1, math.MathMixFof(-0.75, -0.45, lift) - slam * 0.35, 0.35, math.MathMixFof(0.3, 1.0, lift) - slam * 0.75)
 		}
 		return
 	}
-	if kind == CombatFinisherJaw {
+	if kind == state.CombatFinisherJaw {
 		// one hand on top of the head, one under the jaw, pull them apart
-		rise := MathEaseFof(t, 0.0, 0.35)
-		pull := MathEaseFof(t, 0.35, 0.9)
+		var rise f32 = math.MathEaseFof(t, 0.0, 0.35)
+		var pull f32 = math.MathEaseFof(t, 0.35, 0.9)
 		shake := 0.0
 		if t > 0.35 && t < 0.9 {
 			shake = f32.sin(t * 55.0) * 0.01
 		}
 		if t < 1.0 {
-			RenderViewHandDrawFon(MathMixFof(-0.3, -0.06, rise) + shake, MathMixFof(-0.45, 0.1, rise) + pull * 0.05, MathMixFof(0.35, 0.86, rise), 0.0, 0.0)
+			RenderViewHandDrawFon(math.MathMixFof(-0.3, -0.06, rise) + shake, math.MathMixFof(-0.45, 0.1, rise) + pull * 0.05, math.MathMixFof(0.35, 0.86, rise), 0.0, 0.0)
 		} else {
 			RenderViewHandDrawFon(-0.22, -0.32, 0.38, 0.0, 0.0)
 		}
-		jx := MathMixFof(0.3, 0.06, rise) - shake
-		jy := MathMixFof(-0.45, -0.2, rise) - pull * 0.12
-		jz := MathMixFof(0.35, 0.84, rise)
-		away := MathEaseFof(t, 0.95, 1.4)
-		toss := MathEaseFof(t, 1.4, 1.6)
-		jx = MathMixFof(jx, 0.22, away)
-		jy = MathMixFof(jy, -0.12, away)
-		jz = MathMixFof(jz, 0.55, away)
-		jx = MathMixFof(jx, 0.5, toss)
-		jy = MathMixFof(jy, -0.5, toss)
+		var jx f32 = math.MathMixFof(0.3, 0.06, rise) - shake
+		var jy f32 = math.MathMixFof(-0.45, -0.2, rise) - pull * 0.12
+		var jz f32 = math.MathMixFof(0.35, 0.84, rise)
+		var away f32 = math.MathEaseFof(t, 0.95, 1.4)
+		var toss f32 = math.MathEaseFof(t, 1.4, 1.6)
+		jx = math.MathMixFof(jx, 0.22, away)
+		jy = math.MathMixFof(jy, -0.12, away)
+		jz = math.MathMixFof(jz, 0.55, away)
+		jx = math.MathMixFof(jx, 0.5, toss)
+		jy = math.MathMixFof(jy, -0.5, toss)
 		RenderViewHandDrawFon(jx, jy, jz, 0.0, 0.0)
 		if t >= 0.9 && t < 1.45 {
 			RenderViewObjectFon(jx, jy + 0.05, jz + 0.04, 0.0, 0.3, 0.0)
@@ -112,35 +115,35 @@ func RenderViewFinisherDrawFon() {
 		return
 	}
 	// tear off an arm and hit with it
-	grab := MathEaseFof(t, 0.0, 0.3)
-	rip := MathEaseFof(t, 0.3, 0.55)
-	pass := MathEaseFof(t, 0.55, 0.8)
-	hit := MathEaseFof(t, 0.8, 1.2)
-	toss := MathEaseFof(t, 1.6, 1.9)
-	lx := MathMixFof(MathMixFof(-0.3, -0.22, grab), -0.32, rip)
-	ly := MathMixFof(MathMixFof(-0.5, -0.17, grab), -0.24, rip)
-	lz := MathMixFof(MathMixFof(0.35, 0.8, grab), 0.5, rip)
+	var grab f32 = math.MathEaseFof(t, 0.0, 0.3)
+	var rip f32 = math.MathEaseFof(t, 0.3, 0.55)
+	var pass f32 = math.MathEaseFof(t, 0.55, 0.8)
+	var hit f32 = math.MathEaseFof(t, 0.8, 1.2)
+	var toss f32 = math.MathEaseFof(t, 1.6, 1.9)
+	var lx f32 = math.MathMixFof(math.MathMixFof(-0.3, -0.22, grab), -0.32, rip)
+	var ly f32 = math.MathMixFof(math.MathMixFof(-0.5, -0.17, grab), -0.24, rip)
+	var lz f32 = math.MathMixFof(math.MathMixFof(0.35, 0.8, grab), 0.5, rip)
 	if t < 0.8 {
 		RenderViewHandDrawFon(lx, ly, lz, 0.0, 0.0)
 	} else {
 		RenderViewHandDrawFon(-0.22, -0.32, 0.38, 0.0, 0.0)
 	}
-	rx := MathMixFof(MathMixFof(0.25, 0.22, pass), 0.02, hit)
-	ry := MathMixFof(MathMixFof(-0.4, 0.2, pass), -0.02, hit)
-	rz := MathMixFof(MathMixFof(0.35, 0.42, pass), 0.78, hit)
-	rx = MathMixFof(rx, 0.3, toss)
-	ry = MathMixFof(ry, -0.5, toss)
+	var rx f32 = math.MathMixFof(math.MathMixFof(0.25, 0.22, pass), 0.02, hit)
+	var ry f32 = math.MathMixFof(math.MathMixFof(-0.4, 0.2, pass), -0.02, hit)
+	var rz f32 = math.MathMixFof(math.MathMixFof(0.35, 0.42, pass), 0.78, hit)
+	rx = math.MathMixFof(rx, 0.3, toss)
+	ry = math.MathMixFof(ry, -0.5, toss)
 	RenderViewHandDrawFon(rx, ry, rz, 0.0, 0.0)
 	if t >= 0.5 && t < 1.75 {
 		if t < 0.8 {
 			RenderViewObjectFon(lx, ly, lz, 0.0, 0.3, 0.0)
-			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.13, 0.66, 0.13, -0.5, skinR, skinG, skinB, RenderMaterialSkin)
-			RenderPartDrawFon(0.0, 0.03, 0.0, 0.0, 0.0, 0.0, 0.15, 0.06, 0.15, 0.0, 0.45, 0.02, 0.03, RenderMaterialBlood)
+			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.13, 0.66, 0.13, -0.5, skinR, skinG, skinB, state.RenderMaterialSkin)
+			RenderPartDrawFon(0.0, 0.03, 0.0, 0.0, 0.0, 0.0, 0.15, 0.06, 0.15, 0.0, 0.45, 0.02, 0.03, state.RenderMaterialBlood)
 		} else {
-			swingPitch := MathMixFof(-2.6, 0.6, hit)
+			var swingPitch f32 = math.MathMixFof(-2.6, 0.6, hit)
 			RenderViewObjectFon(rx, ry, rz, 0.0, swingPitch, 0.0)
-			RenderPartDrawFon(0.0, 0.0, 0.0, MathPi, 0.0, 0.0, 0.13, 0.66, 0.13, -0.5, skinR, skinG, skinB, RenderMaterialSkin)
-			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.15, 0.06, 0.15, 0.0, 0.45, 0.02, 0.03, RenderMaterialBlood)
+			RenderPartDrawFon(0.0, 0.0, 0.0, state.MathPi, 0.0, 0.0, 0.13, 0.66, 0.13, -0.5, skinR, skinG, skinB, state.RenderMaterialSkin)
+			RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.15, 0.06, 0.15, 0.0, 0.45, 0.02, 0.03, state.RenderMaterialBlood)
 		}
 	}
 }

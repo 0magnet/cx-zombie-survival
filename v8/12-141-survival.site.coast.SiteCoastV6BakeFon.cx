@@ -1,39 +1,42 @@
-package main
+package site
+
+import "render"
+import "state"
 
 // ---------------------------------------------------------------- models
 
 func SiteCoastV6BakeFon() {
-	RenderModelBeginFon(SiteCoastModelBoat)
+	render.RenderModelBeginFon(state.SiteCoastModelBoat)
 	// boatParts: a 1950s wooden runabout, varnished hull and deck, a white
 	// stripe, a raked windshield, two bench seats and an outboard motor.
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.2, 0.8, 5.4, 0.5, 0.45, 0.22, 0.1, RenderMaterialWood)
-	RenderPartDrawFon(0.0, 0.0, 2.7, 0.0, MathPi * 0.25, 0.0, 1.56, 0.8, 1.56, 0.5, 0.45, 0.22, 0.1, RenderMaterialWood)
-	RenderPartDrawFon(0.0, 0.55, 0.0, 0.0, 0.0, 0.0, 2.24, 0.1, 5.44, 0.5, 0.92, 0.9, 0.84, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.8, 1.4, 0.0, 0.0, 0.0, 2.1, 0.06, 2.4, 0.5, 0.55, 0.3, 0.14, RenderMaterialWood)
-	RenderPartDrawFon(0.0, 0.86, 0.25, -0.35, 0.0, 0.0, 1.9, 0.55, 0.05, 0.0, 0.55, 0.65, 0.7, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 0.6, -0.6, 0.0, 0.0, 0.0, 1.8, 0.35, 0.6, 0.5, 0.7, 0.14, 0.12, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.6, -1.8, 0.0, 0.0, 0.0, 1.8, 0.35, 0.6, 0.5, 0.7, 0.14, 0.12, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.3, -2.9, 0.0, 0.0, 0.0, 0.45, 1.0, 0.5, 0.5, 0.2, 0.2, 0.22, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 0.5, 0.6, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.5, 0.3, 0.3, 0.3, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 1.0, 0.6, 0.0, 0.0, 0.0, 0.4, 0.06, 0.08, 0.0, 0.15, 0.15, 0.15, RenderMaterialMetal)
-	RenderModelEndFon(SiteCoastModelBoat)
-	RenderModelBeginFon(SiteCoastModelLenin)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.2, 0.8, 5.4, 0.5, 0.45, 0.22, 0.1, state.RenderMaterialWood)
+	render.RenderPartDrawFon(0.0, 0.0, 2.7, 0.0, state.MathPi * 0.25, 0.0, 1.56, 0.8, 1.56, 0.5, 0.45, 0.22, 0.1, state.RenderMaterialWood)
+	render.RenderPartDrawFon(0.0, 0.55, 0.0, 0.0, 0.0, 0.0, 2.24, 0.1, 5.44, 0.5, 0.92, 0.9, 0.84, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.8, 1.4, 0.0, 0.0, 0.0, 2.1, 0.06, 2.4, 0.5, 0.55, 0.3, 0.14, state.RenderMaterialWood)
+	render.RenderPartDrawFon(0.0, 0.86, 0.25, -0.35, 0.0, 0.0, 1.9, 0.55, 0.05, 0.0, 0.55, 0.65, 0.7, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.6, -0.6, 0.0, 0.0, 0.0, 1.8, 0.35, 0.6, 0.5, 0.7, 0.14, 0.12, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.6, -1.8, 0.0, 0.0, 0.0, 1.8, 0.35, 0.6, 0.5, 0.7, 0.14, 0.12, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.3, -2.9, 0.0, 0.0, 0.0, 0.45, 1.0, 0.5, 0.5, 0.2, 0.2, 0.22, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.5, 0.6, 0.0, 0.0, 0.0, 0.08, 0.5, 0.08, 0.5, 0.3, 0.3, 0.3, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 1.0, 0.6, 0.0, 0.0, 0.0, 0.4, 0.06, 0.08, 0.0, 0.15, 0.15, 0.15, state.RenderMaterialMetal)
+	render.RenderModelEndFon(state.SiteCoastModelBoat)
+	render.RenderModelBeginFon(state.SiteCoastModelLenin)
 	// leninParts: the Lenin figure, a PLACEHOLDER look (task 00012). A big
 	// cartoon figure in a long grey coat with a red armband, a plain cap and
 	// one arm thrown forward, as a loud cartoon leader (6670). Synth decides
 	// the real look.
 	var s f32 = 1.8
-	RenderPartDrawFon(-0.14 * s, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2 * s, 0.9 * s, 0.24 * s, 0.5, 0.12, 0.11, 0.12, RenderMaterialPoster)
-	RenderPartDrawFon(0.14 * s, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2 * s, 0.9 * s, 0.24 * s, 0.5, 0.12, 0.11, 0.12, RenderMaterialPoster)
-	RenderPartDrawFon(0.0, 0.35 * s, 0.0, 0.0, 0.0, 0.0, 0.66 * s, 1.3 * s, 0.42 * s, 0.5, 0.32, 0.32, 0.34, RenderMaterialPoster)
-	RenderPartDrawFon(0.0, 1.2 * s, 0.22 * s, 0.0, 0.0, 0.0, 0.08 * s, 0.4 * s, 0.02 * s, 0.5, 0.55, 0.08, 0.06, RenderMaterialPoster)
-	RenderPartDrawFon(0.31 * s, 1.35 * s, 0.0, 0.0, 0.0, 0.0, 0.16 * s, 0.14 * s, 0.2 * s, 0.5, 0.9, 0.1, 0.08, RenderMaterialPoster)
-	RenderPartDrawFon(0.0, 1.65 * s, 0.0, 0.0, 0.0, 0.0, 0.34 * s, 0.36 * s, 0.32 * s, 0.5, 0.92, 0.76, 0.62, RenderMaterialPoster)
-	RenderPartDrawFon(0.0, 2.01 * s, 0.02 * s, 0.0, 0.0, 0.0, 0.38 * s, 0.1 * s, 0.4 * s, 0.5, 0.24, 0.24, 0.26, RenderMaterialPoster)
-	RenderPartDrawFon(0.0, 1.98 * s, 0.22 * s, 0.0, 0.0, 0.0, 0.3 * s, 0.04 * s, 0.14 * s, 0.5, 0.18, 0.18, 0.2, RenderMaterialPoster)
-	RenderPartDrawFon(-0.08 * s, 1.84 * s, 0.165 * s, 0.0, 0.0, 0.0, 0.06 * s, 0.04 * s, 0.01, 0.5, 0.1, 0.08, 0.08, RenderMaterialPlain)
-	RenderPartDrawFon(0.08 * s, 1.84 * s, 0.165 * s, 0.0, 0.0, 0.0, 0.06 * s, 0.04 * s, 0.01, 0.5, 0.1, 0.08, 0.08, RenderMaterialPlain)
-	RenderPartDrawFon(-0.42 * s, 1.55 * s, 0.0, -2.3, 0.15, 0.0, 0.15 * s, 0.7 * s, 0.15 * s, -0.5, 0.32, 0.32, 0.34, RenderMaterialPoster)
-	RenderPartDrawFon(0.42 * s, 1.55 * s, 0.0, -0.3, 0.0, 0.5, 0.15 * s, 0.6 * s, 0.15 * s, -0.5, 0.32, 0.32, 0.34, RenderMaterialPoster)
-	RenderModelEndFon(SiteCoastModelLenin)
+	render.RenderPartDrawFon(-0.14 * s, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2 * s, 0.9 * s, 0.24 * s, 0.5, 0.12, 0.11, 0.12, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.14 * s, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2 * s, 0.9 * s, 0.24 * s, 0.5, 0.12, 0.11, 0.12, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 0.35 * s, 0.0, 0.0, 0.0, 0.0, 0.66 * s, 1.3 * s, 0.42 * s, 0.5, 0.32, 0.32, 0.34, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 1.2 * s, 0.22 * s, 0.0, 0.0, 0.0, 0.08 * s, 0.4 * s, 0.02 * s, 0.5, 0.55, 0.08, 0.06, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.31 * s, 1.35 * s, 0.0, 0.0, 0.0, 0.0, 0.16 * s, 0.14 * s, 0.2 * s, 0.5, 0.9, 0.1, 0.08, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 1.65 * s, 0.0, 0.0, 0.0, 0.0, 0.34 * s, 0.36 * s, 0.32 * s, 0.5, 0.92, 0.76, 0.62, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 2.01 * s, 0.02 * s, 0.0, 0.0, 0.0, 0.38 * s, 0.1 * s, 0.4 * s, 0.5, 0.24, 0.24, 0.26, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.0, 1.98 * s, 0.22 * s, 0.0, 0.0, 0.0, 0.3 * s, 0.04 * s, 0.14 * s, 0.5, 0.18, 0.18, 0.2, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(-0.08 * s, 1.84 * s, 0.165 * s, 0.0, 0.0, 0.0, 0.06 * s, 0.04 * s, 0.01, 0.5, 0.1, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.08 * s, 1.84 * s, 0.165 * s, 0.0, 0.0, 0.0, 0.06 * s, 0.04 * s, 0.01, 0.5, 0.1, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.42 * s, 1.55 * s, 0.0, -2.3, 0.15, 0.0, 0.15 * s, 0.7 * s, 0.15 * s, -0.5, 0.32, 0.32, 0.34, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.42 * s, 1.55 * s, 0.0, -0.3, 0.0, 0.5, 0.15 * s, 0.6 * s, 0.15 * s, -0.5, 0.32, 0.32, 0.34, state.RenderMaterialPoster)
+	render.RenderModelEndFon(state.SiteCoastModelLenin)
 }

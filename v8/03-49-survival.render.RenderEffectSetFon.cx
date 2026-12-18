@@ -1,4 +1,6 @@
-package main
+package render
+
+import "state"
 
 import "sys/gl"
 
@@ -6,6 +8,6 @@ import "sys/gl"
 // the time for flicker, the darkness underground and the beam of the
 // flashlight or the headlights from the effect uniform.
 func RenderEffectSetFon(redFlash f32) {
-	global survivalState
-	gl.Uniform4f(survivalState.shared.renderer.locationEffect, redFlash, survivalState.shared.renderer.time, survivalState.shared.renderer.dark, survivalState.shared.renderer.beam)
+	global state.survivalState
+	gl.Uniform4f(state.survivalState.shared.renderer.locationEffect, redFlash, state.survivalState.shared.renderer.time, state.survivalState.shared.renderer.dark, state.survivalState.shared.renderer.beam)
 }

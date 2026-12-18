@@ -14,6 +14,12 @@ trap 'rm -f "$inv"' EXIT
 # The system that owns a file: in the refactored layout the second part of
 # survival.<system>.<object>.<Name>.cx, in v1 to v8 the table below.
 systems_awk='
+function ownerOf(f,   p) {
+	sub(/^[0-9][0-9]-[0-9][0-9][0-9]?-/, "", f)
+	# a noun in package state names its owner system after state
+	if (f ~ /^survival\.state\.[a-z]/) { split(f, p, "."); return p[3] }
+	return systemOf(f)
+}
 function systemOf(f,   p) {
 	sub(/^[0-9][0-9]-[0-9][0-9][0-9]?-/, "", f)
 	if (f ~ /^survival\./) { split(f, p, "."); return (p[2] ~ /^[A-Z]/) ? "survival" : p[2] }
@@ -64,11 +70,11 @@ R04) # a file holds nouns (type, var, const) or verbs (func), never both
 	END { for (f in v) if (f in n) printf "R04\t%s:1\t%s\t%d nouns and %d verbs in one file\n", f, f, n[f], v[f] }' "$inv" | sort ;;
 R05) # verbs: System[Object]Verb(Fof|Fon), prefix = the owning system
 	awk -F'\t' "$systems_awk"'
-	$1 == "func" && $4 != "main" { s = cap(systemOf($2)); if (s == "State") s = "SurvivalState"; if (index($4, s) != 1) printf "R05\t%s:%s\t%s\tverb lacks system prefix %s\n", $2, $3, $4, s }' "$inv" | sort ;;
+	$1 == "func" && $4 != "main" { s = cap(ownerOf($2)); if (s == "State") s = "SurvivalState"; if (index($4, s) != 1) printf "R05\t%s:%s\t%s\tverb lacks system prefix %s\n", $2, $3, $4, s }' "$inv" | sort ;;
 R06) # nouns: System[Object]Noun, prefix = the owning system
 	awk -F'\t' "$systems_awk"'
 	# the state types are project nouns kept in system 00 (R12, R18)
-	$1 != "func" { s = cap(systemOf($2)); if (s == "State") s = "SurvivalState"; if (index(cap($4), s) != 1) printf "R06\t%s:%s\t%s\t%s lacks system prefix %s\n", $2, $3, $4, $1, s }' "$inv" | sort ;;
+	$1 != "func" { s = cap(ownerOf($2)); if (s == "State") s = "SurvivalState"; if (index(cap($4), s) != 1) printf "R06\t%s:%s\t%s\t%s lacks system prefix %s\n", $2, $3, $4, $1, s }' "$inv" | sort ;;
 R07) # a global is written by functions of one system only
 	awk -F'\t' "$systems_awk"'
 	$1 == "var" { owner[$4] = systemOf($2); where[$4] = $2 ":" $3 }

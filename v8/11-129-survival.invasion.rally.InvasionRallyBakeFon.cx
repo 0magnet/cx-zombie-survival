@@ -1,25 +1,28 @@
-package main
+package invasion
+
+import "render"
+import "state"
 
 // ---------------------------------------------------------------- bake
 
 func InvasionRallyBakeFon() {
 	var f i32
-	for f = 0; f < InvasionTrooperWalkFrames; f++ {
-		RenderModelBeginFon(InvasionRallyModelTrooperWolf + f)
-		InvasionTrooperPartsFon(f32.sin((i32.f32(f) + 0.5) / i32.f32(InvasionTrooperWalkFrames) * MathPi * 2.0) * 0.6, 0, true)
-		RenderModelEndFon(InvasionRallyModelTrooperWolf + f)
+	for f = 0; f < state.InvasionTrooperWalkFrames; f++ {
+		render.RenderModelBeginFon(state.InvasionRallyModelTrooperWolf + f)
+		InvasionTrooperPartsFon(f32.sin((i32.f32(f) + 0.5) / i32.f32(state.InvasionTrooperWalkFrames) * state.MathPi * 2.0) * 0.6, 0, true)
+		render.RenderModelEndFon(state.InvasionRallyModelTrooperWolf + f)
 	}
-	RenderModelBeginFon(InvasionRallyModelTrooperWolfAim)
+	render.RenderModelBeginFon(state.InvasionRallyModelTrooperWolfAim)
 	InvasionTrooperPartsFon(0.0, 1, true)
-	RenderModelEndFon(InvasionRallyModelTrooperWolfAim)
-	RenderModelBeginFon(InvasionRallyModelTrooperWolfDown)
+	render.RenderModelEndFon(state.InvasionRallyModelTrooperWolfAim)
+	render.RenderModelBeginFon(state.InvasionRallyModelTrooperWolfDown)
 	InvasionTrooperPartsFon(0.0, 2, true)
-	RenderModelEndFon(InvasionRallyModelTrooperWolfDown)
-	RenderModelBeginFon(InvasionRallyModelTrooperWolfFar)
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.58, 1.5, 0.38, 0.5, 0.07, 0.065, 0.065, RenderMaterialMetal)
-	RenderPartDrawFon(-0.3, 1.25, 0.0, 0.0, 0.0, 0.0, 0.18, 0.16, 0.2, 0.0, 0.8, 0.05, 0.04, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 1.45, 0.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.3, 0.5, 0.86, 0.66, 0.52, RenderMaterialSkin)
-	RenderPartDrawFon(0.0, 1.75, 0.0, 0.0, 0.0, 0.0, 0.4, 0.14, 0.4, 0.5, 0.07, 0.065, 0.065, RenderMaterialPlain)
-	RenderModelEndFon(InvasionRallyModelTrooperWolfFar)
+	render.RenderModelEndFon(state.InvasionRallyModelTrooperWolfDown)
+	render.RenderModelBeginFon(state.InvasionRallyModelTrooperWolfFar)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.58, 1.5, 0.38, 0.5, 0.07, 0.065, 0.065, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(-0.3, 1.25, 0.0, 0.0, 0.0, 0.0, 0.18, 0.16, 0.2, 0.0, 0.8, 0.05, 0.04, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.45, 0.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.3, 0.5, 0.86, 0.66, 0.52, state.RenderMaterialSkin)
+	render.RenderPartDrawFon(0.0, 1.75, 0.0, 0.0, 0.0, 0.0, 0.4, 0.14, 0.4, 0.5, 0.07, 0.065, 0.065, state.RenderMaterialPlain)
+	render.RenderModelEndFon(state.InvasionRallyModelTrooperWolfFar)
 
 }

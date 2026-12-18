@@ -1,10 +1,14 @@
 package main
 
+import "player"
+import "site"
+import "state"
+
 // sceneUnderPlace puts the player below the street with a lit flashlight.
 func SurvivalSceneUnderPlaceFon(x f32, z f32, yaw f32) {
-	global survivalState
-	PlayerPlaceFon(x, WorldUnderFloor, z, yaw, 0.0)
-	survivalState.shared.inventory[ItemCraftFlashlight] = 1
-	survivalState.shared.player.flashlight = true
-	SiteCluesUndergroundSetFon(true)
+	global state.survivalState
+	player.PlayerPlaceFon(x, state.WorldUnderFloor, z, yaw, 0.0)
+	state.survivalState.shared.inventory[state.ItemCraftFlashlight] = 1
+	state.survivalState.shared.player.flashlight = true
+	site.SiteCluesUndergroundSetFon(true)
 }

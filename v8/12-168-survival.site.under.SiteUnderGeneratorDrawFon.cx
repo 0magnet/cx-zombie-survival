@@ -1,19 +1,22 @@
-package main
+package site
+
+import "render"
+import "state"
 
 // generatorDraw draws the generator, an original 1950s style machine: a
 // riveted tank with a glass window on a green glowing vat, two pumping
 // pistons, pipes into the floor, a dial panel and the hatch in front.
 func SiteUnderGeneratorDrawFon(time f32) {
-	global survivalState
-	var f f32 = WorldUnderFloor
-	var broken bool = survivalState.area.generator.broken
-	RenderObjectSetFon(SiteUnderGeneratorX, f, SiteUnderGeneratorZ, MathPi, 0.0, 0.0, false)
-	var flash f32 = survivalState.area.generator.hitFlash * 3.0
-	RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.5, 3.0, 0.5, 0.22 + flash, 0.22 + flash, 0.2 + flash, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 2.4, 2.6, 2.4, 0.5, 0.36 + flash, 0.3 + flash, 0.24, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 0.5, 0.0, 0.0, MathPi * 0.25, 0.0, 2.4, 2.6, 2.4, 0.5, 0.36 + flash, 0.3 + flash, 0.24, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 3.1, 0.0, 0.0, MathPi * 0.125, 0.0, 2.0, 0.5, 2.0, 0.5, 0.3, 0.26, 0.22, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 3.6, 0.0, 0.0, 0.0, 0.0, 0.5, 0.6, 0.5, 0.5, 0.25, 0.22, 0.2, RenderMaterialMetal)
+	global state.survivalState
+	var f f32 = state.WorldUnderFloor
+	var broken bool = state.survivalState.area.generator.broken
+	render.RenderObjectSetFon(state.SiteUnderGeneratorX, f, state.SiteUnderGeneratorZ, state.MathPi, 0.0, 0.0, false)
+	var flash f32 = state.survivalState.area.generator.hitFlash * 3.0
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.5, 3.0, 0.5, 0.22 + flash, 0.22 + flash, 0.2 + flash, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 2.4, 2.6, 2.4, 0.5, 0.36 + flash, 0.3 + flash, 0.24, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.5, 0.0, 0.0, state.MathPi * 0.25, 0.0, 2.4, 2.6, 2.4, 0.5, 0.36 + flash, 0.3 + flash, 0.24, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 3.1, 0.0, 0.0, state.MathPi * 0.125, 0.0, 2.0, 0.5, 2.0, 0.5, 0.3, 0.26, 0.22, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 3.6, 0.0, 0.0, 0.0, 0.0, 0.5, 0.6, 0.5, 0.5, 0.25, 0.22, 0.2, state.RenderMaterialMetal)
 	// the window on the vat
 	var glowR f32 = 0.35
 	var glowG f32 = 1.0
@@ -24,34 +27,34 @@ func SiteUnderGeneratorDrawFon(time f32) {
 		glowB = 0.05
 	}
 	var bubble f32 = f32.abs(f32.sin(time * 2.3)) * 0.1
-	RenderPartDrawFon(0.0, 1.3, 1.22, 0.0, 0.0, 0.0, 1.2, 1.1, 0.08, 0.0, glowR, glowG + bubble, glowB, RenderMaterialGlow)
-	RenderPartDrawFon(0.0, 1.3, 1.25, 0.0, 0.0, 0.0, 1.4, 0.12, 0.06, 0.0, 0.15, 0.13, 0.12, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 1.3, 1.25, 0.0, 0.0, 0.0, 0.12, 1.3, 0.06, 0.0, 0.15, 0.13, 0.12, RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 1.3, 1.22, 0.0, 0.0, 0.0, 1.2, 1.1, 0.08, 0.0, glowR, glowG + bubble, glowB, state.RenderMaterialGlow)
+	render.RenderPartDrawFon(0.0, 1.3, 1.25, 0.0, 0.0, 0.0, 1.4, 0.12, 0.06, 0.0, 0.15, 0.13, 0.12, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 1.3, 1.25, 0.0, 0.0, 0.0, 0.12, 1.3, 0.06, 0.0, 0.15, 0.13, 0.12, state.RenderMaterialMetal)
 	if broken {
-		RenderPartDrawFon(0.3, 1.5, 1.27, 0.0, 0.0, 0.6, 0.9, 0.04, 0.02, 0.0, 0.7, 0.75, 0.7, RenderMaterialPlain)
-		RenderPartDrawFon(-0.2, 1.1, 1.27, 0.0, 0.0, -0.8, 0.7, 0.04, 0.02, 0.0, 0.7, 0.75, 0.7, RenderMaterialPlain)
+		render.RenderPartDrawFon(0.3, 1.5, 1.27, 0.0, 0.0, 0.6, 0.9, 0.04, 0.02, 0.0, 0.7, 0.75, 0.7, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(-0.2, 1.1, 1.27, 0.0, 0.0, -0.8, 0.7, 0.04, 0.02, 0.0, 0.7, 0.75, 0.7, state.RenderMaterialPlain)
 	}
 	// the pistons pump while it runs
 	var stroke f32 = 0.0
 	if !broken {
-		stroke = f32.sin(survivalState.area.generator.pump * 5.0) * 0.35
+		stroke = f32.sin(state.survivalState.area.generator.pump * 5.0) * 0.35
 	}
-	RenderPartDrawFon(-1.0, 3.1, -0.5, 0.0, 0.0, 0.0, 0.3, 0.9, 0.3, 0.5, 0.25, 0.25, 0.27, RenderMaterialMetal)
-	RenderPartDrawFon(-1.0, 3.6 + stroke, -0.5, 0.0, 0.0, 0.0, 0.14, 1.0, 0.14, 0.5, 0.7, 0.7, 0.72, RenderMaterialMetal)
-	RenderPartDrawFon(1.0, 3.1, -0.5, 0.0, 0.0, 0.0, 0.3, 0.9, 0.3, 0.5, 0.25, 0.25, 0.27, RenderMaterialMetal)
-	RenderPartDrawFon(1.0, 3.6 - stroke, -0.5, 0.0, 0.0, 0.0, 0.14, 1.0, 0.14, 0.5, 0.7, 0.7, 0.72, RenderMaterialMetal)
+	render.RenderPartDrawFon(-1.0, 3.1, -0.5, 0.0, 0.0, 0.0, 0.3, 0.9, 0.3, 0.5, 0.25, 0.25, 0.27, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(-1.0, 3.6 + stroke, -0.5, 0.0, 0.0, 0.0, 0.14, 1.0, 0.14, 0.5, 0.7, 0.7, 0.72, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(1.0, 3.1, -0.5, 0.0, 0.0, 0.0, 0.3, 0.9, 0.3, 0.5, 0.25, 0.25, 0.27, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(1.0, 3.6 - stroke, -0.5, 0.0, 0.0, 0.0, 0.14, 1.0, 0.14, 0.5, 0.7, 0.7, 0.72, state.RenderMaterialMetal)
 	// pipes down into the floor and up into the ceiling
-	RenderPartDrawFon(-1.4, 0.0, -1.0, 0.0, 0.0, 0.0, 0.3, 3.4, 0.3, 0.5, 0.34, 0.2, 0.12, RenderMaterialMetal)
-	RenderPartDrawFon(1.4, 0.0, -1.0, 0.0, 0.0, 0.0, 0.3, 3.4, 0.3, 0.5, 0.34, 0.2, 0.12, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 4.2, 0.0, 0.0, 0.0, 0.0, 0.35, 2.4, 0.35, 0.5, 0.34, 0.2, 0.12, RenderMaterialMetal)
+	render.RenderPartDrawFon(-1.4, 0.0, -1.0, 0.0, 0.0, 0.0, 0.3, 3.4, 0.3, 0.5, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(1.4, 0.0, -1.0, 0.0, 0.0, 0.0, 0.3, 3.4, 0.3, 0.5, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 4.2, 0.0, 0.0, 0.0, 0.0, 0.35, 2.4, 0.35, 0.5, 0.34, 0.2, 0.12, state.RenderMaterialMetal)
 	// the dial panel with a red star plate, and the hatch below the window
-	RenderPartDrawFon(1.0, 0.9, 1.25, 0.0, -0.3, 0.0, 0.6, 0.5, 0.1, 0.5, 0.2, 0.2, 0.2, RenderMaterialMetal)
+	render.RenderPartDrawFon(1.0, 0.9, 1.25, 0.0, -0.3, 0.0, 0.6, 0.5, 0.1, 0.5, 0.2, 0.2, 0.2, state.RenderMaterialMetal)
 	var needle f32 = 0.0
 	if !broken {
 		needle = f32.sin(time * 7.0) * 0.6
 	}
-	RenderPartDrawFon(0.9, 1.2, 1.31, 0.0, -0.3, needle, 0.02, 0.14, 0.01, 0.0, 1.0, 0.85, 0.4, RenderMaterialGlow)
-	RenderPartDrawFon(1.12, 1.2, 1.28, 0.0, -0.3, 0.0, 0.12, 0.12, 0.01, 0.0, 0.85, 0.1, 0.08, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, 0.05, 1.22, 0.0, 0.0, 0.0, 1.1, 0.5, 0.1, 0.5, 0.18, 0.18, 0.18, RenderMaterialMetal)
-	RenderPartDrawFon(0.0, 0.32, 1.28, 0.0, 0.0, 0.0, 0.8, 0.06, 0.04, 0.0, 0.5, 0.5, 0.48, RenderMaterialMetal)
+	render.RenderPartDrawFon(0.9, 1.2, 1.31, 0.0, -0.3, needle, 0.02, 0.14, 0.01, 0.0, 1.0, 0.85, 0.4, state.RenderMaterialGlow)
+	render.RenderPartDrawFon(1.12, 1.2, 1.28, 0.0, -0.3, 0.0, 0.12, 0.12, 0.01, 0.0, 0.85, 0.1, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.05, 1.22, 0.0, 0.0, 0.0, 1.1, 0.5, 0.1, 0.5, 0.18, 0.18, 0.18, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.32, 1.28, 0.0, 0.0, 0.0, 0.8, 0.06, 0.04, 0.0, 0.5, 0.5, 0.48, state.RenderMaterialMetal)
 }

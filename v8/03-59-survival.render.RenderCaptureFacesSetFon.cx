@@ -1,7 +1,9 @@
-package main
+package render
+
+import "state"
 
 func RenderCaptureFacesSetFon(first i32, count i32) {
-	global survivalState
-	survivalState.shared.captureFaceFirst = first
-	survivalState.shared.captureFaceCount = count
+	global state.survivalState
+	state.survivalState.shared.captureFaceFirst = first
+	state.survivalState.shared.captureFaceCount = count
 }

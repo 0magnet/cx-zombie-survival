@@ -1,0 +1,5 @@
+package state
+
+// survivalState is the one state instance, which main owns (R12).
+// task 00272 R07
+var survivalState SurvivalState

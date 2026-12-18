@@ -1,44 +1,47 @@
-package main
+package world
+
+import "render"
+import "state"
 
 import "sys/gl"
 
 // worldMeshBuild captures the ground and every solid into the world mesh.
 // The city never moves, so it is built once and drawn in one call.
 func WorldMeshBuildFon() {
-	global survivalState
+	global state.survivalState
 	var captureBeginEmpty []ui8
-	survivalState.shared.capture.bytes = captureBeginEmpty
-	survivalState.shared.capture.vertices = 0
-	survivalState.shared.capture.on = true
-	RenderObjectSetFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false)
+	state.survivalState.shared.capture.bytes = captureBeginEmpty
+	state.survivalState.shared.capture.vertices = 0
+	state.survivalState.shared.capture.on = true
+	render.RenderObjectSetFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false)
 	// the land ends at the shore; beyond it the bay, its floor 6 m down.
 	// The land is four slabs round the hole of the kiosk stairwell.
 	var landEdge f32 = -300.0
-	RenderPartDrawFon((landEdge + SiteCluesKioskStairsX0) * 0.5, -0.5, (SiteCoastShoreZ + landEdge) * 0.5, 0.0, 0.0, 0.0, SiteCluesKioskStairsX0 - landEdge, 1.0, SiteCoastShoreZ - landEdge, 0.0, 0.46, 0.44, 0.41, RenderMaterialPavement)
-	RenderPartDrawFon((SiteCluesKioskStairsX1 + 300.0) * 0.5, -0.5, (SiteCoastShoreZ + landEdge) * 0.5, 0.0, 0.0, 0.0, 300.0 - SiteCluesKioskStairsX1, 1.0, SiteCoastShoreZ - landEdge, 0.0, 0.46, 0.44, 0.41, RenderMaterialPavement)
-	RenderPartDrawFon((SiteCluesKioskStairsX0 + SiteCluesKioskStairsX1) * 0.5, -0.5, (landEdge + SiteCluesKioskStairsZ0) * 0.5, 0.0, 0.0, 0.0, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0, 1.0, SiteCluesKioskStairsZ0 - landEdge, 0.0, 0.46, 0.44, 0.41, RenderMaterialPavement)
-	RenderPartDrawFon((SiteCluesKioskStairsX0 + SiteCluesKioskStairsX1) * 0.5, -0.5, (SiteCluesKioskStairsZ1 + SiteCoastShoreZ) * 0.5, 0.0, 0.0, 0.0, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0, 1.0, SiteCoastShoreZ - SiteCluesKioskStairsZ1, 0.0, 0.46, 0.44, 0.41, RenderMaterialPavement)
-	RenderPartDrawFon(0.0, -6.5, (SiteCoastShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 1.0, 300.0 - SiteCoastShoreZ, 0.0, 0.2, 0.2, 0.18, RenderMaterialPlain)
-	RenderPartDrawFon(0.0, SiteCoastWaterY - 0.06, (SiteCoastShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 0.12, 300.0 - SiteCoastShoreZ, 0.0, 0.1, 0.13, 0.12, RenderMaterialWater)
+	render.RenderPartDrawFon((landEdge + state.SiteCluesKioskStairsX0) * 0.5, -0.5, (state.SiteCoastShoreZ + landEdge) * 0.5, 0.0, 0.0, 0.0, state.SiteCluesKioskStairsX0 - landEdge, 1.0, state.SiteCoastShoreZ - landEdge, 0.0, 0.46, 0.44, 0.41, state.RenderMaterialPavement)
+	render.RenderPartDrawFon((state.SiteCluesKioskStairsX1 + 300.0) * 0.5, -0.5, (state.SiteCoastShoreZ + landEdge) * 0.5, 0.0, 0.0, 0.0, 300.0 - state.SiteCluesKioskStairsX1, 1.0, state.SiteCoastShoreZ - landEdge, 0.0, 0.46, 0.44, 0.41, state.RenderMaterialPavement)
+	render.RenderPartDrawFon((state.SiteCluesKioskStairsX0 + state.SiteCluesKioskStairsX1) * 0.5, -0.5, (landEdge + state.SiteCluesKioskStairsZ0) * 0.5, 0.0, 0.0, 0.0, state.SiteCluesKioskStairsX1 - state.SiteCluesKioskStairsX0, 1.0, state.SiteCluesKioskStairsZ0 - landEdge, 0.0, 0.46, 0.44, 0.41, state.RenderMaterialPavement)
+	render.RenderPartDrawFon((state.SiteCluesKioskStairsX0 + state.SiteCluesKioskStairsX1) * 0.5, -0.5, (state.SiteCluesKioskStairsZ1 + state.SiteCoastShoreZ) * 0.5, 0.0, 0.0, 0.0, state.SiteCluesKioskStairsX1 - state.SiteCluesKioskStairsX0, 1.0, state.SiteCoastShoreZ - state.SiteCluesKioskStairsZ1, 0.0, 0.46, 0.44, 0.41, state.RenderMaterialPavement)
+	render.RenderPartDrawFon(0.0, -6.5, (state.SiteCoastShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 1.0, 300.0 - state.SiteCoastShoreZ, 0.0, 0.2, 0.2, 0.18, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, state.SiteCoastWaterY - 0.06, (state.SiteCoastShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 0.12, 300.0 - state.SiteCoastShoreZ, 0.0, 0.1, 0.13, 0.12, state.RenderMaterialWater)
 	var i i32
-	for i = 0; i < survivalState.area.solidCount; i++ {
-		var centerX f32 = (survivalState.area.solids[i].x0 + survivalState.area.solids[i].x1) * 0.5
-		var centerZ f32 = (survivalState.area.solids[i].z0 + survivalState.area.solids[i].z1) * 0.5
+	for i = 0; i < state.survivalState.area.solidCount; i++ {
+		var centerX f32 = (state.survivalState.area.solids[i].x0 + state.survivalState.area.solids[i].x1) * 0.5
+		var centerZ f32 = (state.survivalState.area.solids[i].z0 + state.survivalState.area.solids[i].z1) * 0.5
 		WorldSolidDrawFon(i, centerX, centerZ, 0.0)
 	}
 	// uploads what was captured as the world mesh.
-	survivalState.shared.capture.on = false
-	survivalState.shared.renderer.worldArray = gl.GenVertexArrays(1, 0)
-	gl.BindVertexArray(survivalState.shared.renderer.worldArray)
-	survivalState.shared.renderer.worldBuffer = gl.GenBuffers(1, 0)
-	gl.BindBuffer(gl.ARRAY_BUFFER, survivalState.shared.renderer.worldBuffer)
-	gl.BufferData(gl.ARRAY_BUFFER, len(survivalState.shared.capture.bytes), survivalState.shared.capture.bytes, gl.STATIC_DRAW)
+	state.survivalState.shared.capture.on = false
+	state.survivalState.shared.renderer.worldArray = gl.GenVertexArrays(1, 0)
+	gl.BindVertexArray(state.survivalState.shared.renderer.worldArray)
+	state.survivalState.shared.renderer.worldBuffer = gl.GenBuffers(1, 0)
+	gl.BindBuffer(gl.ARRAY_BUFFER, state.survivalState.shared.renderer.worldBuffer)
+	gl.BufferData(gl.ARRAY_BUFFER, len(state.survivalState.shared.capture.bytes), state.survivalState.shared.capture.bytes, gl.STATIC_DRAW)
 	gl.EnableVertexAttribArray(0)
 	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 16, 0)
 	gl.EnableVertexAttribArray(1)
 	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 16, 12)
-	survivalState.shared.renderer.worldVertices = survivalState.shared.capture.vertices
+	state.survivalState.shared.renderer.worldVertices = state.survivalState.shared.capture.vertices
 	var empty []ui8
-	survivalState.shared.capture.bytes = empty
-	gl.BindVertexArray(survivalState.shared.renderer.vertexArray)
+	state.survivalState.shared.capture.bytes = empty
+	gl.BindVertexArray(state.survivalState.shared.renderer.vertexArray)
 }

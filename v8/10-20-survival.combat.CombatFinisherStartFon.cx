@@ -1,33 +1,38 @@
-package main
+package combat
+
+import "math"
+import "player"
+import "state"
+import "world"
 
 // finisherStart grabs a weak zombie for a finisher. The kinds take turns.
 func CombatFinisherStartFon(i i32) {
-	global survivalState
-	survivalState.shared.player.state = PlayerStateFinisher
-	survivalState.shared.player.stateTime = 0.0
-	survivalState.shared.player.finisherTarget = i
-	survivalState.shared.player.finisherKind = survivalState.shared.player.finisherNext
-	survivalState.shared.player.finisherNext = (survivalState.shared.player.finisherNext + 1) % CombatFinisherCount
-	printf("@ev finisher %d\n", survivalState.shared.player.finisherKind)
-	survivalState.shared.player.swing = -1.0
-	survivalState.shared.player.radioOut = false
-	survivalState.shared.player.vx = 0.0
-	survivalState.shared.player.vz = 0.0
-	survivalState.area.zombies[i].state = NpcZombieHeld
-	survivalState.area.zombies[i].stateTime = 0.0
+	global state.survivalState
+	state.survivalState.shared.player.state = state.PlayerStateFinisher
+	state.survivalState.shared.player.stateTime = 0.0
+	state.survivalState.shared.player.finisherTarget = i
+	state.survivalState.shared.player.finisherKind = state.survivalState.shared.player.finisherNext
+	state.survivalState.shared.player.finisherNext = (state.survivalState.shared.player.finisherNext + 1) % state.CombatFinisherCount
+	printf("@ev finisher %d\n", state.survivalState.shared.player.finisherKind)
+	state.survivalState.shared.player.swing = -1.0
+	state.survivalState.shared.player.radioOut = false
+	state.survivalState.shared.player.vx = 0.0
+	state.survivalState.shared.player.vz = 0.0
+	state.survivalState.area.zombies[i].state = state.NpcZombieHeld
+	state.survivalState.area.zombies[i].stateTime = 0.0
 	// Put the zombie close in front, facing the player. v4: not into a
 	// wall, where neither of them could move again.
-	fx := PlayerForwardXFof()
-	fz := PlayerForwardZFof()
-	var room f32 = WorldRayHitDistanceFof(survivalState.shared.player.x, survivalState.shared.player.y + 1.0, survivalState.shared.player.z, fx, 0.0, fz, 3.0)
-	var hold f32 = MathClampFof(room - 0.32, 0.6, 1.1)
-	survivalState.shared.player.finisherRoom = room
-	survivalState.area.zombies[i].x = survivalState.shared.player.x + fx * hold
-	survivalState.area.zombies[i].z = survivalState.shared.player.z + fz * hold
-	survivalState.area.zombies[i].y = survivalState.shared.player.y
-	survivalState.area.zombies[i].yaw = MathYawTowardFof(0.0 - fx, 0.0 - fz)
-	survivalState.shared.player.fromY = survivalState.shared.player.pitch
-	survivalState.shared.player.fromX = survivalState.shared.player.x
-	survivalState.shared.player.fromZ = survivalState.shared.player.z
+	var fx f32 = player.PlayerForwardXFof()
+	var fz f32 = player.PlayerForwardZFof()
+	var room f32 = world.WorldRayHitDistanceFof(state.survivalState.shared.player.x, state.survivalState.shared.player.y + 1.0, state.survivalState.shared.player.z, fx, 0.0, fz, 3.0)
+	var hold f32 = math.MathClampFof(room - 0.32, 0.6, 1.1)
+	state.survivalState.shared.player.finisherRoom = room
+	state.survivalState.area.zombies[i].x = state.survivalState.shared.player.x + fx * hold
+	state.survivalState.area.zombies[i].z = state.survivalState.shared.player.z + fz * hold
+	state.survivalState.area.zombies[i].y = state.survivalState.shared.player.y
+	state.survivalState.area.zombies[i].yaw = math.MathYawTowardFof(0.0 - fx, 0.0 - fz)
+	state.survivalState.shared.player.fromY = state.survivalState.shared.player.pitch
+	state.survivalState.shared.player.fromX = state.survivalState.shared.player.x
+	state.survivalState.shared.player.fromZ = state.survivalState.shared.player.z
 	printf("@sfx groan\n")
 }

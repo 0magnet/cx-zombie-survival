@@ -1,7 +1,9 @@
-package main
+package npc
+
+import "state"
 
 func NpcSurvivorSayFon(i i32, line i32) {
-	global survivalState
-	SurvivalStateRequestPushFon(SurvivalStateRequestKindSay, SurvivalSaySurvivor, false, 0.0, 0.0, 0.0, 0.0, 0.0, line)
-	survivalState.area.survivors[i].sayWait = 3.5
+	global state.survivalState
+	state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindSay, state.SurvivalSaySurvivor, false, 0.0, 0.0, 0.0, 0.0, 0.0, line)
+	state.survivalState.area.survivors[i].sayWait = 3.5
 }

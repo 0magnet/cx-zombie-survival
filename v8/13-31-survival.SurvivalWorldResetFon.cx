@@ -1,81 +1,85 @@
 package main
 
+import "npc"
+import "state"
+import "world"
+
 func SurvivalWorldResetFon() {
-	global survivalState
-	survivalState.area.zombieCount = 0
+	global state.survivalState
+	state.survivalState.area.zombieCount = 0
 	// around the gas station and the garage where the survivor waits
-	NpcZombieAddFon(30.0, 31.5, 0)
-	NpcZombieAddFon(36.0, 32.0, 3)
-	NpcZombieAddFon(41.0, 32.5, 6)
-	NpcZombieAddFon(46.0, 31.8, 1)
-	NpcZombieAddFon(49.5, 22.0, 4)
-	NpcZombieAddFon(33.0, 12.0, 2)
-	NpcZombieAddFon(42.0, 12.0, 7)
-	NpcZombieAddFon(24.0, 19.0, 5)
-	NpcZombieAddFon(19.0, 25.5, 3)
+	npc.NpcZombieAddFon(30.0, 31.5, 0)
+	npc.NpcZombieAddFon(36.0, 32.0, 3)
+	npc.NpcZombieAddFon(41.0, 32.5, 6)
+	npc.NpcZombieAddFon(46.0, 31.8, 1)
+	npc.NpcZombieAddFon(49.5, 22.0, 4)
+	npc.NpcZombieAddFon(33.0, 12.0, 2)
+	npc.NpcZombieAddFon(42.0, 12.0, 7)
+	npc.NpcZombieAddFon(24.0, 19.0, 5)
+	npc.NpcZombieAddFon(19.0, 25.5, 3)
 	// the crossing and the avenues
-	NpcZombieAddFon(1.0, 2.0, 0)
-	NpcZombieAddFon(-3.0, -4.0, 4)
-	NpcZombieAddFon(4.0, -9.0, 1)
-	NpcZombieAddFon(-2.0, 24.0, 5)
-	NpcZombieAddFon(2.5, 40.0, 2)
-	NpcZombieAddFon(-20.0, 1.0, 6)
-	NpcZombieAddFon(-40.0, -3.0, 7)
-	NpcZombieAddFon(18.0, 2.0, 3)
-	NpcZombieAddFon(40.0, -2.0, 0)
+	npc.NpcZombieAddFon(1.0, 2.0, 0)
+	npc.NpcZombieAddFon(-3.0, -4.0, 4)
+	npc.NpcZombieAddFon(4.0, -9.0, 1)
+	npc.NpcZombieAddFon(-2.0, 24.0, 5)
+	npc.NpcZombieAddFon(2.5, 40.0, 2)
+	npc.NpcZombieAddFon(-20.0, 1.0, 6)
+	npc.NpcZombieAddFon(-40.0, -3.0, 7)
+	npc.NpcZombieAddFon(18.0, 2.0, 3)
+	npc.NpcZombieAddFon(40.0, -2.0, 0)
 	// at the foot of the tower
-	NpcZombieAddFon(-36.0, -16.6, 1)
-	NpcZombieAddFon(-21.0, -16.4, 4)
-	NpcZombieAddFon(-12.0, -7.6, 5)
+	npc.NpcZombieAddFon(-36.0, -16.6, 1)
+	npc.NpcZombieAddFon(-21.0, -16.4, 4)
+	npc.NpcZombieAddFon(-12.0, -7.6, 5)
 	// the ring road and the park
-	NpcZombieAddFon(58.0, 0.0, 2)
-	NpcZombieAddFon(56.0, 34.0, 6)
-	NpcZombieAddFon(-58.0, 12.0, 3)
-	NpcZombieAddFon(-20.0, 58.0, 7)
-	NpcZombieAddFon(24.0, 58.0, 0)
-	NpcZombieAddFon(40.0, -18.0, 1)
-	NpcZombieAddFon(46.0, -24.0, 4)
-	NpcZombieAddFon(20.0, -58.0, 5)
-	NpcZombieAddFon(-30.0, -58.0, 2)
+	npc.NpcZombieAddFon(58.0, 0.0, 2)
+	npc.NpcZombieAddFon(56.0, 34.0, 6)
+	npc.NpcZombieAddFon(-58.0, 12.0, 3)
+	npc.NpcZombieAddFon(-20.0, 58.0, 7)
+	npc.NpcZombieAddFon(24.0, 58.0, 0)
+	npc.NpcZombieAddFon(40.0, -18.0, 1)
+	npc.NpcZombieAddFon(46.0, -24.0, 4)
+	npc.NpcZombieAddFon(20.0, -58.0, 5)
+	npc.NpcZombieAddFon(-30.0, -58.0, 2)
 	// the outskirts
-	NpcZombieAddFon(104.0, -4.0, 6)
-	NpcZombieAddFon(111.0, 14.0, 3)
-	NpcZombieAddFon(118.0, 4.0, 0)
-	NpcZombieAddFon(127.0, 3.0, 7)
-	NpcZombieAddFon(138.0, -7.0, 4)
-	NpcZombieAddFon(150.0, 4.0, 1)
-	NpcZombieAddFon(158.0, -18.0, 5)
-	NpcZombieAddFon(180.0, -24.0, 2)
-	NpcZombieAddFon(188.5, -32.0, 6)
-	NpcZombieAddFon(170.0, 30.0, 3)
-	NpcZombieAddFon(195.0, 0.0, 0)
+	npc.NpcZombieAddFon(104.0, -4.0, 6)
+	npc.NpcZombieAddFon(111.0, 14.0, 3)
+	npc.NpcZombieAddFon(118.0, 4.0, 0)
+	npc.NpcZombieAddFon(127.0, 3.0, 7)
+	npc.NpcZombieAddFon(138.0, -7.0, 4)
+	npc.NpcZombieAddFon(150.0, 4.0, 1)
+	npc.NpcZombieAddFon(158.0, -18.0, 5)
+	npc.NpcZombieAddFon(180.0, -24.0, 2)
+	npc.NpcZombieAddFon(188.5, -32.0, 6)
+	npc.NpcZombieAddFon(170.0, 30.0, 3)
+	npc.NpcZombieAddFon(195.0, 0.0, 0)
 	// v4: the Army base and below the street
 	// adds the zombies of the overrun corner and the wire.
-	NpcZombieAddFon(139.0, -71.0, 2)
-	NpcZombieAddFon(143.0, -76.5, 5)
-	NpcZombieAddFon(145.0, -68.0, 0)
-	NpcZombieAddFon(138.0, -80.0, 4)
-	NpcZombieAddFon(139.5, -87.0, 7)
+	npc.NpcZombieAddFon(139.0, -71.0, 2)
+	npc.NpcZombieAddFon(143.0, -76.5, 5)
+	npc.NpcZombieAddFon(145.0, -68.0, 0)
+	npc.NpcZombieAddFon(138.0, -80.0, 4)
+	npc.NpcZombieAddFon(139.5, -87.0, 7)
 	// the sewer and the tunnels below the street
-	NpcZombieAddAtFon(116.0, WorldUnderFloor, 66.0, 5)
-	NpcZombieAddAtFon(128.0, WorldUnderFloor, 69.0, 2)
-	NpcZombieAddAtFon(160.0, WorldUnderFloor, 68.3, 7)
-	NpcZombieAddAtFon(176.0, WorldUnderFloor, 59.3, 1)
-	NpcZombieAddAtFon(190.0, WorldUnderFloor, 74.0, 6)
+	npc.NpcZombieAddAtFon(116.0, state.WorldUnderFloor, 66.0, 5)
+	npc.NpcZombieAddAtFon(128.0, state.WorldUnderFloor, 69.0, 2)
+	npc.NpcZombieAddAtFon(160.0, state.WorldUnderFloor, 68.3, 7)
+	npc.NpcZombieAddAtFon(176.0, state.WorldUnderFloor, 59.3, 1)
+	npc.NpcZombieAddAtFon(190.0, state.WorldUnderFloor, 74.0, 6)
 	// reports any zombie that starts inside a solid, where
 	// it could never move. v1 had three such at the foot of the tower.
 	var i i32
-	for i = 0; i < survivalState.area.zombieCount; i++ {
-		var x f32 = survivalState.area.zombies[i].x
-		var z f32 = survivalState.area.zombies[i].z
-		if WorldSolidAtFof(x, z, 0.28, 0.45, 1.7) >= 0 {
+	for i = 0; i < state.survivalState.area.zombieCount; i++ {
+		var x f32 = state.survivalState.area.zombies[i].x
+		var z f32 = state.survivalState.area.zombies[i].z
+		if world.WorldSolidAtFof(x, z, 0.28, 0.45, 1.7) >= 0 {
 			printf("@ev stuck %d\n", i)
 		}
 	}
-	survivalState.area.axeTaken = false
-	survivalState.shared.player.weapon = PlayerWeaponKnife
-	survivalState.shared.player.ammo = 12
-	survivalState.shared.player.rifle = false
-	survivalState.shared.player.rifleAmmo = 0
-	survivalState.area.ammoTaken = false
+	state.survivalState.area.axeTaken = false
+	state.survivalState.shared.player.weapon = state.PlayerWeaponKnife
+	state.survivalState.shared.player.ammo = 12
+	state.survivalState.shared.player.rifle = false
+	state.survivalState.shared.player.rifleAmmo = 0
+	state.survivalState.area.ammoTaken = false
 }

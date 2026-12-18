@@ -1,42 +1,46 @@
-package main
+package invasion
+
+import "math"
+import "state"
+import "world"
 
 // invasionWavesUpdate counts down the line and tremor clocks and, once the
 // invasion has surfaced, sends the squads, the moles and the zeppelins.
 func InvasionWavesUpdateFon(dt f32) {
-	global survivalState
+	global state.survivalState
 	var zeppelinHeight f32 = 40.0
-	if !survivalState.area.invasion.on {
+	if !state.survivalState.area.invasion.on {
 		return
 	}
-	survivalState.area.invasion.lineWait = survivalState.area.invasion.lineWait - dt
-	if survivalState.shared.player.under {
-		survivalState.area.invasion.tremorWait = survivalState.area.invasion.tremorWait - dt
-		if survivalState.area.invasion.tremorWait <= 0.0 {
-			survivalState.area.invasion.tremorWait = 9.0
-			survivalState.shared.player.shake = 1.6
+	state.survivalState.area.invasion.lineWait = state.survivalState.area.invasion.lineWait - dt
+	if state.survivalState.shared.player.under {
+		state.survivalState.area.invasion.tremorWait = state.survivalState.area.invasion.tremorWait - dt
+		if state.survivalState.area.invasion.tremorWait <= 0.0 {
+			state.survivalState.area.invasion.tremorWait = 9.0
+			state.survivalState.shared.player.shake = 1.6
 			printf("@sfx rumble\n")
 			printf("@ev invasion tremor\n")
 		}
 		return
 	}
-	if survivalState.shared.player.state == PlayerStateDead {
+	if state.survivalState.shared.player.state == state.PlayerStateDead {
 		return
 	}
-	if !survivalState.area.invasion.surfaced {
-		survivalState.area.invasion.surfaced = true
-		survivalState.area.invasion.squadWait = f32.min(survivalState.area.invasion.squadWait, 2.0)
-		survivalState.area.invasion.moleWait = f32.min(survivalState.area.invasion.moleWait, 5.0)
-		survivalState.area.invasion.zeppelinWait = f32.min(survivalState.area.invasion.zeppelinWait, 2.5)
+	if !state.survivalState.area.invasion.surfaced {
+		state.survivalState.area.invasion.surfaced = true
+		state.survivalState.area.invasion.squadWait = f32.min(state.survivalState.area.invasion.squadWait, 2.0)
+		state.survivalState.area.invasion.moleWait = f32.min(state.survivalState.area.invasion.moleWait, 5.0)
+		state.survivalState.area.invasion.zeppelinWait = f32.min(state.survivalState.area.invasion.zeppelinWait, 2.5)
 		printf("@ev invasion surface\n")
 		printf("@say Red stars everywhere. Soldiers in the streets, tanks out of the ground, airships overhead. It was never about the zombies.\n")
 	}
-	if survivalState.area.invasion.defeated {
+	if state.survivalState.area.invasion.defeated {
 		return
 	}
-	survivalState.area.invasion.squadWait = survivalState.area.invasion.squadWait - dt
-	if survivalState.area.invasion.squadWait <= 0.0 {
-		survivalState.area.invasion.squadWait = 10.0
-		if InvasionTroopersActiveFof() <= InvasionTrooperMax - 4 {
+	state.survivalState.area.invasion.squadWait = state.survivalState.area.invasion.squadWait - dt
+	if state.survivalState.area.invasion.squadWait <= 0.0 {
+		state.survivalState.area.invasion.squadWait = 10.0
+		if InvasionTroopersActiveFof() <= state.InvasionTrooperMax - 4 {
 			// finds a free place on the street between near and far from
 			// the player, clear for a body of the given radius, or ok false.
 			var spotX f32
@@ -44,12 +48,12 @@ func InvasionWavesUpdateFon(dt f32) {
 			var spotFound bool
 			var tries i32
 			for tries = 0; !spotFound && tries < 6; tries++ {
-				var a f32 = MathRandomBetweenFon(0.0 - MathPi, MathPi)
-				var d f32 = MathRandomBetweenFon(26.0, 38.0)
-				var x f32 = survivalState.shared.player.x + f32.sin(a) * d
-				var z f32 = survivalState.shared.player.z + f32.cos(a) * d
-				if x > WorldMapMinX + 4.0 && x < WorldMapMaxX - 4.0 && z > WorldMapMinZ + 4.0 && z < SiteCoastShoreZ - 2.0 {
-					if WorldSolidAtFof(x, z, 0.5, 0.05, 3.0) < 0 {
+				var a f32 = math.MathRandomBetweenFon(0.0 - state.MathPi, state.MathPi)
+				var d f32 = math.MathRandomBetweenFon(26.0, 38.0)
+				var x f32 = state.survivalState.shared.player.x + f32.sin(a) * d
+				var z f32 = state.survivalState.shared.player.z + f32.cos(a) * d
+				if x > state.WorldMapMinX + 4.0 && x < state.WorldMapMaxX - 4.0 && z > state.WorldMapMinZ + 4.0 && z < state.SiteCoastShoreZ - 2.0 {
+					if world.WorldSolidAtFof(x, z, 0.5, 0.05, 3.0) < 0 {
 						spotX = x
 						spotZ = z
 						spotFound = true
@@ -64,7 +68,7 @@ func InvasionWavesUpdateFon(dt f32) {
 				var k i32
 				for k = 0; k < 3; k++ {
 					var tx f32 = x + i32.f32(k - 1) * 1.6
-					if WorldSolidAtFof(tx, z, 0.3, 0.05, 1.8) < 0 && InvasionTrooperSlotFof() >= 0 {
+					if world.WorldSolidAtFof(tx, z, 0.3, 0.05, 1.8) < 0 && InvasionTrooperSlotFof() >= 0 {
 						InvasionTrooperAddFon(tx, z)
 						n++
 					}
@@ -73,24 +77,24 @@ func InvasionWavesUpdateFon(dt f32) {
 			}
 		}
 	}
-	survivalState.area.invasion.moleWait = survivalState.area.invasion.moleWait - dt
-	if survivalState.area.invasion.moleWait <= 0.0 {
-		survivalState.area.invasion.moleWait = 24.0
+	state.survivalState.area.invasion.moleWait = state.survivalState.area.invasion.moleWait - dt
+	if state.survivalState.area.invasion.moleWait <= 0.0 {
+		state.survivalState.area.invasion.moleWait = 24.0
 		var moleSpawnDone bool
 		var k i32
-		for k = 0; !moleSpawnDone && k < InvasionMoleMax; k++ {
-			if survivalState.area.moles[k].state == InvasionMoleNone || (survivalState.area.moles[k].state == InvasionMoleWreck && survivalState.area.moles[k].t > 20.0) {
+		for k = 0; !moleSpawnDone && k < state.InvasionMoleMax; k++ {
+			if state.survivalState.area.moles[k].state == state.InvasionMoleNone || (state.survivalState.area.moles[k].state == state.InvasionMoleWreck && state.survivalState.area.moles[k].t > 20.0) {
 				var spotX f32
 				var spotZ f32
 				var spotFound bool
 				var tries i32
 				for tries = 0; !spotFound && tries < 6; tries++ {
-					var a f32 = MathRandomBetweenFon(0.0 - MathPi, MathPi)
-					var d f32 = MathRandomBetweenFon(16.0, 26.0)
-					var x f32 = survivalState.shared.player.x + f32.sin(a) * d
-					var z f32 = survivalState.shared.player.z + f32.cos(a) * d
-					if x > WorldMapMinX + 4.0 && x < WorldMapMaxX - 4.0 && z > WorldMapMinZ + 4.0 && z < SiteCoastShoreZ - 2.0 {
-						if WorldSolidAtFof(x, z, 1.0, 0.05, 3.0) < 0 {
+					var a f32 = math.MathRandomBetweenFon(0.0 - state.MathPi, state.MathPi)
+					var d f32 = math.MathRandomBetweenFon(16.0, 26.0)
+					var x f32 = state.survivalState.shared.player.x + f32.sin(a) * d
+					var z f32 = state.survivalState.shared.player.z + f32.cos(a) * d
+					if x > state.WorldMapMinX + 4.0 && x < state.WorldMapMaxX - 4.0 && z > state.WorldMapMinZ + 4.0 && z < state.SiteCoastShoreZ - 2.0 {
+						if world.WorldSolidAtFof(x, z, 1.0, 0.05, 3.0) < 0 {
 							spotX = x
 							spotZ = z
 							spotFound = true
@@ -104,11 +108,11 @@ func InvasionWavesUpdateFon(dt f32) {
 					moleSpawnDone = true
 				}
 				if !moleSpawnDone {
-					if WorldSolidAtFof(x + 1.8, z, 1.0, 0.05, 3.0) >= 0 || WorldSolidAtFof(x - 1.8, z, 1.0, 0.05, 3.0) >= 0 || WorldSolidAtFof(x, z + 1.8, 1.0, 0.05, 3.0) >= 0 || WorldSolidAtFof(x, z - 1.8, 1.0, 0.05, 3.0) >= 0 {
+					if world.WorldSolidAtFof(x + 1.8, z, 1.0, 0.05, 3.0) >= 0 || world.WorldSolidAtFof(x - 1.8, z, 1.0, 0.05, 3.0) >= 0 || world.WorldSolidAtFof(x, z + 1.8, 1.0, 0.05, 3.0) >= 0 || world.WorldSolidAtFof(x, z - 1.8, 1.0, 0.05, 3.0) >= 0 {
 						moleSpawnDone = true
 					}
 					if !moleSpawnDone {
-						survivalState.area.moles[k] = InvasionMole{x: x, y: -3.4, z: z, yaw: MathRandomBetweenFon(0.0 - MathPi, MathPi), pitch: -0.9, hp: InvasionMoleHealth, state: InvasionMoleDig, t: 0.0, shotWait: 3.0}
+						state.survivalState.area.moles[k] = state.InvasionMole{x: x, y: -3.4, z: z, yaw: math.MathRandomBetweenFon(0.0 - state.MathPi, state.MathPi), pitch: -0.9, hp: state.InvasionMoleHealth, state: state.InvasionMoleDig, t: 0.0, shotWait: 3.0}
 						printf("@sfx rumble\n")
 						printf("@ev mole dig %d\n", k)
 						moleSpawnDone = true
@@ -117,17 +121,17 @@ func InvasionWavesUpdateFon(dt f32) {
 			}
 		}
 	}
-	survivalState.area.invasion.zeppelinWait = survivalState.area.invasion.zeppelinWait - dt
-	if survivalState.area.invasion.zeppelinWait <= 0.0 {
-		survivalState.area.invasion.zeppelinWait = 22.0
+	state.survivalState.area.invasion.zeppelinWait = state.survivalState.area.invasion.zeppelinWait - dt
+	if state.survivalState.area.invasion.zeppelinWait <= 0.0 {
+		state.survivalState.area.invasion.zeppelinWait = 22.0
 		var zeppelinSpawnDone bool
 		var k i32
-		for k = 0; !zeppelinSpawnDone && k < InvasionZeppelinMax; k++ {
-			if survivalState.area.zeppelins[k].state == InvasionZeppelinNone || (survivalState.area.zeppelins[k].state == InvasionZeppelinWreck && survivalState.area.zeppelins[k].t > 25.0) {
-				var a f32 = MathRandomBetweenFon(0.0 - MathPi, MathPi)
-				var x f32 = survivalState.shared.player.x - f32.sin(a) * 95.0
-				var z f32 = survivalState.shared.player.z - f32.cos(a) * 95.0
-				survivalState.area.zeppelins[k] = InvasionZeppelin{x: x, y: zeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: InvasionZeppelinHealth, state: InvasionZeppelinFly, t: 0.0, bombs: InvasionZeppelinBombLoad, speed: 7.5}
+		for k = 0; !zeppelinSpawnDone && k < state.InvasionZeppelinMax; k++ {
+			if state.survivalState.area.zeppelins[k].state == state.InvasionZeppelinNone || (state.survivalState.area.zeppelins[k].state == state.InvasionZeppelinWreck && state.survivalState.area.zeppelins[k].t > 25.0) {
+				var a f32 = math.MathRandomBetweenFon(0.0 - state.MathPi, state.MathPi)
+				var x f32 = state.survivalState.shared.player.x - f32.sin(a) * 95.0
+				var z f32 = state.survivalState.shared.player.z - f32.cos(a) * 95.0
+				state.survivalState.area.zeppelins[k] = state.InvasionZeppelin{x: x, y: zeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: state.InvasionZeppelinHealth, state: state.InvasionZeppelinFly, t: 0.0, bombs: state.InvasionZeppelinBombLoad, speed: 7.5}
 				printf("@ev zeppelin %d\n", k)
 				zeppelinSpawnDone = true
 			}

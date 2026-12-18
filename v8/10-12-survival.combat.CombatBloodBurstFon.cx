@@ -1,8 +1,11 @@
-package main
+package combat
+
+import "math"
+import "state"
 
 func CombatBloodBurstFon(x f32, y f32, z f32, count i32, force f32) {
 	var i i32
 	for i = 0; i < count; i++ {
-		CombatParticleAddFon(x, y, z, MathRandomBetweenFon(0.0 - force, force), MathRandomBetweenFon(0.5, force * 1.6), MathRandomBetweenFon(0.0 - force, force), MathRandomBetweenFon(0.6, 1.4), MathRandomBetweenFon(0.04, 0.1), MathRandomBetweenFon(0.35, 0.55), 0.02, 0.03, RenderMaterialBlood)
+		CombatParticleAddFon(x, y, z, math.MathRandomBetweenFon(0.0 - force, force), math.MathRandomBetweenFon(0.5, force * 1.6), math.MathRandomBetweenFon(0.0 - force, force), math.MathRandomBetweenFon(0.6, 1.4), math.MathRandomBetweenFon(0.04, 0.1), math.MathRandomBetweenFon(0.35, 0.55), 0.02, 0.03, state.RenderMaterialBlood)
 	}
 }
