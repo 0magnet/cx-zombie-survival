@@ -110,3 +110,5 @@ Other tasks (bugs, features)
 - 261217-00264-rally-gunship-strike: Gunships strafe and blow up the march
 - 261217-00265-rig-airbase: The oil platform is the airbase
 - 261217-00266-attack-music: Original patriotic rock track for the attack
+- 261218-00273-player-hitscan-tracer: Player shots hit at once, with a tracer and impact effects
+- 261218-00274-enemy-projectile-hit-indicator: Enemy shots fly slow and visible, and the HUD shows where a hit came from
