@@ -1,6 +1,6 @@
 # Design documents and review
 
-This folder holds the design record of CX Zombie Survival and the review
+This folder holds the design record of Untitled Zombie Game and the review
 of it. The game itself stays in `v1/`, `v2/` and the versions after them,
 each saved and playable.
 

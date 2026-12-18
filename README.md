@@ -1,7 +1,7 @@
-# CX Zombie Survival
+# Untitled Zombie Game
 
-A first-person zombie survival game written in [CX](https://github.com/skycoin/skycoin-cx)
-and drawn with WebGL in the browser. The name is a working title.
+Untitled Zombie Game is a first-person zombie survival game written in [CX](https://github.com/skycoin/skycoin-cx)
+and drawn with WebGL in the browser. The title stands until the game gets a name.
 
 Play it at https://0magnet.github.io/cx-zombie-survival/
 

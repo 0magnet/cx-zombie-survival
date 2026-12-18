@@ -28,7 +28,7 @@ PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
 - [T4] The story moves in four acts. Act 1 is survival in the city. Act 2 gathers clues in the suburbs and the countryside. Act 3 goes into the sewers to the zombie farm. Act 4 is the open invasion and the push to the secret base.
 
 OPEN QUESTIONS
-- What is the game's name? "CX Zombie Survival" is a working title.
+- What is the game's name? It is "Untitled Zombie Game" for now (trading chat 6992, 2026-12-18).
 - What does the Lenin figure look like and say? His lines are Synth's to write.
 - How does the game end?
 

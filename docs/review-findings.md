@@ -98,7 +98,7 @@ Open items for Synth (the design files carry the full lists):
 1. "dsm mstic" in 6672 — still unanswered. Systematic, or something else?
 2. The protest sign texts. v2 shows placeholders from the marked list in
    `v2/signs.cx`; Synth writes them.
-3. The game's name. "CX Zombie Survival" is a working title.
+3. The game's name. Synth left the game unnamed, and since 2026-12-18 it is called "Untitled Zombie Game" (trading chat 6992).
 4. The Lenin figure: look, lines, and whether the game ends in a fight
    with him or another way.
 5. The version scopes after 6692: v4 = underground + invasion, v5 =
