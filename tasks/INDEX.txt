@@ -112,3 +112,4 @@ Other tasks (bugs, features)
 - 261217-00266-attack-music: Original patriotic rock track for the attack
 - 261218-00273-player-hitscan-tracer: Player shots hit at once, with a tracer and impact effects
 - 261218-00274-enemy-projectile-hit-indicator: Enemy shots fly slow and visible, and the HUD shows where a hit came from
+- 261218-00275-enemy-aim-cone: Enemy aim spreads in a cone, so hits depend on distance
