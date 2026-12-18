@@ -1,0 +1,11 @@
+package item
+
+import "state"
+
+// ItemCraftPickupTakeFon takes pickup k into the inventory.
+func ItemCraftPickupTakeFon(k i32) {
+	global state.survivalState
+	state.survivalState.area.pickups[k].taken = true
+	var picked i32 = state.survivalState.area.pickups[k].item
+	state.survivalState.shared.inventory[picked] = state.survivalState.shared.inventory[picked] + 1
+}

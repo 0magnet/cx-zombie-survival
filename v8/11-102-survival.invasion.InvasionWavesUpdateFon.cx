@@ -1,6 +1,7 @@
 package invasion
 
 import "math"
+import "player"
 import "state"
 import "world"
 
@@ -17,7 +18,7 @@ func InvasionWavesUpdateFon(dt f32) {
 		state.survivalState.area.invasion.tremorWait = state.survivalState.area.invasion.tremorWait - dt
 		if state.survivalState.area.invasion.tremorWait <= 0.0 {
 			state.survivalState.area.invasion.tremorWait = 9.0
-			state.survivalState.shared.player.shake = 1.6
+			player.PlayerShakeSetFon(1.6)
 			printf("@sfx rumble\n")
 			printf("@ev invasion tremor\n")
 		}

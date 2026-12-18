@@ -216,11 +216,21 @@ moved to main as `SurvivalMouseButtonEventFon`, because glfw calls it
 there. 166 `:=` declarations that name another package became typed `var` (see NAMING.md, What CX
 allows).
 
-R07 is still 1: the scan counts the state as one noun. Field by field,
-50 of the 150 state fields are written by more than one system (the
-player by 8, the zombie pool by 6), mostly by survival's scene setup.
-Step 6d gives each field one owner and sends the other writes through
-the owner's verbs or the outbox.
+Step 6d took R07 to 0. The scan reads a write to the state as a write
+to its field (`survivalState.area.zombies`), and each of the 150 fields
+now has one writer system, listed in NAMING.md. A write from a system
+above the owner became a call of an owner verb, for example
+`RenderLightPowerSetFon`, `NpcZombieRiseFon` or `PlayerPoseSetFon`. A
+write from a system below the owner became an outbox request, and the
+outbox now has 38 kinds: combat hitting a feed tank, the generator or a
+zeppelin, and the player using the boat, the bus, the bench or a
+pickup. Copies of the same code in combat, invasion and the player
+became one owner verb each (`SiteFarmTankDamageFon`,
+`VehicleBusDamageFon`). The test scenes of `SurvivalSceneLoadFon` set
+fields through one line setters of the owners. R14 no longer asks to
+inline a verb that another system calls (RULES.md, R14). The state init
+wrote its long literals with the closing brace in column 0, which hid
+its later writes from the scan. They are indented now.
 
 ## Step 7: save and load (R13)
 

@@ -2,6 +2,7 @@ package invasion
 
 import "combat"
 import "math"
+import "player"
 import "state"
 
 func InvasionTrooperDamageFon(k i32, damage f32, pushX f32, pushZ f32) {
@@ -30,7 +31,7 @@ func InvasionTrooperDamageFon(k i32, damage f32, pushX f32, pushZ f32) {
 	state.survivalState.area.troopers[k].lootRifle = state.survivalState.area.troopers[k].leader || math.MathRandomUnitFon() < trooperRifleDropChance
 	state.survivalState.area.troopers[k].t = 0.0
 	state.survivalState.area.invasion.kills++
-	state.survivalState.shared.player.kills++
+	player.PlayerKillsAddFon()
 	printf("@ev invader down %d\n", k)
 	if state.survivalState.area.troopers[k].leader {
 		state.survivalState.area.invasion.leaderAlive = false

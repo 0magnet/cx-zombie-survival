@@ -36,20 +36,11 @@ func PlayerInteractFon() {
 					// on it.
 					var dock i32 = PlayerBoatNearDockFof()
 					if dock != 0 && f32.abs(state.survivalState.area.boat.speed) <= 3.0 {
-						state.survivalState.area.boat.mounted = false
-						state.survivalState.area.boat.speed = 0.0
-						printf("@engine 0\n")
-						state.survivalState.area.boat.engineSent = 0.0
+						state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBoatDock, dock, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 						state.survivalState.shared.player.state = state.PlayerStateWalk
 						if dock == 1 {
-							state.survivalState.area.boat.x = state.SiteCoastBoatPierX
-							state.survivalState.area.boat.z = state.SiteCoastBoatPierZ
-							state.survivalState.area.boat.yaw = 0.0
 							PlayerPlaceFon(state.SiteCoastPierDockX, state.SiteCoastPierTop, state.SiteCoastPierDockZ, 0.0 - state.MathPi * 0.5, 0.0)
 						} else {
-							state.survivalState.area.boat.x = state.SiteCoastBoatRigX
-							state.survivalState.area.boat.z = state.SiteCoastBoatRigZ
-							state.survivalState.area.boat.yaw = state.MathPi * 0.5
 							PlayerPlaceFon(coastRigDockX, state.SiteCoastDockTop, coastRigDockZ, 0.0, 0.0)
 						}
 						state.survivalState.shared.player.vx = 0.0
@@ -65,10 +56,7 @@ func PlayerInteractFon() {
 		} else if !state.survivalState.shared.player.under && !state.survivalState.area.boat.mounted && state.survivalState.shared.player.y > -0.5 && state.survivalState.shared.player.y < 1.0 && math.MathLengthXZFof(state.survivalState.shared.player.x - state.survivalState.area.boat.x, state.survivalState.shared.player.z - state.survivalState.area.boat.z) < 4.2 {
 			PlayerPromptShowFon(state.SiteCoastPromptBoat)
 			if pressed {
-				state.survivalState.area.boat.mounted = true
-				state.survivalState.area.boat.lookYaw = 0.0
-				state.survivalState.area.boat.speed = 0.0
-				state.survivalState.area.boat.dock = PlayerBoatNearDockFof()
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBoatMount, PlayerBoatNearDockFof(), false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				state.survivalState.shared.player.state = state.SiteCoastStateBoat
 				state.survivalState.shared.player.stateTime = 0.0
 				state.survivalState.shared.player.radioOut = false
@@ -104,7 +92,7 @@ func PlayerInteractFon() {
 			} else if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastDrillLogX, state.SiteCoastRigDeck, state.SiteCoastDrillLogZ, 1.9) {
 				PlayerPromptShowFon(state.SiteCoastPromptDrillLog)
 				if pressed && !state.survivalState.area.story.logRead {
-					state.survivalState.area.story.logRead = true
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindLogRead, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					printf("@sfx pickup\n")
 					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindStorySay, 3, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					printf("@ev clue drill log\n")
@@ -120,7 +108,7 @@ func PlayerInteractFon() {
 				PlayerPromptShowFon(state.SiteCoastPromptBaseLiftUp)
 				if pressed {
 					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-					state.survivalState.area.story.inBase = false
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBaseLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					PlayerPlaceFon(state.SiteCoastShaftLiftX, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ - 2.8, state.MathPi, 0.0)
 					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					printf("@sfx rumble\n")
@@ -212,12 +200,7 @@ func PlayerInteractFon() {
 		PlayerPromptShowFon(state.PlayerPromptGive + tier)
 		if pressed {
 			var i i32 = companion
-			state.survivalState.shared.inventory[state.ItemCraftPan1 + tier - 1] = state.survivalState.shared.inventory[state.ItemCraftPan1 + tier - 1] - 1
-			var old i32 = state.survivalState.area.survivors[i].panTier
-			state.survivalState.area.survivors[i].panTier = tier
-			if old >= 1 {
-				state.survivalState.shared.inventory[state.ItemCraftPan1 + old - 1] = state.survivalState.shared.inventory[state.ItemCraftPan1 + old - 1] + 1
-			}
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindPanGive, i, false, 0.0, 0.0, 0.0, 0.0, 0.0, tier)
 			printf("@sfx pickup\n")
 			printf("@ev give %d %d\n", i, tier)
 			if tier == 3 {
@@ -250,9 +233,8 @@ func PlayerInteractFon() {
 		PlayerPromptShowFon(state.PlayerPromptPickup + state.survivalState.area.pickups[pickupIndex].item)
 		if pressed {
 			var k i32 = pickupIndex
-			state.survivalState.area.pickups[k].taken = true
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindPickupTake, k, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			var pickedItem i32 = state.survivalState.area.pickups[k].item
-			state.survivalState.shared.inventory[pickedItem] = state.survivalState.shared.inventory[pickedItem] + 1
 			printf("@sfx pickup\n")
 			printf("@ev pickup %d\n", pickedItem)
 			if pickedItem == state.ItemCraftCloth {
@@ -323,20 +305,11 @@ func PlayerInteractFon() {
 				// on it.
 				var dock i32 = PlayerBoatNearDockFof()
 				if dock != 0 && f32.abs(state.survivalState.area.boat.speed) <= 3.0 {
-					state.survivalState.area.boat.mounted = false
-					state.survivalState.area.boat.speed = 0.0
-					printf("@engine 0\n")
-					state.survivalState.area.boat.engineSent = 0.0
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBoatDock, dock, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 					state.survivalState.shared.player.state = state.PlayerStateWalk
 					if dock == 1 {
-						state.survivalState.area.boat.x = state.SiteCoastBoatPierX
-						state.survivalState.area.boat.z = state.SiteCoastBoatPierZ
-						state.survivalState.area.boat.yaw = 0.0
 						PlayerPlaceFon(state.SiteCoastPierDockX, state.SiteCoastPierTop, state.SiteCoastPierDockZ, 0.0 - state.MathPi * 0.5, 0.0)
 					} else {
-						state.survivalState.area.boat.x = state.SiteCoastBoatRigX
-						state.survivalState.area.boat.z = state.SiteCoastBoatRigZ
-						state.survivalState.area.boat.yaw = state.MathPi * 0.5
 						PlayerPlaceFon(coastRigDockX, state.SiteCoastDockTop, coastRigDockZ, 0.0, 0.0)
 					}
 					state.survivalState.shared.player.vx = 0.0
@@ -352,10 +325,7 @@ func PlayerInteractFon() {
 	} else if !state.survivalState.shared.player.under && !state.survivalState.area.boat.mounted && state.survivalState.shared.player.y > -0.5 && state.survivalState.shared.player.y < 1.0 && math.MathLengthXZFof(state.survivalState.shared.player.x - state.survivalState.area.boat.x, state.survivalState.shared.player.z - state.survivalState.area.boat.z) < 4.2 {
 		PlayerPromptShowFon(state.SiteCoastPromptBoat)
 		if pressed {
-			state.survivalState.area.boat.mounted = true
-			state.survivalState.area.boat.lookYaw = 0.0
-			state.survivalState.area.boat.speed = 0.0
-			state.survivalState.area.boat.dock = PlayerBoatNearDockFof()
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBoatMount, PlayerBoatNearDockFof(), false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			state.survivalState.shared.player.state = state.SiteCoastStateBoat
 			state.survivalState.shared.player.stateTime = 0.0
 			state.survivalState.shared.player.radioOut = false
@@ -391,7 +361,7 @@ func PlayerInteractFon() {
 		} else if !state.survivalState.shared.player.under && PlayerNearPointFof(state.SiteCoastDrillLogX, state.SiteCoastRigDeck, state.SiteCoastDrillLogZ, 1.9) {
 			PlayerPromptShowFon(state.SiteCoastPromptDrillLog)
 			if pressed && !state.survivalState.area.story.logRead {
-				state.survivalState.area.story.logRead = true
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindLogRead, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx pickup\n")
 				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindStorySay, 3, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@ev clue drill log\n")
@@ -407,7 +377,7 @@ func PlayerInteractFon() {
 			PlayerPromptShowFon(state.SiteCoastPromptBaseLiftUp)
 			if pressed {
 				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-				state.survivalState.area.story.inBase = false
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBaseLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				PlayerPlaceFon(state.SiteCoastShaftLiftX, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ - 2.8, state.MathPi, 0.0)
 				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsBring, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx rumble\n")
@@ -434,8 +404,7 @@ func PlayerInteractFon() {
 		if state.survivalState.shared.inventory[state.ItemCraftPlates] > 0 && !state.survivalState.area.bus.plates {
 			PlayerPromptShowFon(state.PlayerPromptBusFit)
 			if pressed {
-				state.survivalState.shared.inventory[state.ItemCraftPlates] = state.survivalState.shared.inventory[state.ItemCraftPlates] - 1
-				state.survivalState.area.bus.plates = true
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBusPlatesFit, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@sfx craft\n")
 				printf("@ev bus upgrade 1\n")
 				printf("@say Steel over every window and a grille on the windshield. Let them knock.\n")
@@ -444,10 +413,7 @@ func PlayerInteractFon() {
 		}
 		PlayerPromptShowFon(state.PlayerPromptBus)
 		if pressed {
-			state.survivalState.area.bus.mounted = true
-			state.survivalState.area.bus.lookYaw = 0.0
-			state.survivalState.area.bus.speed = 0.0
-			state.survivalState.area.bus.windowWait = 1.0
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBusMount, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			state.survivalState.shared.player.state = state.PlayerStateBus
 			state.survivalState.shared.player.stateTime = 0.0
 			state.survivalState.shared.player.radioOut = false
@@ -460,22 +426,8 @@ func PlayerInteractFon() {
 			state.survivalState.shared.player.x = PlayerBusPointXFof(2.4, 0.6)
 			state.survivalState.shared.player.z = PlayerBusPointZFof(2.4, 0.6)
 			state.survivalState.shared.player.y = 0.35
-			state.survivalState.shared.player.yaw = math.MathAngleWrapFof(state.survivalState.area.bus.yaw + state.survivalState.area.bus.lookYaw)
+			state.survivalState.shared.player.yaw = math.MathAngleWrapFof(state.survivalState.area.bus.yaw)
 			state.survivalState.shared.player.grounded = true
-			// puts the following survivors near the bus in its rows.
-			var row i32 = 0
-			var k i32
-			for k = 0; k < state.survivalState.area.survivorCount; k++ {
-				if state.survivalState.area.survivors[k].found && state.survivalState.area.survivors[k].hp > 0.0 && state.survivalState.area.survivors[k].order == state.NpcSurvivorOrderFollow {
-					if math.MathLengthXZFof(state.survivalState.area.survivors[k].x - state.survivalState.area.bus.x, state.survivalState.area.survivors[k].z - state.survivalState.area.bus.z) < 16.0 {
-						state.survivalState.area.survivors[k].riding = true
-						state.survivalState.area.survivors[k].climb = false
-						state.survivalState.area.survivors[k].row = row
-						row++
-						printf("@ev companion seat %d\n", k)
-					}
-				}
-			}
 			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindCompanionsRide, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			printf("@sfx land\n")
 			printf("@ev bus mount %d\n", math.MathBoolNumberFof(state.survivalState.area.bus.plates))
@@ -494,21 +446,7 @@ func PlayerInteractFon() {
 	if k >= 0 {
 		PlayerPromptShowFon(state.PlayerPromptClue)
 		if pressed {
-			state.survivalState.area.clueFound[k] = true
-			state.survivalState.area.cluesFound++
-			printf("@sfx pickup\n")
-			printf("@ev clue %d %d\n", k + 1, state.survivalState.area.cluesFound)
-			if k == state.SiteCluesClueManhole {
-				printf("@say The cover was pushed up from below, not pried from above. Claw marks, and grey grit like from a drill. Out past the motel the ground is said to shake.\n")
-			} else if k == state.SiteCluesClueLawn {
-				printf("@say The lawn has dropped a foot into a round hole. The ground hums under it. The Army base south of here would have felt this.\n")
-			} else if k == state.SiteCluesClueSeismograph {
-				printf("@say The seismograph trace jumps every few minutes. Pencilled on the paper: epicenter under the Larkspur St metro line, see the kiosk at the park.\n")
-			} else if k == state.SiteCluesClueBoreHole {
-				printf("@say A round hole bored clean through the tiles, smooth as glass. Tracks in the grit lead to the sewer door.\n")
-			} else {
-				printf("@say A machine that makes them. The plate on it is stamped with a red star and letters you cannot read.\n")
-			}
+			state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindClueFind, k, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 		}
 		return
 	}
@@ -561,7 +499,7 @@ func PlayerInteractFon() {
 			state.survivalState.shared.player.vy = 0.0
 			state.survivalState.shared.player.vz = 0.0
 			if state.survivalState.shared.player.under {
-				state.survivalState.area.farm.hatchOpen = true
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindFarmHatchOpen, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				state.survivalState.shared.player.x = state.SiteFarmShaftX - 1.6
 				state.survivalState.shared.player.y = 0.0
 				state.survivalState.shared.player.z = state.SiteFarmShaftZ
@@ -706,30 +644,7 @@ func PlayerInteractFon() {
 			state.survivalState.shared.recipeChoice = r
 			PlayerPromptShowFon(state.PlayerPromptCraft + r)
 			if pressed {
-				if r == state.ItemCraftRecipeBandage {
-					state.survivalState.shared.inventory[state.ItemCraftCloth] = state.survivalState.shared.inventory[state.ItemCraftCloth] - 1
-					state.survivalState.shared.inventory[state.ItemCraftBottle] = state.survivalState.shared.inventory[state.ItemCraftBottle] - 1
-					state.survivalState.shared.inventory[state.ItemCraftBandage] = state.survivalState.shared.inventory[state.ItemCraftBandage] + 1
-					printf("@say Cloth and alcohol: a bandage. B to use it.\n")
-				} else if r == state.ItemCraftRecipePanBladed {
-					state.survivalState.shared.inventory[state.ItemCraftPan1] = state.survivalState.shared.inventory[state.ItemCraftPan1] - 1
-					state.survivalState.shared.inventory[state.ItemCraftBlades] = state.survivalState.shared.inventory[state.ItemCraftBlades] - 1
-					state.survivalState.shared.inventory[state.ItemCraftPan2] = state.survivalState.shared.inventory[state.ItemCraftPan2] + 1
-					printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
-				} else if r == state.ItemCraftRecipePlates {
-					state.survivalState.shared.inventory[state.ItemCraftSteel] = state.survivalState.shared.inventory[state.ItemCraftSteel] - 2
-					state.survivalState.shared.inventory[state.ItemCraftBolts] = state.survivalState.shared.inventory[state.ItemCraftBolts] - 1
-					state.survivalState.shared.inventory[state.ItemCraftPlates] = state.survivalState.shared.inventory[state.ItemCraftPlates] + 1
-					printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
-				} else {
-					state.survivalState.shared.inventory[state.ItemCraftPan2] = state.survivalState.shared.inventory[state.ItemCraftPan2] - 1
-					state.survivalState.shared.inventory[state.ItemCraftChain] = state.survivalState.shared.inventory[state.ItemCraftChain] - 1
-					state.survivalState.shared.inventory[state.ItemCraftMotor] = state.survivalState.shared.inventory[state.ItemCraftMotor] - 1
-					state.survivalState.shared.inventory[state.ItemCraftPan3] = state.survivalState.shared.inventory[state.ItemCraftPan3] + 1
-					printf("@say A motor and a saw chain on the bladed pan: a tier 3 chainsaw pan.\n")
-				}
-				printf("@sfx craft\n")
-				printf("@ev craft %d\n", r)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindRecipeMake, r, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				state.survivalState.shared.player.prompt = -1
 			}
 		}
@@ -739,11 +654,7 @@ func PlayerInteractFon() {
 		if state.survivalState.area.glider.fuel < 95.0 && state.survivalState.shared.inventory[state.ItemCraftFuelCan] > 0 {
 			PlayerPromptShowFon(state.PlayerPromptRefuel)
 			if pressed {
-				state.survivalState.shared.inventory[state.ItemCraftFuelCan] = state.survivalState.shared.inventory[state.ItemCraftFuelCan] - 1
-				state.survivalState.area.glider.fuel = f32.min(100.0, state.survivalState.area.glider.fuel + 45.0)
-				printf("@sfx pickup\n")
-				printf("@say Fuel in the tank.\n")
-				printf("@ev refuel %d\n", f32.i32(state.survivalState.area.glider.fuel))
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindGliderRefuel, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 			}
 			return
 		}

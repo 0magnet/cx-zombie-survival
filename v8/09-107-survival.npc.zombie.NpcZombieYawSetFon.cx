@@ -1,0 +1,8 @@
+package npc
+
+import "state"
+
+func NpcZombieYawSetFon(i i32, v f32) {
+	global state.survivalState
+	state.survivalState.area.zombies[i].yaw = v
+}

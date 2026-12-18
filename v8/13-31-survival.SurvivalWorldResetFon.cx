@@ -1,12 +1,13 @@
 package main
 
 import "npc"
+import "player"
 import "state"
 import "world"
 
 func SurvivalWorldResetFon() {
 	global state.survivalState
-	state.survivalState.area.zombieCount = 0
+	npc.NpcZombiesRemoveAllFon()
 	// around the gas station and the garage where the survivor waits
 	npc.NpcZombieAddFon(30.0, 31.5, 0)
 	npc.NpcZombieAddFon(36.0, 32.0, 3)
@@ -76,10 +77,5 @@ func SurvivalWorldResetFon() {
 			printf("@ev stuck %d\n", i)
 		}
 	}
-	state.survivalState.area.axeTaken = false
-	state.survivalState.shared.player.weapon = state.PlayerWeaponKnife
-	state.survivalState.shared.player.ammo = 12
-	state.survivalState.shared.player.rifle = false
-	state.survivalState.shared.player.rifleAmmo = 0
-	state.survivalState.area.ammoTaken = false
+	player.PlayerArmsSetFon(state.PlayerWeaponKnife, 12, false, 0)
 }

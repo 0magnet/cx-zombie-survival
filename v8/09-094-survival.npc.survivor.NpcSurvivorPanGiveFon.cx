@@ -1,0 +1,16 @@
+package npc
+
+import "item"
+import "state"
+
+// NpcSurvivorPanGiveFon gives survivor i the best pan, of tier, and takes
+// back the pan she had.
+func NpcSurvivorPanGiveFon(i i32, tier i32) {
+	global state.survivalState
+	item.ItemCraftCountAddFon(state.ItemCraftPan1 + tier - 1, -1)
+	var old i32 = state.survivalState.area.survivors[i].panTier
+	state.survivalState.area.survivors[i].panTier = tier
+	if old >= 1 {
+		item.ItemCraftCountAddFon(state.ItemCraftPan1 + old - 1, 1)
+	}
+}

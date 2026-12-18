@@ -37,12 +37,7 @@ func SiteUnderGeneratorUpdateFon(dt f32) {
 	if i < 0 {
 		return
 	}
-	state.survivalState.area.zombies[i].x = state.SiteUnderGeneratorX
-	state.survivalState.area.zombies[i].y = state.WorldUnderFloor
-	state.survivalState.area.zombies[i].z = state.SiteUnderGeneratorZ - 2.2
-	state.survivalState.area.zombies[i].yaw = state.MathPi
-	state.survivalState.area.zombies[i].state = state.NpcZombieChase
-	state.survivalState.area.zombies[i].fromBelow = true
+	npc.NpcZombieRiseFon(i, state.SiteUnderGeneratorX, state.WorldUnderFloor, state.SiteUnderGeneratorZ - 2.2, state.MathPi)
 	printf("@sfx groan\n")
 	printf("@ev generator spawn %d\n", i)
 }

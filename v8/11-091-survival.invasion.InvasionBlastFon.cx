@@ -35,28 +35,12 @@ func InvasionBlastFon(x f32, y f32, z f32, radius f32, damage f32) {
 		printf("@sfx blast\n")
 	}
 	if pd < 40.0 && !state.survivalState.shared.player.under {
-		state.survivalState.shared.player.shake = f32.max(state.survivalState.shared.player.shake, 2.0 * (1.0 - pd / 40.0))
+		player.PlayerShakeSetFon(f32.max(state.survivalState.shared.player.shake, 2.0 * (1.0 - pd / 40.0)))
 	}
 	if pd < radius && f32.abs(state.survivalState.shared.player.y - y) < radius && !state.survivalState.shared.player.under {
 		var hurt f32 = damage * (1.0 - pd / radius)
 		if state.survivalState.shared.player.state == state.PlayerStateBus {
-			if !state.survivalState.area.bus.wrecked {
-				var taken f32 = hurt
-				if state.survivalState.area.bus.plates {
-					taken = hurt * 0.5
-				}
-				state.survivalState.area.bus.hp = state.survivalState.area.bus.hp - taken
-				printf("@sfx clang\n")
-				printf("@ev bus hurt %d\n", math.MathRoundFof(f32.max(0.0, state.survivalState.area.bus.hp)))
-				if !(state.survivalState.area.bus.hp > 0.0) {
-					state.survivalState.area.bus.hp = 0.0
-					state.survivalState.area.bus.wrecked = true
-					printf("@ev bus wrecked\n")
-					printf("@say The bus is done for. Out, now!\n")
-					vehicle.VehicleBusLeaveFon()
-					player.PlayerHurtFon(8.0)
-				}
-			}
+			vehicle.VehicleBusDamageFon(hurt)
 		} else {
 			player.PlayerHurtFon(hurt)
 		}

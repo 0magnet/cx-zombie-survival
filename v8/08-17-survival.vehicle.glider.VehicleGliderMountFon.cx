@@ -1,6 +1,7 @@
 package vehicle
 
 import "math"
+import "player"
 import "state"
 import "world"
 
@@ -70,9 +71,8 @@ func VehicleGliderMountFon() {
 		state.survivalState.area.glider.pitch = 0.3
 	}
 	state.survivalState.area.glider.roll = 0.0
-	state.survivalState.shared.player.state = state.PlayerStateGlide
-	state.survivalState.shared.player.stateTime = 0.0
-	state.survivalState.shared.player.radioOut = false
-	state.survivalState.shared.player.swing = -1.0
+	player.PlayerStateStartFon(state.PlayerStateGlide)
+	player.PlayerRadioPutAwayFon()
+	player.PlayerSwingStopFon()
 	printf("@say Run, push, and you are off the edge. W opens the throttle.\n")
 }

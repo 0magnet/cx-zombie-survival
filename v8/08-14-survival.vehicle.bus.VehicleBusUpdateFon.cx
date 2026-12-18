@@ -45,8 +45,7 @@ func VehicleBusUpdateFon(dt f32) {
 							ox = state.survivalState.area.bus.x + busRamFx * (busFront + 0.6)
 							oz = state.survivalState.area.bus.z + busRamFz * (busFront + 0.6)
 						}
-						state.survivalState.area.zombies[i].x = ox
-						state.survivalState.area.zombies[i].z = oz
+						state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindZombieMove, i, false, ox, oz, 0.0, 0.0, 0.0, 0)
 					}
 				}
 			}
@@ -61,14 +60,13 @@ func VehicleBusUpdateFon(dt f32) {
 				if left < 0.0 {
 					side = 0.0 - side
 				}
-				state.survivalState.shared.player.x = state.survivalState.area.bus.x + fx * along + fz * side
-				state.survivalState.shared.player.z = state.survivalState.area.bus.z + fz * along - fx * side
+				player.PlayerPositionXZSetFon(state.survivalState.area.bus.x + fx * along + fz * side, state.survivalState.area.bus.z + fz * along - fx * side)
 			}
 		}
 		return
 	}
 	state.survivalState.area.bus.lookYaw = math.MathClampFof(state.survivalState.area.bus.lookYaw - state.survivalState.shared.input.lookX * 0.0024, -1.7, 1.7)
-	state.survivalState.shared.player.pitch = math.MathClampFof(state.survivalState.shared.player.pitch - state.survivalState.shared.input.lookY * 0.0024, -0.9, 0.7)
+	player.PlayerPitchSetFon(math.MathClampFof(state.survivalState.shared.player.pitch - state.survivalState.shared.input.lookY * 0.0024, -0.9, 0.7))
 	var ahead f32 = player.PlayerKeyAxisFof(state.PlayerKeyForward, state.PlayerKeyBack)
 	if ahead > 0.0 {
 		state.survivalState.area.bus.speed = f32.min(busTopSpeed, state.survivalState.area.bus.speed + 5.0 * dt)
@@ -159,8 +157,7 @@ func VehicleBusUpdateFon(dt f32) {
 					ox = state.survivalState.area.bus.x + fx * (busFront + 0.6)
 					oz = state.survivalState.area.bus.z + fz * (busFront + 0.6)
 				}
-				state.survivalState.area.zombies[i].x = ox
-				state.survivalState.area.zombies[i].z = oz
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindZombieMove, i, false, ox, oz, 0.0, 0.0, 0.0, 0)
 			}
 		}
 	}
@@ -201,11 +198,8 @@ func VehicleBusUpdateFon(dt f32) {
 			}
 		}
 	}
-	state.survivalState.shared.player.x = player.PlayerBusPointXFof(2.4, 0.6)
-	state.survivalState.shared.player.z = player.PlayerBusPointZFof(2.4, 0.6)
-	state.survivalState.shared.player.y = 0.35
-	state.survivalState.shared.player.yaw = math.MathAngleWrapFof(state.survivalState.area.bus.yaw + state.survivalState.area.bus.lookYaw)
-	state.survivalState.shared.player.grounded = true
+	player.PlayerPoseSetFon(player.PlayerBusPointXFof(2.4, 0.6), 0.35, player.PlayerBusPointZFof(2.4, 0.6), math.MathAngleWrapFof(state.survivalState.area.bus.yaw + state.survivalState.area.bus.lookYaw))
+	player.PlayerGroundedSetFon(true)
 	state.survivalState.area.bus.engineWait = state.survivalState.area.bus.engineWait - dt
 	if state.survivalState.area.bus.engineWait <= 0.0 {
 		state.survivalState.area.bus.engineWait = 0.2

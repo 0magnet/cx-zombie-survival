@@ -1,5 +1,6 @@
 package site
 
+import "invasion"
 import "npc"
 import "player"
 import "render"
@@ -23,21 +24,11 @@ func SiteFarmDestroyFon() {
 			npc.NpcZombieKillFon(k, 0.0, 0.0)
 		}
 	}
-	state.survivalState.shared.player.shake = 3.0
+	player.PlayerShakeSetFon(3.0)
 	printf("@sfx blast\n")
 	printf("@ev farm destroyed\n")
 	printf("@say The last tank blows. Every vat goes dark, and the whole hall shakes from above.\n")
 	// is the trigger's second half: the music and the first
 	// waves. Below the street the waves wait until the player comes up.
-	state.survivalState.area.invasion.on = true
-	state.survivalState.area.invasion.time = 0.0
-	state.survivalState.area.invasion.squadWait = 2.0
-	state.survivalState.area.invasion.moleWait = 6.0
-	state.survivalState.area.invasion.zeppelinWait = 3.0
-	state.survivalState.area.invasion.tremorWait = 4.0
-	state.survivalState.area.invasion.lineWait = 4.0
-	state.survivalState.area.invasion.musicNear = 1
-	state.survivalState.area.invasion.musicWait = 1.0
-	printf("@music battle\n")
-	printf("@ev invasion start\n")
+	invasion.InvasionStartFon()
 }

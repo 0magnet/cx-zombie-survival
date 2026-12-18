@@ -1,0 +1,11 @@
+package vehicle
+
+import "state"
+
+func VehicleBusMountFon() {
+	global state.survivalState
+	state.survivalState.area.bus.mounted = true
+	state.survivalState.area.bus.lookYaw = 0.0
+	state.survivalState.area.bus.speed = 0.0
+	state.survivalState.area.bus.windowWait = 1.0
+}

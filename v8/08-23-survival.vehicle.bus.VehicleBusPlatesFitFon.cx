@@ -1,0 +1,11 @@
+package vehicle
+
+import "item"
+import "state"
+
+// VehicleBusPlatesFitFon fits the window plates from the inventory to the bus.
+func VehicleBusPlatesFitFon() {
+	global state.survivalState
+	item.ItemCraftCountAddFon(state.ItemCraftPlates, -1)
+	state.survivalState.area.bus.plates = true
+}

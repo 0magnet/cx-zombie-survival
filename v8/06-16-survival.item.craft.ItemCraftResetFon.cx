@@ -9,7 +9,6 @@ func ItemCraftResetFon() {
 	for k = 0; k < state.ItemCraftCount; k++ {
 		state.survivalState.shared.inventory[k] = 0
 	}
-	state.survivalState.shared.recipeChoice = 0
 	// the city
 	ItemCraftPickupAddFon(-35.0, state.WorldRoofHeight, -23.5, state.ItemCraftCloth)
 	ItemCraftPickupAddFon(18.5, 0.0, 19.0, state.ItemCraftBottle)

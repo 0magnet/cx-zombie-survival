@@ -1,0 +1,8 @@
+package npc
+
+import "state"
+
+func NpcZombiesRemoveAllFon() {
+	global state.survivalState
+	state.survivalState.area.zombieCount = 0
+}

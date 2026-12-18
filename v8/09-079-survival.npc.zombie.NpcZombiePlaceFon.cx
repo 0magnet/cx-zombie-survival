@@ -1,0 +1,11 @@
+package npc
+
+import "state"
+
+func NpcZombiePlaceFon(i i32, x f32, y f32, z f32, yaw f32) {
+	global state.survivalState
+	state.survivalState.area.zombies[i].x = x
+	state.survivalState.area.zombies[i].y = y
+	state.survivalState.area.zombies[i].z = z
+	state.survivalState.area.zombies[i].yaw = yaw
+}

@@ -1,0 +1,8 @@
+package player
+
+import "state"
+
+func PlayerHpSetFon(hp f32) {
+	global state.survivalState
+	state.survivalState.shared.player.hp = hp
+}

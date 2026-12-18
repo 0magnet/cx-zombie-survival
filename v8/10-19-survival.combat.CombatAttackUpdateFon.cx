@@ -1,5 +1,6 @@
 package combat
 
+import "player"
 import "state"
 
 func CombatAttackUpdateFon(dt f32) {
@@ -11,24 +12,24 @@ func CombatAttackUpdateFon(dt f32) {
 	// ladder or a ledge, vaults or climbs, so it cannot land from there.
 	if state.survivalState.shared.player.weapon != state.survivalState.shared.player.swingWeapon || (state.survivalState.shared.player.state != state.PlayerStateWalk && state.survivalState.shared.player.state != state.PlayerStateSlide && state.survivalState.shared.player.state != state.PlayerStateWallRun) {
 		printf("@ev swing cancel %d %d\n", state.survivalState.shared.player.swingKind, state.survivalState.shared.player.state)
-		state.survivalState.shared.player.swing = -1.0
+		player.PlayerSwingStopFon()
 		return
 	}
-	state.survivalState.shared.player.swing = state.survivalState.shared.player.swing + dt
+	player.PlayerSwingSetFon(state.survivalState.shared.player.swing + dt)
 	var kind i32 = state.survivalState.shared.player.swingKind
 	if !state.survivalState.shared.player.swingHit {
 		if kind == state.CombatSwingPunch && state.survivalState.shared.player.swing > 0.12 {
-			state.survivalState.shared.player.swingHit = true
+			player.PlayerSwingHitSetFon()
 			CombatMeleeHitFon(1.7, 20.0, 2.5, 1, false)
 		} else if (kind == state.CombatSwingKick || kind == state.CombatSwingSlideKick) && state.survivalState.shared.player.swing > 0.18 {
-			state.survivalState.shared.player.swingHit = true
+			player.PlayerSwingHitSetFon()
 			printf("@ev kick %d\n", kind)
 			CombatMeleeHitFon(2.0, 30.0, 7.0, 1, true)
 		} else if kind == state.CombatSwingKnife && state.survivalState.shared.player.swing > 0.14 {
-			state.survivalState.shared.player.swingHit = true
+			player.PlayerSwingHitSetFon()
 			CombatMeleeHitFon(1.9, 36.0, 1.5, 1, false)
 		} else if kind == state.CombatSwingAxe && state.survivalState.shared.player.swing > 0.27 {
-			state.survivalState.shared.player.swingHit = true
+			player.PlayerSwingHitSetFon()
 			CombatMeleeHitFon(2.4, 62.0, 4.0, 2, false)
 		}
 	}
@@ -44,6 +45,6 @@ func CombatAttackUpdateFon(dt f32) {
 		swingTime = 0.62
 	}
 	if state.survivalState.shared.player.swing > swingTime {
-		state.survivalState.shared.player.swing = -1.0
+		player.PlayerSwingStopFon()
 	}
 }

@@ -1,0 +1,10 @@
+package player
+
+import "state"
+
+func PlayerVelocitySetFon(vx f32, vy f32, vz f32) {
+	global state.survivalState
+	state.survivalState.shared.player.vx = vx
+	state.survivalState.shared.player.vy = vy
+	state.survivalState.shared.player.vz = vz
+}

@@ -3,7 +3,6 @@ package combat
 import "math"
 import "npc"
 import "player"
-import "render"
 import "state"
 import "world"
 
@@ -123,36 +122,7 @@ func CombatMeleeHitFon(reach f32, damage f32, knock f32, count i32, knockDown bo
 				invasionMelee = true
 			} else if ft >= 0 && invaderLimit >= reach {
 				printf("@ev melee hit farm tank %d\n", ft)
-				// the feed tank takes the hit; the last one down blows the farm
-				if !state.survivalState.area.farm.destroyed && state.survivalState.area.farmTankHp[ft] > 0.0 {
-					state.survivalState.area.farmTankHp[ft] = state.survivalState.area.farmTankHp[ft] - damage
-					state.survivalState.area.farm.hitFlash = 0.15
-					printf("@sfx clang\n")
-					printf("@ev farm tank hit %d %d\n", ft, f32.i32(f32.max(0.0, state.survivalState.area.farmTankHp[ft])))
-					var tankSpark i32
-					for tankSpark = 0; tankSpark < 5; tankSpark++ {
-						CombatParticleAddFon(state.survivalState.area.farmTankX[ft] + math.MathRandomBetweenFon(-0.6, 0.6), state.WorldUnderFloor + 2.2, state.survivalState.area.farmTankZ[ft] + 1.2, math.MathRandomBetweenFon(-2.0, 2.0), math.MathRandomBetweenFon(1.0, 4.0), math.MathRandomBetweenFon(0.0, 2.5), 0.5, 0.05, 1.0, 0.8, 0.4, state.RenderMaterialGlow)
-					}
-					if state.survivalState.area.farmTankHp[ft] <= 0.0 {
-						printf("@sfx tear\n")
-						printf("@ev farm tank broken %d\n", ft)
-						for tankSpark = 0; tankSpark < 14; tankSpark++ {
-							CombatParticleAddFon(state.survivalState.area.farmTankX[ft] + math.MathRandomBetweenFon(-1.0, 1.0), state.WorldUnderFloor + 2.5, state.survivalState.area.farmTankZ[ft] + math.MathRandomBetweenFon(-1.0, 1.0), math.MathRandomBetweenFon(-3.0, 3.0), math.MathRandomBetweenFon(1.0, 6.0), math.MathRandomBetweenFon(-3.0, 3.0), 1.0, 0.09, 0.35, 1.0, 0.3, state.RenderMaterialGlow)
-						}
-						var tanksLeft i32 = 0
-						var tank i32
-						for tank = 0; tank < state.SiteFarmTankCount; tank++ {
-							if state.survivalState.area.farmTankHp[tank] > 0.0 {
-								tanksLeft++
-							}
-						}
-						if tanksLeft > 0 {
-							printf("@say One feed tank down, %d to go.\n", tanksLeft)
-						} else {
-							state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindFarmDestroy, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-						}
-					}
-				}
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindFarmTankDamage, ft, false, damage, 0.0, 0.0, 0.0, 0.0, 0)
 				invasionMelee = true
 			} else {
 				invasionMelee = false
@@ -162,25 +132,7 @@ func CombatMeleeHitFon(reach f32, damage f32, knock f32, count i32, knockDown bo
 		if best < 0 {
 			if hits == 0 && generatorNear {
 				printf("@ev melee hit generator %d\n", state.survivalState.shared.player.swingKind)
-				// the generator takes the hit, sparks, and breaks at 0: its light dies
-				state.survivalState.area.generator.hp = state.survivalState.area.generator.hp - damage
-				state.survivalState.area.generator.hitFlash = 0.15
-				printf("@sfx clang\n")
-				printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, state.survivalState.area.generator.hp)))
-				var spark i32
-				for spark = 0; spark < 6; spark++ {
-					CombatParticleAddFon(state.SiteUnderGeneratorX + math.MathRandomBetweenFon(-0.8, 0.8), state.WorldUnderFloor + 2.0, state.SiteUnderGeneratorZ - 1.4, math.MathRandomBetweenFon(-2.0, 2.0), math.MathRandomBetweenFon(1.0, 4.0), math.MathRandomBetweenFon(-2.5, 0.0), 0.5, 0.05, 1.0, 0.9, 0.5, state.RenderMaterialGlow)
-				}
-				if state.survivalState.area.generator.hp <= 0.0 {
-					state.survivalState.area.generator.broken = true
-					render.RenderLightPowerSetFon(state.survivalState.area.generator.light, 0.0)
-					printf("@sfx tear\n")
-					printf("@ev generator broken\n")
-					printf("@say The vat cracks and the pumps die. No more of them from this one.\n")
-					for spark = 0; spark < 30; spark++ {
-						CombatParticleAddFon(state.SiteUnderGeneratorX + math.MathRandomBetweenFon(-1.0, 1.0), state.WorldUnderFloor + 2.5, state.SiteUnderGeneratorZ + math.MathRandomBetweenFon(-1.0, 1.0), math.MathRandomBetweenFon(-3.0, 3.0), math.MathRandomBetweenFon(1.0, 6.0), math.MathRandomBetweenFon(-3.0, 3.0), 1.2, 0.08, 0.35, 1.0, 0.3, state.RenderMaterialGlow)
-					}
-				}
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindGeneratorDamage, 0, false, damage, 0.0, 0.0, 0.0, 0.0, 0)
 			} else if hits == 0 {
 				// v5: an invader, a mole tank or a feed tank of the farm
 				if !invaderHit {
@@ -193,13 +145,10 @@ func CombatMeleeHitFon(reach f32, damage f32, knock f32, count i32, knockDown bo
 			hits = count
 		} else {
 			printf("@ev melee hit %d %d %d\n", state.survivalState.shared.player.swingKind, best, state.survivalState.shared.player.state)
-			state.survivalState.area.zombies[best].hitThisSwing = true
+			npc.NpcZombieSwingHitSetFon(best)
 			npc.NpcZombieDamageFon(best, damage, fx * knock, fz * knock, knockDown)
 			hits++
 		}
 	}
-	var j i32
-	for j = 0; j < state.survivalState.area.zombieCount; j++ {
-		state.survivalState.area.zombies[j].hitThisSwing = false
-	}
+	npc.NpcZombiesSwingHitForgetFon()
 }

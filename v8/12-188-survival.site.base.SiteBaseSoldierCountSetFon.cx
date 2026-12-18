@@ -1,0 +1,8 @@
+package site
+
+import "state"
+
+func SiteBaseSoldierCountSetFon(v i32) {
+	global state.survivalState
+	state.survivalState.area.soldierCount = v
+}

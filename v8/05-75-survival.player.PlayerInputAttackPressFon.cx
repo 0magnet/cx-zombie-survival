@@ -1,0 +1,9 @@
+package player
+
+import "state"
+
+func PlayerInputAttackPressFon() {
+	global state.survivalState
+	state.survivalState.shared.input.attackPressed = true
+	state.survivalState.shared.input.attackHeld = true
+}

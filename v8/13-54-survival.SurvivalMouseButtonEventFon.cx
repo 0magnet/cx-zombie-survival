@@ -1,17 +1,15 @@
 package main
 
-import "state"
+import "player"
 
 import "sys/glfw"
 
 func SurvivalMouseButtonEventFon(window i32, button i32, action i32, mods i32) {
-	global state.survivalState
 	if button == glfw.MouseButtonLeft {
 		if action == glfw.Press {
-			state.survivalState.shared.input.attackPressed = true
-			state.survivalState.shared.input.attackHeld = true
+			player.PlayerInputAttackPressFon()
 		} else {
-			state.survivalState.shared.input.attackHeld = false
+			player.PlayerInputAttackReleaseFon()
 		}
 	}
 }

@@ -21,8 +21,6 @@ func SurvivalInvasionStageFon(waves bool) {
 	invasion.InvasionMoleAtFon(1, x + fx * 26.0 + fz * 7.0, z + fz * 26.0 - fx * 7.0, math.MathYawTowardFof(0.0 - fx, 0.0 - fz), state.InvasionMoleDrive)
 	invasion.InvasionZeppelinAtFon(0, x + fx * 48.0, 30.0, z + fz * 48.0, math.MathYawTowardFof(0.0 - fx, 0.0 - fz))
 	if waves {
-		state.survivalState.area.invasion.squadWait = 8.0
-		state.survivalState.area.invasion.moleWait = 20.0
-		state.survivalState.area.invasion.zeppelinWait = 16.0
+		invasion.InvasionWaitsSetFon(8.0, 20.0, 16.0)
 	}
 }

@@ -7,8 +7,8 @@ import "state"
 func RadioUpdateFon(dt f32) {
 	global state.survivalState
 	if player.PlayerKeyPressedFof(state.PlayerKeyRadio) && state.survivalState.shared.player.state != state.PlayerStateGlide && state.survivalState.shared.player.state != state.PlayerStateFinisher && state.survivalState.shared.player.state != state.PlayerStateDead {
-		state.survivalState.shared.player.radioOut = !state.survivalState.shared.player.radioOut
-		state.survivalState.shared.player.swing = -1.0
+		player.PlayerRadioToggleFon()
+		player.PlayerSwingStopFon()
 		printf("@sfx click\n")
 	}
 	if state.survivalState.shared.player.radioOut && player.PlayerKeyPressedFof(state.PlayerKeyTune) {

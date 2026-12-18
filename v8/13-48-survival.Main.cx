@@ -21,6 +21,7 @@ func main() {
 	global state.survivalState
 	state.SurvivalStateInitFon()
 	math.MathRandomSeedFon(20261215)
+	invasion.InvasionRallyBannerStyleSetFon(2, false)
 	SurvivalSceneStartsInitFon()
 	state.survivalState.shared.game.scene = SurvivalArgumentNumberFof(0, 0)
 	state.survivalState.shared.game.width = SurvivalArgumentNumberFof(1, 960)
@@ -30,7 +31,8 @@ func main() {
 		state.survivalState.shared.game.slow = 1.0
 	}
 	glfw.Init()
-	state.survivalState.shared.input.window = glfw.CreateWindow(state.survivalState.shared.game.width, state.survivalState.shared.game.height, "CX Zombie Survival")
+	var window i32 = glfw.CreateWindow(state.survivalState.shared.game.width, state.survivalState.shared.game.height, "CX Zombie Survival")
+	player.PlayerInputWindowSetFon(window)
 	glfw.MakeContextCurrent(state.survivalState.shared.input.window)
 	glfw.SetMouseButtonCallback(state.survivalState.shared.input.window, SurvivalMouseButtonEventFon)
 	render.RenderRendererInitFon()
@@ -118,12 +120,7 @@ func main() {
 		if state.survivalState.shared.player.state == state.PlayerStateDead && state.survivalState.shared.player.stateTime > 3.5 {
 			player.PlayerResetFon()
 			SurvivalRequestsRunFon()
-			var i i32
-			for i = 0; i < state.survivalState.area.zombieCount; i++ {
-				if state.survivalState.area.zombies[i].state == state.NpcZombieChase && !state.survivalState.area.zombies[i].far {
-					state.survivalState.area.zombies[i].state = state.NpcZombieIdle
-				}
-			}
+			npc.NpcZombiesCalmFon()
 		}
 		vehicle.VehicleGliderUpdateFon(dt)
 		SurvivalRequestsRunFon()

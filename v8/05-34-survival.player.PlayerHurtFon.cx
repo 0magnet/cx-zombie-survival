@@ -17,8 +17,7 @@ func PlayerHurtFon(amount f32) {
 			// Let the held zombie go, or it stays held forever. Only while
 			// held: late in the finisher the target is already dying.
 			if state.survivalState.area.zombies[state.survivalState.shared.player.finisherTarget].state == state.NpcZombieHeld {
-				state.survivalState.area.zombies[state.survivalState.shared.player.finisherTarget].state = state.NpcZombieDown
-				state.survivalState.area.zombies[state.survivalState.shared.player.finisherTarget].stateTime = 0.0
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindZombieDown, state.survivalState.shared.player.finisherTarget, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 				printf("@ev release %d\n", state.survivalState.shared.player.finisherTarget)
 			}
 		}

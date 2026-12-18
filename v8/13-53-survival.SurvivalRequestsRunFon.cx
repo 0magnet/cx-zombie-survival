@@ -2,8 +2,8 @@ package main
 
 import "combat"
 import "invasion"
+import "item"
 import "npc"
-import "player"
 import "site"
 import "state"
 import "vehicle"
@@ -24,31 +24,7 @@ func SurvivalRequestsRunFon() {
 		} else if kind == state.SurvivalStateRequestKindGliderMount {
 			vehicle.VehicleGliderMountFon()
 		} else if kind == state.SurvivalStateRequestKindCompanionsBring {
-			// every found survivor who follows comes along beside the
-			// player, who was placed first; flag says down (true) or up
-			var fx f32 = player.PlayerForwardXFof()
-			var fz f32 = player.PlayerForwardZFof()
-			var slot i32 = 0
-			var j i32
-			for j = 0; j < state.survivalState.area.survivorCount; j++ {
-				if state.survivalState.area.survivors[j].found && state.survivalState.area.survivors[j].hp > 0.0 && state.survivalState.area.survivors[j].order == state.NpcSurvivorOrderFollow && !state.survivalState.area.survivors[j].riding {
-					var side f32 = 1.2 * i32.f32(1 + slot / 2)
-					if slot % 2 == 1 {
-						side = 0.0 - side
-					}
-					slot++
-					state.survivalState.area.survivors[j].x = state.survivalState.shared.player.x - fz * side - fx * 0.3
-					state.survivalState.area.survivors[j].y = state.survivalState.shared.player.y
-					state.survivalState.area.survivors[j].z = state.survivalState.shared.player.z + fx * side - fz * 0.3
-					state.survivalState.area.survivors[j].vy = 0.0
-					state.survivalState.area.survivors[j].climb = false
-					if r.flag {
-						printf("@ev companion under %d\n", j)
-					} else {
-						printf("@ev companion up %d\n", j)
-					}
-				}
-			}
+			npc.NpcSurvivorCompanionsBringFon(r.flag)
 		} else if kind == state.SurvivalStateRequestKindCompanionsRide {
 			npc.NpcSurvivorCompanionsRideFon()
 		} else if kind == state.SurvivalStateRequestKindZombieDamage {
@@ -95,6 +71,49 @@ func SurvivalRequestsRunFon() {
 			invasion.InvasionRallyMarcherFightFon(r.a, r.b, r.c, r.d, r.e)
 		} else if kind == state.SurvivalStateRequestKindFarmDestroy {
 			site.SiteFarmDestroyFon()
+		} else if kind == state.SurvivalStateRequestKindFarmTankDamage {
+			site.SiteFarmTankDamageFon(r.index, r.a)
+		} else if kind == state.SurvivalStateRequestKindGeneratorDamage {
+			site.SiteUnderGeneratorDamageFon(r.a)
+		} else if kind == state.SurvivalStateRequestKindZeppelinDamage {
+			invasion.InvasionZeppelinDamageFon(r.index, r.a)
+		} else if kind == state.SurvivalStateRequestKindRallyTorchDrop {
+			invasion.InvasionRallyTorchDropFon(r.index)
+		} else if kind == state.SurvivalStateRequestKindRallyRankBreak {
+			invasion.InvasionRallyRankBreakFon(r.index)
+		} else if kind == state.SurvivalStateRequestKindZombieDown {
+			npc.NpcZombieStateSetFon(r.index, state.NpcZombieDown)
+		} else if kind == state.SurvivalStateRequestKindZombieMove {
+			npc.NpcZombieMoveFon(r.index, r.a, r.b)
+		} else if kind == state.SurvivalStateRequestKindSoldierHurt {
+			site.SiteBaseSoldierHurtFon(r.index, r.a)
+		} else if kind == state.SurvivalStateRequestKindSurvivorsBusLeave {
+			npc.NpcSurvivorsBusLeaveFon()
+		} else if kind == state.SurvivalStateRequestKindBoatDock {
+			site.SiteCoastBoatDockFon(r.index)
+		} else if kind == state.SurvivalStateRequestKindBoatMount {
+			site.SiteCoastBoatMountFon(r.index)
+		} else if kind == state.SurvivalStateRequestKindLogRead {
+			site.SiteCoastLogReadFon()
+		} else if kind == state.SurvivalStateRequestKindBaseLeave {
+			site.SiteCoastBaseLeaveFon()
+		} else if kind == state.SurvivalStateRequestKindClueFind {
+			site.SiteCluesClueFindFon(r.index)
+		} else if kind == state.SurvivalStateRequestKindFarmHatchOpen {
+			site.SiteFarmHatchOpenFon()
+		} else if kind == state.SurvivalStateRequestKindPanGive {
+			npc.NpcSurvivorPanGiveFon(r.index, r.count)
+		} else if kind == state.SurvivalStateRequestKindBusMount {
+			vehicle.VehicleBusMountFon()
+			npc.NpcSurvivorsBusSeatFon()
+		} else if kind == state.SurvivalStateRequestKindPickupTake {
+			item.ItemCraftPickupTakeFon(r.index)
+		} else if kind == state.SurvivalStateRequestKindRecipeMake {
+			item.ItemCraftRecipeMakeFon(r.index)
+		} else if kind == state.SurvivalStateRequestKindBusPlatesFit {
+			vehicle.VehicleBusPlatesFitFon()
+		} else if kind == state.SurvivalStateRequestKindGliderRefuel {
+			vehicle.VehicleGliderRefuelFon()
 		}
 	}
 	state.SurvivalStateRequestsDropFon()

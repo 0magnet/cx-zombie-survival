@@ -14,18 +14,13 @@ func VehicleGliderLeaveFon(damage f32) {
 	state.survivalState.area.glider.mounted = false
 	// a pilot who died in the air lets go here: a dead pilot stays dead.
 	if state.survivalState.shared.player.state != state.PlayerStateDead {
-		state.survivalState.shared.player.state = state.PlayerStateWalk
+		player.PlayerStateSetFon(state.PlayerStateWalk)
 	}
-	state.survivalState.shared.player.x = state.survivalState.area.glider.x
-	state.survivalState.shared.player.z = state.survivalState.area.glider.z
-	state.survivalState.shared.player.y = state.survivalState.area.glider.y
+	player.PlayerPoseSetFon(state.survivalState.area.glider.x, state.survivalState.area.glider.y, state.survivalState.area.glider.z, state.survivalState.area.glider.yaw)
 	var h f32 = state.survivalState.area.glider.speed * f32.cos(state.survivalState.area.glider.pitch)
-	state.survivalState.shared.player.vx = f32.sin(state.survivalState.area.glider.yaw) * h * 0.5
-	state.survivalState.shared.player.vz = f32.cos(state.survivalState.area.glider.yaw) * h * 0.5
-	state.survivalState.shared.player.vy = state.survivalState.area.glider.climb
-	state.survivalState.shared.player.yaw = state.survivalState.area.glider.yaw
-	state.survivalState.shared.player.pitch = 0.0
-	state.survivalState.shared.player.grounded = false
+	player.PlayerVelocitySetFon(f32.sin(state.survivalState.area.glider.yaw) * h * 0.5, state.survivalState.area.glider.climb, f32.cos(state.survivalState.area.glider.yaw) * h * 0.5)
+	player.PlayerPitchSetFon(0.0)
+	player.PlayerGroundedSetFon(false)
 	state.survivalState.area.glider.y = world.WorldGroundAtFof(state.survivalState.area.glider.x, state.survivalState.area.glider.z, 0.5, state.survivalState.area.glider.y, 0.2)
 	state.survivalState.area.glider.pitch = 0.0
 	state.survivalState.area.glider.roll = 0.0

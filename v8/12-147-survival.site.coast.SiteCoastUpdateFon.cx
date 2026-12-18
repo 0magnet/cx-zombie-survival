@@ -18,7 +18,7 @@ func SiteCoastUpdateFon(dt f32) {
 			state.survivalState.area.boat.engineSent = 0.0
 		} else {
 			state.survivalState.area.boat.lookYaw = math.MathClampFof(state.survivalState.area.boat.lookYaw - state.survivalState.shared.input.lookX * 0.0024, -1.9, 1.9)
-			state.survivalState.shared.player.pitch = math.MathClampFof(state.survivalState.shared.player.pitch - state.survivalState.shared.input.lookY * 0.0024, -0.9, 0.9)
+			player.PlayerPitchSetFon(math.MathClampFof(state.survivalState.shared.player.pitch - state.survivalState.shared.input.lookY * 0.0024, -0.9, 0.9))
 			var ahead f32 = player.PlayerKeyAxisFof(state.PlayerKeyForward, state.PlayerKeyBack)
 			if ahead > 0.0 {
 				state.survivalState.area.boat.speed = f32.min(14.0, state.survivalState.area.boat.speed + 4.5 * dt)
@@ -133,7 +133,7 @@ func SiteCoastUpdateFon(dt f32) {
 	if !state.survivalState.shared.player.under && state.survivalState.shared.player.state == state.PlayerStateWalk && state.survivalState.shared.player.grounded && state.survivalState.shared.player.z > state.SiteCoastShoreZ && state.survivalState.area.story.waterWait <= 0.0 && world.WorldSeaBlockedFof(state.survivalState.shared.player.x, state.survivalState.shared.player.z, state.survivalState.shared.player.y) {
 		state.survivalState.area.story.waterWait = 1.0
 		player.PlayerPlaceFon(19.0, 0.0, 112.0, state.MathPi, 0.0)
-		state.survivalState.shared.player.vy = 0.0
+		player.PlayerVelocitySetFon(state.survivalState.shared.player.vx, 0.0, state.survivalState.shared.player.vz)
 		printf("@say You haul yourself out of the cold water.\n")
 		printf("@ev water out\n")
 	}

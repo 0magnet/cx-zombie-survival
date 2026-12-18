@@ -363,79 +363,77 @@ void main() {
 }
 `
 	survivalState.shared.signTexts = [10]str{
-	"SIGN TEXT 1",
-	"SIGN TEXT 2",
-	"SIGN TEXT 3",
-	"SIGN TEXT 4",
-	"SIGN TEXT 5",
-	"SIGN TEXT 6",
-	"SIGN TEXT 7",
-	"SIGN TEXT 8",
-	"SIGN TEXT 9",
-	"SIGN TEXT 10",
-}
+			"SIGN TEXT 1",
+			"SIGN TEXT 2",
+			"SIGN TEXT 3",
+			"SIGN TEXT 4",
+			"SIGN TEXT 5",
+			"SIGN TEXT 6",
+			"SIGN TEXT 7",
+			"SIGN TEXT 8",
+			"SIGN TEXT 9",
+			"SIGN TEXT 10",
+	}
 	survivalState.shared.neonTexts = [8]str{
-	"HOTEL MERIDIAN",
-	"BLUE COMET BAR",
-	"LIQUOR",
-	"LOUNGE 88",
-	"PAWN & LOAN",
-	"CAFE ORBITA",
-	"VACANCY",
-	"GOLDEN LANTERN",
-}
+			"HOTEL MERIDIAN",
+			"BLUE COMET BAR",
+			"LIQUOR",
+			"LOUNGE 88",
+			"PAWN & LOAN",
+			"CAFE ORBITA",
+			"VACANCY",
+			"GOLDEN LANTERN",
+	}
 	survivalState.shared.stationName = "LARKSPUR ST"
 	survivalState.area.benchY = [4]f32{0.0, 0.0, 28.0, 0.0}
 	survivalState.area.benchX = [4]f32{-25.0, 160.0, -36.0, 111.0}
 	survivalState.area.benchZ = [4]f32{-17.65, 8.25, 27.35, -66.35}
-	survivalState.shared.bannerCheap = false
 	survivalState.shared.invaderLines = [4]str{
-	"INVADER LINE 1",
-	"INVADER LINE 2",
-	"INVADER LINE 3",
-	"INVADER LINE 4",
-}
-	survivalState.area.bannerSides = 2
+			"INVADER LINE 1",
+			"INVADER LINE 2",
+			"INVADER LINE 3",
+			"INVADER LINE 4",
+	}
 	survivalState.shared.soldierLines = [4]str{
-	"damn communists",
-	"i know its the communists",
-	"zombies dont just attack by themselves",
-	"i know this is a trap",
-}
+			"damn communists",
+			"i know its the communists",
+			"zombies dont just attack by themselves",
+			"i know this is a trap",
+	}
 	survivalState.shared.storyLines = [6]str{
-	"[PLACEHOLDER 0046] A radio call: head for the marina on the north shore.",
-	"[PLACEHOLDER 0053] A speed boat at the end of the pier, the key in it.",
-	"[PLACEHOLDER 0051] The rig is empty. Nobody guards it now.",
-	"[PLACEHOLDER 0016] The drill log: a hollow layer under the bay floor.",
-	"[PLACEHOLDER 0054] The drill shaft lift goes down a long way.",
-	"[PLACEHOLDER 0012] The command room. The Lenin figure stands on his podium.",
-}
+			"[PLACEHOLDER 0046] A radio call: head for the marina on the north shore.",
+			"[PLACEHOLDER 0053] A speed boat at the end of the pier, the key in it.",
+			"[PLACEHOLDER 0051] The rig is empty. Nobody guards it now.",
+			"[PLACEHOLDER 0016] The drill log: a hollow layer under the bay floor.",
+			"[PLACEHOLDER 0054] The drill shaft lift goes down a long way.",
+			"[PLACEHOLDER 0012] The command room. The Lenin figure stands on his podium.",
+	}
 	survivalState.shared.goalLines = [5]str{
-	"Goal (placeholder 0046): reach the marina on the north shore",
-	"Goal (placeholder 0053): take the speed boat out to the oil rig",
-	"Goal (placeholder 0054): find the way down from the rig",
-	"Goal: find Lenin in the command room under the rig and defeat him",
-	"",
-}
+			"Goal (placeholder 0046): reach the marina on the north shore",
+			"Goal (placeholder 0053): take the speed boat out to the oil rig",
+			"Goal (placeholder 0054): find the way down from the rig",
+			"Goal: find Lenin in the command room under the rig and defeat him",
+			"",
+	}
 	survivalState.shared.leninLines = [3]str{
-	"[LENIN LINE 1, NEEDS SYNTH 00012]",
-	"[LENIN LINE 2, NEEDS SYNTH 00012]",
-	"[LENIN LINE 3, NEEDS SYNTH 00012]",
-}
+			"[LENIN LINE 1, NEEDS SYNTH 00012]",
+			"[LENIN LINE 2, NEEDS SYNTH 00012]",
+			"[LENIN LINE 3, NEEDS SYNTH 00012]",
+	}
 	survivalState.shared.foodNames = [4]str{
-	"MERRIWELL PORK AND BEANS",
-	"GLEE-KIST CLING PEACHES",
-	"ATOMIC ANDY'S LUNCHEON LOAF",
-	"CAPTAIN KETTLE TOMATO SOUP",
-}
+			"MERRIWELL PORK AND BEANS",
+			"GLEE-KIST CLING PEACHES",
+			"ATOMIC ANDY'S LUNCHEON LOAF",
+			"CAPTAIN KETTLE TOMATO SOUP",
+	}
 	survivalState.shared.soldierWarnings = [6]str{
-	"watch out for communists",
-	"i know the communists are behind this",
-	"keep your eyes out for communists",
-	"i cant prove the zombies are communists but I know they are behind this somehow",
-	"if i were communist. I would be poisoning our precious bodily fluids",
-	"check the water plant and the sewers for communists",
-}
+			"watch out for communists",
+			"i know the communists are behind this",
+			"keep your eyes out for communists",
+			"i cant prove the zombies are communists but I know they are behind this somehow",
+			"if i were communist. I would be poisoning our precious bodily fluids",
+			"check the water plant and the sewers for communists",
+	}
 	survivalState.area.clueX = [5]f32{3.2, 144.5, 105.0, 135.5, 186.0}
 	survivalState.area.clueY = [5]f32{0.0, 0.0, 0.0, -14.0, -14.0}
 	survivalState.area.clueZ = [5]f32{-26.0, -26.0, -44.6, 71.2, 75.3}

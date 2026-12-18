@@ -90,10 +90,7 @@ func VehicleGliderUpdateFon(dt f32) {
 		VehicleGliderLeaveFon(landing)
 		return
 	}
-	state.survivalState.shared.player.x = state.survivalState.area.glider.x
-	state.survivalState.shared.player.y = state.survivalState.area.glider.y
-	state.survivalState.shared.player.z = state.survivalState.area.glider.z
-	state.survivalState.shared.player.yaw = state.survivalState.area.glider.yaw
+	player.PlayerPoseSetFon(state.survivalState.area.glider.x, state.survivalState.area.glider.y, state.survivalState.area.glider.z, state.survivalState.area.glider.yaw)
 	state.survivalState.area.glider.engineWait = state.survivalState.area.glider.engineWait - dt
 	if state.survivalState.area.glider.engineWait <= 0.0 {
 		state.survivalState.area.glider.engineWait = 0.2

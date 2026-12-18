@@ -127,6 +127,12 @@ Each noun is declared in one system, and only that system's Fon verbs
 write it. Another system reads it through a Fof or asks the owner to
 change it through the owner's Fon.
 
+The state is one noun with many fields, so R07 holds field by field:
+`scripts/scan.sh v8 R07` reports a field of `survivalState` that
+functions of two systems write. A system above the owner calls the
+owner's verb. A system below it pushes a request to the outbox, and the
+request runner in main calls the owner's verb (step 6d).
+
 ## R08 Init only from main, no init chaining
 
 "push all init calls to main system level ... no init chaining".
@@ -200,6 +206,10 @@ The main level entry verbs (init, load, update, draw, unload, teardown,
 R08 to R10) are not inlined into `main`, because each of them is called
 once by design and inlining them all would put the whole game in one
 function.
+
+A verb that another system calls stays a function even with one use: it
+is the owner's verb that R07 asks for, and inlining it would put the
+write back in the caller's system.
 
 ## R15 Clear verbose names
 
@@ -329,6 +339,9 @@ version folder, and `scripts/sweep.sh` fails on one.
 - One function per file (R02) and inlining (R14) agree: inlining removes
   files. Inlining and main level calls (R08 to R10) do not: the entry
   verbs main calls once each are kept, see R14.
+- Inlining (R14) and one owner per field (R07) also conflict: a verb
+  called once from another system is kept, see R14. Step 6d added such
+  verbs, many of them one line setters for the test scenes.
 - No strings in the hot loop (R16) and the `printf` line protocol to the
   page: `printf` with a literal format and numbers is not string
   passing. Said lines go through a Say request by table and index,

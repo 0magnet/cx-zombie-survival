@@ -100,24 +100,29 @@ it is shared. The full review and the list of moved files is
 
 ## Systems and the nouns each owns
 
-One owner per noun (R07). G is global data (singleton, kept across
-areas), A is area data (loaded and unloaded with a map or area, R13).
+One owner per state field (R07). Only the owner's verbs write a field.
+Another system calls the owner's verb when it sits higher in the system
+order, and pushes a request to the outbox when it sits lower. The
+request runner in main then calls the owner's verb. G fields are global
+data (`shared`, kept across areas), A fields are area data (`area`,
+loaded and unloaded with an area, R13). The table is the result of step
+6d and `scripts/scan.sh v8 R07` keeps it true.
 
-| owning system (verbs in this package, nouns in state) | v7 source | nouns owned | G/A |
-|---|---|---|---|
-| survival (main) | main.cx | `SurvivalState`, `SurvivalStateGlobal`, `SurvivalStateArea`, `SurvivalSettings` (was `game`), `SurvivalPerf` (`perf`), `SurvivalScene` (scene number and timers), say tables (`soldierLines`, `storyLines`, `leninLines`, `goalLines`, `invaderLines`, `foodNames`) | G |
-| input | player.cx | `InputKeys` (`input`, `keyCodes`) | G |
-| render | render.cx, view.cx, signs.cx | `RenderRenderer` (`renderer`, shader sources, uniform locations), `RenderModel` pool (`modelFirst`, `modelCount`), `RenderCapture` (`capture`, cube tables), `RenderSignText` (`signTexts`, `neonTexts`, `stationName`, `signFloats`) | G |
-| math | math.cx | `MathRandom` (`randomState`) | G |
-| world | world.cx, vertical.cx, outskirts.cx, night.cx | `WorldSolid` pool (`solids`, `solidCount`, `solidAdded`), `WorldGrid` (`gridStart`, `gridItems`), `WorldLadder` pool (`ladder*`), `WorldNeon` pool (`neon*`), `WorldLight` pool (`light*` positions and colors) | A |
-| player | player.cx | `PlayerPlayer` (`player`) | G |
-| combat | combat.cx | `CombatParticle` pool (`particles`, `particleNext`, `particleLive`, `particleLast`) | A |
-| npc | zombie.cx, survivor.cx, protest.cx, base.cx | `NpcZombie` pool (`zombies`, `zombieCount`, `groanWait`), `NpcPrey` (`prey*`), `NpcSurvivor` pool, `NpcSoldier` pool (`soldiers`, `soldierCount`, `soldierLine*`, `soldierCandidate*`), `NpcMarcher` pool, `NpcProtestGroup` pool (`protestScattered`) | A |
-| vehicle | glider.cx, bus.cx, coast.cx | `VehicleGlider`, `VehicleBus`, `VehicleBoat` | A |
-| item | craft.cx, clues.cx (food) | `ItemPickup` pool (`pickups`, `pickupCount`, `axeTaken`, `ammoTaken`), `ItemBench` pool (`bench*`), `ItemFood` (`foodNext`) | A; `ItemInventory` (`inventory`, `recipeChoice`) G |
-| radio | radio.cx | `RadioRadio` (`radio`) | G |
-| invasion | invasion.cx, rally.cx | `InvasionInvasion` (`invasion`), `InvasionTrooper`, `InvasionMole`, `InvasionZeppelin`, `InvasionBomb` pools, `InvasionRallyLight` pool (`rallyLight*`), `InvasionEmblem` pool (`emblem*`), `InvasionBanner` (`banner*`) | A; the rally bake buffers (`rallyArray`, `rallyBuffer`, `rallyBakeNext`, `rallyReady`, `bannerCheap`) G |
-| site | clues.cx, farm.cx, under.cx, hall.cx, base.cx, coast.cx | `SiteClue` pool (`clue*`, `cluesFound`, `tremorDone`, `manholeWait`), `SiteFarm` (`farm`, `farmTank*`, `farmVat*`), `SiteGenerator` (`generator`), `SiteStory` (`story`), the base, coast, rig and hall layouts | A |
+| owning system | G fields | A fields |
+|---|---|---|
+| state (first values set by `SurvivalStateInitFon`, the outbox) | `cubeCornerPacked`, `cubeCorners`, `foodNames`, `fragmentShaderSource`, `goalLines`, `invaderLines`, `keyCodes`, `leninLines`, `neonTexts`, `requestCount`, `requests`, `signTexts`, `soldierLines`, `soldierWarnings`, `stationName`, `storyLines`, `survivorLines`, `vertexShaderSource` | `benchX`, `benchY`, `benchZ`, `clueX`, `clueY`, `clueZ`, `farmTankX`, `farmTankZ`, `farmVatX`, `farmVatZ` |
+| math | `randomState` | - |
+| render | `capture`, `captureFaceCount`, `captureFaceFirst`, `lightColorLocations`, `lightPositionLocations`, `modelCount`, `modelFirst`, `renderer`, `signFloats` | `emblemCp`, `emblemCy`, `emblemPitch`, `emblemSize`, `emblemSp`, `emblemSy`, `emblemX`, `emblemY`, `emblemYaw`, `emblemZ`, `lightB`, `lightCount`, `lightG`, `lightPickWait`, `lightPower`, `lightR`, `lightRadius`, `lightX`, `lightY`, `lightZ` |
+| world | - | `gridItems`, `gridStart`, `ladderBottom`, `ladderCount`, `ladderExitX`, `ladderExitZ`, `ladderFaceX`, `ladderFaceZ`, `ladderTop`, `ladderX`, `ladderZ`, `neonB`, `neonCount`, `neonG`, `neonH`, `neonR`, `neonW`, `neonX`, `neonY`, `neonYaw`, `neonZ`, `solidAdded`, `solidCount`, `solids` |
+| player | `input`, `player`, `recipeChoice` | `ammoTaken`, `axeTaken`, `foodNext` |
+| item | `inventory` | `pickupCount`, `pickups` |
+| radio | `radio` | - |
+| vehicle | - | `bus`, `glider` |
+| npc | - | `groanWait`, `marchers`, `preyCount`, `preyIndex`, `preyX`, `preyY`, `preyZ`, `protestGroups`, `protestScattered`, `survivorCount`, `survivors`, `zombieCount`, `zombies` |
+| combat | - | `particleLast`, `particleLive`, `particleNext`, `particles` |
+| invasion | `bannerCheap`, `rallyArray`, `rallyBakeNext`, `rallyBuffer`, `rallyReady` | `bannerSides`, `bombs`, `invasion`, `moles`, `rallyLightFirst`, `rallyLightOn`, `rallyLightPower`, `rallyLightX`, `rallyLightY`, `rallyNear`, `rallyRankGone`, `rallyTorchGone`, `troopers`, `zeppelins` |
+| site | - | `boat`, `clueFound`, `cluesFound`, `farm`, `farmTankHp`, `generator`, `manholeWait`, `soldierCandidateCount`, `soldierCandidateWait`, `soldierCandidates`, `soldierCount`, `soldierLineLast`, `soldierLineWait`, `soldierWarningNext`, `soldiers`, `story`, `tremorDone` |
+| survival | `game`, `perf`, `sceneStarts` | - |
 
 The baked models of every system go to render's model pool, which is
 global: an area load picks which models it draws, it does not rebake.

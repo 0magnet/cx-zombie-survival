@@ -1,6 +1,8 @@
 package invasion
 
+import "item"
 import "math"
+import "player"
 import "state"
 
 func InvasionTroopersUpdateFon(dt f32) {
@@ -21,19 +23,19 @@ func InvasionTroopersUpdateFon(dt f32) {
 			} else if s == state.InvasionTrooperDead {
 				if state.survivalState.area.troopers[k].loot && math.MathLengthXZFof(state.survivalState.shared.player.x - state.survivalState.area.troopers[k].x, state.survivalState.shared.player.z - state.survivalState.area.troopers[k].z) < 1.6 && f32.abs(state.survivalState.shared.player.y - state.survivalState.area.troopers[k].y) < 1.5 {
 					state.survivalState.area.troopers[k].loot = false
-					state.survivalState.shared.player.ammo = state.survivalState.shared.player.ammo + trooperAmmoDrop
+					player.PlayerAmmoAddFon(trooperAmmoDrop)
 					printf("@sfx pickup\n")
 					printf("@ev loot ammo %d\n", state.survivalState.shared.player.ammo)
 					if state.survivalState.area.troopers[k].lootRifle {
-						state.survivalState.shared.player.rifleAmmo = state.survivalState.shared.player.rifleAmmo + trooperRifleRounds
+						player.PlayerRifleAmmoAddFon(trooperRifleRounds)
 						if !state.survivalState.shared.player.rifle {
-							state.survivalState.shared.player.rifle = true
+							player.PlayerRifleSetFon(true)
 							printf("@say A rifle. 5 to carry it.\n")
 						}
 						printf("@ev loot rifle %d\n", state.survivalState.shared.player.rifleAmmo)
 					}
 					if state.survivalState.area.troopers[k].lootFood {
-						state.survivalState.shared.inventory[state.ItemCraftFood] = state.survivalState.shared.inventory[state.ItemCraftFood] + 1
+						item.ItemCraftCountAddFon(state.ItemCraftFood, 1)
 						printf("@ev loot food %d\n", state.survivalState.shared.inventory[state.ItemCraftFood])
 					}
 				}

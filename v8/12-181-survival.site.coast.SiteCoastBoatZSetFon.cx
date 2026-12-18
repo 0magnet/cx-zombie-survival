@@ -1,0 +1,8 @@
+package site
+
+import "state"
+
+func SiteCoastBoatZSetFon(v f32) {
+	global state.survivalState
+	state.survivalState.area.boat.z = v
+}

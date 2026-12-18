@@ -1,0 +1,8 @@
+package player
+
+import "state"
+
+func PlayerStateSetFon(st i32) {
+	global state.survivalState
+	state.survivalState.shared.player.state = st
+}

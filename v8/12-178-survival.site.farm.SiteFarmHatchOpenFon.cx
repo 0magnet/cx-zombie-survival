@@ -1,0 +1,8 @@
+package site
+
+import "state"
+
+func SiteFarmHatchOpenFon() {
+	global state.survivalState
+	state.survivalState.area.farm.hatchOpen = true
+}

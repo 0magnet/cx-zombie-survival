@@ -80,23 +80,7 @@ func InvasionTrooperThinkFon(k i32, dt f32) {
 					// takes health off the bus, from blasts and rifle rounds in the
 					// invasion; the plates take half of it. At none it is a wreck: the driver
 					// is thrown out and it does not drive again (task 00033, the damage half).
-					if !state.survivalState.area.bus.wrecked {
-						var taken f32 = 2.0
-						if state.survivalState.area.bus.plates {
-							taken = 2.0 * 0.5
-						}
-						state.survivalState.area.bus.hp = state.survivalState.area.bus.hp - taken
-						printf("@sfx clang\n")
-						printf("@ev bus hurt %d\n", math.MathRoundFof(f32.max(0.0, state.survivalState.area.bus.hp)))
-						if !(state.survivalState.area.bus.hp > 0.0) {
-							state.survivalState.area.bus.hp = 0.0
-							state.survivalState.area.bus.wrecked = true
-							printf("@ev bus wrecked\n")
-							printf("@say The bus is done for. Out, now!\n")
-							vehicle.VehicleBusLeaveFon()
-							player.PlayerHurtFon(8.0)
-						}
-					}
+					vehicle.VehicleBusDamageFon(2.0)
 				} else if state.survivalState.area.troopers[k].leader {
 					player.PlayerHurtFon(leninShotHurt)
 				} else {

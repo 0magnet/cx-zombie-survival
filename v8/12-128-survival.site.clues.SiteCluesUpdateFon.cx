@@ -10,10 +10,10 @@ import "state"
 func SiteCluesUpdateFon(dt f32) {
 	global state.survivalState
 	var cluesManholeZombieMax i32 = 2
-	state.survivalState.shared.player.shake = f32.max(0.0, state.survivalState.shared.player.shake - dt)
+	player.PlayerShakeSetFon(f32.max(0.0, state.survivalState.shared.player.shake - dt))
 	if !state.survivalState.area.tremorDone && !state.survivalState.shared.player.under && state.survivalState.shared.player.grounded && math.MathLengthXZFof(state.survivalState.shared.player.x - 144.5, state.survivalState.shared.player.z + 26.0) < 14.0 {
 		state.survivalState.area.tremorDone = true
-		state.survivalState.shared.player.shake = 2.4
+		player.PlayerShakeSetFon(2.4)
 		printf("@sfx rumble\n")
 		printf("@ev tremor\n")
 		printf("@say The ground shakes. A low grinding, deep down.\n")
@@ -43,11 +43,7 @@ func SiteCluesUpdateFon(dt f32) {
 	if i < 0 {
 		return
 	}
-	state.survivalState.area.zombies[i].x = state.SiteCluesManholeX + 0.8
-	state.survivalState.area.zombies[i].y = 0.0
-	state.survivalState.area.zombies[i].z = state.SiteCluesManholeZ
-	state.survivalState.area.zombies[i].state = state.NpcZombieChase
-	state.survivalState.area.zombies[i].fromBelow = true
+	npc.NpcZombieRiseFon(i, state.SiteCluesManholeX + 0.8, 0.0, state.SiteCluesManholeZ, state.survivalState.area.zombies[i].yaw)
 	printf("@sfx groan\n")
 	printf("@ev manhole zombie %d\n", i)
 }

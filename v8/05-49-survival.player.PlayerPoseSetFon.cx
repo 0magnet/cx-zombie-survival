@@ -1,0 +1,12 @@
+package player
+
+import "state"
+
+// PlayerPoseSetFon puts the player at x y z facing yaw.
+func PlayerPoseSetFon(x f32, y f32, z f32, yaw f32) {
+	global state.survivalState
+	state.survivalState.shared.player.x = x
+	state.survivalState.shared.player.y = y
+	state.survivalState.shared.player.z = z
+	state.survivalState.shared.player.yaw = yaw
+}

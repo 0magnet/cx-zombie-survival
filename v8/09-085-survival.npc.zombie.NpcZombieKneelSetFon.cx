@@ -1,0 +1,8 @@
+package npc
+
+import "state"
+
+func NpcZombieKneelSetFon(i i32, kneel f32) {
+	global state.survivalState
+	state.survivalState.area.zombies[i].kneel = kneel
+}

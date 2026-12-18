@@ -2,6 +2,7 @@ package invasion
 
 import "combat"
 import "math"
+import "player"
 import "state"
 import "world"
 
@@ -72,7 +73,7 @@ func InvasionMolesUpdateFon(dt f32) {
 								combat.CombatParticleAddFon(x + math.MathRandomBetweenFon(-1.4, 1.4), 0.2, z + math.MathRandomBetweenFon(-1.4, 1.4), math.MathRandomBetweenFon(-2.5, 2.5), math.MathRandomBetweenFon(3.0, 6.0), math.MathRandomBetweenFon(-2.5, 2.5), 1.0, math.MathRandomBetweenFon(0.15, 0.3), 0.3, 0.22, 0.14, state.RenderMaterialPlain)
 							}
 							if d < 45.0 {
-								state.survivalState.shared.player.shake = f32.max(state.survivalState.shared.player.shake, 1.0 - d / 45.0)
+								player.PlayerShakeSetFon(f32.max(state.survivalState.shared.player.shake, 1.0 - d / 45.0))
 							}
 						}
 						if moleUpdateS == state.InvasionMoleDig {

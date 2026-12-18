@@ -25,7 +25,7 @@ one system; after the split it comes from the file name.
   `scripts/scan.sh v8 R04` and `grep -n '^func (' v8/*.cx`
 - [ ] R05 every verb starts with its owning system: `scripts/scan.sh v8 R05`
 - [ ] R06 every noun starts with its owning system: `scripts/scan.sh v8 R06`
-- [ ] R07 each global is written by one system only: `scripts/scan.sh v8 R07`
+- [ ] R07 each state field is written by one system only: `scripts/scan.sh v8 R07`
 - [ ] R08 init verbs called only from main: `scripts/scan.sh v8 R08`
 - [ ] R09 update verbs called only from main: `scripts/scan.sh v8 R09`
 - [ ] R10 teardown verbs called only from main, and every area system has

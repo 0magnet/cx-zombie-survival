@@ -3,6 +3,7 @@ package main
 import "combat"
 import "invasion"
 import "math"
+import "npc"
 import "player"
 import "site"
 import "state"
@@ -81,19 +82,19 @@ func SurvivalSceneUpdateFon() {
 		var step i32 = state.survivalState.shared.game.trailStep
 		var next i32 = step
 		state.survivalState.shared.game.trailWait = state.survivalState.shared.game.trailWait + state.survivalState.shared.game.frameTime
-		state.survivalState.shared.player.hp = f32.max(state.survivalState.shared.player.hp, 60.0)
+		player.PlayerHpSetFon(f32.max(state.survivalState.shared.player.hp, 60.0))
 		if step == 0 && state.survivalState.area.story.called && state.survivalState.shared.game.trailWait > 1.5 {
 			player.PlayerPlaceFon(19.0, 0.0, 104.0, 0.0, 0.0)
 			next = 1
 		} else if step == 1 && state.survivalState.shared.game.trailWait > 1.0 {
-			SurvivalZombiesKillNearFon(15.0, 110.0, 40.0)
+			npc.NpcZombiesKillNearFon(15.0, 110.0, 40.0)
 			player.PlayerPlaceFon(state.SiteCoastPierDockX, state.SiteCoastPierTop, state.SiteCoastPierDockZ - 2.0, math.MathYawTowardFof(1.0, 0.7), 0.0)
 			next = 2
 		} else if step == 2 && state.survivalState.area.boat.mounted {
-			state.survivalState.area.boat.yaw = math.MathYawTowardFof(state.SiteCoastBoatRigX - state.survivalState.area.boat.x, state.SiteCoastBoatRigZ - state.survivalState.area.boat.z)
+			site.SiteCoastBoatYawSetFon(math.MathYawTowardFof(state.SiteCoastBoatRigX - state.survivalState.area.boat.x, state.SiteCoastBoatRigZ - state.survivalState.area.boat.z))
 			next = 3
 		} else if step == 3 && !state.survivalState.area.boat.mounted && state.survivalState.shared.player.z > 183.0 && state.survivalState.shared.player.y < 2.0 {
-			SurvivalZombiesKillNearFon(40.0, 200.0, 20.0)
+			npc.NpcZombiesKillNearFon(40.0, 200.0, 20.0)
 			next = 4
 		} else if step == 4 && state.survivalState.shared.player.y > state.SiteCoastRigDeck - 1.0 && state.survivalState.shared.game.trailWait > 0.8 {
 			player.PlayerPlaceFon(state.SiteCoastDrillLogX - 0.6, state.SiteCoastRigDeck, state.SiteCoastDrillLogZ - 1.2, 0.0, -0.3)
@@ -102,7 +103,7 @@ func SurvivalSceneUpdateFon() {
 			player.PlayerPlaceFon(state.SiteCoastShaftLiftX + 0.8, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ - 1.4, 0.0, 0.0)
 			next = 6
 		} else if step == 6 && state.survivalState.area.story.inBase && state.survivalState.shared.game.trailWait > 1.0 {
-			site.SiteCoastGuardsHoldFon()
+			invasion.InvasionTroopersHoldFireFon()
 			player.PlayerPlaceFon(40.0, state.SiteCoastSecretFloor, 127.4, state.MathPi, 0.2)
 			next = 7
 		} else if step == 7 && state.survivalState.area.story.commandRoom && state.survivalState.area.invasion.leaderAlive {
@@ -159,7 +160,7 @@ func SurvivalSceneUpdateFon() {
 				} else if step == 6 {
 					player.PlayerPlaceFon(186.0, state.WorldUnderFloor, 75.2, 0.0, 0.0)
 				} else if step == 7 {
-					state.survivalState.shared.player.weapon = state.PlayerWeaponAxe
+					player.PlayerWeaponSetFon(state.PlayerWeaponAxe)
 				} else {
 					printf("@ev trail done\n")
 					state.survivalState.shared.game.sceneDone = true

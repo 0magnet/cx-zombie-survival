@@ -7,13 +7,11 @@ a fix deletes its folder.
 Count per rule
 
 rule    folders  violations
-R07           1           1
 R13           1           2
 
 Folders
 
 - 261217-00192-r13-global-area-survival: R13, 2
-- 261217-00272-r07-owner-state: R07, 1
 
 Other tasks (bugs, features)
 

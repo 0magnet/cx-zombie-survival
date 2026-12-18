@@ -1,0 +1,8 @@
+package invasion
+
+import "state"
+
+func InvasionMoleHpSetFon(i i32, v f32) {
+	global state.survivalState
+	state.survivalState.area.moles[i].hp = v
+}
