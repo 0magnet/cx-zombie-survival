@@ -1,3 +1,0 @@
-package main
-
-const WorldGridSize f32 = 5.0

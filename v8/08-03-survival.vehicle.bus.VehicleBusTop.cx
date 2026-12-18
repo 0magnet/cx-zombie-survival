@@ -1,3 +1,0 @@
-package main
-
-const VehicleBusTopSpeed f32 = 13.0

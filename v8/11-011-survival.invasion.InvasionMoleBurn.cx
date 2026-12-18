@@ -1,5 +1,0 @@
-package main
-
-// a hit sets the fuel tank burning; it blows after this many seconds,
-// hurting everything within the radius
-const InvasionMoleBurnTime f32 = 2.5

@@ -26,12 +26,11 @@ Every noun lives in system 00 `state` (R18), with its owner's name after
 | `00-02-survival.state.StateInstance.cx` | `var survivalState SurvivalState` |
 | `00-31-survival.state.npc.zombie.Zombie.cx` | `type NpcZombie` |
 | `00-32-survival.state.npc.zombie.ZombiePool.cx` | `type NpcZombiePool` |
-| `00-33-survival.state.npc.zombie.ZombieStateEnum.cx` | `const NpcZombieStateIdle` and the rest of the enum |
-| `00-34-survival.state.npc.zombie.ZombieTuning.cx` | `const NpcZombieWeakHealth` and the other zombie constants |
+| `09-01-survival.npc.GlobalSettingsNpc.cx` | every global constant of npc: enums by value, then settings by category |
 | `09-02-survival.npc.AreaLoadFon.cx` | `func NpcAreaLoadFon` |
 | `09-05-survival.npc.zombie.ZombieSlotFreeFof.cx` | `func NpcZombieSlotFreeFof` |
 | `09-14-survival.npc.zombie.ZombiesUpdateFon.cx` | `func NpcZombiesUpdateFon` |
-| `13-01-survival.SayFon.cx` | `func SurvivalSayFon` |
+| `13-53-survival.SurvivalRequestsRunFon.cx` | `func SurvivalRequestsRunFon` |
 | `13-40-survival.main.cx` | `func main` |
 
 (The numbers in the table are examples; the split step gives the real
@@ -79,6 +78,25 @@ moves to the system that owns the model.
 - Calls from another package read `npc.NpcZombiesUpdateFon(dt)`. The
   package name repeats the system; Synth's rule puts the prefix on every
   identifier, so the repeat is kept.
+
+## Locality (Synth 6919, 2026-12-17)
+
+Code and data used together live together; a thing is global only when
+it is shared. The full review and the list of moved files is
+`LOCALITY.md`.
+
+- A constant read by one function is a local at the top of that
+  function, `var fogDensity f32 = 0.0115`, named without the system
+  prefix. CX has no `const` inside a function.
+- A constant read by two or more functions is global, in the one
+  `SS-FF-survival.<system>.GlobalSettings<System>.cx` of its system,
+  sorted by category, an enum sorted by value. It keeps its full
+  `<System>...` name. No file holds a single constant.
+- An enum member, an array size that mirrors a state array literal, and
+  one part of a point or colour whose other parts are shared stay global
+  even with one reader.
+- A function whose callers all sit in one other system moves there,
+  unless it uses what its own system owns.
 
 ## Systems and the nouns each owns
 

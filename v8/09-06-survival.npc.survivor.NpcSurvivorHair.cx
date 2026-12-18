@@ -1,4 +1,0 @@
-package main
-
-const NpcSurvivorHairRed i32 = 0
-const NpcSurvivorHairBlue i32 = 1

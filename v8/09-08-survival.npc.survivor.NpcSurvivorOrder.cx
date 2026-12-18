@@ -1,4 +1,0 @@
-package main
-
-const NpcSurvivorOrderFollow i32 = 0
-const NpcSurvivorOrderStay i32 = 1

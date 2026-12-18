@@ -1,4 +1,0 @@
-package main
-
-const SiteCoastPromptRigLiftUp i32 = 102
-const SiteCoastPromptRigLiftDown i32 = 103

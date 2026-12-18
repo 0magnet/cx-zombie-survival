@@ -1,4 +1,0 @@
-package main
-
-const SiteCoastRigDockX f32 = 40.0
-const SiteCoastRigDockZ f32 = 185.0

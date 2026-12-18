@@ -4,6 +4,7 @@ package main
 // climb out of the manhole while the generator below still runs.
 func SiteCluesUpdateFon(dt f32) {
 	global survivalState
+	var cluesManholeZombieMax i32 = 2
 	survivalState.shared.player.shake = f32.max(0.0, survivalState.shared.player.shake - dt)
 	if !survivalState.area.tremorDone && !survivalState.shared.player.under && survivalState.shared.player.grounded && MathLengthXZFof(survivalState.shared.player.x - 144.5, survivalState.shared.player.z + 26.0) < 14.0 {
 		survivalState.area.tremorDone = true
@@ -30,7 +31,7 @@ func SiteCluesUpdateFon(dt f32) {
 			alive++
 		}
 	}
-	if alive >= SiteCluesManholeZombieMax {
+	if alive >= cluesManholeZombieMax {
 		return
 	}
 	var i i32 = NpcZombieSlotFon(SiteCluesManholeX, SiteCluesManholeZ)

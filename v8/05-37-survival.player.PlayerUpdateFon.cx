@@ -2,6 +2,7 @@ package main
 
 func PlayerUpdateFon(dt f32) {
 	global survivalState
+	var verticalLadderClimbSpeed f32 = 2.4
 	survivalState.shared.player.hurt = f32.max(0.0, survivalState.shared.player.hurt - dt * 0.9)
 	survivalState.shared.player.dip = f32.max(0.0, survivalState.shared.player.dip - dt * 3.0)
 	survivalState.shared.player.muzzle = f32.max(0.0, survivalState.shared.player.muzzle - dt)
@@ -123,9 +124,9 @@ func PlayerUpdateFon(dt f32) {
 			printf("@ev ladder jump %d\n", l)
 		} else {
 			up := PlayerKeyAxisFof(PlayerKeyForward, PlayerKeyBack)
-			speed := WorldVerticalLadderClimbSpeed
+			speed := verticalLadderClimbSpeed
 			if PlayerKeyDownFof(PlayerKeyRun) {
-				speed = WorldVerticalLadderClimbSpeed * 1.4
+				speed = verticalLadderClimbSpeed * 1.4
 			}
 			survivalState.shared.player.y = survivalState.shared.player.y + up * speed * dt
 			survivalState.shared.player.bob = survivalState.shared.player.bob + f32.abs(up) * dt * 7.0

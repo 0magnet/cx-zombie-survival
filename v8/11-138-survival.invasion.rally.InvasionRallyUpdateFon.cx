@@ -4,6 +4,7 @@ package main
 // flicker, and tells the music when the player is near the rally.
 func InvasionRallyUpdateFon(dt f32, time f32) {
 	global survivalState
+	var rallyMarcherFightRange f32 = 4.0
 	if !survivalState.area.invasion.on {
 		return
 	}
@@ -29,7 +30,7 @@ func InvasionRallyUpdateFon(dt f32, time f32) {
 				var a f32 = CombatRallyOuterAngleFof(rallyMarchersUpdateJ)
 				var x f32 = InvasionRallyX + f32.sin(a) * 8.6
 				var z f32 = InvasionRallyZ + f32.cos(a) * 8.6
-				if MathLengthXZFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < InvasionRallyMarcherFightRange {
+				if MathLengthXZFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < rallyMarcherFightRange {
 					survivalState.area.rallyTorchGone[rallyMarchersUpdateJ] = true
 					InvasionRallyMarcherFightFon(x, z, 0.0, 0.0, 0.0)
 				}
@@ -40,7 +41,7 @@ func InvasionRallyUpdateFon(dt f32, time f32) {
 				var a f32 = time * 1.1 / InvasionRallyPathRadius + i32.f32(rallyMarchersUpdateJ) * 0.34
 				var x f32 = InvasionRallyX + f32.sin(a) * InvasionRallyPathRadius
 				var z f32 = InvasionRallyZ + f32.cos(a) * InvasionRallyPathRadius
-				if MathLengthXZFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < InvasionRallyMarcherFightRange {
+				if MathLengthXZFof(survivalState.shared.player.x - x, survivalState.shared.player.z - z) < rallyMarcherFightRange {
 					survivalState.area.rallyRankGone[rallyMarchersUpdateJ] = true
 					InvasionRallyMarcherFightFon(x + f32.cos(a) * 0.65, z - f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
 					InvasionRallyMarcherFightFon(x - f32.cos(a) * 0.65, z + f32.sin(a) * 0.65, 0.0, 0.0, 0.0)

@@ -1,3 +1,0 @@
-package main
-
-const WorldVerticalLadderMax i32 = 16

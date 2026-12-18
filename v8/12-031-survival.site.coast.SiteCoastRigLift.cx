@@ -1,4 +1,0 @@
-package main
-
-const SiteCoastRigLiftX f32 = 40.0
-const SiteCoastRigLiftZ f32 = 189.4

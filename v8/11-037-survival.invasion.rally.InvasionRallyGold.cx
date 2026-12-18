@@ -1,5 +1,0 @@
-package main
-
-const InvasionRallyGoldR f32 = 0.95
-const InvasionRallyGoldG f32 = 0.7
-const InvasionRallyGoldB f32 = 0.16

@@ -6,6 +6,7 @@ import "sys/string"
 // packs it into signFloats.
 func RenderSignsSignPackFon(s i32, text str) {
 	global survivalState
+	var signsSignColumns i32 = 12
 	var bytes []ui8 = string.BytesOfString(text)
 	var n i32 = len(bytes)
 	var glyphs [36]i32
@@ -20,7 +21,7 @@ func RenderSignsSignPackFon(s i32, text str) {
 		}
 		wordLength := k - start
 		if wordLength > 0 {
-			if col > 0 && col + 1 + wordLength > RenderSignsSignColumns {
+			if col > 0 && col + 1 + wordLength > signsSignColumns {
 				line++
 				col = 0
 			}
@@ -30,7 +31,7 @@ func RenderSignsSignPackFon(s i32, text str) {
 				}
 				var j i32
 				for j = 0; j < wordLength; j++ {
-					if col < RenderSignsSignColumns {
+					if col < signsSignColumns {
 						// the glyph of the character: A to Z (lower case
 						// too) 1 to 26, 0 to 9 27 to 36, then ! ? . , ' - & : "
 						var character i32 = ui8.i32(bytes[start + j])
@@ -61,7 +62,7 @@ func RenderSignsSignPackFon(s i32, text str) {
 						} else if character == 34 {
 							glyph = 45
 						}
-						glyphs[line * RenderSignsSignColumns + col] = glyph
+						glyphs[line * signsSignColumns + col] = glyph
 						col++
 					}
 				}
@@ -85,10 +86,10 @@ func RenderSignsSignPackFon(s i32, text str) {
 		}
 	}
 	for l = 0; l < used; l++ {
-		var shift i32 = (RenderSignsSignColumns - lengths[l]) / 2
+		var shift i32 = (signsSignColumns - lengths[l]) / 2
 		var c i32
 		for c = 0; c < lengths[l]; c++ {
-			var g i32 = glyphs[l * RenderSignsSignColumns + c]
+			var g i32 = glyphs[l * signsSignColumns + c]
 			var at i32 = c + shift
 			var slot i32 = s * 12 + (l + top) * 4 + at / 3
 			var power i32 = 1

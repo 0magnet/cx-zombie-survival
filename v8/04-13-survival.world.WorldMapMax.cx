@@ -1,4 +1,0 @@
-package main
-
-const WorldMapMaxX f32 = 206.0
-const WorldMapMaxZ f32 = 236.0

@@ -4,6 +4,7 @@ package main
 // invasion has surfaced, sends the squads, the moles and the zeppelins.
 func InvasionWavesUpdateFon(dt f32) {
 	global survivalState
+	var zeppelinHeight f32 = 40.0
 	if !survivalState.area.invasion.on {
 		return
 	}
@@ -126,7 +127,7 @@ func InvasionWavesUpdateFon(dt f32) {
 				var a f32 = MathRandomBetweenFon(0.0 - MathPi, MathPi)
 				var x f32 = survivalState.shared.player.x - f32.sin(a) * 95.0
 				var z f32 = survivalState.shared.player.z - f32.cos(a) * 95.0
-				survivalState.area.zeppelins[k] = InvasionZeppelin{x: x, y: InvasionZeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: InvasionZeppelinHealth, state: InvasionZeppelinFly, t: 0.0, bombs: InvasionZeppelinBombLoad, speed: 7.5}
+				survivalState.area.zeppelins[k] = InvasionZeppelin{x: x, y: zeppelinHeight, z: z, yaw: a, pitch: 0.0, hp: InvasionZeppelinHealth, state: InvasionZeppelinFly, t: 0.0, bombs: InvasionZeppelinBombLoad, speed: 7.5}
 				printf("@ev zeppelin %d\n", k)
 				zeppelinSpawnDone = true
 			}

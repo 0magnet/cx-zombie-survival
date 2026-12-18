@@ -3,6 +3,14 @@ package main
 // interact handles E and the prompt of what E would do now.
 func PlayerInteractFon() {
 	global survivalState
+	var stairsX f32 = -33.5
+	var stairsZ f32 = -36.5
+	var cluesKioskX f32 = 36.5
+	var cluesKioskZ f32 = -7.0
+	var cluesStationStairsX f32 = 102.5
+	var cluesStationStairsZ f32 = 70.4
+	var coastRigDockX f32 = 40.0
+	var coastRigDockZ f32 = 185.0
 	if survivalState.shared.player.state == PlayerStateDead || survivalState.shared.player.state == PlayerStateFinisher {
 		PlayerPromptShowFon(PlayerPromptNone)
 		return
@@ -39,7 +47,7 @@ func PlayerInteractFon() {
 							survivalState.area.boat.x = SiteCoastBoatRigX
 							survivalState.area.boat.z = SiteCoastBoatRigZ
 							survivalState.area.boat.yaw = MathPi * 0.5
-							PlayerPlaceFon(SiteCoastRigDockX, SiteCoastDockTop, SiteCoastRigDockZ, 0.0, 0.0)
+							PlayerPlaceFon(coastRigDockX, SiteCoastDockTop, coastRigDockZ, 0.0, 0.0)
 						}
 						survivalState.shared.player.vx = 0.0
 						survivalState.shared.player.vz = 0.0
@@ -326,7 +334,7 @@ func PlayerInteractFon() {
 						survivalState.area.boat.x = SiteCoastBoatRigX
 						survivalState.area.boat.z = SiteCoastBoatRigZ
 						survivalState.area.boat.yaw = MathPi * 0.5
-						PlayerPlaceFon(SiteCoastRigDockX, SiteCoastDockTop, SiteCoastRigDockZ, 0.0, 0.0)
+						PlayerPlaceFon(coastRigDockX, SiteCoastDockTop, coastRigDockZ, 0.0, 0.0)
 					}
 					survivalState.shared.player.vx = 0.0
 					survivalState.shared.player.vz = 0.0
@@ -501,12 +509,12 @@ func PlayerInteractFon() {
 		}
 		return
 	}
-	if !survivalState.shared.player.under && PlayerNearPointFof(SiteCluesKioskX, 0.0, SiteCluesKioskZ, 2.4) {
+	if !survivalState.shared.player.under && PlayerNearPointFof(cluesKioskX, 0.0, cluesKioskZ, 2.4) {
 		PlayerPromptShowFon(PlayerPromptKiosk)
 		if pressed {
-			survivalState.shared.player.x = SiteCluesStationStairsX + 2.0
+			survivalState.shared.player.x = cluesStationStairsX + 2.0
 			survivalState.shared.player.y = WorldUnderFloor
-			survivalState.shared.player.z = SiteCluesStationStairsZ - 1.0
+			survivalState.shared.player.z = cluesStationStairsZ - 1.0
 			survivalState.shared.player.yaw = MathPi * 0.5
 			survivalState.shared.player.pitch = 0.0
 			survivalState.shared.player.vx = 0.0
@@ -584,12 +592,12 @@ func PlayerInteractFon() {
 		}
 		return
 	}
-	if survivalState.shared.player.under && PlayerNearPointFof(SiteCluesStationStairsX, WorldUnderFloor, SiteCluesStationStairsZ, 2.4) {
+	if survivalState.shared.player.under && PlayerNearPointFof(cluesStationStairsX, WorldUnderFloor, cluesStationStairsZ, 2.4) {
 		PlayerPromptShowFon(PlayerPromptStationUp)
 		if pressed {
-			survivalState.shared.player.x = SiteCluesKioskX
+			survivalState.shared.player.x = cluesKioskX
 			survivalState.shared.player.y = 0.0
-			survivalState.shared.player.z = SiteCluesKioskZ + 0.6
+			survivalState.shared.player.z = cluesKioskZ + 0.6
 			survivalState.shared.player.yaw = 0.0
 			survivalState.shared.player.pitch = 0.0
 			survivalState.shared.player.vx = 0.0
@@ -746,7 +754,7 @@ func PlayerInteractFon() {
 		}
 		return
 	}
-	if PlayerNearPointFof(PlayerStairsX, WorldRoofHeight, PlayerStairsZ, 2.4) {
+	if PlayerNearPointFof(stairsX, WorldRoofHeight, stairsZ, 2.4) {
 		PlayerPromptShowFon(PlayerPromptStairs)
 		if pressed {
 			survivalState.shared.player.x = -30.0

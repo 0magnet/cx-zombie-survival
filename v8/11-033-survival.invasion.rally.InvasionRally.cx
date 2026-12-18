@@ -1,5 +1,0 @@
-package main
-
-const InvasionRallyX f32 = 178.0
-const InvasionRallyZ f32 = 40.0
-const InvasionRallyRanks i32 = 6

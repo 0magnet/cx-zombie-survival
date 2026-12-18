@@ -1,4 +1,0 @@
-package main
-
-const InvasionMoleBlastRadius f32 = 8.0
-const InvasionMoleBlastDamage f32 = 60.0

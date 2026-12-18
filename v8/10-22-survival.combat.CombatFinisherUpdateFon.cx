@@ -4,6 +4,7 @@ package main
 // view.cx from the same time, here the zombie and the blood follow it.
 func CombatFinisherUpdateFon(dt f32) {
 	global survivalState
+	var viewLegLength f32 = 0.95
 	if survivalState.shared.player.state != PlayerStateFinisher {
 		return
 	}
@@ -70,8 +71,8 @@ func CombatFinisherUpdateFon(dt f32) {
 		if before < 0.225 && t >= 0.225 {
 			// how far the kicking leg is raised at that time
 			var raise f32 = 0.3 + f32.sin(MathClampFof(0.225 / 0.45, 0.0, 1.0) * MathPi) * 1.45
-			var footY f32 = RenderViewStompHipY - RenderViewLegLength * f32.cos(raise)
-			var footZ f32 = RenderViewStompHipZ + RenderViewLegLength * f32.sin(raise)
+			var footY f32 = RenderViewStompHipY - viewLegLength * f32.cos(raise)
+			var footZ f32 = RenderViewStompHipZ + viewLegLength * f32.sin(raise)
 			// the foot is in view when it is in front and inside the view cone
 			var footShown bool = footZ > 0.05 && f32.abs(footY / footZ * 1.45) < 0.98
 			printf("@ev stomp kick foot %d\n", MathBoolNumberFof(footShown))

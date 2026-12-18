@@ -2,8 +2,12 @@ package main
 
 func SiteBaseSoldiersUpdateFon(dt f32) {
 	global survivalState
+	var baseCenterX f32 = 122.0
+	var baseCenterZ f32 = -58.0
+	var baseSoldierRange f32 = 24.0
+	var baseSoldierCloseRange f32 = 9.0
 	survivalState.area.soldierLineWait = survivalState.area.soldierLineWait - dt
-	if survivalState.shared.player.under || MathLengthXZFof(survivalState.shared.player.x - SiteBaseCenterX, survivalState.shared.player.z - SiteBaseCenterZ) > 90.0 {
+	if survivalState.shared.player.under || MathLengthXZFof(survivalState.shared.player.x - baseCenterX, survivalState.shared.player.z - baseCenterZ) > 90.0 {
 		return
 	}
 	survivalState.area.soldierCandidateWait = survivalState.area.soldierCandidateWait - dt
@@ -14,7 +18,7 @@ func SiteBaseSoldiersUpdateFon(dt f32) {
 		for k = 0; k < survivalState.area.zombieCount; k++ {
 			var x f32 = survivalState.area.zombies[k].x
 			var z f32 = survivalState.area.zombies[k].z
-			if x > SiteBaseMinX - SiteBaseSoldierRange && x < SiteBaseMaxX + SiteBaseSoldierRange && z > SiteBaseMinZ - SiteBaseSoldierRange && z < SiteBaseMaxZ + SiteBaseSoldierRange {
+			if x > SiteBaseMinX - baseSoldierRange && x < SiteBaseMaxX + baseSoldierRange && z > SiteBaseMinZ - baseSoldierRange && z < SiteBaseMaxZ + baseSoldierRange {
 				if PlayerZombieHittableFof(k) && survivalState.area.zombies[k].y > -1.0 {
 					survivalState.area.soldierCandidates[survivalState.area.soldierCandidateCount] = k
 					survivalState.area.soldierCandidateCount++
@@ -39,15 +43,15 @@ func SiteBaseSoldiersUpdateFon(dt f32) {
 					survivalState.area.soldiers[s].scanWait = 1.0
 				}
 				var best i32 = -1
-				var bestDistance f32 = SiteBaseSoldierRange
+				var bestDistance f32 = baseSoldierRange
 				var c i32
 				for c = 0; c < survivalState.area.soldierCandidateCount; c++ {
 					var k i32 = survivalState.area.soldierCandidates[c]
 					var dx f32 = survivalState.area.zombies[k].x - sx
 					var dz f32 = survivalState.area.zombies[k].z - sz
-					if f32.abs(dx) < SiteBaseSoldierRange && f32.abs(dz) < SiteBaseSoldierRange && PlayerZombieHittableFof(k) {
+					if f32.abs(dx) < baseSoldierRange && f32.abs(dz) < baseSoldierRange && PlayerZombieHittableFof(k) {
 						d := MathLengthXZFof(dx, dz)
-						if d < bestDistance && (survivalState.area.zombies[k].state == NpcZombieChase || d < SiteBaseSoldierCloseRange) {
+						if d < bestDistance && (survivalState.area.zombies[k].state == NpcZombieChase || d < baseSoldierCloseRange) {
 							best = k
 							bestDistance = d
 						}
@@ -59,7 +63,7 @@ func SiteBaseSoldiersUpdateFon(dt f32) {
 						if survivalState.area.troopers[t].state == InvasionTrooperWalk || survivalState.area.troopers[t].state == InvasionTrooperAim {
 							var tdx f32 = survivalState.area.troopers[t].x - sx
 							var tdz f32 = survivalState.area.troopers[t].z - sz
-							if f32.abs(tdx) < SiteBaseSoldierRange && f32.abs(tdz) < SiteBaseSoldierRange {
+							if f32.abs(tdx) < baseSoldierRange && f32.abs(tdz) < baseSoldierRange {
 								td := MathLengthXZFof(tdx, tdz)
 								if td < bestDistance {
 									best = 100 + t

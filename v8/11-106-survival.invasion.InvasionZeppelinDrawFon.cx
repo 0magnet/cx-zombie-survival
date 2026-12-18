@@ -12,7 +12,7 @@ func InvasionZeppelinDrawFon(k i32, cameraX f32, cameraZ f32, time f32) {
 		return
 	}
 	var turn f32 = time * 25.0 / MathPi
-	turn = MathFractOfFof(turn)
+	turn = InvasionFractOfFof(turn)
 	var id i32 = InvasionModelZeppelin + f32.i32(turn * i32.f32(InvasionZeppelinPropFrames)) % InvasionZeppelinPropFrames
 	RenderModelDrawFon(id, zp.x, zp.y, zp.z, zp.yaw, zp.pitch, 0.0, zp.hitFlash * 2.0)
 }

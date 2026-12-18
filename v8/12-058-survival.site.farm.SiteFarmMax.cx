@@ -1,4 +1,0 @@
-package main
-
-const SiteFarmMaxX f32 = 194.0
-const SiteFarmMaxZ f32 = 57.0

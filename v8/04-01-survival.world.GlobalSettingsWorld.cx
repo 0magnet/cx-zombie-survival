@@ -1,0 +1,71 @@
+package main
+
+// v3 plays at night. Sodium street lamps and neon signs light the streets
+// in pools, and the rest is moonlight and fog. The renderer lights with
+// the lights nearest the camera, see lightsPick in render.cx.
+const WorldNightNeonMax i32 = 8
+
+// v3 gives the city height: ladders, a fire escape, a scaffold, a catwalk
+// between two roofs, a narrow ledge to run along and walls and roof edges
+// to hang from. The player climbs ladders and shimmies along ledges, and
+// zombies and companions take the ladders too.
+const WorldVerticalKindLadder i32 = 16
+const WorldVerticalKindRail i32 = 17
+const WorldVerticalKindGrate i32 = 18
+const WorldVerticalKindCatwalk i32 = 19
+const WorldVerticalKindLedge i32 = 20
+const WorldVerticalKindPole i32 = 21
+
+const WorldVerticalLadderMax i32 = 16
+
+// The city is a list of axis aligned boxes. A solid box blocks and can be
+// stood on. kind says how it is drawn: a plain box, or a prop with its own
+// shape over the same box.
+const WorldKindBox i32 = 0
+const WorldKindCar i32 = 1
+const WorldKindLamp i32 = 2
+const WorldKindTree i32 = 3
+const WorldKindPump i32 = 4
+const WorldKindSandbags i32 = 5
+const WorldKindAwning i32 = 6
+const WorldKindWaterTank i32 = 7
+const WorldKindHydrant i32 = 8
+const WorldKindBench i32 = 9
+const WorldKindGable i32 = 10
+const WorldKindFence i32 = 11
+const WorldKindLogs i32 = 12
+const WorldKindWaterTower i32 = 13
+const WorldKindSawhorse i32 = 14
+const WorldKindMailbox i32 = 15
+
+// The map grows from the city to the urban outskirts and then the
+// countryside. v2 adds the first stretch of the outskirts east of the city.
+const WorldRegionCity i32 = 0
+const WorldRegionOutskirts i32 = 1
+const WorldRegionCountryside i32 = 2
+// v4 goes below the street: the metro station and the sewer have their
+// floors at UnderFloor, and under them there is nothing to stand on.
+const WorldRegionUnderground i32 = 3
+const WorldRegionBase i32 = 4
+
+const WorldSolidMax i32 = 960
+
+const WorldMapMinX f32 = -88.0
+const WorldMapMinZ f32 = -88.0
+
+const WorldMapMaxX f32 = 206.0
+const WorldMapMaxZ f32 = 236.0
+
+// The roof of the start tower.
+const WorldRoofHeight f32 = 60.0
+
+const WorldUnderFloor f32 = -14.0
+
+// The grid lists, for each 5 m cell of the map (10 m before v6), the
+// solids that come
+// within 1 m of it, so a body only checks the solids near it. The
+// smaller cells halve what each check walks in the city.
+const WorldGridCellsX i32 = 61
+const WorldGridCellsZ i32 = 66
+const WorldGridSize f32 = 5.0
+const WorldGridItemMax i32 = 40000

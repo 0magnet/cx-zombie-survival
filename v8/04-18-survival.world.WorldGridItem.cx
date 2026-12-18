@@ -1,3 +1,0 @@
-package main
-
-const WorldGridItemMax i32 = 40000

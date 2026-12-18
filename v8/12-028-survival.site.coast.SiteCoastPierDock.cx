@@ -1,4 +1,0 @@
-package main
-
-const SiteCoastPierDockX f32 = 21.0
-const SiteCoastPierDockZ f32 = 152.0

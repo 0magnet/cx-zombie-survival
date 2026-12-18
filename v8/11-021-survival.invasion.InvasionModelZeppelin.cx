@@ -1,4 +1,0 @@
-package main
-
-const InvasionModelZeppelinFall i32 = 23
-const InvasionModelZeppelinWreck i32 = 24

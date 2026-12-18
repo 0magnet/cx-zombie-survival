@@ -1,9 +1,0 @@
-package main
-
-// The renderer draws every shape from one vertex buffer that holds a unit
-// cube and a unit wedge. The vertex shader does all the matrix math, so a
-// draw only sets a few uniforms: the camera once a frame, the object, and
-// the part of the object with its pivot rotation and scale.
-
-const RenderMeshCubeFirst i32 = 0
-const RenderMeshCubeCount i32 = 36

@@ -2,6 +2,8 @@ package main
 
 func InvasionTrooperDamageFon(k i32, damage f32, pushX f32, pushZ f32) {
 	global survivalState
+	var trooperFoodDropChance f32 = 0.25
+	var trooperRifleDropChance f32 = 0.34
 	var s i32 = survivalState.area.troopers[k].state
 	if s != InvasionTrooperWalk && s != InvasionTrooperAim {
 		return
@@ -20,8 +22,8 @@ func InvasionTrooperDamageFon(k i32, damage f32, pushX f32, pushZ f32) {
 		return
 	}
 	survivalState.area.troopers[k].state = InvasionTrooperDying
-	survivalState.area.troopers[k].lootFood = MathRandomUnitFon() < InvasionTrooperFoodDropChance
-	survivalState.area.troopers[k].lootRifle = survivalState.area.troopers[k].leader || MathRandomUnitFon() < InvasionTrooperRifleDropChance
+	survivalState.area.troopers[k].lootFood = MathRandomUnitFon() < trooperFoodDropChance
+	survivalState.area.troopers[k].lootRifle = survivalState.area.troopers[k].leader || MathRandomUnitFon() < trooperRifleDropChance
 	survivalState.area.troopers[k].t = 0.0
 	survivalState.area.invasion.kills++
 	survivalState.shared.player.kills++

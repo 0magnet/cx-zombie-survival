@@ -2,6 +2,7 @@ package main
 
 func VehicleGliderUpdateFon(dt f32) {
 	global survivalState
+	var gliderFuelBurn f32 = 6.0
 	survivalState.area.glider.propeller = survivalState.area.glider.propeller + dt * (4.0 + survivalState.area.glider.throttle * 40.0)
 	if !survivalState.area.glider.mounted {
 		return
@@ -20,7 +21,7 @@ func VehicleGliderUpdateFon(dt f32) {
 	survivalState.area.glider.throttle = 0.0
 	if (PlayerKeyDownFof(PlayerKeyForward) || survivalState.shared.game.throttleHeld) && survivalState.area.glider.fuel > 0.0 {
 		survivalState.area.glider.throttle = 1.0
-		survivalState.area.glider.fuel = f32.max(0.0, survivalState.area.glider.fuel - VehicleGliderFuelBurn * dt)
+		survivalState.area.glider.fuel = f32.max(0.0, survivalState.area.glider.fuel - gliderFuelBurn * dt)
 		if survivalState.area.glider.fuel <= 0.0 {
 			printf("@say The engine coughs and dies. Pick a roof, or the street.\n")
 			printf("@ev fuelout\n")

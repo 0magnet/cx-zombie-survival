@@ -2,6 +2,7 @@ package main
 
 func NpcSurvivorsUpdateFon(dt f32) {
 	global survivalState
+	var verticalLadderSurvivorSpeed f32 = 1.8
 	if PlayerKeyPressedFof(PlayerKeyFollow) {
 		// gives an order to every found survivor in earshot. The
 		// panicky type does as told, the girl boss the opposite.
@@ -78,7 +79,7 @@ func NpcSurvivorsUpdateFon(dt f32) {
 			// moves a companion up her ladder and off the top.
 			var l i32 = survivalState.area.survivors[i].ladder
 			survivalState.area.survivors[i].yaw = MathYawTowardFof(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
-			survivalState.area.survivors[i].y = survivalState.area.survivors[i].y + WorldVerticalLadderSurvivorSpeed * dt
+			survivalState.area.survivors[i].y = survivalState.area.survivors[i].y + verticalLadderSurvivorSpeed * dt
 			survivalState.area.survivors[i].walk = survivalState.area.survivors[i].walk + dt * 4.0
 			survivalState.area.survivors[i].vy = 0.0
 			survivalState.area.survivors[i].moving = true

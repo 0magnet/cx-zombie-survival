@@ -1,4 +1,0 @@
-package main
-
-const SurvivalSceneMeleeWall i32 = 34
-const SurvivalSceneMeleeLadder i32 = 35

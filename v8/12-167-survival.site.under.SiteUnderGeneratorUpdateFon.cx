@@ -4,6 +4,7 @@ package main
 // a zombie at its hatch every few seconds, up to three at a time.
 func SiteUnderGeneratorUpdateFon(dt f32) {
 	global survivalState
+	var underGeneratorSpawnMax i32 = 3
 	survivalState.area.generator.hitFlash = f32.max(0.0, survivalState.area.generator.hitFlash - dt)
 	if survivalState.area.generator.broken {
 		return
@@ -24,7 +25,7 @@ func SiteUnderGeneratorUpdateFon(dt f32) {
 			alive++
 		}
 	}
-	if alive >= SiteUnderGeneratorSpawnMax {
+	if alive >= underGeneratorSpawnMax {
 		return
 	}
 	var i i32 = NpcZombieSlotFon(SiteUnderGeneratorX, SiteUnderGeneratorZ)

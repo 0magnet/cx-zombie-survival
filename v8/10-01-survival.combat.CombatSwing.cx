@@ -1,7 +1,0 @@
-package main
-
-const CombatSwingPunch i32 = 0
-const CombatSwingKick i32 = 1
-const CombatSwingKnife i32 = 2
-const CombatSwingAxe i32 = 3
-const CombatSwingShot i32 = 4

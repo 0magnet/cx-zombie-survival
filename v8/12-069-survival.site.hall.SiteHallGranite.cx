@@ -1,5 +1,0 @@
-package main
-
-const SiteHallGraniteR f32 = 0.26
-const SiteHallGraniteG f32 = 0.07
-const SiteHallGraniteB f32 = 0.06

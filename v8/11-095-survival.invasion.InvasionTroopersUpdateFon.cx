@@ -2,6 +2,8 @@ package main
 
 func InvasionTroopersUpdateFon(dt f32) {
 	global survivalState
+	var trooperAmmoDrop i32 = 12
+	var trooperRifleRounds i32 = 10
 	var k i32
 	for k = 0; k < InvasionTrooperMax; k++ {
 		var s i32 = survivalState.area.troopers[k].state
@@ -16,11 +18,11 @@ func InvasionTroopersUpdateFon(dt f32) {
 			} else if s == InvasionTrooperDead {
 				if survivalState.area.troopers[k].loot && MathLengthXZFof(survivalState.shared.player.x - survivalState.area.troopers[k].x, survivalState.shared.player.z - survivalState.area.troopers[k].z) < 1.6 && f32.abs(survivalState.shared.player.y - survivalState.area.troopers[k].y) < 1.5 {
 					survivalState.area.troopers[k].loot = false
-					survivalState.shared.player.ammo = survivalState.shared.player.ammo + InvasionTrooperAmmoDrop
+					survivalState.shared.player.ammo = survivalState.shared.player.ammo + trooperAmmoDrop
 					printf("@sfx pickup\n")
 					printf("@ev loot ammo %d\n", survivalState.shared.player.ammo)
 					if survivalState.area.troopers[k].lootRifle {
-						survivalState.shared.player.rifleAmmo = survivalState.shared.player.rifleAmmo + InvasionTrooperRifleRounds
+						survivalState.shared.player.rifleAmmo = survivalState.shared.player.rifleAmmo + trooperRifleRounds
 						if !survivalState.shared.player.rifle {
 							survivalState.shared.player.rifle = true
 							printf("@say A rifle. 5 to carry it.\n")

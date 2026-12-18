@@ -4,8 +4,9 @@ package main
 // outskirts and back.
 func SurvivalRegionUpdateFon() {
 	global survivalState
+	var outskirtsStartX f32 = 88.0
 	var region i32 = WorldRegionCity
-	if survivalState.shared.player.x > WorldOutskirtsStartX + 2.0 {
+	if survivalState.shared.player.x > outskirtsStartX + 2.0 {
 		region = WorldRegionOutskirts
 	}
 	if survivalState.shared.player.x > SiteBaseMinX && survivalState.shared.player.x < SiteBaseMaxX && survivalState.shared.player.z > SiteBaseMinZ && survivalState.shared.player.z < SiteBaseMaxZ {

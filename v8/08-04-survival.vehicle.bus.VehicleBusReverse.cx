@@ -1,3 +1,0 @@
-package main
-
-const VehicleBusReverseSpeed f32 = 4.0

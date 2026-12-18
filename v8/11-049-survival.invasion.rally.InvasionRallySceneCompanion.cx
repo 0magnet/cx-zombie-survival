@@ -1,4 +1,0 @@
-package main
-
-// SceneCompanionInvader: the red girl boss with an invader up the street in the player's view
-const InvasionRallySceneCompanionInvader i32 = 101

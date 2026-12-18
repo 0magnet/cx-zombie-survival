@@ -1,4 +1,0 @@
-package main
-
-const SurvivalSceneZombieLadder i32 = 27
-const SurvivalSceneZombieWake i32 = 70

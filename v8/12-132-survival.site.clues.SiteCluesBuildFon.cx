@@ -3,6 +3,9 @@ package main
 // cluesBuild adds what of the trail never moves: the dropped lawn in the
 // outskirts and the metro kiosk at the corner of the park.
 func SiteCluesBuildFon() {
+	var cluesKioskStairsSteps i32 = 6
+	var cluesKioskStairsRise f32 = 0.3
+	var cluesKioskStairsBottom f32 = -2.6
 	// the lawn: a round pit, a ring of turned up dirt and a split in the
 	// turf toward the base
 	WorldSolidAddFon(142.8, -27.7, 3.4, 3.4, -0.3, 0.33, 0.05, 0.04, 0.03, RenderMaterialPlain, SiteBaseKindPit)
@@ -14,18 +17,18 @@ func SiteCluesBuildFon() {
 	// the kiosk: green iron rails round a stairwell that goes down under
 	// the street from the open side on the avenue (task 00228), and two
 	// globe lamps
-	var tread f32 = (SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0) / i32.f32(SiteCluesKioskStairsSteps)
+	var tread f32 = (SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0) / i32.f32(cluesKioskStairsSteps)
 	var s i32
-	for s = 0; s < SiteCluesKioskStairsSteps; s++ {
-		var top f32 = 0.0 - i32.f32(s + 1) * SiteCluesKioskStairsRise
+	for s = 0; s < cluesKioskStairsSteps; s++ {
+		var top f32 = 0.0 - i32.f32(s + 1) * cluesKioskStairsRise
 		var shade f32 = 0.3 - i32.f32(s) * 0.04
-		WorldDecorAddFon(SiteCluesKioskStairsX0, SiteCluesKioskStairsZ1 - i32.f32(s + 1) * tread, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0, tread, SiteCluesKioskStairsBottom, top - SiteCluesKioskStairsBottom, shade, shade * 0.97, shade * 0.92, RenderMaterialPlain)
+		WorldDecorAddFon(SiteCluesKioskStairsX0, SiteCluesKioskStairsZ1 - i32.f32(s + 1) * tread, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0, tread, cluesKioskStairsBottom, top - cluesKioskStairsBottom, shade, shade * 0.97, shade * 0.92, RenderMaterialPlain)
 	}
-	WorldDecorAddFon(SiteCluesKioskStairsX0 - 0.1, SiteCluesKioskStairsZ0, 0.1, SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0, SiteCluesKioskStairsBottom, 0.0 - SiteCluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
-	WorldDecorAddFon(SiteCluesKioskStairsX1, SiteCluesKioskStairsZ0, 0.1, SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0, SiteCluesKioskStairsBottom, 0.0 - SiteCluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
-	WorldDecorAddFon(SiteCluesKioskStairsX0 - 0.1, SiteCluesKioskStairsZ0 - 0.1, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0 + 0.2, 0.1, SiteCluesKioskStairsBottom, 0.0 - SiteCluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
+	WorldDecorAddFon(SiteCluesKioskStairsX0 - 0.1, SiteCluesKioskStairsZ0, 0.1, SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
+	WorldDecorAddFon(SiteCluesKioskStairsX1, SiteCluesKioskStairsZ0, 0.1, SiteCluesKioskStairsZ1 - SiteCluesKioskStairsZ0, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
+	WorldDecorAddFon(SiteCluesKioskStairsX0 - 0.1, SiteCluesKioskStairsZ0 - 0.1, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0 + 0.2, 0.1, cluesKioskStairsBottom, 0.0 - cluesKioskStairsBottom, 0.38, 0.4, 0.37, RenderMaterialTile)
 	// the passage on into the dark at the foot of the stairs
-	WorldDecorAddFon(SiteCluesKioskStairsX0 + 0.5, SiteCluesKioskStairsZ0 - 0.02, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0 - 1.0, 0.04, 0.0 - i32.f32(SiteCluesKioskStairsSteps) * SiteCluesKioskStairsRise, 1.7, 0.01, 0.01, 0.012, RenderMaterialPlain)
+	WorldDecorAddFon(SiteCluesKioskStairsX0 + 0.5, SiteCluesKioskStairsZ0 - 0.02, SiteCluesKioskStairsX1 - SiteCluesKioskStairsX0 - 1.0, 0.04, 0.0 - i32.f32(cluesKioskStairsSteps) * cluesKioskStairsRise, 1.7, 0.01, 0.01, 0.012, RenderMaterialPlain)
 	WorldSolidAddFon(34.5, -10.0, 4.0, 0.08, 0.0, 1.1, 0.12, 0.28, 0.2, RenderMaterialMetal, WorldVerticalKindRail)
 	WorldSolidAddFon(34.5, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, RenderMaterialMetal, WorldVerticalKindRail)
 	WorldSolidAddFon(38.42, -10.0, 0.08, 2.4, 0.0, 1.1, 0.12, 0.28, 0.2, RenderMaterialMetal, WorldVerticalKindRail)

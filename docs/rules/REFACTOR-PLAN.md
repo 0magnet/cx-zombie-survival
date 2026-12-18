@@ -195,6 +195,14 @@ returns, in the same frame. The say formatter and the companions move
 had one caller left, the runner, so they live in it (R14), and the
 runner is the one place that formats a text (R16).
 
+Step 6 locality (done, Synth 6919): the 241 constant files (128 with one
+constant) became one `GlobalSettings<System>` file per system, 12 in
+all. 66 constants with one reader became locals of it, 2 unused ones
+were deleted, the 32 scene ids of systems 11 and 12 moved to the scene
+list in survival, and `MathFractOfFof` moved to invasion, its only
+caller. 568 files to 339. The rule is in `NAMING.md` (Locality), the
+review in `LOCALITY.md`.
+
 ## Step 7: save and load (R13)
 
 `SurvivalStateSaveFon` writes `survivalState` to the browser's local

@@ -1,0 +1,180 @@
+package main
+
+// v4: the Army base south of the outskirts avenue, behind wire and
+// sandbags, its south east corner overrun. The soldiers hold it and shoot
+// the zombies that come at them, and while they fight they say the four
+// lines Synth wrote for them (message 6668). The base has the rations of
+// the mess tent, the flashlight on the quartermaster's table, the
+// seismograph in the command tent, the steel sheets of the motor pool, a
+// workbench and the school bus.
+const SiteBaseKindTent i32 = 22
+const SiteBaseKindWire i32 = 23
+const SiteBaseKindTruck i32 = 24
+const SiteBaseKindJeep i32 = 25
+const SiteBaseKindSeismograph i32 = 26
+const SiteBaseKindTrainCar i32 = 27
+const SiteBaseKindBoreHole i32 = 28
+const SiteBaseKindPit i32 = 29
+const SiteBaseKindHidden i32 = 30
+const SiteBaseKindHut i32 = 31
+
+const SiteBaseMinX f32 = 96.0
+const SiteBaseMinZ f32 = -84.0
+
+const SiteBaseMaxX f32 = 148.0
+const SiteBaseMaxZ f32 = -34.0
+
+const SiteBaseTowerLightX f32 = 135.95
+const SiteBaseTowerLightZ f32 = -35.0
+const SiteBaseTowerLightTop f32 = 4.0
+
+const SiteBaseSoldierMax i32 = 5
+
+const SiteBaseModelSoldier i32 = 41
+const SiteBaseModelSoldierFar i32 = 42
+
+// v4: the clue trail. Each clue points to the next place: a manhole cover
+// pushed up from below in the city, a lawn that dropped in the outskirts
+// where the ground shakes, the seismograph at the Army base, a hole bored
+// through the tiles of the metro station and the plate on the zombie
+// generator in the sewer. The texts are placeholders written to carry the
+// trail until Synth writes or approves them (tasks/0016).
+const SiteCluesClueManhole i32 = 0
+const SiteCluesClueLawn i32 = 1
+const SiteCluesClueSeismograph i32 = 2
+const SiteCluesClueBoreHole i32 = 3
+const SiteCluesCluePlate i32 = 4
+const SiteCluesClueCount i32 = 5
+
+// The manhole the zombies climb out of while the generator runs.
+const SiteCluesManholeX f32 = 3.2
+const SiteCluesManholeZ f32 = -26.0
+
+// the kiosk stairwell: the hole cut in the ground under the rails
+const SiteCluesKioskStairsX0 f32 = 34.6
+const SiteCluesKioskStairsX1 f32 = 38.4
+const SiteCluesKioskStairsZ0 f32 = -9.9
+const SiteCluesKioskStairsZ1 f32 = -7.7
+
+// ===================================================================
+// The shore: the sea starts at ShoreZ. The pier, the rig's dock and its
+// deck are places in the sea where a body can stand.
+const SiteCoastShoreZ f32 = 118.0
+
+const SiteCoastPierX0 f32 = 16.0
+const SiteCoastPierX1 f32 = 22.0
+const SiteCoastPierZ1 f32 = 160.0
+const SiteCoastPierTop f32 = 0.5
+const SiteCoastPierDockX f32 = 21.0
+const SiteCoastPierDockZ f32 = 152.0
+
+const SiteCoastDockX0 f32 = 35.0
+const SiteCoastDockX1 f32 = 45.0
+const SiteCoastDockZ0 f32 = 183.5
+const SiteCoastDockZ1 f32 = 188.5
+const SiteCoastDockTop f32 = 0.4
+
+const SiteCoastRigX0 f32 = 28.0
+const SiteCoastRigX1 f32 = 52.0
+const SiteCoastRigZ0 f32 = 188.0
+const SiteCoastRigZ1 f32 = 210.0
+const SiteCoastRigDeck f32 = 12.0
+const SiteCoastRigLiftX f32 = 40.0
+const SiteCoastRigLiftZ f32 = 189.4
+
+const SiteCoastWaterY f32 = -0.75
+
+// The secret base under the bay floor.
+const SiteCoastSecretFloor f32 = -40.0
+
+const SiteCoastPodiumTop f32 = 2.4
+
+// The places the player uses.
+const SiteCoastBoatPierX f32 = 24.6
+const SiteCoastBoatPierZ f32 = 152.0
+
+const SiteCoastBoatRigX f32 = 40.0
+const SiteCoastBoatRigZ f32 = 180.6
+
+const SiteCoastDrillLogX f32 = 47.0
+const SiteCoastDrillLogZ f32 = 196.6
+
+const SiteCoastShaftLiftX f32 = 40.0
+const SiteCoastShaftLiftZ f32 = 199.0
+
+const SiteCoastBaseLiftZ f32 = 198.0
+
+const SiteCoastStateBoat i32 = 11
+
+const SiteCoastPromptBoat i32 = 100
+const SiteCoastPromptBoatDrive i32 = 101
+const SiteCoastPromptRigLiftUp i32 = 102
+const SiteCoastPromptRigLiftDown i32 = 103
+const SiteCoastPromptDrillLog i32 = 104
+const SiteCoastPromptShaftLift i32 = 105
+const SiteCoastPromptBaseLiftUp i32 = 107
+const SiteCoastPromptBoatDock i32 = 108
+
+// v6 kinds of prop in the world mesh.
+const SiteCoastKindLattice i32 = 40
+const SiteCoastKindBanner i32 = 41
+const SiteCoastKindBuoy i32 = 42
+const SiteCoastKindRock i32 = 43
+
+const SiteCoastModelBoat i32 = 43
+const SiteCoastModelLenin i32 = 44
+
+// v6 signs, packed after the station sign.
+// the road signs to the army base
+const SiteCoastSignMarina i32 = 19
+const SiteCoastSignBaseSouth i32 = 20
+const SiteCoastSignBaseEast i32 = 21
+const SiteCoastSignCove i32 = 22
+const SiteCoastSignRig i32 = 23
+
+// v5: the zombie farm. A hall south of the sewer, behind a blast door the
+// generator's power holds shut. Rows of glass vats grow zombies, and three
+// feed tanks at its far end keep them alive. Breaking all three destroys
+// the farm and starts the invasion (stage plan, stage 6, message 6670).
+const SiteFarmMinX f32 = 152.0
+const SiteFarmMinZ f32 = 32.0
+
+const SiteFarmMaxX f32 = 194.0
+const SiteFarmMaxZ f32 = 57.0
+
+const SiteFarmDoorX f32 = 171.0
+const SiteFarmDoorZ f32 = 56.9
+
+const SiteFarmShaftX f32 = 191.4
+const SiteFarmShaftZ f32 = 34.2
+
+const SiteFarmTankCount i32 = 3
+const SiteFarmTankHealth f32 = 160.0
+
+const SiteFarmVatCount i32 = 12
+
+// v7: the Lenin hall, the final boss area (task 00071, Synth 6740). A
+// monumental classical hall in an original empire style: colossal
+// columns, tiered galleries, a coffered dome with a red oculus, banners
+// the full height of the walls, a colossal statue in the apse behind the
+// rostrum, torch lines, searchlight beams and the massed ranks of the
+// Order of the Wolf. The Lenin figure and his lines stay placeholders.
+const SiteHallHeight f32 = 28.0
+const SiteHallModelHall i32 = 75
+const SiteHallModelHallFlames i32 = 76
+const SiteHallModelWolfRank i32 = 78
+const SiteHallMarbleR f32 = 0.72
+const SiteHallMarbleG f32 = 0.68
+const SiteHallMarbleB f32 = 0.62
+const SiteHallGraniteR f32 = 0.26
+const SiteHallGraniteG f32 = 0.07
+const SiteHallGraniteB f32 = 0.06
+
+// v4 goes underground: Larkspur St metro station, a service door and a
+// stretch of the sewer, and in a chamber off the sewer the first zombie
+// generator. The floors are at UnderFloor. The stairs at the kiosk and at
+// the west end of the platform connect it to the street. It lies under
+// the empty north lawns of the outskirts on the map, so its solids add
+// nothing to the cells the city's bodies check.
+const SiteUnderGeneratorX f32 = 186.0
+const SiteUnderGeneratorZ f32 = 77.5

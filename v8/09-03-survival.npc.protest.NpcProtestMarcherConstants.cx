@@ -1,3 +1,0 @@
-package main
-
-const NpcProtestMarcherMax i32 = 10

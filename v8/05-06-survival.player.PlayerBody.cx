@@ -1,4 +1,0 @@
-package main
-
-const PlayerBodyRadius f32 = 0.3
-const PlayerBodyHeight f32 = 1.75

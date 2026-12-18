@@ -510,19 +510,19 @@ func SurvivalSceneLoadFon() {
 		}
 		survivalState.area.moles[1].shotWait = 600.0
 	}
-	if scene == SiteCoastSceneBlastNear {
+	if scene == SurvivalSceneCoastBlastNear {
 		// a shell lands three meters in front of the player (00044)
 		SurvivalZombiesKillNearFon(130.0, -2.0, 30.0)
 		SurvivalInvasionSceneStartFon()
 		survivalState.shared.game.trailWait = 1.0
 	}
-	if scene == SiteCoastSceneZeppelinBelow {
+	if scene == SurvivalSceneCoastZeppelinBelow {
 		// a zeppelin passes right over the player (00045)
 		SurvivalZombiesKillNearFon(130.0, -2.0, 40.0)
 		SurvivalInvasionSceneStartFon()
 		InvasionZeppelinAtFon(0, 142.0, 24.0, -2.0, 0.0 - MathPi * 0.5)
 	}
-	if scene == SiteCoastSceneProtestScatter {
+	if scene == SurvivalSceneCoastProtestScatter {
 		// the outskirts march in front of the player when the invasion
 		// starts (00047)
 		var mx f32 = survivalState.area.marchers[7].x
@@ -531,13 +531,13 @@ func SurvivalSceneLoadFon() {
 		PlayerPlaceFon(mx - 9.0, 0.0, mz, MathPi * 0.5, 0.0)
 		survivalState.shared.game.trailWait = 1.5
 	}
-	if scene == SiteCoastSceneCoastView {
+	if scene == SurvivalSceneCoastView {
 		SurvivalZombiesKillNearFon(10.0, 100.0, 40.0)
 	}
-	if scene == SiteCoastSceneMarina {
+	if scene == SurvivalSceneCoastMarina {
 		SurvivalZombiesKillNearFon(15.0, 110.0, 40.0)
 	}
-	if scene == SiteCoastSceneBoatRide {
+	if scene == SurvivalSceneCoastBoatRide {
 		SurvivalZombiesKillNearFon(15.0, 110.0, 40.0)
 		survivalState.area.boat.mounted = true
 		survivalState.area.boat.lookYaw = 0.0
@@ -557,29 +557,29 @@ func SurvivalSceneLoadFon() {
 		survivalState.area.boat.yaw = MathYawTowardFof(SiteCoastBoatRigX - survivalState.area.boat.x, SiteCoastBoatRigZ - survivalState.area.boat.z)
 		SiteCoastBoatSeatFon()
 	}
-	if scene == SiteCoastSceneDrillLog {
+	if scene == SurvivalSceneCoastDrillLog {
 		SurvivalZombiesKillNearFon(40.0, 200.0, 20.0)
 		survivalState.shared.game.trailStep = 0
 	}
-	if scene == SiteCoastSceneSecretBaseView || scene == SiteCoastSceneLeninView || scene == SiteCoastSceneLeninFight {
+	if scene == SurvivalSceneCoastSecretBaseView || scene == SurvivalSceneCoastLeninView || scene == SurvivalSceneCoastLeninFight {
 		SurvivalInvasionSceneStartFon()
 		SiteCoastSecretBaseEnterFon()
 		SiteCoastGuardsHoldFon()
 	}
-	if scene == SiteCoastSceneSecretBaseView {
+	if scene == SurvivalSceneCoastSecretBaseView {
 		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 166.0, MathPi, 0.04)
 	}
-	if scene == SiteCoastSceneLeninView {
+	if scene == SurvivalSceneCoastLeninView {
 		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 139.0, MathPi, 0.14)
 	}
-	if scene == SiteCoastSceneLeninFight {
+	if scene == SurvivalSceneCoastLeninFight {
 		// in front of the podium with a rifle: Lenin and his guards hold fire
 		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 128.4, MathPi, 0.45)
 		survivalState.shared.player.rifle = true
 		survivalState.shared.player.rifleAmmo = 30
 		survivalState.shared.player.weapon = PlayerWeaponRifle
 	}
-	if scene == SiteCoastScenePlayThrough {
+	if scene == SurvivalSceneCoastPlayThrough {
 		// the invasion in the city, ninety seconds on the street but four,
 		// so the placeholder call comes soon
 		SurvivalZombiesKillNearFon(2.0, 10.0, 16.0)
@@ -588,18 +588,18 @@ func SurvivalSceneLoadFon() {
 		survivalState.shared.game.trailStep = 0
 		survivalState.shared.game.trailWait = 0.0
 	}
-	if scene == SiteHallSceneHallView || scene == SiteHallSceneHallStatue {
+	if scene == SurvivalSceneHallView || scene == SurvivalSceneHallStatue {
 		SurvivalInvasionSceneStartFon()
 		SiteCoastSecretBaseEnterFon()
 		SiteCoastGuardsHoldFon()
 	}
-	if scene == SiteHallSceneHallView {
+	if scene == SurvivalSceneHallView {
 		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 148.5, MathPi, 0.32)
 	}
-	if scene == SiteHallSceneHallStatue {
+	if scene == SurvivalSceneHallStatue {
 		PlayerPlaceFon(40.0, SiteCoastSecretFloor, 137.0, MathPi, 0.4)
 	}
-	if scene == InvasionRallySceneCompanionsStairs {
+	if scene == SurvivalSceneRallyCompanionsStairs {
 		// the red haired girl boss follows from 30 m off, the panicky
 		// survivor from close by, and the player is at the metro stairs
 		SurvivalZombiesKillNearFon(50.0, -6.0, 40.0)
@@ -609,13 +609,13 @@ func SurvivalSceneLoadFon() {
 		survivalState.area.survivors[1].order = NpcSurvivorOrderFollow
 		survivalState.shared.inventory[ItemCraftFlashlight] = 1
 	}
-	if scene == InvasionRallySceneRigLeave {
+	if scene == SurvivalSceneRallyRigLeave {
 		// on the rig deck at the cargo lift, the boat tied up at the rig dock
 		survivalState.area.boat.x = SiteCoastBoatRigX
 		survivalState.area.boat.z = SiteCoastBoatRigZ
 		survivalState.area.boat.yaw = MathPi * 0.5
 	}
-	if scene == InvasionRallySceneTrooperLoot {
+	if scene == SurvivalSceneRallyTrooperLoot {
 		// three invaders close in front, holding fire, one shot from dying
 		SurvivalZombiesKillNearFon(124.0, -2.0, 30.0)
 		SurvivalInvasionSceneStartFon()
@@ -630,15 +630,15 @@ func SurvivalSceneLoadFon() {
 		}
 		survivalState.shared.player.ammo = 12
 	}
-	if scene == InvasionRallySceneRally {
+	if scene == SurvivalSceneRally {
 		// south of the march, a clear view of the torches over the lawn
 		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
 		SurvivalInvasionSceneStartFon()
 	}
-	if scene == InvasionRallySceneRallyHigh || scene == InvasionRallySceneRallySide || scene == InvasionRallySceneRallyClose || scene == InvasionRallySceneRallyWide {
+	if scene == SurvivalSceneRallyHigh || scene == SurvivalSceneRallySide || scene == SurvivalSceneRallyClose || scene == SurvivalSceneRallyWide {
 		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
 		SurvivalInvasionSceneStartFon()
-		if scene == InvasionRallySceneRallyHigh {
+		if scene == SurvivalSceneRallyHigh {
 			VehicleGliderMountFon()
 			survivalState.area.glider.x = InvasionRallyX - 26.0
 			survivalState.area.glider.y = 20.0
@@ -646,15 +646,15 @@ func SurvivalSceneLoadFon() {
 			survivalState.area.glider.yaw = MathYawTowardFof(1.0, 1.0)
 			survivalState.area.glider.pitch = -0.3
 			survivalState.area.glider.fuel = 50.0
-		} else if scene == InvasionRallySceneRallyWide {
+		} else if scene == SurvivalSceneRallyWide {
 			PlayerPlaceFon(InvasionRallyX - 7.0, 0.0, InvasionRallyZ - 30.0, MathYawTowardFof(0.25, 1.0), 0.08)
-		} else if scene == InvasionRallySceneRallySide {
+		} else if scene == SurvivalSceneRallySide {
 			PlayerPlaceFon(InvasionRallyX + 19.0, 0.0, InvasionRallyZ + 2.0, MathYawTowardFof(-1.0, -0.1), 0.08)
 		} else {
 			PlayerPlaceFon(InvasionRallyX - 2.0, 0.0, InvasionRallyZ - 16.8, MathYawTowardFof(0.2, 1.0), 0.16)
 		}
 	}
-	if scene == InvasionRallySceneCompanionInvader {
+	if scene == SurvivalSceneRallyCompanionInvader {
 		SurvivalZombiesKillNearFon(42.0, -10.0, 40.0)
 		SurvivalInvasionSceneStartFon()
 		survivalState.area.survivors[1].yaw = 0.0
@@ -662,10 +662,10 @@ func SurvivalSceneLoadFon() {
 		InvasionTrooperAddFon(42.0, -4.0)
 		survivalState.area.troopers[0].shotWait = 600.0
 	}
-	if scene == InvasionRallySceneSoldierWarning {
+	if scene == SurvivalSceneRallySoldierWarning {
 		SurvivalZombiesKillNearFon(123.0, -36.0, 60.0)
 	}
-	if scene == InvasionRallySceneMoleView {
+	if scene == SurvivalSceneRallyMoleView {
 		SurvivalZombiesKillNearFon(125.0, -2.0, 30.0)
 		SurvivalInvasionSceneStartFon()
 		InvasionMoleAtFon(0, 125.0, -0.5, 0.0, InvasionMoleDrive)
@@ -673,7 +673,7 @@ func SurvivalSceneLoadFon() {
 		survivalState.area.moles[0].pitch = 0.0
 		survivalState.area.moles[0].shotWait = 600.0
 	}
-	if scene == InvasionRallySceneRallyFight {
+	if scene == SurvivalSceneRallyFight {
 		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
 		SurvivalInvasionSceneStartFon()
 		var a f32 = CombatRallyOuterAngleFof(0)
@@ -681,15 +681,15 @@ func SurvivalSceneLoadFon() {
 		survivalState.shared.player.weapon = PlayerWeaponPistol
 		survivalState.shared.player.ammo = 12
 	}
-	if scene == InvasionRallySceneRallyGuard {
+	if scene == SurvivalSceneRallyGuard {
 		SurvivalZombiesKillNearFon(176.0, 30.0, 40.0)
 		SurvivalInvasionSceneStartFon()
 	}
-	if scene == InvasionRallySceneStreetBanners {
+	if scene == SurvivalSceneRallyStreetBanners {
 		SurvivalZombiesKillNearFon(0.0, 10.0, 30.0)
 		SurvivalInvasionSceneStartFon()
 	}
-	if scene == InvasionRallySceneWolfSquad {
+	if scene == SurvivalSceneRallyWolfSquad {
 		// a squad close in front, its wolf officer in the middle, holding fire
 		SurvivalZombiesKillNearFon(132.0, -2.0, 30.0)
 		SurvivalInvasionSceneStartFon()
@@ -702,7 +702,7 @@ func SurvivalSceneLoadFon() {
 			survivalState.area.troopers[k].state = InvasionTrooperAim
 		}
 	}
-	if scene == InvasionRallySceneFarmTrigger {
+	if scene == SurvivalSceneRallyFarmTrigger {
 		// the last tank has just blown under the banners
 		SurvivalZombiesKillNearFon(172.0, 50.0, 40.0)
 		survivalState.area.generator.hp = 0.0

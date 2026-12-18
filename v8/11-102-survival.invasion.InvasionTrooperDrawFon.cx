@@ -13,7 +13,7 @@ func InvasionTrooperDrawFon(k i32, time f32) {
 	var gunY f32 = 1.1
 	if t.state == InvasionTrooperWalk {
 		var phase f32 = t.walk / (MathPi * 2.0)
-		phase = MathFractOfFof(phase)
+		phase = InvasionFractOfFof(phase)
 		id = InvasionModelTrooperWalk + f32.i32(phase * i32.f32(InvasionTrooperWalkFrames)) % InvasionTrooperWalkFrames
 	} else if t.state == InvasionTrooperAim {
 		id = InvasionModelTrooperAim

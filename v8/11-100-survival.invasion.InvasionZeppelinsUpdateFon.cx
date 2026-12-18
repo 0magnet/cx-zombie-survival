@@ -4,6 +4,10 @@ package main
 
 func InvasionZeppelinsUpdateFon(dt f32) {
 	global survivalState
+	var zeppelinBombRadius f32 = 1.5
+	var zeppelinBombDamage f32 = 10.0
+	var zeppelinCrashRadius f32 = 9.0
+	var zeppelinCrashDamage f32 = 45.0
 	var k i32
 	for k = 0; k < InvasionZeppelinMax; k++ {
 		var s i32 = survivalState.area.zeppelins[k].state
@@ -38,8 +42,8 @@ func InvasionZeppelinsUpdateFon(dt f32) {
 					survivalState.area.zeppelins[k].t = 0.0
 					survivalState.area.zeppelins[k].y = 0.0
 					printf("@ev zeppelin down %d\n", k)
-					var radius f32 = InvasionZeppelinCrashRadius + i32.f32(survivalState.area.zeppelins[k].bombs) * InvasionZeppelinBombRadius
-					var damage f32 = InvasionZeppelinCrashDamage + i32.f32(survivalState.area.zeppelins[k].bombs) * InvasionZeppelinBombDamage
+					var radius f32 = zeppelinCrashRadius + i32.f32(survivalState.area.zeppelins[k].bombs) * zeppelinBombRadius
+					var damage f32 = zeppelinCrashDamage + i32.f32(survivalState.area.zeppelins[k].bombs) * zeppelinBombDamage
 					printf("@ev zeppelin crash %d bombs %d radius %d damage %d\n", k, survivalState.area.zeppelins[k].bombs, f32.i32(radius), f32.i32(damage))
 					survivalState.area.zeppelins[k].bombs = 0
 					InvasionBlastFon(survivalState.area.zeppelins[k].x, 1.0, survivalState.area.zeppelins[k].z, radius, damage)

@@ -1,5 +1,0 @@
-package main
-
-const InvasionRallyModelTrooperWolfAim i32 = 53
-const InvasionRallyModelTrooperWolfDown i32 = 54
-const InvasionRallyModelTrooperWolfFar i32 = 55

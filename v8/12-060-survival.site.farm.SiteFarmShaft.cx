@@ -1,4 +1,0 @@
-package main
-
-const SiteFarmShaftX f32 = 191.4
-const SiteFarmShaftZ f32 = 34.2

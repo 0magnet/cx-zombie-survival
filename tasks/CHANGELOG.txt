@@ -1,6 +1,7 @@
 Change list
 
 One line per completed task or version step, newest first.
+- 2026-12-17 v8 locality (Synth 6919): one GlobalSettings file per system, one reader constants local, review in docs/rules/LOCALITY.md
 - 2026-12-17 v8 step 6b: helpers moved down to the systems that call them, upward calls through the request outbox run by main
 - 2026-12-17 v8 step 6a: every function, type and constant renamed to System[Object]Name, functions with Fof or Fon (898 names, 554 files), made by a name map from each file system and object; R01, R05, R06 and R15 at 0
 - 2026-12-17 v8 runs on runtime/cx/sha1-0c0c9010c4, cx.wasm built with the skycoin-cx #874 fix of the := whole struct copy; v1 to v7 stay on sha1-d6d4e8abd0

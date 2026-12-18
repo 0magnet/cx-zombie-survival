@@ -1,7 +1,0 @@
-package main
-
-// ===================================================================
-
-const RenderSignsSignCount i32 = 10
-const RenderSignsSignColumns i32 = 12
-const RenderSignsSignTotal i32 = 24

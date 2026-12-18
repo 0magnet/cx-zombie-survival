@@ -1,4 +1,0 @@
-package main
-
-const SiteCoastSceneLeninView i32 = 85
-const SiteCoastSceneLeninFight i32 = 86

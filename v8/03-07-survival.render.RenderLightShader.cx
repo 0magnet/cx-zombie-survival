@@ -1,3 +1,0 @@
-package main
-
-const RenderLightShaderCount i32 = 12

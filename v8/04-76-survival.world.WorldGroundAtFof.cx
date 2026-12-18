@@ -4,10 +4,11 @@ package main
 // feet plus step, the floor a body standing at feet comes down on.
 func WorldGroundAtFof(x f32, z f32, radius f32, feet f32, step f32) f32 {
 	global survivalState
+	var underVoid f32 = -60.0
 	ground := 0.0
 	// below the street the floors are solids of their own
 	if feet < -1.0 {
-		ground = WorldUnderVoid
+		ground = underVoid
 	}
 	cell := WorldGridCellXFof(x) * WorldGridCellsZ + WorldGridCellZFof(z)
 	var last i32 = survivalState.area.gridStart[cell + 1]

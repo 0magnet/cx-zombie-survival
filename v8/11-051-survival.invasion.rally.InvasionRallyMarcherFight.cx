@@ -1,6 +1,0 @@
-package main
-
-// The torch marchers of the rally are baked figures until the player
-// shoots one or comes within RallyMarcherFightRange: then it leaves the
-// baked rally and fights as a trooper, so it can be killed like one.
-const InvasionRallyMarcherFightRange f32 = 4.0

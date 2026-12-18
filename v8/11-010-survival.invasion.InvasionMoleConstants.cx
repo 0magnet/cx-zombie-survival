@@ -1,9 +1,0 @@
-package main
-
-const InvasionMoleMax i32 = 3
-const InvasionMoleHealth f32 = 280.0
-const InvasionMoleNone i32 = 0
-const InvasionMoleDig i32 = 1
-const InvasionMoleRise i32 = 2
-const InvasionMoleDrive i32 = 3
-const InvasionMoleWreck i32 = 4

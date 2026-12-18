@@ -1,4 +1,0 @@
-package main
-
-const ItemCraftRecipePanBladed i32 = 1
-const ItemCraftRecipePanChainsaw i32 = 2

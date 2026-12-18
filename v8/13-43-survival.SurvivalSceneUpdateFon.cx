@@ -47,26 +47,26 @@ func SurvivalSceneUpdateFon() {
 			InvasionBlastFon(survivalState.area.bus.x + 4.0, 0.0, survivalState.area.bus.z, 6.0, 38.0)
 		}
 	}
-	if scene == SiteCoastSceneBlastNear && survivalState.shared.game.trailStep == 0 {
+	if scene == SurvivalSceneCoastBlastNear && survivalState.shared.game.trailStep == 0 {
 		survivalState.shared.game.trailWait = survivalState.shared.game.trailWait - survivalState.shared.game.frameTime
 		if survivalState.shared.game.trailWait <= 0.0 {
 			survivalState.shared.game.trailStep = 1
 			InvasionBlastFon(survivalState.shared.player.x + 3.0, 0.0, survivalState.shared.player.z, 6.0, 10.0)
 		}
 	}
-	if scene == SiteCoastSceneProtestScatter && survivalState.shared.game.trailStep == 0 {
+	if scene == SurvivalSceneCoastProtestScatter && survivalState.shared.game.trailStep == 0 {
 		survivalState.shared.game.trailWait = survivalState.shared.game.trailWait - survivalState.shared.game.frameTime
 		if survivalState.shared.game.trailWait <= 0.0 {
 			survivalState.shared.game.trailStep = 1
 			SurvivalInvasionSceneStartFon()
 		}
 	}
-	if scene == SiteCoastSceneDrillLog && survivalState.shared.game.trailStep == 0 && survivalState.area.story.logRead {
+	if scene == SurvivalSceneCoastDrillLog && survivalState.shared.game.trailStep == 0 && survivalState.area.story.logRead {
 		survivalState.shared.game.trailStep = 1
 		PlayerPlaceFon(SiteCoastShaftLiftX + 0.8, SiteCoastRigDeck, SiteCoastShaftLiftZ - 1.4, 0.0, 0.0)
 		printf("@ev trail v6 lift\n")
 	}
-	if scene == SiteCoastScenePlayThrough {
+	if scene == SurvivalSceneCoastPlayThrough {
 		// walks the play-through scene from the invasion to
 		// the ending. Like the clue trail scene, it moves the player from place
 		// to place; the test presses the keys, drives the boat and rides the

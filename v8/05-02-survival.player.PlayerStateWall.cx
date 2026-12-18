@@ -1,3 +1,0 @@
-package main
-
-const PlayerStateWallRun i32 = 3

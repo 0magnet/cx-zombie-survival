@@ -1,6 +1,0 @@
-package main
-
-const SurvivalSceneCompanionLadder i32 = 28
-const SurvivalSceneCompanionPan i32 = 36
-const SurvivalSceneCompanionBus i32 = 66
-const SurvivalSceneCompanionStairs i32 = 67

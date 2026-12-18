@@ -5,6 +5,7 @@ package main
 // plays out the blast.
 func SiteFarmUpdateFon(dt f32) {
 	global survivalState
+	var farmSpawnMax i32 = 4
 	survivalState.area.farm.hitFlash = f32.max(0.0, survivalState.area.farm.hitFlash - dt)
 	survivalState.area.farm.pump = survivalState.area.farm.pump + dt
 	if survivalState.area.generator.broken && !survivalState.area.farm.doorOpen {
@@ -45,7 +46,7 @@ func SiteFarmUpdateFon(dt f32) {
 			alive++
 		}
 	}
-	if alive >= SiteFarmSpawnMax {
+	if alive >= farmSpawnMax {
 		return
 	}
 	var v i32 = f32.i32(MathRandomUnitFon() * 11.99)

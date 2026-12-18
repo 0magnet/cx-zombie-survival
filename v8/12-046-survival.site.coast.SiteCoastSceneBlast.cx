@@ -1,5 +1,0 @@
-package main
-
-// ---------------------------------------------------------------- scenes
-
-const SiteCoastSceneBlastNear i32 = 76

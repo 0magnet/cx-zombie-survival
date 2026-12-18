@@ -1,6 +1,0 @@
-package main
-
-// Lenin, the leader of the invaders, waits in the command room: this many
-// times a trooper's health; while he lives troopers fire this much sooner,
-// his shots hurt this much, and he calls two guards this often (seconds)
-const InvasionLeninHealthScale f32 = 15.0

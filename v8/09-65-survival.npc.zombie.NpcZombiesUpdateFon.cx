@@ -2,6 +2,7 @@ package main
 
 func NpcZombiesUpdateFon(dt f32) {
 	global survivalState
+	var verticalLadderZombieSpeed f32 = 0.7
 	survivalState.area.groanWait = survivalState.area.groanWait - dt
 	// the survivors a zombie may go for, found once a frame, not per zombie
 	survivalState.area.preyCount = 0
@@ -177,7 +178,7 @@ func NpcZombiesUpdateFon(dt f32) {
 									// moves a zombie up its ladder, slowly, and off the top.
 									var l i32 = survivalState.area.zombies[i].ladder
 									survivalState.area.zombies[i].yaw = MathYawTowardFof(survivalState.area.ladderFaceX[l], survivalState.area.ladderFaceZ[l])
-									survivalState.area.zombies[i].y = survivalState.area.zombies[i].y + WorldVerticalLadderZombieSpeed * zombieDt
+									survivalState.area.zombies[i].y = survivalState.area.zombies[i].y + verticalLadderZombieSpeed * zombieDt
 									survivalState.area.zombies[i].walk = survivalState.area.zombies[i].walk + zombieDt * 2.0
 									survivalState.area.zombies[i].vy = 0.0
 									if survivalState.area.zombies[i].y >= survivalState.area.ladderTop[l] {

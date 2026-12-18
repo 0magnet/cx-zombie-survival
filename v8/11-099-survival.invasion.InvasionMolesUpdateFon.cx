@@ -4,6 +4,8 @@ package main
 
 func InvasionMolesUpdateFon(dt f32) {
 	global survivalState
+	var moleBlastRadius f32 = 8.0
+	var moleBlastDamage f32 = 60.0
 	var k i32
 	for k = 0; k < InvasionMoleMax; k++ {
 		var s i32 = survivalState.area.moles[k].state
@@ -47,7 +49,7 @@ func InvasionMolesUpdateFon(dt f32) {
 					if moleUpdateS == InvasionMoleWreck {
 						if survivalState.area.moles[k].blastPending {
 							survivalState.area.moles[k].blastPending = false
-							InvasionBlastFon(x, 1.5, z, InvasionMoleBlastRadius, InvasionMoleBlastDamage)
+							InvasionBlastFon(x, 1.5, z, moleBlastRadius, moleBlastDamage)
 						}
 						survivalState.area.moles[k].dirtWait = survivalState.area.moles[k].dirtWait - moleDt
 						if survivalState.area.moles[k].dirtWait <= 0.0 && survivalState.area.moles[k].t < 20.0 && d < 60.0 {

@@ -2,6 +2,7 @@ package main
 
 func InvasionMoleDamageFon(k i32, damage f32) {
 	global survivalState
+	var moleBurnTime f32 = 2.5
 	if survivalState.area.moles[k].state != InvasionMoleDrive && survivalState.area.moles[k].state != InvasionMoleRise {
 		return
 	}
@@ -11,7 +12,7 @@ func InvasionMoleDamageFon(k i32, damage f32) {
 	printf("@ev mole hit %d %d\n", k, f32.i32(f32.max(0.0, survivalState.area.moles[k].hp)))
 	if survivalState.area.moles[k].hp > 0.0 {
 		if survivalState.area.moles[k].burn <= 0.0 {
-			survivalState.area.moles[k].burn = InvasionMoleBurnTime
+			survivalState.area.moles[k].burn = moleBurnTime
 			printf("@ev mole burn %d\n", k)
 		}
 		return

@@ -1,4 +1,0 @@
-package main
-
-const SiteHallSceneHallView i32 = 93
-const SiteHallSceneHallStatue i32 = 94

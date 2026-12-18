@@ -1,5 +1,0 @@
-package main
-
-// the way to the army base: the avenue sign with the searchlights behind it, and the kiosk sign
-const InvasionRallySceneBaseSignAvenue i32 = 106
-const InvasionRallySceneBaseSignKiosk i32 = 107

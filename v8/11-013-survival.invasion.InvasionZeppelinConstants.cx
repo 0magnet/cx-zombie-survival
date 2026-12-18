@@ -1,9 +1,0 @@
-package main
-
-const InvasionZeppelinMax i32 = 2
-const InvasionZeppelinHealth f32 = 125.0
-const InvasionZeppelinHeight f32 = 40.0
-const InvasionZeppelinNone i32 = 0
-const InvasionZeppelinFly i32 = 1
-const InvasionZeppelinFall i32 = 2
-const InvasionZeppelinWreck i32 = 3

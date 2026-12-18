@@ -1,5 +1,0 @@
-package main
-
-// the road signs to the army base
-const SiteCoastSignBaseSouth i32 = 20
-const SiteCoastSignBaseEast i32 = 21

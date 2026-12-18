@@ -1,4 +1,0 @@
-package main
-
-const PlayerPromptShaftUp i32 = 19
-const PlayerPromptShaftDown i32 = 80

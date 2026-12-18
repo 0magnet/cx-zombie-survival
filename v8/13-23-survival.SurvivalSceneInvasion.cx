@@ -1,4 +1,0 @@
-package main
-
-const SurvivalSceneInvasionCity i32 = 68
-const SurvivalSceneInvasionView i32 = 75

@@ -1,7 +1,0 @@
-package main
-
-// Where the panicky survivor waits: the low roof of the garage by the gas
-// station.
-const NpcSurvivorStartX f32 = 41.0
-const NpcSurvivorStartY f32 = 5.0
-const NpcSurvivorStartZ f32 = 22.0

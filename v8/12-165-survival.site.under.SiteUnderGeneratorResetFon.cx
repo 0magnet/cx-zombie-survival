@@ -2,7 +2,8 @@ package main
 
 func SiteUnderGeneratorResetFon() {
 	global survivalState
-	survivalState.area.generator.hp = SiteUnderGeneratorHealth
+	var underGeneratorHealth f32 = 300.0
+	survivalState.area.generator.hp = underGeneratorHealth
 	survivalState.area.generator.broken = false
 	survivalState.area.generator.spawnWait = 6.0
 	survivalState.area.generator.hitFlash = 0.0

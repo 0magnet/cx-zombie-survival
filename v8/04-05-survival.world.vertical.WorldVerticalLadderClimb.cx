@@ -1,3 +1,0 @@
-package main
-
-const WorldVerticalLadderClimbSpeed f32 = 2.4

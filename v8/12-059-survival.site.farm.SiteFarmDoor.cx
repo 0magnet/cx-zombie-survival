@@ -1,4 +1,0 @@
-package main
-
-const SiteFarmDoorX f32 = 171.0
-const SiteFarmDoorZ f32 = 56.9

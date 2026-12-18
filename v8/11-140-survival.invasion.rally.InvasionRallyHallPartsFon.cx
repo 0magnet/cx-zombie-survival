@@ -2,6 +2,9 @@ package main
 
 // hallParts bakes the hall in three units.
 func InvasionRallyHallPartsFon(part i32) {
+	var hallBronzeR f32 = 0.56
+	var hallBronzeG f32 = 0.38
+	var hallBronzeB f32 = 0.2
 	var f f32 = SiteCoastSecretFloor
 	var j i32
 	if part == 0 {
@@ -91,24 +94,24 @@ func InvasionRallyHallPartsFon(part i32) {
 		RenderHammerSickleDrawFon(0.0, InvasionRallyGoldR, InvasionRallyGoldG, InvasionRallyGoldB, RenderMaterialGlow, 1)
 		RenderObjectSetFon(40.0, f + 5.5, 110.0, 0.0, 0.0, 0.0, false)
 		// the legs mid stride under the coat, the boots
-		RenderPartDrawFon(-0.9, 5.2, 0.6, 0.3, 0.0, 0.0, 1.3, 5.4, 1.5, -0.5, SiteHallBronzeR, SiteHallBronzeG, SiteHallBronzeB, RenderMaterialMetal)
-		RenderPartDrawFon(0.9, 5.2, -0.4, -0.25, 0.0, 0.0, 1.3, 5.4, 1.5, -0.5, SiteHallBronzeR, SiteHallBronzeG, SiteHallBronzeB, RenderMaterialMetal)
+		RenderPartDrawFon(-0.9, 5.2, 0.6, 0.3, 0.0, 0.0, 1.3, 5.4, 1.5, -0.5, hallBronzeR, hallBronzeG, hallBronzeB, RenderMaterialMetal)
+		RenderPartDrawFon(0.9, 5.2, -0.4, -0.25, 0.0, 0.0, 1.3, 5.4, 1.5, -0.5, hallBronzeR, hallBronzeG, hallBronzeB, RenderMaterialMetal)
 		// the greatcoat flaring back, the chest and the belt
-		RenderPartDrawFon(0.0, 2.2, -0.6, -0.15, 0.0, 0.0, 4.4, 5.2, 2.6, 0.5, SiteHallBronzeR * 0.9, SiteHallBronzeG * 0.9, SiteHallBronzeB * 0.9, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 6.8, 0.0, 0.0, 0.0, 0.0, 3.8, 4.4, 2.2, 0.5, SiteHallBronzeR, SiteHallBronzeG, SiteHallBronzeB, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 7.2, 0.0, 0.0, 0.0, 0.0, 3.9, 0.5, 2.3, 0.0, SiteHallBronzeR * 0.7, SiteHallBronzeG * 0.7, SiteHallBronzeB * 0.7, RenderMaterialMetal)
+		RenderPartDrawFon(0.0, 2.2, -0.6, -0.15, 0.0, 0.0, 4.4, 5.2, 2.6, 0.5, hallBronzeR * 0.9, hallBronzeG * 0.9, hallBronzeB * 0.9, RenderMaterialMetal)
+		RenderPartDrawFon(0.0, 6.8, 0.0, 0.0, 0.0, 0.0, 3.8, 4.4, 2.2, 0.5, hallBronzeR, hallBronzeG, hallBronzeB, RenderMaterialMetal)
+		RenderPartDrawFon(0.0, 7.2, 0.0, 0.0, 0.0, 0.0, 3.9, 0.5, 2.3, 0.0, hallBronzeR * 0.7, hallBronzeG * 0.7, hallBronzeB * 0.7, RenderMaterialMetal)
 		// the head, the jaw raised, the peaked cap
-		RenderPartDrawFon(0.0, 11.2, 0.2, -0.12, 0.0, 0.0, 1.5, 1.7, 1.5, 0.5, SiteHallBronzeR * 1.1, SiteHallBronzeG * 1.1, SiteHallBronzeB * 1.1, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 12.8, 0.2, -0.12, 0.0, 0.0, 1.8, 0.6, 1.8, 0.5, SiteHallBronzeR * 0.8, SiteHallBronzeG * 0.8, SiteHallBronzeB * 0.8, RenderMaterialMetal)
-		RenderPartDrawFon(0.0, 12.75, 1.2, 0.2, 0.0, 0.0, 1.6, 0.15, 0.8, 0.0, SiteHallBronzeR * 0.7, SiteHallBronzeG * 0.7, SiteHallBronzeB * 0.7, RenderMaterialMetal)
+		RenderPartDrawFon(0.0, 11.2, 0.2, -0.12, 0.0, 0.0, 1.5, 1.7, 1.5, 0.5, hallBronzeR * 1.1, hallBronzeG * 1.1, hallBronzeB * 1.1, RenderMaterialMetal)
+		RenderPartDrawFon(0.0, 12.8, 0.2, -0.12, 0.0, 0.0, 1.8, 0.6, 1.8, 0.5, hallBronzeR * 0.8, hallBronzeG * 0.8, hallBronzeB * 0.8, RenderMaterialMetal)
+		RenderPartDrawFon(0.0, 12.75, 1.2, 0.2, 0.0, 0.0, 1.6, 0.15, 0.8, 0.0, hallBronzeR * 0.7, hallBronzeG * 0.7, hallBronzeB * 0.7, RenderMaterialMetal)
 		// the right arm raised high with the torch
-		RenderPartDrawFon(2.2, 10.6, 0.0, 0.0, 0.0, MathPi - 0.25, 1.0, 4.4, 1.1, -0.5, SiteHallBronzeR, SiteHallBronzeG, SiteHallBronzeB, RenderMaterialMetal)
-		RenderPartDrawFon(3.35, 14.9, 0.0, 0.0, 0.0, -0.25, 0.4, 3.2, 0.4, 0.0, SiteHallBronzeR * 0.8, SiteHallBronzeG * 0.8, SiteHallBronzeB * 0.8, RenderMaterialMetal)
+		RenderPartDrawFon(2.2, 10.6, 0.0, 0.0, 0.0, MathPi - 0.25, 1.0, 4.4, 1.1, -0.5, hallBronzeR, hallBronzeG, hallBronzeB, RenderMaterialMetal)
+		RenderPartDrawFon(3.35, 14.9, 0.0, 0.0, 0.0, -0.25, 0.4, 3.2, 0.4, 0.0, hallBronzeR * 0.8, hallBronzeG * 0.8, hallBronzeB * 0.8, RenderMaterialMetal)
 		RenderPartDrawFon(3.7, 16.4, 0.0, 0.0, MathPi * 0.25, 0.0, 1.1, 0.8, 1.1, 0.5, InvasionRallyGoldR * 0.8, InvasionRallyGoldG * 0.8, InvasionRallyGoldB, RenderMaterialMetal)
 		// the left arm holding the shield
-		RenderPartDrawFon(-2.2, 10.6, 0.0, -0.9, 0.0, 0.0, 1.0, 4.0, 1.1, -0.5, SiteHallBronzeR, SiteHallBronzeG, SiteHallBronzeB, RenderMaterialMetal)
+		RenderPartDrawFon(-2.2, 10.6, 0.0, -0.9, 0.0, 0.0, 1.0, 4.0, 1.1, -0.5, hallBronzeR, hallBronzeG, hallBronzeB, RenderMaterialMetal)
 		RenderEmblemPlaceFon(-2.3, 7.6, 3.3, 0.0, 0.0, 1.6)
-		RenderEmblemDiscFon(1.05, 0.0, SiteHallBronzeR * 0.8, SiteHallBronzeG * 0.8, SiteHallBronzeB * 0.8, RenderMaterialMetal)
+		RenderEmblemDiscFon(1.05, 0.0, hallBronzeR * 0.8, hallBronzeG * 0.8, hallBronzeB * 0.8, RenderMaterialMetal)
 		// draws a ring of radius in n strokes.
 		var emblemRingJ i32
 		for emblemRingJ = 0; emblemRingJ < 12; emblemRingJ++ {

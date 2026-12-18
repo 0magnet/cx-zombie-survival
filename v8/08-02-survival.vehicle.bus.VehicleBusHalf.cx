@@ -1,3 +1,0 @@
-package main
-
-const VehicleBusHalfWidth f32 = 1.25

@@ -72,9 +72,12 @@ else is Fof. `main` keeps its name, as CX requires it.
 "one function per file; and split out; each file can contain only one
 function, object, enum, etc".
 
-A file holds exactly one function, or one struct type, or one enum (a
-group of `const` values of one kind), or the tuning constants of one
-object as one group. A pool type is its own file.
+A file holds exactly one function or one struct type. A pool type is its
+own file. Constants are the exception (Synth 6919, 2026-12-17): the
+global constants of a system live together in its one
+`GlobalSettings<System>` file, sorted by category, an enum sorted by
+value. No file holds a single constant. A constant read by one function
+is a local of that function, not a global. See `LOCALITY.md`.
 
 ## R03 Project, system, object layout
 
@@ -337,7 +340,11 @@ version folder, and `scripts/sweep.sh` fails on one.
   132 to 137 ms through a pointer parameter), so verbs use the global.
 - Package names in CX cannot hold dots, so the system level is a
   package and the object level is a name prefix inside it (R03, R05).
-- One thing per file (R02) and constants: an object's tuning constants
-  are one noun, a constant group, so they stay in one file. An enum is
-  one file.
+- One thing per file (R02) and locality (Synth 6919): split one per
+  file, constants became 241 files, 128 of them with one constant. A
+  system's constants are now one `GlobalSettings<System>` file, and a
+  constant with one reader is a local of that reader. CX has no `const`
+  inside a function, so it is a `var`; where that function runs many
+  times a frame the constant stays global (`MathTwoPi`), see
+  `LOCALITY.md`.
 - `Reset` is both init and teardown; R10 splits it.

@@ -1,4 +1,0 @@
-package main
-
-const PlayerAmmoX f32 = 23.0
-const PlayerAmmoZ f32 = 25.5

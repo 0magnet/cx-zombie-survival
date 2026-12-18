@@ -1,7 +1,0 @@
-package main
-
-const SiteCoastDockX0 f32 = 35.0
-const SiteCoastDockX1 f32 = 45.0
-const SiteCoastDockZ0 f32 = 183.5
-const SiteCoastDockZ1 f32 = 188.5
-const SiteCoastDockTop f32 = 0.4

@@ -1,4 +1,0 @@
-package main
-
-const PlayerAxeX f32 = -29.0
-const PlayerAxeZ f32 = -26.5

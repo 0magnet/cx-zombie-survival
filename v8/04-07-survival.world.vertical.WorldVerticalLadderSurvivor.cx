@@ -1,3 +1,0 @@
-package main
-
-const WorldVerticalLadderSurvivorSpeed f32 = 1.8

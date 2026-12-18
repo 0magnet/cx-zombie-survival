@@ -1,4 +1,0 @@
-package main
-
-const SurvivalSceneGirlBossBlue i32 = 22
-const SurvivalSceneGirlBossView i32 = 71

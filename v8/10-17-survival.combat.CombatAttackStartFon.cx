@@ -3,6 +3,7 @@ package main
 // attackStart starts the attack of the weapon in hand.
 func CombatAttackStartFon() {
 	global survivalState
+	var rifleDamageScale f32 = 1.8
 	var pressed bool = survivalState.shared.input.attackPressed || PlayerKeyPressedFof(PlayerKeyAttack)
 	survivalState.shared.input.attackPressed = false
 	if !pressed || survivalState.shared.player.swing >= 0.0 {
@@ -46,7 +47,7 @@ func CombatAttackStartFon() {
 			survivalState.shared.player.rifleAmmo = survivalState.shared.player.rifleAmmo - 1
 			survivalState.shared.player.muzzle = 0.08
 			printf("@sfx rifle\n")
-			power = CombatRifleDamageScale
+			power = rifleDamageScale
 			alertRange = 60.0
 		} else {
 			if survivalState.shared.player.ammo <= 0 {

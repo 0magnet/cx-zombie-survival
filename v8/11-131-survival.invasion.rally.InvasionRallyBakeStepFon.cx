@@ -4,6 +4,8 @@ import "sys/gl"
 
 func InvasionRallyBakeStepFon() {
 	global survivalState
+	var rallyCrowdFrames i32 = 2
+	var rallyBakeUnits i32 = 25
 	if survivalState.shared.rallyReady {
 		return
 	}
@@ -275,7 +277,7 @@ func InvasionRallyBakeStepFon() {
 	}
 	survivalState.shared.capture.on = false
 	survivalState.shared.capture.local = false
-	if u == InvasionRallyBakeUnits - 1 {
+	if u == rallyBakeUnits - 1 {
 		survivalState.shared.rallyArray = gl.GenVertexArrays(1, 0)
 		gl.BindVertexArray(survivalState.shared.rallyArray)
 		survivalState.shared.rallyBuffer = gl.GenBuffers(1, 0)
@@ -291,6 +293,6 @@ func InvasionRallyBakeStepFon() {
 		var empty []ui8
 		survivalState.shared.capture.bytes = empty
 		survivalState.shared.rallyReady = true
-		printf("@ev rally baked models %d vertices %d\n", InvasionRallyModelRallyArms + InvasionRallyCrowdFrames, survivalState.shared.capture.vertices)
+		printf("@ev rally baked models %d vertices %d\n", InvasionRallyModelRallyArms + rallyCrowdFrames, survivalState.shared.capture.vertices)
 	}
 }
