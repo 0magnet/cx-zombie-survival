@@ -127,3 +127,59 @@ v9 at load under 4 are 36 against 36 fps in scene 0, 23 against 24 in
 scene 60, 24 against 22 in scene 75 and 39 against 38 in the farm
 (scene 58), where three tanks draw the emblem every frame. The emblem's
 boxes now skip the two capture calls outside a bake.
+
+## Traditional emblem (task 00280)
+
+Synth rejected the construction of task 00279 ("The crescent should be
+the circle"). The shared emblem now follows the standard hammer and
+sickle of the 1923-1991 flag.
+
+The flag statute (Положение о Государственном флаге СССР, decree of the
+Presidium of the Supreme Soviet of 19 August 1955, kept unchanged in
+the 1980 statute) fixes only a square of 1/4 the flag's height: the
+sickle's sharp tip at the middle of its top side, the handles of the
+sickle and the hammer in its bottom corners, and the hammer 3/4 of its
+diagonal long. The emblem keeps the old square, the one inscribed in
+the grid circle 0.9. The statute gives no arcs or widths, so those
+follow the standard drawing and are not cited to a source:
+
+- The blade is a crescent of two circles through the tip. Its outer
+  edge is a circle round (0.02, 0.04)s, radius 0.46s, where s is the
+  square's side. Its inner edge is a circle 0.089s up and left of
+  that one, so the blade is 0.15s wide at the lower right and tapers
+  to the point at the top. The blade runs from its heel at -130
+  degrees round the right to the tip, so it opens to the left, round
+  the hammer head.
+- The sickle's handle, 0.10s wide, runs from the bottom left corner
+  to the heel.
+- The hammer lies on the other diagonal, from the bottom right corner
+  up 3/4 of it, over the blade's lower part: a handle 0.08s wide and a
+  head 0.30s by 0.12s across its top end. The two handles meet at
+  about 86 degrees, an X low in the emblem.
+
+Box edges are straight, so each blade step of detail 1 draws two
+boxes, one hanging in from a chord of the outer circle and one standing
+out from a chord of the inner circle. Both edges are then clean
+polygons, 16 steps and 35 boxes in all. Detail 0, for the farm tanks
+and the small baked emblems, takes 8 steps of one box each, 11 boxes.
+
+The test `emblem-geometry` measures the render of scene 113 in units
+of s: the tip at (0.003, 0.512), the hammer's end at (0.511, -0.511)
+and the sickle's at (-0.505, -0.506), the hammer 0.764 of the diagonal
+at -44.98 degrees, the outer arc fitted round (0.019, 0.041) with
+radius 0.462 and the inner round (-0.043, 0.103) with radius 0.402,
+each within 0.0025s rms, the blade 0.140 thick at -15 degrees and 0.048
+at 60, and the opening centred at 158 degrees. `emblem-orientation`
+uses the new shape as its model. Each pose now takes its best overlap
+over shifts of 2 pixels and scales of 8%, because the thin blade tip of
+the small zeppelin emblem drops out of the mask and threw off the fit
+to its bounding box. Every emblem still reads upright, and the left
+zeppelin seen in a mirror reads mirrored. The right zeppelin is the
+closest call, 0.58 upright against 0.39 mirrored, with 0.41 the limit.
+
+The frame rate was not measured for this change. Other work kept the
+machine's load above 4 (one run started at 3.8 and ended at 10.3), so
+no figure was recorded. Detail 1 now draws 35 boxes against 18 and
+detail 0 11 against 9. Most detail 1 emblems are baked into the world
+mesh or a model. The farm tanks (scene 58) draw detail 0 every frame,
+two boxes more each.

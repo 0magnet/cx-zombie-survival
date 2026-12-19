@@ -1,6 +1,7 @@
 Change list
 
 One line per completed task or version step, newest first.
+- 2026-12-19 v9: task 00280, the shared hammer and sickle redrawn as the traditional emblem of the 1923-1991 flag: a crescent blade of two circles opening to the left, the statute square, tip and corners kept; test emblem-geometry checks the tip, corners, hammer length, both arcs and the opening
 - 2026-12-19 v9: task 00279, the shared hammer and sickle rebuilt as an exact construction on one circle (1955 flag statute square): hammer on the diagonal with its centroid on the centre, the handle crossing the blade at 45 degrees; scene 113 and test emblem-geometry added
 - 2026-12-19 v9: task 00277, the zeppelin side emblems were buried in the envelope and the left one mirrored, the rally backdrop crown showed its back face mirrored through it; both fixed, scene 112 and test emblem-orientation added
 - 2026-12-18 v9: task 00273, a tracer and impact on every player shot
