@@ -639,6 +639,20 @@ func SurvivalSceneLoadFon() {
 		npc.NpcZombiesKillNearFon(176.0, 30.0, 40.0)
 		SurvivalInvasionSceneStartFon()
 	}
+	if scene == state.SurvivalSceneEmblemClose {
+		// the glider 5 m south of the backdrop crown, the eye (0.45 m above
+		// the glider) level with its centre and the view level (pitch 0.6p -
+		// 0.1 = 0), so the emblem is seen square on (task 00279)
+		npc.NpcZombiesKillNearFon(176.0, 30.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+		vehicle.VehicleGliderMountFon()
+		vehicle.VehicleGliderXSetFon(state.InvasionRallyX)
+		vehicle.VehicleGliderYSetFon(16.75)
+		vehicle.VehicleGliderZSetFon(state.InvasionRallyZ + 6.0)
+		vehicle.VehicleGliderYawSetFon(0.0)
+		vehicle.VehicleGliderPitchSetFon(0.1666667)
+		vehicle.VehicleGliderFuelSetFon(50.0)
+	}
 	if scene == state.SurvivalSceneRallyHigh || scene == state.SurvivalSceneRallySide || scene == state.SurvivalSceneRallyClose || scene == state.SurvivalSceneRallyWide {
 		npc.NpcZombiesKillNearFon(176.0, 30.0, 40.0)
 		SurvivalInvasionSceneStartFon()

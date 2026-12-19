@@ -93,8 +93,9 @@ screenshots. `?scene=N` starts a test scene:
 | 110 | v9: one invader firing at the player at 5, 15 and 25 m |
 | 111 | v9: save at the park booth, die, wake at the booth |
 | 112 | v9: two zeppelins low and flying apart, one side of each in view, for the emblems |
+| 113 | v9: on the glider 5 m from the rally backdrop crown, the emblem square on, for its geometry |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94, v8 scenes 0 to 108, v9 scenes 0 to 112.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94, v8 scenes 0 to 108, v9 scenes 0 to 113.
 
 ## Tests
 

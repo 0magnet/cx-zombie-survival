@@ -68,3 +68,62 @@ Frame rate with task 00277 against v9 before it, load under 4, median
 of 15 samples over five interleaved runs: scene 0 36 against 36, scene
 60 21 against 21, scene 75 22 against 22. The new parts are baked into
 the zeppelin and rally models, so they add no draw calls.
+
+## Emblem geometry (task 00279)
+
+Synth said the hammer sat too high and the emblem had bad geometry: the
+hammer should be centred, at 45 degrees, and cross the sickle's blade
+at 45 degrees. The shared emblem is now an exact construction on one
+circle of radius R round the emblem centre, so every banner, flag,
+tank, the hall shield and plinth, the zeppelins and the rally crown
+change with it.
+
+The square inscribed in that circle is the square of the 1955 USSR
+flag statute (https://en.wikipedia.org/wiki/Flag_of_the_Soviet_Union):
+the two handles rest in its bottom corners, the hammer is 3/4 of its
+diagonal long and the sickle's tip lies on its top side.
+
+- The hammer lies on the down right diagonal through the centre, 1.5R
+  from the bottom right corner to R/2 up left of the centre. Its head,
+  3R/4 (half the hammer) by 2R/9, lies across the upper end, and its
+  handle is R/7 wide, which puts the hammer's centroid on the centre.
+- The blade's centre line is a circle on the up right diagonal,
+  centred R(1 - 1/sqrt(2)) along each axis, R(sqrt(2) - 1) from the
+  centre, with radius twice that, R(2 - sqrt(2)). It touches the grid
+  circle, and the hammer's diagonal is a side of the square inscribed
+  in it, so the handle crosses the blade at exactly 45 degrees, at the
+  blade's lowest point.
+- The blade runs from its heel on the down left diagonal round the
+  right to its tip on the square's top side, R/6 wide at the heel and
+  R/16 at the tip, in 15 straight chords of 18 degrees. That centres a
+  chord on the crossing, so the chord there runs along the tangent.
+  Detail 0, for the farm tanks and the small baked emblems, takes 6
+  chords of 45 degrees, sides of the inscribed octagon, two of them
+  meeting on the crossing symmetric about the tangent.
+- The sickle's handle, R/4 wide, lies on the down left diagonal from
+  the heel to the bottom left corner, so the blade's centre and the
+  handle share that diagonal. The hammer is symmetric about its own
+  diagonal, and the two handles end in the square's bottom corners,
+  mirror points about the vertical axis, as in the statute.
+
+The whole emblem's centroid is 0.07R from the centre, down the hammer
+toward its handle end, because the blade sits up and right of the
+hammer. Balancing that would move the hammer off the centre again, so
+the hammer's centroid is the one kept on the centre.
+
+Scene 113 holds the glider level with the rally crown, 5 m away, so the
+emblem is seen square on. The test `emblem-geometry` reads the centre
+from the red disc behind it and measures the rendered emblem over
+seven frames: the handle at 45.00 degrees and 0.000R from the centre,
+the crossing at 44.80 degrees (44.6 to 45.0 per frame), the hammer's
+centroid 0.006R from the centre and the whole emblem's 0.070R. The
+same code on an exact raster of the design reads 45.00, 44.56 and
+0.001R, so a few tenths of a degree is the measure itself, from the
+straight chords and the pixels. `emblem-orientation` uses the new
+shape as its model and still finds every emblem upright.
+
+The frame rate holds. Medians of interleaved runs against the previous
+v9 at load under 4 are 36 against 36 fps in scene 0, 23 against 24 in
+scene 60, 24 against 22 in scene 75 and 39 against 38 in the farm
+(scene 58), where three tanks draw the emblem every frame. The emblem's
+boxes now skip the two capture calls outside a bake.

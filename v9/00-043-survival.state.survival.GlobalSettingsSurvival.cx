@@ -120,6 +120,7 @@ const SurvivalSceneEnemyShots i32 = 109
 const SurvivalSceneEnemyAim i32 = 110
 const SurvivalSceneSaveBooth i32 = 111
 const SurvivalSceneZeppelinSides i32 = 112
+const SurvivalSceneEmblemClose i32 = 113
 
 // the text tables a Say request reads, one constant per table
 const SurvivalSayStory i32 = 0

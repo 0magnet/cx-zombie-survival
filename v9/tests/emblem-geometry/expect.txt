@@ -1,0 +1,8 @@
+contains geometry.txt handle-angle-ok
+contains geometry.txt handle-offset-ok
+contains geometry.txt crossing-angle-ok
+contains geometry.txt hammer-centroid-ok
+contains geometry.txt emblem-centroid-ok
+contains geometry.txt orientation upright
+png emblem
+png construction
