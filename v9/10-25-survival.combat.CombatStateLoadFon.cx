@@ -1,0 +1,14 @@
+package combat
+
+import "state"
+
+// CombatStateLoadFon copies the fields combat owns back from the loaded save.
+func CombatStateLoadFon() {
+	global state.survivalState
+	state.survivalState.area.particleLast = state.survivalState.shared.save.area.particleLast
+	state.survivalState.area.particleLive = state.survivalState.shared.save.area.particleLive
+	state.survivalState.area.particleNext = state.survivalState.shared.save.area.particleNext
+	state.survivalState.area.particles = state.survivalState.shared.save.area.particles
+	state.survivalState.area.tracers = state.survivalState.shared.save.area.tracers
+	state.survivalState.area.tracerLive = state.survivalState.shared.save.area.tracerLive
+}

@@ -1,0 +1,12 @@
+package invasion
+
+import "state"
+
+// InvasionWaitsSetFon sets the seconds until the next squad, mole tank and
+// zeppelin.
+func InvasionWaitsSetFon(squad f32, mole f32, zeppelin f32) {
+	global state.survivalState
+	state.survivalState.area.invasion.squadWait = squad
+	state.survivalState.area.invasion.moleWait = mole
+	state.survivalState.area.invasion.zeppelinWait = zeppelin
+}

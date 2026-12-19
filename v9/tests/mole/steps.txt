@@ -1,0 +1,10 @@
+open /v9/index.html?scene=61&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+wait 900
+screenshot dig
+wait-eval has("@ev mole surfaced 0")
+screenshot surfaced
+wait-eval has("@ev mole shell 0")
+wait-eval has("@ev blast")
+eval-save lines window.gameLines.join("\n")

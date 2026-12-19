@@ -1,0 +1,3 @@
+contains lines.txt @ev melee hit mole 0
+contains lines.txt @ev mole destroyed 0
+contains lines.txt @ev blast

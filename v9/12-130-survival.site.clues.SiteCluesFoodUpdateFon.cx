@@ -1,0 +1,47 @@
+package site
+
+import "item"
+import "math"
+import "player"
+import "render"
+import "state"
+
+// foodUpdate eats a can on V and heals slowly, so finishers stay the fast
+// way to heal. L switches the flashlight.
+func SiteCluesFoodUpdateFon(dt f32) {
+	global state.survivalState
+	if player.PlayerKeyPressedFof(state.PlayerKeyEat) && state.survivalState.shared.player.state != state.PlayerStateDead {
+		if state.survivalState.shared.inventory[state.ItemCraftFood] <= 0 {
+			printf("@say Nothing to eat.\n")
+		} else if state.survivalState.shared.player.hp + state.survivalState.shared.player.eatLeft >= 100.0 {
+			printf("@say Not hungry now.\n")
+		} else {
+			item.ItemCraftCountAddFon(state.ItemCraftFood, -1)
+			player.PlayerEatLeftSetFon(state.survivalState.shared.player.eatLeft + 30.0)
+			printf("@sfx eat\n")
+			printf("@say Cold out of the can. +30 health, slowly.\n")
+			printf("@ev eat %d\n", state.survivalState.shared.inventory[state.ItemCraftFood])
+		}
+	}
+	if state.survivalState.shared.player.eatLeft > 0.0 && state.survivalState.shared.player.state != state.PlayerStateDead {
+		var step f32 = f32.min(state.survivalState.shared.player.eatLeft, 6.0 * dt)
+		player.PlayerEatLeftSetFon(state.survivalState.shared.player.eatLeft - step)
+		player.PlayerHealFon(step)
+	}
+	if player.PlayerKeyPressedFof(state.PlayerKeyLight) {
+		if state.survivalState.shared.inventory[state.ItemCraftFlashlight] <= 0 {
+			printf("@say No flashlight.\n")
+		} else {
+			player.PlayerFlashlightSetFon(!state.survivalState.shared.player.flashlight)
+			printf("@sfx click\n")
+			printf("@ev flashlight %d\n", math.MathBoolNumberFof(state.survivalState.shared.player.flashlight))
+		}
+	}
+	render.RenderBeamSetFon(0.0)
+	if state.survivalState.shared.player.flashlight && state.survivalState.shared.inventory[state.ItemCraftFlashlight] > 0 {
+		render.RenderBeamSetFon(1.0)
+	}
+	if state.survivalState.area.bus.mounted {
+		render.RenderBeamSetFon(1.7)
+	}
+}

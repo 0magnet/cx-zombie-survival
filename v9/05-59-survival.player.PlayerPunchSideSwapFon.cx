@@ -1,0 +1,8 @@
+package player
+
+import "state"
+
+func PlayerPunchSideSwapFon() {
+	global state.survivalState
+	state.survivalState.shared.player.punchSide = 1 - state.survivalState.shared.player.punchSide
+}

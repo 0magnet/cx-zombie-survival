@@ -1,0 +1,21 @@
+open /v9/index.html?scene=96&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+wait 900
+screenshot deck
+eval hold("KeyW"); "ok"
+wait-eval window.gameState && window.gameState.pz <= 189
+eval lift("KeyW"); "ok"
+wait 300
+screenshot cage
+eval tap("KeyE"); "ok"
+wait-eval has("@ev rig lift down")
+wait 1200
+screenshot dock
+eval-save state1 JSON.stringify(window.gameState)
+eval tap("KeyE"); "ok"
+wait-eval has("@ev boat mount")
+wait 1200
+screenshot boat
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")

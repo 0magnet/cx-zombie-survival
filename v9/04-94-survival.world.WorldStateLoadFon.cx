@@ -1,0 +1,32 @@
+package world
+
+import "state"
+
+// WorldStateLoadFon copies the fields world owns back from the loaded save.
+func WorldStateLoadFon() {
+	global state.survivalState
+	state.survivalState.area.gridItems = state.survivalState.shared.save.area.gridItems
+	state.survivalState.area.gridStart = state.survivalState.shared.save.area.gridStart
+	state.survivalState.area.ladderBottom = state.survivalState.shared.save.area.ladderBottom
+	state.survivalState.area.ladderCount = state.survivalState.shared.save.area.ladderCount
+	state.survivalState.area.ladderExitX = state.survivalState.shared.save.area.ladderExitX
+	state.survivalState.area.ladderExitZ = state.survivalState.shared.save.area.ladderExitZ
+	state.survivalState.area.ladderFaceX = state.survivalState.shared.save.area.ladderFaceX
+	state.survivalState.area.ladderFaceZ = state.survivalState.shared.save.area.ladderFaceZ
+	state.survivalState.area.ladderTop = state.survivalState.shared.save.area.ladderTop
+	state.survivalState.area.ladderX = state.survivalState.shared.save.area.ladderX
+	state.survivalState.area.ladderZ = state.survivalState.shared.save.area.ladderZ
+	state.survivalState.area.neonB = state.survivalState.shared.save.area.neonB
+	state.survivalState.area.neonCount = state.survivalState.shared.save.area.neonCount
+	state.survivalState.area.neonG = state.survivalState.shared.save.area.neonG
+	state.survivalState.area.neonH = state.survivalState.shared.save.area.neonH
+	state.survivalState.area.neonR = state.survivalState.shared.save.area.neonR
+	state.survivalState.area.neonW = state.survivalState.shared.save.area.neonW
+	state.survivalState.area.neonX = state.survivalState.shared.save.area.neonX
+	state.survivalState.area.neonY = state.survivalState.shared.save.area.neonY
+	state.survivalState.area.neonYaw = state.survivalState.shared.save.area.neonYaw
+	state.survivalState.area.neonZ = state.survivalState.shared.save.area.neonZ
+	state.survivalState.area.solidAdded = state.survivalState.shared.save.area.solidAdded
+	state.survivalState.area.solidCount = state.survivalState.shared.save.area.solidCount
+	state.survivalState.area.solids = state.survivalState.shared.save.area.solids
+}

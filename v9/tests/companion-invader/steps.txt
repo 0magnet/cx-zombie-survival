@@ -1,0 +1,7 @@
+open /v9/index.html?scene=101&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+wait-eval has("@ev panhit 1")
+wait 300
+screenshot charge
+eval-save lines window.gameLines.join("\n")

@@ -1,0 +1,10 @@
+package render
+
+import "state"
+
+// RenderBeamSetFon sets the reach of the flashlight or headlight beam in
+// units of 18 m, zero for none.
+func RenderBeamSetFon(reach f32) {
+	global state.survivalState
+	state.survivalState.shared.renderer.beam = reach
+}

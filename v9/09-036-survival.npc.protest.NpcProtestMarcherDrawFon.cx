@@ -1,0 +1,126 @@
+package npc
+
+import "render"
+import "state"
+
+// marcherDraw draws a marcher in 1950s clothes, both hands up on the pole
+// of the sign.
+func NpcProtestMarcherDrawFon(k i32, time f32) {
+	global state.survivalState
+	var m *state.NpcProtestMarcher = &state.survivalState.area.marchers[k]
+	bob := f32.abs(f32.sin(m.walk)) * 0.04
+	render.RenderObjectSetFon(m.x, bob, m.z, m.yaw, 0.0, 0.0, false)
+	// the clothes of the look, main and second color and a dress or not,
+	// and the skin
+	var mainR f32 = 0.18
+	var mainG f32 = 0.23
+	var mainB f32 = 0.42
+	var otherR f32 = 0.96
+	var otherG f32 = 0.94
+	var otherB f32 = 0.88
+	var dress bool = false
+	if m.look == 0 {
+		mainR = 0.46
+		mainG = 0.48
+		mainB = 0.52
+		otherR = 0.78
+		otherG = 0.16
+		otherB = 0.14
+	} else if m.look == 1 {
+		mainR = 0.84
+		mainG = 0.2
+		mainB = 0.17
+		otherR = 0.97
+		otherG = 0.95
+		otherB = 0.9
+		dress = true
+	} else if m.look == 2 {
+		mainR = 0.74
+		mainG = 0.6
+		mainB = 0.4
+		otherR = 0.16
+		otherG = 0.2
+		otherB = 0.42
+	} else if m.look == 3 {
+		mainR = 0.96
+		mainG = 0.8
+		mainB = 0.28
+		otherR = 0.2
+		otherG = 0.38
+		otherB = 0.75
+		dress = true
+	}
+	var skinR f32 = 0.9
+	var skinG f32 = 0.72
+	var skinB f32 = 0.58
+	if m.look == 0 || m.look == 3 {
+		skinR = 0.96
+		skinG = 0.8
+		skinB = 0.68
+	} else if m.look == 1 {
+		skinR = 0.72
+		skinG = 0.52
+		skinB = 0.38
+	} else if m.look == 2 {
+		skinR = 0.55
+		skinG = 0.38
+		skinB = 0.27
+	}
+	swing := f32.sin(m.walk) * 0.45
+	// legs and shoes
+	legR := mainR
+	legG := mainG
+	legB := mainB
+	if dress {
+		legR = skinR
+		legG = skinG
+		legB = skinB
+	}
+	render.RenderPartDrawFon(-0.1, 0.86, 0.0, swing, 0.0, 0.0, 0.15, 0.86, 0.17, -0.5, legR, legG, legB, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.1, 0.86, 0.0, 0.0 - swing, 0.0, 0.0, 0.15, 0.86, 0.17, -0.5, legR, legG, legB, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(-0.1, 0.86, 0.0, swing, 0.0, 0.0, 0.16, 0.09, 0.26, -9.1, 0.12, 0.09, 0.08, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(0.1, 0.86, 0.0, 0.0 - swing, 0.0, 0.0, 0.16, 0.09, 0.26, -9.1, 0.12, 0.09, 0.08, state.RenderMaterialPoster)
+	// body: a suit with a tie, or a dress with a full skirt and a collar
+	render.RenderPartDrawFon(0.0, 0.86, 0.0, 0.0, 0.0, 0.0, 0.44, 0.56, 0.27, 0.5, mainR, mainG, mainB, state.RenderMaterialPoster)
+	if dress {
+		render.RenderPartDrawFon(0.0, 0.42, 0.0, 0.0, 0.0, 0.0, 0.6, 0.5, 0.44, 0.5, mainR, mainG, mainB, state.RenderMaterialPoster)
+		render.RenderPartDrawFon(0.0, 1.36, 0.02, 0.0, 0.0, 0.0, 0.34, 0.05, 0.27, 0.5, otherR, otherG, otherB, state.RenderMaterialPoster)
+	} else {
+		render.RenderPartDrawFon(0.0, 1.0, 0.14, 0.0, 0.0, 0.0, 0.08, 0.36, 0.02, 0.5, otherR, otherG, otherB, state.RenderMaterialPoster)
+	}
+	if m.flee {
+		// running, the sign dropped, the arms pumping
+		render.RenderPartDrawFon(-0.27, 1.36, 0.0, swing * 1.4, 0.0, 0.0, 0.12, 0.56, 0.12, -0.5, mainR * 0.9, mainG * 0.9, mainB * 0.9, state.RenderMaterialPoster)
+		render.RenderPartDrawFon(0.27, 1.36, 0.0, 0.0 - swing * 1.4, 0.0, 0.0, 0.12, 0.56, 0.12, -0.5, mainR * 0.9, mainG * 0.9, mainB * 0.9, state.RenderMaterialPoster)
+	} else {
+		// arms up and forward to the pole
+		render.RenderPartDrawFon(-0.27, 1.36, 0.0, -2.35, 0.0, 0.35, 0.12, 0.56, 0.12, -0.5, mainR * 0.9, mainG * 0.9, mainB * 0.9, state.RenderMaterialPoster)
+		render.RenderPartDrawFon(0.27, 1.36, 0.0, -2.35, 0.0, -0.35, 0.12, 0.56, 0.12, -0.5, mainR * 0.9, mainG * 0.9, mainB * 0.9, state.RenderMaterialPoster)
+		render.RenderPartDrawFon(0.0, 1.72, 0.37, 0.0, 0.0, 0.0, 0.2, 0.1, 0.1, 0.0, skinR, skinG, skinB, state.RenderMaterialPoster)
+	}
+	// head and hat
+	render.RenderPartDrawFon(0.0, 1.42, 0.0, 0.0, 0.0, 0.0, 0.3, 0.33, 0.3, 0.5, skinR, skinG, skinB, state.RenderMaterialPoster)
+	render.RenderPartDrawFon(-0.07, 1.6, 0.151, 0.0, 0.0, 0.0, 0.05, 0.04, 0.01, 0.5, 0.1, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.07, 1.6, 0.151, 0.0, 0.0, 0.0, 0.05, 0.04, 0.01, 0.5, 0.1, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.5, 0.151, 0.0, 0.0, 0.0, 0.1, 0.035, 0.01, 0.5, 0.45, 0.12, 0.1, state.RenderMaterialPlain)
+	if m.look == 0 || m.look == 4 {
+		render.RenderPartDrawFon(0.0, 1.74, 0.0, 0.0, 0.0, 0.0, 0.46, 0.03, 0.44, 0.5, 0.3, 0.24, 0.2, state.RenderMaterialPoster)
+		render.RenderPartDrawFon(0.0, 1.76, 0.0, 0.0, 0.0, 0.0, 0.3, 0.15, 0.3, 0.5, 0.34, 0.27, 0.22, state.RenderMaterialPoster)
+	} else if m.look == 1 {
+		render.RenderPartDrawFon(0.0, 1.68, -0.08, 0.0, 0.0, 0.0, 0.34, 0.2, 0.2, 0.5, 0.25, 0.14, 0.08, state.RenderMaterialPoster)
+		render.RenderPartDrawFon(0.0, 1.76, 0.02, 0.0, 0.0, 0.0, 0.22, 0.1, 0.22, 0.5, 0.15, 0.18, 0.36, state.RenderMaterialPoster)
+	} else if m.look == 3 {
+		render.RenderPartDrawFon(0.0, 1.66, -0.02, 0.0, 0.0, 0.0, 0.34, 0.14, 0.34, 0.5, 0.2, 0.38, 0.75, state.RenderMaterialPoster)
+	} else {
+		render.RenderPartDrawFon(0.0, 1.74, 0.0, 0.0, 0.0, 0.0, 0.32, 0.07, 0.32, 0.5, 0.15, 0.12, 0.1, state.RenderMaterialPoster)
+	}
+	if m.flee {
+		return
+	}
+	// the pole and the sign, which sways with the step
+	sway := f32.sin(m.walk * 0.5) * 0.05
+	render.RenderObjectSetFon(m.x, bob, m.z, m.yaw, 0.0, sway, false)
+	render.RenderPartDrawFon(0.0, 1.5, 0.37, 0.0, 0.0, 0.0, 0.05, 1.3, 0.05, 0.5, 0.55, 0.4, 0.24, state.RenderMaterialPoster)
+	render.RenderSignsSignSetFon(m.sign)
+	render.RenderPartDrawFon(0.0, 2.55, 0.37, 0.0, 0.0, 0.0, 1.1, 0.72, 0.05, 0.0, 0.95, 0.92, 0.82, state.RenderMaterialSign)
+}

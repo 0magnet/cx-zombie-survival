@@ -1,0 +1,8 @@
+package site
+
+import "state"
+
+func SiteCluesManholeWaitSetFon(v f32) {
+	global state.survivalState
+	state.survivalState.area.manholeWait = v
+}

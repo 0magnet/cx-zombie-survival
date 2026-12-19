@@ -1,0 +1,10 @@
+package vehicle
+
+import "math"
+import "state"
+
+func VehicleGliderResetFon() {
+	global state.survivalState
+	var gliderFuelStart f32 = 70.0
+	state.survivalState.area.glider = state.VehicleGlider{x: -21.6, y: state.WorldRoofHeight, z: -21.6, yaw: math.MathYawTowardFof(1.0, 1.0), fuel: gliderFuelStart, engineSent: -1.0}
+}

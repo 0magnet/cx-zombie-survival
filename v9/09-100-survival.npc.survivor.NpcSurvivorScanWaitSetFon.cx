@@ -1,0 +1,8 @@
+package npc
+
+import "state"
+
+func NpcSurvivorScanWaitSetFon(i i32, v f32) {
+	global state.survivalState
+	state.survivalState.area.survivors[i].scanWait = v
+}

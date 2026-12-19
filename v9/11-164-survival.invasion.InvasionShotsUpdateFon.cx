@@ -1,0 +1,54 @@
+package invasion
+
+import "math"
+import "player"
+import "state"
+import "vehicle"
+
+// InvasionShotsUpdateFon flies the invader rounds. A round that passes the
+// body of the player hurts and tells the HUD where it came from (task 00274).
+func InvasionShotsUpdateFon(dt f32) {
+	global state.survivalState
+	var px f32 = state.survivalState.shared.player.x
+	var py f32 = state.survivalState.shared.player.y
+	var pz f32 = state.survivalState.shared.player.z
+	var radius f32 = state.InvasionShotRadius
+	var inBus bool = state.survivalState.shared.player.state == state.PlayerStateBus
+	if inBus {
+		radius = 1.4
+	}
+	var i i32 = 0
+	for i < state.survivalState.area.trooperShotLive {
+		var s *state.InvasionShot = &state.survivalState.area.trooperShots[i]
+		var mx f32 = s.vx * dt
+		var my f32 = s.vy * dt
+		var mz f32 = s.vz * dt
+		// the point of this frame's flight closest to the body axis
+		var t f32 = f32.min(f32.max(((px - s.x) * mx + (pz - s.z) * mz) / f32.max(mx * mx + mz * mz, 0.0001), 0.0), 1.0)
+		var cx f32 = s.x + mx * t - px
+		var cy f32 = s.y + my * t - py
+		var cz f32 = s.z + mz * t - pz
+		var hit bool = cx * cx + cz * cz < radius * radius && cy > 0.0 && cy < 1.9 && state.survivalState.shared.player.state != state.PlayerStateDead
+		var step f32 = f32.sqrt(mx * mx + my * my + mz * mz)
+		if hit {
+			var from f32 = math.MathAngleWrapFof(math.MathAngleOfVectorFof(0.0 - s.vx, 0.0 - s.vz) - state.survivalState.shared.player.yaw)
+			printf("@ev invader hit %d\n", f32.i32(s.damage))
+			printf("@hit %d\n", f32.i32(from * 1000.0))
+			if inBus {
+				vehicle.VehicleBusDamageFon(2.0)
+			} else {
+				player.PlayerHurtFon(s.damage)
+			}
+		}
+		if hit || s.reach <= step {
+			state.survivalState.area.trooperShotLive--
+			state.survivalState.area.trooperShots[i] = state.survivalState.area.trooperShots[state.survivalState.area.trooperShotLive]
+		} else {
+			s.x = s.x + mx
+			s.y = s.y + my
+			s.z = s.z + mz
+			s.reach = s.reach - step
+			i++
+		}
+	}
+}

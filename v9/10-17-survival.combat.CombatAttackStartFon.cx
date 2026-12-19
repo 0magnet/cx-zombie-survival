@@ -1,0 +1,342 @@
+package combat
+
+import "math"
+import "npc"
+import "player"
+import "state"
+import "world"
+
+// attackStart starts the attack of the weapon in hand.
+func CombatAttackStartFon() {
+	global state.survivalState
+	var rifleDamageScale f32 = 1.8
+	var pressed bool = state.survivalState.shared.input.attackPressed || player.PlayerKeyPressedFof(state.PlayerKeyAttack)
+	player.PlayerInputAttackTakeFon()
+	if !pressed || state.survivalState.shared.player.swing >= 0.0 {
+		return
+	}
+	if state.survivalState.shared.player.state != state.PlayerStateWalk && state.survivalState.shared.player.state != state.PlayerStateSlide && state.survivalState.shared.player.state != state.PlayerStateWallRun {
+		return
+	}
+	if state.survivalState.shared.player.radioOut {
+		player.PlayerRadioPutAwayFon()
+		return
+	}
+	player.PlayerSwingStartFon()
+	if state.survivalState.shared.player.weapon == state.PlayerWeaponFists {
+		if state.survivalState.shared.player.state == state.PlayerStateSlide {
+			player.PlayerSwingKindSetFon(state.CombatSwingSlideKick)
+		} else if !state.survivalState.shared.player.grounded || state.survivalState.shared.player.state == state.PlayerStateWallRun {
+			player.PlayerSwingKindSetFon(state.CombatSwingKick)
+		} else {
+			player.PlayerSwingKindSetFon(state.CombatSwingPunch)
+			player.PlayerPunchSideSwapFon()
+		}
+	} else if state.survivalState.shared.player.weapon == state.PlayerWeaponKnife {
+		player.PlayerSwingKindSetFon(state.CombatSwingKnife)
+	} else if state.survivalState.shared.player.weapon == state.PlayerWeaponAxe {
+		player.PlayerSwingKindSetFon(state.CombatSwingAxe)
+	} else {
+		// the rifle or the pistol: a round, the flash, then the shot from
+		// the eye along the view
+		player.PlayerSwingKindSetFon(state.CombatSwingShot)
+		var power f32 = 1.0
+		var alertRange f32 = 45.0
+		if state.survivalState.shared.player.weapon == state.PlayerWeaponRifle {
+			if state.survivalState.shared.player.rifleAmmo <= 0 {
+				printf("@sfx empty\n")
+				player.PlayerSwingSetFon(0.15)
+				return
+			}
+			player.PlayerRifleAmmoAddFon(-1)
+			player.PlayerMuzzleSetFon(0.08)
+			printf("@sfx rifle\n")
+			power = rifleDamageScale
+			alertRange = 60.0
+		} else {
+			if state.survivalState.shared.player.ammo <= 0 {
+				printf("@sfx empty\n")
+				player.PlayerSwingSetFon(0.15)
+				return
+			}
+			player.PlayerAmmoAddFon(-1)
+			player.PlayerMuzzleSetFon(0.06)
+			printf("@sfx shot\n")
+		}
+		var ox f32 = state.survivalState.shared.player.x
+		var oy f32 = state.survivalState.shared.player.y + state.survivalState.shared.player.eye
+		var oz f32 = state.survivalState.shared.player.z
+		var cp f32 = f32.cos(state.survivalState.shared.player.pitch)
+		var dx f32 = f32.sin(state.survivalState.shared.player.yaw) * cp
+		var dy f32 = f32.sin(state.survivalState.shared.player.pitch)
+		var dz f32 = f32.cos(state.survivalState.shared.player.yaw) * cp
+		var wall f32 = world.WorldRayHitDistanceFof(ox, oy, oz, dx, dy, dz, 120.0)
+		best := -1
+		bestT := wall
+		headshot := false
+		var i i32
+		for i = 0; i < state.survivalState.area.zombieCount; i++ {
+			if player.PlayerZombieHittableFof(i) {
+				var th f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.survivalState.area.zombies[i].x, state.survivalState.area.zombies[i].y + 1.68, state.survivalState.area.zombies[i].z, 0.2)
+				var tb f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.survivalState.area.zombies[i].x, state.survivalState.area.zombies[i].y + 1.1, state.survivalState.area.zombies[i].z, 0.38)
+				if state.survivalState.area.zombies[i].state == state.NpcZombieDown {
+					th = -1.0
+					tb = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.survivalState.area.zombies[i].x, state.survivalState.area.zombies[i].y + 0.3, state.survivalState.area.zombies[i].z, 0.6)
+				}
+				if !state.survivalState.area.zombies[i].head {
+					th = -1.0
+				}
+				if th > 0.0 && th < bestT {
+					best = i
+					bestT = th
+					headshot = true
+				}
+				if tb > 0.0 && tb < bestT {
+					best = i
+					bestT = tb
+					headshot = false
+				}
+			}
+		}
+		// v5: the shot hits an invader, a mole tank, a zeppelin or a feed tank first
+		// takes a pistol round from o along d if it hits an invader,
+		// a mole tank, a zeppelin or a feed tank before limit.
+		// where the shot ends and what it hits there, for the tracer and the
+		// impact (task 00273)
+		var shotT f32 = wall
+		var impactKind i32 = state.CombatImpactNone
+		var invasionShot bool
+		var bestKind i32 = -1
+		var invasionShotBest i32 = -1
+		var invasionShotBestT f32 = bestT
+		if state.survivalState.area.invasion.on {
+			var k i32
+			for k = 0; k < state.InvasionTrooperMax; k++ {
+				var s i32 = state.survivalState.area.troopers[k].state
+				if s == state.InvasionTrooperWalk || s == state.InvasionTrooperAim {
+					var t f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.survivalState.area.troopers[k].x, state.survivalState.area.troopers[k].y + 1.2, state.survivalState.area.troopers[k].z, 0.45)
+					if state.survivalState.area.troopers[k].leader {
+						t = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.survivalState.area.troopers[k].x, state.survivalState.area.troopers[k].y + 2.4, state.survivalState.area.troopers[k].z, 1.0)
+					}
+					if t > 0.0 && t < invasionShotBestT {
+						bestKind = 0
+						invasionShotBest = k
+						invasionShotBestT = t
+					}
+				}
+			}
+			for k = 0; k < state.InvasionMoleMax; k++ {
+				if state.survivalState.area.moles[k].state == state.InvasionMoleDrive || state.survivalState.area.moles[k].state == state.InvasionMoleRise {
+					var t f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.survivalState.area.moles[k].x, state.survivalState.area.moles[k].y + 1.3, state.survivalState.area.moles[k].z, 1.9)
+					if t > 0.0 && t < invasionShotBestT {
+						bestKind = 1
+						invasionShotBest = k
+						invasionShotBestT = t
+					}
+				}
+			}
+			// is the zeppelin a round from o along d hits before bestT,
+			// and how far, or -1. The envelope is three spheres along its length.
+			var zeppelinShotBest i32 = -1
+			var zeppelinShotBestT f32 = invasionShotBestT
+			var zeppelinShotK i32
+			for zeppelinShotK = 0; zeppelinShotK < state.InvasionZeppelinMax; zeppelinShotK++ {
+				if state.survivalState.area.zeppelins[zeppelinShotK].state == state.InvasionZeppelinFly {
+					var fx f32 = f32.sin(state.survivalState.area.zeppelins[zeppelinShotK].yaw)
+					var fz f32 = f32.cos(state.survivalState.area.zeppelins[zeppelinShotK].yaw)
+					var j i32
+					for j = 0; j < 3; j++ {
+						var along f32 = i32.f32(j - 1) * 7.5
+						var t f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.survivalState.area.zeppelins[zeppelinShotK].x + fx * along, state.survivalState.area.zeppelins[zeppelinShotK].y, state.survivalState.area.zeppelins[zeppelinShotK].z + fz * along, 4.6)
+						if t > 0.0 && t < zeppelinShotBestT {
+							zeppelinShotBest = zeppelinShotK
+							zeppelinShotBestT = t
+						}
+					}
+				}
+			}
+			zk := zeppelinShotBest
+			zt := zeppelinShotBestT
+			if zk >= 0 {
+				bestKind = 2
+				invasionShotBest = zk
+				invasionShotBestT = zt
+			}
+		}
+		// v5: the feed tanks of the farm, below the street
+		if !state.survivalState.area.farm.destroyed && state.survivalState.shared.player.under {
+			var tank i32
+			for tank = 0; tank < state.SiteFarmTankCount; tank++ {
+				if state.survivalState.area.farmTankHp[tank] > 0.0 {
+					var tankT f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.survivalState.area.farmTankX[tank], state.WorldUnderFloor + 2.0, state.survivalState.area.farmTankZ[tank], 1.5)
+					if tankT > 0.0 && tankT < invasionShotBestT {
+						bestKind = 3
+						invasionShotBest = tank
+						invasionShotBestT = tankT
+					}
+				}
+			}
+		}
+		// finds the torch marcher a shot hits first before
+		// limit, breaks it out to fight with the damage, and says whether one was
+		// hit.
+		var rallyMarcherShotDamage f32 = 45.0 * power
+		var rallyMarcherShot bool
+		if !state.survivalState.area.invasion.on {
+			rallyMarcherShot = false
+		} else {
+			var rallyMarcherShotBest i32 = -1
+			var rallyMarcherShotBestT f32 = invasionShotBestT
+			var j i32
+			for j = 0; j < 24; j++ {
+				if !state.survivalState.area.rallyTorchGone[j] {
+					var a f32 = CombatRallyOuterAngleFof(j)
+					var t f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.InvasionRallyX + f32.sin(a) * 8.6, 1.2, state.InvasionRallyZ + f32.cos(a) * 8.6, 0.45)
+					if t > 0.0 && t < rallyMarcherShotBestT {
+						rallyMarcherShotBest = j
+						rallyMarcherShotBestT = t
+					}
+				}
+			}
+			for j = 0; j < state.InvasionRallyRanks; j++ {
+				if !state.survivalState.area.rallyRankGone[j] {
+					var a f32 = state.survivalState.shared.game.time * 1.1 / state.InvasionRallyPathRadius + i32.f32(j) * 0.34
+					var t f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.InvasionRallyX + f32.sin(a) * state.InvasionRallyPathRadius, 1.2, state.InvasionRallyZ + f32.cos(a) * state.InvasionRallyPathRadius, 1.0)
+					if t > 0.0 && t < rallyMarcherShotBestT {
+						rallyMarcherShotBest = 100 + j
+						rallyMarcherShotBestT = t
+					}
+				}
+			}
+			if rallyMarcherShotBest < 0 {
+				rallyMarcherShot = false
+			} else {
+				printf("@ev shot rally %d\n", rallyMarcherShotBest)
+				shotT = rallyMarcherShotBestT
+				impactKind = state.CombatImpactBlood
+				if rallyMarcherShotBest < 100 {
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindRallyTorchDrop, rallyMarcherShotBest, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+					var a f32 = CombatRallyOuterAngleFof(rallyMarcherShotBest)
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindMarcherFight, 0, false, state.InvasionRallyX + f32.sin(a) * 8.6, state.InvasionRallyZ + f32.cos(a) * 8.6, rallyMarcherShotDamage, dx * 3.0, dz * 3.0, 0)
+					rallyMarcherShot = true
+				} else {
+					var k i32 = rallyMarcherShotBest - 100
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindRallyRankBreak, k, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+					var b f32 = state.survivalState.shared.game.time * 1.1 / state.InvasionRallyPathRadius + i32.f32(k) * 0.34
+					var x f32 = state.InvasionRallyX + f32.sin(b) * state.InvasionRallyPathRadius
+					var z f32 = state.InvasionRallyZ + f32.cos(b) * state.InvasionRallyPathRadius
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindMarcherFight, 0, false, x + f32.cos(b) * 0.65, z - f32.sin(b) * 0.65, rallyMarcherShotDamage, dx * 3.0, dz * 3.0, 0)
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindMarcherFight, 0, false, x - f32.cos(b) * 0.65, z + f32.sin(b) * 0.65, 0.0, 0.0, 0.0, 0)
+					rallyMarcherShot = true
+				}
+			}
+		}
+		if rallyMarcherShot {
+			invasionShot = true
+		} else {
+			if bestKind == 0 {
+				shotT = invasionShotBestT
+				impactKind = state.CombatImpactBlood
+				printf("@ev shot invader %d\n", invasionShotBest)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindTrooperDamage, invasionShotBest, false, 45.0 * power, dx * 3.0, dz * 3.0, 0.0, 0.0, 0)
+			} else if bestKind == 1 {
+				shotT = invasionShotBestT
+				impactKind = state.CombatImpactSparks
+				printf("@ev shot mole %d\n", invasionShotBest)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindMoleDamage, invasionShotBest, false, 30.0 * power, 0.0, 0.0, 0.0, 0.0, 0)
+			} else if bestKind == 2 {
+				shotT = invasionShotBestT
+				impactKind = state.CombatImpactSparks
+				printf("@ev shot zeppelin %d\n", invasionShotBest)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindZeppelinDamage, invasionShotBest, false, 25.0 * power, 0.0, 0.0, 0.0, 0.0, 0)
+			} else if bestKind == 3 {
+				shotT = invasionShotBestT
+				impactKind = state.CombatImpactSparks
+				printf("@ev shot farm tank %d\n", invasionShotBest)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindFarmTankDamage, invasionShotBest, false, 30.0 * power, 0.0, 0.0, 0.0, 0.0, 0)
+			}
+			invasionShot = bestKind >= 0
+		}
+		shotDone := invasionShot
+		// the generator is in reach when it still runs, the player is below the
+		// street and it is ahead
+		var generatorNear bool = false
+		if !state.survivalState.area.generator.broken && state.survivalState.shared.player.under {
+			var generatorDX f32 = state.SiteUnderGeneratorX - state.survivalState.shared.player.x
+			var generatorDZ f32 = state.SiteUnderGeneratorZ - state.survivalState.shared.player.z
+			var generatorDistance f32 = math.MathLengthXZFof(generatorDX, generatorDZ)
+			generatorNear = generatorDistance < bestT + 1.5 && generatorDX * player.PlayerForwardXFof() + generatorDZ * player.PlayerForwardZFof() > generatorDistance * 0.5
+		}
+		if !shotDone && generatorNear {
+			var tg f32 = CombatRaySphereFof(ox, oy, oz, dx, dy, dz, state.SiteUnderGeneratorX, state.WorldUnderFloor + 1.8, state.SiteUnderGeneratorZ, 1.5)
+			if tg > 0.0 && tg < bestT {
+				printf("@ev shot generator\n")
+				shotT = tg
+				impactKind = state.CombatImpactSparks
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindGeneratorDamage, 0, false, 30.0, 0.0, 0.0, 0.0, 0.0, 0)
+				shotDone = true
+			}
+		}
+		if !shotDone && best >= 0 {
+			damage := 45.0 * power
+			if headshot {
+				damage = 120.0 * power
+			}
+			if headshot {
+				printf("@ev shot head %d\n", best)
+			} else {
+				printf("@ev shot body %d\n", best)
+			}
+			npc.NpcZombieDamageFon(best, damage, dx * 2.0, dz * 2.0, false)
+			shotT = bestT
+			impactKind = state.CombatImpactBlood
+			shotDone = true
+		}
+		if !shotDone {
+			printf("@ev shot miss\n")
+			if wall < 120.0 {
+				impactKind = state.CombatImpactDust
+			}
+		}
+		// the tracer from the muzzle to the end of the shot, and the impact
+		// there: sparks on metal, dust on walls, a red mist on flesh (task 00273)
+		var hx f32 = ox + dx * shotT
+		var hy f32 = oy + dy * shotT
+		var hz f32 = oz + dz * shotT
+		var tracerAt i32 = state.survivalState.area.tracerLive
+		if tracerAt >= state.CombatTracerMax {
+			tracerAt = 0
+		} else {
+			state.survivalState.area.tracerLive++
+		}
+		state.survivalState.area.tracers[tracerAt] = state.CombatTracer{x0: ox + dx * 0.6, y0: oy - 0.12 + dy * 0.6, z0: oz + dz * 0.6, x1: hx, y1: hy, z1: hz, life: state.CombatTracerLife}
+		printf("@ev shot tracer %d impact %d\n", f32.i32(shotT), impactKind)
+		var impactR f32 = 1.0
+		var impactG f32 = 0.85
+		var impactB f32 = 0.5
+		var impactMaterial f32 = state.RenderMaterialGlow
+		var impactCount i32 = 6
+		if impactKind == state.CombatImpactDust {
+			impactR = 0.55
+			impactG = 0.52
+			impactB = 0.48
+			impactMaterial = state.RenderMaterialPlain
+			impactCount = 5
+		} else if impactKind == state.CombatImpactBlood {
+			impactR = 0.5
+			impactG = 0.03
+			impactB = 0.03
+			impactMaterial = state.RenderMaterialBlood
+			impactCount = 4
+		} else if impactKind == state.CombatImpactNone {
+			impactCount = 0
+		}
+		var impactParticle i32
+		for impactParticle = 0; impactParticle < impactCount; impactParticle++ {
+			CombatParticleAddFon(hx - dx * 0.1, hy - dy * 0.1, hz - dz * 0.1, math.MathRandomBetweenFon(-2.0, 2.0) - dx * 1.5, math.MathRandomBetweenFon(0.0, 3.0), math.MathRandomBetweenFon(-2.0, 2.0) - dz * 1.5, 0.35, 0.05, impactR, impactG, impactB, impactMaterial)
+		}
+		npc.NpcZombiesAlertFon(state.survivalState.shared.player.x, state.survivalState.shared.player.z, alertRange)
+		return
+	}
+	printf("@sfx swing\n")
+}

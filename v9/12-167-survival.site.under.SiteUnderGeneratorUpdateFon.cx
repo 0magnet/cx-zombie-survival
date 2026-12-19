@@ -1,0 +1,43 @@
+package site
+
+import "math"
+import "npc"
+import "player"
+import "state"
+
+// generatorUpdate pumps and, while it runs and the player is near, makes
+// a zombie at its hatch every few seconds, up to three at a time.
+func SiteUnderGeneratorUpdateFon(dt f32) {
+	global state.survivalState
+	var underGeneratorSpawnMax i32 = 3
+	state.survivalState.area.generator.hitFlash = f32.max(0.0, state.survivalState.area.generator.hitFlash - dt)
+	if state.survivalState.area.generator.broken {
+		return
+	}
+	state.survivalState.area.generator.pump = state.survivalState.area.generator.pump + dt
+	if !state.survivalState.shared.player.under || math.MathLengthXZFof(state.survivalState.shared.player.x - state.SiteUnderGeneratorX, state.survivalState.shared.player.z - state.SiteUnderGeneratorZ) > 34.0 {
+		return
+	}
+	state.survivalState.area.generator.spawnWait = state.survivalState.area.generator.spawnWait - dt
+	if state.survivalState.area.generator.spawnWait > 0.0 {
+		return
+	}
+	state.survivalState.area.generator.spawnWait = 9.0
+	var alive i32 = 0
+	var k i32
+	for k = 0; k < state.survivalState.area.zombieCount; k++ {
+		if state.survivalState.area.zombies[k].fromBelow && player.PlayerZombieHittableFof(k) && state.survivalState.area.zombies[k].y < -1.0 {
+			alive++
+		}
+	}
+	if alive >= underGeneratorSpawnMax {
+		return
+	}
+	var i i32 = npc.NpcZombieSlotFon(state.SiteUnderGeneratorX, state.SiteUnderGeneratorZ)
+	if i < 0 {
+		return
+	}
+	npc.NpcZombieRiseFon(i, state.SiteUnderGeneratorX, state.WorldUnderFloor, state.SiteUnderGeneratorZ - 2.2, state.MathPi)
+	printf("@sfx groan\n")
+	printf("@ev generator spawn %d\n", i)
+}

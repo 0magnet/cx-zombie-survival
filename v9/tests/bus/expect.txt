@@ -1,0 +1,4 @@
+contains lines.txt @ev bus mount 0
+contains lines.txt @ev bus hit
+contains lines.txt @ev bus leave
+contains state.txt "state":0

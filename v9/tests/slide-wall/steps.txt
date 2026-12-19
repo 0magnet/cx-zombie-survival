@@ -1,0 +1,12 @@
+open /v9/index.html?scene=51&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+eval window.dummy = {}; gameLines.forEach(l => { const m = l.match(/^@ev dummy (\w+) (\d+)/); if (m) dummy[m[1]] = m[2]; }); JSON.stringify(dummy)
+eval hold("ShiftLeft"); hold("KeyW"); setTimeout(() => tap("KeyC"), 450); "ok"
+wait-eval has("@ev slide")
+wait 1500
+eval lift("KeyW"); lift("ShiftLeft"); "ok"
+screenshot wall
+eval-save verdict has("@ev slidekick") ? "kicked through the wall" : "no kick"
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")

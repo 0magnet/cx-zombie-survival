@@ -1,0 +1,21 @@
+package world
+
+import "state"
+
+// seaBlocked is whether a body standing at feet may not go to x z: the
+// sea, outside the pier, the rig's dock and its deck.
+func WorldSeaBlockedFof(x f32, z f32, feet f32) bool {
+	if z <= state.SiteCoastShoreZ || feet < -1.0 {
+		return false
+	}
+	if x > state.SiteCoastPierX0 && x < state.SiteCoastPierX1 && z < state.SiteCoastPierZ1 && feet < 3.0 {
+		return false
+	}
+	if x > state.SiteCoastDockX0 && x < state.SiteCoastDockX1 && z > state.SiteCoastDockZ0 && z < state.SiteCoastDockZ1 && feet < 3.0 {
+		return false
+	}
+	if x > state.SiteCoastRigX0 && x < state.SiteCoastRigX1 && z > state.SiteCoastRigZ0 && z < state.SiteCoastRigZ1 && feet > 6.0 {
+		return false
+	}
+	return true
+}

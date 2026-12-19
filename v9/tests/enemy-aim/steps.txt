@@ -1,0 +1,7 @@
+open /v9/index.html?scene=110&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+wait-eval window.gameLines.some(l => l.startsWith("@ev aim range 15"))
+wait-eval window.gameLines.some(l => l.startsWith("@ev aim range 25"))
+wait-eval window.gameLines.some(l => l.startsWith("@ev aim done"))
+eval-save lines window.gameLines.join("\n")
+eval-save check (() => { const r = {}; let at = 0; for (const l of window.gameLines) { if (l.startsWith("@ev aim range ")) { at = Number(l.split(" ")[3]); r[at] = {shots: 0, hits: 0}; } else if (at && l.startsWith("@ev invader shot")) { r[at].shots++; } else if (at && l.startsWith("@ev invader hit")) { r[at].hits++; } } const rate = (d) => r[d] && r[d].shots ? r[d].hits / r[d].shots : -1; const text = [5, 15, 25].map((d) => d + " m " + (r[d] ? r[d].hits + "/" + r[d].shots : "none")).join(", "); return (r[5] && r[5].shots >= 10 && r[25] && r[25].shots >= 10 && rate(5) > rate(15) && rate(15) > rate(25) ? "falls with range" : "does not fall") + ": " + text; })()

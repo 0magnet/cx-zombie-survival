@@ -1,0 +1,10 @@
+package invasion
+
+import "state"
+
+// InvasionSurfaceFon lets the waves come, as when the player is up on the
+// street.
+func InvasionSurfaceFon() {
+	global state.survivalState
+	state.survivalState.area.invasion.surfaced = true
+}

@@ -1,0 +1,14 @@
+package math
+
+import "state"
+
+func MathAngleWrapFof(angle f32) f32 {
+	a := angle
+	for a > state.MathPi {
+		a = a - state.MathTwoPi
+	}
+	for a < 0.0 - state.MathPi {
+		a = a + state.MathTwoPi
+	}
+	return a
+}

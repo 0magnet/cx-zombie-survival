@@ -1,0 +1,63 @@
+package state
+
+// The renderer draws every shape from one vertex buffer that holds a unit
+// cube and a unit wedge. The vertex shader does all the matrix math, so a
+// draw only sets a few uniforms: the camera once a frame, the object, and
+// the part of the object with its pivot rotation and scale.
+const RenderMeshCubeFirst i32 = 0
+const RenderMeshCubeCount i32 = 36
+
+const RenderMeshWedgeCount i32 = 24
+const RenderMeshWedgeFirst i32 = 36
+
+const RenderMaterialPlain f32 = 0.0
+const RenderMaterialFacade f32 = 1.0
+const RenderMaterialRoad f32 = 2.0
+const RenderMaterialGlow f32 = 3.0
+const RenderMaterialPavement f32 = 4.0
+const RenderMaterialRoof f32 = 5.0
+const RenderMaterialSky f32 = 6.0
+const RenderMaterialSkin f32 = 7.0
+const RenderMaterialBlood f32 = 9.0
+const RenderMaterialPoster f32 = 10.0
+const RenderMaterialSign f32 = 11.0
+const RenderMaterialNeon f32 = 12.0
+const RenderMaterialMetal f32 = 13.0
+const RenderMaterialWood f32 = 14.0
+// v4: glazed wall tiles of the metro, sewer water and tent canvas
+const RenderMaterialTile f32 = 15.0
+const RenderMaterialWater f32 = 16.0
+const RenderMaterialCanvas f32 = 17.0
+const RenderMaterialRoadAcross f32 = 8.0
+
+// The lights of the city: street lamps and neon signs. The shader lights
+// with the twelve nearest the camera, picked again every 12th frame.
+const RenderLightShaderCount i32 = 12
+const RenderLightMax i32 = 160
+
+// ===================================================================
+const RenderSignsSignCount i32 = 10
+const RenderSignsSignTotal i32 = 24
+
+const RenderSignsNeonSignCount i32 = 8
+const RenderSignsNeonSignFirst i32 = 10
+
+const RenderSignsStationSignFirst i32 = 18
+
+// What the player holds, drawn in camera space after the world: x is to
+// the right, y up and z ahead, in meters from the eye.
+const RenderViewSleeveR f32 = 0.34
+const RenderViewSleeveG f32 = 0.24
+const RenderViewSleeveB f32 = 0.16
+
+const RenderViewHandR f32 = 0.9
+const RenderViewHandG f32 = 0.72
+const RenderViewHandB f32 = 0.6
+
+// The hip of the stomp finisher's kick to the knee, in camera space. The
+// camera looks down at the knee for the kick, so the hip is ahead of the
+// eye and the foot comes up into the middle of the view. v3 kicked from
+// under the eye with the camera level, and the foot stayed below the view.
+const RenderViewStompHipX f32 = 0.1
+const RenderViewStompHipY f32 = -0.7
+const RenderViewStompHipZ f32 = 0.5

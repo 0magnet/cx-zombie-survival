@@ -1,0 +1,9 @@
+package npc
+
+import "state"
+
+// NpcZombieSwingHitSetFon marks zombie i as hit by the swing under way.
+func NpcZombieSwingHitSetFon(i i32) {
+	global state.survivalState
+	state.survivalState.area.zombies[i].hitThisSwing = true
+}

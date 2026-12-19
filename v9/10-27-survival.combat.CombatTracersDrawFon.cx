@@ -1,0 +1,25 @@
+package combat
+
+import "math"
+import "render"
+import "state"
+
+// CombatTracersDrawFon draws each tracer as a bright streak that runs
+// from the muzzle to the impact over its short life (task 00273).
+func CombatTracersDrawFon() {
+	global state.survivalState
+	var i i32
+	for i = 0; i < state.survivalState.area.tracerLive; i++ {
+		var t *state.CombatTracer = &state.survivalState.area.tracers[i]
+		var ex f32 = t.x1 - t.x0
+		var ey f32 = t.y1 - t.y0
+		var ez f32 = t.z1 - t.z0
+		var flat f32 = f32.sqrt(ex * ex + ez * ez)
+		var length f32 = f32.sqrt(ex * ex + ey * ey + ez * ez)
+		var streak f32 = f32.min(length * 0.6, 7.0)
+		var along f32 = (1.0 - t.life / state.CombatTracerLife) * (length - streak) + streak * 0.5
+		var u f32 = along / f32.max(length, 0.01)
+		render.RenderObjectSetFon(t.x0 + ex * u, t.y0 + ey * u, t.z0 + ez * u, math.MathAngleOfVectorFof(ex, ez), 0.0 - math.MathAngleOfVectorFof(ey, flat), 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.025, 0.025, streak, 0.0, 1.0, 0.9, 0.55, state.RenderMaterialGlow)
+	}
+}

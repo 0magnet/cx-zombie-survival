@@ -1,0 +1,31 @@
+package site
+
+import "combat"
+import "math"
+import "render"
+import "state"
+
+// SiteUnderGeneratorDamageFon hits the generator for damage. It sparks and
+// breaks at 0, and its light dies.
+func SiteUnderGeneratorDamageFon(damage f32) {
+	global state.survivalState
+	state.survivalState.area.generator.hp = state.survivalState.area.generator.hp - damage
+	state.survivalState.area.generator.hitFlash = 0.15
+	printf("@sfx clang\n")
+	printf("@ev generator hit %d\n", f32.i32(f32.max(0.0, state.survivalState.area.generator.hp)))
+	var spark i32
+	for spark = 0; spark < 6; spark++ {
+		combat.CombatParticleAddFon(state.SiteUnderGeneratorX + math.MathRandomBetweenFon(-0.8, 0.8), state.WorldUnderFloor + 2.0, state.SiteUnderGeneratorZ - 1.4, math.MathRandomBetweenFon(-2.0, 2.0), math.MathRandomBetweenFon(1.0, 4.0), math.MathRandomBetweenFon(-2.5, 0.0), 0.5, 0.05, 1.0, 0.9, 0.5, state.RenderMaterialGlow)
+	}
+	if state.survivalState.area.generator.hp > 0.0 {
+		return
+	}
+	state.survivalState.area.generator.broken = true
+	render.RenderLightPowerSetFon(state.survivalState.area.generator.light, 0.0)
+	printf("@sfx tear\n")
+	printf("@ev generator broken\n")
+	printf("@say The vat cracks and the pumps die. No more of them from this one.\n")
+	for spark = 0; spark < 30; spark++ {
+		combat.CombatParticleAddFon(state.SiteUnderGeneratorX + math.MathRandomBetweenFon(-1.0, 1.0), state.WorldUnderFloor + 2.5, state.SiteUnderGeneratorZ + math.MathRandomBetweenFon(-1.0, 1.0), math.MathRandomBetweenFon(-3.0, 3.0), math.MathRandomBetweenFon(1.0, 6.0), math.MathRandomBetweenFon(-3.0, 3.0), 1.2, 0.08, 0.35, 1.0, 0.3, state.RenderMaterialGlow)
+	}
+}

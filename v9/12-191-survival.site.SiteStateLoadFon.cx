@@ -1,0 +1,25 @@
+package site
+
+import "state"
+
+// SiteStateLoadFon copies the fields site owns back from the loaded save.
+func SiteStateLoadFon() {
+	global state.survivalState
+	state.survivalState.area.boat = state.survivalState.shared.save.area.boat
+	state.survivalState.area.clueFound = state.survivalState.shared.save.area.clueFound
+	state.survivalState.area.cluesFound = state.survivalState.shared.save.area.cluesFound
+	state.survivalState.area.farm = state.survivalState.shared.save.area.farm
+	state.survivalState.area.farmTankHp = state.survivalState.shared.save.area.farmTankHp
+	state.survivalState.area.generator = state.survivalState.shared.save.area.generator
+	state.survivalState.area.manholeWait = state.survivalState.shared.save.area.manholeWait
+	state.survivalState.area.soldierCandidateCount = state.survivalState.shared.save.area.soldierCandidateCount
+	state.survivalState.area.soldierCandidateWait = state.survivalState.shared.save.area.soldierCandidateWait
+	state.survivalState.area.soldierCandidates = state.survivalState.shared.save.area.soldierCandidates
+	state.survivalState.area.soldierCount = state.survivalState.shared.save.area.soldierCount
+	state.survivalState.area.soldierLineLast = state.survivalState.shared.save.area.soldierLineLast
+	state.survivalState.area.soldierLineWait = state.survivalState.shared.save.area.soldierLineWait
+	state.survivalState.area.soldierWarningNext = state.survivalState.shared.save.area.soldierWarningNext
+	state.survivalState.area.soldiers = state.survivalState.shared.save.area.soldiers
+	state.survivalState.area.story = state.survivalState.shared.save.area.story
+	state.survivalState.area.tremorDone = state.survivalState.shared.save.area.tremorDone
+}

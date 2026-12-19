@@ -1,0 +1,32 @@
+package item
+
+import "state"
+
+// ItemCraftRecipeMakeFon makes recipe r at the bench from the inventory.
+func ItemCraftRecipeMakeFon(r i32) {
+	global state.survivalState
+	if r == state.ItemCraftRecipeBandage {
+		state.survivalState.shared.inventory[state.ItemCraftCloth] = state.survivalState.shared.inventory[state.ItemCraftCloth] - 1
+		state.survivalState.shared.inventory[state.ItemCraftBottle] = state.survivalState.shared.inventory[state.ItemCraftBottle] - 1
+		state.survivalState.shared.inventory[state.ItemCraftBandage] = state.survivalState.shared.inventory[state.ItemCraftBandage] + 1
+		printf("@say Cloth and alcohol: a bandage. B to use it.\n")
+	} else if r == state.ItemCraftRecipePanBladed {
+		state.survivalState.shared.inventory[state.ItemCraftPan1] = state.survivalState.shared.inventory[state.ItemCraftPan1] - 1
+		state.survivalState.shared.inventory[state.ItemCraftBlades] = state.survivalState.shared.inventory[state.ItemCraftBlades] - 1
+		state.survivalState.shared.inventory[state.ItemCraftPan2] = state.survivalState.shared.inventory[state.ItemCraftPan2] + 1
+		printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
+	} else if r == state.ItemCraftRecipePlates {
+		state.survivalState.shared.inventory[state.ItemCraftSteel] = state.survivalState.shared.inventory[state.ItemCraftSteel] - 2
+		state.survivalState.shared.inventory[state.ItemCraftBolts] = state.survivalState.shared.inventory[state.ItemCraftBolts] - 1
+		state.survivalState.shared.inventory[state.ItemCraftPlates] = state.survivalState.shared.inventory[state.ItemCraftPlates] + 1
+		printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
+	} else {
+		state.survivalState.shared.inventory[state.ItemCraftPan2] = state.survivalState.shared.inventory[state.ItemCraftPan2] - 1
+		state.survivalState.shared.inventory[state.ItemCraftChain] = state.survivalState.shared.inventory[state.ItemCraftChain] - 1
+		state.survivalState.shared.inventory[state.ItemCraftMotor] = state.survivalState.shared.inventory[state.ItemCraftMotor] - 1
+		state.survivalState.shared.inventory[state.ItemCraftPan3] = state.survivalState.shared.inventory[state.ItemCraftPan3] + 1
+		printf("@say A motor and a saw chain on the bladed pan: a tier 3 chainsaw pan.\n")
+	}
+	printf("@sfx craft\n")
+	printf("@ev craft %d\n", r)
+}

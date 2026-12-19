@@ -4,7 +4,7 @@ Guidance for agents and people working on this repository.
 
 ## Versions
 
-Each version lives in its own folder (`v1/` to `v8/`) and stays
+Each version lives in its own folder (`v1/` to `v9/`) and stays
 playable. A saved version is never edited once the next one is copied;
 work goes into the newest folder. Each folder has a `CHANGES.md`.
 

@@ -1,0 +1,6 @@
+contains lines.txt @music battle
+contains lines.txt @ev mole surfaced 0
+contains lines.txt @ev zeppelin 0
+contains lines.txt @ev blast
+contains lines.txt @ev invader shot
+contains state.txt "inv":1

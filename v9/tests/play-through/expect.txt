@@ -1,0 +1,13 @@
+contains lines.txt @ev invasion start
+contains lines.txt @ev story call
+contains lines.txt @ev goal 0
+contains lines.txt @ev story marina
+contains lines.txt @ev boat mount
+contains lines.txt @ev boat leave 2
+contains lines.txt @ev rig lift up
+contains lines.txt @ev story rig
+contains lines.txt @ev clue drill log
+contains lines.txt @ev base enter
+contains lines.txt @ev story command room
+contains lines.txt @ev lenin spawn
+contains lines.txt @ev trail v6 done

@@ -1,0 +1,74 @@
+package invasion
+
+import "math"
+import "render"
+import "state"
+
+// ---------------------------------------------------------------- the
+// player's hits. meleeHit and the shot in attackStart call these.
+
+// ---------------------------------------------------------------- drawing
+// Every part costs a draw call, the largest cost of a frame in CX, so
+// each kind has a near look and a cheaper one further off.
+
+func InvasionDrawFon(cameraX f32, cameraZ f32, fx f32, fz f32, time f32) {
+	global state.survivalState
+	if !state.survivalState.area.invasion.on || (state.survivalState.shared.player.under && !state.survivalState.area.story.inBase) {
+		return
+	}
+	var k i32
+	for k = 0; k < state.InvasionTrooperMax; k++ {
+		if state.survivalState.area.troopers[k].state != state.InvasionTrooperNone {
+			var dx f32 = state.survivalState.area.troopers[k].x - cameraX
+			var dz f32 = state.survivalState.area.troopers[k].z - cameraZ
+			if dx * fx + dz * fz > -3.0 {
+				var d f32 = dx * dx + dz * dz
+				if state.survivalState.area.troopers[k].leader {
+					// Lenin, the leader of the invaders: the big figure, falling when he dies
+					var fall f32 = 0.0
+					if state.survivalState.area.troopers[k].state == state.InvasionTrooperDying {
+						fall = math.MathClampFof(state.survivalState.area.troopers[k].t / 0.6, 0.0, 1.0) * state.MathPi * 0.48
+					} else if state.survivalState.area.troopers[k].state == state.InvasionTrooperDead {
+						fall = state.MathPi * 0.48
+					}
+					render.RenderModelDrawFon(state.SiteCoastModelLenin, state.survivalState.area.troopers[k].x, state.survivalState.area.troopers[k].y, state.survivalState.area.troopers[k].z, state.survivalState.area.troopers[k].yaw, 0.0 - fall, 0.0, 0.0)
+					d = 1000000.0
+				}
+				if d < 15.0 * 15.0 {
+					InvasionTrooperDrawFon(k, time)
+				} else if d < 75.0 * 75.0 {
+					InvasionTrooperFarDrawFon(k)
+				}
+			}
+		}
+	}
+	for k = 0; k < state.InvasionMoleMax; k++ {
+		if state.survivalState.area.moles[k].state != state.InvasionMoleNone {
+			var dx f32 = state.survivalState.area.moles[k].x - cameraX
+			var dz f32 = state.survivalState.area.moles[k].z - cameraZ
+			if dx * fx + dz * fz > -6.0 {
+				var d f32 = dx * dx + dz * dz
+				if d < 40.0 * 40.0 {
+					InvasionMoleDrawFon(k, time)
+				} else if d < 90.0 * 90.0 {
+					InvasionMoleFarDrawFon(k)
+				}
+			}
+		}
+	}
+	for k = 0; k < state.InvasionZeppelinMax; k++ {
+		if state.survivalState.area.zeppelins[k].state != state.InvasionZeppelinNone {
+			var dx f32 = state.survivalState.area.zeppelins[k].x - cameraX
+			var dz f32 = state.survivalState.area.zeppelins[k].z - cameraZ
+			if dx * fx + dz * fz > -20.0 {
+				InvasionZeppelinDrawFon(k, cameraX, cameraZ, time)
+			}
+		}
+	}
+	for k = 0; k < state.InvasionBombMax; k++ {
+		if state.survivalState.area.bombs[k].live {
+			render.RenderObjectSetFon(state.survivalState.area.bombs[k].x, state.survivalState.area.bombs[k].y, state.survivalState.area.bombs[k].z, 0.0, 0.0, 0.0, false)
+			render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.35, 0.8, 0.35, 0.0, 0.7, 0.12, 0.08, state.RenderMaterialGlow)
+		}
+	}
+}

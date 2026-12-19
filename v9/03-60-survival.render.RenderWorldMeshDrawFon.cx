@@ -1,0 +1,19 @@
+package render
+
+import "state"
+
+import "sys/gl"
+
+// worldMeshDraw draws the captured world in one call.
+func RenderWorldMeshDrawFon() {
+	global state.survivalState
+	gl.BindVertexArray(state.survivalState.shared.renderer.worldArray)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationObject, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationObjectTurn, 0.0, 0.0, 0.0, 1.0)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationPart, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationPartTurn, 0.0, 0.0, 0.0, 0.0)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationScale, 1.0, 1.0, 1.0, 0.0)
+	state.survivalState.shared.renderer.draws++
+	gl.DrawArrays(gl.TRIANGLES, 0, state.survivalState.shared.renderer.worldVertices)
+	gl.BindVertexArray(state.survivalState.shared.renderer.vertexArray)
+}

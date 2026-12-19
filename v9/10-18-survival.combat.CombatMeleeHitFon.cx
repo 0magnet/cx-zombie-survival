@@ -1,0 +1,154 @@
+package combat
+
+import "math"
+import "npc"
+import "player"
+import "state"
+import "world"
+
+// meleeHit hits up to count zombies in front of the player within reach.
+func CombatMeleeHitFon(reach f32, damage f32, knock f32, count i32, knockDown bool) {
+	global state.survivalState
+	var fx f32 = player.PlayerForwardXFof()
+	var fz f32 = player.PlayerForwardZFof()
+	hits := 0
+	for hits < count {
+		best := -1
+		bestDistance := reach
+		var i i32
+		for i = 0; i < state.survivalState.area.zombieCount; i++ {
+			if player.PlayerZombieHittableFof(i) && !state.survivalState.area.zombies[i].hitThisSwing {
+				var dx f32 = state.survivalState.area.zombies[i].x - state.survivalState.shared.player.x
+				var dz f32 = state.survivalState.area.zombies[i].z - state.survivalState.shared.player.z
+				var d f32 = math.MathLengthXZFof(dx, dz)
+				if d < bestDistance && f32.abs(state.survivalState.area.zombies[i].y - state.survivalState.shared.player.y) < 1.6 && (dx * fx + dz * fz) > d * 0.5 {
+					// v4: no wall between them, or the swing stops at it
+					var reachClear bool = d < 0.05
+					if !reachClear {
+						var wallY f32 = f32.max(state.survivalState.shared.player.y, state.survivalState.area.zombies[i].y) + 1.2
+						reachClear = world.WorldRayHitDistanceFof(state.survivalState.shared.player.x, wallY, state.survivalState.shared.player.z, dx / d, 0.0, dz / d, d) >= d - 0.25
+					}
+					if reachClear {
+						best = i
+						bestDistance = d
+					}
+				}
+			}
+		}
+		// the generator is in reach when it still runs, the player is below the
+		// street and it is ahead
+		var generatorNear bool = false
+		if !state.survivalState.area.generator.broken && state.survivalState.shared.player.under {
+			var generatorDX f32 = state.SiteUnderGeneratorX - state.survivalState.shared.player.x
+			var generatorDZ f32 = state.SiteUnderGeneratorZ - state.survivalState.shared.player.z
+			var generatorDistance f32 = math.MathLengthXZFof(generatorDX, generatorDZ)
+			generatorNear = generatorDistance < reach + 1.5 && generatorDX * player.PlayerForwardXFof() + generatorDZ * player.PlayerForwardZFof() > generatorDistance * 0.5
+		}
+		// v5: an invader, a mole tank or a feed tank of the farm takes the
+		// swing when no zombie is hit; an invader nearer than the zombie first
+		var invaderHit bool
+		if hits == 0 && !(best < 0 && generatorNear) {
+			var invaderLimit f32 = bestDistance
+			if best < 0 {
+				invaderLimit = reach
+			}
+			// hits the nearest invader or feed tank in reach that is
+			// nearer than limit, and reports whether it hit one.
+			var invasionMelee bool
+			var invasionMeleeFx f32 = player.PlayerForwardXFof()
+			var invasionMeleeFz f32 = player.PlayerForwardZFof()
+			// is the nearest soldier in front of the player within
+			// reach, and how far, or -1.
+			var invasionMeleeBest i32 = -1
+			var bestD f32 = reach
+			var trooperInReachFx f32 = player.PlayerForwardXFof()
+			var trooperInReachFz f32 = player.PlayerForwardZFof()
+			var k i32
+			for k = 0; k < state.InvasionTrooperMax; k++ {
+				var s i32 = state.survivalState.area.troopers[k].state
+				if s == state.InvasionTrooperWalk || s == state.InvasionTrooperAim {
+					var dx f32 = state.survivalState.area.troopers[k].x - state.survivalState.shared.player.x
+					var dz f32 = state.survivalState.area.troopers[k].z - state.survivalState.shared.player.z
+					var d f32 = math.MathLengthXZFof(dx, dz)
+					if d < bestD && f32.abs(state.survivalState.area.troopers[k].y - state.survivalState.shared.player.y) < 1.6 && dx * trooperInReachFx + dz * trooperInReachFz > d * 0.5 {
+						invasionMeleeBest = k
+						bestD = d
+					}
+				}
+			}
+			tk := invasionMeleeBest
+			td := bestD
+			// moleNear is the mole tank that a point is inside of, or -1, for melee.
+			var moleInReachBest i32 = -1
+			var moleInReachBestD f32 = reach + 2.2
+			var moleInReachFx f32 = player.PlayerForwardXFof()
+			var moleInReachFz f32 = player.PlayerForwardZFof()
+			var moleInReachK i32
+			for moleInReachK = 0; moleInReachK < state.InvasionMoleMax; moleInReachK++ {
+				if state.survivalState.area.moles[moleInReachK].state == state.InvasionMoleDrive || state.survivalState.area.moles[moleInReachK].state == state.InvasionMoleRise {
+					var dx f32 = state.survivalState.area.moles[moleInReachK].x - state.survivalState.shared.player.x
+					var dz f32 = state.survivalState.area.moles[moleInReachK].z - state.survivalState.shared.player.z
+					var d f32 = math.MathLengthXZFof(dx, dz)
+					if d < moleInReachBestD && state.survivalState.shared.player.y < 3.0 && dx * moleInReachFx + dz * moleInReachFz > d * 0.4 {
+						moleInReachBest = moleInReachK
+						moleInReachBestD = d
+					}
+				}
+			}
+			mk := moleInReachBest
+			md := moleInReachBestD - 2.2
+			// v5: the feed tank of the farm in reach and ahead, or -1
+			var ft i32 = -1
+			if !state.survivalState.area.farm.destroyed && state.survivalState.shared.player.under {
+				var tank i32
+				for tank = 0; tank < state.SiteFarmTankCount; tank++ {
+					if ft < 0 && state.survivalState.area.farmTankHp[tank] > 0.0 {
+						var tankDX f32 = state.survivalState.area.farmTankX[tank] - state.survivalState.shared.player.x
+						var tankDZ f32 = state.survivalState.area.farmTankZ[tank] - state.survivalState.shared.player.z
+						var tankDistance f32 = math.MathLengthXZFof(tankDX, tankDZ)
+						if tankDistance < reach + 1.5 && tankDX * player.PlayerForwardXFof() + tankDZ * player.PlayerForwardZFof() > tankDistance * 0.5 {
+							ft = tank
+						}
+					}
+				}
+			}
+			if tk >= 0 && td < invaderLimit && (mk < 0 || td <= md) {
+				printf("@ev melee hit invader %d\n", tk)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindTrooperDamage, tk, false, damage, invasionMeleeFx * 4.0, invasionMeleeFz * 4.0, 0.0, 0.0, 0)
+				invasionMelee = true
+			} else if mk >= 0 && md < invaderLimit {
+				printf("@ev melee hit mole %d\n", mk)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindMoleDamage, mk, false, damage, 0.0, 0.0, 0.0, 0.0, 0)
+				invasionMelee = true
+			} else if ft >= 0 && invaderLimit >= reach {
+				printf("@ev melee hit farm tank %d\n", ft)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindFarmTankDamage, ft, false, damage, 0.0, 0.0, 0.0, 0.0, 0)
+				invasionMelee = true
+			} else {
+				invasionMelee = false
+			}
+			invaderHit = invasionMelee
+		}
+		if best < 0 {
+			if hits == 0 && generatorNear {
+				printf("@ev melee hit generator %d\n", state.survivalState.shared.player.swingKind)
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindGeneratorDamage, 0, false, damage, 0.0, 0.0, 0.0, 0.0, 0)
+			} else if hits == 0 {
+				// v5: an invader, a mole tank or a feed tank of the farm
+				if !invaderHit {
+					printf("@ev melee miss %d %d\n", state.survivalState.shared.player.swingKind, state.survivalState.shared.player.state)
+				}
+			}
+			hits = count
+		} else if hits == 0 && invaderHit {
+			// v5: an invader nearer than the zombie takes the first hit
+			hits = count
+		} else {
+			printf("@ev melee hit %d %d %d\n", state.survivalState.shared.player.swingKind, best, state.survivalState.shared.player.state)
+			npc.NpcZombieSwingHitSetFon(best)
+			npc.NpcZombieDamageFon(best, damage, fx * knock, fz * knock, knockDown)
+			hits++
+		}
+	}
+	npc.NpcZombiesSwingHitForgetFon()
+}

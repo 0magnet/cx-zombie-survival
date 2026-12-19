@@ -1,0 +1,15 @@
+open /v9/index.html?scene=95&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+wait 1200
+eval tap("KeyE"); "ok"
+wait-eval has("@ev underground 1")
+wait 900
+eval [0,1,2,3,4].forEach((i) => setTimeout(() => gameMouse(-130, 0), i * 60)); "ok"
+wait 900
+screenshot right
+eval [0,1,2,3,4,5,6,7,8,9].forEach((i) => setTimeout(() => gameMouse(130, 0), i * 60)); "ok"
+wait 900
+screenshot left
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")

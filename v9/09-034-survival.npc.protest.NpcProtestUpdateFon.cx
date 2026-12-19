@@ -1,0 +1,117 @@
+package npc
+
+import "math"
+import "state"
+import "world"
+
+func NpcProtestUpdateFon(dt f32) {
+	global state.survivalState
+	if state.survivalState.area.invasion.on && !state.survivalState.shared.player.under {
+		// the marchers scatter from the player and run home
+		var n i32
+		if !state.survivalState.area.protestScattered {
+			state.survivalState.area.protestScattered = true
+			for n = 0; n < state.NpcProtestMarcherMax; n++ {
+				var ax f32 = state.survivalState.area.marchers[n].x - state.survivalState.shared.player.x
+				var az f32 = state.survivalState.area.marchers[n].z - state.survivalState.shared.player.z
+				state.survivalState.area.marchers[n].flee = true
+				state.survivalState.area.marchers[n].fleeTime = 7.0 + i32.f32(n % 3)
+				state.survivalState.area.marchers[n].yaw = math.MathYawTowardFof(ax, az) + math.MathRandomBetweenFon(-0.6, 0.6)
+			}
+			printf("@ev protest scatter\n")
+		}
+		for n = 0; n < state.NpcProtestMarcherMax; n++ {
+			if !state.survivalState.area.marchers[n].gone {
+				state.survivalState.area.marchers[n].fleeTime = state.survivalState.area.marchers[n].fleeTime - dt
+				var fx f32 = f32.sin(state.survivalState.area.marchers[n].yaw)
+				var fz f32 = f32.cos(state.survivalState.area.marchers[n].yaw)
+				var nx f32 = state.survivalState.area.marchers[n].x + fx * 4.2 * dt
+				var nz f32 = state.survivalState.area.marchers[n].z + fz * 4.2 * dt
+				if world.WorldSolidAtFof(nx, nz, 0.3, 0.2, 1.7) >= 0 {
+					// a wall or a car in the way: turn and try another way
+					state.survivalState.area.marchers[n].yaw = state.survivalState.area.marchers[n].yaw + 1.3
+				} else {
+					state.survivalState.area.marchers[n].x = nx
+					state.survivalState.area.marchers[n].z = nz
+				}
+				state.survivalState.area.marchers[n].walk = state.survivalState.area.marchers[n].walk + dt * 9.0
+				if state.survivalState.area.marchers[n].fleeTime <= 0.0 {
+					state.survivalState.area.marchers[n].gone = true
+					printf("@ev marcher home %d\n", n)
+				}
+			}
+		}
+		return
+	}
+	var g i32
+	for g = 0; g < state.NpcProtestGroupMax; g++ {
+		state.survivalState.area.protestGroups[g].lead = state.survivalState.area.protestGroups[g].lead + state.survivalState.area.protestGroups[g].speed * dt
+		state.survivalState.area.protestGroups[g].chantWait = state.survivalState.area.protestGroups[g].chantWait - dt
+	}
+	var k i32
+	for k = 0; k < state.NpcProtestMarcherMax; k++ {
+		// a marcher far off turns and steps every fourth frame; where it is
+		// comes from the lead of its group, so nothing drifts
+		var mdx f32 = state.survivalState.area.marchers[k].x - state.survivalState.shared.player.x
+		var mdz f32 = state.survivalState.area.marchers[k].z - state.survivalState.shared.player.z
+		var step f32 = dt
+		if dt > 0.0 && mdx * mdx + mdz * mdz > 26.0 * 26.0 {
+			if (k + state.survivalState.shared.game.frame) % 4 != 0 {
+				continue
+			}
+			step = dt * 4.0
+		}
+		var group i32 = state.survivalState.area.marchers[k].group
+		var t f32 = state.survivalState.area.protestGroups[group].lead - state.survivalState.area.marchers[k].row
+		// the point t along the loop of the group's block and the heading
+		// there, the loop walked clockwise from the low corner
+		var x0 f32 = state.survivalState.area.protestGroups[group].x0
+		var z0 f32 = state.survivalState.area.protestGroups[group].z0
+		var x1 f32 = state.survivalState.area.protestGroups[group].x1
+		var z1 f32 = state.survivalState.area.protestGroups[group].z1
+		var w f32 = x1 - x0
+		var d f32 = z1 - z0
+		var perimeter f32 = 2.0 * (w + d)
+		for t < 0.0 {
+			t = t + perimeter
+		}
+		for t >= perimeter {
+			t = t - perimeter
+		}
+		var px f32 = x0
+		var pz f32 = z1 - (t - 2.0 * w - d)
+		var heading f32 = state.MathPi
+		if t < w {
+			px = x0 + t
+			pz = z0
+			heading = state.MathPi * 0.5
+		} else if t < w + d {
+			px = x1
+			pz = z0 + t - w
+			heading = 0.0
+		} else if t < 2.0 * w + d {
+			px = x1 - (t - w - d)
+			pz = z1
+			heading = 0.0 - state.MathPi * 0.5
+		}
+		var side f32 = state.survivalState.area.marchers[k].side
+		state.survivalState.area.marchers[k].x = px - f32.cos(heading) * side
+		state.survivalState.area.marchers[k].z = pz + f32.sin(heading) * side
+		if dt <= 0.0 {
+			state.survivalState.area.marchers[k].yaw = heading
+		} else {
+			state.survivalState.area.marchers[k].yaw = math.MathTurnTowardFof(state.survivalState.area.marchers[k].yaw, heading, step * 2.5)
+		}
+		state.survivalState.area.marchers[k].walk = state.survivalState.area.marchers[k].walk + step * state.survivalState.area.protestGroups[group].speed * 2.6
+	}
+	// the chant, when the player is near the lead of a group
+	for g = 0; g < state.NpcProtestGroupMax; g++ {
+		var lead i32 = g * state.NpcProtestMarcherPerGroup
+		if state.survivalState.area.protestGroups[g].chantWait <= 0.0 {
+			state.survivalState.area.protestGroups[g].chantWait = 4.5
+			if math.MathLengthXZFof(state.survivalState.area.marchers[lead].x - state.survivalState.shared.player.x, state.survivalState.area.marchers[lead].z - state.survivalState.shared.player.z) < 26.0 {
+				printf("@sfx chant\n")
+			}
+		}
+	}
+}

@@ -1,0 +1,5 @@
+contains lines.txt @ev shot zeppelin 0
+contains lines.txt @ev zeppelin down 0
+contains nobomb.txt nobomb
+contains lines.txt @ev blast
+contains lines.txt @ev zeppelin crash 0 bombs 6 radius 18 damage 105

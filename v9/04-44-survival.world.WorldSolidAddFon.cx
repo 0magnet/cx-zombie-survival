@@ -1,0 +1,18 @@
+package world
+
+import "state"
+
+func WorldSolidAddFon(x0 f32, z0 f32, w f32, d f32, y0 f32, h f32, r f32, g f32, b f32, material f32, kind i32) {
+	global state.survivalState
+	if state.survivalState.area.solidCount >= state.WorldSolidMax {
+		if state.survivalState.area.solidAdded {
+			printf("@log the solid list is full at %d\n", state.WorldSolidMax)
+		}
+		state.survivalState.area.solidAdded = false
+		return
+	}
+	var i i32 = state.survivalState.area.solidCount
+	state.survivalState.area.solids[i] = state.WorldSolid{x0: x0, y0: y0, z0: z0, x1: x0 + w, y1: y0 + h, z1: z0 + d, r: r, g: g, b: b, material: material, kind: kind, solid: true, alongX: w > d}
+	state.survivalState.area.solidCount++
+	state.survivalState.area.solidAdded = true
+}

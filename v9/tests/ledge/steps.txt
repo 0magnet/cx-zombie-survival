@@ -1,0 +1,17 @@
+open /v9/index.html?scene=24&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
+eval hold("KeyW"); setTimeout(() => tap("Space"), 150); "ok"
+wait 900
+screenshot hang
+eval lift("KeyW"); "ok"
+wait 200
+eval hold("KeyD"); "ok"
+wait 1000
+eval lift("KeyD"); "ok"
+screenshot shimmy
+eval tap("KeyW"); "ok"
+wait 1300
+screenshot over
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")

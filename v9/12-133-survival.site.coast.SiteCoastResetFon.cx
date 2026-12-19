@@ -1,0 +1,16 @@
+package site
+
+import "npc"
+import "state"
+
+func SiteCoastResetFon() {
+	global state.survivalState
+	state.survivalState.area.story = state.SiteCoastStory{goal: -1}
+	state.survivalState.area.boat = state.SiteCoastBoat{x: state.SiteCoastBoatPierX, z: state.SiteCoastBoatPierZ, yaw: 0.0, engineSent: -1.0}
+	// three rig hands on the deck, turned (placeholder, 00051)
+	if state.survivalState.area.zombieCount < state.NpcZombieMax - 3 {
+		npc.NpcZombieAddAtFon(33.5, state.SiteCoastRigDeck, 193.0, 2)
+		npc.NpcZombieAddAtFon(48.0, state.SiteCoastRigDeck, 191.5, 6)
+		npc.NpcZombieAddAtFon(38.0, state.SiteCoastRigDeck, 206.5, 0)
+	}
+}

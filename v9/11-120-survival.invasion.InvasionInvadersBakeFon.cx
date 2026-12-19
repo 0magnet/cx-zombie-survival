@@ -1,0 +1,298 @@
+package invasion
+
+import "render"
+import "state"
+
+// invadersBake places the parts of every invader pose into its model.
+func InvasionInvadersBakeFon() {
+	var f i32
+	for f = 0; f < state.InvasionTrooperWalkFrames; f++ {
+		render.RenderModelBeginFon(state.InvasionModelTrooperWalk + f)
+		InvasionTrooperPartsFon(f32.sin((i32.f32(f) + 0.5) / i32.f32(state.InvasionTrooperWalkFrames) * state.MathPi * 2.0) * 0.6, 0, false)
+		render.RenderModelEndFon(state.InvasionModelTrooperWalk + f)
+	}
+	render.RenderModelBeginFon(state.InvasionModelTrooperAim)
+	InvasionTrooperPartsFon(0.0, 1, false)
+	render.RenderModelEndFon(state.InvasionModelTrooperAim)
+	render.RenderModelBeginFon(state.InvasionModelTrooperDown)
+	InvasionTrooperPartsFon(0.0, 2, false)
+	render.RenderModelEndFon(state.InvasionModelTrooperDown)
+	render.RenderModelBeginFon(state.InvasionModelTrooperFar)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.56, 0.85, 0.36, 0.5, 0.2, 0.17, 0.12, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.85, 0.0, 0.0, 0.0, 0.0, 0.58, 0.65, 0.36, 0.5, 0.44, 0.29, 0.14, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.3, 1.25, 0.0, 0.0, 0.0, 0.0, 0.18, 0.16, 0.2, 0.0, 0.8, 0.05, 0.04, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.45, 0.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.3, 0.5, 0.86, 0.66, 0.52, state.RenderMaterialSkin)
+	render.RenderPartDrawFon(0.0, 1.75, 0.0, 0.0, 0.0, 0.0, 0.4, 0.14, 0.4, 0.5, 0.4, 0.26, 0.13, state.RenderMaterialPlain)
+	render.RenderModelEndFon(state.InvasionModelTrooperFar)
+	for f = 0; f < state.InvasionMoleDrillFrames; f++ {
+		render.RenderModelBeginFon(state.InvasionModelMole + f)
+		// moleParts: the mole tank, a squat armored hull on tracks with a huge
+		// spinning drill for a nose, a stubby turret and red stars on its sides.
+		var spin f32 = i32.f32(f) / i32.f32(state.InvasionMoleDrillFrames) * state.MathPi * 0.5
+		var hR f32 = 0.2
+		var hG f32 = 0.19
+		var hB f32 = 0.17
+		if false {
+			hR = 0.1
+			hG = 0.09
+			hB = 0.08
+		}
+		// two tracks apart from the hull, each with a fender and five road
+		// wheels, then the belly, the dark iron hull and a red band
+		var s i32
+		for s = 0; s < 2; s++ {
+			var side f32 = i32.f32(s * 2 - 1)
+			render.RenderPartDrawFon(side * 1.36, 0.0, -0.3, 0.0, 0.0, 0.0, 0.56, 0.95, 4.7, 0.5, 0.06, 0.06, 0.06, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(side * 1.36, 0.95, -0.3, 0.0, 0.0, 0.0, 0.66, 0.08, 4.8, 0.5, hR, hG, hB, state.RenderMaterialMetal)
+			var w i32
+			for w = 0; w < 5; w++ {
+				render.RenderPartDrawFon(side * 1.65, 0.42, -2.1 + i32.f32(w) * 0.9, 0.0, 0.0, 0.0, 0.06, 0.56, 0.56, 0.0, 0.32, 0.32, 0.3, state.RenderMaterialMetal)
+			}
+		}
+		render.RenderPartDrawFon(0.0, 0.2, -0.3, 0.0, 0.0, 0.0, 2.1, 0.4, 4.3, 0.5, hR * 0.7, hG * 0.7, hB * 0.7, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.5, -0.3, 0.0, 0.0, 0.0, 2.1, 1.3, 4.4, 0.5, hR, hG, hB, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.95, -0.3, 0.0, 0.0, 0.0, 2.14, 0.5, 4.44, 0.5, state.InvasionRallyRedR * 1.3, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 1.45, -0.3, 0.0, 0.0, 0.0, 2.15, 0.06, 4.45, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		// the gold hammer and sickle on a black disc on each side (task 00063)
+		if !false {
+			render.RenderEmblemPlaceFon(1.07, 1.2, -0.6, state.MathPi * 0.5, 0.0, 0.55)
+			render.RenderEmblemDiscFon(1.0, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+			render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+			render.RenderEmblemPlaceFon(-1.07, 1.2, -0.6, 0.0 - state.MathPi * 0.5, 0.0, 0.55)
+			render.RenderEmblemDiscFon(1.0, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+			render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+			// a red flag on a staff behind the turret
+			render.RenderPartDrawFon(-0.5, 2.1, -1.4, 0.0, 0.0, 0.0, 0.06, 2.2, 0.06, 0.5, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(-0.5, 4.3, -1.4, 0.0, 0.0, 0.0, 0.14, 0.14, 0.14, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(-0.5, 3.6, -2.05, 0.0, 0.0, 0.0, 0.03, 0.9, 1.3, 0.0, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialCanvas)
+			render.RenderEmblemPlaceFon(-0.48, 3.65, -1.95, state.MathPi * 0.5, 0.0, 0.3)
+			render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 0)
+			render.RenderEmblemPlaceFon(-0.52, 3.65, -1.95, 0.0 - state.MathPi * 0.5, 0.0, 0.3)
+			render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 0)
+		}
+		// a fuel tank on each side of the hull, yellow with black bands, that
+		// burns and blows when the mole is hit
+		if !false {
+			render.RenderPartDrawFon(1.32, 1.4, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(-1.32, 1.4, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(1.33, 1.4, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(1.33, 1.4, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(-1.33, 1.4, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(-1.33, 1.4, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+		}
+		// the turret and its stubby cannon
+		render.RenderPartDrawFon(0.0, 1.8, -0.8, 0.0, 0.0, 0.0, 1.4, 0.6, 1.4, 0.5, hR * 0.9, hG * 0.9, hB * 0.9, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 2.1, 0.4, 0.0, 0.0, 0.0, 0.26, 0.26, 1.6, 0.0, 0.15, 0.15, 0.15, state.RenderMaterialMetal)
+		// the drill nose on its collar: five stages that taper to a point and
+		// turn, light and dark in turn so the stripes show
+		render.RenderPartDrawFon(0.0, 0.95, 2.05, 0.0, 0.0, 0.0, 1.3, 1.3, 0.3, 0.0, 0.25, 0.24, 0.22, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.95, 2.4, 0.0, 0.0, spin, 1.15, 1.15, 0.4, 0.0, 0.8, 0.8, 0.75, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.95, 2.8, 0.0, 0.0, spin + 0.4, 0.9, 0.9, 0.4, 0.0, 0.35, 0.34, 0.3, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.95, 3.15, 0.0, 0.0, spin + 0.8, 0.64, 0.64, 0.35, 0.0, 0.8, 0.8, 0.75, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.95, 3.45, 0.0, 0.0, spin + 1.2, 0.4, 0.4, 0.3, 0.0, 0.35, 0.34, 0.3, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.95, 3.7, 0.0, 0.0, spin, 0.16, 0.16, 0.25, 0.0, 0.95, 0.95, 0.88, state.RenderMaterialMetal)
+		render.RenderModelEndFon(state.InvasionModelMole + f)
+	}
+	render.RenderModelBeginFon(state.InvasionModelMoleWreck)
+	var hR f32 = 0.2
+	var hG f32 = 0.19
+	var hB f32 = 0.17
+	if true {
+		hR = 0.1
+		hG = 0.09
+		hB = 0.08
+	}
+	// two tracks apart from the hull, each with a fender and five road
+	// wheels, then the belly, the dark iron hull and a red band
+	var s i32
+	for s = 0; s < 2; s++ {
+		var side f32 = i32.f32(s * 2 - 1)
+		render.RenderPartDrawFon(side * 1.36, 0.0, -0.3, 0.0, 0.0, 0.0, 0.56, 0.95, 4.7, 0.5, 0.06, 0.06, 0.06, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(side * 1.36, 0.95, -0.3, 0.0, 0.0, 0.0, 0.66, 0.08, 4.8, 0.5, hR, hG, hB, state.RenderMaterialMetal)
+		var w i32
+		for w = 0; w < 5; w++ {
+			render.RenderPartDrawFon(side * 1.65, 0.42, -2.1 + i32.f32(w) * 0.9, 0.0, 0.0, 0.0, 0.06, 0.56, 0.56, 0.0, 0.32, 0.32, 0.3, state.RenderMaterialMetal)
+		}
+	}
+	render.RenderPartDrawFon(0.0, 0.2, -0.3, 0.0, 0.0, 0.0, 2.1, 0.4, 4.3, 0.5, hR * 0.7, hG * 0.7, hB * 0.7, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.5, -0.3, 0.0, 0.0, 0.0, 2.1, 1.3, 4.4, 0.5, hR, hG, hB, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.95, -0.3, 0.0, 0.0, 0.0, 2.14, 0.5, 4.44, 0.5, state.InvasionRallyRedR * 1.3, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.45, -0.3, 0.0, 0.0, 0.0, 2.15, 0.06, 4.45, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+	// the gold hammer and sickle on a black disc on each side (task 00063)
+	if !true {
+		render.RenderEmblemPlaceFon(1.07, 1.2, -0.6, state.MathPi * 0.5, 0.0, 0.55)
+		render.RenderEmblemDiscFon(1.0, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderEmblemPlaceFon(-1.07, 1.2, -0.6, 0.0 - state.MathPi * 0.5, 0.0, 0.55)
+		render.RenderEmblemDiscFon(1.0, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		// a red flag on a staff behind the turret
+		render.RenderPartDrawFon(-0.5, 2.1, -1.4, 0.0, 0.0, 0.0, 0.06, 2.2, 0.06, 0.5, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(-0.5, 4.3, -1.4, 0.0, 0.0, 0.0, 0.14, 0.14, 0.14, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(-0.5, 3.6, -2.05, 0.0, 0.0, 0.0, 0.03, 0.9, 1.3, 0.0, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialCanvas)
+		render.RenderEmblemPlaceFon(-0.48, 3.65, -1.95, state.MathPi * 0.5, 0.0, 0.3)
+		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 0)
+		render.RenderEmblemPlaceFon(-0.52, 3.65, -1.95, 0.0 - state.MathPi * 0.5, 0.0, 0.3)
+		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 0)
+	}
+	// a fuel tank on each side of the hull, yellow with black bands, that
+	// burns and blows when the mole is hit
+	if !true {
+		render.RenderPartDrawFon(1.32, 1.4, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(-1.32, 1.4, -1.6, 0.0, 0.0, 0.0, 0.5, 0.7, 1.4, 0.0, 0.85, 0.66, 0.12, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(1.33, 1.4, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(1.33, 1.4, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(-1.33, 1.4, -1.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(-1.33, 1.4, -2.1, 0.0, 0.0, 0.0, 0.52, 0.72, 0.12, 0.0, 0.05, 0.05, 0.05, state.RenderMaterialMetal)
+	}
+	// the turret and its stubby cannon
+	render.RenderPartDrawFon(0.0, 1.8, -0.8, 0.0, 0.0, 0.0, 1.4, 0.6, 1.4, 0.5, hR * 0.9, hG * 0.9, hB * 0.9, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 2.1, 0.4, 0.0, 0.0, 0.0, 0.26, 0.26, 1.6, 0.0, 0.15, 0.15, 0.15, state.RenderMaterialMetal)
+	// the drill nose on its collar: five stages that taper to a point and
+	// turn, light and dark in turn so the stripes show
+	render.RenderPartDrawFon(0.0, 0.95, 2.05, 0.0, 0.0, 0.0, 1.3, 1.3, 0.3, 0.0, 0.25, 0.24, 0.22, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.95, 2.4, 0.0, 0.0, 0.4, 1.15, 1.15, 0.4, 0.0, 0.8, 0.8, 0.75, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.95, 2.8, 0.0, 0.0, 0.4 + 0.4, 0.9, 0.9, 0.4, 0.0, 0.35, 0.34, 0.3, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.95, 3.15, 0.0, 0.0, 0.4 + 0.8, 0.64, 0.64, 0.35, 0.0, 0.8, 0.8, 0.75, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.95, 3.45, 0.0, 0.0, 0.4 + 1.2, 0.4, 0.4, 0.3, 0.0, 0.35, 0.34, 0.3, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.95, 3.7, 0.0, 0.0, 0.4, 0.16, 0.16, 0.25, 0.0, 0.95, 0.95, 0.88, state.RenderMaterialMetal)
+	render.RenderModelEndFon(state.InvasionModelMoleWreck)
+	render.RenderModelBeginFon(state.InvasionModelMoleFar)
+	render.RenderPartDrawFon(0.0, 0.0, -0.3, 0.0, 0.0, 0.0, 3.0, 1.6, 4.6, 0.5, 0.3, 0.32, 0.2, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 1.6, -0.8, 0.0, 0.0, 0.0, 1.4, 0.6, 1.4, 0.5, 0.3, 0.32, 0.2, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.95, 2.6, 0.0, 0.0, 0.0, 1.4, 1.4, 1.8, 0.0, 0.8, 0.8, 0.75, state.RenderMaterialMetal)
+	render.RenderModelEndFon(state.InvasionModelMoleFar)
+	for f = 0; f < state.InvasionZeppelinPropFrames; f++ {
+		render.RenderModelBeginFon(state.InvasionModelZeppelin + f)
+		// zeppelinParts: a red cartoon airship lit from below by its own lamps,
+		// with a gondola, two propellers and the hammer and sickle on its sides
+		// (6672). v6 gives it a dark keel with a row of lamps and a big red star
+		// underneath, so it reads from below too (task 00045).
+		var prop f32 = i32.f32(f) / i32.f32(state.InvasionZeppelinPropFrames) * state.MathPi
+		var eR f32 = 0.5
+		var eG f32 = 0.06
+		var eB f32 = 0.05
+		if false {
+			eR = 0.25
+			eG = 0.08
+			eB = 0.05
+		}
+		// the envelope: an octagon in section, tapered at nose and tail
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.2, 5.2, 18.0, 0.0, eR, eG, eB, state.RenderMaterialGlow)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, state.MathPi * 0.25, 5.2, 5.2, 18.0, 0.0, eR * 0.8, eG * 0.8, eB, state.RenderMaterialGlow)
+		render.RenderPartDrawFon(0.0, 0.0, 10.2, 0.0, 0.0, state.MathPi * 0.125, 3.8, 3.8, 2.6, 0.0, eR * 0.9, eG, eB, state.RenderMaterialGlow)
+		render.RenderPartDrawFon(0.0, 0.0, -10.4, 0.0, 0.0, state.MathPi * 0.125, 3.6, 3.6, 3.0, 0.0, eR * 0.9, eG, eB, state.RenderMaterialGlow)
+		// the keel, dark and lit by the city, so the belly has a shape
+		render.RenderPartDrawFon(0.0, -3.3, -0.5, 0.0, 0.0, 0.0, 3.4, 0.9, 15.0, 0.0, 0.2, 0.05, 0.045, state.RenderMaterialMetal)
+		var j i32
+		for j = 0; j < 6; j++ {
+			var lz f32 = -6.0 + i32.f32(j) * 2.4
+			// lamps under the keel and a lit window on each side of it
+			render.RenderPartDrawFon(0.0, -3.77, lz, 0.0, 0.0, 0.0, 0.3, 0.05, 0.45, 0.0, 1.0, 0.85, 0.5, state.RenderMaterialGlow)
+			render.RenderPartDrawFon(1.71, -3.25, lz, 0.0, 0.0, 0.0, 0.04, 0.32, 0.8, 0.0, 1.0, 0.8, 0.42, state.RenderMaterialGlow)
+			render.RenderPartDrawFon(-1.71, -3.25, lz, 0.0, 0.0, 0.0, 0.04, 0.32, 0.8, 0.0, 1.0, 0.8, 0.42, state.RenderMaterialGlow)
+		}
+		// black bands round the envelope with gold edges (task 00063)
+		for j = 0; j < 2; j++ {
+			var bz f32 = -5.5 + i32.f32(j) * 11.0
+			render.RenderPartDrawFon(0.0, 0.0, bz, 0.0, 0.0, 0.0, 5.3, 5.3, 1.4, 0.0, 0.05, 0.04, 0.04, state.RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 0.0, bz, 0.0, 0.0, state.MathPi * 0.25, 5.3, 5.3, 1.4, 0.0, 0.05, 0.04, 0.04, state.RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 0.0, bz + 0.75, 0.0, 0.0, state.MathPi * 0.25, 5.28, 5.28, 0.12, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow)
+			render.RenderPartDrawFon(0.0, 0.0, bz - 0.75, 0.0, 0.0, state.MathPi * 0.25, 5.28, 5.28, 0.12, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow)
+		}
+		// the hammer and sickle under the keel, read from the street
+		render.RenderEmblemPlaceFon(0.0, -3.8, -5.6, 0.0, state.MathPi * 0.5, 1.5)
+		render.RenderEmblemDiscFon(1.05, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		// the tail fins in black, the wolf of the Order on the upright one
+		render.RenderPartDrawFon(0.0, 0.0, -11.0, 0.0, 0.0, 0.0, 0.2, 8.2, 3.4, 0.0, 0.06, 0.05, 0.05, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 0.0, -11.0, 0.0, 0.0, 0.0, 8.2, 0.2, 3.4, 0.0, 0.06, 0.05, 0.05, state.RenderMaterialMetal)
+		render.RenderEmblemPlaceFon(0.1, 2.3, -11.0, state.MathPi * 0.5, 0.0, 1.25)
+		InvasionRallyWolfHeadDrawFon(0.0, 0.7, 0.7, 0.74)
+		render.RenderEmblemPlaceFon(-0.1, 2.3, -11.0, 0.0 - state.MathPi * 0.5, 0.0, 1.25)
+		InvasionRallyWolfHeadDrawFon(0.0, 0.7, 0.7, 0.74)
+		// the gondola with lit windows, and the engines with their propellers
+		render.RenderPartDrawFon(0.0, -3.9, 1.0, 0.0, 0.0, 0.0, 1.8, 1.4, 6.0, 0.0, 0.2, 0.2, 0.2, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, -3.8, 1.0, 0.0, 0.0, 0.0, 1.84, 0.35, 5.0, 0.0, 1.0, 0.85, 0.45, state.RenderMaterialGlow)
+		render.RenderPartDrawFon(0.0, -2.4, -3.0, 0.0, 0.0, 0.0, 7.4, 0.5, 1.2, 0.0, 0.25, 0.25, 0.25, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(3.4, -2.4, -3.7, 0.0, 0.0, prop, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(-3.4, -2.4, -3.7, 0.0, 0.0, prop, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, state.RenderMaterialMetal)
+		// the hammer and sickle on both sides, on a dark round field so the
+		// yellow reads against the red (task 00045)
+		InvasionEmblemDrawFon(2.68, 0.2, 1.5)
+		InvasionEmblemDrawFon(-2.68, 0.2, 1.5)
+		// two long banners hang from the gondola, last as they move the object
+		InvasionRallyBannerStyleSetFon(2, true)
+		render.RenderObjectSetFon(1.0, -4.5, -0.5, state.MathPi * 0.5, 0.0, 0.0, false)
+		InvasionRallyBannerPartsFon(1.6, 7.0, 0)
+		render.RenderObjectSetFon(-1.0, -4.5, -0.5, 0.0 - state.MathPi * 0.5, 0.0, 0.0, false)
+		InvasionRallyBannerPartsFon(1.6, 7.0, 1)
+		InvasionRallyBannerStyleSetFon(2, false)
+		render.RenderModelEndFon(state.InvasionModelZeppelin + f)
+	}
+	render.RenderModelBeginFon(state.InvasionModelZeppelinFall)
+	var eR f32 = 0.5
+	var eG f32 = 0.06
+	var eB f32 = 0.05
+	if true {
+		eR = 0.25
+		eG = 0.08
+		eB = 0.05
+	}
+	// the envelope: an octagon in section, tapered at nose and tail
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.2, 5.2, 18.0, 0.0, eR, eG, eB, state.RenderMaterialGlow)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, state.MathPi * 0.25, 5.2, 5.2, 18.0, 0.0, eR * 0.8, eG * 0.8, eB, state.RenderMaterialGlow)
+	render.RenderPartDrawFon(0.0, 0.0, 10.2, 0.0, 0.0, state.MathPi * 0.125, 3.8, 3.8, 2.6, 0.0, eR * 0.9, eG, eB, state.RenderMaterialGlow)
+	render.RenderPartDrawFon(0.0, 0.0, -10.4, 0.0, 0.0, state.MathPi * 0.125, 3.6, 3.6, 3.0, 0.0, eR * 0.9, eG, eB, state.RenderMaterialGlow)
+	// the keel, dark and lit by the city, so the belly has a shape
+	render.RenderPartDrawFon(0.0, -3.3, -0.5, 0.0, 0.0, 0.0, 3.4, 0.9, 15.0, 0.0, 0.2, 0.05, 0.045, state.RenderMaterialMetal)
+	var j i32
+	for j = 0; j < 6; j++ {
+		var lz f32 = -6.0 + i32.f32(j) * 2.4
+		// lamps under the keel and a lit window on each side of it
+		render.RenderPartDrawFon(0.0, -3.77, lz, 0.0, 0.0, 0.0, 0.3, 0.05, 0.45, 0.0, 1.0, 0.85, 0.5, state.RenderMaterialGlow)
+		render.RenderPartDrawFon(1.71, -3.25, lz, 0.0, 0.0, 0.0, 0.04, 0.32, 0.8, 0.0, 1.0, 0.8, 0.42, state.RenderMaterialGlow)
+		render.RenderPartDrawFon(-1.71, -3.25, lz, 0.0, 0.0, 0.0, 0.04, 0.32, 0.8, 0.0, 1.0, 0.8, 0.42, state.RenderMaterialGlow)
+	}
+	// black bands round the envelope with gold edges (task 00063)
+	for j = 0; j < 2; j++ {
+		var bz f32 = -5.5 + i32.f32(j) * 11.0
+		render.RenderPartDrawFon(0.0, 0.0, bz, 0.0, 0.0, 0.0, 5.3, 5.3, 1.4, 0.0, 0.05, 0.04, 0.04, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, bz, 0.0, 0.0, state.MathPi * 0.25, 5.3, 5.3, 1.4, 0.0, 0.05, 0.04, 0.04, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, bz + 0.75, 0.0, 0.0, state.MathPi * 0.25, 5.28, 5.28, 0.12, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow)
+		render.RenderPartDrawFon(0.0, 0.0, bz - 0.75, 0.0, 0.0, state.MathPi * 0.25, 5.28, 5.28, 0.12, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow)
+	}
+	// the hammer and sickle under the keel, read from the street
+	render.RenderEmblemPlaceFon(0.0, -3.8, -5.6, 0.0, state.MathPi * 0.5, 1.5)
+	render.RenderEmblemDiscFon(1.05, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+	render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+	// the tail fins in black, the wolf of the Order on the upright one
+	render.RenderPartDrawFon(0.0, 0.0, -11.0, 0.0, 0.0, 0.0, 0.2, 8.2, 3.4, 0.0, 0.06, 0.05, 0.05, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 0.0, -11.0, 0.0, 0.0, 0.0, 8.2, 0.2, 3.4, 0.0, 0.06, 0.05, 0.05, state.RenderMaterialMetal)
+	render.RenderEmblemPlaceFon(0.1, 2.3, -11.0, state.MathPi * 0.5, 0.0, 1.25)
+	InvasionRallyWolfHeadDrawFon(0.0, 0.7, 0.7, 0.74)
+	render.RenderEmblemPlaceFon(-0.1, 2.3, -11.0, 0.0 - state.MathPi * 0.5, 0.0, 1.25)
+	InvasionRallyWolfHeadDrawFon(0.0, 0.7, 0.7, 0.74)
+	// the gondola with lit windows, and the engines with their propellers
+	render.RenderPartDrawFon(0.0, -3.9, 1.0, 0.0, 0.0, 0.0, 1.8, 1.4, 6.0, 0.0, 0.2, 0.2, 0.2, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, -3.8, 1.0, 0.0, 0.0, 0.0, 1.84, 0.35, 5.0, 0.0, 1.0, 0.85, 0.45, state.RenderMaterialGlow)
+	render.RenderPartDrawFon(0.0, -2.4, -3.0, 0.0, 0.0, 0.0, 7.4, 0.5, 1.2, 0.0, 0.25, 0.25, 0.25, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(3.4, -2.4, -3.7, 0.0, 0.0, 0.3, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(-3.4, -2.4, -3.7, 0.0, 0.0, 0.3, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, state.RenderMaterialMetal)
+	// the hammer and sickle on both sides, on a dark round field so the
+	// yellow reads against the red (task 00045)
+	InvasionEmblemDrawFon(2.68, 0.2, 1.5)
+	InvasionEmblemDrawFon(-2.68, 0.2, 1.5)
+	// two long banners hang from the gondola, last as they move the object
+	InvasionRallyBannerStyleSetFon(2, true)
+	render.RenderObjectSetFon(1.0, -4.5, -0.5, state.MathPi * 0.5, 0.0, 0.0, false)
+	InvasionRallyBannerPartsFon(1.6, 7.0, 0)
+	render.RenderObjectSetFon(-1.0, -4.5, -0.5, 0.0 - state.MathPi * 0.5, 0.0, 0.0, false)
+	InvasionRallyBannerPartsFon(1.6, 7.0, 1)
+	InvasionRallyBannerStyleSetFon(2, false)
+	render.RenderModelEndFon(state.InvasionModelZeppelinFall)
+	render.RenderModelBeginFon(state.InvasionModelZeppelinWreck)
+	render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 1.6, 18.0, 0.5, 0.12, 0.08, 0.07, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0, 1.0, 0.0, 0.0, 0.0, state.MathPi * 0.25, 2.6, 2.6, 16.0, 0.0, 0.2, 0.2, 0.2, state.RenderMaterialMetal)
+	render.RenderModelEndFon(state.InvasionModelZeppelinWreck)
+}

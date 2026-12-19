@@ -1,0 +1,18 @@
+package invasion
+
+import "state"
+
+// InvasionLeaderAddFon puts Lenin, the leader of the invaders, at x y z with
+// health times healthScale. He calls his guards.
+func InvasionLeaderAddFon(x f32, y f32, z f32, healthScale f32) {
+	global state.survivalState
+	var k i32 = InvasionTrooperSlotFof()
+	if k < 0 {
+		return
+	}
+	state.survivalState.area.troopers[k] = state.InvasionTrooper{x: x, y: y, z: z, yaw: 0.0, hp: state.InvasionTrooperHealth * healthScale, state: state.InvasionTrooperAim, shotWait: 3.0, lookWait: 0.0, loot: true, wolf: true, leader: true}
+	state.survivalState.area.invasion.leader = k
+	state.survivalState.area.invasion.leaderAlive = true
+	state.survivalState.area.invasion.leaderCallWait = state.InvasionLeninGuardCallTime
+	printf("@ev lenin spawn %d\n", k)
+}

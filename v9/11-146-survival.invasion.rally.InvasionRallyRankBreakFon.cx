@@ -1,0 +1,9 @@
+package invasion
+
+import "state"
+
+// InvasionRallyRankBreakFon marks rank k of the marching column as shot.
+func InvasionRallyRankBreakFon(k i32) {
+	global state.survivalState
+	state.survivalState.area.rallyRankGone[k] = true
+}

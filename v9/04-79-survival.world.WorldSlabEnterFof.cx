@@ -1,0 +1,16 @@
+package world
+
+func WorldSlabEnterFof(o f32, d f32, low f32, high f32) (f32, f32) {
+	if f32.abs(d) < 0.00001 {
+		if o < low || o > high {
+			return 1000000.0, -1000000.0
+		}
+		return -1000000.0, 1000000.0
+	}
+	t0 := (low - o) / d
+	t1 := (high - o) / d
+	if t0 > t1 {
+		return t1, t0
+	}
+	return t0, t1
+}

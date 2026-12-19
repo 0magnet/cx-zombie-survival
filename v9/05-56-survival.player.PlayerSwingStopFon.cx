@@ -1,0 +1,8 @@
+package player
+
+import "state"
+
+func PlayerSwingStopFon() {
+	global state.survivalState
+	state.survivalState.shared.player.swing = -1.0
+}

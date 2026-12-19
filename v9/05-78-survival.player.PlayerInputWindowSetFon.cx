@@ -1,0 +1,8 @@
+package player
+
+import "state"
+
+func PlayerInputWindowSetFon(window i32) {
+	global state.survivalState
+	state.survivalState.shared.input.window = window
+}

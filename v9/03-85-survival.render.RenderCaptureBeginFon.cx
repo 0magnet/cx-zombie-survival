@@ -1,0 +1,16 @@
+package render
+
+import "state"
+
+// RenderCaptureBeginFon sends what is drawn to the capture, with the local
+// corner of each vertex when local is true. fresh starts empty bytes.
+func RenderCaptureBeginFon(local bool, fresh bool) {
+	global state.survivalState
+	if fresh {
+		var empty []ui8
+		state.survivalState.shared.capture.bytes = empty
+		state.survivalState.shared.capture.vertices = 0
+	}
+	state.survivalState.shared.capture.on = true
+	state.survivalState.shared.capture.local = local
+}

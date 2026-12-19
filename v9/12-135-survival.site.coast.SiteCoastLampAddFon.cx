@@ -1,0 +1,17 @@
+package site
+
+import "render"
+import "state"
+import "world"
+
+// ---------------------------------------------------------------- building
+
+func SiteCoastLampAddFon(x f32, z f32, armX f32, armZ f32) {
+	global state.survivalState
+	world.WorldSolidAddFon(x - 0.12, z - 0.12, 0.24, 0.24, 0.0, 5.2, armX, armZ, 0.0, state.RenderMaterialPlain, state.WorldKindLamp)
+	power := 1.35
+	if state.survivalState.area.lightCount % 5 == 3 {
+		power = -1.35
+	}
+	render.RenderLightAddFon(x + armX * 1.1, 4.8, z + armZ * 1.1, 15.0, 1.0, 0.56, 0.22, power)
+}

@@ -1,0 +1,12 @@
+package world
+
+import "render"
+import "state"
+
+func WorldDrawFon(cameraX f32, cameraY f32, cameraZ f32, aheadX f32, aheadZ f32, time f32) {
+	if cameraY > -1.0 {
+		render.RenderObjectSetFon(cameraX, cameraY, cameraZ, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 440.0, 440.0, 440.0, 0.0, 0.0, 0.0, 0.0, state.RenderMaterialSky)
+	}
+	render.RenderWorldMeshDrawFon()
+}

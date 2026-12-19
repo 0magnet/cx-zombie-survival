@@ -1,0 +1,33 @@
+package vehicle
+
+import "player"
+import "state"
+import "world"
+
+// gliderLeave puts the player under the glider back on its feet, with the
+// glider's speed when it lets go in the air. damage is from a hard landing.
+func VehicleGliderLeaveFon(damage f32) {
+	global state.survivalState
+	if !state.survivalState.area.glider.mounted {
+		return
+	}
+	state.survivalState.area.glider.mounted = false
+	// a pilot who died in the air lets go here: a dead pilot stays dead.
+	if state.survivalState.shared.player.state != state.PlayerStateDead {
+		player.PlayerStateSetFon(state.PlayerStateWalk)
+	}
+	player.PlayerPoseSetFon(state.survivalState.area.glider.x, state.survivalState.area.glider.y, state.survivalState.area.glider.z, state.survivalState.area.glider.yaw)
+	var h f32 = state.survivalState.area.glider.speed * f32.cos(state.survivalState.area.glider.pitch)
+	player.PlayerVelocitySetFon(f32.sin(state.survivalState.area.glider.yaw) * h * 0.5, state.survivalState.area.glider.climb, f32.cos(state.survivalState.area.glider.yaw) * h * 0.5)
+	player.PlayerPitchSetFon(0.0)
+	player.PlayerGroundedSetFon(false)
+	state.survivalState.area.glider.y = world.WorldGroundAtFof(state.survivalState.area.glider.x, state.survivalState.area.glider.z, 0.5, state.survivalState.area.glider.y, 0.2)
+	state.survivalState.area.glider.pitch = 0.0
+	state.survivalState.area.glider.roll = 0.0
+	state.survivalState.area.glider.throttle = 0.0
+	printf("@engine 0\n")
+	state.survivalState.area.glider.engineSent = 0.0
+	if damage > 0.0 {
+		player.PlayerHurtFon(damage)
+	}
+}

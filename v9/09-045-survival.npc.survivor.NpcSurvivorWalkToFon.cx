@@ -1,0 +1,125 @@
+package npc
+
+import "math"
+import "state"
+import "world"
+
+// survivorWalkTo moves survivor i toward x y z. When that is well above her
+// she heads for a ladder up, and with none in reach she says she waits.
+func NpcSurvivorWalkToFon(i i32, x f32, y f32, z f32, speed f32, dt f32) {
+	global state.survivalState
+	var sy f32 = state.survivalState.area.survivors[i].y
+	if y > sy + 1.5 && state.survivalState.area.survivors[i].found {
+		// steers a companion whose target is above her to a
+		// ladder and onto it. It reports false when there is no ladder, and she
+		// waits below and says so once.
+		var survivorUpward bool
+		var sx f32 = state.survivalState.area.survivors[i].x
+		var survivorUpwardSy f32 = state.survivalState.area.survivors[i].y
+		var sz f32 = state.survivalState.area.survivors[i].z
+		// is the ladder whose foot is at the height y of a body at x z,
+		// within reach, that climbs toward y without going past it, or -1.
+		var best i32 = -1
+		var bestDistance f32 = 30.0
+		var ladderForL i32
+		for ladderForL = 0; ladderForL < state.survivalState.area.ladderCount; ladderForL++ {
+			if f32.abs(state.survivalState.area.ladderBottom[ladderForL] - survivorUpwardSy) < 0.7 && state.survivalState.area.ladderTop[ladderForL] <= y + 0.7 {
+				var d f32 = math.MathLengthXZFof(state.survivalState.area.ladderX[ladderForL] - sx, state.survivalState.area.ladderZ[ladderForL] - sz)
+				if d < bestDistance {
+					best = ladderForL
+					bestDistance = d
+				}
+			}
+		}
+		var ladderFor i32 = best
+		var l i32 = ladderFor
+		if l < 0 {
+			if !state.survivalState.area.survivors[i].waitTold {
+				state.survivalState.area.survivors[i].waitTold = true
+				NpcSurvivorSayFon(i, state.NpcSurvivorLineStuck)
+				printf("@ev survivor waits %d\n", i)
+			}
+			survivorUpward = false
+		} else {
+			var lx f32 = state.survivalState.area.ladderX[l]
+			var lz f32 = state.survivalState.area.ladderZ[l]
+			if math.MathLengthXZFof(lx - sx, lz - sz) < 0.5 {
+				state.survivalState.area.survivors[i].climb = true
+				state.survivalState.area.survivors[i].ladder = l
+				state.survivalState.area.survivors[i].x = lx
+				state.survivalState.area.survivors[i].z = lz
+				printf("@ev survivor ladder %d %d\n", i, l)
+				survivorUpward = true
+			} else {
+				var survivorWalkSx f32 = state.survivalState.area.survivors[i].x
+				var survivorWalkSy f32 = state.survivalState.area.survivors[i].y
+				var survivorWalkSz f32 = state.survivalState.area.survivors[i].z
+				dx := lx - survivorWalkSx
+				dz := lz - survivorWalkSz
+				var d f32 = math.MathLengthXZFof(dx, dz)
+				if !(d < 0.01) {
+					state.survivalState.area.survivors[i].yaw = math.MathTurnTowardFof(state.survivalState.area.survivors[i].yaw, math.MathYawTowardFof(dx, dz), dt * 6.0)
+					stepX := dx / d * 4.2 * dt
+					stepZ := dz / d * 4.2 * dt
+					var nx f32
+					var nz f32
+					var blocked bool
+					nx, nz, blocked = world.WorldBodyMoveFof(survivorWalkSx, survivorWalkSz, stepX, stepZ, 0.25, survivorWalkSy, 1.6, state.PlayerStepHeight)
+					if blocked && survivorUpwardSy > survivorWalkSy + 0.5 {
+						var k i32 = world.WorldSolidAtFof(survivorWalkSx + dx / d * 0.6, survivorWalkSz + dz / d * 0.6, 0.2, survivorWalkSy + 0.3, survivorWalkSy + 2.7)
+						if k >= 0 {
+							var top f32 = state.survivalState.area.solids[k].y1
+							if top - survivorWalkSy < 2.7 && world.WorldSolidAtFof(survivorWalkSx + dx / d * 0.8, survivorWalkSz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
+								state.survivalState.area.survivors[i].y = top
+								nx = survivorWalkSx + dx / d * 0.8
+								nz = survivorWalkSz + dz / d * 0.8
+							}
+						}
+					}
+					state.survivalState.area.survivors[i].x = nx
+					state.survivalState.area.survivors[i].z = nz
+					state.survivalState.area.survivors[i].walk = state.survivalState.area.survivors[i].walk + dt * 4.2 * 2.4
+					state.survivalState.area.survivors[i].moving = true
+				}
+				survivorUpward = true
+			}
+		}
+		if survivorUpward {
+			return
+		}
+	} else {
+		state.survivalState.area.survivors[i].waitTold = false
+	}
+	// moves survivor i toward x z. She follows drops, and climbs
+	// a ledge as the player did when the player is above her.
+	var sx f32 = state.survivalState.area.survivors[i].x
+	var survivorWalkSy f32 = state.survivalState.area.survivors[i].y
+	var sz f32 = state.survivalState.area.survivors[i].z
+	dx := x - sx
+	dz := z - sz
+	var d f32 = math.MathLengthXZFof(dx, dz)
+	if !(d < 0.01) {
+		state.survivalState.area.survivors[i].yaw = math.MathTurnTowardFof(state.survivalState.area.survivors[i].yaw, math.MathYawTowardFof(dx, dz), dt * 6.0)
+		var stepX f32 = dx / d * speed * dt
+		var stepZ f32 = dz / d * speed * dt
+		var nx f32
+		var nz f32
+		var blocked bool
+		nx, nz, blocked = world.WorldBodyMoveFof(sx, sz, stepX, stepZ, 0.25, survivorWalkSy, 1.6, state.PlayerStepHeight)
+		if blocked && y > survivorWalkSy + 0.5 {
+			var k i32 = world.WorldSolidAtFof(sx + dx / d * 0.6, sz + dz / d * 0.6, 0.2, survivorWalkSy + 0.3, survivorWalkSy + 2.7)
+			if k >= 0 {
+				var top f32 = state.survivalState.area.solids[k].y1
+				if top - survivorWalkSy < 2.7 && world.WorldSolidAtFof(sx + dx / d * 0.8, sz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
+					state.survivalState.area.survivors[i].y = top
+					nx = sx + dx / d * 0.8
+					nz = sz + dz / d * 0.8
+				}
+			}
+		}
+		state.survivalState.area.survivors[i].x = nx
+		state.survivalState.area.survivors[i].z = nz
+		state.survivalState.area.survivors[i].walk = state.survivalState.area.survivors[i].walk + dt * speed * 2.4
+		state.survivalState.area.survivors[i].moving = true
+	}
+}

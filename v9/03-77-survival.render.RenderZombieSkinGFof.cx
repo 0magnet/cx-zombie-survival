@@ -1,0 +1,5 @@
+package render
+
+func RenderZombieSkinGFof(i i32) f32 {
+	return 0.58
+}

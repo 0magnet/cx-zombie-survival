@@ -1,0 +1,131 @@
+package state
+
+// Untitled Zombie Game, v9. A working title until Synth names the game.
+//
+// The scene argument starts the game in a set place, which the browser
+// tests use to drive each feature and take screenshots. See sceneLoad and sceneStartsInit.
+// v4
+// v5
+const SurvivalSceneRoof i32 = 0
+const SurvivalSceneGlider i32 = 2
+const SurvivalSceneFinisherHead i32 = 3
+const SurvivalSceneFinisherHeart i32 = 4
+const SurvivalSceneFinisherArm i32 = 5
+const SurvivalSceneRadio i32 = 6
+const SurvivalSceneSurvivor i32 = 7
+const SurvivalSceneGliderNoFuel i32 = 8
+const SurvivalSceneGliderCrash i32 = 9
+const SurvivalSceneVault i32 = 10
+const SurvivalSceneWallRun i32 = 11
+const SurvivalSceneSlide i32 = 12
+const SurvivalScenePistol i32 = 13
+const SurvivalSceneGirlBoss i32 = 14
+const SurvivalSceneOrders i32 = 15
+const SurvivalSceneCraft i32 = 16
+const SurvivalScenePans i32 = 17
+const SurvivalSceneProtest i32 = 18
+const SurvivalSceneFinisherStomp i32 = 19
+const SurvivalSceneFinisherJaw i32 = 20
+const SurvivalSceneOutskirts i32 = 21
+const SurvivalSceneGirlBossBlue i32 = 22
+const SurvivalScenePanLineup i32 = 23
+const SurvivalSceneLedge i32 = 24
+const SurvivalSceneLadder i32 = 25
+const SurvivalSceneWalkway i32 = 26
+const SurvivalSceneZombieLadder i32 = 27
+const SurvivalSceneCompanionLadder i32 = 28
+const SurvivalSceneNightStreet i32 = 29
+const SurvivalSceneRooftops i32 = 30
+const SurvivalSceneFinisherDeath i32 = 31
+const SurvivalSceneFinisherLateDeath i32 = 32
+const SurvivalSceneMelee i32 = 33
+const SurvivalSceneMeleeWall i32 = 34
+const SurvivalSceneMeleeLadder i32 = 35
+const SurvivalSceneCompanionPan i32 = 36
+const SurvivalSceneBaseGate i32 = 37
+const SurvivalSceneFood i32 = 38
+const SurvivalSceneFlashlight i32 = 39
+const SurvivalSceneSeismograph i32 = 40
+const SurvivalSceneManhole i32 = 41
+const SurvivalSceneTremor i32 = 42
+const SurvivalSceneBus i32 = 43
+const SurvivalSceneBusPlates i32 = 44
+const SurvivalSceneBusWindow i32 = 45
+const SurvivalSceneBaseBench i32 = 46
+const SurvivalSceneMetro i32 = 47
+const SurvivalSceneMetroDark i32 = 48
+const SurvivalSceneGenerator i32 = 49
+const SurvivalSceneClueTrail i32 = 50
+const SurvivalSceneSlideWall i32 = 51
+const SurvivalSceneFinisherWall i32 = 52
+const SurvivalSceneBaseView i32 = 53
+const SurvivalSceneStationView i32 = 54
+const SurvivalSceneGeneratorSpawn i32 = 55
+const SurvivalSceneBusView i32 = 56
+const SurvivalSceneFarmDoor i32 = 57
+const SurvivalSceneFarm i32 = 58
+const SurvivalSceneFarmView i32 = 59
+const SurvivalSceneInvasion i32 = 60
+const SurvivalSceneMole i32 = 61
+const SurvivalSceneZeppelin i32 = 62
+const SurvivalSceneTroopers i32 = 63
+const SurvivalSceneFarmShaft i32 = 64
+const SurvivalSceneTowerView i32 = 65
+const SurvivalSceneCompanionBus i32 = 66
+const SurvivalSceneCompanionStairs i32 = 67
+const SurvivalSceneInvasionCity i32 = 68
+const SurvivalSceneBaseInvasion i32 = 69
+const SurvivalSceneZombieWake i32 = 70
+const SurvivalSceneGirlBossView i32 = 71
+const SurvivalSceneBusBomb i32 = 72
+const SurvivalSceneFarmWalk i32 = 73
+const SurvivalSceneMoleKill i32 = 74
+const SurvivalSceneInvasionView i32 = 75
+const SurvivalSceneCoastBlastNear i32 = 76
+const SurvivalSceneCoastZeppelinBelow i32 = 77
+const SurvivalSceneCoastProtestScatter i32 = 78
+const SurvivalSceneCoastView i32 = 79
+const SurvivalSceneCoastMarina i32 = 80
+const SurvivalSceneCoastBoatRide i32 = 81
+const SurvivalSceneCoastRigView i32 = 82
+const SurvivalSceneCoastDrillLog i32 = 83
+const SurvivalSceneCoastSecretBaseView i32 = 84
+const SurvivalSceneCoastLeninView i32 = 85
+const SurvivalSceneCoastLeninFight i32 = 86
+const SurvivalSceneCoastPlayThrough i32 = 87
+const SurvivalSceneRally i32 = 88
+const SurvivalSceneRallyGuard i32 = 89
+const SurvivalSceneRallyStreetBanners i32 = 90
+const SurvivalSceneRallyWolfSquad i32 = 91
+const SurvivalSceneRallyFarmTrigger i32 = 92
+const SurvivalSceneHallView i32 = 93
+const SurvivalSceneHallStatue i32 = 94
+const SurvivalSceneRallyCompanionsStairs i32 = 95
+const SurvivalSceneRallyRigLeave i32 = 96
+const SurvivalSceneRallyTrooperLoot i32 = 97
+const SurvivalSceneRallyFight i32 = 98
+const SurvivalSceneRallyMoleView i32 = 99
+const SurvivalSceneRallySoldierWarning i32 = 100
+const SurvivalSceneRallyCompanionInvader i32 = 101
+const SurvivalSceneRallyHigh i32 = 102
+const SurvivalSceneRallySide i32 = 103
+const SurvivalSceneRallyClose i32 = 104
+const SurvivalSceneRallyWide i32 = 105
+const SurvivalSceneRallyBaseSignAvenue i32 = 106
+const SurvivalSceneRallyBaseSignKiosk i32 = 107
+const SurvivalSceneSaveLoad i32 = 108
+// v9: invader rounds in flight and the hit marker (00274), the aim cone at
+// three ranges (00275), the save booths (00276)
+const SurvivalSceneEnemyShots i32 = 109
+const SurvivalSceneEnemyAim i32 = 110
+const SurvivalSceneSaveBooth i32 = 111
+
+// the text tables a Say request reads, one constant per table
+const SurvivalSayStory i32 = 0
+const SurvivalSayGoal i32 = 1
+const SurvivalSaySoldier i32 = 2
+const SurvivalSayWarning i32 = 3
+const SurvivalSayInvader i32 = 4
+const SurvivalSayLenin i32 = 5
+const SurvivalSayFood i32 = 6
+const SurvivalSaySurvivor i32 = 7

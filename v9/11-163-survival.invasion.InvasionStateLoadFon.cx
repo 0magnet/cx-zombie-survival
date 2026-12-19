@@ -1,0 +1,24 @@
+package invasion
+
+import "state"
+
+// InvasionStateLoadFon copies the fields invasion owns back from the loaded save.
+func InvasionStateLoadFon() {
+	global state.survivalState
+	state.survivalState.area.bannerSides = state.survivalState.shared.save.area.bannerSides
+	state.survivalState.area.trooperShots = state.survivalState.shared.save.area.trooperShots
+	state.survivalState.area.trooperShotLive = state.survivalState.shared.save.area.trooperShotLive
+	state.survivalState.area.bombs = state.survivalState.shared.save.area.bombs
+	state.survivalState.area.invasion = state.survivalState.shared.save.area.invasion
+	state.survivalState.area.moles = state.survivalState.shared.save.area.moles
+	state.survivalState.area.rallyLightFirst = state.survivalState.shared.save.area.rallyLightFirst
+	state.survivalState.area.rallyLightOn = state.survivalState.shared.save.area.rallyLightOn
+	state.survivalState.area.rallyLightPower = state.survivalState.shared.save.area.rallyLightPower
+	state.survivalState.area.rallyLightX = state.survivalState.shared.save.area.rallyLightX
+	state.survivalState.area.rallyLightY = state.survivalState.shared.save.area.rallyLightY
+	state.survivalState.area.rallyNear = state.survivalState.shared.save.area.rallyNear
+	state.survivalState.area.rallyRankGone = state.survivalState.shared.save.area.rallyRankGone
+	state.survivalState.area.rallyTorchGone = state.survivalState.shared.save.area.rallyTorchGone
+	state.survivalState.area.troopers = state.survivalState.shared.save.area.troopers
+	state.survivalState.area.zeppelins = state.survivalState.shared.save.area.zeppelins
+}

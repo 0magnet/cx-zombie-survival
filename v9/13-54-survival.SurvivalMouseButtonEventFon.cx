@@ -1,0 +1,15 @@
+package main
+
+import "player"
+
+import "sys/glfw"
+
+func SurvivalMouseButtonEventFon(window i32, button i32, action i32, mods i32) {
+	if button == glfw.MouseButtonLeft {
+		if action == glfw.Press {
+			player.PlayerInputAttackPressFon()
+		} else {
+			player.PlayerInputAttackReleaseFon()
+		}
+	}
+}

@@ -11,12 +11,12 @@ changed and why.
 
 ## Running it locally
 
-Serve the repository folder with any static file server and open `v8/`.
+Serve the repository folder with any static file server and open `v9/`.
 With the skywire CLI:
 
     skywire cli util serve -a 127.0.0.1:8080 .
 
-Then open http://localhost:8080/v8/. `?fps` shows the frame rate in the
+Then open http://localhost:8080/v9/. `?fps` shows the frame rate in the
 log. `?slow=N` runs the game N times slower, for frame by frame
 screenshots. `?scene=N` starts a test scene:
 
@@ -89,18 +89,21 @@ screenshots. `?scene=N` starts a test scene:
 | 102 to 105 | v8: the torch march from high, from the side, close and wide |
 | 106, 107 | v8: the road signs to the base on the avenue and at the metro kiosk |
 | 108 | v8: save, unload the area and load it back |
+| 109 | v9: an invader up the road whose rounds fly and hit, with the hit marker |
+| 110 | v9: one invader firing at the player at 5, 15 and 25 m |
+| 111 | v9: save at the park booth, die, wake at the booth |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94, v8 scenes 0 to 108.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94, v8 scenes 0 to 108, v9 scenes 0 to 111.
 
 ## Tests
 
-`v7/tests/` and `v8/tests/` hold a test per scene for the browser test driver in the
+`v7/tests/`, `v8/tests/` and `v9/tests/` hold a test per scene for the browser test driver in the
 [CX playground](https://github.com/skycoin/skycoin-cx-playground)
 (`browsertest`). Each test drives the scene with key presses and checks the
 events the game prints.
 
 `cx.wasm` and the scripts that run it come from the CX playground and live
-in `runtime/cx/`. v1 to v7 load `sha1-d6d4e8abd0/`, and v8 loads
+in `runtime/cx/`. v1 to v7 load `sha1-d6d4e8abd0/`, and v8 and v9 load
 `sha1-0c0c9010c4/`, built with the CX fix of skycoin-cx #874. The game
 is the `.cx` files.
 

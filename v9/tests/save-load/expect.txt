@@ -1,0 +1,5 @@
+contains lines.txt @save
+contains lines.txt @ev save unloaded zombies 0 solids 0
+contains lines.txt @ev save loaded true
+contains check.txt save and load match
+contains stored.txt stored

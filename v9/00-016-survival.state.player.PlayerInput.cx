@@ -1,0 +1,14 @@
+package state
+
+type PlayerInput struct {
+	window i32
+	keysNow [22]bool
+	keysBefore [22]bool
+	mouseX f64
+	mouseY f64
+	mouseKnown bool
+	lookX f32
+	lookY f32
+	attackPressed bool
+	attackHeld bool
+}

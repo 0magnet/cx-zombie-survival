@@ -1,0 +1,152 @@
+package state
+
+type SurvivalStateArea struct {
+	lightZ [160]f32
+	lightR [160]f32
+	lightRadius [160]f32
+	lightPickWait i32
+	lightY [160]f32
+	lightCount i32
+	lightG [160]f32
+	lightB [160]f32
+	lightX [160]f32
+	lightPower [160]f32
+	solidCount i32
+	// solidAdded is false when the last solidAdd found the list full, so the
+	// callers that change the solid they just added leave the one before it
+	// alone.
+	solidAdded bool
+	solids [960]WorldSolid
+	gridItems [40000]i32
+	gridStart [4027]i32
+	neonR [8]f32
+	neonX [8]f32
+	neonG [8]f32
+	neonY [8]f32
+	neonH [8]f32
+	neonZ [8]f32
+	neonCount i32
+	neonB [8]f32
+	neonYaw [8]f32
+	neonW [8]f32
+	ladderTop [16]f32
+	ladderFaceX [16]f32
+	ladderBottom [16]f32
+	ladderExitX [16]f32
+	ladderFaceZ [16]f32
+	// A ladder is where a climber stands, the way the climber faces, the
+	// heights of its foot and top, and where the climber steps off at the top.
+	ladderX [16]f32
+	ladderExitZ [16]f32
+	ladderZ [16]f32
+	ladderCount i32
+	particleLast i32
+	particleNext i32
+	// The live particles sit packed at the front of the array, particleLive
+	// of them, so the loops walk only those (task 00049). particleLast is the
+	// slot of the newest, for the finishers that give it a shape.
+	particleLive i32
+	particles [120]CombatParticle
+	// the tracers of the player shots, tracerLive of them still showing
+	tracers [8]CombatTracer
+	tracerLive i32
+	benchY [4]f32
+	// The workbenches: one at the foot of the tower, one at the hardware
+	// store in the outskirts, one on the roof of the Hotel Meridian, up the
+	// catwalk and the ledge, and v4 adds one in the motor pool of the Army
+	// base. These are their centers; world.cx, outskirts.cx, vertical.cx and
+	// base.cx build them.
+	benchX [4]f32
+	benchZ [4]f32
+	pickups [48]ItemCraftPickup
+	pickupCount i32
+	ammoTaken bool
+	// Things lying in the city that the player can take.
+	axeTaken bool
+	bus VehicleBus
+	glider VehicleGlider
+	marchers [10]NpcProtestMarcher
+	protestScattered bool
+	protestGroups [2]NpcProtestGroup
+	survivors [3]NpcSurvivor
+	survivorCount i32
+	preyCount i32
+	preyZ [3]f32
+	preyIndex [3]i32
+	zombieCount i32
+	// The survivors zombies may go for this frame.
+	preyX [3]f32
+	preyY [3]f32
+	groanWait f32
+	zombies [64]NpcZombie
+	troopers [12]InvasionTrooper
+	// the invader rounds in flight, trooperShotLive of them (task 00274)
+	trooperShots [16]InvasionShot
+	trooperShotLive i32
+	zeppelins [2]InvasionZeppelin
+	moles [3]InvasionMole
+	invasion Invasion
+	bombs [10]InvasionBomb
+	rallyLightFirst i32
+	rallyLightOn bool
+	emblemZ f32
+	emblemCp f32
+	// bannerSides is how many faces of a banner carry the emblem, and
+	// bannerCheap draws it with fewer parts, for the banners baked many times.
+	bannerSides i32
+	rallyLightY [12]f32
+	// ---------------------------------------------------------------- emblems
+	// An emblem is drawn in a plane of the current object: at x y z, turned
+	// by yaw and pitch, size its half width. Its strokes are thin boxes.
+	emblemX f32
+	emblemPitch f32
+	emblemCy f32
+	rallyRankGone [6]bool
+	rallyLightX [12]f32
+	rallyNear bool
+	emblemYaw f32
+	emblemSp f32
+	rallyTorchGone [24]bool
+	rallyLightPower [12]f32
+	emblemY f32
+	emblemSize f32
+	emblemSy f32
+	soldierLineWait f32
+	// soldiersUpdate: each soldier looks for a target every third of a
+	// second, a chasing zombie within range, any zombie close, or an invader,
+	// turns to it and fires. A round takes a third of a zombie's health. They
+	// only fight while the player is near the base, so far away they cost
+	// nothing. v5: the zombies near the base are listed once for all five
+	// soldiers (task 00032), the soldiers take on invaders, and zombies can
+	// bring a soldier down (task 00024).
+	soldierCandidates [64]i32
+	soldiers [5]SiteBaseSoldier
+	// ===================================================================
+	// ===================================================================
+	// THE SOLDIERS' WARNINGS to a player close by, the first five word for
+	// word as Synth wrote them; the last sends the player on.
+	// ===================================================================
+	soldierLineLast i32
+	soldierCandidateCount i32
+	soldierCount i32
+	soldierWarningNext i32
+	soldierCandidateWait f32
+	tremorDone bool
+	clueX [5]f32
+	clueY [5]f32
+	manholeWait f32
+	cluesFound i32
+	clueZ [5]f32
+	clueFound [5]bool
+	// ===================================================================
+	foodNext i32
+	boat SiteCoastBoat
+	story SiteCoastStory
+	farmVatX [12]f32
+	farm SiteFarm
+	farmVatZ [12]f32
+	farmTankZ [3]f32
+	farmTankX [3]f32
+	farmTankHp [3]f32
+	generator SiteUnderGenerator
+}

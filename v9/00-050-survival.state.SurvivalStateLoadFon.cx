@@ -1,0 +1,30 @@
+package state
+
+import "sys/os"
+import "sys/reflect"
+import "sys/serialize"
+
+// SurvivalStateLoadFon reads the save file into save. saveLoaded tells main
+// whether the systems may copy their fields back.
+func SurvivalStateLoadFon() {
+	global survivalState
+	survivalState.shared.saveLoaded = false
+	var file i32 = os.Open(SurvivalStateSavePath)
+	if file < 0 {
+		return
+	}
+	var t i64 = reflect.CxTypeOfValueGet(survivalState.shared.save)
+	var size i32 = serialize.CxSerializeEncodedSizeInBytesGet(t)
+	var bytes []ui8
+	var read bool
+	bytes, read = os.ReadUI8Slice(file, bytes, i32.ui64(size))
+	var closed bool = os.Close(file)
+	if !read || !closed || len(bytes) != size {
+		return
+	}
+	var k i32
+	for k = 0; k < size; k++ {
+		survivalState.shared.saveBytes[k] = bytes[k]
+	}
+	survivalState.shared.saveLoaded = serialize.CxSerializeValueDecode(survivalState.shared.saveBytes, survivalState.shared.save, t) == size
+}

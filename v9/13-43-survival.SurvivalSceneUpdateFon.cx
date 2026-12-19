@@ -1,0 +1,219 @@
+package main
+
+import "combat"
+import "invasion"
+import "math"
+import "npc"
+import "player"
+import "site"
+import "state"
+
+func SurvivalSceneUpdateFon() {
+	global state.survivalState
+	if state.survivalState.shared.game.sceneDone {
+		return
+	}
+	var scene i32 = state.survivalState.shared.game.scene
+	if ((scene >= state.SurvivalSceneFinisherHead && scene <= state.SurvivalSceneFinisherArm) || scene == state.SurvivalSceneFinisherStomp || scene == state.SurvivalSceneFinisherJaw || scene == state.SurvivalSceneFinisherDeath || scene == state.SurvivalSceneFinisherLateDeath) && state.survivalState.shared.game.time > 0.9 {
+		state.survivalState.shared.game.sceneDone = true
+		printf("@ev finisher target %d\n", state.survivalState.area.zombieCount - 3)
+		combat.CombatFinisherStartFon(state.survivalState.area.zombieCount - 3)
+	}
+	if scene == state.SurvivalSceneFinisherWall && state.survivalState.shared.game.time > 0.9 {
+		state.survivalState.shared.game.sceneDone = true
+		combat.CombatFinisherStartFon(state.survivalState.area.zombieCount - 1)
+	}
+	// drives the v5 scenes that move the player on: the farm
+	// scene walks from tank to tank and on to the shaft, and the bus scene
+	// sets off its blasts.
+	if scene == state.SurvivalSceneFarm {
+		var step i32 = state.survivalState.shared.game.trailStep
+		if step < 3 && state.survivalState.area.farmTankHp[step] <= 0.0 {
+			state.survivalState.shared.game.trailWait = state.survivalState.shared.game.trailWait + state.survivalState.shared.game.frameTime
+			if state.survivalState.shared.game.trailWait > 0.6 {
+				state.survivalState.shared.game.trailWait = 0.0
+				step++
+				state.survivalState.shared.game.trailStep = step
+				if step == 1 {
+					player.PlayerPlaceFon(172.0, state.WorldUnderFloor, 37.7, state.MathPi, 0.0)
+				} else if step == 2 {
+					player.PlayerPlaceFon(184.0, state.WorldUnderFloor, 38.7, state.MathPi, 0.0)
+				}
+				printf("@ev farm step %d\n", step)
+			}
+		}
+		if step == 3 && state.survivalState.area.farm.destroyed && state.survivalState.area.farm.blastTime > 1.5 {
+			state.survivalState.shared.game.trailStep = 4
+			player.PlayerPlaceFon(190.0, state.WorldUnderFloor, 35.4, 0.0 - state.MathPi * 0.5, 0.0)
+			printf("@ev farm at shaft\n")
+		}
+	}
+	if scene == state.SurvivalSceneBusBomb && state.survivalState.area.bus.mounted {
+		state.survivalState.shared.game.trailWait = state.survivalState.shared.game.trailWait - state.survivalState.shared.game.frameTime
+		if state.survivalState.shared.game.trailWait <= 0.0 {
+			state.survivalState.shared.game.trailWait = 1.2
+			invasion.InvasionBlastFon(state.survivalState.area.bus.x + 4.0, 0.0, state.survivalState.area.bus.z, 6.0, 38.0)
+		}
+	}
+	if scene == state.SurvivalSceneCoastBlastNear && state.survivalState.shared.game.trailStep == 0 {
+		state.survivalState.shared.game.trailWait = state.survivalState.shared.game.trailWait - state.survivalState.shared.game.frameTime
+		if state.survivalState.shared.game.trailWait <= 0.0 {
+			state.survivalState.shared.game.trailStep = 1
+			invasion.InvasionBlastFon(state.survivalState.shared.player.x + 3.0, 0.0, state.survivalState.shared.player.z, 6.0, 10.0)
+		}
+	}
+	if scene == state.SurvivalSceneCoastProtestScatter && state.survivalState.shared.game.trailStep == 0 {
+		state.survivalState.shared.game.trailWait = state.survivalState.shared.game.trailWait - state.survivalState.shared.game.frameTime
+		if state.survivalState.shared.game.trailWait <= 0.0 {
+			state.survivalState.shared.game.trailStep = 1
+			SurvivalInvasionSceneStartFon()
+		}
+	}
+	if scene == state.SurvivalSceneCoastDrillLog && state.survivalState.shared.game.trailStep == 0 && state.survivalState.area.story.logRead {
+		state.survivalState.shared.game.trailStep = 1
+		player.PlayerPlaceFon(state.SiteCoastShaftLiftX + 0.8, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ - 1.4, 0.0, 0.0)
+		printf("@ev trail v6 lift\n")
+	}
+	if scene == state.SurvivalSceneCoastPlayThrough {
+		// walks the play-through scene from the invasion to
+		// the ending. Like the clue trail scene, it moves the player from place
+		// to place; the test presses the keys, drives the boat and rides the
+		// lifts.
+		var step i32 = state.survivalState.shared.game.trailStep
+		var next i32 = step
+		state.survivalState.shared.game.trailWait = state.survivalState.shared.game.trailWait + state.survivalState.shared.game.frameTime
+		player.PlayerHpSetFon(f32.max(state.survivalState.shared.player.hp, 60.0))
+		if step == 0 && state.survivalState.area.story.called && state.survivalState.shared.game.trailWait > 1.5 {
+			player.PlayerPlaceFon(19.0, 0.0, 104.0, 0.0, 0.0)
+			next = 1
+		} else if step == 1 && state.survivalState.shared.game.trailWait > 1.0 {
+			npc.NpcZombiesKillNearFon(15.0, 110.0, 40.0)
+			player.PlayerPlaceFon(state.SiteCoastPierDockX, state.SiteCoastPierTop, state.SiteCoastPierDockZ - 2.0, math.MathYawTowardFof(1.0, 0.7), 0.0)
+			next = 2
+		} else if step == 2 && state.survivalState.area.boat.mounted {
+			site.SiteCoastBoatYawSetFon(math.MathYawTowardFof(state.SiteCoastBoatRigX - state.survivalState.area.boat.x, state.SiteCoastBoatRigZ - state.survivalState.area.boat.z))
+			next = 3
+		} else if step == 3 && !state.survivalState.area.boat.mounted && state.survivalState.shared.player.z > 183.0 && state.survivalState.shared.player.y < 2.0 {
+			npc.NpcZombiesKillNearFon(40.0, 200.0, 20.0)
+			next = 4
+		} else if step == 4 && state.survivalState.shared.player.y > state.SiteCoastRigDeck - 1.0 && state.survivalState.shared.game.trailWait > 0.8 {
+			player.PlayerPlaceFon(state.SiteCoastDrillLogX - 0.6, state.SiteCoastRigDeck, state.SiteCoastDrillLogZ - 1.2, 0.0, -0.3)
+			next = 5
+		} else if step == 5 && state.survivalState.area.story.logRead && state.survivalState.shared.game.trailWait > 0.8 {
+			player.PlayerPlaceFon(state.SiteCoastShaftLiftX + 0.8, state.SiteCoastRigDeck, state.SiteCoastShaftLiftZ - 1.4, 0.0, 0.0)
+			next = 6
+		} else if step == 6 && state.survivalState.area.story.inBase && state.survivalState.shared.game.trailWait > 1.0 {
+			invasion.InvasionTroopersHoldFireFon()
+			player.PlayerPlaceFon(40.0, state.SiteCoastSecretFloor, 127.4, state.MathPi, 0.2)
+			next = 7
+		} else if step == 7 && state.survivalState.area.story.commandRoom && state.survivalState.area.invasion.leaderAlive {
+			printf("@ev trail v6 done\n")
+			next = 8
+		}
+		if next != step {
+			state.survivalState.shared.game.trailStep = next
+			state.survivalState.shared.game.trailWait = 0.0
+			printf("@ev trail v6 %d\n", next)
+		}
+	}
+	if scene == state.SurvivalSceneClueTrail {
+		var step i32 = state.survivalState.shared.game.trailStep
+		var done bool = false
+		if step < 0 {
+			done = true
+		} else if step == 0 {
+			done = state.survivalState.area.clueFound[state.SiteCluesClueManhole]
+		} else if step == 1 {
+			done = state.survivalState.area.clueFound[state.SiteCluesClueLawn]
+		} else if step == 2 {
+			done = state.survivalState.area.clueFound[state.SiteCluesClueSeismograph]
+		} else if step == 3 {
+			done = state.survivalState.shared.inventory[state.ItemCraftFlashlight] > 0
+		} else if step == 4 {
+			done = state.survivalState.shared.player.under
+		} else if step == 5 {
+			done = state.survivalState.area.clueFound[state.SiteCluesClueBoreHole]
+		} else if step == 6 {
+			done = state.survivalState.area.clueFound[state.SiteCluesCluePlate]
+		} else if step == 7 {
+			done = state.survivalState.area.generator.broken
+		}
+		if done {
+			state.survivalState.shared.game.trailWait = state.survivalState.shared.game.trailWait - state.survivalState.shared.game.frameTime
+			if !(state.survivalState.shared.game.trailWait > 0.0) {
+				state.survivalState.shared.game.trailWait = 0.6
+				step++
+				state.survivalState.shared.game.trailStep = step
+				printf("@ev trail step %d\n", step)
+				if step == 0 {
+					player.PlayerPlaceFon(3.2, 0.0, -24.2, state.MathPi, -0.5)
+				} else if step == 1 {
+					player.PlayerPlaceFon(144.5, 0.0, -24.3, state.MathPi, -0.5)
+				} else if step == 2 {
+					player.PlayerPlaceFon(105.0, 0.0, -43.3, state.MathPi, -0.55)
+				} else if step == 3 {
+					player.PlayerPlaceFon(136.6, 0.0, -39.4, state.MathPi, -0.5)
+				} else if step == 4 {
+					player.PlayerPlaceFon(36.5, 0.0, -6.0, state.MathPi, -0.3)
+				} else if step == 5 {
+					player.PlayerPlaceFon(135.5, state.WorldUnderFloor, 70.0, 0.0, 0.0)
+				} else if step == 6 {
+					player.PlayerPlaceFon(186.0, state.WorldUnderFloor, 75.2, 0.0, 0.0)
+				} else if step == 7 {
+					player.PlayerWeaponSetFon(state.PlayerWeaponAxe)
+				} else {
+					printf("@ev trail done\n")
+					state.survivalState.shared.game.sceneDone = true
+				}
+			}
+		}
+	}
+	// saves, moves the player off, asks main to unload the area and load the
+	// save, then prints the same fields again for the test to compare
+	if scene == state.SurvivalSceneSaveLoad && !state.survivalState.shared.game.loadWanted && state.survivalState.shared.game.time > 1.0 {
+		var last i32 = state.survivalState.area.zombieCount - 1
+		printf("@ev saveload %d player %f %f %f zombies %d %f %f solids %d farm %f %f\n", state.survivalState.shared.game.trailStep, state.survivalState.shared.player.x, state.survivalState.shared.player.z, state.survivalState.shared.player.hp, state.survivalState.area.zombieCount, state.survivalState.area.zombies[last].x, state.survivalState.area.zombies[last].z, state.survivalState.area.solidCount, state.survivalState.area.farmTankX[0], state.survivalState.area.farmTankHp[0])
+		if state.survivalState.shared.game.trailStep == 0 {
+			state.SurvivalStateSaveFon()
+			player.PlayerPositionXZSetFon(0.0, 0.0)
+			state.survivalState.shared.game.loadWanted = true
+			state.survivalState.shared.game.trailStep = 1
+		} else {
+			state.survivalState.shared.game.sceneDone = true
+		}
+	}
+	// holds the player 5, 15 and 25 m from the invader, 5 s of fire and 2 s
+	// for the last rounds to land at each, for the aim cone test (00275)
+	if scene == state.SurvivalSceneEnemyAim && state.survivalState.shared.game.time > 1.0 {
+		var aimStage i32 = f32.i32((state.survivalState.shared.game.time - 1.0) / 7.0)
+		var aimLocal f32 = state.survivalState.shared.game.time - 1.0 - i32.f32(aimStage) * 7.0
+		var aimRange f32 = 5.0 + i32.f32(aimStage) * 10.0
+		if aimStage >= 3 {
+			if !state.survivalState.shared.game.sceneDone {
+				printf("@ev aim done\n")
+			}
+			state.survivalState.shared.game.sceneDone = true
+		} else {
+			if state.survivalState.shared.game.trailStep != aimStage + 1 {
+				state.survivalState.shared.game.trailStep = aimStage + 1
+				printf("@ev aim range %d\n", f32.i32(aimRange))
+			}
+			player.PlayerPositionXZSetFon(state.survivalState.area.troopers[0].x - aimRange, state.survivalState.area.troopers[0].z)
+			player.PlayerHpSetFon(100.0)
+			if aimLocal < 5.0 {
+				invasion.InvasionTrooperShotWaitSetFon(0, f32.min(state.survivalState.area.troopers[0].shotWait, 0.2))
+			} else {
+				invasion.InvasionTrooperShotWaitSetFon(0, 600.0)
+			}
+		}
+	}
+	// once the player has saved in the booth: off down the path, the pistol
+	// emptied, then overrun, so the test sees the wake at the booth (00276)
+	if scene == state.SurvivalSceneSaveBooth && state.survivalState.shared.game.trailStep == 0 && state.survivalState.shared.player.saveBooth > 0 && state.survivalState.shared.player.state == state.PlayerStateWalk {
+		state.survivalState.shared.game.trailStep = 1
+		player.PlayerPositionXZSetFon(state.SiteBoothParkX - 6.0, state.SiteBoothParkZ + 8.0)
+		player.PlayerAmmoSetFon(0)
+		player.PlayerHurtFon(500.0)
+		printf("@ev booth test overrun\n")
+	}
+}

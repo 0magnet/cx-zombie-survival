@@ -1,0 +1,9 @@
+package player
+
+import "state"
+
+// PlayerInputAttackTakeFon uses up a press of the attack button.
+func PlayerInputAttackTakeFon() {
+	global state.survivalState
+	state.survivalState.shared.input.attackPressed = false
+}

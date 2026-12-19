@@ -1,0 +1,6 @@
+open /v9/index.html?scene=71&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+wait-eval has("@ev charge 1 ")
+eval-save check (() => { const seen = window.gameLines.find(l => l.startsWith("@ev dummy seen")).split(" ")[3]; const first = window.gameLines.find(l => l.startsWith("@ev charge 1 ")); return JSON.stringify({seenFirst: first === "@ev charge 1 " + seen, first}); })()
+eval-save lines window.gameLines.join("\n")

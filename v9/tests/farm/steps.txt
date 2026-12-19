@@ -1,0 +1,22 @@
+open /v9/index.html?scene=58&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+eval audioInit(); "ok"
+wait 600
+screenshot tank
+eval window.swings = setInterval(() => tap("KeyF", 120), 750); "ok"
+wait-eval has("@ev farm tank broken 0")
+wait-eval has("@ev farm tank broken 1")
+wait-eval has("@ev farm destroyed")
+eval clearInterval(window.swings); "ok"
+wait 300
+screenshot trigger
+wait-eval has("@ev farm at shaft")
+wait 300
+eval tap("KeyE"); "ok"
+wait-eval has("@ev invasion surface")
+wait 2500
+screenshot surface
+eval-save music JSON.stringify({music: window.gameMusic, started: window.musicBars > 0})
+eval-save state JSON.stringify(window.gameState)
+eval-save lines window.gameLines.join("\n")

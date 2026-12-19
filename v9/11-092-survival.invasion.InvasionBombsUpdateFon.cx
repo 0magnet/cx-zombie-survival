@@ -1,0 +1,32 @@
+package invasion
+
+import "state"
+import "world"
+
+// ---------------------------------------------------------------- bombs
+
+func InvasionBombsUpdateFon(dt f32) {
+	global state.survivalState
+	var k i32
+	for k = 0; k < state.InvasionBombMax; k++ {
+		if state.survivalState.area.bombs[k].live {
+			state.survivalState.area.bombs[k].vy = state.survivalState.area.bombs[k].vy - state.PlayerGravity * dt
+			state.survivalState.area.bombs[k].x = state.survivalState.area.bombs[k].x + state.survivalState.area.bombs[k].vx * dt
+			state.survivalState.area.bombs[k].y = state.survivalState.area.bombs[k].y + state.survivalState.area.bombs[k].vy * dt
+			state.survivalState.area.bombs[k].z = state.survivalState.area.bombs[k].z + state.survivalState.area.bombs[k].vz * dt
+			var hit bool = state.survivalState.area.bombs[k].y <= 0.05
+			if !hit && state.survivalState.area.bombs[k].y < 30.0 {
+				hit = world.WorldSolidAtFof(state.survivalState.area.bombs[k].x, state.survivalState.area.bombs[k].z, 0.2, state.survivalState.area.bombs[k].y - 0.3, state.survivalState.area.bombs[k].y + 0.3) >= 0
+			}
+			if hit {
+				state.survivalState.area.bombs[k].live = false
+				var y f32 = f32.max(0.0, state.survivalState.area.bombs[k].y)
+				if state.survivalState.area.bombs[k].shell {
+					InvasionBlastFon(state.survivalState.area.bombs[k].x, y, state.survivalState.area.bombs[k].z, 4.0, 22.0)
+				} else {
+					InvasionBlastFon(state.survivalState.area.bombs[k].x, y, state.survivalState.area.bombs[k].z, 6.0, 38.0)
+				}
+			}
+		}
+	}
+}

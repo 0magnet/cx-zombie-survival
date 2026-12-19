@@ -1,0 +1,14 @@
+package render
+
+import "state"
+
+import "sys/gl"
+
+// signSet sends sign s to the shader for the next sign boards.
+func RenderSignsSignSetFon(s i32) {
+	global state.survivalState
+	var b i32 = (s % state.RenderSignsSignTotal) * 12
+	gl.Uniform4f(state.survivalState.shared.renderer.locationSign0, state.survivalState.shared.signFloats[b], state.survivalState.shared.signFloats[b + 1], state.survivalState.shared.signFloats[b + 2], state.survivalState.shared.signFloats[b + 3])
+	gl.Uniform4f(state.survivalState.shared.renderer.locationSign1, state.survivalState.shared.signFloats[b + 4], state.survivalState.shared.signFloats[b + 5], state.survivalState.shared.signFloats[b + 6], state.survivalState.shared.signFloats[b + 7])
+	gl.Uniform4f(state.survivalState.shared.renderer.locationSign2, state.survivalState.shared.signFloats[b + 8], state.survivalState.shared.signFloats[b + 9], state.survivalState.shared.signFloats[b + 10], state.survivalState.shared.signFloats[b + 11])
+}

@@ -1,0 +1,9 @@
+package render
+
+import "state"
+
+// RenderTimeSetFon sets the time the shader flickers by.
+func RenderTimeSetFon(time f32) {
+	global state.survivalState
+	state.survivalState.shared.renderer.time = time
+}

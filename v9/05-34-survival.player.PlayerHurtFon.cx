@@ -1,0 +1,34 @@
+package player
+
+import "math"
+import "state"
+
+func PlayerHurtFon(amount f32) {
+	global state.survivalState
+	if state.survivalState.shared.player.state == state.PlayerStateDead || amount <= 0.0 {
+		return
+	}
+	state.survivalState.shared.player.hp = state.survivalState.shared.player.hp - amount
+	state.survivalState.shared.player.hurt = math.MathClampFof(state.survivalState.shared.player.hurt + 0.35 + amount * 0.01, 0.0, 0.8)
+	printf("@sfx hurt\n")
+	if state.survivalState.shared.player.hp <= 0.0 {
+		state.survivalState.shared.player.hp = 0.0
+		if state.survivalState.shared.player.state == state.PlayerStateFinisher {
+			// Let the held zombie go, or it stays held forever. Only while
+			// held: late in the finisher the target is already dying.
+			if state.survivalState.area.zombies[state.survivalState.shared.player.finisherTarget].state == state.NpcZombieHeld {
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindZombieDown, state.survivalState.shared.player.finisherTarget, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				printf("@ev release %d\n", state.survivalState.shared.player.finisherTarget)
+			}
+		}
+		state.survivalState.shared.player.state = state.PlayerStateDead
+		state.survivalState.shared.player.stateTime = 0.0
+		state.survivalState.shared.player.radioOut = false
+		state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBusLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+		if state.survivalState.shared.player.saveBooth > 0 {
+			printf("@say You were overrun. Waking at the last save booth...\n")
+		} else {
+			printf("@say You were overrun. Waking up on the roof...\n")
+		}
+	}
+}

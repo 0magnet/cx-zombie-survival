@@ -1,0 +1,8 @@
+package player
+
+import "state"
+
+func PlayerMuzzleSetFon(flash f32) {
+	global state.survivalState
+	state.survivalState.shared.player.muzzle = flash
+}

@@ -1,0 +1,18 @@
+package world
+
+import "render"
+import "state"
+
+// jeepDraw draws a small open army car along z with its spare wheel.
+func WorldJeepDrawFon(r f32, g f32, b f32) {
+	render.RenderPartDrawFon(0.0, 0.4, 0.0, 0.0, 0.0, 0.0, 1.6, 0.6, 3.4, 0.5, r, g, b, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.5, 0.35, 0.06, 0.0, 0.12, 0.14, 0.16, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.35, 0.95, -0.3, 0.0, 0.0, 0.0, 0.5, 0.4, 0.5, 0.5, 0.25, 0.2, 0.14, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.35, 0.95, -0.3, 0.0, 0.0, 0.0, 0.5, 0.4, 0.5, 0.5, 0.25, 0.2, 0.14, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.85, -1.78, 0.0, 0.0, 0.0, 0.7, 0.7, 0.2, 0.0, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.8, 0.0, 1.1, 0.0, 0.0, 0.0, 0.25, 0.75, 0.75, 0.5, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.8, 0.0, 1.1, 0.0, 0.0, 0.0, 0.25, 0.75, 0.75, 0.5, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.8, 0.0, -1.1, 0.0, 0.0, 0.0, 0.25, 0.75, 0.75, 0.5, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(-0.8, 0.0, -1.1, 0.0, 0.0, 0.0, 0.25, 0.75, 0.75, 0.5, 0.08, 0.08, 0.08, state.RenderMaterialPlain)
+	render.RenderPartDrawFon(0.0, 0.85, 1.72, 0.0, 0.0, 0.0, 1.2, 0.2, 0.06, 0.0, 0.88, 0.88, 0.84, state.RenderMaterialPlain)
+}

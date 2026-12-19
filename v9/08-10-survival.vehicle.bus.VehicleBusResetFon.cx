@@ -1,0 +1,8 @@
+package vehicle
+
+import "state"
+
+func VehicleBusResetFon() {
+	global state.survivalState
+	state.survivalState.area.bus = state.VehicleBus{x: 128.0, z: -74.0, yaw: 0.0, engineSent: -1.0, hp: 100.0}
+}
