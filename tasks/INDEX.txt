@@ -106,3 +106,4 @@ Other tasks (bugs, features)
 - 261217-00264-rally-gunship-strike: Gunships strafe and blow up the march
 - 261217-00265-rig-airbase: The oil platform is the airbase
 - 261217-00266-attack-music: Original patriotic rock track for the attack
+- 261219-00278-troopers-test-flaky: troopers test flaky

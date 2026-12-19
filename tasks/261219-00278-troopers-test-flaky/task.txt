@@ -1,0 +1,15 @@
+00278 troopers test flaky
+
+status: open
+version: v9
+kind: bug
+
+Problem: the browser test troopers sometimes waits the full minute at
+step 6 for "@ev invader down 2" and fails. On 2026-12-19 it failed one
+run in four on v9 as pushed in c21b3d4, and three runs in five with
+task 00277, which changes only baked emblem geometry. The knife swings
+from a fixed interval timer, so whether a swing lands before the
+invader moves out of reach depends on the frame timing.
+
+Plan: wait for the invader in reach before swinging, or drive the
+swings from the @ev lines, and run the test ten times under load.

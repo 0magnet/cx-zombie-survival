@@ -56,10 +56,14 @@ func InvasionRallyBakeStepFon() {
 		render.RenderPartDrawFon(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
 		render.RenderPartDrawFon(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
 		render.RenderPartDrawFon(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		// back to back on a red disc, so neither side shows the other
+		// mirrored through it (task 00277)
 		render.RenderEmblemPlaceFon(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
-		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderEmblemDiscFon(1.05, 0.0, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
 		render.RenderEmblemPlaceFon(0.0, 17.2, 0.0, state.MathPi, 0.0, 1.8)
-		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderEmblemDiscFon(1.05, 0.0, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
 		for j = 0; j < 3; j++ {
 			var kind i32 = 0
 			if j == 1 {
@@ -125,10 +129,14 @@ func InvasionRallyBakeStepFon() {
 		render.RenderPartDrawFon(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
 		render.RenderPartDrawFon(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
 		render.RenderPartDrawFon(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, state.RenderMaterialMetal)
+		// back to back on a red disc, so neither side shows the other
+		// mirrored through it (task 00277)
 		render.RenderEmblemPlaceFon(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
-		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderEmblemDiscFon(1.05, 0.0, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
 		render.RenderEmblemPlaceFon(0.0, 17.2, 0.0, state.MathPi, 0.0, 1.8)
-		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderEmblemDiscFon(1.05, 0.0, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
 		for j = 0; j < 3; j++ {
 			var kind i32 = 0
 			if j == 1 {

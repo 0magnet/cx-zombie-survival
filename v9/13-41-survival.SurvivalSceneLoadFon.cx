@@ -374,7 +374,7 @@ func SurvivalSceneLoadFon() {
 		SurvivalSceneUnderPlaceFon(190.0, 35.4, 0.0 - state.MathPi * 0.5)
 		site.SiteFarmDestroyFon()
 	}
-	if scene == state.SurvivalSceneInvasion || scene == state.SurvivalSceneMole || scene == state.SurvivalSceneZeppelin || scene == state.SurvivalSceneTroopers || scene == state.SurvivalSceneMoleKill || scene == state.SurvivalSceneEnemyShots || scene == state.SurvivalSceneEnemyAim {
+	if scene == state.SurvivalSceneInvasion || scene == state.SurvivalSceneMole || scene == state.SurvivalSceneZeppelin || scene == state.SurvivalSceneTroopers || scene == state.SurvivalSceneMoleKill || scene == state.SurvivalSceneEnemyShots || scene == state.SurvivalSceneEnemyAim || scene == state.SurvivalSceneZeppelinSides {
 		// on the outskirts avenue, looking east down the road
 		npc.NpcZombiesKillNearFon(140.0, -2.0, 45.0)
 		SurvivalInvasionSceneStartFon()
@@ -406,6 +406,13 @@ func SurvivalSceneLoadFon() {
 		invasion.InvasionZeppelinAtFon(0, 150.0, 32.0, -2.0, 0.0 - state.MathPi * 0.5)
 		invasion.InvasionZeppelinHpSetFon(0, 20.0)
 		invasion.InvasionZeppelinAtFon(1, 70.0, 32.0, -2.0, state.MathPi * 0.5)
+	}
+	if scene == state.SurvivalSceneZeppelinSides {
+		// two zeppelins low and flying apart, one showing its right side
+		// and one its left, for the emblems (task 00277)
+		player.PlayerPitchSetFon(0.35)
+		invasion.InvasionZeppelinAtFon(0, 128.0, 16.0, -2.0, state.MathPi * 0.5)
+		invasion.InvasionZeppelinAtFon(1, 92.0, 16.0, -2.0, 0.0 - state.MathPi * 0.5)
 	}
 	if scene == state.SurvivalSceneSaveBooth {
 		// inside the park booth with nine rounds, nothing near

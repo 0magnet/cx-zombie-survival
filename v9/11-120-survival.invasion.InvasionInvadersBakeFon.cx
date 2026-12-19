@@ -217,10 +217,14 @@ func InvasionInvadersBakeFon() {
 		render.RenderPartDrawFon(0.0, -2.4, -3.0, 0.0, 0.0, 0.0, 7.4, 0.5, 1.2, 0.0, 0.25, 0.25, 0.25, state.RenderMaterialMetal)
 		render.RenderPartDrawFon(3.4, -2.4, -3.7, 0.0, 0.0, prop, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, state.RenderMaterialMetal)
 		render.RenderPartDrawFon(-3.4, -2.4, -3.7, 0.0, 0.0, prop, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, state.RenderMaterialMetal)
-		// the hammer and sickle on both sides, on a dark round field so the
-		// yellow reads against the red (task 00045)
-		InvasionEmblemDrawFon(2.68, 0.2, 1.5)
-		InvasionEmblemDrawFon(-2.68, 0.2, 1.5)
+		// the hammer and sickle on a dark plaque on each side, on the ridge of
+		// the envelope so none of it is buried and neither side is mirrored (task 00277)
+		render.RenderEmblemPlaceFon(3.72, 0.0, 1.5, state.MathPi * 0.5, 0.0, 1.5)
+		render.RenderEmblemDiscFon(1.05, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderEmblemPlaceFon(-3.72, 0.0, 1.5, 0.0 - state.MathPi * 0.5, 0.0, 1.5)
+		render.RenderEmblemDiscFon(1.05, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
 		// two long banners hang from the gondola, last as they move the object
 		InvasionRallyBannerStyleSetFon(2, true)
 		render.RenderObjectSetFon(1.0, -4.5, -0.5, state.MathPi * 0.5, 0.0, 0.0, false)
@@ -279,10 +283,14 @@ func InvasionInvadersBakeFon() {
 	render.RenderPartDrawFon(0.0, -2.4, -3.0, 0.0, 0.0, 0.0, 7.4, 0.5, 1.2, 0.0, 0.25, 0.25, 0.25, state.RenderMaterialMetal)
 	render.RenderPartDrawFon(3.4, -2.4, -3.7, 0.0, 0.0, 0.3, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, state.RenderMaterialMetal)
 	render.RenderPartDrawFon(-3.4, -2.4, -3.7, 0.0, 0.0, 0.3, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, state.RenderMaterialMetal)
-	// the hammer and sickle on both sides, on a dark round field so the
-	// yellow reads against the red (task 00045)
-	InvasionEmblemDrawFon(2.68, 0.2, 1.5)
-	InvasionEmblemDrawFon(-2.68, 0.2, 1.5)
+	// the hammer and sickle on a dark plaque on each side, on the ridge of
+	// the envelope so none of it is buried and neither side is mirrored (task 00277)
+	render.RenderEmblemPlaceFon(3.72, 0.0, 1.5, state.MathPi * 0.5, 0.0, 1.5)
+	render.RenderEmblemDiscFon(1.05, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+	render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+	render.RenderEmblemPlaceFon(-3.72, 0.0, 1.5, 0.0 - state.MathPi * 0.5, 0.0, 1.5)
+	render.RenderEmblemDiscFon(1.05, 0.0, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+	render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
 	// two long banners hang from the gondola, last as they move the object
 	InvasionRallyBannerStyleSetFon(2, true)
 	render.RenderObjectSetFon(1.0, -4.5, -0.5, state.MathPi * 0.5, 0.0, 0.0, false)

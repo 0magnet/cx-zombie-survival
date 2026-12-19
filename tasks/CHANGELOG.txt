@@ -1,6 +1,7 @@
 Change list
 
 One line per completed task or version step, newest first.
+- 2026-12-19 v9: task 00277, the zeppelin side emblems were buried in the envelope and the left one mirrored, the rally backdrop crown showed its back face mirrored through it; both fixed, scene 112 and test emblem-orientation added
 - 2026-12-18 v9: task 00273, a tracer and impact on every player shot
 - 2026-12-18 v9: task 00274, invader rounds fly at 34 m/s with a trail, stop at walls and hit only through the body; the HUD marks the side of a hit and flashes the edge
 - 2026-12-18 v9: task 00275, invader aim in a cone (0.06 rad, 0.035 for Lenin, wider when moving); hit rate 20/20 at 5 m, 6/22 at 15 m, 5/21 at 25 m

@@ -46,3 +46,25 @@ the roof as before.
 Against v8 on a machine with a load under 4, median fps over five or more
 interleaved runs: scene 0 35 against 36, scene 60 25 against 26, scene 75
 23 against 24 (11 runs). v9 stays within 5% of v8 on all three.
+
+## Emblem orientation (task 00277)
+
+Synth asked whether the hammer and sickle is upside down. The banners,
+the flags, the tanks, the hall and the zeppelin's belly all show it the
+right way round: the hammer's head at the upper left, the sickle's
+handle at the lower left and its blade round the right. Two places were
+wrong. The zeppelin's sides drew their own emblem inside the envelope,
+so only broken strokes showed, and the one on the left side was a
+mirror image of the right. The crown of the rally backdrop drew two
+emblems back to back with nothing between them, so each side showed
+the other one mirrored through it. The zeppelin sides now carry the
+shared emblem on a dark plaque on the ridge of the envelope, and the
+backdrop has a red disc between its two faces. Scene 112 shows a side
+of each zeppelin, and the test `emblem-orientation` matches each
+emblem on screen against the upright, mirrored, upside down and turned
+shapes. The held knife was checked too and is the right way round.
+
+Frame rate with task 00277 against v9 before it, load under 4, median
+of 15 samples over five interleaved runs: scene 0 36 against 36, scene
+60 21 against 21, scene 75 22 against 22. The new parts are baked into
+the zeppelin and rally models, so they add no draw calls.

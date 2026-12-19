@@ -380,7 +380,6 @@
 11-108-survival.invasion.rally.InvasionRallyBrownShirtPartsFon.cx
 11-109-survival.invasion.InvasionTrooperPartsFon.cx
 11-115-survival.invasion.rally.InvasionRallyWolfHeadDrawFon.cx
-11-116-survival.invasion.InvasionEmblemDrawFon.cx
 11-117-survival.invasion.rally.InvasionRallyBannerStyleSetFon.cx
 11-118-survival.invasion.rally.InvasionRallyWolfInsigniaDrawFon.cx
 11-119-survival.invasion.rally.InvasionRallyBannerPartsFon.cx
