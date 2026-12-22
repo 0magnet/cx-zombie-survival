@@ -1,0 +1,10 @@
+package main
+
+func moleFarDraw(k i32) {
+	global moles
+	var m Mole = moles[k]
+	if m.state == MoleDig {
+		return
+	}
+	modelDraw(ModelMoleFar, m.x, m.y, m.z, m.yaw, m.pitch, 0.0, 0.0)
+}

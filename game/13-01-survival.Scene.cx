@@ -1,6 +1,6 @@
 package main
 
-// CX Zombie Survival, v5. A working title until Synth names the game.
+// CX Zombie Survival, v6. A working title until Synth names the game.
 //
 // The scene argument starts the game in a set place, which the browser
 // tests use to drive each feature and take screenshots. See sceneSetup.

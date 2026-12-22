@@ -1,0 +1,11 @@
+package main
+
+// guardsHold keeps the guards of the base from firing, for the scenes
+// that look at the base.
+func guardsHold() {
+	global troopers
+	var k i32
+	for k = 0; k < TrooperMax; k++ {
+		troopers[k].shotWait = 600.0
+	}
+}

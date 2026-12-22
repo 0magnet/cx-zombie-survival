@@ -29,6 +29,10 @@ func solidDraw(i i32, centerX f32, centerZ f32, time f32) {
 		return
 	}
 	objectSet(centerX, s.y0, centerZ, 0.0, 0.0, 0.0, false)
+	if s.kind >= KindLattice {
+		v6KindDraw(s.kind, w, h, d, s.alongX, s.r, s.g, s.b)
+		return
+	}
 	if s.kind >= KindTent {
 		v4KindDraw(s.kind, w, h, d, s.alongX, s.r, s.g, s.b)
 		return

@@ -1,0 +1,4 @@
+package main
+
+const SceneMarina i32 = 80
+const SceneEnding i32 = 86

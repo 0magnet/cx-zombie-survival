@@ -1,0 +1,18 @@
+package main
+
+func molesUpdate(dt f32) {
+	global moles, player, game
+	var k i32
+	for k = 0; k < MoleMax; k++ {
+		var s i32 = moles[k].state
+		if s != MoleNone {
+			// a tank driving or wrecked past 24 m updates every other frame
+			var far f32 = f32.abs(moles[k].x - player.x) + f32.abs(moles[k].z - player.z)
+			if far < 24.0 || s == MoleDig || s == MoleRise {
+				moleUpdate(k, dt)
+			} else if (k + game.frame) % 2 == 0 {
+				moleUpdate(k, dt * 2.0)
+			}
+		}
+	}
+}

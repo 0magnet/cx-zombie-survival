@@ -6,7 +6,10 @@ func worldMeshBuild() {
 	global solids, solidCount
 	captureBegin()
 	objectSet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false)
-	partDraw(0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 600.0, 1.0, 600.0, 0.0, 0.46, 0.44, 0.41, MaterialPavement)
+	// the land ends at the shore; beyond it the bay, its floor 6 m down
+	partDraw(0.0, -0.5, (ShoreZ - 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 1.0, 300.0 + ShoreZ, 0.0, 0.46, 0.44, 0.41, MaterialPavement)
+	partDraw(0.0, -6.5, (ShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 1.0, 300.0 - ShoreZ, 0.0, 0.2, 0.2, 0.18, MaterialPlain)
+	partDraw(0.0, WaterY - 0.06, (ShoreZ + 300.0) * 0.5, 0.0, 0.0, 0.0, 600.0, 0.12, 300.0 - ShoreZ, 0.0, 0.1, 0.13, 0.12, MaterialWater)
 	var i i32
 	for i = 0; i < solidCount; i++ {
 		centerX := (solids[i].x0 + solids[i].x1) * 0.5

@@ -1,0 +1,4 @@
+package main
+
+const DrillLogX f32 = 47.0
+const DrillLogZ f32 = 196.6

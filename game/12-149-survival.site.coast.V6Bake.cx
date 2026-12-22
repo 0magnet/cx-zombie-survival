@@ -1,0 +1,12 @@
+package main
+
+// ---------------------------------------------------------------- models
+
+func v6Bake() {
+	modelBegin(ModelBoat)
+	boatParts()
+	modelEnd(ModelBoat)
+	modelBegin(ModelLenin)
+	leninParts()
+	modelEnd(ModelLenin)
+}

@@ -17,7 +17,7 @@ func playerUpdate(dt f32) {
 		}
 		return
 	}
-	if player.state == StateGlide || player.state == StateFinisher || player.state == StateBus {
+	if player.state == StateGlide || player.state == StateFinisher || player.state == StateBus || player.state == StateBoat {
 		return
 	}
 	playerLook(1.0)

@@ -62,6 +62,8 @@ func promptShow(p i32) {
 		printf("@prompt E  give her the tier 3 chainsaw pan\n")
 	} else if p >= PromptPickup && p < PromptPickup + ItemCount {
 		printf("@prompt E  take it\n")
+	} else if coastPromptText(p) {
+		return
 	} else {
 		printf("@prompt \n")
 	}

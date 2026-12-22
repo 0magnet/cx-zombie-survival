@@ -245,7 +245,7 @@ function musicVoices(ctx, dest) {
 	for (let i = 0; i < d.length; i++) {
 		d[i] = Math.random() * 2 - 1;
 	}
-	return {ctx, drive, bass, drums, noise};
+	return {ctx, drive, bass, drums, noise, guitar};
 }
 
 function musicHz(semitones, base) {
@@ -353,11 +353,40 @@ function musicBarPlay(mv, t, n) {
 let music = null;
 window.gameMusic = "";
 window.musicBars = 0;
+// The music key M steps the track through full, half and off (task
+// 00048). With no invader near, the guitars drop out and only the bass and
+// the drums play on.
+const musicLevels = [1, 0.5, 0];
+const musicLevelNames = ["full", "half", "off"];
+window.gameMusicLevel = 0;
+window.gameMusicNear = 1;
+function musicGainApply() {
+	if (!music) {
+		return;
+	}
+	const t = audio.ctx.currentTime;
+	music.out.gain.setTargetAtTime(0.55 * musicLevels[window.gameMusicLevel], t, 0.08);
+	music.mv.guitar.gain.setTargetAtTime(window.gameMusicNear ? 0.22 : 0.0, t, 0.6);
+}
+canvas.addEventListener("keydown", (e) => {
+	if (e.code !== "KeyM" || e.repeat) {
+		return;
+	}
+	window.gameMusicLevel = (window.gameMusicLevel + 1) % musicLevels.length;
+	window.gameLines.push("@ev music level " + musicLevelNames[window.gameMusicLevel]);
+	logAdd("Music " + musicLevelNames[window.gameMusicLevel]);
+	musicGainApply();
+});
 function musicSet(name) {
+	if (name.startsWith("near ")) {
+		window.gameMusicNear = Number(name.slice(5));
+		musicGainApply();
+		return;
+	}
 	window.gameMusic = name;
 	if (name === "battle" && audio && !music) {
 		const out = audio.ctx.createGain();
-		out.gain.value = 0.55;
+		out.gain.value = 0.55 * musicLevels[window.gameMusicLevel];
 		out.connect(audio.master);
 		music = {mv: musicVoices(audio.ctx, out), out, next: audio.ctx.currentTime + 0.1, bar: 0};
 		music.timer = setInterval(() => {
@@ -562,6 +591,13 @@ function lineHandle(line) {
 	case "@log":
 		logAdd(rest);
 		break;
+	case "@goal":
+		$("goal").textContent = rest;
+		$("goal").style.display = rest ? "block" : "none";
+		break;
+	case "@ending":
+		endingShow(rest.split(" ").map(Number));
+		break;
 	case "@music":
 		musicSet(rest);
 		break;
@@ -573,6 +609,15 @@ function lineHandle(line) {
 		}
 		break;
 	}
+}
+
+// endingShow shows the PLACEHOLDER ending card (tasks 00012 and 00046).
+// How the game really ends, and what the card says, is Synth's call.
+function endingShow([zombies, invaders, companions, seconds]) {
+	const minutes = Math.floor(seconds / 60);
+	$("endingStats").textContent = "Zombies down " + zombies + ". Invaders down " + invaders + ". Companions found " + companions + " of 3. Time " + minutes + " min " + (seconds % 60) + " s.";
+	$("ending").style.display = "flex";
+	window.gameEnded = true;
 }
 
 function logAdd(text) {

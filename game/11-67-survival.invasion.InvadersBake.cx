@@ -1,0 +1,47 @@
+package main
+
+// invadersBake places the parts of every invader pose into its model.
+func invadersBake() {
+	var f i32
+	for f = 0; f < TrooperWalkFrames; f++ {
+		modelBegin(ModelTrooperWalk + f)
+		trooperParts(f32.sin((i32.f32(f) + 0.5) / i32.f32(TrooperWalkFrames) * Pi * 2.0) * 0.6, 0)
+		modelEnd(ModelTrooperWalk + f)
+	}
+	modelBegin(ModelTrooperAim)
+	trooperParts(0.0, 1)
+	modelEnd(ModelTrooperAim)
+	modelBegin(ModelTrooperDown)
+	trooperParts(0.0, 2)
+	modelEnd(ModelTrooperDown)
+	modelBegin(ModelTrooperFar)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.56, 1.45, 0.36, 0.5, 0.42, 0.33, 0.2, MaterialPlain)
+	partDraw(0.0, 1.45, 0.0, 0.0, 0.0, 0.0, 0.3, 0.3, 0.3, 0.5, 0.92, 0.7, 0.56, MaterialSkin)
+	partDraw(0.0, 1.75, 0.0, 0.0, 0.0, 0.0, 0.42, 0.34, 0.4, 0.5, 0.28, 0.2, 0.14, MaterialPlain)
+	modelEnd(ModelTrooperFar)
+	for f = 0; f < MoleDrillFrames; f++ {
+		modelBegin(ModelMole + f)
+		moleParts(i32.f32(f) / i32.f32(MoleDrillFrames) * Pi * 0.5, false)
+		modelEnd(ModelMole + f)
+	}
+	modelBegin(ModelMoleWreck)
+	moleParts(0.4, true)
+	modelEnd(ModelMoleWreck)
+	modelBegin(ModelMoleFar)
+	partDraw(0.0, 0.0, -0.3, 0.0, 0.0, 0.0, 3.0, 1.6, 4.6, 0.5, 0.3, 0.32, 0.2, MaterialMetal)
+	partDraw(0.0, 1.6, -0.8, 0.0, 0.0, 0.0, 1.4, 0.6, 1.4, 0.5, 0.3, 0.32, 0.2, MaterialMetal)
+	partDraw(0.0, 0.95, 2.6, 0.0, 0.0, 0.0, 1.4, 1.4, 1.8, 0.0, 0.8, 0.8, 0.75, MaterialMetal)
+	modelEnd(ModelMoleFar)
+	for f = 0; f < ZeppelinPropFrames; f++ {
+		modelBegin(ModelZeppelin + f)
+		zeppelinParts(i32.f32(f) / i32.f32(ZeppelinPropFrames) * Pi, false)
+		modelEnd(ModelZeppelin + f)
+	}
+	modelBegin(ModelZeppelinFall)
+	zeppelinParts(0.3, true)
+	modelEnd(ModelZeppelinFall)
+	modelBegin(ModelZeppelinWreck)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 1.6, 18.0, 0.5, 0.12, 0.08, 0.07, MaterialMetal)
+	partDraw(0.0, 1.0, 0.0, 0.0, 0.0, Pi * 0.25, 2.6, 2.6, 16.0, 0.0, 0.2, 0.2, 0.2, MaterialMetal)
+	modelEnd(ModelZeppelinWreck)
+}

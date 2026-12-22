@@ -2,4 +2,4 @@ package main
 
 // The lights of the city: street lamps and neon signs. The shader lights
 // with the twelve nearest the camera, picked again every 12th frame.
-const LightMax i32 = 96
+const LightMax i32 = 160

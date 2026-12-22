@@ -1,0 +1,79 @@
+package main
+
+// ---------------------------------------------------------------- E
+
+func coastInteract(pressed bool) bool {
+	global player, boat, story
+	if player.state == StateBoat {
+		if boatNearDock() > 0 {
+			promptShow(PromptBoatDock)
+			if pressed {
+				boatLeave()
+			}
+		} else {
+			promptShow(PromptBoatDrive)
+		}
+		return true
+	}
+	if !player.under && !boat.mounted && player.y > -0.5 && player.y < 1.0 && lengthXZ(player.x - boat.x, player.z - boat.z) < 4.2 {
+		promptShow(PromptBoat)
+		if pressed {
+			boatMount()
+		}
+		return true
+	}
+	if !player.under && nearPoint(RigLiftX, DockTop, 186.6, 2.6) {
+		promptShow(PromptRigLiftUp)
+		if pressed {
+			playerPlace(RigLiftX, RigDeck, RigLiftZ + 1.4, 0.0, 0.0)
+			printf("@sfx rumble\n")
+			printf("@ev rig lift up\n")
+		}
+		return true
+	}
+	if !player.under && nearPoint(RigLiftX, RigDeck, RigLiftZ, 1.2) {
+		promptShow(PromptRigLiftDown)
+		if pressed {
+			playerPlace(RigLiftX, DockTop, 185.6, Pi, 0.0)
+			printf("@sfx rumble\n")
+			printf("@ev rig lift down\n")
+		}
+		return true
+	}
+	if !player.under && nearPoint(DrillLogX, RigDeck, DrillLogZ, 1.9) {
+		promptShow(PromptDrillLog)
+		if pressed && !story.logRead {
+			story.logRead = true
+			printf("@sfx pickup\n")
+			storySay(3)
+			printf("@ev clue drill log\n")
+		}
+		return true
+	}
+	if !player.under && nearPoint(ShaftLiftX, RigDeck, ShaftLiftZ, 2.0) {
+		promptShow(PromptShaftLift)
+		if pressed {
+			secretBaseEnter()
+		}
+		return true
+	}
+	if player.under && story.inBase && nearPoint(40.0, SecretFloor, BaseLiftZ + 1.6, 1.6) {
+		promptShow(PromptBaseLiftUp)
+		if pressed {
+			undergroundSet(false)
+			story.inBase = false
+			playerPlace(ShaftLiftX, RigDeck, ShaftLiftZ - 2.8, Pi, 0.0)
+			printf("@sfx rumble\n")
+			printf("@ev base leave\n")
+		}
+		return true
+	}
+	if player.under && story.inBase && !story.ended && nearPoint(LeninX, SecretFloor, 126.0, 3.2) {
+		promptShow(PromptConfront)
+		if pressed {
+			storyEnd()
+		}
+		return true
+	}
+	return false
+}

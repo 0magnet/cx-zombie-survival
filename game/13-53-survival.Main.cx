@@ -5,7 +5,7 @@ import "sys/glfw"
 import "sys/os"
 
 func main() {
-	global game, input, player, glider, renderer, perf
+	global game, input, player, glider, renderer, perf, story
 	game.scene = argumentNumber(0, 0)
 	game.width = argumentNumber(1, 960)
 	game.height = argumentNumber(2, 540)
@@ -18,8 +18,10 @@ func main() {
 	glfw.MakeContextCurrent(input.window)
 	glfw.SetMouseButtonCallback(input.window, mouseButtonEvent)
 	rendererInit()
+	modelsBake()
 	gl.Viewport(0, 0, game.width, game.height)
 	signsPrepare()
+	coastSignsPrepare()
 	worldReset()
 	sceneSetup()
 	printf("@ready\n")
@@ -54,6 +56,7 @@ func main() {
 		protestUpdate(dt)
 		soldiersUpdate(dt)
 		busUpdate(dt)
+		coastUpdate(dt)
 		generatorUpdate(dt)
 		farmUpdate(dt)
 		invasionClock := glfw.GetTime()
@@ -96,6 +99,9 @@ func main() {
 		if player.under {
 			underDraw(cameraX, cameraZ, game.time)
 			farmDraw(cameraX, cameraZ, fx, fz, game.time)
+			if story.inBase {
+				invasionDraw(cameraX, cameraZ, fx, fz, game.time)
+			}
 		} else {
 			gliderDraw(game.time)
 			pickupsDraw(game.time)
@@ -108,6 +114,7 @@ func main() {
 			cluesDraw(cameraX, cameraZ, fx, fz)
 			invasionDraw(cameraX, cameraZ, fx, fz, game.time)
 		}
+		coastDraw(cameraX, cameraZ, fx, fz, game.time)
 		zombiesDraw(cameraX, cameraZ, fx, fz, game.time)
 		particlesDraw(cameraX, cameraZ, fx, fz)
 		effectSet(0.0)

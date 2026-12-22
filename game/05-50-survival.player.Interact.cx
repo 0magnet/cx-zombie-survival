@@ -15,6 +15,12 @@ func interact() {
 		}
 		return
 	}
+	if player.state == StateBoat {
+		if coastInteract(pressed) {
+			return
+		}
+		return
+	}
 	if player.state == StateBus {
 		promptShow(PromptBusLeave)
 		if pressed {
@@ -69,6 +75,9 @@ func interact() {
 			printf("@say Ten pistol rounds.\n")
 			printf("@ev pickup ammo %d\n", player.ammo)
 		}
+		return
+	}
+	if coastInteract(pressed) {
 		return
 	}
 	if interactV4(pressed) {

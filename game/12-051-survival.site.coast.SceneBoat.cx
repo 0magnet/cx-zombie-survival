@@ -1,0 +1,3 @@
+package main
+
+const SceneBoatRide i32 = 81

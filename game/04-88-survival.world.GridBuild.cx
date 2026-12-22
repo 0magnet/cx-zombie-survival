@@ -2,7 +2,7 @@ package main
 
 func gridBuild() {
 	global solids, solidCount, gridStart, gridItems
-	var counts [559]i32
+	var counts [4027]i32
 	var pass i32
 	for pass = 0; pass < 2; pass++ {
 		var i i32

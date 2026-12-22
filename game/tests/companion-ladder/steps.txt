@@ -1,4 +1,4 @@
-open /v5/index.html?scene=28&fps
+open /v6/index.html?scene=28&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 5000
 screenshot climbing

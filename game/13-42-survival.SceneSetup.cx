@@ -255,4 +255,5 @@ func sceneSetup() {
 	}
 	sceneSetupV4(scene)
 	sceneSetupV5(scene)
+	sceneSetupV6(scene)
 }

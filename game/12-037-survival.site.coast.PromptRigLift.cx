@@ -1,0 +1,4 @@
+package main
+
+const PromptRigLiftUp i32 = 102
+const PromptRigLiftDown i32 = 103

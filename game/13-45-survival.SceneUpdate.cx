@@ -16,6 +16,7 @@ func sceneUpdate() {
 		finisherStart(zombieCount - 1)
 	}
 	sceneUpdateV5(scene)
+	sceneUpdateV6(scene)
 	if scene == SceneClueTrail {
 		trailUpdate(game.frameTime)
 	}

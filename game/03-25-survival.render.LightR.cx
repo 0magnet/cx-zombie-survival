@@ -1,0 +1,3 @@
+package main
+
+var lightR [160]f32

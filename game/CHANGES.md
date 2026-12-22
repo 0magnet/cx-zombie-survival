@@ -1,102 +1,124 @@
-# v5 changes
+# v6 changes
 
-v5 is a copy of v4 changed in place. v1 to v4 stay as they were.
+v6 is a copy of v5 changed in place. v1 to v5 stay as they were.
 
-v5 holds the zombie farm in the sewers, the trigger, the rock battle
-track and the open invasion (6670, 6672). The coast, the oil rig, the
-secret base, the Lenin figure and the ending are v6. Each change below
-has a task file in `tasks/` at the repo root.
+v6 makes the invasion run faster, fixes the v5 review bugs and adds the
+last stages of the stage plan: the coast, the oil rig, the secret base,
+the Lenin figure and an ending. Each change below has a task file in
+`tasks/` at the repo root.
 
 Everything is original: the names, the models, the sounds and the music.
-Texts Synth has not written yet are placeholders and each has a "needs
-Synth" task.
+Texts Synth has not written yet are placeholders. Each is marked in the
+game with `[PLACEHOLDER nnnn]` or `NEEDS SYNTH` and has a "needs Synth"
+task.
 
-## The zombie farm (task 00034)
+## One draw per model (task 00043)
 
-- A hall south of the v4 sewer, behind a blast door by the plank bridge.
-  The door is sealed while the zombie generator runs and opens when the
-  player breaks it.
-- Inside: two rows of glowing glass vats that grow zombies, three red
-  feed tanks at the far end and a service shaft with a ladder up to a
-  hatch on the lawns. While the farm runs a vat lets out a zombie every
-  8 s, up to four at a time.
-- Melee and the pistol break the feed tanks. The HUD counts the tanks
-  left.
+- Troopers (eight walk frames, aim, down, far), mole tanks (six drill
+  frames, wreck, far), zeppelins (four propeller frames, falling, wreck),
+  zombie bodies (eight looks, near and far) and Army soldiers are baked
+  once at start into the shared vertex buffer, after the cube and the
+  wedge. Each is then one draw with one transform. The parts that move
+  on their own (zombie arms, legs and jaws, muzzle flashes) stay parts.
+- The vertex shader takes a third attribute, the corner of the unit cube
+  each vertex came from, so the materials that need it still work on a
+  baked model.
+- Why: each part cost four uniform calls from CX. Draws in the city
+  invasion scene fell from about 335 to about 165.
 
-## The trigger and the rock track (task 00035)
+## Invasion thinking and the grid
 
-- Breaking the third tank destroys the farm: the vats go dark, the lights
-  turn to a red alarm flicker, the hall shakes and the invasion starts.
-- A rock battle track made in code with WebAudio in `game.js`: a
-  distorted power chord riff in E minor at 152 beats a minute, bass,
-  drums and a lead, 16 bars that loop. It starts when the farm falls and
-  keeps playing.
-- New sounds made the same way: blasts, falling bomb whistles, tank
-  cannon and the invaders' shouts.
+- Troopers think every frame within 14 m, every second frame within
+  40 m and every fourth beyond. Mole tanks think every other frame when
+  far and not digging.
+- The collision grid has 5 m cells instead of 10 m, so each check looks
+  at fewer boxes.
 
-## The invasion (tasks 00036, 00037, 00038)
+## Particles (task 00049)
 
-- Once the farm is down the surface is at war around wherever the player
-  is (task 00042 asks Synth whether it should cover the whole map). Below
-  the street the player feels tremors.
-- Foot soldiers in squads of three: long brown greatcoats, tall fur hats
-  with a red star, red sashes. They close in, stop and fire. A downed one
-  drops four pistol rounds. Their shouts are placeholders (task 00040).
-- Mole tanks dig up through the ground: the earth heaves and shakes for
-  two seconds, a squat tank with a huge turning drill noses out, two
-  soldiers climb out, and it drives at the player and lobs shells.
-- Zeppelins in red with the hammer and sickle on their sides (6672) fly
-  over and drop bombs. Five pistol hits set one on fire and it crashes
-  and blows up.
-- Blasts hurt the player, the bus, zombies and invaders alike. The Army
-  soldiers at the base shoot invaders too.
-- Each kind has a near and a far look so the invasion stays playable
-  (task 00039).
+- Live particles are packed at the front of the array. Update and draw
+  loop over the live ones only, and a dead one is replaced by the last
+  live one.
 
-## Fixes from the v4 review
+## Fixes
 
-- 00005: idle zombies near the player think every other frame and the
-  crowd push runs on every other frame.
-- 00023: HUD positions round instead of truncating.
-- 00024: a sleeping zombie wakes for survivors and soldiers near it, not
-  only for the player.
-- 00025: the glider prompt says that the first E pours the fuel and the
-  second flies.
-- 00026: the girl boss charges only a zombie the player can see, or one
-  within arm's length; the 26 m home leash is gone.
-- 00028: following companions take seats in the bus and come along down
-  and up the station stairs and the farm shaft.
-- 00029: the guard tower searchlight hangs below the platform so it no
-  longer fills the view from the tower.
-- 00030: the finisher scenes print the held zombie and the finisher-death
-  test checks the release against it.
-- 00031: `@hud` lines no longer fill the test log, `@perf` lines have
-  their own list, and the log holds 4000 lines.
-- 00032: soldiers share one list of zombies near the base, refreshed every
-  0.3 s; soldiers far from the player look less often and draw simpler.
-- 00033 (part): the bus has 100 health, the window plates halve damage,
-  and a wrecked bus throws the driver out. Fuel and upgrades wait on
-  task 00021.
+- 00044: a near blast no longer floods the view red. The blast light is
+  orange, short (0.28 s) and weaker the nearer the player is, and the
+  hurt tint is strongest at the screen edges and light in the middle.
+- 00045: the zeppelin reads from below. A dark keel, six lamps and lit
+  side windows, a red star under the keel and an emblem on each side
+  with a dark backing.
+- 00047: when the invasion starts the protesters drop their signs and
+  run home, then leave the street. Whether some should join the fight
+  is task 00050.
+- 00048: M steps the music through full, half and off. In a lull, with
+  no invader within 35 m (45 m for a zeppelin) or below the street, the
+  guitars drop out.
 
-## Scenes
+## The coast (stage 7)
 
-| Scene | What it sets up |
-| --- | --- |
-| 57 | at the sealed farm door, the generator still running |
-| 58 | inside the farm with an axe, to break the tanks and climb out |
-| 59 | a view of the running farm |
-| 60 | the invasion on the outskirts avenue |
-| 61 | a mole tank digging up near the player |
-| 62 | a zeppelin low in the pistol sights, a second one coming |
-| 63 | a squad down the road and one soldier in front of the player |
-| 64 | at the foot of the shaft after the farm has blown |
-| 65 | on the guard tower platform looking out |
-| 66, 67 | a companion and the bus, a companion and the station stairs |
-| 68 | the invasion in the city |
-| 69 | invaders inside the Army base gate |
-| 70 | a sleeping zombie beside a companion told to stay |
-| 71 | the girl boss with one zombie in view and a nearer one behind |
-| 72 | the bus under bombs |
-| 73 | the walk from the broken generator into the farm |
-| 74 | the player with an axe next to a surfaced mole tank |
-| 75 | the invasion on the avenue in full view, for screenshots |
+- North of the city a promenade road runs along the bay with lamps,
+  benches and a sea wall. The sea starts at z 118. The north alleys of
+  the city and the open outskirts lead to it.
+- Gull Point Marina: a hut, a neon sign and a pier on posts.
+- A smugglers' cove at the east end, empty for now (task 00052).
+- Walking into the sea is blocked. A player who lands in the bay, from
+  the glider, is put back on the promenade.
+
+## The speed boat (task 00053)
+
+- A 1950s wooden runabout at the end of the pier. E takes it, W and S
+  throttle, A and D steer, E at a dock ties up. The docks are the pier
+  and the rig. A buoy channel with red lamps leads out to the rig.
+
+## The oil rig (task 00051)
+
+- Merrow Bank 7, a made up name: four legs, a railed deck 12 m up, a
+  floating dock with a cargo lift, crew quarters, a drill shack, fuel
+  tanks, a crane, a flare boom with a flickering flame and a lattice
+  derrick with a red beacon over the drill shaft.
+- Three turned rig hands on the deck.
+- The drill log in the shack is a placeholder clue (task 00016).
+
+## The secret base and the Lenin figure (tasks 00054, 00012)
+
+- The lift down the drill shaft reaches a base 40 m under the bay: a
+  lift room, a bored tunnel with rails and red lamps, and a command room
+  with a podium, two red banners with gold stars, a lit map table and
+  wall screens.
+- Four invader guards in the command room.
+- The Lenin figure stands on the podium. His look is a placeholder: a
+  big cartoon figure in a long grey coat with a red armband and a cap,
+  one arm thrown forward. Signs over the podium say PLACEHOLDER: LENIN
+  FIGURE and LOOK & LINES NEED SYNTH. His three lines are marked
+  placeholders that repeat.
+
+## The route and the ending (tasks 00046, 00012)
+
+- A placeholder trigger sends the player to the coast: once six invaders
+  are down, or after 90 s of the invasion on the street, a radio call
+  says to head for the marina. A goal line at the top of the screen then
+  leads on: the marina, the boat to the rig, the way down, the Lenin
+  figure.
+- E in front of the podium ends the game with a placeholder ending card
+  that shows zombies and invaders downed, companions found and the time.
+  How the game really ends is Synth's call.
+
+## Scenes and tests
+
+Scenes 76 to 87, each with a test folder in `tests/`:
+
+| Scene | What | Test |
+| --- | --- | --- |
+| 76 | a shell lands 3 m from the player (00044) | blast-near |
+| 77 | a zeppelin passes overhead, seen from below (00045) | zeppelin-below |
+| 78 | the outskirts march when the invasion starts (00047) | protest-scatter |
+| 79 | the promenade and the bay | coast-view |
+| 80 | the marina pier and the boat | marina-boat |
+| 81 | the boat aimed at the rig: ride, dock, lift up | boat-ride |
+| 82 | the rig deck | rig-view |
+| 83 | the drill log and the shaft lift | drill-log |
+| 84 | the secret base tunnel | base-view, music-level |
+| 85 | the command room and the Lenin figure | lenin-view |
+| 86 | in front of the podium, the ending | ending |
+| 87 | play-through from the invasion to the ending | play-through |

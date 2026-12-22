@@ -1,0 +1,7 @@
+package main
+
+func storySay(k i32) {
+	global storyLines
+	var line str = storyLines[k]
+	printf("@say %s\n", line)
+}

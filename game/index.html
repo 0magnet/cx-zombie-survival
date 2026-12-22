@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>CX Zombie Survival v5</title>
+<title>CX Zombie Survival v6</title>
 <style>
 html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; font-family: "Courier New", monospace; color: #f1e6cf; }
 #cxfx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; image-rendering: pixelated; }
@@ -34,6 +34,10 @@ html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; fon
 #cover table { border-collapse: collapse; font-size: 14px; }
 #cover td { padding: 1px 14px 1px 0; vertical-align: top; }
 #cover .go { margin-top: 16px; font-size: 18px; color: #e0b347; }
+#goal { right: 14px; top: 14px; max-width: 40vw; text-align: right; display: none; font-size: 14px; color: #e0b347; }
+#ending { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(15,12,10,0.8); }
+#ending .card { max-width: 600px; padding: 26px 32px; border: 1px solid rgba(241,230,207,0.3); background: rgba(30,24,20,0.92); }
+#ending h1 { margin: 0 0 8px; font-size: 28px; }
 #flash { position: fixed; inset: 0; background: #fff6d0; opacity: 0; pointer-events: none; }
 </style>
 </head>
@@ -54,6 +58,7 @@ html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; fon
 	<div id="weapon" class="panel"><span id="weaponName">Knife</span><br><span id="ammo"></span></div>
 	<div id="prompt" class="panel"></div>
 	<div id="say" class="panel"></div>
+	<div id="goal" class="panel"></div>
 	<div id="radio" class="panel">
 		<div>RADIO <span class="dial" id="radioDial"></span></div>
 		<div id="radioText"></div>
@@ -61,10 +66,17 @@ html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; fon
 	</div>
 </div>
 <div id="flash"></div>
+<div id="ending">
+	<div class="card">
+		<h1>The end, for now</h1>
+		<p>PLACEHOLDER ENDING. You face the Lenin figure in the command room under the bay. How the game really ends, and what he says, needs Synth (tasks 0012 and 0046).</p>
+		<p id="endingStats"></p>
+	</div>
+</div>
 <div id="cover">
 	<div class="card">
 		<h1>CX Zombie Survival</h1>
-		<div class="sub">v5, a working title. Written in CX, drawn with WebGL.</div>
+		<div class="sub">v6, a working title. Written in CX, drawn with WebGL.</div>
 		<table>
 			<tr><td>W A S D</td><td>move, Shift to run</td></tr>
 			<tr><td>Mouse</td><td>look, left button to attack or shoot</td></tr>
@@ -77,6 +89,8 @@ html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; fon
 			<tr><td>G H</td><td>call "Follow me!" or "Stay here!" to your companions</td></tr>
 			<tr><td>B V</td><td>use a bandage, eat a can of food</td></tr>
 			<tr><td>L</td><td>flashlight on or off</td></tr>
+			<tr><td>M</td><td>music: full, half or off</td></tr>
+			<tr><td>Boat</td><td>E at the pier takes it, W S throttle, A D steer, E at a dock ties up</td></tr>
 			<tr><td>Bus</td><td>E at its door. W S drive and brake, A D steer, E gets out</td></tr>
 			<tr><td>R T</td><td>radio out or away, T changes the channel. At a workbench T picks the next recipe</td></tr>
 			<tr><td>Glider</td><td>W throttle (uses fuel), mouse to steer, E to drop off</td></tr>
