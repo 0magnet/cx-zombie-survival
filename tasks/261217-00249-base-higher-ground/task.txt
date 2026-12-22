@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 2026-12-16)
+- Kind: feature (requested, 2026-12-16)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth: raise the military base onto higher ground.
+Requested: raise the military base onto higher ground.
 
 Plan
 

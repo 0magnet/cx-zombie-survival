@@ -704,7 +704,7 @@ function lineHandle(line) {
 }
 
 // endingShow shows the PLACEHOLDER ending card (tasks 00012 and 00046).
-// How the game really ends, and what the card says, is Synth's call.
+// How the game really ends, and what the card says, is an open decision.
 function endingShow([zombies, invaders, companions, seconds]) {
 	const minutes = Math.floor(seconds / 60);
 	$("endingStats").textContent = "Zombies down " + zombies + ". Invaders down " + invaders + ". Companions found " + companions + " of 3. Time " + minutes + " min " + (seconds % 60) + " s.";

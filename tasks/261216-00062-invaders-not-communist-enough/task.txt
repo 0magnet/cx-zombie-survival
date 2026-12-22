@@ -2,11 +2,11 @@
 
 - Status: done
 - Version: v7
-- Kind: design (Synth's direction)
+- Kind: design (requested direction)
 
 Problem or area
 
-Synth, trading chat 6738, 16 Dec, word for word:
+Requested, trading chat 6738, 16 Dec, word for word:
 
     the communists are not communist enough. Use hammer and sickle,
     revolution red. Banners, fascism, fire/torches. Like occult,

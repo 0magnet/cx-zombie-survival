@@ -1,4 +1,4 @@
-open /v9/index.html?scene=110&fps
+open /game/index.html?scene=110&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait-eval window.gameLines.some(l => l.startsWith("@ev aim range 15"))
 wait-eval window.gameLines.some(l => l.startsWith("@ev aim range 25"))

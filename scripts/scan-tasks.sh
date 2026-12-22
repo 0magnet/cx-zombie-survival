@@ -1,6 +1,6 @@
 #!/bin/sh
 # scan-tasks.sh checks the layout of tasks/ (R21 of docs/rules/RULES.md,
-# Synth 6888): every task is a folder yymmdd-NNNNN-name holding task.txt,
+# message 6888): every task is a folder yymmdd-NNNNN-name holding task.txt,
 # no number is used twice, and no .md file is left in tasks/. It prints one
 # line per problem and fails when there is one.
 set -eu

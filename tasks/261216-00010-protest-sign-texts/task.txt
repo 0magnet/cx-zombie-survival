@@ -1,14 +1,14 @@
 00010 Protest sign texts
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v4
 - Kind: design question
 
 Problem or area
 
 The protest signs show placeholders from the marked list in
-signs.cx. Synth writes them.
+signs.cx. The designer writes them.
 
 Plan
 
-Replace the list when Synth sends the texts.
+Replace the list when the designer sends the texts.

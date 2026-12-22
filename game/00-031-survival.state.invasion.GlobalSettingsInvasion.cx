@@ -50,7 +50,7 @@ const InvasionModelZeppelin i32 = 19
 const InvasionModelZeppelinFall i32 = 23
 const InvasionModelZeppelinWreck i32 = 24
 
-// v7: the invaders show themselves (tasks 00062 to 00068, Synth 6738). The
+// v7: the invaders show themselves (tasks 00062 to 00068, message 6738). The
 // hammer and sickle and the wolf head of the Order of the Wolf, banners,
 // braziers and torches, the rally on the lawn over the farm and the
 // banners over the streets. All of it is baked into a few models.

@@ -36,7 +36,7 @@ type SurvivalStateGlobal struct {
 	// floats, each float three glyph numbers of 6 bits.
 	signFloats [288]f32
 	// ===================================================================
-	// SIGN TEXTS OF THE STREET PROTEST GROUPS. FOR SYNTH TO FILL IN.
+	// SIGN TEXTS OF THE STREET PROTEST GROUPS. TO BE FILLED IN.
 	//
 	// Replace each placeholder with the text of one sign. A sign shows up to
 	// three lines of 12 letters, broken at spaces, and a word longer than 12
@@ -64,14 +64,14 @@ type SurvivalStateGlobal struct {
 	// zeppelins with the hammer and sickle that drop bombs, in a loud cartoon
 	// cold war style. All of it is original. The invasion comes to wherever
 	// the player is on the surface. Whether it should cover the whole map at
-	// once is an open question for Synth (task 00042).
+	// once is an open question for the designer (task 00042).
 	// ===================================================================
-	// WHAT THE INVADING SOLDIERS SHOUT. PLACEHOLDERS FOR SYNTH TO WRITE
+	// WHAT THE INVADING SOLDIERS SHOUT. PLACEHOLDERS, TO BE WRITTEN
 	// (tasks/0040). One is said at random, now and then, while they fight.
 	// ===================================================================
 	invaderLines [4]str
 	// ===================================================================
-	// THE SOLDIERS' LINES, word for word as Synth wrote them (message 6668).
+	// THE SOLDIERS' LINES, word for word as the designer wrote them (message 6668).
 	// ===================================================================
 	soldierLines [4]str
 	// v6: the coast, the speed boat, the oil rig, the secret base, the Lenin
@@ -82,22 +82,22 @@ type SurvivalStateGlobal struct {
 	// lift down its drill shaft reaches the secret base under the bay floor,
 	// where the Lenin figure waits in the command room.
 	//
-	// Much of this is not decided yet. Every text Synth has not written is in
-	// the marked lists below, and each open question has a "needs Synth" task
+	// Much of this is not decided yet. Every text the designer has not written is in
+	// the marked lists below, and each open question has a "needs a decision" task
 	// in tasks/: the call that sends the player to the coast (00046), the
 	// Lenin figure's look and lines and the ending (00012), the rig and its
 	// guards (00051), the coves (00052), the speed boats (00053) and where the
 	// secret base lies (00054). The game plays through to an end with these
 	// placeholders.
 	// ===================================================================
-	// v6 STORY TEXTS. PLACEHOLDERS FOR SYNTH TO REPLACE.
+	// v6 STORY TEXTS. PLACEHOLDERS, TO BE REPLACED.
 	// Each line says which task holds the question.
 	// ===================================================================
 	storyLines [6]str
 	goalLines [5]str
 	leninLines [3]str
 	// ===================================================================
-	// FOOD BRANDS, made up for v4. Placeholders until Synth names them
+	// FOOD BRANDS, made up for v4. Placeholders until they are named
 	// (tasks/0017). One is picked in turn for each can the player takes.
 	// ===================================================================
 	foodNames [4]str

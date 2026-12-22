@@ -1,4 +1,4 @@
-open /v9/index.html?scene=112&slow=8
+open /game/index.html?scene=112&slow=8
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 800
 eval window.grab = () => new Promise(done => requestAnimationFrame(() => { const c = document.getElementById("cxfx-canvas"); const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); done(o); })); "ok"
@@ -9,7 +9,7 @@ eval window.emblemJudge = (o, b) => { const r = emblemRead(o, b[0], b[1], b[2], 
 eval grab().then(o => { const f = document.createElement("canvas"); f.width = o.width; f.height = o.height; const c = f.getContext("2d"); c.translate(o.width, 0); c.scale(-1, 1); c.drawImage(o, 0, 0); window.zeppelins = "left " + emblemJudge(o, [120, 290, 160, 130]) + "\nright " + emblemJudge(o, [760, 290, 160, 130]) + "\nleft seen in a mirror " + emblemRead(f, 744, 290, 160, 130).pose; return "ok"; })
 eval-save zeppelins window.zeppelins
 screenshot zeppelins
-open /v9/index.html?scene=88
+open /game/index.html?scene=88
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 3500
 eval window.grab = () => new Promise(done => requestAnimationFrame(() => { const c = document.getElementById("cxfx-canvas"); const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); done(o); })); "ok"
@@ -20,7 +20,7 @@ eval window.emblemJudge = (o, b) => { const r = emblemRead(o, b[0], b[1], b[2], 
 eval grab().then(o => { window.rally = "backdrop " + emblemJudge(o, [540, 120, 120, 110]); return "ok"; })
 eval-save rally window.rally
 screenshot rally
-open /v9/index.html?scene=90
+open /game/index.html?scene=90
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 3000
 eval window.grab = () => new Promise(done => requestAnimationFrame(() => { const c = document.getElementById("cxfx-canvas"); const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); done(o); })); "ok"

@@ -15,6 +15,6 @@ sha1 of each file:
     7d5f9e0a3dc8ca3ef04a811f186fa659f26e05dd  proc.js
 
 v1 to v7 load these files by a relative path from
-its index.html and game.js (R22 of docs/rules/RULES.md, Synth 6884). A
+its index.html and game.js (R22 of docs/rules/RULES.md, message 6884). A
 new CX build goes in a new folder next to this one, and only the
 versions that move to it change their paths.

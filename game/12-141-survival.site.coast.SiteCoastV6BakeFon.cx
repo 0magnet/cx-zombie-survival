@@ -23,7 +23,7 @@ func SiteCoastV6BakeFon() {
 	render.RenderModelBeginFon(state.SiteCoastModelLenin)
 	// leninParts: the Lenin figure, a PLACEHOLDER look (task 00012). A big
 	// cartoon figure in a long grey coat with a red armband, a plain cap and
-	// one arm thrown forward, as a loud cartoon leader (6670). Synth decides
+	// one arm thrown forward, as a loud cartoon leader (6670). The designer decides
 	// the real look.
 	var s f32 = 1.8
 	render.RenderPartDrawFon(-0.14 * s, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2 * s, 0.9 * s, 0.24 * s, 0.5, 0.12, 0.11, 0.12, state.RenderMaterialPoster)

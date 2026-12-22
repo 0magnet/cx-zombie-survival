@@ -16,7 +16,8 @@ for f in "$dir"/*.cx; do
 	mv "$f.tmp" "$f"
 done
 "$root/scripts/scan.sh" "$dir" > "$scan"
-version=$(basename "$dir")
+# the version is in the first line of CHANGES.md, as the folder is always game/
+version=$(sed -n "1s/^# \(v[0-9]*\) changes.*/\1/p" "$dir/CHANGES.md")
 
 # The system of each violation, the same table as scan.sh.
 systemOf=$(sed -n "/^systems_awk='/,/^'/p" "$root/scripts/scan.sh" | sed '1s/^systems_awk=.//; $d')
@@ -86,7 +87,7 @@ END {
 		t = have[k]; d = root "/tasks/" t; system("mkdir -p \"" d "\"")
 		split(k, kp, "-"); r = toupper(kp[1]); sys = kp[length(kp)]
 		f = d "/task.txt"
-		printf "%s %s: %s, system %s\n\n- Status: open\n- Version: %s\n- Kind: refactor (Synth rules 2026-12-16)\n- Rule: %s, %s. See docs/rules/RULES.md.\n- Plan step: %d of docs/rules/REFACTOR-PLAN.md\n- Found by: scripts/scan.sh %s %s\n- Count: %d (line numbers count without the // task comments)\n\nFix\n\n%s Delete this folder and the // task %s comments in the commit that fixes the last line below, and update tasks/INDEX.txt.\n\nViolations\n\n%s", substr(t, 8, 5), r, text[r], sys, version, r, text[r], step[r], dir, r, count[k], fix[r], substr(t, 8, 5), items[k] > f
+		printf "%s %s: %s, system %s\n\n- Status: open\n- Version: %s\n- Kind: refactor (code rules 2026-12-16)\n- Rule: %s, %s. See docs/rules/RULES.md.\n- Plan step: %d of docs/rules/REFACTOR-PLAN.md\n- Found by: scripts/scan.sh %s %s\n- Count: %d (line numbers count without the // task comments)\n\nFix\n\n%s Delete this folder and the // task %s comments in the commit that fixes the last line below, and update tasks/INDEX.txt.\n\nViolations\n\n%s", substr(t, 8, 5), r, text[r], sys, version, r, text[r], step[r], dir, r, count[k], fix[r], substr(t, 8, 5), items[k] > f
 		close(f)
 		printf "%s\t%s\t%s\t%d\n", t, r, sys, count[k] > (root "/tasks/.index.tsv")
 	}

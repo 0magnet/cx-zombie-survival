@@ -6,7 +6,7 @@
 
 Problem or area
 
-Synth (6738): "Include order of the wolf symbolism, insignia for unit."
+Request (6738): "Include order of the wolf symbolism, insignia for unit."
 There is no elite unit and no unit insignia.
 
 Plan

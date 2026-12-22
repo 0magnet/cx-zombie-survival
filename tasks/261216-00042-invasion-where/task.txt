@@ -1,6 +1,6 @@
 00042 Does the invasion cover the whole map or come to the player
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v5
 - Kind: design question
 
@@ -14,6 +14,6 @@ the player sees.
 
 Plan
 
-Keep the waves around the player until Synth answers. A whole map
+Keep the waves around the player until that is decided. A whole map
 invasion could still be shown with distant fires, searchlights and
 zeppelins over other districts that cost little.

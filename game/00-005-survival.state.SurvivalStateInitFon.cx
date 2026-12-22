@@ -416,9 +416,9 @@ void main() {
 			"",
 	}
 	survivalState.shared.leninLines = [3]str{
-			"[LENIN LINE 1, NEEDS SYNTH 00012]",
-			"[LENIN LINE 2, NEEDS SYNTH 00012]",
-			"[LENIN LINE 3, NEEDS SYNTH 00012]",
+			"[LENIN LINE 1, NEEDS DECISION 00012]",
+			"[LENIN LINE 2, NEEDS DECISION 00012]",
+			"[LENIN LINE 3, NEEDS DECISION 00012]",
 	}
 	survivalState.shared.foodNames = [4]str{
 			"MERRIWELL PORK AND BEANS",

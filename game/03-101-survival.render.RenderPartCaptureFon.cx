@@ -6,7 +6,7 @@ import "state"
 import "sys/gl"
 
 // RenderPartCaptureFon adds the cube of a part to the capture instead of
-// drawing it, a cold branch of RenderPartDrawFon (R14 exception, Synth 6987).
+// drawing it, a cold branch of RenderPartDrawFon (R14 exception, message 6987).
 func RenderPartCaptureFon(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
 	global state.survivalState
 	ptc := f32.cos(tz)

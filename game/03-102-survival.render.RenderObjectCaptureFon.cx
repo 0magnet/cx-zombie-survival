@@ -3,7 +3,7 @@ package render
 import "state"
 
 // RenderObjectCaptureFon keeps the object place for the capture. It is a
-// cold branch of RenderObjectSetFon kept apart (R14 exception, Synth 6987).
+// cold branch of RenderObjectSetFon kept apart (R14 exception, message 6987).
 func RenderObjectCaptureFon(x f32, y f32, z f32, yaw f32, pitch f32, roll f32) {
 	global state.survivalState
 	state.survivalState.shared.capture.x = x

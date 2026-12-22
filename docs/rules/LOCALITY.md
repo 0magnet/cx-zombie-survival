@@ -1,6 +1,6 @@
-# Locality review of v8 (Synth 6919, 2026-12-17)
+# Locality review of v8 (message 6919, 2026-12-17)
 
-Synth asked (trading chat 6919) for constants to be merged into a few
+The designer asked (trading chat 6919) for constants to be merged into a few
 Global prefixed settings groups, for a constant with one user to live at
 that user, and for a review of the whole v8 tree for locality: code and
 data used together live together, and a thing is global only when it is

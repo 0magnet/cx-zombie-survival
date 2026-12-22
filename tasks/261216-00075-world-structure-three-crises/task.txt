@@ -2,11 +2,11 @@
 
 - Status: open, design recorded, not built in v7
 - Version: v8
-- Kind: design (Synth's direction)
+- Kind: design (requested direction)
 
 Decision
 
-Synth, trading chat 6744, sets the world structure. The game is open
+Requested, trading chat 6744, sets the world structure. The game is open
 world (6742, task 00074) with three crises, each worse than the last:
 
 1. Early game: the zombie attack.
@@ -29,10 +29,10 @@ Notes
   on any existing game's mech or mech suited Hitler.
 - Killing the Lenin boss in the hall (task 00071) is what triggers the
   third crisis, so the hall stays an open world boss location.
-- Plan the v8 scope with Synth before building: moon base, carrier,
+- Plan the v8 scope with the designer before building: moon base, carrier,
   fighter, mech drop and the boss fight.
 
-The end of the late game crisis (Synth 6746, 6753)
+The end of the late game crisis (message 6746, 6753)
 
 After the Hitler clones are defeated and the drops stop, the player
 learns that Elon Musk staged the whole drop as an ad campaign for his
@@ -42,5 +42,5 @@ AI, Grok. The Grok mega bot then attacks the city and levels buildings
 The Musk the player meets is really Alex Karp wearing an Elon Musk
 mask. The player can shoot the mask off to reveal him.
 
-Names: Synth's, approved by the admin. This is satire in the open
+Names: the designer's, approved by the admin. This is satire in the open
 world crime game tradition.

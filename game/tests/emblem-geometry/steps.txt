@@ -1,4 +1,4 @@
-open /v9/index.html?scene=113&slow=64
+open /game/index.html?scene=113&slow=64
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 800
 eval ["prompt", "say", "crosshair"].forEach(i => { const e = document.getElementById(i); if (e) e.style.visibility = "hidden"; }); "ok"

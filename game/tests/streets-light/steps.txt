@@ -1,4 +1,4 @@
-open /v9/index.html?scene=13&fps
+open /game/index.html?scene=13&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 2500
 screenshot street

@@ -1,6 +1,6 @@
 package state
 
-// Untitled Zombie Game, v9. A working title until Synth names the game.
+// Untitled Zombie Game, v9. A working title.
 //
 // The scene argument starts the game in a set place, which the browser
 // tests use to drive each feature and take screenshots. See sceneLoad and sceneStartsInit.

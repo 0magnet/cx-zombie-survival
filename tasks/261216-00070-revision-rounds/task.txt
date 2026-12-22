@@ -6,7 +6,7 @@
 
 Problem or area
 
-Synth (6738): "send photos and do n rounds of revision, improvement."
+Request (6738): "send photos and do n rounds of revision, improvement."
 
 Plan
 

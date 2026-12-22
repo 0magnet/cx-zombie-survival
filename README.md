@@ -5,19 +5,16 @@ and drawn with WebGL in the browser. The title stands until the game gets a name
 
 Play it at https://0magnet.github.io/cx-zombie-survival/
 
-Each version is kept in its own folder and stays playable. `v1/CHANGES.md`
-says what v1 has, and `v2/CHANGES.md` to `v6/CHANGES.md` what v2 to v6
-changed and why.
+The source of the newest version is in `game/`. Each version is a git tag,
+`v0.0.1` for v1 to `v0.0.9` for v9, and stays playable at its own address,
+such as https://0magnet.github.io/cx-zombie-survival/v1/. `CHANGES.md` in
+`game/` says what the version changed and why.
 
 ## Running it locally
 
-Serve the repository folder with any static file server and open `v9/`.
-With the skywire CLI:
-
-    skywire cli util serve -a 127.0.0.1:8080 .
-
-Then open http://localhost:8080/v9/. `?fps` shows the frame rate in the
-log. `?slow=N` runs the game N times slower, for frame by frame
+Serve the repository folder with any static file server and open `game/` in
+the browser, for example http://localhost:8080/game/. `?fps` shows the frame
+rate in the log. `?slow=N` runs the game N times slower, for frame by frame
 screenshots. `?scene=N` starts a test scene:
 
 | N | scene |
@@ -97,9 +94,21 @@ screenshots. `?scene=N` starts a test scene:
 
 v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94, v8 scenes 0 to 108, v9 scenes 0 to 113.
 
+## Releasing a version
+
+1. Finish the work in `game/`, run the tests, and put the version number in
+   `game/index.html`, `game/CHANGES.md` and the save key of `game/game.js`.
+2. Add the version to `index.html` and commit.
+3. Tag the commit with the next last number, `git tag -a v0.0.N -m "Untitled
+   Zombie Game vN"`, and push both, `git push origin main v0.0.N`.
+
+The workflow `.github/workflows/pages.yml` then builds the site with
+`scripts/site.sh`: the top page, `game/` of main at `/game/`, and every tag
+`v0.0.N` at `/vN/`. Tags are never moved or deleted.
+
 ## Tests
 
-`v7/tests/`, `v8/tests/` and `v9/tests/` hold a test per scene for the browser test driver in the
+`game/tests/` holds a test per scene for the browser test driver in the
 [CX playground](https://github.com/skycoin/skycoin-cx-playground)
 (`browsertest`). Each test drives the scene with key presses and checks the
 events the game prints.
@@ -111,13 +120,10 @@ is the `.cx` files.
 
 ## Sign texts
 
-The protest sign texts are one marked list in
-`v6/03-37-survival.render.signs.SignTexts.cx`, and the made up neon sign
-names are in `v6/03-38-survival.render.signs.NeonTexts.cx`. The v6 story
-texts, the Lenin lines and the goal lines that wait for Synth are marked
-lists in `v6/12-089-survival.site.coast.StoryLines.cx`,
-`v6/12-090-survival.site.coast.LeninLines.cx` and
-`v6/12-091-survival.site.coast.GoalLines.cx`.
+The protest sign texts, the made up neon sign names, the story texts, the
+Lenin lines and the goal lines are marked lists in
+`game/00-005-survival.state.SurvivalStateInitFon.cx`. The ones that await
+decisions are placeholders.
 
 ## Screenshots
 
@@ -126,7 +132,7 @@ for v2, `v3-*.png` for v3, `v4-*.png` for v4, `v5-*.png` for v5, `v6-*.png` for 
 
 ## Tasks
 
-`tasks/` holds the improvement loop Synth asked for in 6712: a folder per
+`tasks/` holds the improvement loop requested in 6712: a folder per
 problem or area for improvement found in a review, its status and its
 result in a plain text `task.txt`, named `yymmdd-NNNNN-name`, and
 `tasks/CHANGELOG.txt`, the change list.
@@ -139,8 +145,7 @@ apply to the version in progress.
 
 ## Code rules
 
-From v8 on the code follows Synth's rules in `docs/rules/` (rules,
+From v8 on the code follows the designer's rules in `docs/rules/` (rules,
 naming, checklist, refactor plan); `AGENTS.md` sums them up.
-`scripts/scan.sh v8` finds the violations and `tasks/INDEX.txt` lists the
-task folder for each. v8 is a work in progress and not linked from the
-top page yet.
+`scripts/scan.sh game` finds the violations and `tasks/INDEX.txt` lists the
+task folder for each.

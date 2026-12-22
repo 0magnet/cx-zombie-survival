@@ -1,6 +1,6 @@
 00009 What "dsm mstic" means in 6672
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v4
 - Kind: design question
 

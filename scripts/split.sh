@@ -7,7 +7,7 @@
 # globals, then functions with every callee before its callers. FF has
 # three digits in a system of more than 99 files. Names inside the files
 # do not change. The old task comments are dropped; sweep.sh puts them
-# back. Synth 6886.
+# back. Message 6886.
 set -eu
 dir=$1
 root=$(cd "$(dirname "$0")/.." && pwd)

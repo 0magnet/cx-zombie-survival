@@ -1,19 +1,19 @@
 00074 Open world: no story, no ending
 
-- Status: open, design decision recorded, removal needs a plan with Synth
+- Status: open, design decision recorded, removal needs a plan with the designer
 - Version: v8 or later
-- Kind: design (Synth's direction)
+- Kind: design (requested direction)
 
 Decision
 
-Synth, trading chat 6742, word for word:
+Requested, trading chat 6742, word for word:
 
     no story; no ending; its open world
 
 From v7 on the Lenin hall is an open world location with a boss fight,
 not an ending. v7 adds no ending scene and no story text there. The
 story placeholders already in the game stay as they are until the
-removal is planned with Synth.
+removal is planned with the designer.
 
 What would go
 

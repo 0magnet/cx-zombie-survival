@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 2026-12-16)
+- Kind: feature (requested, 2026-12-16)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth: glider upgrades found at the military base: a machine gun and missiles.
+Requested: glider upgrades found at the military base: a machine gun and missiles.
 
 Plan
 

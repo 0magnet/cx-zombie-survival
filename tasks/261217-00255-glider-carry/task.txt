@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 2026-12-16)
+- Kind: feature (requested, 2026-12-16)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth: a way to pick up the glider and move it.
+Requested: a way to pick up the glider and move it.
 
 Plan
 

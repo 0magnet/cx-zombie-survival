@@ -1,6 +1,6 @@
 00054 Where the secret base is
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v6
 - Kind: design question
 
@@ -14,5 +14,5 @@ it lies there at all is open.
 
 Plan
 
-Ask Synth. The placeholder texts are storyLines[3] and
+Ask for a decision. The placeholder texts are storyLines[3] and
 storyLines[4] in v6/coast.cx.

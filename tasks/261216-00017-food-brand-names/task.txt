@@ -1,6 +1,6 @@
 00017 Canned food names
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v4
 - Kind: design question
 
@@ -10,4 +10,4 @@ The made up can labels in foodNames (v4/clues.cx) are placeholders.
 
 Plan
 
-Replace them when Synth answers, or keep them if he approves.
+Replace them when that is decided, or keep them if he approves.

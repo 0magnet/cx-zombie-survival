@@ -2,7 +2,7 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth 6746)
+- Kind: feature (message 6746)
 
 Problem or area
 

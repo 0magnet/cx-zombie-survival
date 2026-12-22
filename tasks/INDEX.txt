@@ -89,7 +89,7 @@ Other tasks (bugs, features)
 - 261216-00074-open-world-no-story: Open world: no story, no ending
 - 261216-00075-world-structure-three-crises: World structure: three escalating crises
 - 261216-00076-building-destruction: Buildings that break, collapse and leave rubble
-- 261217-00230-rig-purpose: The oil rig does nothing (design, Synth picks)
+- 261217-00230-rig-purpose: The oil rig does nothing (design, awaiting a decision)
 - 261217-00233-rule-numbered-files: Rule R18: numbered files, import order, no cycles
 - 261217-00234-system-call-cycles: Calls between systems in both directions
 - 261217-00249-base-higher-ground: Raise the military base onto higher ground

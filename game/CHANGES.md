@@ -1,6 +1,6 @@
 # v9 changes
 
-v9 is a copy of v8 that adds Synth's combat and save tasks 00273 to
+v9 is a copy of v8 that adds the designer's combat and save tasks 00273 to
 00276: player shots with a tracer and impact effects, enemy shots that
 fly and can be dodged with a hit marker on the HUD, enemy aim in a cone
 that widens with distance, and save booths that the player respawns at.
@@ -49,7 +49,7 @@ interleaved runs: scene 0 35 against 36, scene 60 25 against 26, scene 75
 
 ## Emblem orientation (task 00277)
 
-Synth asked whether the hammer and sickle is upside down. The banners,
+The designer asked whether the hammer and sickle is upside down. The banners,
 the flags, the tanks, the hall and the zeppelin's belly all show it the
 right way round: the hammer's head at the upper left, the sickle's
 handle at the lower left and its blade round the right. Two places were
@@ -71,7 +71,7 @@ the zeppelin and rally models, so they add no draw calls.
 
 ## Emblem geometry (task 00279)
 
-Synth said the hammer sat too high and the emblem had bad geometry: the
+The designer said the hammer sat too high and the emblem had bad geometry: the
 hammer should be centred, at 45 degrees, and cross the sickle's blade
 at 45 degrees. The shared emblem is now an exact construction on one
 circle of radius R round the emblem centre, so every banner, flag,
@@ -130,7 +130,7 @@ boxes now skip the two capture calls outside a bake.
 
 ## Traditional emblem (task 00280)
 
-Synth rejected the construction of task 00279 ("The crescent should be
+The designer rejected the construction of task 00279 ("The crescent should be
 the circle"). The shared emblem now follows the standard hammer and
 sickle of the 1923-1991 flag.
 

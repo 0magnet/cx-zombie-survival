@@ -1,4 +1,4 @@
-open /v9/index.html?scene=36&slow=4
+open /game/index.html?scene=36&slow=4
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait-eval window.gameLines.some(l => l.startsWith("@ev panhit 1"))
 screenshot swing

@@ -11,5 +11,5 @@ speaks his lines nothing moves.
 
 Plan
 
-Once Synth answers 00012, give the figure a moving arm and head as parts
+Once task 00012 is decided, give the figure a moving arm and head as parts
 on top of the baked body, timed with his lines.

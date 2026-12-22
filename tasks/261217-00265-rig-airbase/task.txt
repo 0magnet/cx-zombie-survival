@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 6867)
+- Kind: feature (requested, 6867)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth (6867): the gunships, attack helicopters and VTOL tilt-rotor turboprop "flying death fortresses" take off from the oil platform. This answers task 00230 (what the rig is for).
+Request (6867): the gunships, attack helicopters and VTOL tilt-rotor turboprop "flying death fortresses" take off from the oil platform. This answers task 00230 (what the rig is for).
 
 Plan
 

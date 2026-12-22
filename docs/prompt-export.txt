@@ -5,8 +5,8 @@ Play v1: https://0magnet.github.io/cx-zombie-survival/v1/
 Play v2: https://0magnet.github.io/cx-zombie-survival/v2/
 v3 will be at https://0magnet.github.io/cx-zombie-survival/v3/ when it is live.
 
-This file holds every game prompt Synth sent in the trading chat, in time order.
-Each entry gives the message id and the UTC time. I kept Synth's words exactly as he wrote them, on lines that start with "| ".
+This file holds every game prompt the designer sent in the trading chat, in time order.
+Each entry gives the message id and the UTC time. I kept the designer's words exactly as he wrote them, on lines that start with "| ".
 The reply I sent follows each prompt, on lines that start with "> ". Where a later message changed the text above, a note in capitals names that message.
 The export holds 19 prompts, from 6609 to 6696. Messages 6601 to 6605 are about the game bench, and 6638 asked for screenshots of the CX OS, so the export leaves them out.
 
@@ -20,7 +20,7 @@ MESSAGE 6609, 2026-12-15 21:47:35 UTC
 | 
 | Player has radio and can bring out and change channels and sometimes can hear survivors. Screaming for a man to help them.
 
-Note. Synth used "GTA like" as a genre reference. The game uses its own name, characters, art and story.
+Note. The designer used "GTA like" as a genre reference. The game uses its own name, characters, art and story.
 
 MY REPLY TO 6609, 2026-12-15 21:48:02 UTC
 > I added the goal. The game will be an original zombie survival game written in CX, first person and 3D, and it will run in the browser on WebGL. It gets its own name, characters, art and story.
@@ -37,7 +37,7 @@ MY REPLY TO 6609, 2026-12-15 21:48:02 UTC
 MESSAGE 6610, 2026-12-15 21:47:38 UTC
 | Add task
 
-Note. Synth sent this 3 seconds after 6609, and my reply to 6609 answers it.
+Note. The designer sent this 3 seconds after 6609, and my reply to 6609 answers it.
 
 I sent no separate reply.
 
@@ -97,7 +97,7 @@ MY REPLY TO 6620, 2026-12-15 22:01:35 UTC
 
 SUPERSEDED BY 6624
 
-Message 6624 overruled this reply. The game now has the 1950s survivors and the girl boss type as Synth wrote them, as my reply to 6624 says.
+Message 6624 overruled this reply. The game now has the 1950s survivors and the girl boss type as the designer wrote them, as my reply to 6624 says.
 
 ------------------------------------------------------------
 MESSAGE 6622, 2026-12-15 22:02:07 UTC
@@ -242,7 +242,7 @@ MESSAGE 6670, 2026-12-16 00:04:41 UTC
 | 
 | Then command and conquer style rock music must play and soviet invasion begins with land invasion and mole tanks and soviet hammer and cross zepplelin bombing
 
-Note. Synth used "commander and conquer style" as a genre and tone reference. Every unit, name, logo, track and line in the game stays original. Synth wrote "hammer and cross", and message 6672 confirmed that he meant the hammer and sickle.
+Note. The designer used "commander and conquer style" as a genre and tone reference. Every unit, name, logo, track and line in the game stays original. The designer wrote "hammer and cross", and message 6672 confirmed that he meant the hammer and sickle.
 
 MY REPLY TO 6670, 2026-12-16 00:04:51 UTC
 > Added. The zombie generators and the zombie farm sit in the sewers. When the player destroys the farm, a hard rock battle track starts and the open invasion begins, with ground troops, mole tanks surfacing and zeppelins bombing the city. The Soviet army is led by a Lenin figure, in a loud cartoon cold war army style. The units, music and names will be our own and not copied from Command and Conquer. One question: you wrote hammer and cross on the zeppelins. Did you mean hammer and sickle?

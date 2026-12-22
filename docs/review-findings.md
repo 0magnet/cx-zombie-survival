@@ -84,7 +84,7 @@ for the finisher bug, and the README/CHANGES lines.
 
 The export is consistent. The supersede chains are marked correctly:
 
-- 6620 (survivor types) → the reply was overruled by 6624 (Synth sets the
+- 6620 (survivor types) → the reply was overruled by 6624 (the designer sets the
   creative direction) → 6626 (girl boss from 1950s propaganda posters,
   not a modern stereotype) → 6628 (red or blue hair, not pink).
 - 6670 "hammer and cross" → 6672 confirms hammer and sickle.
@@ -93,12 +93,12 @@ The export is consistent. The supersede chains are marked correctly:
   and moves the underground and the invasion to v4. The version scopes
   in `stage-plan.txt` predate this and need a pass to match.
 
-Open items for Synth (the design files carry the full lists):
+Open items for the designer (the design files carry the full lists):
 
 1. "dsm mstic" in 6672 — still unanswered. Systematic, or something else?
 2. The protest sign texts. v2 shows placeholders from the marked list in
-   `v2/signs.cx`; Synth writes them.
-3. The game's name. Synth left the game unnamed, and since 2026-12-18 it is called "Untitled Zombie Game" (trading chat 6992).
+   `v2/signs.cx`; the designer writes them.
+3. The game's name. The designer left the game unnamed, and since 2026-12-18 it is called "Untitled Zombie Game" (trading chat 6992).
 4. The Lenin figure: look, lines, and whether the game ends in a fight
    with him or another way.
 5. The version scopes after 6692: v4 = underground + invasion, v5 =

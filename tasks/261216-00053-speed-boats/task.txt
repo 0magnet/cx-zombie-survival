@@ -1,6 +1,6 @@
 00053 The speed boats
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v6
 - Kind: design question
 
@@ -13,4 +13,4 @@ the invaders chase it, and whether there should be more boats.
 
 Plan
 
-Ask Synth. The placeholder text is storyLines[1] in v6/coast.cx.
+Ask for a decision. The placeholder text is storyLines[1] in v6/coast.cx.

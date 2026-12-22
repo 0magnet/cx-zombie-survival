@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 2026-12-16)
+- Kind: feature (requested, 2026-12-16)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth: enemies that don't see the player patrol or wander on patrol routes. Zombies wander randomly.
+Requested: enemies that don't see the player patrol or wander on patrol routes. Zombies wander randomly.
 
 Plan
 

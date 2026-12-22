@@ -1,6 +1,6 @@
 # Functions R14 would inline but that stay apart (RULES.md, R14 exceptions).
 # One name a line, then why. A call to a big function costs about 10 us
 # more in the browser cx, so a cold branch of a function that runs many
-# times a frame stays out of it (Synth 6987, by his default).
+# times a frame stays out of it (message 6987, by his default).
 RenderPartCaptureFon	cold branch of RenderPartDrawFon, which runs for every part drawn
 RenderObjectCaptureFon	cold branch of RenderObjectSetFon, which runs for every object drawn

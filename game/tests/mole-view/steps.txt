@@ -1,4 +1,4 @@
-open /v9/index.html?scene=99&fps
+open /game/index.html?scene=99&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 300
 screenshot mole

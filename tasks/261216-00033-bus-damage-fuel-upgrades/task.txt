@@ -11,9 +11,9 @@ forever. The glider has fuel; the bus does not.
 
 Plan
 
-Decide with task 00021 (Synth) before adding bus health, fuel and the
+Decide with task 00021 (needs a decision) before adding bus health, fuel and the
 next upgrades (ram plow, roof hatch).
 
 Result
 
-Damage done in v5 (0339d72): the bus has 100 health, the window plates halve damage, and a wrecked bus (@ev bus wrecked) throws the driver out and cannot be mounted. Test v5/tests/bus-bomb (72). Fuel and further upgrades stay open until Synth answers task 00021.
+Damage done in v5 (0339d72): the bus has 100 health, the window plates halve damage, and a wrecked bus (@ev bus wrecked) throws the driver out and cannot be mounted. Test v5/tests/bus-bomb (72). Fuel and further upgrades stay open until that is decided task 00021.

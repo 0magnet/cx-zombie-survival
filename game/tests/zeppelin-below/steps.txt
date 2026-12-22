@@ -1,4 +1,4 @@
-open /v9/index.html?scene=77&fps
+open /game/index.html?scene=77&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 2600
 screenshot below

@@ -1,6 +1,6 @@
 package state
 
-// Street protest groups from Synth's design: satire in 1950s style. Each
+// Street protest groups from the requested design: satire in 1950s style. Each
 // group marches round a loop of streets with picket signs, through the
 // apocalypse, and the zombies pass them by. The sign texts are the list in
 // signs.cx. Marchers are drawn in the poster material, flat colors with
@@ -10,7 +10,7 @@ const NpcProtestGroupMax i32 = 2
 const NpcProtestMarcherPerGroup i32 = 5
 const NpcProtestMarcherMax i32 = 10
 
-// Survivors from Synth's design.
+// Survivors from the requested design.
 //
 // The panicky type: she runs, stops, screams and swings her frying pan in
 // bursts, and follows the player once found.

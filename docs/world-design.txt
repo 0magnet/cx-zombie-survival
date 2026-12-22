@@ -1,11 +1,11 @@
 CX ZOMBIE SURVIVAL, WORLD DESIGN
 
-This file sorts the game design under the headings Synth gave in message 6666, in his order. Message 6668 added the underground and message 6670 added the open invasion, so the file gives each one its own section after the speed boats.
+This file sorts the game design under the headings the designer gave in message 6666, in his order. Message 6668 added the underground and message 6670 added the open invasion, so the file gives each one its own section after the speed boats.
 
 Each section has three parts.
-1. DECIDED lists only what Synth said. It quotes him or stays close to his words, and it gives the message id.
-2. PROPOSED lists options that fill out the world, because Synth asked for that in 6666. Each proposal has a code in brackets, such as [U3]. Synth sets the creative direction (6624), so every proposal is an option for him to accept, change or drop. None of them is a decision.
-3. OPEN QUESTIONS lists what Synth still needs to decide.
+1. DECIDED lists only what the designer said. It quotes him or stays close to his words, and it gives the message id.
+2. PROPOSED lists options that fill out the world, because that was requested in 6666. Each proposal has a code in brackets, such as [U3]. The designer sets the creative direction (6624), so every proposal is an option for him to accept, change or drop. None of them is a decision.
+3. OPEN QUESTIONS lists what the designer still needs to decide.
 
 Some sections also say what v1 and v2 already built. The game is at https://0magnet.github.io/cx-zombie-survival/ and the companion file zombie-prompt-export.txt holds every prompt word for word.
 
@@ -15,21 +15,21 @@ THEMES
 DECIDED
 - The game is a zombie survival game with crafting, where the player saves "waifu survivors" (6609).
 - "Its satire about 1950s american society" (6622). "its not a joke" (6622).
-- Synth sets the tone, theme and milieu. The model codes the requirements and is not the creative director (6624).
+- The designer sets the tone, theme and milieu. The model codes the requirements and is not the creative director (6624).
 - The girl boss type comes from 1950s propaganda posters and the media portrayal of the post World War II women's movement. It is not a modern stereotype (6626).
 - The story frame is that "The zombie attack was distraction from secret underground soviet invasion" (6668).
 - The Soviet army is "commander and conquer style and led by lenin" (6670). The game shows it as a loud cartoon army led by a Lenin figure, as 1950s Red Scare satire.
-- Synth named a real game series as a genre and tone reference only. Every unit, name, logo, character, music track and line in this game is original, and nothing comes from that series.
+- The designer named a real game series as a genre and tone reference only. Every unit, name, logo, character, music track and line in this game is original, and nothing comes from that series.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [T1] The satire targets 1950s Red Scare culture. Every adult in the game blames the communists, and the story proves them right.
 - [T2] The art follows the poster style that v2 already uses, with two tone light, halftone dots and ink outlines. Billboards and shop signs use made up 1950s brands and products.
-- [T3] A cheerful 1950s announcer reads civil defense bulletins on one radio channel. He tells people to stay calm while the city falls. Synth writes or approves every bulletin text.
+- [T3] A cheerful 1950s announcer reads civil defense bulletins on one radio channel. He tells people to stay calm while the city falls. The designer writes or approves every bulletin text.
 - [T4] The story moves in four acts. Act 1 is survival in the city. Act 2 gathers clues in the suburbs and the countryside. Act 3 goes into the sewers to the zombie farm. Act 4 is the open invasion and the push to the secret base.
 
 OPEN QUESTIONS
 - What is the game's name? It is "Untitled Zombie Game" for now (trading chat 6992, 2026-12-18).
-- What does the Lenin figure look like and say? His lines are Synth's to write.
+- What does the Lenin figure look like and say? His lines are the designer's to write.
 - How does the game end?
 
 
@@ -41,7 +41,7 @@ DECIDED
 - The journey goes through "city and urban and rural" (6609).
 - The time is 1950s America (6622).
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [S1] The game uses one made up American port city on a bay. The coast gives the coves, the oil rig and the speed boats a place on the map.
 - [S2] A river runs from the countryside through the suburbs to the bay. The player can follow it by boat or on foot.
 - [S3] The story takes place over a few days. Night makes zombies harder to see and makes the radio clearer, so night is the best time to find survivors.
@@ -54,7 +54,7 @@ OPEN QUESTIONS
 
 AREAS
 
-The map runs from the city to the suburbs and then to the countryside. This section keeps Synth's order from 6666, which is Urban, Rural, Suburban.
+The map runs from the city to the suburbs and then to the countryside. This section keeps the designer's order from 6666, which is Urban, Rural, Suburban.
 
 URBAN
 
@@ -62,7 +62,7 @@ DECIDED
 - The player starts in the city on a skyscraper roof with a knife and a pistol, and an axe lies on the roof (6609).
 - v1 and v2 already have a city block of 1950s streets and a gas station with a box of rounds. They also have a workbench, protest marches and the girl boss with red hair.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [U1] Downtown towers have rooftop fuel depots. The player can set the glider down there, get fuel and find supplies.
 - [U2] A department store holds food, clothes, frying pans and parts. Zombie shoppers fill the floors.
 - [U3] A police precinct holds pistol rounds, a shotgun and a city map. The map marks the metro lines and the sewer mains.
@@ -71,14 +71,14 @@ PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
 - [U6] Metro entrances and manholes lead underground. Something has pushed some manhole covers up from below, and the player can see this as the first clue to the invasion.
 
 OPEN QUESTIONS
-- Does Synth want some of these city places before the others?
+- Does the designer want some of these city places before the others?
 
 RURAL
 
 DECIDED
 - The journey ends in the countryside, "rural" (6609).
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [R1] Farms hold fresh food, tractor fuel and tools. Farmers who hold out in a barn are survivors to rescue.
 - [R2] A crop duster airfield holds glider fuel and a spare glider engine.
 - [R3] Fields show large round holes with fresh dirt around them. The holes are where Soviet mole tanks came up, and each one leads down to a tunnel.
@@ -91,10 +91,10 @@ OPEN QUESTIONS
 SUBURBAN
 
 DECIDED
-- Synth named suburban areas as a heading (6666).
+- The designer named suburban areas as a heading (6666).
 - v2 already has the first stretch of outskirts east of the city. It has houses, a diner, a motel, a hardware store, a lumber yard, a water tower and the girl boss with blue hair.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [B1] Rows of identical houses line each street, and each house has a backyard bomb shelter. Shelters hold canned food, water and sometimes survivors.
 - [B2] One family's bomb shelter breaks into a Soviet tunnel, so it is a hidden way underground.
 - [B3] A drive-in theater plays 1950s newsreels on a loop. One reel shows a short clip of a mole tank, which is a clue.
@@ -108,9 +108,9 @@ OPEN QUESTIONS
 THE BATTLE BUS
 
 DECIDED
-- Synth named "the battle buss" (6666). He gave no details yet.
+- The designer named "the battle buss" (6666). He gave no details yet.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [BB1] The battle bus is a 1950s school bus that the player finds in a depot and armors at a workbench.
 - [BB2] The player drives it. It carries rescued survivors between areas and works as a moving base with a workbench and a bed.
 - [BB3] Upgrades come in tiers. Tier 1 adds steel plates on the windows. Tier 2 adds a plow on the front. Tier 3 adds a roof gun that a companion fires.
@@ -126,16 +126,16 @@ OPEN QUESTIONS
 MILITARY BASES
 
 DECIDED
-- Synth named military bases as a heading (6666).
-- The soldiers at the base say these lines, exactly as Synth wrote them (6668).
+- The designer named military bases as a heading (6666).
+- The soldiers at the base say these lines, exactly as the designer wrote them (6668).
   "damn communists"
   "i know its the communists"
   "zombies dont just attack by themselves"
   "i know this is a trap"
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [M1] An Army base sits at the city edge behind fences and sandbags. Part of it is overrun.
-- [M2] The soldiers hold the gate and fight zombies. They say Synth's four lines at random while they fight.
+- [M2] The soldiers hold the gate and fight zombies. They say the designer's four lines at random while they fight.
 - [M3] The base offers rounds, rations, a shotgun and flares. The player earns them with jobs, such as clearing the motor pool or bringing back a lost codebook.
 - [M4] The base has a seismograph that records the tremors. Its paper trace points the player to the tunnel routes.
 - [M5] The base radio room gives the player the military radio channel, which carries squad reports.
@@ -150,9 +150,9 @@ OPEN QUESTIONS
 PIRATE/REBEL COVES
 
 DECIDED
-- Synth named "Pirate/rebel coves" (6666). He gave no details yet.
+- The designer named "Pirate/rebel coves" (6666). He gave no details yet.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [C1] Smugglers run hidden coves along the bay. They give fuel, rounds and boat parts in exchange for food and salvage.
 - [C2] The coves keep speed boats, so the player gets the first boat there.
 - [C3] The smugglers know the sewer outflow pipes that open into the bay. They sell a map of them, and the map leads into the underground.
@@ -160,16 +160,16 @@ PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
 
 OPEN QUESTIONS
 - Are pirates and rebels one group or two?
-- Who are the rebels, and what do they want? Synth decides this.
+- Who are the rebels, and what do they want? The designer decides this.
 - Are they traders, enemies or both?
 
 
 MILITARY SQUADS WANDERING
 
 DECIDED
-- Synth named "Miltary squads wandering" (6666). He gave no details yet.
+- The designer named "Miltary squads wandering" (6666). He gave no details yet.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [W1] Squads of four to six soldiers patrol the roads on foot or in a truck and fight zombies they meet.
 - [W2] The player hears their reports on the military radio channel and can follow them to a fight.
 - [W3] A squad that loses a fight drops rounds, grenades and field notes.
@@ -183,20 +183,20 @@ OPEN QUESTIONS
 PROTESTERS
 
 DECIDED
-- Synth wants groups that hold protests in the street with signs during the zombie apocalypse, as satire (6630).
+- The designer wants groups that hold protests in the street with signs during the zombie apocalypse, as satire (6630).
 - The groups follow the same 1950s style as the rest of the game.
 - v2 already has groups that march loops with 1950s style signs. The sign texts are placeholders in one marked list at the top of v2/signs.cx.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [P1] The marchers chant and make noise, so zombies come to them. The player can use a march to pull zombies away from a building.
 - [P2] A march that gets overrun leaves marchers to rescue.
 - [P3] Each area has its own protest group with its own signs.
 
 OPEN QUESTIONS
-- Synth writes every sign text. The signs show these placeholders until he does.
-  SIGN TEXT 1, Synth to write
-  SIGN TEXT 2, Synth to write
-  SIGN TEXT 3, Synth to write
+- The designer writes every sign text. The signs show these placeholders until he does.
+  SIGN TEXT 1, to be written
+  SIGN TEXT 2, to be written
+  SIGN TEXT 3, to be written
 - What does each group protest?
 - Can the player rescue marchers?
 
@@ -206,14 +206,14 @@ WAIFUS IN DISTRESS
 DECIDED
 - The player saves "waifu survivors" (6609).
 - On the radio the player can "sometimes can hear survivors. Screaming for a man to help them" (6609).
-- Synth wrote that women "scream and run from zombIes and have frying pans and are dress like 1950s stereo types". He wrote that they "attack zombie. Run. Stop. Attack. Scream. Attack." He also wrote that they "follow player. If found" (6620).
-- Synth wrote that the "girl boss" waifus "scream 'you wont oppress me'" and charge "like viking" at any zombie in sight, but only in the player's view. He wrote that they "refuse to follow player and do opposite of what they ask" (6620).
+- The designer wrote that women "scream and run from zombIes and have frying pans and are dress like 1950s stereo types". He wrote that they "attack zombie. Run. Stop. Attack. Scream. Attack." He also wrote that they "follow player. If found" (6620).
+- The designer wrote that the "girl boss" waifus "scream 'you wont oppress me'" and charge "like viking" at any zombie in sight, but only in the player's view. He wrote that they "refuse to follow player and do opposite of what they ask" (6620).
 - The girl boss has red or blue hair, not pink (6628).
 - The girl boss comes from 1950s propaganda posters and period media (6626).
 - v1 already has the panicky survivor with a frying pan. v2 adds two girl bosses with red and blue hair in the 1950s poster style.
-- The art stays non-sexual. That rule is a production rule and not a choice by Synth.
+- The art stays non-sexual. That rule is a production rule and not a choice by the designer.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [D1] Each radio channel holds one call for help. A rescue starts on the radio and ends at the place the voice comes from.
 - [D2] Survivors hide in places they cannot leave. Examples are a stuck elevator, a diner kitchen, a car on a roof, a bomb shelter and a metro carriage.
 - [D3] Each rescued survivor has one skill. A cook turns raw food into meals. A mechanic repairs the battle bus. A radio operator lets the player hear calls from farther away.
@@ -229,9 +229,9 @@ OPEN QUESTIONS
 THE OIL RIG PMC BASE
 
 DECIDED
-- Synth named "The oil rig PMC base" (6666). PMC means private military company. He gave no details yet.
+- The designer named "The oil rig PMC base" (6666). PMC means private military company. He gave no details yet.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [O1] An oil company owns a rig out in the bay and hires a private military company to guard it.
 - [O2] The player reaches the rig by speed boat or by glider. The guards use guns on boats that come close.
 - [O3] The rig holds the largest fuel store in the game, which the glider, the bus and the boats all need.
@@ -246,9 +246,9 @@ OPEN QUESTIONS
 THE SPEED BOATS
 
 DECIDED
-- Synth named "The speed boats" (6666). He gave no details yet.
+- The designer named "The speed boats" (6666). He gave no details yet.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [SB1] The player drives 1950s wooden speed boats. The marina and the coves keep them.
 - [SB2] A boat needs fuel and carries the player and up to two survivors.
 - [SB3] Boats reach the coves, the oil rig and the sewer outflow pipes on the bay shore.
@@ -265,9 +265,9 @@ DECIDED
 - It has "soviet underground mole tanks" (6668).
 - "The zombie attack was distraction from secret underground soviet invasion" (6668).
 - It includes "metro and sewers and tunnel system" (6668).
-- Synth wrote that "the zombie generators are in sewers" (6670). The zombie farm is there too (6670).
+- The designer wrote that "the zombie generators are in sewers" (6670). The zombie farm is there too (6670).
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [UG1] The underground has four layers. The metro is on top, the sewers come next, the Soviet tunnels are below, and the secret base is at the bottom.
 - [UG2] The metro has stations with 1950s tiles, stalled trains and maintenance rooms. Some stations are safe rooms where survivors hide.
 - [UG3] The sewers are dark and partly flooded. The player needs a flashlight, and the outflow pipes connect the sewers to the bay and the coves.
@@ -280,26 +280,26 @@ PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
 
 OPEN QUESTIONS
 - Can the player drive a mole tank?
-- Does the player meet Soviet soldiers, and do they talk? Any lines they say are Synth's to write.
+- Does the player meet Soviet soldiers, and do they talk? Any lines they say are the designer's to write.
 - Is the secret base under the city, under the bay or under the countryside?
 
 
 THE INVASION
 
 DECIDED
-- Synth wrote that "If player destroys zombie farm", then "rock music must play and soviet invasion begins" (6670).
+- The designer wrote that "If player destroys zombie farm", then "rock music must play and soviet invasion begins" (6670).
 - The invasion comes as a "land invasion", with "mole tanks", and with "soviet hammer and cross zepplelin bombing" (6670).
-- Synth confirmed with "yes super commie" that the zeppelins carry the hammer and sickle (6672).
-- The music is a hard rock battle track in the style Synth named (6670). The track is original.
+- The designer confirmed with "yes super commie" that the zeppelins carry the hammer and sickle (6672).
+- The music is a hard rock battle track in the style the designer named (6670). The track is original.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [IN1] The farm is the one trigger. The music starts the moment the farm falls, and the player climbs out of the sewers into a city under attack.
 - [IN2] In the city, zeppelins drop bombs on the streets and towers. Some rooftops catch fire, so the glider has fewer safe places to come down.
 - [IN3] In the suburbs, mole tanks come up through lawns and roads and unload troops. The bomb shelters become places to hide from the bombs.
 - [IN4] In the countryside, columns of tanks and trucks move in along the roads. The farms and the church come under fire.
 - [IN5] On the coast, the oil rig guards and the smugglers fight the invasion. The player can help them or slip past them.
 - [IN6] New enemies arrive. Soviet foot soldiers carry rifles. Mole tanks come up from below and drop troops. Armored trucks block roads. Zeppelins drop bombs from above. Zombies still roam, but their numbers fall because the player destroyed the farm.
-- [IN7] The Army base and the wandering squads join the fight. The soldiers say Synth's four lines with more force now, because they were right.
+- [IN7] The Army base and the wandering squads join the fight. The soldiers say the designer's four lines with more force now, because they were right.
 - [IN8] The player's goal changes. The player takes rescued survivors to safety and brings down zeppelins with the base's guns or the battle bus gun. Then the player rides a captured mole tank or walks the tunnels down to the secret base.
 
 OPEN QUESTIONS
@@ -311,10 +311,10 @@ OPEN QUESTIONS
 FOOD
 
 DECIDED
-- Synth named food as a heading (6666). He gave no details yet.
+- The designer named food as a heading (6666). He gave no details yet.
 - The player gets health back from finishers on low health zombies (6616).
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [F1] Food is 1950s canned goods with made up brands, such as canned meat, beans, peaches, soup and gelatin salad.
 - [F2] The diner and the farms give hot meals. A hot meal restores more health than a can.
 - [F3] Food restores health slowly, so finishers stay the fast way to heal.
@@ -333,7 +333,7 @@ DECIDED
 - Companions can get three tiers of frying pan. The basic one is normal, the second has spikes and blades, and the third is like a chainsaw (6620).
 - v1 and v2 already have a box of pistol rounds, plus cloth, bottles, bandages, blades, a motor and a saw chain for crafting.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [I1] A flashlight lets the player see in the sewers and tunnels.
 - [I2] A gas mask lets the player go through sewer gas.
 - [I3] Gas cans carry fuel for the glider, the bus and the boats.
@@ -356,7 +356,7 @@ DECIDED
 - The radio shows no direction. The player turns, and the volume and static show the direction (6614).
 - v1 already has the radio. R takes it out, T changes the channel, and channel 3 has a survivor.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [RA1] The channels hold survivor calls, the military channel, the announcer and the numbers broadcast.
 
 GLIDER
@@ -365,26 +365,26 @@ DECIDED
 - The player can take a motorized hang glider from the skyscraper roof, and the glider has limited fuel (6609).
 - v1 and v2 already have the glider. It flies, its fuel runs out, and it comes down to the ground.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [GL1] The player can get more glider fuel at the rooftop depots and the crop duster airfield.
 
 PARKOUR
 
 DECIDED
-- Synth wrote that the game "Must include parcour", with wall running (6616).
+- The designer wrote that the game "Must include parcour", with wall running (6616).
 - v1 and v2 already have the vault, the wall run and the slide, and v2 has a test for each one.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [PK1] Metro platforms, sewer pipes and fire escapes add more places to climb.
 
 COMBAT AND FINISHERS
 
 DECIDED
-- The player uses jump kicks, slide kicks, wall runs and fist punches, in Synth's words "Karate action and parcour" (6616).
-- The player gets health back with E on low health enemies. Synth listed first person finishers such as "ripping head off with bare hands or ripping heart out or tearing arm off and hitting them with it" (6616).
+- The player uses jump kicks, slide kicks, wall runs and fist punches, in the designer's words "Karate action and parcour" (6616).
+- The player gets health back with E on low health enemies. The designer listed first person finishers such as "ripping head off with bare hands or ripping heart out or tearing arm off and hitting them with it" (6616).
 - v1 and v2 already have five finishers. They take off the head, the heart, an arm or the jaw, and one is a stomp on the head.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [CF1] Soldier zombies and tunnel zombies get finishers in the same first person style.
 
 COMPANIONS AND FRYING PAN TIERS
@@ -394,7 +394,7 @@ DECIDED
 - The player can give companions three tiers of frying pan (6620).
 - v2 already has orders and pans. G and H give orders, and E gives a pan to a companion.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [CP1] A companion's pan breaks after heavy use, so the player crafts a new one.
 
 CRAFTING
@@ -403,7 +403,7 @@ DECIDED
 - The game has crafting (6609).
 - v2 already has workbenches that make bandages and the tier 2 and tier 3 pans.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [CR1] The bus workbench makes armor plates, and the base workbench makes flares and gas mask filters.
 
 VERSIONS
@@ -412,8 +412,8 @@ DECIDED
 - The game grows as v1, v2 and v3 by recursive improvement, and the repo keeps each version for reference (6612).
 - v1 is live, and v2 is in progress in the repo. Each version stays playable.
 
-PROPOSED, FOR SYNTH TO ACCEPT OR CHANGE
+PROPOSED, TO ACCEPT OR CHANGE
 - [VP1] The stage plan in zombie-stage-plan.txt lists what each version adds and how I check it.
 
 OPEN QUESTIONS
-- Does Synth agree with the version scopes in the stage plan?
+- Does the designer agree with the version scopes in the stage plan?

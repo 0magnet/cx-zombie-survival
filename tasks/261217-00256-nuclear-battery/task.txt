@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 2026-12-16)
+- Kind: feature (requested, 2026-12-16)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth: a nuclear battery in the sewer powers the zombie vat. Taking it gives the glider unlimited fuel, vector thrust and a hover mode.
+Requested: a nuclear battery in the sewer powers the zombie vat. Taking it gives the glider unlimited fuel, vector thrust and a hover mode.
 
 Plan
 

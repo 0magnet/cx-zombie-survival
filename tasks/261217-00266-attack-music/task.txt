@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 6867)
+- Kind: feature (requested, 6867)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth (6867) wants "America, Fuck Yeah" (Team America) during the attack. That song is copyrighted, so its lyrics and melody are not copied.
+The designer (6867) wants "America, Fuck Yeah" (Team America) during the attack. That song is copyrighted, so its lyrics and melody are not copied.
 
 Plan
 

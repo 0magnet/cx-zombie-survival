@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 6867)
+- Kind: feature (requested, 6867)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth (6867): the torch march first circles, then goes into the street and marches. The rally is a static crowd today (rally.cx, scene 88).
+Request (6867): the torch march first circles, then goes into the street and marches. The rally is a static crowd today (rally.cx, scene 88).
 
 Plan
 

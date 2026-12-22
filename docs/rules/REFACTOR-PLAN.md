@@ -1,5 +1,8 @@
 # Refactor plan for v8
 
+This plan and its paths are the record of how v8 was made. The files of v8
+are now in `game/` of the tag `v0.0.8`.
+
 v8 starts as a copy of v7 (468 functions, 26 types, 142 globals and 527
 constants in 26 files, one package). Each step below is one or more
 commits that each build and pass every test in `v8/tests`, and the frame
@@ -28,7 +31,7 @@ folder to cx, and reads the file list from `v8/files.txt`, made by
 200 files (see `NAMING.md`). Test: all tests, plus the 501 file
 experiment of phase 1. Counts unchanged.
 
-## Step 1b: Synth's gameplay bugs
+## Step 1b: the designer's gameplay bugs
 
 Fixed before the refactor, each with a new play test in `v8/tests`, so
 the tests then guard the refactor against bringing them back:
@@ -57,7 +60,7 @@ the tests then guard the refactor against bringing them back:
 - 00229 leaving the oil rig.
 - 00231 zeppelins drop no bombs. 00232 mole tanks with a fuel tank that
   burns and explodes when hit.
-- 00230 (what the rig is for) waits for Synth's pick.
+- 00230 (what the rig is for) awaits a decision.
 
 ## Step 2 (done): inline the one and two use functions (R14)
 
@@ -65,9 +68,9 @@ Inline the 174 functions that `R14` lists into their callers, one
 source file per commit. Functions 468 to about 294. Doing this first
 means the later renames and splits touch fewer functions.
 
-## Step 2b (done): Synth's second bug batch
+## Step 2b (done): the designer's second bug batch
 
-Synth, 2026-12-16: bugs and small changes from his second batch, one task
+The designer, 2026-12-16: bugs and small changes from his second batch, one task
 folder each: 00247 (no flashlight gate on the sewers), 00248 (the base is
 hard to find), 00252 (companions fight invaders), 00254 (the glider
 sticks), 00259 (the soldiers' communist lines, verbatim), 00261 (the rally
@@ -76,16 +79,16 @@ to 00258, 00260) are built after step 8.
 
 ## Step 2c (done): task folders and the runtime folder (R21, R22)
 
-Synth 6888: every task is a folder `tasks/yymmdd-NNNNN-name/` with a
+Message 6888: every task is a folder `tasks/yymmdd-NNNNN-name/` with a
 plain text `task.txt`; the old four digit files became folders 00001 to
-00076. Synth 6884: `cx.wasm` and the runtime scripts moved out of the
+00076. Message 6884: `cx.wasm` and the runtime scripts moved out of the
 version folders into `runtime/cx/sha1-d6d4e8abd0/`, which v1 to v8 all
 load. `scripts/scan-tasks.sh` and `scripts/scan.sh v8 R22` keep it so,
 and the sweep fails on either.
 
 ## Step 2d (done): split v8 into numbered files, one declaration each (R02, R03, R04, R18)
 
-Synth 6886: "the files should be prefixed with NN-NN etc scheme for
+Message 6886: "the files should be prefixed with NN-NN etc scheme for
 project.system and import order; for all; even retroactively and max
 of one object per file". `scripts/split.sh v8` put each declaration (a
 const group counts as one) in its own file
@@ -107,7 +110,7 @@ when the systems become packages.
 
 First each of v1 to v7 gets the `files.txt` folder loader of v8 step 1,
 then the same split. Each version must still pass its own suite; one
-that cannot is left as it is and reported to Synth. Done: all seven
+that cannot is left as it is and reported to the designer. Done: all seven
 pass their suites (v1 has no tests and passed a load check); their old
 call cycles stay, since breaking them would change the saved versions.
 
@@ -121,7 +124,7 @@ and zeppelins between it and `invasionWavesUpdate`; `bodyStep`,
 `survivorStep` and `zombiesClear` were helpers, now `bodyFall`,
 `survivorWalkTo` and `zombiesKillNear`.
 
-Scene table (done after step 4, Synth's default): `sceneStartsInit`
+Scene table (done after step 4, the designer's default): `sceneStartsInit`
 writes a `SceneStart` row (place, weapon, health) for 75 of the 107
 scenes, and `sceneLoad` applies the row and then runs the rest of the
 scene as code. A line stayed code when something before it moves or
@@ -195,7 +198,7 @@ returns, in the same frame. The say formatter and the companions move
 had one caller left, the runner, so they live in it (R14), and the
 runner is the one place that formats a text (R16).
 
-Step 6 locality (done, Synth 6919): the 241 constant files (128 with one
+Step 6 locality (done, message 6919): the 241 constant files (128 with one
 constant) became one `GlobalSettings<System>` file per system, 12 in
 all. 66 constants with one reader became locals of it, 2 unused ones
 were deleted, the 32 scene ids of systems 11 and 12 moved to the scene
@@ -269,5 +272,5 @@ about 10% slower. The performance step found no single cause. A call
 costs about 10 us in the browser cx and more for a big callee, and the
 refactor added calls and frame size in many places. 090e4e5 and 9938c2e
 took back what could be found without breaking a rule, with one R14
-exception for the capture branches (Synth 6987). The user asked to put
+exception for the capture branches (message 6987). The user asked to put
 v8 live with the gap stated.

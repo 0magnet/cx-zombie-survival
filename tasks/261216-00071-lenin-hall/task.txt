@@ -2,11 +2,11 @@
 
 - Status: done
 - Version: v7
-- Kind: design (Synth's direction)
+- Kind: design (requested direction)
 
 Problem or area
 
-Synth, trading chat 6740, word for word:
+Requested, trading chat 6740, word for word:
 
     Add task for decking out the Lenin hall, the final boss area, and 3
     rounds of intensity/commie maxing, awe maxing. Thousand-year reich,
@@ -28,6 +28,6 @@ and massed ranks of the Order of the Wolf. History gives only scale and
 staging: party congress halls, rally lighting, parade formations on a
 great square, Moscow as the Third Rome. Hammer and sickle and the wolf
 insignia only, no swastikas or other real Nazi symbols. The Lenin figure
-and the ending text stay placeholders (tasks 00012, 00046). Synth 6742
+and the ending text stay placeholders (tasks 00012, 00046). Message 6742
 ("no story; no ending; its open world") makes the hall an open world
 location with a boss fight, not an ending (task 00074).

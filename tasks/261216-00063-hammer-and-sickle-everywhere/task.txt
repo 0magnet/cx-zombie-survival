@@ -7,7 +7,7 @@
 Problem or area
 
 v6 uses the five pointed star on the trooper hats, the mole tank sides,
-under the zeppelin and on the command room banners. Synth (6738): "Use
+under the zeppelin and on the command room banners. Request (6738): "Use
 hammer and sickle, revolution red ... You used a 5 pointed star."
 
 Plan

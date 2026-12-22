@@ -4,15 +4,18 @@ Guidance for agents and people working on this repository.
 
 ## Versions
 
-Each version lives in its own folder (`v1/` to `v9/`) and stays
-playable. A saved version is never edited once the next one is copied;
-work goes into the newest folder. Each folder has a `CHANGES.md`.
+`game/` holds the source of the newest version and is the only folder to
+work in. Each release is a tag, `v0.0.N` for version N, and the last
+number always goes up by one. The Pages workflow puts `game/` of every
+tag at `/vN/`, so every version stays playable. A tag is never moved or
+deleted, and a released version is never edited. The README has the
+release steps. `game/CHANGES.md` says what the version changes.
 
 ## Code rules (v8 on)
 
-Synth set the code rules on 2026-12-16. Read them before changing code:
+The designer set the code rules on 2026-12-16. Read them before changing code:
 
-- `docs/rules/RULES.md`: the rules R01 to R17, with Synth's words.
+- `docs/rules/RULES.md`: the rules R01 to R17, with the designer's words.
 - `docs/rules/NAMING.md`: file and identifier names, the systems and the
   nouns each owns, global and area data, and what CX allows.
 - `docs/rules/CHECKLIST.md`: one line per rule with the scan that finds
@@ -35,11 +38,11 @@ import and dependency order with no import or call cycles (R18).
   text `task.txt`: status, version, kind, the problem with its evidence
   or repro, the plan. `yymmdd` is the day it was filed (UTC), `NNNNN` a
   five digit number never reused, `<name>` lowercase words and dashes.
-  No markdown and no loose files in `tasks/` (Synth 6888, R21). Rule
+  No markdown and no loose files in `tasks/` (message 6888, R21). Rule
   violations are one folder per rule and system,
   `tasks/yymmdd-NNNNN-rNN-<rule>-<system>/`.
-- `scripts/scan.sh v8` runs the rule scans. `scripts/tasks-from-scan.sh
-  v8` makes a folder for each new rule and system it finds, puts a
+- `scripts/scan.sh game` runs the rule scans. `scripts/tasks-from-scan.sh
+  game` makes a folder for each new rule and system it finds, puts a
   `// task NNNNN RNN` comment above each violating declaration, and
   rewrites `tasks/INDEX.txt`. Run it again whenever code changes.
 - Other issues (bugs, features) get a folder by hand, dated and numbered
@@ -55,28 +58,28 @@ import and dependency order with no import or call cycles (R18).
 
 ## Testing
 
-Tests are integration and functional only (R19): each folder of `v8/tests/`
+Tests are integration and functional only (R19): each folder of `game/tests/`
 opens the real game, plays it and checks the screen and the `@ev` lines.
-Unit tests are banned; `scripts/scan.sh v8 R19` fails on one.
+Unit tests are banned; `scripts/scan.sh game R19` fails on one.
 
-`v8/tests/` holds a browser test per scene for `browsertest` of the CX
+`game/tests/` holds a browser test per scene for `browsertest` of the CX
 playground (skycoin-cx-playground/browsertest). Run it with the
 repository as the site:
 
-    browsertest -site . -tests v8/tests -run 'bus,pistol'
+    browsertest -site . -tests game/tests -run 'bus,pistol'
 
 Every change runs the tests it touches. Before every push to main the
-quality run passes: the full suite, `scripts/sweep.sh v8` (R20, all rule
+quality run passes: the full suite, `scripts/sweep.sh game` (R20, all rule
 scans, a task folder per new violation), the frame rate of scenes 60 and
 75 against v7, and screenshots of what changed. Every push to main goes
-live on the pages site, so work in progress stays on the `v8-work` branch
+live at `/game/` on the pages site, so work in progress stays on a branch
 and main is fast-forwarded only after a passing quality run. Frame rate:
 `?fps` on the scenes, median of several runs.
 
 From v8 on, `game.js` loads the sources that `files.txt` lists and hands
 cx their folder (one argument, so hundreds of files fit under the argv
 cap of `wasm_exec.js`). After adding, removing or renaming a source file,
-run `ls *.cx > files.txt` in the version folder. `?files=a.cx,b.cx` runs
+run `ls *.cx > files.txt` in `game/`. `?files=a.cx,b.cx` runs
 only the files named.
 
 ## Commits

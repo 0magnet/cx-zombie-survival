@@ -12,7 +12,7 @@ Plan
 
 A fenced base south of the outskirts road: wire with a gate, sandbags, a
 guard tower, tents, a supply hut, a motor pool with a workbench. Five
-soldiers at posts shoot zombies in range and say Synth's lines from 6668.
+soldiers at posts shoot zombies in range and say the designer's lines from 6668.
 Canned food heals over time (V to eat). The flashlight lies in the hut.
 
 Result

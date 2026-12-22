@@ -13,7 +13,7 @@ nothing were happening.
 Plan
 
 When the invasion starts the protesters scatter and run home, and the
-marches stop. Check with Synth whether some should join the fight.
+marches stop. Check with the designer whether some should join the fight.
 
 Result
 

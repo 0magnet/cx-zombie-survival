@@ -1,11 +1,11 @@
 # Code rules
 
-Synth set these rules on 2026-12-16 for the game's code from v8 on. Each
+The designer set these rules on 2026-12-16 for the game's code from v8 on. Each
 rule quotes his words, then says how it applies in CX. `NAMING.md` has
 the naming scheme and the systems, `CHECKLIST.md` the scan for each rule,
 and `REFACTOR-PLAN.md` the order in which v8 is brought to the rules.
 
-Synth's message, as sent:
+The designer's message, as sent:
 
 > add VerbFof, VerbFon post fix to files with functions; one function per
 > file; and split out; each file can contain only one function, object,
@@ -73,7 +73,7 @@ else is Fof. `main` keeps its name, as CX requires it.
 function, object, enum, etc".
 
 A file holds exactly one function or one struct type. A pool type is its
-own file. Constants are the exception (Synth 6919, 2026-12-17): the
+own file. Constants are the exception (message 6919, 2026-12-17): the
 global constants of a system live together in its one
 `GlobalSettings<System>` file, sorted by category, an enum sorted by
 value. No file holds a single constant. A constant read by one function
@@ -128,7 +128,7 @@ write it. Another system reads it through a Fof or asks the owner to
 change it through the owner's Fon.
 
 The state is one noun with many fields, so R07 holds field by field:
-`scripts/scan.sh v8 R07` reports a field of `survivalState` that
+`scripts/scan.sh game R07` reports a field of `survivalState` that
 functions of two systems write. A system above the owner calls the
 owner's verb. A system below it pushes a request to the outbox, and the
 request runner in main calls the owner's verb (step 6d).
@@ -212,7 +212,7 @@ A verb that another system calls stays a function even with one use: it
 is the owner's verb that R07 asks for, and inlining it would put the
 write back in the caller's system.
 
-Exceptions (Synth 6987, 2026-12-18, his default as he did not answer):
+Exceptions (message 6987, 2026-12-18, his default as he did not answer):
 a call costs about 10 us in the browser cx, and more when the callee has
 a big frame, because every call sets up the whole frame. So a cold branch
 of a function that runs many times a frame stays a function of its own,
@@ -255,7 +255,7 @@ task folder and its comments in the same commit and updates
 
 ## R18 Numbered files, import order, no cycles
 
-Synth: "name all files NN-NN, where the first NN is the system number and
+Requested: "name all files NN-NN, where the first NN is the system number and
 the second NN is the file within the system. System number is import
 order. File NN is in order within the system. Cycles banned, between
 systems/modules and within systems."
@@ -285,32 +285,32 @@ through a global of the same package.
 
 ## R19 Integration and functional tests only, no unit tests
 
-Synth (6873): "Integration tests. Functional testing. Unit tests banned."
+Request (6873): "Integration tests. Functional testing. Unit tests banned."
 
-Every test is a play test in `vN/tests/<name>/`: its `steps.txt` opens
-the real game (`open /vN/index.html?scene=...`), drives it with keys and
+Every test is a play test in `game/tests/<name>/`: its `steps.txt` opens
+the real game (`open /game/index.html?scene=...`), drives it with keys and
 the mouse, and its `expect.txt` checks what the player sees (screenshots)
 and the `@ev` lines the game prints. No test calls a single function on
 its own: no `*_test.cx` or `test*.cx` source, no `test...` or `...Test`
 function, no test folder that does not open the game. The scan
-`scripts/scan.sh v8 R19` lists any, and `scripts/sweep.sh` fails on them.
+`scripts/scan.sh game R19` lists any, and `scripts/sweep.sh` fails on them.
 
 ## R20 The periodic sweep
 
-Synth (6873): "Periodic sweeps to enforce code structuring and
+Request (6873): "Periodic sweeps to enforce code structuring and
 architecture rules."
 
-`scripts/sweep.sh v8` runs every scan of `CHECKLIST.md`, files a task
+`scripts/sweep.sh game` runs every scan of `CHECKLIST.md`, files a task
 folder for each new violation (R17), and prints the count per rule. It
 runs after every step and before every merge to main, as part of the
 quality run: the full play test suite, the sweep, the frame rate of scenes
 60 and 75 against v7, and screenshots of what changed. Main and the pages
 site only get builds that passed the quality run; work in progress stays
-on the `v8-work` branch.
+on a branch.
 
 ## R21 Task folders
 
-Synth (6888): "all tasks need folder; and yymmdd-NNNNN- etc and rename,
+Request (6888): "all tasks need folder; and yymmdd-NNNNN- etc and rename,
 and move the md to folders; and use .txt for tasks; not md as format".
 
 - Every task is a folder `tasks/yymmdd-NNNNN-<name>/`. `yymmdd` is the
@@ -328,7 +328,7 @@ twice, or a `.md` file in `tasks/`. `scripts/sweep.sh` runs it.
 
 ## R22 The CX runtime lives apart from the game sources
 
-Synth (6884): "standardize the wasm should go somewhere; and not in cx
+Request (6884): "standardize the wasm should go somewhere; and not in cx
 folders/files".
 
 - `cx.wasm` and the scripts that run it in the page (`wasm_exec.js`,
@@ -340,7 +340,7 @@ folders/files".
   (`index.html`, `game.js`), its `CHANGES.md` and its tests. The page
   loads the runtime by a relative path, `../runtime/cx/<version>/`.
 
-`scripts/scan.sh v8 R22` reports a `.wasm` file or a runtime script in a
+`scripts/scan.sh game R22` reports a `.wasm` file or a runtime script in a
 version folder, and `scripts/sweep.sh` fails on one.
 
 ## Where the rules conflict, and the choice made
@@ -362,7 +362,7 @@ version folder, and `scripts/sweep.sh` fails on one.
   132 to 137 ms through a pointer parameter), so verbs use the global.
 - Package names in CX cannot hold dots, so the system level is a
   package and the object level is a name prefix inside it (R03, R05).
-- One thing per file (R02) and locality (Synth 6919): split one per
+- One thing per file (R02) and locality (message 6919): split one per
   file, constants became 241 files, 128 of them with one constant. A
   system's constants are now one `GlobalSettings<System>` file, and a
   constant with one reader is a local of that reader. CX has no `const`

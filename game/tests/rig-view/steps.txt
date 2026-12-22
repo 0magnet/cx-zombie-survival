@@ -1,4 +1,4 @@
-open /v9/index.html?scene=82&fps
+open /game/index.html?scene=82&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 1500
 screenshot rig

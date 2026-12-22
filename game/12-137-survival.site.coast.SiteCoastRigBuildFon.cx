@@ -8,7 +8,7 @@ import "world"
 // the water hold the deck at RigDeck. A floating dock and a cargo lift
 // on the south side, crew quarters, a drill shack, fuel tanks, a crane, a
 // flare boom and the derrick over the drill shaft.
-// task 00230: the rig does nothing yet, Synth picks what it is for
+// task 00230: the rig does nothing yet, what it is for awaits a decision
 func SiteCoastRigBuildFon() {
 	var d f32 = state.SiteCoastRigDeck
 	world.WorldSolidAddFon(30.0, 189.0, 1.8, 1.8, -5.0, 17.0, 0.4, 0.38, 0.3, state.RenderMaterialMetal, state.WorldKindBox)

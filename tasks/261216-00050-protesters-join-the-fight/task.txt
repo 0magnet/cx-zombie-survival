@@ -1,6 +1,6 @@
 00050 Do some protesters join the fight?
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v6
 - Kind: design question
 
@@ -11,5 +11,5 @@ starts. Its plan asked whether some should join the fight instead.
 
 Plan
 
-Ask Synth. Until then every marcher runs home (v6/protest.cx,
+Ask for a decision. Until then every marcher runs home (v6/protest.cx,
 marchersFlee).

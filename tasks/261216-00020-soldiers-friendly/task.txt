@@ -1,6 +1,6 @@
 00020 Are the soldiers friendly to the player
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v4
 - Kind: design question
 
@@ -12,4 +12,4 @@ join as companions, or stay at their posts?
 
 Plan
 
-They stay at their posts until Synth answers.
+They stay at their posts until that is decided.

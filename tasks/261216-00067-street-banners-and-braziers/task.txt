@@ -6,7 +6,7 @@
 
 Problem or area
 
-Synth (6738): "Banners of the revolution." During the invasion the city
+Request (6738): "Banners of the revolution." During the invasion the city
 and the avenue look the same as before it.
 
 Plan

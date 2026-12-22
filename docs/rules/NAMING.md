@@ -76,10 +76,10 @@ moves to the system that owns the model.
 - Struct fields stay short lower case words; the type already carries the
   prefix.
 - Calls from another package read `npc.NpcZombiesUpdateFon(dt)`. The
-  package name repeats the system; Synth's rule puts the prefix on every
+  package name repeats the system; the designer's rule puts the prefix on every
   identifier, so the repeat is kept.
 
-## Locality (Synth 6919, 2026-12-17)
+## Locality (message 6919, 2026-12-17)
 
 Code and data used together live together; a thing is global only when
 it is shared. The full review and the list of moved files is
@@ -106,7 +106,7 @@ order, and pushes a request to the outbox when it sits lower. The
 request runner in main then calls the owner's verb. G fields are global
 data (`shared`, kept across areas), A fields are area data (`area`,
 loaded and unloaded with an area, R13). The table is the result of step
-6d and `scripts/scan.sh v8 R07` keeps it true.
+6d and `scripts/scan.sh game R07` keeps it true.
 
 | owning system | G fields | A fields |
 |---|---|---|

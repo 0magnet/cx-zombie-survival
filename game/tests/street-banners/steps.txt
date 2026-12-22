@@ -1,4 +1,4 @@
-open /v9/index.html?scene=90&fps
+open /game/index.html?scene=90&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 3000
 screenshot banners

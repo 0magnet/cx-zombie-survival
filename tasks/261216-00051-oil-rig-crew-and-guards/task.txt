@@ -1,6 +1,6 @@
 00051 Who is on the oil rig
 
-- Status: needs Synth
+- Status: needs a decision
 - Version: v6
 - Kind: design question
 
@@ -14,4 +14,4 @@ open.
 
 Plan
 
-Ask Synth. The placeholder text is storyLines[2] in v6/coast.cx.
+Ask for a decision. The placeholder text is storyLines[2] in v6/coast.cx.

@@ -3,7 +3,7 @@ package state
 // v4: the Army base south of the outskirts avenue, behind wire and
 // sandbags, its south east corner overrun. The soldiers hold it and shoot
 // the zombies that come at them, and while they fight they say the four
-// lines Synth wrote for them (message 6668). The base has the rations of
+// lines the designer wrote for them (message 6668). The base has the rations of
 // the mess tent, the flashlight on the quartermaster's table, the
 // seismograph in the command tent, the steel sheets of the motor pool, a
 // workbench and the school bus.
@@ -38,7 +38,7 @@ const SiteBaseModelSoldierFar i32 = 42
 // where the ground shakes, the seismograph at the Army base, a hole bored
 // through the tiles of the metro station and the plate on the zombie
 // generator in the sewer. The texts are placeholders written to carry the
-// trail until Synth writes or approves them (tasks/0016).
+// trail until the texts are decided (tasks/0016).
 const SiteCluesClueManhole i32 = 0
 const SiteCluesClueLawn i32 = 1
 const SiteCluesClueSeismograph i32 = 2
@@ -153,7 +153,7 @@ const SiteFarmTankHealth f32 = 160.0
 
 const SiteFarmVatCount i32 = 12
 
-// v7: the Lenin hall, the final boss area (task 00071, Synth 6740). A
+// v7: the Lenin hall, the final boss area (task 00071, message 6740). A
 // monumental classical hall in an original empire style: colossal
 // columns, tiered galleries, a coffered dome with a red oculus, banners
 // the full height of the walls, a colossal statue in the apse behind the

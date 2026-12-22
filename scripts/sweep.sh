@@ -8,7 +8,7 @@
 # files.txt that does not list the sources, and on a
 # task that breaks the tasks/ layout (R21, scripts/scan-tasks.sh).
 set -eu
-dir=${1:-v8}
+dir=${1:-game}
 root=$(cd "$(dirname "$0")/.." && pwd)
 before=$(ls "$root/tasks" | grep -E '^[0-9]{6}-[0-9]{5}-' | sort)
 "$root/scripts/tasks-from-scan.sh" "$dir"

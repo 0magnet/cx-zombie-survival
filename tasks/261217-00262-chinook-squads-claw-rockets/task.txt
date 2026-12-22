@@ -2,12 +2,12 @@
 
 - Status: open
 - Version: v8
-- Kind: feature (Synth, 6864)
+- Kind: feature (requested, 6864)
 - When: after the refactor (step 8)
 
 Problem
 
-Synth (6864): the military base Chinook drops off two squads. One squad has rocket infantry that shoots at blimps and enemy aircraft with "claw rockets" that fly straight and then burst into a triad of three seeker rockets.
+Request (6864): the military base Chinook drops off two squads. One squad has rocket infantry that shoots at blimps and enemy aircraft with "claw rockets" that fly straight and then burst into a triad of three seeker rockets.
 
 Plan
 
