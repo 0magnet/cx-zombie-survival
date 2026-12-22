@@ -1,0 +1,4 @@
+# GitHub does not know CX, whose syntax is close to Go. Count and highlight it
+# as Go, and leave out the CX runtime, which is built elsewhere.
+*.cx linguist-language=Go linguist-detectable
+runtime/** linguist-vendored

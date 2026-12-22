@@ -102,7 +102,8 @@ v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v
 
 1. Finish the work in `game/`, run the tests, and put the version number in
    `game/index.html`, `game/CHANGES.md` and the save key of `game/game.js`.
-2. Add the version to `index.html` and commit.
+2. Add the version to `index.html`, put the output of `scripts/size.sh` under
+   Size below, run `scripts/size.sh graph`, and commit.
 3. Tag the commit with the next last number, `git tag -a v0.0.N -m "Untitled
    Zombie Game vN"`, and push both, `git push origin main v0.0.N`.
 
@@ -153,3 +154,30 @@ From v8 on the code follows the designer's rules in `docs/rules/` (rules,
 naming, checklist, refactor plan); `AGENTS.md` sums them up.
 `scripts/scan.sh game` finds the violations and `tasks/INDEX.txt` lists the
 task folder for each.
+
+## Size
+
+The CX code of `game/` per package, from `scripts/size.sh`. One function, type
+or enum has a file of its own.
+
+| package | files | functions | code | comment | blank |
+|---|---:|---:|---:|---:|---:|
+| invasion | 72 | 72 | 2542 | 226 | 155 |
+| npc | 66 | 66 | 2274 | 141 | 131 |
+| player | 62 | 62 | 1902 | 80 | 124 |
+| state | 54 | 7 | 1825 | 310 | 135 |
+| site | 67 | 67 | 1753 | 159 | 145 |
+| main | 15 | 15 | 1717 | 130 | 33 |
+| world | 55 | 55 | 1463 | 131 | 128 |
+| render | 59 | 59 | 1193 | 116 | 126 |
+| combat | 15 | 15 | 831 | 59 | 29 |
+| vehicle | 25 | 25 | 704 | 47 | 50 |
+| item | 12 | 12 | 256 | 16 | 24 |
+| math | 13 | 13 | 106 | 8 | 17 |
+| radio | 4 | 4 | 66 | 3 | 8 |
+| **total** | 519 | 472 | 16632 | 1426 | 1105 |
+
+Which package imports which, from `scripts/size.sh graph`. The number is how many
+files import it. All packages import `state`, so those arrows are left out.
+
+![Package graph](docs/package-graph.svg)
