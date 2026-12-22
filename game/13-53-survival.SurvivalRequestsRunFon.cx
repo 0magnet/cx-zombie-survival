@@ -112,6 +112,10 @@ func SurvivalRequestsRunFon() {
 			item.ItemCraftRecipeMakeFon(r.index)
 		} else if kind == state.SurvivalStateRequestKindBusPlatesFit {
 			vehicle.VehicleBusPlatesFitFon()
+		} else if kind == state.SurvivalStateRequestKindBoothSave {
+			state.SurvivalStateSaveFon()
+			printf("@say Saved. You will wake here.\n")
+			printf("@ev booth save %d\n", r.index)
 		} else if kind == state.SurvivalStateRequestKindGliderRefuel {
 			vehicle.VehicleGliderRefuelFon()
 		}

@@ -1,36 +1,185 @@
-# v8 changes
+# v9 changes
 
-v8 is v7 rebuilt to the rules in `docs/rules/RULES.md` (Synth, 12-16).
-v7 stays as it was. The scan of every rule is at zero:
+v9 is a copy of v8 that adds Synth's combat and save tasks 00273 to
+00276: player shots with a tracer and impact effects, enemy shots that
+fly and can be dodged with a hit marker on the HUD, enemy aim in a cone
+that widens with distance, and save booths that the player respawns at.
+v8 stays as it was.
 
-- One declaration per numbered file, named System[Object]Name, and one
-  CX package per system. Calls go only down the system order, and calls
-  up go through an outbox that main runs.
-- All state is in one instance, `survivalState`, split into shared and
-  area parts. Every field has one owner system, which alone writes it.
-- Main calls every init, update and teardown. The game saves to local
-  storage and loads back, and each system unloads its own area fields.
-- Synth's bug and change rounds from v7 play are in as well, each with a
-  play test. There are 107 browser tests, and all pass.
-- v8 runs about 10% below v7 on scene 0 (see the last lines below).
+## Player shots (task 00273)
 
-The steps, newest last:
+Every pistol and rifle shot draws a bright tracer from the gun to where
+the shot ends, for about 90 ms, so the eye can follow it. Where it ends
+there is an impact: sparks on metal (a mole tank, a zeppelin, a feed tank,
+the generator), dust on a wall, a red mist on a body. A shot into the open
+sky has no impact. The hits work as before; this adds only the effects.
 
-- 2026-12-17 v8 step 1b: Synth's bugs and changes 00219 to 00229, 00231 and 00232 done, each with a play test: girl bosses drawn underground, no camera jump on a click, a finisher no longer stops the player, brighter night streets, more ammo and a rifle from dead invaders (12 rounds, a rifle 34 percent of the time, 10 rifle rounds), Lenin a live boss under the rig whose defeat ends the invasion but not the game, torch marchers fight and die like troopers, food from 25 percent of dead invaders, companions come along at every above and below ground move, real stairs in the metro kiosk, the rig lift leaves you at the boat, zeppelins drop no bombs but their load adds to the crash blast, mole tanks with a fuel tank that burns and blows; rule R18 and tasks 00230 and 00233 to 00246 filed
-- 2026-12-17 v8 step 1: the sources load from files.txt as one folder
-- 2026-12-17 v8 step 2 (R14): every function with one or two call sites is written into its callers, 468 functions down to 299; early returns became if and else or a flag; the R14 task folders are done. Also the Lenin placeholder sign is gone and the mole tank has treads, fuel tanks and a drill nose.
-- 2026-12-17 v8 step 2b: Synth's second batch of bugs and small changes done, each with a play test: no flashlight gate on the metro stairs (00247), searchlights over the army base and road signs to it on the avenue and by the metro kiosk (00248), companions fight invaders as well as zombies (00252), the glider launches along the clearest heading and is dragged out of a tight gap instead of crashing again (00254), soldiers say Synth's communist lines word for word when a player is close and nothing is in sight (00259), and a clear view of the torch march with four camera scenes (00261); tasks now live in yymmdd-NNNNN-name folders with plain text task.txt (6888, R21)
-- 2026-12-17 v8 step 2d: every declaration in its own numbered file, 26 files to 710 (math 14, render 73, world 84, player 41, item 20, radio 6, vehicle 20, npc 74, combat 22, invasion 139, site 169, survival 48), made by scripts/split.sh; the two call cycles broken with outboxes (playerHurt and gliderLeave, moleDamage and invasionBlast); R02, R03, R04 and R18 at 0 and their 48 task folders done (Synth 6886)
-- 2026-12-17 v8 step 3: main calls every bake, build, reset and system update itself, R08 R09 R10 at 0 and their 14 task folders done; per object updates (zombie, mole, girl boss, panicky, pan, finisher stomp, boat, marchers) inlined into their system update; the area load and unload split and the scene table are still open
-- 2026-12-17 v8 step 4: every global is a field of survivalState.shared or survivalState.area (SurvivalStateGlobal, SurvivalStateArea), 145 globals to the one instance; initial values in survivalStateInit; draw functions point into the pools; R11 and R12 at 0, R13 down to the area load and unload and the save and load; found that CX copies the whole state on x := expr when expr reads it, so state reads use var x T (scene 0 had fallen to 14 fps)
-- 2026-12-17 v8 scene table: sceneStartsInit holds where 75 test scenes put the player and with which weapon and health, and sceneLoad applies that row before the code of the scene, which keeps glider mounts, zombie adds and story flags; sceneSetup is gone (Synth default after step 4)
-- 2026-12-17 v8 step 5: survivalSay(table, line) is the one function that formats a text, survivors say lines by number, soldier warnings are global text, R16 9 to 0 and its task folders done
-- 2026-12-17 v8 runs on runtime/cx/sha1-0c0c9010c4, cx.wasm built with the skycoin-cx #874 fix of the := whole struct copy; v1 to v7 stay on sha1-d6d4e8abd0
-- 2026-12-17 v8 step 6a: every function, type and constant renamed to System[Object]Name, functions with Fof or Fon (898 names, 554 files), made by a name map from each file system and object; R01, R05, R06 and R15 at 0
-- 2026-12-17 v8 step 6b: helpers that lower systems call moved down to them (28 functions), calls up the system order go through an outbox of requests (SurvivalStateRequestPushFon, 17 kinds) that main runs after each update with SurvivalRequestsRunFon; the say formatter and the companions move live in the runner; R18 cycles 0
-- 2026-12-17 v8 locality (Synth 6919): constants in one GlobalSettings<System> file per system (241 files to 12, none with one constant), 66 one reader constants are locals of their reader, 2 unused deleted, 32 scene ids moved to the survival scene list, MathFractOfFof moved to invasion; review in docs/rules/LOCALITY.md
-- 2026-12-17 v8 step 6c: one package per system, every type and constant in package state, verbs in package <system>, survival in main; 166 := declarations that name another package now typed, because CX gets them wrong across packages; the mouse callback lives in main
-- 2026-12-17 v8 step 6d (R07): every state field has one owner system, which alone writes it; other systems call the owner's verbs, or push an outbox request when they sit below the owner (38 request kinds); duplicated damage code went into one owner verb each, and the test scenes set fields through owner setters
-- 2026-12-17 v8 step 7 (R13): the game saves the area and the player, inventory, radio and recipe choice to local storage and loads them back; every system has an area unload and a load verb for its own fields, run by main; scene 108 and the save-load test check a save, unload and load
-- 2026-12-18 v8 performance: the invasion slot updates run only during the invasion as in v7, main runs the request outbox only when it holds requests, interact and the zombie update use cheaper checks, and the capture branches of the part and object draws are functions of their own again (R14 exception, Synth 6987)
-- 2026-12-18 v8 step 8: v8 is live and linked from the top page. On scene 0 it runs about 10% below v7 (median 33 against 36.5 fps on a shared machine); the refactor added calls and frame size in many places, and a call costs about 10 us in the browser cx
+## Invader rounds (task 00274)
+
+Invaders no longer roll a dice to hit. Each shot is a round that flies at
+34 m/s with a glowing trail, stops at walls and hurts the player only if it
+passes through the body. From 20 m it takes about 0.6 s to arrive, so a
+player who steps aside at once can dodge it; from 5 m there is no time. A
+round that hits shows a red marker on the screen on the side it came from
+and flashes the screen edge, both fading in about a second.
+
+## Invader aim (task 00275)
+
+Each round leaves along the line to the player turned by a random angle
+inside a cone: 0.06 rad for a soldier, 0.035 for Lenin, and 0.035 wider
+when the player moves or the soldier backs off. The same angle misses by
+more at range, so the hit rate falls with distance. Soldiers only open
+fire within 26 m, so the test measures 5, 15 and 25 m, not 50.
+
+## Save booths (task 00276)
+
+Three save booths stand at the park, inside the base gate and on the
+promenade beside the pier: a glass tube on a round base with an open door
+and a light ring that glows while the player stands inside. E inside saves
+the game with the save of v8 step 7 and makes that booth the place to
+wake. When the player dies, the game loads that save, so the player wakes
+at the booth with what he carried then. Before the first save he wakes on
+the roof as before.
+
+## Frame rate
+
+Against v8 on a machine with a load under 4, median fps over five or more
+interleaved runs: scene 0 35 against 36, scene 60 25 against 26, scene 75
+23 against 24 (11 runs). v9 stays within 5% of v8 on all three.
+
+## Emblem orientation (task 00277)
+
+Synth asked whether the hammer and sickle is upside down. The banners,
+the flags, the tanks, the hall and the zeppelin's belly all show it the
+right way round: the hammer's head at the upper left, the sickle's
+handle at the lower left and its blade round the right. Two places were
+wrong. The zeppelin's sides drew their own emblem inside the envelope,
+so only broken strokes showed, and the one on the left side was a
+mirror image of the right. The crown of the rally backdrop drew two
+emblems back to back with nothing between them, so each side showed
+the other one mirrored through it. The zeppelin sides now carry the
+shared emblem on a dark plaque on the ridge of the envelope, and the
+backdrop has a red disc between its two faces. Scene 112 shows a side
+of each zeppelin, and the test `emblem-orientation` matches each
+emblem on screen against the upright, mirrored, upside down and turned
+shapes. The held knife was checked too and is the right way round.
+
+Frame rate with task 00277 against v9 before it, load under 4, median
+of 15 samples over five interleaved runs: scene 0 36 against 36, scene
+60 21 against 21, scene 75 22 against 22. The new parts are baked into
+the zeppelin and rally models, so they add no draw calls.
+
+## Emblem geometry (task 00279)
+
+Synth said the hammer sat too high and the emblem had bad geometry: the
+hammer should be centred, at 45 degrees, and cross the sickle's blade
+at 45 degrees. The shared emblem is now an exact construction on one
+circle of radius R round the emblem centre, so every banner, flag,
+tank, the hall shield and plinth, the zeppelins and the rally crown
+change with it.
+
+The square inscribed in that circle is the square of the 1955 USSR
+flag statute (https://en.wikipedia.org/wiki/Flag_of_the_Soviet_Union):
+the two handles rest in its bottom corners, the hammer is 3/4 of its
+diagonal long and the sickle's tip lies on its top side.
+
+- The hammer lies on the down right diagonal through the centre, 1.5R
+  from the bottom right corner to R/2 up left of the centre. Its head,
+  3R/4 (half the hammer) by 2R/9, lies across the upper end, and its
+  handle is R/7 wide, which puts the hammer's centroid on the centre.
+- The blade's centre line is a circle on the up right diagonal,
+  centred R(1 - 1/sqrt(2)) along each axis, R(sqrt(2) - 1) from the
+  centre, with radius twice that, R(2 - sqrt(2)). It touches the grid
+  circle, and the hammer's diagonal is a side of the square inscribed
+  in it, so the handle crosses the blade at exactly 45 degrees, at the
+  blade's lowest point.
+- The blade runs from its heel on the down left diagonal round the
+  right to its tip on the square's top side, R/6 wide at the heel and
+  R/16 at the tip, in 15 straight chords of 18 degrees. That centres a
+  chord on the crossing, so the chord there runs along the tangent.
+  Detail 0, for the farm tanks and the small baked emblems, takes 6
+  chords of 45 degrees, sides of the inscribed octagon, two of them
+  meeting on the crossing symmetric about the tangent.
+- The sickle's handle, R/4 wide, lies on the down left diagonal from
+  the heel to the bottom left corner, so the blade's centre and the
+  handle share that diagonal. The hammer is symmetric about its own
+  diagonal, and the two handles end in the square's bottom corners,
+  mirror points about the vertical axis, as in the statute.
+
+The whole emblem's centroid is 0.07R from the centre, down the hammer
+toward its handle end, because the blade sits up and right of the
+hammer. Balancing that would move the hammer off the centre again, so
+the hammer's centroid is the one kept on the centre.
+
+Scene 113 holds the glider level with the rally crown, 5 m away, so the
+emblem is seen square on. The test `emblem-geometry` reads the centre
+from the red disc behind it and measures the rendered emblem over
+seven frames: the handle at 45.00 degrees and 0.000R from the centre,
+the crossing at 44.80 degrees (44.6 to 45.0 per frame), the hammer's
+centroid 0.006R from the centre and the whole emblem's 0.070R. The
+same code on an exact raster of the design reads 45.00, 44.56 and
+0.001R, so a few tenths of a degree is the measure itself, from the
+straight chords and the pixels. `emblem-orientation` uses the new
+shape as its model and still finds every emblem upright.
+
+The frame rate holds. Medians of interleaved runs against the previous
+v9 at load under 4 are 36 against 36 fps in scene 0, 23 against 24 in
+scene 60, 24 against 22 in scene 75 and 39 against 38 in the farm
+(scene 58), where three tanks draw the emblem every frame. The emblem's
+boxes now skip the two capture calls outside a bake.
+
+## Traditional emblem (task 00280)
+
+Synth rejected the construction of task 00279 ("The crescent should be
+the circle"). The shared emblem now follows the standard hammer and
+sickle of the 1923-1991 flag.
+
+The flag statute (Положение о Государственном флаге СССР, decree of the
+Presidium of the Supreme Soviet of 19 August 1955, kept unchanged in
+the 1980 statute) fixes only a square of 1/4 the flag's height: the
+sickle's sharp tip at the middle of its top side, the handles of the
+sickle and the hammer in its bottom corners, and the hammer 3/4 of its
+diagonal long. The emblem keeps the old square, the one inscribed in
+the grid circle 0.9. The statute gives no arcs or widths, so those
+follow the standard drawing and are not cited to a source:
+
+- The blade is a crescent of two circles through the tip. Its outer
+  edge is a circle round (0.02, 0.04)s, radius 0.46s, where s is the
+  square's side. Its inner edge is a circle 0.089s up and left of
+  that one, so the blade is 0.15s wide at the lower right and tapers
+  to the point at the top. The blade runs from its heel at -130
+  degrees round the right to the tip, so it opens to the left, round
+  the hammer head.
+- The sickle's handle, 0.10s wide, runs from the bottom left corner
+  to the heel.
+- The hammer lies on the other diagonal, from the bottom right corner
+  up 3/4 of it, over the blade's lower part: a handle 0.08s wide and a
+  head 0.30s by 0.12s across its top end. The two handles meet at
+  about 86 degrees, an X low in the emblem.
+
+Box edges are straight, so each blade step of detail 1 draws two
+boxes, one hanging in from a chord of the outer circle and one standing
+out from a chord of the inner circle. Both edges are then clean
+polygons, 16 steps and 35 boxes in all. Detail 0, for the farm tanks
+and the small baked emblems, takes 8 steps of one box each, 11 boxes.
+
+The test `emblem-geometry` measures the render of scene 113 in units
+of s: the tip at (0.003, 0.512), the hammer's end at (0.511, -0.511)
+and the sickle's at (-0.505, -0.506), the hammer 0.764 of the diagonal
+at -44.98 degrees, the outer arc fitted round (0.019, 0.041) with
+radius 0.462 and the inner round (-0.043, 0.103) with radius 0.402,
+each within 0.0025s rms, the blade 0.140 thick at -15 degrees and 0.048
+at 60, and the opening centred at 158 degrees. `emblem-orientation`
+uses the new shape as its model. Each pose now takes its best overlap
+over shifts of 2 pixels and scales of 8%, because the thin blade tip of
+the small zeppelin emblem drops out of the mask and threw off the fit
+to its bounding box. Every emblem still reads upright, and the left
+zeppelin seen in a mirror reads mirrored. The right zeppelin is the
+closest call, 0.58 upright against 0.39 mirrored, with 0.41 the limit.
+
+The frame rate was not measured for this change. Other work kept the
+machine's load above 4 (one run started at 3.8 and ended at 10.3), so
+no figure was recorded. Detail 1 now draws 35 boxes against 18 and
+detail 0 11 against 9. Most detail 1 emblems are baked into the world
+mesh or a model. The farm tanks (scene 58) draw detail 0 every frame,
+two boxes more each.

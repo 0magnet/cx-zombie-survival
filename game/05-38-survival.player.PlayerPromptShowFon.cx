@@ -18,6 +18,8 @@ func PlayerPromptShowFon(p i32) {
 		printf("@prompt E  let go of the glider\n")
 	} else if p == state.PlayerPromptStairs {
 		printf("@prompt E  take the stairs down\n")
+	} else if p == state.PlayerPromptBooth {
+		printf("@prompt E  save here, and wake here\n")
 	} else if p == state.PlayerPromptAmmo {
 		printf("@prompt E  take the pistol rounds\n")
 	} else if p == state.PlayerPromptNoFuel {

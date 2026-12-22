@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Untitled Zombie Game v8</title>
+<title>Untitled Zombie Game v9</title>
 <style>
 html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; font-family: "Courier New", monospace; color: #f1e6cf; }
 #cxfx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; image-rendering: pixelated; }
@@ -11,6 +11,10 @@ html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; fon
 #crosshair:before, #crosshair:after { content: ""; position: absolute; background: rgba(241,230,207,0.8); }
 #crosshair:before { left: 6px; top: 0; width: 2px; height: 14px; }
 #crosshair:after { top: 6px; left: 0; height: 2px; width: 14px; }
+/* the side a hit came from and the red edge flash (task 00274) */
+#hitMark { position: absolute; left: 50%; top: 50%; width: 0; height: 0; opacity: 0; pointer-events: none; }
+#hitMark:before { content: ""; position: absolute; left: -26px; top: -120px; border-left: 26px solid transparent; border-right: 26px solid transparent; border-bottom: 30px solid rgba(220,40,30,0.85); }
+#hitFlash { position: absolute; inset: 0; opacity: 0; pointer-events: none; box-shadow: inset 0 0 90px 30px rgba(200,20,10,0.75); }
 .panel { position: absolute; background: rgba(20,16,14,0.62); border: 1px solid rgba(241,230,207,0.25); padding: 6px 10px; font-size: 15px; line-height: 1.35; }
 #status { left: 14px; bottom: 14px; min-width: 230px; }
 .bar { height: 10px; background: rgba(255,255,255,0.12); margin: 3px 0 6px; }
@@ -45,6 +49,8 @@ html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; fon
 <canvas id="cxfx-canvas" width="960" height="540"></canvas>
 <div id="hud">
 	<div id="crosshair"></div>
+	<div id="hitMark"></div>
+	<div id="hitFlash"></div>
 	<div id="log" class="panel" style="display:none"></div>
 	<div id="status" class="panel">
 		<div>HEALTH <span id="hpText">100</span></div>
@@ -76,7 +82,7 @@ html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; fon
 <div id="cover">
 	<div class="card">
 		<h1>Untitled Zombie Game</h1>
-		<div class="sub">v8, a working title. Written in CX, drawn with WebGL.</div>
+		<div class="sub">v9, a working title. Written in CX, drawn with WebGL.</div>
 		<table>
 			<tr><td>W A S D</td><td>move, Shift to run</td></tr>
 			<tr><td>Mouse</td><td>look, left button to attack or shoot</td></tr>

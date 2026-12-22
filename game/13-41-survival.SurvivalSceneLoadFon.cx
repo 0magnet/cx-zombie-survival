@@ -374,7 +374,7 @@ func SurvivalSceneLoadFon() {
 		SurvivalSceneUnderPlaceFon(190.0, 35.4, 0.0 - state.MathPi * 0.5)
 		site.SiteFarmDestroyFon()
 	}
-	if scene == state.SurvivalSceneInvasion || scene == state.SurvivalSceneMole || scene == state.SurvivalSceneZeppelin || scene == state.SurvivalSceneTroopers || scene == state.SurvivalSceneMoleKill {
+	if scene == state.SurvivalSceneInvasion || scene == state.SurvivalSceneMole || scene == state.SurvivalSceneZeppelin || scene == state.SurvivalSceneTroopers || scene == state.SurvivalSceneMoleKill || scene == state.SurvivalSceneEnemyShots || scene == state.SurvivalSceneEnemyAim || scene == state.SurvivalSceneZeppelinSides {
 		// on the outskirts avenue, looking east down the road
 		npc.NpcZombiesKillNearFon(140.0, -2.0, 45.0)
 		SurvivalInvasionSceneStartFon()
@@ -406,6 +406,35 @@ func SurvivalSceneLoadFon() {
 		invasion.InvasionZeppelinAtFon(0, 150.0, 32.0, -2.0, 0.0 - state.MathPi * 0.5)
 		invasion.InvasionZeppelinHpSetFon(0, 20.0)
 		invasion.InvasionZeppelinAtFon(1, 70.0, 32.0, -2.0, state.MathPi * 0.5)
+	}
+	if scene == state.SurvivalSceneZeppelinSides {
+		// two zeppelins low and flying apart, one showing its right side
+		// and one its left, for the emblems (task 00277)
+		player.PlayerPitchSetFon(0.35)
+		invasion.InvasionZeppelinAtFon(0, 128.0, 16.0, -2.0, state.MathPi * 0.5)
+		invasion.InvasionZeppelinAtFon(1, 92.0, 16.0, -2.0, 0.0 - state.MathPi * 0.5)
+	}
+	if scene == state.SurvivalSceneSaveBooth {
+		// inside the park booth with nine rounds, nothing near
+		npc.NpcZombiesKillNearFon(state.SiteBoothParkX, state.SiteBoothParkZ, 30.0)
+		player.PlayerAmmoSetFon(9)
+		player.PlayerWeaponSetFon(state.PlayerWeaponPistol)
+	}
+	if scene == state.SurvivalSceneEnemyShots {
+		npc.NpcSurvivorZSetFon(2, 48.0)
+		npc.NpcSurvivorHomeZSetFon(2, 48.0)
+		// one invader up the road, firing rounds the player can watch come
+		player.PlayerAxeSetFon(true)
+		player.PlayerWeaponSetFon(state.PlayerWeaponAxe)
+		invasion.InvasionTrooperAddFon(140.0, -2.0)
+	}
+	if scene == state.SurvivalSceneEnemyAim {
+		npc.NpcSurvivorZSetFon(2, 48.0)
+		npc.NpcSurvivorHomeZSetFon(2, 48.0)
+		// one invader; the scene update holds the player at 5, 15 and 25 m
+		player.PlayerAxeSetFon(true)
+		player.PlayerWeaponSetFon(state.PlayerWeaponAxe)
+		invasion.InvasionTrooperAddFon(127.0, -2.0)
 	}
 	if scene == state.SurvivalSceneTroopers {
 		// a squad down the road, and one soldier right in front
@@ -609,6 +638,20 @@ func SurvivalSceneLoadFon() {
 		// south of the march, a clear view of the torches over the lawn
 		npc.NpcZombiesKillNearFon(176.0, 30.0, 40.0)
 		SurvivalInvasionSceneStartFon()
+	}
+	if scene == state.SurvivalSceneEmblemClose {
+		// the glider 5 m south of the backdrop crown, the eye (0.45 m above
+		// the glider) level with its centre and the view level (pitch 0.6p -
+		// 0.1 = 0), so the emblem is seen square on (task 00279)
+		npc.NpcZombiesKillNearFon(176.0, 30.0, 40.0)
+		SurvivalInvasionSceneStartFon()
+		vehicle.VehicleGliderMountFon()
+		vehicle.VehicleGliderXSetFon(state.InvasionRallyX)
+		vehicle.VehicleGliderYSetFon(16.75)
+		vehicle.VehicleGliderZSetFon(state.InvasionRallyZ + 6.0)
+		vehicle.VehicleGliderYawSetFon(0.0)
+		vehicle.VehicleGliderPitchSetFon(0.1666667)
+		vehicle.VehicleGliderFuelSetFon(50.0)
 	}
 	if scene == state.SurvivalSceneRallyHigh || scene == state.SurvivalSceneRallySide || scene == state.SurvivalSceneRallyClose || scene == state.SurvivalSceneRallyWide {
 		npc.NpcZombiesKillNearFon(176.0, 30.0, 40.0)

@@ -6,6 +6,8 @@ import "state"
 func InvasionStateLoadFon() {
 	global state.survivalState
 	state.survivalState.area.bannerSides = state.survivalState.shared.save.area.bannerSides
+	state.survivalState.area.trooperShots = state.survivalState.shared.save.area.trooperShots
+	state.survivalState.area.trooperShotLive = state.survivalState.shared.save.area.trooperShotLive
 	state.survivalState.area.bombs = state.survivalState.shared.save.area.bombs
 	state.survivalState.area.invasion = state.survivalState.shared.save.area.invasion
 	state.survivalState.area.moles = state.survivalState.shared.save.area.moles

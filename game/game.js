@@ -591,7 +591,7 @@ function chant() {
 const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol", 4: "Rifle"};
 let sayTimer = 0;
 const savePath = "/home/cx/survival-save.bin";
-const saveKey = "cx-zombie-survival-v8-save";
+const saveKey = "untitled-zombie-game-v9-save";
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
 	// gameState and the @perf lines go to gamePerfLines, so the many
@@ -621,6 +621,12 @@ function lineHandle(line) {
 			window.gameState[f[i]] = Number(f[i + 1]);
 		}
 		hudDraw();
+		break;
+	}
+	case "@hit": {
+		// the angle the round came from, from straight ahead, in thousandths
+		// of a radian; turning right lowers the yaw, so the marker turns by -a
+		hitShow(-Number(rest) / 1000);
 		break;
 	}
 	case "@radio": {
@@ -704,6 +710,26 @@ function endingShow([zombies, invaders, companions, seconds]) {
 	$("endingStats").textContent = "Zombies down " + zombies + ". Invaders down " + invaders + ". Companions found " + companions + " of 3. Time " + minutes + " min " + (seconds % 60) + " s.";
 	$("ending").style.display = "flex";
 	window.gameEnded = true;
+}
+
+// hitShow points the marker at the side a round came from, angle in radians
+// clockwise from straight ahead, and flashes the screen edge; both fade in
+// about a second (task 00274). gameHits counts them for the tests.
+window.gameHits = [];
+function hitShow(angle) {
+	window.gameHits.push(Math.round(angle * 1000));
+	const mark = $("hitMark");
+	const flash = $("hitFlash");
+	for (const el of [mark, flash]) {
+		el.style.transition = "none";
+		el.style.opacity = "1";
+	}
+	mark.style.transform = "rotate(" + angle + "rad)";
+	void mark.offsetWidth;
+	for (const el of [mark, flash]) {
+		el.style.transition = "opacity 1.1s ease-in";
+		el.style.opacity = "0";
+	}
 }
 
 function logAdd(text) {

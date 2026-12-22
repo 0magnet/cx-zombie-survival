@@ -138,6 +138,10 @@ func main() {
 				invasion.InvasionStateLoadFon()
 				site.SiteStateLoadFon()
 			}
+			// no save to wake at: the roof, as before the booths
+			if !state.survivalState.shared.saveLoaded && state.survivalState.shared.player.state == state.PlayerStateDead {
+				player.PlayerResetFon()
+			}
 			printf("@ev save loaded %v\n", state.survivalState.shared.saveLoaded)
 			state.survivalState.shared.game.loadWanted = false
 		}
@@ -169,10 +173,15 @@ func main() {
 		if state.survivalState.shared.requestCount > 0 {
 			SurvivalRequestsRunFon()
 		}
-		// the player wakes 3.5 s after death and every chasing zombie near him
-		// goes back to shambling
+		// the player wakes 3.5 s after death: at the last save booth by loading
+		// its save (00276), or on the roof, and the chasing zombies calm down
 		if state.survivalState.shared.player.state == state.PlayerStateDead && state.survivalState.shared.player.stateTime > 3.5 {
-			player.PlayerResetFon()
+			if state.survivalState.shared.player.saveBooth > 0 {
+				state.survivalState.shared.game.loadWanted = true
+				printf("@ev booth wake %d\n", state.survivalState.shared.player.saveBooth - 1)
+			} else {
+				player.PlayerResetFon()
+			}
 			if state.survivalState.shared.requestCount > 0 {
 				SurvivalRequestsRunFon()
 			}
@@ -232,6 +241,9 @@ func main() {
 				SurvivalRequestsRunFon()
 			}
 			invasion.InvasionTroopersUpdateFon(dt)
+			if state.survivalState.area.trooperShotLive > 0 {
+				invasion.InvasionShotsUpdateFon(dt)
+			}
 			if state.survivalState.shared.requestCount > 0 {
 				SurvivalRequestsRunFon()
 			}
@@ -268,6 +280,9 @@ func main() {
 		}
 		aiTime := glfw.GetTime() - aiStart
 		combat.CombatParticlesUpdateFon(dt)
+		if state.survivalState.area.tracerLive > 0 {
+			combat.CombatTracersUpdateFon(dt)
+		}
 		if state.survivalState.shared.requestCount > 0 {
 			SurvivalRequestsRunFon()
 		}
@@ -330,6 +345,7 @@ func main() {
 			site.SiteBaseSoldiersDrawFon(cameraX, cameraZ, fx, fz)
 			vehicle.VehicleBusDrawFon(cameraX, cameraZ, fx, fz)
 			site.SiteCluesDrawFon(cameraX, cameraZ, fx, fz)
+			site.SiteBoothsDrawFon(cameraX, cameraZ, fx, fz)
 			invasion.InvasionDrawFon(cameraX, cameraZ, fx, fz, state.survivalState.shared.game.time)
 			invasion.InvasionRallyDrawFon(cameraX, cameraZ, state.survivalState.shared.game.time)
 		}
@@ -337,6 +353,12 @@ func main() {
 		site.SiteCoastDrawFon(cameraX, cameraZ, fx, fz, state.survivalState.shared.game.time)
 		npc.NpcZombiesDrawFon(cameraX, cameraZ, fx, fz, state.survivalState.shared.game.time)
 		combat.CombatParticlesDrawFon(cameraX, cameraZ, fx, fz)
+		if state.survivalState.area.tracerLive > 0 {
+			combat.CombatTracersDrawFon()
+		}
+		if state.survivalState.area.trooperShotLive > 0 {
+			invasion.InvasionShotsDrawFon()
+		}
 		render.RenderEffectSetFon(0.0)
 		render.RenderViewDrawFon(state.survivalState.shared.game.time)
 		SurvivalPerfAddFon(f64.f32(drawStart - now), f64.f32(zombieTime), f64.f32(aiTime - zombieTime), f64.f32(glfw.GetTime() - drawStart), frameTime)

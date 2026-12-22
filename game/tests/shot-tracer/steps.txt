@@ -1,0 +1,18 @@
+open /v9/index.html?scene=13&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; "ok"
+eval tap("Digit4"); "ok"
+wait 600
+eval tap("KeyF"); "ok"
+wait 40
+screenshot tracer
+wait 900
+eval gameMouse(1, 0); "ok"
+wait 200
+eval (async () => { for (let i = 0; i < 6; i++) { gameMouse(150, 0); await new Promise(r => setTimeout(r, 120)); } return "ok"; })()
+wait 400
+eval tap("KeyF"); "ok"
+wait 40
+screenshot wall
+wait 600
+eval-save lines window.gameLines.join("\n")

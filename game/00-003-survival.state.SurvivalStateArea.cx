@@ -47,6 +47,9 @@ type SurvivalStateArea struct {
 	// slot of the newest, for the finishers that give it a shape.
 	particleLive i32
 	particles [120]CombatParticle
+	// the tracers of the player shots, tracerLive of them still showing
+	tracers [8]CombatTracer
+	tracerLive i32
 	benchY [4]f32
 	// The workbenches: one at the foot of the tower, one at the hardware
 	// store in the outskirts, one on the roof of the Hotel Meridian, up the
@@ -77,6 +80,9 @@ type SurvivalStateArea struct {
 	groanWait f32
 	zombies [64]NpcZombie
 	troopers [12]InvasionTrooper
+	// the invader rounds in flight, trooperShotLive of them (task 00274)
+	trooperShots [16]InvasionShot
+	trooperShotLive i32
 	zeppelins [2]InvasionZeppelin
 	moles [3]InvasionMole
 	invasion Invasion

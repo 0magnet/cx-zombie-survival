@@ -17,3 +17,12 @@ const CombatFinisherJaw i32 = 4
 const CombatFinisherCount i32 = 5
 
 const CombatParticleMax i32 = 120
+
+// player shot tracers and impacts (task 00273): how many show at once,
+// how long one shows, and the impact kinds
+const CombatTracerMax i32 = 8
+const CombatTracerLife f32 = 0.09
+const CombatImpactNone i32 = 0
+const CombatImpactSparks i32 = 1
+const CombatImpactDust i32 = 2
+const CombatImpactBlood i32 = 3

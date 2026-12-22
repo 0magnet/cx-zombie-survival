@@ -1,0 +1,18 @@
+open /v9/index.html?scene=109&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.has = (s) => window.gameLines.some(l => l.startsWith(s)); window.count = (s) => window.gameLines.filter(l => l.startsWith(s)).length; "ok"
+wait 20000
+wait-eval has("@ev invader shot")
+wait 150
+screenshot round
+wait-eval has("@ev invader hit")
+wait 60
+screenshot marker
+eval window.hitsAhead = window.gameHits.length; "ok"
+eval gameMouse(1, 0); "ok"
+wait 200
+eval (async () => { for (let i = 0; i < 5; i++) { gameMouse(130, 0); await new Promise(r => setTimeout(r, 120)); } return "ok"; })()
+wait-eval window.gameHits.length > window.hitsAhead + 1
+screenshot left
+eval-save check (Math.abs(window.gameHits[0]) < 400 ? "ahead ok" : "ahead wrong " + window.gameHits[0]) + " " + (window.gameHits[window.gameHits.length - 1] < -900 ? "left ok" : "left wrong " + window.gameHits[window.gameHits.length - 1])
+eval-save lines window.gameLines.join("\n")

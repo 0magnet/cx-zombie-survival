@@ -1,0 +1,16 @@
+open /v9/index.html?scene=111&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+wait 800
+eval gameMouse(0, 160); "ok"
+wait 300
+screenshot booth
+eval tap("KeyE"); "ok"
+wait-eval has("@ev booth save 0")
+wait-eval has("@ev booth test overrun")
+wait-eval has("@ev booth wake 0")
+wait-eval has("@ev save loaded true")
+wait 900
+screenshot woke
+eval-save check (() => { const s = window.gameState; const d = Math.hypot(s.px - 48, s.pz + 24); return (d < 1.5 ? "at booth" : "away " + d) + " " + (s.ammo === 9 ? "ammo kept" : "ammo " + s.ammo) + " " + (s.hp > 0 ? "alive" : "dead"); })()
+eval-save lines window.gameLines.join("\n")

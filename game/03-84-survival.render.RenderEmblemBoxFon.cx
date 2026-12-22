@@ -12,7 +12,12 @@ func RenderEmblemBoxFon(cx f32, cy f32, w f32, h f32, angle f32, layer f32, r f3
 	var oy f32
 	var oz f32
 	ox, oy, oz = RenderPointTurnFof(cx * s, cy * s, (0.012 + layer * 0.018) * s, 1.0, 0.0, state.survivalState.area.emblemCp, state.survivalState.area.emblemSp, state.survivalState.area.emblemCy, state.survivalState.area.emblemSy)
-	RenderCaptureFacesSetFon(24, 6)
+	// only a bake keeps the front face alone, drawing every frame skips the two calls
+	if state.survivalState.shared.capture.on {
+		RenderCaptureFacesSetFon(24, 6)
+		RenderPartDrawFon(state.survivalState.area.emblemX + ox, state.survivalState.area.emblemY + oy, state.survivalState.area.emblemZ + oz, state.survivalState.area.emblemPitch, state.survivalState.area.emblemYaw, angle, w * s, h * s, 0.02 * s, 0.0, r, g, b, material)
+		RenderCaptureFacesSetFon(0, 36)
+		return
+	}
 	RenderPartDrawFon(state.survivalState.area.emblemX + ox, state.survivalState.area.emblemY + oy, state.survivalState.area.emblemZ + oz, state.survivalState.area.emblemPitch, state.survivalState.area.emblemYaw, angle, w * s, h * s, 0.02 * s, 0.0, r, g, b, material)
-	RenderCaptureFacesSetFon(0, 36)
 }

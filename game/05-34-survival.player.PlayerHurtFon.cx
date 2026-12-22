@@ -25,6 +25,10 @@ func PlayerHurtFon(amount f32) {
 		state.survivalState.shared.player.stateTime = 0.0
 		state.survivalState.shared.player.radioOut = false
 		state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBusLeave, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
-		printf("@say You were overrun. Waking up on the roof...\n")
+		if state.survivalState.shared.player.saveBooth > 0 {
+			printf("@say You were overrun. Waking at the last save booth...\n")
+		} else {
+			printf("@say You were overrun. Waking up on the roof...\n")
+		}
 	}
 }

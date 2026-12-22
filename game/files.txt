@@ -50,6 +50,8 @@
 00-050-survival.state.SurvivalStateLoadFon.cx
 00-051-survival.state.SurvivalStateAreaUnloadFon.cx
 00-052-survival.state.SurvivalStateAreaLoadFon.cx
+00-053-survival.state.combat.CombatTracer.cx
+00-054-survival.state.invasion.InvasionShot.cx
 01-04-survival.math.MathRandomUnitFon.cx
 01-05-survival.math.MathRandomBetweenFon.cx
 01-06-survival.math.MathClampFof.cx
@@ -352,6 +354,8 @@
 10-23-survival.combat.CombatRallyOuterAngleFof.cx
 10-24-survival.combat.CombatAreaUnloadFon.cx
 10-25-survival.combat.CombatStateLoadFon.cx
+10-26-survival.combat.CombatTracersUpdateFon.cx
+10-27-survival.combat.CombatTracersDrawFon.cx
 11-087-survival.invasion.InvasionResetFon.cx
 11-088-survival.invasion.InvasionBuildFon.cx
 11-089-survival.invasion.InvasionTrooperDamageFon.cx
@@ -376,7 +380,6 @@
 11-108-survival.invasion.rally.InvasionRallyBrownShirtPartsFon.cx
 11-109-survival.invasion.InvasionTrooperPartsFon.cx
 11-115-survival.invasion.rally.InvasionRallyWolfHeadDrawFon.cx
-11-116-survival.invasion.InvasionEmblemDrawFon.cx
 11-117-survival.invasion.rally.InvasionRallyBannerStyleSetFon.cx
 11-118-survival.invasion.rally.InvasionRallyWolfInsigniaDrawFon.cx
 11-119-survival.invasion.rally.InvasionRallyBannerPartsFon.cx
@@ -422,6 +425,8 @@
 11-161-survival.invasion.InvasionZeppelinYawSetFon.cx
 11-162-survival.invasion.InvasionAreaUnloadFon.cx
 11-163-survival.invasion.InvasionStateLoadFon.cx
+11-164-survival.invasion.InvasionShotsUpdateFon.cx
+11-165-survival.invasion.InvasionShotsDrawFon.cx
 12-111-survival.site.base.SiteBaseWireAddFon.cx
 12-112-survival.site.base.SiteBaseTableAddFon.cx
 12-113-survival.site.base.SiteBaseBuildFon.cx
@@ -488,6 +493,7 @@
 12-189-survival.site.coast.SiteCoastStorySurfaceTimeSetFon.cx
 12-190-survival.site.SiteAreaUnloadFon.cx
 12-191-survival.site.SiteStateLoadFon.cx
+12-192-survival.site.SiteBoothsDrawFon.cx
 13-30-survival.SurvivalArgumentNumberFof.cx
 13-31-survival.SurvivalWorldResetFon.cx
 13-36-survival.SurvivalSceneUnderPlaceFon.cx

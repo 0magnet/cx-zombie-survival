@@ -1,0 +1,13 @@
+contains geometry.txt tip-ok
+contains geometry.txt hammer-corner-ok
+contains geometry.txt sickle-corner-ok
+contains geometry.txt hammer-length-ok
+contains geometry.txt hammer-diagonal-ok
+contains geometry.txt handles-cross-ok
+contains geometry.txt outer-arc-ok
+contains geometry.txt inner-arc-ok
+contains geometry.txt crescent-ok
+contains geometry.txt taper-ok
+contains geometry.txt opens-left-ok
+png emblem
+png construction

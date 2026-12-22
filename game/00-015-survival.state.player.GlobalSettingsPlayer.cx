@@ -84,3 +84,5 @@ const PlayerAxeZ f32 = -26.5
 
 const PlayerAmmoX f32 = 23.0
 const PlayerAmmoZ f32 = 25.5
+// standing in a save booth (task 00276)
+const PlayerPromptBooth i32 = 110

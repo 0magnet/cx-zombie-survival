@@ -1,6 +1,6 @@
 package state
 
-// Untitled Zombie Game, v8. A working title until Synth names the game.
+// Untitled Zombie Game, v9. A working title until Synth names the game.
 //
 // The scene argument starts the game in a set place, which the browser
 // tests use to drive each feature and take screenshots. See sceneLoad and sceneStartsInit.
@@ -114,6 +114,13 @@ const SurvivalSceneRallyWide i32 = 105
 const SurvivalSceneRallyBaseSignAvenue i32 = 106
 const SurvivalSceneRallyBaseSignKiosk i32 = 107
 const SurvivalSceneSaveLoad i32 = 108
+// v9: invader rounds in flight and the hit marker (00274), the aim cone at
+// three ranges (00275), the save booths (00276)
+const SurvivalSceneEnemyShots i32 = 109
+const SurvivalSceneEnemyAim i32 = 110
+const SurvivalSceneSaveBooth i32 = 111
+const SurvivalSceneZeppelinSides i32 = 112
+const SurvivalSceneEmblemClose i32 = 113
 
 // the text tables a Say request reads, one constant per table
 const SurvivalSayStory i32 = 0

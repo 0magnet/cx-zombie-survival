@@ -6,6 +6,7 @@ import "state"
 func InvasionAreaUnloadFon() {
 	global state.survivalState
 	state.survivalState.area.bannerSides = 0
+	state.survivalState.area.trooperShotLive = 0
 	state.survivalState.area.invasion = state.Invasion{}
 	state.survivalState.area.rallyLightFirst = 0
 	state.survivalState.area.rallyLightOn = false

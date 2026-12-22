@@ -59,4 +59,6 @@ type Player struct {
 	under bool
 	shake f32
 	finisherRoom f32
+	// 1 + the save booth of the last save, 0 before the first (task 00276)
+	saveBooth i32
 }

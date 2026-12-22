@@ -1,0 +1,20 @@
+package combat
+
+import "state"
+
+// CombatTracersUpdateFon ages the shot tracers and drops the spent ones,
+// the last live one moving into the free slot (task 00273).
+func CombatTracersUpdateFon(dt f32) {
+	global state.survivalState
+	var i i32 = 0
+	for i < state.survivalState.area.tracerLive {
+		var life f32 = state.survivalState.area.tracers[i].life - dt
+		if life <= 0.0 {
+			state.survivalState.area.tracerLive--
+			state.survivalState.area.tracers[i] = state.survivalState.area.tracers[state.survivalState.area.tracerLive]
+		} else {
+			state.survivalState.area.tracers[i].life = life
+			i++
+		}
+	}
+}

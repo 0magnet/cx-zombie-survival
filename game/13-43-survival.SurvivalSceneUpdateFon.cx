@@ -182,4 +182,38 @@ func SurvivalSceneUpdateFon() {
 			state.survivalState.shared.game.sceneDone = true
 		}
 	}
+	// holds the player 5, 15 and 25 m from the invader, 5 s of fire and 2 s
+	// for the last rounds to land at each, for the aim cone test (00275)
+	if scene == state.SurvivalSceneEnemyAim && state.survivalState.shared.game.time > 1.0 {
+		var aimStage i32 = f32.i32((state.survivalState.shared.game.time - 1.0) / 7.0)
+		var aimLocal f32 = state.survivalState.shared.game.time - 1.0 - i32.f32(aimStage) * 7.0
+		var aimRange f32 = 5.0 + i32.f32(aimStage) * 10.0
+		if aimStage >= 3 {
+			if !state.survivalState.shared.game.sceneDone {
+				printf("@ev aim done\n")
+			}
+			state.survivalState.shared.game.sceneDone = true
+		} else {
+			if state.survivalState.shared.game.trailStep != aimStage + 1 {
+				state.survivalState.shared.game.trailStep = aimStage + 1
+				printf("@ev aim range %d\n", f32.i32(aimRange))
+			}
+			player.PlayerPositionXZSetFon(state.survivalState.area.troopers[0].x - aimRange, state.survivalState.area.troopers[0].z)
+			player.PlayerHpSetFon(100.0)
+			if aimLocal < 5.0 {
+				invasion.InvasionTrooperShotWaitSetFon(0, f32.min(state.survivalState.area.troopers[0].shotWait, 0.2))
+			} else {
+				invasion.InvasionTrooperShotWaitSetFon(0, 600.0)
+			}
+		}
+	}
+	// once the player has saved in the booth: off down the path, the pistol
+	// emptied, then overrun, so the test sees the wake at the booth (00276)
+	if scene == state.SurvivalSceneSaveBooth && state.survivalState.shared.game.trailStep == 0 && state.survivalState.shared.player.saveBooth > 0 && state.survivalState.shared.player.state == state.PlayerStateWalk {
+		state.survivalState.shared.game.trailStep = 1
+		player.PlayerPositionXZSetFon(state.SiteBoothParkX - 6.0, state.SiteBoothParkZ + 8.0)
+		player.PlayerAmmoSetFon(0)
+		player.PlayerHurtFon(500.0)
+		printf("@ev booth test overrun\n")
+	}
 }

@@ -39,6 +39,7 @@ const SurvivalStateRequestKindPickupTake i32 = 35
 const SurvivalStateRequestKindRecipeMake i32 = 36
 const SurvivalStateRequestKindBusPlatesFit i32 = 37
 const SurvivalStateRequestKindGliderRefuel i32 = 38
+const SurvivalStateRequestKindBoothSave i32 = 39
 
 // the size of the request pool
 const SurvivalStateRequestMax i32 = 256

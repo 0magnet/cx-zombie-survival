@@ -178,3 +178,14 @@ const SiteHallGraniteB f32 = 0.06
 // nothing to the cells the city's bodies check.
 const SiteUnderGeneratorX f32 = 186.0
 const SiteUnderGeneratorZ f32 = 77.5
+
+// the save booths (task 00276): at the park, inside the base gate and on
+// the promenade beside the pier; a player within BoothReach is inside
+const SiteBoothCount i32 = 3
+const SiteBoothParkX f32 = 48.0
+const SiteBoothParkZ f32 = -24.0
+const SiteBoothBaseX f32 = 120.0
+const SiteBoothBaseZ f32 = -40.0
+const SiteBoothPierX f32 = 25.0
+const SiteBoothPierZ f32 = 114.0
+const SiteBoothReach f32 = 0.9

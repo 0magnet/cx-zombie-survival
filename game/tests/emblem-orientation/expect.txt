@@ -1,0 +1,9 @@
+contains zeppelins.txt left upright
+contains zeppelins.txt right upright
+contains zeppelins.txt left seen in a mirror mirrored
+contains rally.txt backdrop upright
+contains banners.txt near upright
+contains banners.txt far upright
+png zeppelins
+png rally
+png banners

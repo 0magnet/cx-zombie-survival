@@ -79,3 +79,15 @@ const InvasionRallyRedB f32 = 0.03
 const InvasionRallyGoldR f32 = 0.95
 const InvasionRallyGoldG f32 = 0.7
 const InvasionRallyGoldB f32 = 0.16
+
+// invader rounds (tasks 00274 and 00275): speed in m/s, so a player who
+// moves at once can step out of a shot from mid range but not close up
+const InvasionShotMax i32 = 16
+const InvasionShotSpeed f32 = 34.0
+const InvasionShotRange f32 = 90.0
+const InvasionShotRadius f32 = 0.42
+// the aim cone, half its angle in radians, per shooter kind, and how much
+// it opens when the player or the shooter moves
+const InvasionShotConeTrooper f32 = 0.06
+const InvasionShotConeLeader f32 = 0.035
+const InvasionShotConeMoving f32 = 0.035

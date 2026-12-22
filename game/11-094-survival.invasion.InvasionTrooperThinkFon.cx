@@ -1,9 +1,7 @@
 package invasion
 
 import "math"
-import "player"
 import "state"
-import "vehicle"
 import "world"
 
 // trooperThink walks a soldier toward the player until it sees the player
@@ -72,22 +70,37 @@ func InvasionTrooperThinkFon(k i32, dt f32) {
 			}
 			state.survivalState.area.troopers[k].flash = 0.07
 			printf("@sfx rifle\n")
-			var chance f32 = math.MathClampFof(0.8 - d * 0.025, 0.2, 0.7)
-			var hit i32 = 0
-			if math.MathRandomUnitFon() < chance {
-				hit = 1
-				if state.survivalState.shared.player.state == state.PlayerStateBus {
-					// takes health off the bus, from blasts and rifle rounds in the
-					// invasion; the plates take half of it. At none it is a wreck: the driver
-					// is thrown out and it does not drive again (task 00033, the damage half).
-					vehicle.VehicleBusDamageFon(2.0)
-				} else if state.survivalState.area.troopers[k].leader {
-					player.PlayerHurtFon(leninShotHurt)
-				} else {
-					player.PlayerHurtFon(6.0)
-				}
+			// a round at the player inside the aim cone (00274, 00275); it flies to
+			// the first wall or 3 m past the player, which keeps the ray short
+			var cone f32 = state.InvasionShotConeTrooper
+			var damage f32 = 6.0
+			if state.survivalState.area.troopers[k].leader {
+				cone = state.InvasionShotConeLeader
+				damage = leninShotHurt
 			}
-			printf("@ev invader shot %d %d\n", k, hit)
+			if f32.abs(state.survivalState.shared.player.vx) + f32.abs(state.survivalState.shared.player.vz) > 1.0 || d <= 9.0 {
+				cone = cone + state.InvasionShotConeMoving
+			}
+			var sx f32 = x + f32.sin(state.survivalState.area.troopers[k].yaw) * 0.5
+			var sy f32 = state.survivalState.area.troopers[k].y + 1.45
+			var sz f32 = z + f32.cos(state.survivalState.area.troopers[k].yaw) * 0.5
+			var ax f32 = state.survivalState.shared.player.x - sx
+			var ay f32 = state.survivalState.shared.player.y + 1.1 - sy
+			var az f32 = state.survivalState.shared.player.z - sz
+			var aimYaw f32 = math.MathAngleOfVectorFof(ax, az) + math.MathRandomBetweenFon(0.0 - cone, cone)
+			var aimPitch f32 = math.MathAngleOfVectorFof(ay, f32.sqrt(ax * ax + az * az)) + math.MathRandomBetweenFon(0.0 - cone, cone) * 0.6
+			var cp f32 = f32.cos(aimPitch)
+			var ux f32 = f32.sin(aimYaw) * cp
+			var uy f32 = f32.sin(aimPitch)
+			var uz f32 = f32.cos(aimYaw) * cp
+			var slot i32 = state.survivalState.area.trooperShotLive
+			if slot >= state.InvasionShotMax {
+				slot = 0
+			} else {
+				state.survivalState.area.trooperShotLive++
+			}
+			state.survivalState.area.trooperShots[slot] = state.InvasionShot{x: sx, y: sy, z: sz, vx: ux * state.InvasionShotSpeed, vy: uy * state.InvasionShotSpeed, vz: uz * state.InvasionShotSpeed, reach: world.WorldRayHitDistanceFof(sx, sy, sz, ux, uy, uz, f32.min(d + 3.0, state.InvasionShotRange)), damage: damage}
+			printf("@ev invader shot %d\n", k)
 			if state.survivalState.area.invasion.lineWait <= 0.0 && d < 30.0 {
 				state.survivalState.area.invasion.lineWait = 7.0
 				var n i32 = f32.i32(math.MathRandomUnitFon() * 3.99)

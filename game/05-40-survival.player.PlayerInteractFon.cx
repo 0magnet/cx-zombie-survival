@@ -26,6 +26,34 @@ func PlayerInteractFon() {
 		}
 		return
 	}
+	// a save booth: E inside saves and makes it the place to wake (00276)
+	if state.survivalState.shared.player.state == state.PlayerStateWalk && !state.survivalState.shared.player.under {
+		var booth i32 = -1
+		var boothDX f32 = state.survivalState.shared.player.x - state.SiteBoothParkX
+		var boothDZ f32 = state.survivalState.shared.player.z - state.SiteBoothParkZ
+		if boothDX * boothDX + boothDZ * boothDZ < state.SiteBoothReach * state.SiteBoothReach {
+			booth = 0
+		}
+		boothDX = state.survivalState.shared.player.x - state.SiteBoothBaseX
+		boothDZ = state.survivalState.shared.player.z - state.SiteBoothBaseZ
+		if boothDX * boothDX + boothDZ * boothDZ < state.SiteBoothReach * state.SiteBoothReach {
+			booth = 1
+		}
+		boothDX = state.survivalState.shared.player.x - state.SiteBoothPierX
+		boothDZ = state.survivalState.shared.player.z - state.SiteBoothPierZ
+		if boothDX * boothDX + boothDZ * boothDZ < state.SiteBoothReach * state.SiteBoothReach {
+			booth = 2
+		}
+		if booth >= 0 && state.survivalState.shared.player.y < 1.0 {
+			PlayerPromptShowFon(state.PlayerPromptBooth)
+			if pressed {
+				state.survivalState.shared.player.saveBooth = booth + 1
+				state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindBoothSave, booth, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
+				printf("@sfx land\n")
+			}
+			return
+		}
+	}
 	if state.survivalState.shared.player.state == state.SiteCoastStateBoat {
 		var coastInteract bool
 		if state.survivalState.shared.player.state == state.SiteCoastStateBoat {

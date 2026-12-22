@@ -1,4 +1,4 @@
-open /v8/index.html?scene=88&fps
+open /v9/index.html?scene=88&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 3500
 screenshot rally
