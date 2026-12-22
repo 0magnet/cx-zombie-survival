@@ -1,0 +1,4 @@
+package main
+
+// v4: the enamel name boards of the metro station, a made up name.
+var stationName str = "LARKSPUR ST"

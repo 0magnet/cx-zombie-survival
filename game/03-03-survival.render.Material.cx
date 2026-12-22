@@ -14,3 +14,7 @@ const MaterialSign f32 = 11.0
 const MaterialNeon f32 = 12.0
 const MaterialMetal f32 = 13.0
 const MaterialWood f32 = 14.0
+// v4: glazed wall tiles of the metro, sewer water and tent canvas
+const MaterialTile f32 = 15.0
+const MaterialWater f32 = 16.0
+const MaterialCanvas f32 = 17.0

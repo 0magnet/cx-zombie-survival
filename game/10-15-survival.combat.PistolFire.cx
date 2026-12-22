@@ -39,6 +39,14 @@ func pistolFire() {
 			}
 		}
 	}
+	if generatorInReach(bestT) {
+		var tg f32 = raySphere(ox, oy, oz, dx, dy, dz, GeneratorX, UnderFloor + 1.8, GeneratorZ, 1.5)
+		if tg > 0.0 && tg < bestT {
+			printf("@ev shot generator\n")
+			generatorDamage(30.0)
+			return
+		}
+	}
 	if best >= 0 {
 		damage := 45.0
 		if headshot {

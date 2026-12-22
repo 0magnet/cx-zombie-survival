@@ -15,4 +15,12 @@ const ItemPan1 i32 = 5
 const ItemPan2 i32 = 6
 const ItemPan3 i32 = 7
 const ItemBandage i32 = 8
-const ItemCount i32 = 10
+// v4: steel sheets and a box of bolts make the window plates of the
+// battle bus, canned food heals slowly, and the flashlight lights the
+// metro and the sewer.
+const ItemSteel i32 = 10
+const ItemBolts i32 = 11
+const ItemPlates i32 = 12
+const ItemFood i32 = 13
+const ItemFlashlight i32 = 14
+const ItemCount i32 = 15

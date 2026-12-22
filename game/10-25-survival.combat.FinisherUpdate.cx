@@ -82,5 +82,7 @@ func finisherUpdate(dt f32) {
 		player.stateTime = 0.0
 		playerHeal(35.0)
 		printf("@say +35 health\n")
+		// v4: whether the finisher left the player standing inside a wall
+		printf("@ev finisher done %d room %f\n", boolNumber(solidAt(player.x, player.z, BodyRadius - 0.05, player.y + 0.4, player.y + 1.7) >= 0), player.finisherRoom)
 	}
 }

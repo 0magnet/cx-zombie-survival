@@ -1,0 +1,10 @@
+package main
+
+// sceneUnderPlace puts the player below the street with a lit flashlight.
+func sceneUnderPlace(x f32, z f32, yaw f32) {
+	global inventory, player
+	playerPlace(x, UnderFloor, z, yaw, 0.0)
+	inventory[ItemFlashlight] = 1
+	player.flashlight = true
+	undergroundSet(true)
+}

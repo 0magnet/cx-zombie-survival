@@ -9,3 +9,4 @@ const StateFinisher i32 = 6
 const StateDead i32 = 7
 const StateLadder i32 = 8
 const StateHang i32 = 9
+const StateBus i32 = 10

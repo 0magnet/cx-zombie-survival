@@ -31,4 +31,5 @@ type Zombie struct {
 	kneel f32
 	climb bool
 	ladder i32
+	fromBelow bool
 }

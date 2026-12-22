@@ -49,5 +49,8 @@ func zombiesSpawn() {
 	zombieAdd(188.5, -32.0, 6)
 	zombieAdd(170.0, 30.0, 3)
 	zombieAdd(195.0, 0.0, 0)
+	// v4: the Army base and below the street
+	zombiesBaseSpawn()
+	zombiesUnderSpawn()
 	zombiesStuckCheck()
 }

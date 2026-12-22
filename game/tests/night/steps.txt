@@ -1,9 +1,9 @@
-open /v3/index.html?scene=29&fps
+open /v4/index.html?scene=29&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 3000
 screenshot street
 eval-save street window.gameLines.join("\n")
-open /v3/index.html?scene=30&fps
+open /v4/index.html?scene=30&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 3000
 screenshot rooftops

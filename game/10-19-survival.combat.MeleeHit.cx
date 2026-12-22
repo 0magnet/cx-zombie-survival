@@ -24,7 +24,10 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 			}
 		}
 		if best < 0 {
-			if hits == 0 {
+			if hits == 0 && generatorInReach(reach) {
+				printf("@ev melee hit generator %d\n", player.swingKind)
+				generatorDamage(damage)
+			} else if hits == 0 {
 				printf("@ev melee miss %d %d\n", player.swingKind, player.state)
 			}
 			hits = count

@@ -12,6 +12,11 @@ func recipeCraft(r i32) {
 		inventory[ItemBlades] = inventory[ItemBlades] - 1
 		inventory[ItemPan2] = inventory[ItemPan2] + 1
 		printf("@say Blades and spikes bolted on: a tier 2 pan.\n")
+	} else if r == RecipePlates {
+		inventory[ItemSteel] = inventory[ItemSteel] - 2
+		inventory[ItemBolts] = inventory[ItemBolts] - 1
+		inventory[ItemPlates] = inventory[ItemPlates] + 1
+		printf("@say Two steel sheets cut and drilled: window plates for the bus. E at the bus fits them.\n")
 	} else {
 		inventory[ItemPan2] = inventory[ItemPan2] - 1
 		inventory[ItemChain] = inventory[ItemChain] - 1

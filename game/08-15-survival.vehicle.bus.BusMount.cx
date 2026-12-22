@@ -1,0 +1,21 @@
+package main
+
+func busMount() {
+	global bus, player
+	bus.mounted = true
+	bus.lookYaw = 0.0
+	bus.speed = 0.0
+	bus.windowWait = 1.0
+	player.state = StateBus
+	player.stateTime = 0.0
+	player.radioOut = false
+	player.swing = -1.0
+	player.pitch = -0.08
+	player.vx = 0.0
+	player.vz = 0.0
+	player.vy = 0.0
+	busSeat()
+	printf("@sfx land\n")
+	printf("@ev bus mount %d\n", boolNumber(bus.plates))
+	printf("@say The keys are in it. The engine catches on the second try.\n")
+}

@@ -1,0 +1,3 @@
+package main
+
+const StationSignFirst i32 = 18

@@ -15,7 +15,15 @@ func finisherStompUpdate(i i32, t f32, before f32, fx f32, fz f32) {
 	if t >= 0.3 {
 		zombies[i].kneel = easeF(t, 0.3, 0.5)
 	}
-	look := mixF(-0.12, -0.4, easeF(t, 0.45, 0.7))
+	// look down at the knee for the kick, v4, then at the kneeling head
+	if before < 0.225 && t >= 0.225 {
+		var raise f32 = stompKneeRaise(0.225)
+		var footY f32 = StompHipY - LegLength * f32.cos(raise)
+		var footZ f32 = StompHipZ + LegLength * f32.sin(raise)
+		printf("@ev stomp kick foot %d\n", boolNumber(viewPointShown(footY, footZ)))
+	}
+	look := mixF(-0.12, -0.5, easeF(t, 0.0, 0.2))
+	look = mixF(look, -0.4, easeF(t, 0.45, 0.7))
 	look = mixF(look, -1.05, easeF(t, 1.0, 1.35))
 	player.pitch = mixF(look, -0.15, easeF(t, 1.7, 2.0))
 	if before < 0.85 && t >= 0.85 {
@@ -25,9 +33,11 @@ func finisherStompUpdate(i i32, t f32, before f32, fx f32, fz f32) {
 	if t >= 0.95 && zombies[i].state == ZombieHeld {
 		zombieKill(i, fx, fz)
 	}
+	// the step forward stops short of a wall, v4
 	step := easeF(t, 1.1, 1.4)
-	player.x = player.fromX + fx * 1.3 * step
-	player.z = player.fromZ + fz * 1.3 * step
+	var reach f32 = clampF(player.finisherRoom - BodyRadius - 0.1, 0.0, 1.3)
+	player.x = player.fromX + fx * reach * step
+	player.z = player.fromZ + fz * reach * step
 	if before < 1.55 && t >= 1.55 {
 		zombies[i].head = false
 		printf("@sfx tear\n")

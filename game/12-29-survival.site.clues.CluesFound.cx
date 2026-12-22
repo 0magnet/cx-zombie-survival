@@ -1,0 +1,3 @@
+package main
+
+var cluesFound i32

@@ -8,5 +8,8 @@ func recipeReady(r i32) bool {
 	if r == RecipePanBladed {
 		return inventory[ItemPan1] > 0 && inventory[ItemBlades] > 0
 	}
+	if r == RecipePlates {
+		return inventory[ItemSteel] > 1 && inventory[ItemBolts] > 0
+	}
 	return inventory[ItemPan2] > 0 && inventory[ItemChain] > 0 && inventory[ItemMotor] > 0
 }

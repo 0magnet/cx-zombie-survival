@@ -170,6 +170,12 @@ const sounds = {
 	craft: () => { [0, 0.13, 0.26].forEach((d) => setTimeout(() => { noiseBurst(0.06, 1800, 0.5, "bandpass"); tone(700, 500, 0.06, 0.2, "square"); }, d * 1000)); },
 	bandage: () => noiseBurst(0.35, 2500, 0.3, "bandpass"),
 	chant: () => chant(),
+	rifle: () => { noiseBurst(0.5, 1600, 0.7); tone(110, 40, 0.3, 0.45, "square"); },
+	rumble: () => { noiseBurst(2.4, 90, 0.9); tone(42, 30, 2.2, 0.5, "sawtooth"); },
+	clang: () => { tone(620, 560, 0.4, 0.3, "square"); tone(1490, 1400, 0.3, 0.15, "triangle"); noiseBurst(0.08, 3000, 0.3, "highpass"); },
+	glass: () => { noiseBurst(0.3, 5000, 0.5, "highpass"); tone(2600, 1800, 0.15, 0.12, "triangle"); },
+	eat: () => { [0, 0.2, 0.4].forEach((d) => setTimeout(() => noiseBurst(0.08, 700, 0.25, "bandpass"), d * 1000)); },
+	soldier: () => shout([[140, 500, 1200], [130, 600, 1000], [150, 450, 1500], [125, 550, 1100]]),
 };
 
 // shout says a line as a voice: each syllable is a pitch and two vowel
@@ -256,8 +262,10 @@ function chant() {
 const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol"};
 let sayTimer = 0;
 function lineHandle(line) {
+	// v4 sends a fourth @hud line, so the tests keep more lines to find
+	// events from early in a long scene.
 	window.gameLines.push(line);
-	if (window.gameLines.length > 400) {
+	if (window.gameLines.length > 1600) {
 		window.gameLines.shift();
 	}
 	if (line.startsWith("warning: object model")) {
@@ -355,8 +363,15 @@ function hudDraw() {
 	if (s.kills > 0) {
 		party.push("Zombies down " + s.kills);
 	}
-	if (s.region === 1) {
-		party.push("The outskirts");
+	const regionNames = {1: "The outskirts", 3: "Below the street", 4: "The Army base"};
+	if (regionNames[s.region]) {
+		party.push(regionNames[s.region]);
+	}
+	if (s.clues > 0) {
+		party.push("Clues found " + s.clues + " of 5");
+	}
+	if (s.bus > 0) {
+		party.push("Driving the bus" + (s.plates > 0 ? ", plated" : ""));
 	}
 	$("party").innerHTML = party.join("<br>");
 	const items = [];
@@ -369,7 +384,7 @@ function hudDraw() {
 	$("inventory").textContent = items.length ? "Carrying: " + items.join(", ") : "";
 }
 const survivorNames = ["Panicky survivor", "Girl boss, red hair", "Girl boss, blue hair"];
-const itemNames = ["cloth", "bottle", "blades", "saw chain", "motor", "pan", "tier 2 pan", "tier 3 pan", "bandage", "fuel can"];
+const itemNames = ["cloth", "bottle", "blades", "saw chain", "motor", "pan", "tier 2 pan", "tier 3 pan", "bandage", "fuel can", "steel sheet", "bolts", "bus window plates", "canned food", "flashlight"];
 
 // radioSet: voice and noise are 0 to 1, how loud the call is and how much
 // static covers it. The program works them out from facing and distance.
@@ -434,7 +449,7 @@ async function gameStart() {
 	await Promise.all(Array.from({length: 24}, sourceWorker));
 	proc.registerURL("/bin/cx", "../runtime/cx/sha1-d6d4e8abd0/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
-	// v3 draws at most 480 lines and the page scales them up without
+	// v3 and v4 draw at most 480 lines and the page scales them up without
 	// smoothing, for the chunky pixels of a late 1990s game.
 	const height = Math.min(480, Math.max(300, window.innerHeight));
 	const width = Math.round(height * ratio);

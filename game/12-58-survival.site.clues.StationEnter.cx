@@ -1,0 +1,22 @@
+package main
+
+func stationEnter() {
+	global player
+	player.x = StationStairsX + 2.0
+	player.y = UnderFloor
+	player.z = StationStairsZ - 1.0
+	player.yaw = Pi * 0.5
+	player.pitch = 0.0
+	player.vx = 0.0
+	player.vy = 0.0
+	player.vz = 0.0
+	player.radioOut = false
+	undergroundSet(true)
+	if !player.flashlight {
+		player.flashlight = true
+		printf("@ev flashlight 1\n")
+	}
+	printf("@sfx land\n")
+	printf("@ev underground 1\n")
+	printf("@say Down the stairs into Larkspur St station. The power is out.\n")
+}

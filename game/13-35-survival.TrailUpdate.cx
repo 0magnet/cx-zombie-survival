@@ -1,0 +1,57 @@
+package main
+
+func trailUpdate(dt f32) {
+	global game, clueFound, inventory, generator, player
+	var step i32 = game.trailStep
+	var done bool = false
+	if step < 0 {
+		done = true
+	} else if step == 0 {
+		done = clueFound[ClueManhole]
+	} else if step == 1 {
+		done = clueFound[ClueLawn]
+	} else if step == 2 {
+		done = clueFound[ClueSeismograph]
+	} else if step == 3 {
+		done = inventory[ItemFlashlight] > 0
+	} else if step == 4 {
+		done = player.under
+	} else if step == 5 {
+		done = clueFound[ClueBoreHole]
+	} else if step == 6 {
+		done = clueFound[CluePlate]
+	} else if step == 7 {
+		done = generator.broken
+	}
+	if !done {
+		return
+	}
+	game.trailWait = game.trailWait - dt
+	if game.trailWait > 0.0 {
+		return
+	}
+	game.trailWait = 0.6
+	step++
+	game.trailStep = step
+	printf("@ev trail step %d\n", step)
+	if step == 0 {
+		playerPlace(3.2, 0.0, -24.2, Pi, -0.5)
+	} else if step == 1 {
+		playerPlace(144.5, 0.0, -24.3, Pi, -0.5)
+	} else if step == 2 {
+		playerPlace(105.0, 0.0, -43.3, Pi, -0.55)
+	} else if step == 3 {
+		playerPlace(136.6, 0.0, -39.4, Pi, -0.5)
+	} else if step == 4 {
+		playerPlace(36.5, 0.0, -6.0, Pi, -0.3)
+	} else if step == 5 {
+		playerPlace(135.5, UnderFloor, 70.0, 0.0, 0.0)
+	} else if step == 6 {
+		playerPlace(186.0, UnderFloor, 75.2, 0.0, 0.0)
+	} else if step == 7 {
+		player.weapon = WeaponAxe
+	} else {
+		printf("@ev trail done\n")
+		game.sceneDone = true
+	}
+}
