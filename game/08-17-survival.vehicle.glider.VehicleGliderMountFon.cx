@@ -62,6 +62,7 @@ func VehicleGliderMountFon() {
 		printf("@ev glider turned\n")
 	}
 	state.survivalState.area.glider.mounted = true
+	state.survivalState.area.glider.zeppelinUnder = 0
 	state.survivalState.area.glider.y = state.survivalState.area.glider.y + 1.3
 	state.survivalState.area.glider.speed = 10.5
 	state.survivalState.area.glider.climb = 0.0

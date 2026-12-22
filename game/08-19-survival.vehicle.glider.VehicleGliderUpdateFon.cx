@@ -49,12 +49,27 @@ func VehicleGliderUpdateFon(dt f32) {
 		nz = math.MathClampFof(nz, state.WorldMapMinZ, state.WorldMapMaxZ)
 	}
 	var k i32 = world.WorldSolidAtFof(nx, nz, 0.45, ny - 0.1, ny + 1.6)
-	if k >= 0 {
-		if state.survivalState.area.glider.y >= state.survivalState.area.solids[k].y1 - 0.35 {
+	var hit bool = k >= 0
+	var hitTop f32
+	var zeppelinUnder i32 = 0
+	if hit {
+		hitTop = state.survivalState.area.solids[k].y1
+	} else if state.survivalState.area.invasion.on {
+		var hull i32 = world.WorldZeppelinAtFof(nx, nz, 0.45, ny - 0.1, ny + 1.6)
+		if hull >= 0 {
+			var hullBottom f32
+			hit = true
+			zeppelinUnder = hull + 1
+			hullBottom, hitTop = world.WorldZeppelinColumnFof(hull, nx, nz, 0.45)
+		}
+	}
+	if hit {
+		if state.survivalState.area.glider.y >= hitTop - 0.35 {
 			// came down on a roof or a top
 			state.survivalState.area.glider.x = nx
 			state.survivalState.area.glider.z = nz
-			state.survivalState.area.glider.y = state.survivalState.area.solids[k].y1
+			state.survivalState.area.glider.y = hitTop
+			state.survivalState.area.glider.zeppelinUnder = zeppelinUnder
 			landing := 0.0
 			if state.survivalState.area.glider.climb < -7.0 {
 				landing = (0.0 - state.survivalState.area.glider.climb - 7.0) * 5.0

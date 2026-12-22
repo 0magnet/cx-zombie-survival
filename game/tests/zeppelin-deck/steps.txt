@@ -1,0 +1,18 @@
+open /game/index.html?scene=114&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.has = (s) => window.gameLines.some(l => l.startsWith(s)); window.at = () => ({x: gameState.px, y: gameState.py, z: gameState.pz}); "ok"
+wait-eval has("@ev zeppelin land 0")
+wait 1000
+eval window.landed = at(); "ok"
+screenshot standing
+wait 3000
+eval window.carried = at(); "ok"
+eval tap("KeyW", 700); "ok"
+wait 1200
+eval window.walked = at(); "ok"
+screenshot walked
+eval window.landings = window.gameLines.filter(l => l.startsWith("@ev zeppelin land")).length; tap("Space", 120); "ok"
+wait-eval window.gameLines.filter(l => l.startsWith("@ev zeppelin land")).length > window.landings
+eval window.jumped = at(); "ok"
+eval-save check [carried.x - landed.x > 8 ? "carried ok" : "carried wrong", landed.y >= 16 && carried.y === landed.y ? "height ok" : "height wrong", walked.x > carried.x && walked.y >= 16 ? "walk ok" : "walk wrong", jumped.y >= 16 ? "jump ok" : "jump wrong", JSON.stringify([landed, carried, walked, jumped])].join("\n")
+eval-save lines window.gameLines.join("\n")

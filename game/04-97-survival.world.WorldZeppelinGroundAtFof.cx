@@ -1,0 +1,21 @@
+package world
+
+import "state"
+
+// WorldZeppelinGroundAtFof is the highest top of a zeppelin under x z that
+// is not above reach, and the zeppelin, or -1 where there is none.
+func WorldZeppelinGroundAtFof(x f32, z f32, radius f32, reach f32) (f32, i32) {
+	ground := -1000000.0
+	var under i32 = -1
+	var k i32
+	for k = 0; k < state.InvasionZeppelinMax; k++ {
+		var hullBottom f32
+		var hullTop f32
+		hullBottom, hullTop = WorldZeppelinColumnFof(k, x, z, radius)
+		if hullBottom < hullTop && hullTop <= reach && hullTop > ground {
+			ground = hullTop
+			under = k
+		}
+	}
+	return ground, under
+}

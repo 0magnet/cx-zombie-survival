@@ -1,0 +1,14 @@
+package vehicle
+
+import "math"
+import "state"
+
+// VehicleGliderCarryFon moves the parked glider to x y z with the zeppelin
+// it stands on, and turns it by turn.
+func VehicleGliderCarryFon(x f32, y f32, z f32, turn f32) {
+	global state.survivalState
+	state.survivalState.area.glider.x = x
+	state.survivalState.area.glider.y = y
+	state.survivalState.area.glider.z = z
+	state.survivalState.area.glider.yaw = math.MathAngleWrapFof(state.survivalState.area.glider.yaw + turn)
+}

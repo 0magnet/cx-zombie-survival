@@ -4,39 +4,89 @@ import "math"
 import "state"
 import "world"
 
-// bodyFall moves the player by its velocity against the city, with
-// gravity, and lands it.
+// bodyFall moves the player by its velocity against the city and the
+// zeppelins, with gravity, and lands it.
 func PlayerBodyFallFon(dt f32, gravity f32) {
 	global state.survivalState
+	var fromX f32 = state.survivalState.shared.player.x
+	var fromZ f32 = state.survivalState.shared.player.z
+	var feet f32 = state.survivalState.shared.player.y
+	var zeppelins bool = state.survivalState.area.invasion.on && !state.survivalState.shared.player.under
 	var nx f32
 	var nz f32
 	var blocked bool
-	nx, nz, blocked = world.WorldBodyMoveFof(state.survivalState.shared.player.x, state.survivalState.shared.player.z, state.survivalState.shared.player.vx * dt, state.survivalState.shared.player.vz * dt, state.PlayerBodyRadius, state.survivalState.shared.player.y, state.PlayerBodyHeight, state.PlayerStepHeight)
+	nx, nz, blocked = world.WorldBodyMoveFof(fromX, fromZ, state.survivalState.shared.player.vx * dt, state.survivalState.shared.player.vz * dt, state.PlayerBodyRadius, feet, state.PlayerBodyHeight, state.PlayerStepHeight)
+	if zeppelins {
+		var hullBlocked bool
+		nx, nz, hullBlocked = world.WorldZeppelinMoveFof(fromX, fromZ, nx, nz, state.PlayerBodyRadius, feet + state.PlayerStepHeight, feet + state.PlayerBodyHeight)
+		blocked = blocked || hullBlocked
+	}
 	if blocked && state.survivalState.shared.player.state == state.PlayerStateSlide {
 		state.survivalState.shared.player.stateTime = 10.0
 	}
 	state.survivalState.shared.player.x = nx
 	state.survivalState.shared.player.z = nz
 	state.survivalState.shared.player.vy = state.survivalState.shared.player.vy - gravity * dt
-	var ny f32 = state.survivalState.shared.player.y + state.survivalState.shared.player.vy * dt
-	if state.survivalState.shared.player.vy > 0.0 && world.WorldSolidAtFof(state.survivalState.shared.player.x, state.survivalState.shared.player.z, state.PlayerBodyRadius, ny + 1.5, ny + state.PlayerBodyHeight + 0.1) >= 0 {
-		state.survivalState.shared.player.vy = 0.0
-		ny = state.survivalState.shared.player.y
+	var ny f32 = feet + state.survivalState.shared.player.vy * dt
+	if state.survivalState.shared.player.vy > 0.0 {
+		var headBottom f32 = ny + 1.5
+		var headTop f32 = ny + state.PlayerBodyHeight + 0.1
+		var bumped bool = world.WorldSolidAtFof(nx, nz, state.PlayerBodyRadius, headBottom, headTop) >= 0
+		if !bumped && zeppelins {
+			var hull i32 = world.WorldZeppelinAtFof(nx, nz, state.PlayerBodyRadius, headBottom, headTop)
+			if hull >= 0 {
+				bumped = true
+				printf("@ev zeppelin bump %d\n", hull)
+			}
+		}
+		if bumped {
+			state.survivalState.shared.player.vy = 0.0
+			ny = feet
+		}
 	}
-	var ground f32 = world.WorldGroundAtFof(state.survivalState.shared.player.x, state.survivalState.shared.player.z, state.PlayerBodyRadius, state.survivalState.shared.player.y, state.PlayerStepHeight)
-	if ny <= ground {
-		if !state.survivalState.shared.player.grounded && state.survivalState.shared.player.vy < -6.0 {
-			state.survivalState.shared.player.dip = math.MathClampFof(0.0 - state.survivalState.shared.player.vy * 0.02, 0.0, 0.35)
-			printf("@sfx land\n")
+	var ground f32 = world.WorldGroundAtFof(nx, nz, state.PlayerBodyRadius, feet, state.PlayerStepHeight)
+	// 1 + the zeppelin under the feet, 0 for none
+	var zeppelinUnder i32 = 0
+	if zeppelins {
+		var hullTop f32
+		var hullUnder i32
+		hullTop, hullUnder = world.WorldZeppelinGroundAtFof(nx, nz, state.PlayerBodyRadius, feet + state.PlayerStepHeight)
+		if hullUnder >= 0 && hullTop > ground {
+			ground = hullTop
+			zeppelinUnder = hullUnder + 1
+		}
+		// the feet follow the slope of the envelope down
+		if zeppelinUnder > 0 && zeppelinUnder == state.survivalState.shared.player.zeppelinUnder && state.survivalState.shared.player.grounded && state.survivalState.shared.player.vy <= 0.0 && ny < ground + 0.4 {
+			ny = ground
+		}
+	}
+	if ny <= ground || (state.survivalState.shared.player.vy <= 0.0 && ny <= ground + 0.02) {
+		if !state.survivalState.shared.player.grounded {
+			if state.survivalState.shared.player.vy < -6.0 {
+				state.survivalState.shared.player.dip = math.MathClampFof(0.0 - state.survivalState.shared.player.vy * 0.02, 0.0, 0.35)
+				printf("@sfx land\n")
+			}
+			if zeppelinUnder > 0 {
+				printf("@ev zeppelin land %d\n", zeppelinUnder - 1)
+			}
 		}
 		if state.survivalState.shared.player.vy < -14.0 {
-			PlayerHurtFon((0.0 - state.survivalState.shared.player.vy - 14.0) * 6.0)
+			// the envelope gives, so a fall onto it hurts a third as much
+			var hurt f32 = 6.0
+			if zeppelinUnder > 0 {
+				hurt = 2.0
+			}
+			PlayerHurtFon((0.0 - state.survivalState.shared.player.vy - 14.0) * hurt)
 		}
 		ny = ground
 		state.survivalState.shared.player.vy = 0.0
 		state.survivalState.shared.player.grounded = true
 	} else {
-		state.survivalState.shared.player.grounded = ny <= ground + 0.02
+		state.survivalState.shared.player.grounded = false
+	}
+	// a jump keeps the zeppelin's motion until the next landing
+	if state.survivalState.shared.player.grounded || !zeppelins {
+		state.survivalState.shared.player.zeppelinUnder = zeppelinUnder
 	}
 	state.survivalState.shared.player.y = ny
 }

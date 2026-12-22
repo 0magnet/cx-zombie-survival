@@ -22,6 +22,7 @@ func PlayerResetFon() {
 	state.survivalState.shared.player.radioOut = false
 	state.survivalState.shared.player.eatLeft = 0.0
 	state.survivalState.shared.player.shake = 0.0
+	state.survivalState.shared.player.zeppelinUnder = 0
 	state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindUndergroundSet, 0, false, 0.0, 0.0, 0.0, 0.0, 0.0, 0)
 	if state.survivalState.shared.player.ammo < 6 {
 		state.survivalState.shared.player.ammo = 6

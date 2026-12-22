@@ -1,0 +1,17 @@
+open /game/index.html?scene=114&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.has = (s) => window.gameLines.some(l => l.startsWith(s)); window.at = () => ({x: gameState.px, y: gameState.py, z: gameState.pz}); "ok"
+wait-eval has("@ev zeppelin land 0")
+wait 500
+eval gameMouse(1, 0); "ok"
+wait 200
+eval gameMouse(0, 150); "ok"
+eval window.shots = setInterval(() => tap("KeyF", 120), 700); "ok"
+wait-eval has("@ev zeppelin burning 0")
+eval clearInterval(shots); window.burning = at(); "ok"
+wait 1200
+eval window.sinking = at(); "ok"
+screenshot sinking
+wait-eval has("@ev zeppelin down 0")
+eval-save check (sinking.y < burning.y && sinking.y >= 6 && sinking.x > burning.x ? "sinks along ok" : "sinks along wrong") + " " + JSON.stringify([burning, sinking])
+eval-save lines window.gameLines.join("\n")

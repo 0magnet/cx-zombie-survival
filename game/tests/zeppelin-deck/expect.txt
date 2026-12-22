@@ -1,0 +1,6 @@
+contains check.txt carried ok
+contains check.txt height ok
+contains check.txt walk ok
+contains check.txt jump ok
+png standing
+png walked

@@ -1,6 +1,6 @@
 package state
 
-// Untitled Zombie Game, v9. A working title.
+// Untitled Zombie Game, v10. A working title.
 //
 // The scene argument starts the game in a set place, which the browser
 // tests use to drive each feature and take screenshots. See sceneLoad and sceneStartsInit.
@@ -121,6 +121,11 @@ const SurvivalSceneEnemyAim i32 = 110
 const SurvivalSceneSaveBooth i32 = 111
 const SurvivalSceneZeppelinSides i32 = 112
 const SurvivalSceneEmblemClose i32 = 113
+// v10: solid zeppelins (00281)
+const SurvivalSceneZeppelinDeck i32 = 114
+const SurvivalSceneZeppelinHull i32 = 115
+const SurvivalSceneZeppelinGlider i32 = 116
+const SurvivalSceneZeppelinRoof i32 = 117
 
 // the text tables a Say request reads, one constant per table
 const SurvivalSayStory i32 = 0

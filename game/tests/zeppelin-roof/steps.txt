@@ -1,0 +1,18 @@
+open /game/index.html?scene=117&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.has = (s) => window.gameLines.some(l => l.startsWith(s)); window.at = () => ({x: gameState.px, y: gameState.py, z: gameState.pz}); "ok"
+wait 300
+screenshot edge
+eval gameKey("ShiftLeft", true); gameKey("KeyW", true); setTimeout(() => gameKey("Space", true), 60); setTimeout(() => gameKey("Space", false), 260); "ok"
+wait-eval has("@ev zeppelin land 0")
+eval gameKey("KeyW", false); gameKey("ShiftLeft", false); "ok"
+wait 1500
+eval gameMouse(1, 0); "ok"
+wait 200
+eval gameMouse(-190, 190); "ok"
+wait 200
+eval gameMouse(-190, 100); "ok"
+wait 400
+screenshot standing
+eval-save check (gameState.py >= 58 ? "on deck ok" : "on deck wrong") + " " + JSON.stringify(at())
+eval-save lines window.gameLines.join("\n")

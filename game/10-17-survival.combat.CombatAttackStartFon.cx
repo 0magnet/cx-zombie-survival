@@ -141,7 +141,9 @@ func CombatAttackStartFon() {
 			var zeppelinShotBestT f32 = invasionShotBestT
 			var zeppelinShotK i32
 			for zeppelinShotK = 0; zeppelinShotK < state.InvasionZeppelinMax; zeppelinShotK++ {
-				if state.survivalState.area.zeppelins[zeppelinShotK].state == state.InvasionZeppelinFly {
+				// a player on the deck shoots over the hull unless they aim down at it
+				var overHull bool = state.survivalState.shared.player.zeppelinUnder == zeppelinShotK + 1 && dy > -0.1
+				if state.survivalState.area.zeppelins[zeppelinShotK].state == state.InvasionZeppelinFly && !overHull {
 					var fx f32 = f32.sin(state.survivalState.area.zeppelins[zeppelinShotK].yaw)
 					var fz f32 = f32.cos(state.survivalState.area.zeppelins[zeppelinShotK].yaw)
 					var j i32

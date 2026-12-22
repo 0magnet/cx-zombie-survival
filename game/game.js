@@ -591,7 +591,7 @@ function chant() {
 const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol", 4: "Rifle"};
 let sayTimer = 0;
 const savePath = "/home/cx/survival-save.bin";
-const saveKey = "untitled-zombie-game-v9-save";
+const saveKey = "untitled-zombie-game-v10-save";
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
 	// gameState and the @perf lines go to gamePerfLines, so the many

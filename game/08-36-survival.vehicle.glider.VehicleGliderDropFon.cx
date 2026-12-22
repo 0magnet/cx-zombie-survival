@@ -1,0 +1,18 @@
+package vehicle
+
+import "math"
+import "state"
+import "world"
+
+// VehicleGliderDropFon sets the glider down on the roof or the street below
+// when the zeppelin it stood on is gone.
+func VehicleGliderDropFon() {
+	global state.survivalState
+	var x f32 = math.MathClampFof(state.survivalState.area.glider.x, state.WorldMapMinX + 2.0, state.WorldMapMaxX - 2.0)
+	var z f32 = math.MathClampFof(state.survivalState.area.glider.z, state.WorldMapMinZ + 2.0, state.SiteCoastShoreZ - 2.0)
+	state.survivalState.area.glider.x = x
+	state.survivalState.area.glider.y = world.WorldGroundAtFof(x, z, 0.5, 200.0, 0.0)
+	state.survivalState.area.glider.z = z
+	state.survivalState.area.glider.zeppelinUnder = 0
+	printf("@ev glider dropped\n")
+}

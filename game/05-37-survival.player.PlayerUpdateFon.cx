@@ -13,6 +13,12 @@ func PlayerUpdateFon(dt f32) {
 	state.survivalState.shared.player.wallRunWait = f32.max(0.0, state.survivalState.shared.player.wallRunWait - dt)
 	state.survivalState.shared.player.grabWait = f32.max(0.0, state.survivalState.shared.player.grabWait - dt)
 	state.survivalState.shared.player.stateTime = state.survivalState.shared.player.stateTime + dt
+	if state.survivalState.shared.player.zeppelinUnder > 0 {
+		var carried bool = state.survivalState.shared.player.state == state.PlayerStateWalk || state.survivalState.shared.player.state == state.PlayerStateSlide || state.survivalState.shared.player.state == state.PlayerStateFinisher || state.survivalState.shared.player.state == state.PlayerStateDead
+		if !carried {
+			state.survivalState.shared.player.zeppelinUnder = 0
+		}
+	}
 	if state.survivalState.shared.player.state == state.PlayerStateDead {
 		state.survivalState.shared.player.eye = math.MathMixFof(state.survivalState.shared.player.eye, 0.3, math.MathClampFof(dt * 3.0, 0.0, 1.0))
 		state.survivalState.shared.player.roll = math.MathMixFof(state.survivalState.shared.player.roll, 0.9, math.MathClampFof(dt * 2.0, 0.0, 1.0))

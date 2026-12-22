@@ -6,7 +6,7 @@ and drawn with WebGL in the browser. The title stands until the game gets a name
 Play it at https://0magnet.github.io/cx-zombie-survival/
 
 The source of the newest version is in `game/`. Each version is a git tag,
-`v0.0.1` for v1 to `v0.0.9` for v9, and stays playable at its own address,
+`v0.0.1` for v1 to `v0.0.10` for v10, and stays playable at its own address,
 such as https://0magnet.github.io/cx-zombie-survival/v1/. `CHANGES.md` in
 `game/` says what the version changed and why.
 
@@ -91,8 +91,12 @@ screenshots. `?scene=N` starts a test scene:
 | 111 | v9: save at the park booth, die, wake at the booth |
 | 112 | v9: two zeppelins low and flying apart, one side of each in view, for the emblems |
 | 113 | v9: on the glider 5 m from the rally backdrop crown, the emblem square on, for its geometry |
+| 114 | v10: dropping onto a flying zeppelin, with a loaded pistol |
+| 115 | v10: under a keel, and a gondola on the street ahead |
+| 116 | v10: the glider comes down on a zeppelin |
+| 117 | v10: on the roof edge, a zeppelin going by |
 
-v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94, v8 scenes 0 to 108, v9 scenes 0 to 113.
+v1 has scenes 0 to 7, v2 scenes 0 to 23, v3 scenes 0 to 36, v4 scenes 0 to 56, v5 scenes 0 to 75, v6 scenes 0 to 87, v7 scenes 0 to 94, v8 scenes 0 to 108, v9 scenes 0 to 113, v10 scenes 0 to 117.
 
 ## Releasing a version
 
@@ -114,7 +118,7 @@ The workflow `.github/workflows/pages.yml` then builds the site with
 events the game prints.
 
 `cx.wasm` and the scripts that run it come from the CX playground and live
-in `runtime/cx/`. v1 to v7 load `sha1-d6d4e8abd0/`, and v8 and v9 load
+in `runtime/cx/`. v1 to v7 load `sha1-d6d4e8abd0/`, and v8 to v10 load
 `sha1-0c0c9010c4/`, built with the CX fix of skycoin-cx #874. The game
 is the `.cx` files.
 
@@ -128,7 +132,7 @@ decisions are placeholders.
 ## Screenshots
 
 The `shots/` folder holds screenshots taken in headless Brave, `v2-*.png`
-for v2, `v3-*.png` for v3, `v4-*.png` for v4, `v5-*.png` for v5, `v6-*.png` for v6 and `v7-*.png` for v7 (`v7-r1-*` to `v7-r3-*` and `v7-hall-r1-*` to `v7-hall-r3-*` are the revision rounds).
+for v2, `v3-*.png` for v3, `v4-*.png` for v4, `v5-*.png` for v5, `v6-*.png` for v6, `v7-*.png` for v7 and `v10-*.png` for v10 (`v7-r1-*` to `v7-r3-*` and `v7-hall-r1-*` to `v7-hall-r3-*` are the revision rounds).
 
 ## Tasks
 

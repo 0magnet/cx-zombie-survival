@@ -1,0 +1,14 @@
+package player
+
+import "math"
+import "state"
+
+// PlayerCarryFon moves the player to x y z with what carries them, and
+// turns the view by turn.
+func PlayerCarryFon(x f32, y f32, z f32, turn f32) {
+	global state.survivalState
+	state.survivalState.shared.player.x = x
+	state.survivalState.shared.player.y = y
+	state.survivalState.shared.player.z = z
+	state.survivalState.shared.player.yaw = math.MathAngleWrapFof(state.survivalState.shared.player.yaw + turn)
+}

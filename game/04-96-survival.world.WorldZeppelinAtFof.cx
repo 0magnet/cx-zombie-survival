@@ -1,0 +1,18 @@
+package world
+
+import "state"
+
+// WorldZeppelinAtFof is the zeppelin that overlaps a body of half size
+// radius at x z between the heights bottom and top, or -1.
+func WorldZeppelinAtFof(x f32, z f32, radius f32, bottom f32, top f32) i32 {
+	var k i32
+	for k = 0; k < state.InvasionZeppelinMax; k++ {
+		var hullBottom f32
+		var hullTop f32
+		hullBottom, hullTop = WorldZeppelinColumnFof(k, x, z, radius)
+		if hullBottom < hullTop && top > hullBottom && bottom < hullTop {
+			return k
+		}
+	}
+	return -1
+}

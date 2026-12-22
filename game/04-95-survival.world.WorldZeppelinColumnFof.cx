@@ -1,0 +1,91 @@
+package world
+
+import "state"
+
+// WorldZeppelinColumnFof is the height span that zeppelin k fills over a
+// body of half size radius at x z. The span is empty, bottom over top, where
+// it fills none. The sizes are those of the model in InvasionInvadersBakeFon.
+func WorldZeppelinColumnFof(k i32, x f32, z f32, radius f32) (f32, f32) {
+	global state.survivalState
+	bottom := 1000000.0
+	top := -1000000.0
+	var s i32 = state.survivalState.area.zeppelins[k].state
+	var dx f32 = x - state.survivalState.area.zeppelins[k].x
+	var dz f32 = z - state.survivalState.area.zeppelins[k].z
+	if s == state.InvasionZeppelinNone || dx * dx + dz * dz > 196.0 {
+		return bottom, top
+	}
+	var yawSin f32 = f32.sin(state.survivalState.area.zeppelins[k].yaw)
+	var yawCos f32 = f32.cos(state.survivalState.area.zeppelins[k].yaw)
+	var pitchSin f32 = f32.sin(state.survivalState.area.zeppelins[k].pitch)
+	var pitchCos f32 = f32.cos(state.survivalState.area.zeppelins[k].pitch)
+	var side f32 = dx * yawCos - dz * yawSin
+	var along f32 = (dx * yawSin + dz * yawCos) / pitchCos
+	// the nearest point of the body to the middle line
+	var out f32 = f32.max(0.0, f32.abs(side) - radius)
+	if s == state.InvasionZeppelinWreck {
+		if f32.abs(along) - radius < 9.0 && out < 2.0 {
+			bottom = -1.0
+			top = f32.max(0.8, 2.838 - out)
+		}
+		return bottom, top
+	}
+	if f32.abs(along) - radius < 9.0 && out < 3.677 {
+		// the envelope: a square and the same square on its corner
+		top = 3.677 - out
+		if out < 2.6 {
+			top = f32.max(top, 2.6)
+		}
+		bottom = 0.0 - top
+	}
+	var noseHalf f32 = 0.0
+	if along + radius > 8.9 && along - radius < 11.5 {
+		noseHalf = 2.687
+	} else if along - radius < -8.9 && along + radius > -11.9 {
+		noseHalf = 2.546
+	}
+	if noseHalf > 0.0 && out < noseHalf * 0.9239 {
+		// the nose and the tail: a square turned by 22.5 degrees, whose top
+		// falls gently to one side of its corner and steeply to the other
+		var corner f32 = noseHalf * 0.3827
+		var over f32 = f32.max(side - radius, f32.min(corner, side + radius)) - corner
+		var under f32 = f32.max(0.0 - side - radius, f32.min(corner, radius - side)) - corner
+		if over < 0.0 {
+			top = f32.max(top, noseHalf * 0.9239 + over * 0.4142)
+		} else {
+			top = f32.max(top, noseHalf * 0.9239 - over * 2.4142)
+		}
+		if under < 0.0 {
+			bottom = f32.min(bottom, 0.0 - noseHalf * 0.9239 - under * 0.4142)
+		} else {
+			bottom = f32.min(bottom, under * 2.4142 - noseHalf * 0.9239)
+		}
+	}
+	if along - radius < -9.3 && along + radius > -12.7 {
+		// the tail fins
+		if out < 4.1 {
+			top = f32.max(top, 0.1)
+			bottom = f32.min(bottom, -0.1)
+		}
+		if out < 0.1 {
+			top = f32.max(top, 4.1)
+			bottom = f32.min(bottom, -4.1)
+		}
+	}
+	// the engine beam, the keel and the gondola hang under the envelope
+	if f32.abs(along + 3.0) - radius < 0.6 && out < 3.7 {
+		top = f32.max(top, -2.15)
+		bottom = f32.min(bottom, -2.65)
+	}
+	if f32.abs(along + 0.5) - radius < 7.5 && out < 1.7 {
+		bottom = f32.min(bottom, -3.75)
+	}
+	if f32.abs(along - 1.0) - radius < 3.0 && out < 0.9 {
+		bottom = f32.min(bottom, -4.6)
+	}
+	if top < bottom {
+		return bottom, top
+	}
+	var middle f32 = state.survivalState.area.zeppelins[k].y - along * pitchSin
+	return middle + bottom / pitchCos, middle + top / pitchCos
+}

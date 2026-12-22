@@ -175,6 +175,10 @@
 04-92-survival.world.WorldSolidHeightSetFon.cx
 04-93-survival.world.WorldAreaUnloadFon.cx
 04-94-survival.world.WorldStateLoadFon.cx
+04-95-survival.world.WorldZeppelinColumnFof.cx
+04-96-survival.world.WorldZeppelinAtFof.cx
+04-97-survival.world.WorldZeppelinGroundAtFof.cx
+04-98-survival.world.WorldZeppelinMoveFof.cx
 05-27-survival.player.PlayerInputReadFon.cx
 05-28-survival.player.PlayerKeyDownFof.cx
 05-29-survival.player.PlayerKeyPressedFof.cx
@@ -236,6 +240,7 @@
 05-85-survival.player.PlayerYawSetFon.cx
 05-86-survival.player.PlayerAreaUnloadFon.cx
 05-87-survival.player.PlayerStateLoadFon.cx
+05-88-survival.player.PlayerCarryFon.cx
 06-15-survival.item.craft.ItemCraftPickupAddFon.cx
 06-16-survival.item.craft.ItemCraftResetFon.cx
 06-17-survival.item.craft.ItemCraftBandageUseFon.cx
@@ -275,6 +280,8 @@
 08-32-survival.vehicle.glider.VehicleGliderZSetFon.cx
 08-33-survival.vehicle.VehicleAreaUnloadFon.cx
 08-34-survival.vehicle.VehicleStateLoadFon.cx
+08-35-survival.vehicle.glider.VehicleGliderCarryFon.cx
+08-36-survival.vehicle.glider.VehicleGliderDropFon.cx
 09-034-survival.npc.protest.NpcProtestUpdateFon.cx
 09-035-survival.npc.protest.NpcProtestResetFon.cx
 09-036-survival.npc.protest.NpcProtestMarcherDrawFon.cx
@@ -427,6 +434,7 @@
 11-163-survival.invasion.InvasionStateLoadFon.cx
 11-164-survival.invasion.InvasionShotsUpdateFon.cx
 11-165-survival.invasion.InvasionShotsDrawFon.cx
+11-166-survival.invasion.InvasionZeppelinSpeedSetFon.cx
 12-111-survival.site.base.SiteBaseWireAddFon.cx
 12-112-survival.site.base.SiteBaseTableAddFon.cx
 12-113-survival.site.base.SiteBaseBuildFon.cx

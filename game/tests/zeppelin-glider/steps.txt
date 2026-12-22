@@ -1,0 +1,14 @@
+open /game/index.html?scene=116&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.has = (s) => window.gameLines.some(l => l.startsWith(s)); window.at = () => ({x: gameState.px, y: gameState.py, z: gameState.pz}); "ok"
+wait-eval has("@ev land roof")
+wait 2500
+screenshot landed
+eval window.first = at(); "ok"
+wait 3000
+eval window.later = at(); "ok"
+eval gameKey("KeyW", true); tap("KeyE"); "ok"
+wait 1500
+eval-save check [first.y >= 16 && later.y === first.y && later.x - first.x > 4 ? "carried ok" : "carried wrong", gameState.state === 5 ? "glider carried ok" : "glider carried wrong", JSON.stringify([first, later, gameState.state])].join("\n")
+screenshot launched
+eval-save lines window.gameLines.join("\n")

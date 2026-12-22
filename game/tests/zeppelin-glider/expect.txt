@@ -1,0 +1,5 @@
+contains lines.txt @ev land roof
+contains check.txt carried ok
+contains check.txt glider carried ok
+png landed
+png launched

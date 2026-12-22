@@ -1,0 +1,4 @@
+contains lines.txt @ev zeppelin land 0
+contains check.txt on deck ok
+png edge
+png standing

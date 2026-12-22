@@ -15,4 +15,6 @@ type VehicleGlider struct {
 	propeller f32
 	engineSent f32
 	engineWait f32
+	// 1 + the zeppelin the glider stands on, 0 for none (00281)
+	zeppelinUnder i32
 }

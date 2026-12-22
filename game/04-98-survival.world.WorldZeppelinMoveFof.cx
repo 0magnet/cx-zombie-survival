@@ -1,0 +1,21 @@
+package world
+
+// WorldZeppelinMoveFof stops a body that moves from x z to toX toZ at the
+// zeppelins, and lets it slide along them. bottom and top are the heights
+// of the body. It returns the new x and z and whether a zeppelin stopped it.
+func WorldZeppelinMoveFof(x f32, z f32, toX f32, toZ f32, radius f32, bottom f32, top f32) (f32, f32, bool) {
+	if WorldZeppelinAtFof(toX, toZ, radius, bottom, top) < 0 {
+		return toX, toZ, false
+	}
+	// a body caught inside, pinned against a wall, may walk out
+	if WorldZeppelinAtFof(x, z, radius, bottom, top) >= 0 {
+		return toX, toZ, false
+	}
+	if WorldZeppelinAtFof(toX, z, radius, bottom, top) < 0 {
+		return toX, z, true
+	}
+	if WorldZeppelinAtFof(x, toZ, radius, bottom, top) < 0 {
+		return x, toZ, true
+	}
+	return x, z, true
+}

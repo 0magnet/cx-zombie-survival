@@ -734,4 +734,40 @@ func SurvivalSceneLoadFon() {
 		player.PlayerPitchSetFon(0.14)
 		site.SiteFarmDestroyFon()
 	}
+	// solid zeppelins (task 00281)
+	if scene == state.SurvivalSceneZeppelinDeck {
+		// a flying zeppelin 3 m under the player's feet, with a loaded pistol
+		npc.NpcZombiesKillNearFon(140.0, -2.0, 60.0)
+		SurvivalInvasionSceneStartFon()
+		player.PlayerAmmoSetFon(12)
+		invasion.InvasionZeppelinAtFon(0, 112.0, 14.0, -2.0, state.MathPi * 0.5)
+	}
+	if scene == state.SurvivalSceneZeppelinHull {
+		// two still zeppelins: a keel over the player's head, and a gondola
+		// on the street ahead
+		npc.NpcZombiesKillNearFon(145.0, -2.0, 60.0)
+		SurvivalInvasionSceneStartFon()
+		invasion.InvasionZeppelinAtFon(0, 144.0, 4.6, -9.5, state.MathPi * 0.5)
+		invasion.InvasionZeppelinSpeedSetFon(0, 0.0)
+		invasion.InvasionZeppelinAtFon(1, 150.0, 6.2, -2.0, state.MathPi * 0.5)
+		invasion.InvasionZeppelinSpeedSetFon(1, 0.0)
+	}
+	if scene == state.SurvivalSceneZeppelinGlider {
+		// the glider comes down on a zeppelin that flies ahead of it
+		npc.NpcZombiesKillNearFon(130.0, -2.0, 60.0)
+		SurvivalInvasionSceneStartFon()
+		invasion.InvasionZeppelinAtFon(0, 128.0, 14.0, -2.0, state.MathPi * 0.5)
+		invasion.InvasionZeppelinSpeedSetFon(0, 3.0)
+		vehicle.VehicleGliderMountFon()
+		vehicle.VehicleGliderXSetFon(114.0)
+		vehicle.VehicleGliderYSetFon(20.0)
+		vehicle.VehicleGliderZSetFon(-2.0)
+		vehicle.VehicleGliderYawSetFon(state.MathPi * 0.5)
+	}
+	if scene == state.SurvivalSceneZeppelinRoof {
+		// on the roof's edge, a slow zeppelin going by 5 m out
+		SurvivalInvasionSceneStartFon()
+		invasion.InvasionZeppelinAtFon(0, -12.5, 56.0, -33.0, 0.0)
+		invasion.InvasionZeppelinSpeedSetFon(0, 2.0)
+	}
 }

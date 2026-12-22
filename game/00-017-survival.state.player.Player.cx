@@ -61,4 +61,6 @@ type Player struct {
 	finisherRoom f32
 	// 1 + the save booth of the last save, 0 before the first (task 00276)
 	saveBooth i32
+	// 1 + the zeppelin the player stands on or jumped off, 0 for none (00281)
+	zeppelinUnder i32
 }

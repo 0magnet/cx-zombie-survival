@@ -2,7 +2,10 @@ package invasion
 
 import "combat"
 import "math"
+import "player"
 import "state"
+import "vehicle"
+import "world"
 
 // ---------------------------------------------------------------- zeppelins
 
@@ -15,10 +18,20 @@ func InvasionZeppelinsUpdateFon(dt f32) {
 	var k i32
 	for k = 0; k < state.InvasionZeppelinMax; k++ {
 		var s i32 = state.survivalState.area.zeppelins[k].state
+		var ridden bool = state.survivalState.shared.player.zeppelinUnder == k + 1
 		if s != state.InvasionZeppelinNone {
+			var fromX f32 = state.survivalState.area.zeppelins[k].x
+			var fromY f32 = state.survivalState.area.zeppelins[k].y
+			var fromZ f32 = state.survivalState.area.zeppelins[k].z
+			var fromYaw f32 = state.survivalState.area.zeppelins[k].yaw
 			state.survivalState.area.zeppelins[k].t = state.survivalState.area.zeppelins[k].t + dt
 			state.survivalState.area.zeppelins[k].hitFlash = f32.max(0.0, state.survivalState.area.zeppelins[k].hitFlash - dt)
 			if s == state.InvasionZeppelinFly {
+				// with the player on it, it turns back before the edge of the map
+				if ridden && (fromX < state.WorldMapMinX + 28.0 || fromX > state.WorldMapMaxX - 28.0 || fromZ < state.WorldMapMinZ + 28.0 || fromZ > state.SiteCoastShoreZ - 28.0) {
+					var home f32 = math.MathYawTowardFof((state.WorldMapMinX + state.WorldMapMaxX) * 0.5 - fromX, (state.WorldMapMinZ + state.SiteCoastShoreZ) * 0.5 - fromZ)
+					state.survivalState.area.zeppelins[k].yaw = math.MathTurnTowardFof(fromYaw, home, 0.35 * dt)
+				}
 				var fx f32 = f32.sin(state.survivalState.area.zeppelins[k].yaw)
 				var fz f32 = f32.cos(state.survivalState.area.zeppelins[k].yaw)
 				state.survivalState.area.zeppelins[k].x = state.survivalState.area.zeppelins[k].x + fx * state.survivalState.area.zeppelins[k].speed * dt
@@ -52,6 +65,53 @@ func InvasionZeppelinsUpdateFon(dt f32) {
 					state.survivalState.area.zeppelins[k].bombs = 0
 					InvasionBlastFon(state.survivalState.area.zeppelins[k].x, 1.0, state.survivalState.area.zeppelins[k].z, radius, damage)
 				}
+			}
+			if s == state.InvasionZeppelinFly || s == state.InvasionZeppelinFall {
+				var toX f32 = state.survivalState.area.zeppelins[k].x
+				var toY f32 = state.survivalState.area.zeppelins[k].y
+				var toZ f32 = state.survivalState.area.zeppelins[k].z
+				var turn f32 = math.MathAngleWrapFof(state.survivalState.area.zeppelins[k].yaw - fromYaw)
+				var turnSin f32 = f32.sin(turn)
+				var turnCos f32 = f32.cos(turn)
+				var feet f32 = state.survivalState.shared.player.y
+				var awayX f32 = state.survivalState.shared.player.x - fromX
+				var awayZ f32 = state.survivalState.shared.player.z - fromZ
+				if ridden {
+					// the player goes where the deck goes, unless a wall is there
+					var x f32 = toX + awayX * turnCos + awayZ * turnSin
+					var z f32 = toZ + awayZ * turnCos - awayX * turnSin
+					if state.survivalState.shared.player.grounded {
+						feet = feet + toY - fromY
+						var hullBottom f32
+						var hullTop f32
+						hullBottom, hullTop = world.WorldZeppelinColumnFof(k, x, z, state.PlayerBodyRadius)
+						if hullBottom < hullTop && f32.abs(hullTop - feet) < 0.6 {
+							feet = hullTop
+						}
+					}
+					if world.WorldSolidAtFof(x, z, state.PlayerBodyRadius, feet + state.PlayerStepHeight, feet + state.PlayerBodyHeight) < 0 {
+						player.PlayerCarryFon(x, feet, z, turn)
+					}
+				} else if awayX * awayX + awayZ * awayZ < 225.0 && !state.survivalState.shared.player.under {
+					// a hull that flies into the player pushes them along
+					if world.WorldZeppelinAtFof(state.survivalState.shared.player.x, state.survivalState.shared.player.z, state.PlayerBodyRadius, feet + state.PlayerStepHeight, feet + state.PlayerBodyHeight) == k {
+						var x f32 = state.survivalState.shared.player.x + toX - fromX
+						var z f32 = state.survivalState.shared.player.z + toZ - fromZ
+						var pushable bool = state.survivalState.shared.player.state == state.PlayerStateWalk || state.survivalState.shared.player.state == state.PlayerStateSlide || state.survivalState.shared.player.state == state.PlayerStateFinisher
+						if pushable && world.WorldSolidAtFof(x, z, state.PlayerBodyRadius, feet + state.PlayerStepHeight, feet + state.PlayerBodyHeight) < 0 {
+							player.PlayerCarryFon(x, feet, z, 0.0)
+						}
+					}
+				}
+				if state.survivalState.area.glider.zeppelinUnder == k + 1 {
+					// a glider parked on the deck rides along
+					var gliderX f32 = state.survivalState.area.glider.x - fromX
+					var gliderZ f32 = state.survivalState.area.glider.z - fromZ
+					vehicle.VehicleGliderCarryFon(toX + gliderX * turnCos + gliderZ * turnSin, state.survivalState.area.glider.y + toY - fromY, toZ + gliderZ * turnCos - gliderX * turnSin, turn)
+				}
+			}
+			if state.survivalState.area.glider.zeppelinUnder == k + 1 && state.survivalState.area.zeppelins[k].state != state.InvasionZeppelinFly && state.survivalState.area.zeppelins[k].state != state.InvasionZeppelinFall {
+				vehicle.VehicleGliderDropFon()
 			}
 		}
 	}
