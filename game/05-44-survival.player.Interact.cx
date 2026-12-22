@@ -1,0 +1,106 @@
+package main
+
+// interact handles E and the prompt of what E would do now.
+func interact() {
+	global player, axeTaken, ammoTaken, glider, inventory, pickups
+	if player.state == StateDead || player.state == StateFinisher {
+		promptShow(PromptNone)
+		return
+	}
+	pressed := keyPressed(KeyUse)
+	if player.state == StateGlide {
+		promptShow(PromptLeave)
+		if pressed {
+			gliderLeave(0.0)
+		}
+		return
+	}
+	weak := zombieWeakInReach()
+	if weak >= 0 {
+		promptShow(PromptFinisher)
+		if pressed {
+			finisherStart(weak)
+		}
+		return
+	}
+	var companion i32 = companionForPan()
+	if companion >= 0 {
+		var tier i32 = panBest()
+		promptShow(PromptGive + tier)
+		if pressed {
+			panGive(companion, tier)
+		}
+		return
+	}
+	var item i32 = pickupNear()
+	if item >= 0 {
+		promptShow(PromptPickup + pickups[item].item)
+		if pressed {
+			pickupTake(item)
+		}
+		return
+	}
+	if !axeTaken && nearPoint(AxeX, RoofHeight, AxeZ, 1.9) {
+		promptShow(PromptAxe)
+		if pressed {
+			axeTaken = true
+			player.axe = true
+			player.weapon = WeaponAxe
+			player.radioOut = false
+			printf("@sfx pickup\n")
+			printf("@say An axe. Better than a knife.\n")
+			printf("@ev pickup axe\n")
+		}
+		return
+	}
+	if !ammoTaken && nearPoint(AmmoX, 0.0, AmmoZ, 1.8) {
+		promptShow(PromptAmmo)
+		if pressed {
+			ammoTaken = true
+			player.ammo = player.ammo + 10
+			printf("@sfx pickup\n")
+			printf("@say Ten pistol rounds.\n")
+			printf("@ev pickup ammo %d\n", player.ammo)
+		}
+		return
+	}
+	if benchNear() >= 0 {
+		benchUse(pressed)
+		return
+	}
+	if nearPoint(glider.x, glider.y, glider.z, 2.6) {
+		if glider.fuel < 95.0 && inventory[ItemFuelCan] > 0 {
+			promptShow(PromptRefuel)
+			if pressed {
+				inventory[ItemFuelCan] = inventory[ItemFuelCan] - 1
+				glider.fuel = f32.min(100.0, glider.fuel + 45.0)
+				printf("@sfx pickup\n")
+				printf("@say Fuel in the tank.\n")
+				printf("@ev refuel %d\n", f32.i32(glider.fuel))
+			}
+			return
+		}
+		if glider.fuel <= 0.0 && glider.y < 1.0 {
+			promptShow(PromptNoFuel)
+			return
+		}
+		promptShow(PromptGlider)
+		if pressed {
+			gliderMount()
+		}
+		return
+	}
+	if nearPoint(StairsX, RoofHeight, StairsZ, 2.4) {
+		promptShow(PromptStairs)
+		if pressed {
+			player.x = -30.0
+			player.y = 0.0
+			player.z = -16.0
+			player.yaw = 0.0
+			player.vy = 0.0
+			printf("@say Down sixty floors of stairs. The street is quiet... for now.\n")
+		}
+		return
+	}
+	promptShow(PromptNone)
+}

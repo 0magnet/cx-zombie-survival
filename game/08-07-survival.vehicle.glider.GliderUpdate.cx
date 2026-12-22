@@ -18,6 +18,7 @@ func gliderUpdate(dt f32) {
 		glider.fuel = f32.max(0.0, glider.fuel - GliderFuelBurn * dt)
 		if glider.fuel <= 0.0 {
 			printf("@say The engine coughs and dies. Pick a roof, or the street.\n")
+			printf("@ev fuelout\n")
 		}
 	}
 	var accel f32 = glider.throttle * 7.0 - (glider.speed - 12.0) * 0.6 - f32.sin(glider.pitch) * 9.0
@@ -31,10 +32,10 @@ func gliderUpdate(dt f32) {
 	var nx f32 = glider.x + f32.sin(glider.yaw) * h * dt
 	var nz f32 = glider.z + f32.cos(glider.yaw) * h * dt
 	var ny f32 = glider.y + glider.climb * dt
-	if nx < 0.0 - MapEdge || nx > MapEdge || nz < 0.0 - MapEdge || nz > MapEdge {
+	if nx < MapMinX || nx > MapMaxX || nz < MapMinZ || nz > MapMaxZ {
 		glider.yaw = angleWrap(glider.yaw + Pi * dt)
-		nx = clampF(nx, 0.0 - MapEdge, MapEdge)
-		nz = clampF(nz, 0.0 - MapEdge, MapEdge)
+		nx = clampF(nx, MapMinX, MapMaxX)
+		nz = clampF(nz, MapMinZ, MapMaxZ)
 	}
 	k := solidAt(nx, nz, 0.45, ny - 0.1, ny + 1.6)
 	if k >= 0 {
@@ -48,11 +49,13 @@ func gliderUpdate(dt f32) {
 				landing = (0.0 - glider.climb - 7.0) * 5.0
 			}
 			printf("@sfx land\n")
+			printf("@ev land roof %d\n", f32.i32(landing))
 			gliderLeave(landing)
 			return
 		}
 		// flew into a wall: the pilot drops off
 		printf("@sfx hit\n")
+		printf("@ev crash %d\n", f32.i32(f32.max(0.0, h * 1.4 - 6.0)))
 		glider.speed = 0.0
 		glider.climb = -2.0
 		glider.x = glider.x - f32.sin(glider.yaw) * 0.6
@@ -71,6 +74,7 @@ func gliderUpdate(dt f32) {
 			landing = (0.0 - glider.climb - 7.0) * 5.0
 		}
 		printf("@sfx land\n")
+		printf("@ev land ground %d\n", f32.i32(landing))
 		gliderLeave(landing)
 		return
 	}

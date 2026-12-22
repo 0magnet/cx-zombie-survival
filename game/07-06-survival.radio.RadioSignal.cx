@@ -3,15 +3,15 @@ package main
 // radioSignal works out the voice and the static of the channel at the
 // player's place and facing.
 func radioSignal() (f32, f32) {
-	global radio, player, survivor
+	global radio, player, survivors
 	if radio.channel == 2 {
 		return 0.7, 0.35
 	}
-	if radio.channel != RadioSurvivorChannel || survivor.found || survivor.hp <= 0.0 {
+	if radio.channel != RadioSurvivorChannel || survivors[0].found || survivors[0].hp <= 0.0 {
 		return 0.0, 1.0
 	}
-	var dx f32 = survivor.x - player.x
-	var dz f32 = survivor.z - player.z
+	var dx f32 = survivors[0].x - player.x
+	var dz f32 = survivors[0].z - player.z
 	d := lengthXZ(dx, dz)
 	facing := 1.0
 	if d > 0.5 {

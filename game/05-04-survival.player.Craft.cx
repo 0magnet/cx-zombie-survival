@@ -1,7 +1,0 @@
-package main
-
-// Crafting comes in v2: materials picked up in the city become weapons and
-// gear, and glider fuel.
-const CraftScrap i32 = 0
-const CraftCloth i32 = 1
-const CraftFuel i32 = 2

@@ -6,11 +6,11 @@ func wallBeside() f32 {
 	global player
 	rx := 0.0 - f32.cos(player.yaw)
 	rz := f32.sin(player.yaw)
-	k := solidAt(player.x + rx * 0.6, player.z + rz * 0.6, 0.15, player.y + 0.4, player.y + 1.6)
+	k := solidAt(player.x + rx * 0.7, player.z + rz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
 	if k >= 0 {
 		return 1.0
 	}
-	k = solidAt(player.x - rx * 0.6, player.z - rz * 0.6, 0.15, player.y + 0.4, player.y + 1.6)
+	k = solidAt(player.x - rx * 0.7, player.z - rz * 0.7, 0.2, player.y + 0.4, player.y + 1.6)
 	if k >= 0 {
 		return -1.0
 	}

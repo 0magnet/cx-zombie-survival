@@ -1,3 +1,0 @@
-package main
-
-var zombies [40]Zombie

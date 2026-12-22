@@ -48,6 +48,7 @@ func walkMove(dt f32) {
 		player.vx = fx * 10.0
 		player.vz = fz * 10.0
 		printf("@sfx land\n")
+		printf("@ev slide\n")
 		return
 	}
 	if !player.grounded && keyDown(KeyForward) && horizontal > 3.5 && player.wallRunWait <= 0.0 && player.vy < 3.0 {
@@ -57,6 +58,7 @@ func walkMove(dt f32) {
 			player.stateTime = 0.0
 			player.wallSide = side2
 			player.vy = f32.max(player.vy, 2.2)
+			printf("@ev wallrun\n")
 			return
 		}
 	}

@@ -1,0 +1,47 @@
+package main
+
+func gridBuild() {
+	global solids, solidCount, gridStart, gridItems
+	var counts [559]i32
+	var pass i32
+	for pass = 0; pass < 2; pass++ {
+		var i i32
+		for i = 0; i < solidCount; i++ {
+			if solids[i].solid {
+				var cx0 i32 = gridCellX(solids[i].x0 - 1.0)
+				var cx1 i32 = gridCellX(solids[i].x1 + 1.0)
+				var cz0 i32 = gridCellZ(solids[i].z0 - 1.0)
+				var cz1 i32 = gridCellZ(solids[i].z1 + 1.0)
+				var a i32
+				for a = cx0; a <= cx1; a++ {
+					var b i32
+					for b = cz0; b <= cz1; b++ {
+						cell := a * GridCellsZ + b
+						if pass == 0 {
+							counts[cell] = counts[cell] + 1
+						} else {
+							slot := gridStart[cell] + counts[cell]
+							if slot < GridItemMax {
+								gridItems[slot] = i
+							}
+							counts[cell] = counts[cell] + 1
+						}
+					}
+				}
+			}
+		}
+		if pass == 0 {
+			total := 0
+			var c i32
+			for c = 0; c < GridCellsX * GridCellsZ; c++ {
+				gridStart[c] = total
+				total = total + counts[c]
+				counts[c] = 0
+			}
+			gridStart[GridCellsX * GridCellsZ] = total
+			if total > GridItemMax {
+				printf("@log the grid holds %d items, more than %d\n", total, GridItemMax)
+			}
+		}
+	}
+}

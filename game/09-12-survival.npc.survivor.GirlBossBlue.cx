@@ -1,0 +1,4 @@
+package main
+
+const GirlBossBlueX f32 = 122.0
+const GirlBossBlueZ f32 = 8.0

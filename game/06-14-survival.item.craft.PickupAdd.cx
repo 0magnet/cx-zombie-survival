@@ -1,0 +1,10 @@
+package main
+
+func pickupAdd(x f32, y f32, z f32, item i32) {
+	global pickups, pickupCount
+	if pickupCount >= PickupMax {
+		return
+	}
+	pickups[pickupCount] = Pickup{x: x, y: y, z: z, item: item}
+	pickupCount++
+}

@@ -1,6 +1,0 @@
-package main
-
-func survivorReset() {
-	global survivor
-	survivor = Survivor{x: SurvivorStartX, y: SurvivorStartY, z: SurvivorStartZ, yaw: 0.0 - Pi * 0.5, hp: 60.0, kind: SurvivorPanicky, panTier: PanTierPlain, panSwing: -1.0, target: -1, sayWait: 4.0}
-}

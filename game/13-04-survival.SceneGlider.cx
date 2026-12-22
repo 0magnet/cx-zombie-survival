@@ -1,0 +1,3 @@
+package main
+
+const SceneGliderCrash i32 = 9

@@ -1,7 +1,0 @@
-package main
-
-// The map grows from the city to the urban outskirts and then the
-// countryside. v1 builds the city block only.
-const RegionCity i32 = 0
-const RegionOutskirts i32 = 1
-const RegionCountryside i32 = 2

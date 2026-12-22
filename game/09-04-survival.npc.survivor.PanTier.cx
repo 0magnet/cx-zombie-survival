@@ -1,7 +1,0 @@
-package main
-
-// Frying pan tiers for companions. v1 has the plain pan; the bladed and
-// spiked pan and the chainsaw pan come in v2.
-const PanTierPlain i32 = 0
-const PanTierBladed i32 = 1
-const PanTierChainsaw i32 = 2

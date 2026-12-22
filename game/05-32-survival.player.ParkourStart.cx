@@ -22,17 +22,26 @@ func parkourStart() bool {
 	if rise <= 1.35 {
 		player.state = StateVault
 		player.peakY = top + 0.3
-		beyond := groundAt(player.x + fx * 2.1, player.z + fz * 2.1, BodyRadius, top + 0.1, 0.1)
-		if solidAt(player.x + fx * 2.1, player.z + fz * 2.1, BodyRadius, beyond + StepHeight, beyond + BodyHeight) < 0 && beyond < top - 0.05 {
-			player.toX = player.x + fx * 2.1
-			player.toZ = player.z + fz * 2.1
-			player.toY = beyond
-		} else {
-			player.toX = player.x + fx * 1.0
-			player.toZ = player.z + fz * 1.0
-			player.toY = top
+		// v1 only tried 2.1 m on, so a wall deeper than about 1 m left the
+		// player standing on it. Try further landing spots too.
+		player.toX = player.x + fx * 1.0
+		player.toZ = player.z + fz * 1.0
+		player.toY = top
+		var reach f32 = 2.1
+		for reach < 3.3 {
+			var lx f32 = player.x + fx * reach
+			var lz f32 = player.z + fz * reach
+			beyond := groundAt(lx, lz, BodyRadius, top + 0.1, 0.1)
+			if solidAt(lx, lz, BodyRadius, beyond + StepHeight, beyond + BodyHeight) < 0 && beyond < top - 0.05 {
+				player.toX = lx
+				player.toZ = lz
+				player.toY = beyond
+				reach = 10.0
+			}
+			reach = reach + 0.4
 		}
 		printf("@sfx jump\n")
+		printf("@ev vault\n")
 		return true
 	}
 	if rise <= 2.6 {
@@ -41,6 +50,7 @@ func parkourStart() bool {
 		player.toZ = player.z + fz * 0.95
 		player.toY = top
 		printf("@sfx jump\n")
+		printf("@ev climb\n")
 		return true
 	}
 	return false

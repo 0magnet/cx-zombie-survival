@@ -1,5 +1,0 @@
-package main
-
-// Street protest groups with signs, in 1950s style, march through the
-// apocalypse in v2. Their sign texts come from Synth.
-const ProtestGroupMax i32 = 4

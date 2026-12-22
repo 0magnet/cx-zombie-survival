@@ -1,0 +1,7 @@
+package main
+
+func survivorSay(i i32, text str) {
+	global survivors
+	printf("@say \"%s\"\n", text)
+	survivors[i].sayWait = 3.5
+}

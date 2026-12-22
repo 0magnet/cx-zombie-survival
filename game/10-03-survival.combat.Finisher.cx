@@ -1,6 +1,10 @@
 package main
 
-// The finishers Synth asked for. v1 has all three; more come in v2 and v3.
+// The finishers Synth asked for, three from v1 and two more in v2: kick the
+// knee and stomp the head, and tear off the jaw.
 const FinisherHead i32 = 0
 const FinisherHeart i32 = 1
 const FinisherArm i32 = 2
+const FinisherStomp i32 = 3
+const FinisherJaw i32 = 4
+const FinisherCount i32 = 5

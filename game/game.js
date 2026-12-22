@@ -162,7 +162,92 @@ const sounds = {
 	pickup: () => { tone(500, 900, 0.12, 0.2, "square"); },
 	pan: () => { tone(1300, 1250, 0.5, 0.25, "triangle"); noiseBurst(0.1, 3000, 0.3, "highpass"); },
 	empty: () => tone(2500, 2400, 0.02, 0.2, "square"),
+	battlecry: () => shout([[250, 350, 800], [290, 450, 850], [235, 750, 1150], [320, 550, 1800], [380, 300, 2300]]),
+	chainsaw: () => chainsaw(0.7),
+	pan2: () => { tone(1500, 1440, 0.45, 0.25, "triangle"); tone(2350, 2300, 0.3, 0.12, "triangle"); noiseBurst(0.15, 3500, 0.35, "highpass"); },
+	craft: () => { [0, 0.13, 0.26].forEach((d) => setTimeout(() => { noiseBurst(0.06, 1800, 0.5, "bandpass"); tone(700, 500, 0.06, 0.2, "square"); }, d * 1000)); },
+	bandage: () => noiseBurst(0.35, 2500, 0.3, "bandpass"),
+	chant: () => chant(),
 };
+
+// shout says a line as a voice: each syllable is a pitch and two vowel
+// formants over a buzzing source, with a breath of noise at its start.
+function shout(syllables) {
+	if (!audio) {
+		return;
+	}
+	const ctx = audio.ctx;
+	const start = ctx.currentTime + 0.02;
+	const step = 0.19;
+	const source = ctx.createOscillator();
+	source.type = "sawtooth";
+	const low = ctx.createBiquadFilter();
+	low.type = "bandpass";
+	low.Q.value = 6;
+	const high = ctx.createBiquadFilter();
+	high.type = "bandpass";
+	high.Q.value = 8;
+	const gain = ctx.createGain();
+	gain.gain.setValueAtTime(0, start);
+	source.connect(low).connect(gain);
+	source.connect(high).connect(gain);
+	gain.connect(audio.master);
+	syllables.forEach(([pitch, f1, f2], k) => {
+		const t = start + k * step;
+		source.frequency.setValueAtTime(pitch, t);
+		source.frequency.linearRampToValueAtTime(pitch * (k === syllables.length - 1 ? 1.15 : 0.95), t + step * 0.9);
+		low.frequency.setValueAtTime(f1, t);
+		high.frequency.setValueAtTime(f2, t);
+		gain.gain.setTargetAtTime(0.9, t, 0.015);
+		gain.gain.setTargetAtTime(0.0, t + step * 0.8, 0.02);
+		noiseBurst(0.04, 3000, 0.08, "highpass");
+	});
+	source.start(start);
+	source.stop(start + syllables.length * step + 0.2);
+}
+
+// chainsaw is a two stroke motor: a sawtooth chopped by a fast LFO.
+function chainsaw(seconds) {
+	if (!audio) {
+		return;
+	}
+	const ctx = audio.ctx;
+	const motor = ctx.createOscillator();
+	motor.type = "sawtooth";
+	motor.frequency.setValueAtTime(90, ctx.currentTime);
+	motor.frequency.linearRampToValueAtTime(140, ctx.currentTime + seconds * 0.4);
+	const chop = ctx.createOscillator();
+	chop.frequency.value = 32;
+	const chopGain = ctx.createGain();
+	chopGain.gain.value = 0.5;
+	const amp = ctx.createGain();
+	amp.gain.value = 0.5;
+	chop.connect(chopGain).connect(amp.gain);
+	const filter = ctx.createBiquadFilter();
+	filter.type = "lowpass";
+	filter.frequency.value = 1600;
+	const out = ctx.createGain();
+	out.gain.setValueAtTime(0.35, ctx.currentTime);
+	out.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + seconds);
+	motor.connect(amp).connect(filter).connect(out).connect(audio.master);
+	motor.start();
+	chop.start();
+	motor.stop(ctx.currentTime + seconds);
+	chop.stop(ctx.currentTime + seconds);
+	noiseBurst(seconds * 0.6, 2200, 0.25, "bandpass");
+}
+
+// chant is a crowd far off: detuned voices on a two beat rhythm.
+function chant() {
+	if (!audio) {
+		return;
+	}
+	[0, 0.45, 1.2, 1.65].forEach((d, k) => {
+		[0.97, 1.0, 1.04, 1.5].forEach((detune) => {
+			setTimeout(() => tone((k % 2 ? 196 : 247) * detune, (k % 2 ? 185 : 233) * detune, 0.32, 0.035, "sawtooth"), d * 1000);
+		});
+	});
+}
 
 // Lines the program prints. "@hud k v k v ..." sets the state, the rest
 // are events. Anything else goes to the log panel.
@@ -258,15 +343,31 @@ function hudDraw() {
 	$("fuel").firstElementChild.style.width = Math.max(0, Math.min(100, s.fuel ?? 0)) + "%";
 	$("weaponName").textContent = hudNames[s.weapon ?? 1] || "";
 	$("ammo").textContent = s.weapon === 3 ? "Rounds " + (s.ammo ?? 0) : "";
-	let party = "";
-	if (s.found > 0) {
-		party = "Survivor with you" + (s.shp !== undefined ? ", health " + Math.round(s.shp) : "");
-	}
+	const party = [];
+	survivorNames.forEach((name, k) => {
+		if (s["f" + k] > 0) {
+			const down = s["h" + k] <= 0;
+			party.push(name + (down ? ", down" : ", health " + s["h" + k] + ", pan tier " + s["p" + k] + (s["o" + k] === 1 ? ", staying" : ", following")));
+		}
+	});
 	if (s.kills > 0) {
-		party += (party ? "<br>" : "") + "Zombies down " + s.kills;
+		party.push("Zombies down " + s.kills);
 	}
-	$("party").innerHTML = party;
+	if (s.region === 1) {
+		party.push("The outskirts");
+	}
+	$("party").innerHTML = party.join("<br>");
+	const items = [];
+	itemNames.forEach((name, k) => {
+		const n = s["i" + k] ?? 0;
+		if (n > 0) {
+			items.push(name + (n > 1 ? " x" + n : ""));
+		}
+	});
+	$("inventory").textContent = items.length ? "Carrying: " + items.join(", ") : "";
 }
+const survivorNames = ["Panicky survivor", "Girl boss, red hair", "Girl boss, blue hair"];
+const itemNames = ["cloth", "bottle", "blades", "saw chain", "motor", "pan", "tier 2 pan", "tier 3 pan", "bandage", "fuel can"];
 
 // radioSet: voice and noise are 0 to 1, how loud the call is and how much
 // static covers it. The program works them out from facing and distance.

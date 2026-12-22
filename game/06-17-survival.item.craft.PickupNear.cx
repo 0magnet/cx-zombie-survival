@@ -1,0 +1,18 @@
+package main
+
+// pickupNear is the pickup in reach of the player, or -1.
+func pickupNear() i32 {
+	global pickups, pickupCount
+	var k i32
+	for k = 0; k < pickupCount; k++ {
+		if !pickups[k].taken {
+			var x f32 = pickups[k].x
+			var y f32 = pickups[k].y
+			var z f32 = pickups[k].z
+			if nearPoint(x, y, z, 1.7) {
+				return k
+			}
+		}
+	}
+	return -1
+}

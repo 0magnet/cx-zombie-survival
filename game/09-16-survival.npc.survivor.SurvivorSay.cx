@@ -1,7 +1,0 @@
-package main
-
-func survivorSay(text str) {
-	global survivor
-	printf("@say \"%s\"\n", text)
-	survivor.sayWait = 3.5
-}

@@ -1,0 +1,35 @@
+package main
+
+// survivorStep moves survivor i toward x z. She follows drops, and climbs
+// a ledge as the player did when the player is above her.
+func survivorStep(i i32, x f32, y f32, z f32, speed f32, dt f32) {
+	global survivors, solids
+	var sx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	dx := x - sx
+	dz := z - sz
+	d := lengthXZ(dx, dz)
+	if d < 0.01 {
+		return
+	}
+	survivors[i].yaw = turnToward(survivors[i].yaw, yawToward(dx, dz), dt * 6.0)
+	stepX := dx / d * speed * dt
+	stepZ := dz / d * speed * dt
+	nx, nz, blocked := bodyMove(sx, sz, stepX, stepZ, 0.25, sy, 1.6, StepHeight)
+	if blocked && y > sy + 0.5 {
+		k := solidAt(sx + dx / d * 0.6, sz + dz / d * 0.6, 0.2, sy + 0.3, sy + 2.7)
+		if k >= 0 {
+			var top f32 = solids[k].y1
+			if top - sy < 2.7 && solidAt(sx + dx / d * 0.8, sz + dz / d * 0.8, 0.2, top + 0.05, top + 1.6) < 0 {
+				survivors[i].y = top
+				nx = sx + dx / d * 0.8
+				nz = sz + dz / d * 0.8
+			}
+		}
+	}
+	survivors[i].x = nx
+	survivors[i].z = nz
+	survivors[i].walk = survivors[i].walk + dt * speed * 2.4
+	survivors[i].moving = true
+}

@@ -1,0 +1,18 @@
+package main
+
+func worldReset() {
+	global axeTaken, ammoTaken, player
+	cityBuild()
+	worldMeshBuild()
+	zombiesSpawn()
+	survivorsReset()
+	gliderReset()
+	radioReset()
+	craftReset()
+	protestReset()
+	axeTaken = false
+	player.weapon = WeaponKnife
+	player.ammo = 12
+	ammoTaken = false
+	playerReset()
+}

@@ -1,0 +1,41 @@
+package main
+
+func survivorPanUpdate(i i32, dt f32) {
+	global survivors, zombies
+	if survivors[i].panSwing < 0.0 {
+		return
+	}
+	survivors[i].panSwing = survivors[i].panSwing + dt
+	var t i32 = survivors[i].target
+	if !survivors[i].panHit && survivors[i].panSwing > 0.22 && t >= 0 && zombieHittable(t) {
+		survivors[i].panHit = true
+		var sx f32 = survivors[i].x
+		var sz f32 = survivors[i].z
+		var yaw f32 = survivors[i].yaw
+		var zx f32 = zombies[t].x
+		var zy f32 = zombies[t].y
+		var zz f32 = zombies[t].z
+		if lengthXZ(zx - sx, zz - sz) < 1.8 {
+			var tier i32 = survivors[i].panTier
+			if tier >= PanTierChainsaw {
+				printf("@sfx chainsaw\n")
+				bloodBurst(zx, zy + 1.3, zz, 24, 3.2)
+				if random01() < 0.5 {
+					zombies[t].armLeft = false
+				} else {
+					zombies[t].armRight = false
+				}
+			} else if tier == PanTierBladed {
+				printf("@sfx pan2\n")
+				bloodBurst(zx, zy + 1.3, zz, 12, 2.2)
+			} else {
+				printf("@sfx pan\n")
+			}
+			printf("@ev panhit %d %d\n", i, tier)
+			zombieDamage(t, panDamage(tier), f32.sin(yaw) * 4.0, f32.cos(yaw) * 4.0, false)
+		}
+	}
+	if survivors[i].panSwing > 0.55 {
+		survivors[i].panSwing = -1.0
+	}
+}

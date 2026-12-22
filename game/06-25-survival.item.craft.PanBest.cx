@@ -1,0 +1,16 @@
+package main
+
+// panBest is the best pan the player carries, 0 for none.
+func panBest() i32 {
+	global inventory
+	if inventory[ItemPan3] > 0 {
+		return 3
+	}
+	if inventory[ItemPan2] > 0 {
+		return 2
+	}
+	if inventory[ItemPan1] > 0 {
+		return 1
+	}
+	return 0
+}

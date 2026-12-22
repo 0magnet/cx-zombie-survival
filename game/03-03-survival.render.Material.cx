@@ -9,3 +9,5 @@ const MaterialRoof f32 = 5.0
 const MaterialSky f32 = 6.0
 const MaterialSkin f32 = 7.0
 const MaterialBlood f32 = 9.0
+const MaterialPoster f32 = 10.0
+const MaterialSign f32 = 11.0

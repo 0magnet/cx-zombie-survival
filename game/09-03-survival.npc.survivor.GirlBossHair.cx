@@ -1,4 +1,0 @@
-package main
-
-const GirlBossHairRed i32 = 0
-const GirlBossHairBlue i32 = 1

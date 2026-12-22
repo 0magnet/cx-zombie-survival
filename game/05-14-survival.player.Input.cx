@@ -2,8 +2,8 @@ package main
 
 type Input struct {
 	window i32
-	keysNow [16]bool
-	keysBefore [16]bool
+	keysNow [19]bool
+	keysBefore [19]bool
 	mouseX f64
 	mouseY f64
 	mouseKnown bool
