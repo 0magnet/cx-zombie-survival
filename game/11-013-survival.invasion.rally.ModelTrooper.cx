@@ -1,0 +1,8 @@
+package main
+
+// v7: the invaders show themselves (tasks 00062 to 00068, Synth 6738). The
+// hammer and sickle and the wolf head of the Order of the Wolf, banners,
+// braziers and torches, the rally on the lawn over the farm and the
+// banners over the streets. All of it is baked into a few models.
+
+const ModelTrooperWolf i32 = 45

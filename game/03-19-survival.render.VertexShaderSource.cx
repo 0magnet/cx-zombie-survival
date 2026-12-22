@@ -25,10 +25,10 @@ void main() {
 	if (objectTurn.w > 1.5) {
 		// a baked model (task 00043): its parts are already placed in the
 		// object, color adds the hit flash
-		tint = vec4(vertexColor.rgb + color.rgb, vertexColor.a);
-		localPosition = vertexLocal;
+		tint = vec4(vertexColor.rgb + color.rgb, vertexColor.a * 255.0);
+		localPosition = vertexLocal - 0.5;
 	} else {
-		tint = objectTurn.w > 0.5 ? vertexColor : color;
+		tint = objectTurn.w > 0.5 ? vec4(vertexColor.rgb, vertexColor.a * 255.0) : color;
 		localPosition = vertexPosition;
 		p.y += scale.w;
 		p *= scale.xyz;

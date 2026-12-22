@@ -17,6 +17,7 @@ func worldReset() {
 	soldiersReset()
 	farmReset()
 	invasionReset()
+	rallyReset()
 	axeTaken = false
 	player.weapon = WeaponKnife
 	player.ammo = 12

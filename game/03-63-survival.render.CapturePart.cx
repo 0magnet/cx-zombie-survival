@@ -1,0 +1,41 @@
+package main
+
+import "sys/gl"
+
+func capturePart(px f32, py f32, pz f32, tx f32, ty f32, tz f32, sx f32, sy f32, sz f32, anchor f32, r f32, g f32, b f32, material f32) {
+	global capture, cubeCorners, cubeCornerPacked, captureFaceFirst, captureFaceCount
+	ptc := f32.cos(tz)
+	pts := f32.sin(tz)
+	pxc := f32.cos(tx)
+	pxs := f32.sin(tx)
+	pyc := f32.cos(ty)
+	pys := f32.sin(ty)
+	var xs [8]f32
+	var ys [8]f32
+	var zs [8]f32
+	var k i32
+	for k = 0; k < 8; k++ {
+		cornerX := (i32.f32(k % 2) - 0.5) * sx
+		cornerY := (i32.f32((k / 2) % 2) - 0.5 + anchor) * sy
+		cornerZ := (i32.f32(k / 4) - 0.5) * sz
+		ax, ay, az := pointTurn(cornerX, cornerY, cornerZ, ptc, pts, pxc, pxs, pyc, pys)
+		bx, by, bz := pointTurn(ax + px, ay + py, az + pz, capture.rollCos, capture.rollSin, capture.pitchCos, capture.pitchSin, capture.yawCos, capture.yawSin)
+		xs[k] = bx + capture.x
+		ys[k] = by + capture.y
+		zs[k] = bz + capture.z
+	}
+	var packed ui32 = colorPack(r, g, b, material)
+	for k = captureFaceFirst; k < captureFaceFirst + captureFaceCount; k++ {
+		var c i32 = cubeCorners[k]
+		capture.bytes = gl.AppendF32(capture.bytes, xs[c])
+		capture.bytes = gl.AppendF32(capture.bytes, ys[c])
+		capture.bytes = gl.AppendF32(capture.bytes, zs[c])
+		capture.bytes = gl.AppendUI32(capture.bytes, packed)
+		if capture.local {
+			// a model vertex also keeps its corner of the unit cube, for
+			// the ink edge and the lettering of the poster style
+			capture.bytes = gl.AppendUI32(capture.bytes, cubeCornerPacked[c])
+		}
+	}
+	capture.vertices = capture.vertices + captureFaceCount
+}

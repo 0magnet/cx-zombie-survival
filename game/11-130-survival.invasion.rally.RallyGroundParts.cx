@@ -1,0 +1,75 @@
+package main
+
+// rallyGroundParts: the stepped plinth and its fire, the torch posts, the
+// banner masts round the circle, the standard and backdrop of the Order
+// of the Wolf and the banner down the water tower.
+func rallyGroundParts(part i32) {
+	var j i32
+	if part == 0 {
+	objectSet(RallyX, 0.0, RallyZ, 0.0, 0.0, 0.0, false)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.4, 0.45, 6.4, 0.5, 0.2, 0.19, 0.18, MaterialPavement)
+	partDraw(0.0, 0.45, 0.0, 0.0, 0.0, 0.0, 4.6, 0.45, 4.6, 0.5, 0.17, 0.16, 0.15, MaterialPavement)
+	partDraw(0.0, 0.9, 0.0, 0.0, 0.0, 0.0, 3.0, 0.45, 3.0, 0.5, 0.15, 0.14, 0.13, MaterialPavement)
+	// red cloth over each face of the lower steps, with a gold edge
+	for j = 0; j < 4; j++ {
+		var a f32 = i32.f32(j) * Pi * 0.5
+		objectSet(RallyX + f32.sin(a) * 3.22, 0.0, RallyZ + f32.cos(a) * 3.22, a, 0.0, 0.0, false)
+		partDraw(0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 4.0, 0.4, 0.04, 0.5, RedR, RedG, RedB, MaterialCanvas)
+		emblemPlace(0.0, 0.25, 0.03, 0.0, 0.0, 0.17)
+		hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 0)
+	}
+	brazierParts(RallyX, RallyZ, 2.4)
+	objectSet(RallyX, 0.0, RallyZ, 0.0, 0.0, 0.0, false)
+	partDraw(0.0, 1.35, 0.0, 0.0, 0.0, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, MaterialMetal)
+	partDraw(0.0, 1.35, 0.0, 0.0, Pi * 0.25, 0.0, 1.8, 0.7, 1.8, 0.5, 0.1, 0.09, 0.08, MaterialMetal)
+	for j = 0; j < 10; j++ {
+		var a f32 = i32.f32(j) * Pi * 0.2 + 0.31
+		torchPostParts(RallyX + f32.sin(a) * 11.5, RallyZ + f32.cos(a) * 11.5, 3.6)
+	}
+	// four masts on the corners, facing the fire
+	for j = 0; j < 4; j++ {
+		var a f32 = Pi * 0.25 + i32.f32(j) * Pi * 0.5
+		bannerMastParts(RallyX + f32.sin(a) * 19.0, RallyZ + f32.cos(a) * 19.0, a + Pi, 12.0, 3.4, j % 2)
+	}
+	}
+	if part == 1 {
+	// the backdrop north of the fire: a frame with three tall banners
+	var bz f32 = RallyZ + 11.0
+	objectSet(RallyX, 0.0, bz, Pi, 0.0, 0.0, false)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 15.0, 1.2, 3.0, 0.5, 0.18, 0.17, 0.16, MaterialPavement)
+	partDraw(-7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+	partDraw(7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 15.0, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+	partDraw(0.0, 15.0, 0.0, 0.0, 0.0, 0.0, 15.0, 0.5, 0.5, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+	emblemPlace(0.0, 17.2, 0.0, 0.0, 0.0, 1.8)
+	hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
+	emblemPlace(0.0, 17.2, 0.0, Pi, 0.0, 1.8)
+	hammerSickleDraw(0.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
+	for j = 0; j < 3; j++ {
+		var kind i32 = 0
+		if j == 1 {
+			kind = 1
+		}
+		objectSet(RallyX + (i32.f32(j) - 1.0) * 4.6, 14.6, bz, Pi, 0.0, 0.0, false)
+		bannerParts(3.8, 13.0, kind)
+	}
+	// searchlight beams rise from a ring round the rally into the night
+	for j = 0; j < 8; j++ {
+		var a f32 = i32.f32(j) * Pi * 0.25 + Pi * 0.125
+		objectSet(RallyX + f32.sin(a) * 24.0, 0.0, RallyZ + f32.cos(a) * 24.0, a, 0.0, 0.0, false)
+		partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 0.8, 1.2, 0.5, 0.12, 0.11, 0.1, MaterialMetal)
+		partDraw(0.0, 0.8, 0.0, -0.16, 0.0, 0.0, 0.45, 70.0, 0.45, 0.5, 0.22, 0.2, 0.17, MaterialGlow)
+	}
+	// the standard of the Order of the Wolf in front of the backdrop
+	objectSet(RallyX, 0.0, RallyZ + 4.4, Pi, 0.0, 0.0, false)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 5.4, 0.12, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+	emblemPlace(0.0, 5.9, 0.0, 0.0, 0.0, 0.5)
+	wolfInsigniaDraw(0.0)
+	emblemPlace(0.0, 5.9, 0.0, Pi, 0.0, 0.5)
+	wolfInsigniaDraw(0.0)
+	objectSet(RallyX, 5.2, RallyZ + 4.4, Pi, 0.0, 0.0, false)
+	bannerParts(1.4, 2.6, 1)
+	// down the water tower's tank, facing the avenue
+	objectSet(179.5 + 0.5, 15.6, 21.5 + 0.5 - 3.35, Pi, 0.0, 0.0, false)
+	bannerParts(3.0, 10.5, 0)
+	}
+}

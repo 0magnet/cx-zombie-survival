@@ -1,0 +1,3 @@
+package main
+
+const ModelFarmDressing i32 = 72

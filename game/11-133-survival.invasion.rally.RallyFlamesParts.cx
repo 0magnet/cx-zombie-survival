@@ -1,0 +1,18 @@
+package main
+
+func rallyFlamesParts(frame i32) {
+	flameParts(RallyX, 2.4, RallyZ, 1.6, frame)
+	var j i32
+	for j = 0; j < 10; j++ {
+		var a f32 = i32.f32(j) * Pi * 0.2 + 0.31
+		flameParts(RallyX + f32.sin(a) * 11.5, 3.75, RallyZ + f32.cos(a) * 11.5, 0.55, (frame + j) % RallyFlameFrames)
+	}
+	for j = 0; j < 4; j++ {
+		flameParts(106.0 + i32.f32(j) * 20.0, 1.25, -7.4, 0.8, (frame + j) % RallyFlameFrames)
+		flameParts(116.0 + i32.f32(j) * 20.0, 1.25, 7.4, 0.8, (frame + j + 1) % RallyFlameFrames)
+	}
+	flameParts(-7.3, 1.25, 20.0, 0.8, frame)
+	flameParts(7.3, 1.25, 20.0, 0.8, (frame + 1) % RallyFlameFrames)
+	flameParts(-7.3, 1.25, 44.0, 0.8, (frame + 2) % RallyFlameFrames)
+	flameParts(7.3, 1.25, 44.0, 0.8, (frame + 3) % RallyFlameFrames)
+}

@@ -18,7 +18,9 @@ func main() {
 	glfw.MakeContextCurrent(input.window)
 	glfw.SetMouseButtonCallback(input.window, mouseButtonEvent)
 	rendererInit()
+	bakeStart := glfw.GetTime()
 	modelsBake()
+	printf("@ev bake ms %d\n", f64.i32((glfw.GetTime() - bakeStart) * f32.f64(1000.0)))
 	gl.Viewport(0, 0, game.width, game.height)
 	signsPrepare()
 	coastSignsPrepare()
@@ -61,6 +63,7 @@ func main() {
 		farmUpdate(dt)
 		invasionClock := glfw.GetTime()
 		invasionUpdate(dt)
+		rallyUpdate(dt, game.time)
 		perf.invasion = perf.invasion + f64.f32(glfw.GetTime() - invasionClock)
 		cluesUpdate(dt)
 		foodUpdate(dt)
@@ -100,6 +103,7 @@ func main() {
 			underDraw(cameraX, cameraZ, game.time)
 			farmDraw(cameraX, cameraZ, fx, fz, game.time)
 			if story.inBase {
+				hallDraw(game.time)
 				invasionDraw(cameraX, cameraZ, fx, fz, game.time)
 			}
 		} else {
@@ -113,6 +117,7 @@ func main() {
 			busDraw(cameraX, cameraZ, fx, fz)
 			cluesDraw(cameraX, cameraZ, fx, fz)
 			invasionDraw(cameraX, cameraZ, fx, fz, game.time)
+			rallyDraw(cameraX, cameraZ, game.time)
 		}
 		coastDraw(cameraX, cameraZ, fx, fz, game.time)
 		zombiesDraw(cameraX, cameraZ, fx, fz, game.time)

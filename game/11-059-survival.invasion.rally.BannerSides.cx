@@ -1,0 +1,5 @@
+package main
+
+// bannerSides is how many faces of a banner carry the emblem, and
+// bannerCheap draws it with fewer parts, for the banners baked many times.
+var bannerSides i32 = 2

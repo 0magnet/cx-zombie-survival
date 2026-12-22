@@ -1,0 +1,67 @@
+package main
+
+// zeppelinParts: a red cartoon airship lit from below by its own lamps,
+// with a gondola, two propellers and the hammer and sickle on its sides
+// (6672). v6 gives it a dark keel with a row of lamps and a big red star
+// underneath, so it reads from below too (task 00045).
+func zeppelinParts(prop f32, falling bool) {
+	var eR f32 = 0.5
+	var eG f32 = 0.06
+	var eB f32 = 0.05
+	if falling {
+		eR = 0.25
+		eG = 0.08
+		eB = 0.05
+	}
+	// the envelope: an octagon in section, tapered at nose and tail
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.2, 5.2, 18.0, 0.0, eR, eG, eB, MaterialGlow)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, Pi * 0.25, 5.2, 5.2, 18.0, 0.0, eR * 0.8, eG * 0.8, eB, MaterialGlow)
+	partDraw(0.0, 0.0, 10.2, 0.0, 0.0, Pi * 0.125, 3.8, 3.8, 2.6, 0.0, eR * 0.9, eG, eB, MaterialGlow)
+	partDraw(0.0, 0.0, -10.4, 0.0, 0.0, Pi * 0.125, 3.6, 3.6, 3.0, 0.0, eR * 0.9, eG, eB, MaterialGlow)
+	// the keel, dark and lit by the city, so the belly has a shape
+	partDraw(0.0, -3.3, -0.5, 0.0, 0.0, 0.0, 3.4, 0.9, 15.0, 0.0, 0.2, 0.05, 0.045, MaterialMetal)
+	var j i32
+	for j = 0; j < 6; j++ {
+		var lz f32 = -6.0 + i32.f32(j) * 2.4
+		// lamps under the keel and a lit window on each side of it
+		partDraw(0.0, -3.77, lz, 0.0, 0.0, 0.0, 0.3, 0.05, 0.45, 0.0, 1.0, 0.85, 0.5, MaterialGlow)
+		partDraw(1.71, -3.25, lz, 0.0, 0.0, 0.0, 0.04, 0.32, 0.8, 0.0, 1.0, 0.8, 0.42, MaterialGlow)
+		partDraw(-1.71, -3.25, lz, 0.0, 0.0, 0.0, 0.04, 0.32, 0.8, 0.0, 1.0, 0.8, 0.42, MaterialGlow)
+	}
+	// black bands round the envelope with gold edges (task 00063)
+	for j = 0; j < 2; j++ {
+		var bz f32 = -5.5 + i32.f32(j) * 11.0
+		partDraw(0.0, 0.0, bz, 0.0, 0.0, 0.0, 5.3, 5.3, 1.4, 0.0, 0.05, 0.04, 0.04, MaterialPlain)
+		partDraw(0.0, 0.0, bz, 0.0, 0.0, Pi * 0.25, 5.3, 5.3, 1.4, 0.0, 0.05, 0.04, 0.04, MaterialPlain)
+		partDraw(0.0, 0.0, bz + 0.75, 0.0, 0.0, Pi * 0.25, 5.28, 5.28, 0.12, 0.0, GoldR, GoldG, GoldB, MaterialGlow)
+		partDraw(0.0, 0.0, bz - 0.75, 0.0, 0.0, Pi * 0.25, 5.28, 5.28, 0.12, 0.0, GoldR, GoldG, GoldB, MaterialGlow)
+	}
+	// the hammer and sickle under the keel, read from the street
+	emblemPlace(0.0, -3.8, -5.6, 0.0, Pi * 0.5, 1.5)
+	emblemDisc(1.05, 0.0, 0.04, 0.035, 0.035, MaterialPlain)
+	hammerSickleDraw(1.0, GoldR, GoldG, GoldB, MaterialGlow, 1)
+	// the tail fins in black, the wolf of the Order on the upright one
+	partDraw(0.0, 0.0, -11.0, 0.0, 0.0, 0.0, 0.2, 8.2, 3.4, 0.0, 0.06, 0.05, 0.05, MaterialMetal)
+	partDraw(0.0, 0.0, -11.0, 0.0, 0.0, 0.0, 8.2, 0.2, 3.4, 0.0, 0.06, 0.05, 0.05, MaterialMetal)
+	emblemPlace(0.1, 2.3, -11.0, Pi * 0.5, 0.0, 1.25)
+	wolfHeadDraw(0.0, 0.7, 0.7, 0.74)
+	emblemPlace(-0.1, 2.3, -11.0, 0.0 - Pi * 0.5, 0.0, 1.25)
+	wolfHeadDraw(0.0, 0.7, 0.7, 0.74)
+	// the gondola with lit windows, and the engines with their propellers
+	partDraw(0.0, -3.9, 1.0, 0.0, 0.0, 0.0, 1.8, 1.4, 6.0, 0.0, 0.2, 0.2, 0.2, MaterialMetal)
+	partDraw(0.0, -3.8, 1.0, 0.0, 0.0, 0.0, 1.84, 0.35, 5.0, 0.0, 1.0, 0.85, 0.45, MaterialGlow)
+	partDraw(0.0, -2.4, -3.0, 0.0, 0.0, 0.0, 7.4, 0.5, 1.2, 0.0, 0.25, 0.25, 0.25, MaterialMetal)
+	partDraw(3.4, -2.4, -3.7, 0.0, 0.0, prop, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, MaterialMetal)
+	partDraw(-3.4, -2.4, -3.7, 0.0, 0.0, prop, 3.0, 0.2, 0.06, 0.0, 0.6, 0.6, 0.6, MaterialMetal)
+	// the hammer and sickle on both sides, on a dark round field so the
+	// yellow reads against the red (task 00045)
+	emblemDraw(2.68, 0.2, 1.5)
+	emblemDraw(-2.68, 0.2, 1.5)
+	// two long banners hang from the gondola, last as they move the object
+	bannerStyleSet(2, true)
+	objectSet(1.0, -4.5, -0.5, Pi * 0.5, 0.0, 0.0, false)
+	bannerParts(1.6, 7.0, 0)
+	objectSet(-1.0, -4.5, -0.5, 0.0 - Pi * 0.5, 0.0, 0.0, false)
+	bannerParts(1.6, 7.0, 1)
+	bannerStyleSet(2, false)
+}

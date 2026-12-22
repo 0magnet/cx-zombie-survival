@@ -1,0 +1,5 @@
+package main
+
+const BronzeR f32 = 0.56
+const BronzeG f32 = 0.38
+const BronzeB f32 = 0.2

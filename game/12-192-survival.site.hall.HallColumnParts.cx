@@ -1,0 +1,15 @@
+package main
+
+// hallColumnParts places a colossal column at x z: a granite plinth, a
+// fluted marble shaft and a gilded capital, h high.
+func hallColumnParts(x f32, z f32, h f32) {
+	var f f32 = SecretFloor
+	objectSet(x, f, z, 0.0, 0.0, 0.0, false)
+	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.8, 1.4, 2.8, 0.5, GraniteR, GraniteG, GraniteB, MaterialTile)
+	partDraw(0.0, 1.4, 0.0, 0.0, 0.0, 0.0, 2.3, 0.5, 2.3, 0.5, GoldR * 0.8, GoldG * 0.8, GoldB, MaterialMetal)
+	partDraw(0.0, 1.9, 0.0, 0.0, 0.0, 0.0, 1.7, h - 4.4, 1.7, 0.5, MarbleR, MarbleG, MarbleB, MaterialTile)
+	partDraw(0.0, 1.9, 0.0, 0.0, Pi * 0.25, 0.0, 1.7, h - 4.4, 1.7, 0.5, MarbleR * 0.92, MarbleG * 0.92, MarbleB * 0.92, MaterialTile)
+	partDraw(0.0, h - 2.5, 0.0, 0.0, 0.0, 0.0, 2.2, 0.5, 2.2, 0.5, GoldR, GoldG, GoldB, MaterialMetal)
+	partDraw(0.0, h - 2.0, 0.0, 0.0, Pi * 0.25, 0.0, 2.6, 0.8, 2.6, 0.5, GoldR * 0.85, GoldG * 0.85, GoldB, MaterialMetal)
+	partDraw(0.0, h - 1.2, 0.0, 0.0, 0.0, 0.0, 3.0, 1.2, 3.0, 0.5, MarbleR, MarbleG, MarbleB, MaterialTile)
+}

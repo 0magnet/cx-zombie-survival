@@ -1,0 +1,12 @@
+package main
+
+// rallyCrowdParts: eighteen brown shirts in a circle round the fire, all
+// facing it, fists raised in frame 1, and four wolf officers guarding the
+// standard, facing out.
+// The crowd is drawn one figure at a time from four small models, so the
+// bake stays short: a man with his arm down, one with his fist raised,
+// and a torch bearer in two flicker frames. The guards of the standard
+// are wolf officers.
+func rallyCrowdParts(frame i32) {
+	brownShirtParts(0.0, frame, false)
+}

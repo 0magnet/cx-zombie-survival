@@ -268,6 +268,47 @@ function musicNote(mv, into, type, hz, t, length, volume) {
 	return o;
 }
 
+// musicWarDrum is a low war drum under the track (task 00069): a deep
+// pitch drop with a thud of low noise.
+function musicWarDrum(mv, t, volume) {
+	const o = mv.ctx.createOscillator();
+	o.frequency.setValueAtTime(92, t);
+	o.frequency.exponentialRampToValueAtTime(38, t + 0.45);
+	const g = mv.ctx.createGain();
+	g.gain.setValueAtTime(volume, t);
+	g.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+	o.connect(g).connect(mv.drums);
+	o.start(t);
+	o.stop(t + 1.0);
+}
+
+// musicChant is the crowd at the rally shouting on the beat: detuned
+// low voices through two vowel filters.
+function musicChant(mv, t, length) {
+	const ctx = mv.ctx;
+	const g = ctx.createGain();
+	g.gain.setValueAtTime(0, t);
+	g.gain.linearRampToValueAtTime(0.22, t + 0.03);
+	g.gain.setTargetAtTime(0, t + length, 0.05);
+	[[700, 6], [1150, 8]].forEach(([hz, q]) => {
+		const f = ctx.createBiquadFilter();
+		f.type = "bandpass";
+		f.frequency.value = hz;
+		f.Q.value = q;
+		f.connect(g);
+		[98, 104, 110, 117, 131].forEach((v) => {
+			const o = ctx.createOscillator();
+			o.type = "sawtooth";
+			o.frequency.setValueAtTime(v, t);
+			o.frequency.linearRampToValueAtTime(v * 0.92, t + length);
+			o.connect(f);
+			o.start(t);
+			o.stop(t + length + 0.3);
+		});
+	});
+	g.connect(mv.drums);
+}
+
 function musicDrum(mv, t, kind) {
 	const ctx = mv.ctx;
 	if (kind === "kick") {
@@ -337,6 +378,15 @@ function musicBarPlay(mv, t, n) {
 			musicDrum(mv, at + eighth, "kick");
 		}
 	}
+	// the war drums: on 1 and 3, and on every beat in the chorus
+	for (let beat = 0; beat < 4; beat++) {
+		if (chorus || beat % 2 === 0) {
+			musicWarDrum(mv, t + beat * musicBeat, beat === 0 ? 0.9 : 0.6);
+		}
+		if (window.gameRallyNear && beat % 2 === 0) {
+			musicChant(mv, t + beat * musicBeat, musicBeat * 0.7);
+		}
+	}
 	if (bar % 8 === 0) {
 		musicDrum(mv, t, "crash");
 	}
@@ -378,6 +428,10 @@ canvas.addEventListener("keydown", (e) => {
 	musicGainApply();
 });
 function musicSet(name) {
+	if (name.startsWith("rally ")) {
+		window.gameRallyNear = Number(name.slice(6));
+		return;
+	}
 	if (name.startsWith("near ")) {
 		window.gameMusicNear = Number(name.slice(5));
 		musicGainApply();

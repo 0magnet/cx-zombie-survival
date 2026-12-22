@@ -1,0 +1,17 @@
+package main
+
+// modelsBake captures every baked model after the unit cube and the wedge
+// and uploads them together, once at startup (task 00043).
+func modelsBake() {
+	global capture
+	captureBegin()
+	capture.local = true
+	capture.bytes = meshBytes()
+	capture.vertices = MeshWedgeFirst + MeshWedgeCount
+	invadersBake()
+	zombiesBake()
+	soldiersBake()
+	v6Bake()
+	rallyBake()
+	meshUpload()
+}

@@ -1,0 +1,30 @@
+package main
+
+// wolfHeadDraw draws the head of the Order of the Wolf, original: an
+// angular wolf face from the front with ears up, a long muzzle, bared
+// fangs and red eyes. fur is its main color.
+func wolfHeadDraw(layer f32, furR f32, furG f32, furB f32) {
+	var dr f32 = furR * 0.35
+	var dg f32 = furG * 0.35
+	var db f32 = furB * 0.35
+	// ears
+	emblemBox(-0.4, 0.62, 0.34, 0.62, 0.38, layer, furR, furG, furB, MaterialPlain)
+	emblemBox(0.4, 0.62, 0.34, 0.62, -0.38, layer, furR, furG, furB, MaterialPlain)
+	emblemBox(-0.38, 0.6, 0.14, 0.36, 0.38, layer + 1.0, 0.5, 0.04, 0.04, MaterialPlain)
+	emblemBox(0.38, 0.6, 0.14, 0.36, -0.38, layer + 1.0, 0.5, 0.04, 0.04, MaterialPlain)
+	// the skull, the cheek ruff and the jaw as a diamond
+	emblemBox(0.0, 0.25, 0.92, 0.6, 0.0, layer, furR, furG, furB, MaterialPlain)
+	emblemBox(0.0, -0.05, 0.86, 0.86, Pi * 0.25, layer, furR, furG, furB, MaterialPlain)
+	emblemBox(-0.46, -0.08, 0.42, 0.5, 0.6, layer, furR * 0.85, furG * 0.85, furB * 0.85, MaterialPlain)
+	emblemBox(0.46, -0.08, 0.42, 0.5, -0.6, layer, furR * 0.85, furG * 0.85, furB * 0.85, MaterialPlain)
+	// the muzzle, the nose and the fangs
+	emblemBox(0.0, -0.4, 0.4, 0.6, 0.0, layer + 1.0, furR * 1.2, furG * 1.2, furB * 1.2, MaterialPlain)
+	emblemBox(0.0, -0.66, 0.24, 0.14, 0.0, layer + 2.0, 0.04, 0.04, 0.04, MaterialPlain)
+	emblemBox(-0.11, -0.78, 0.07, 0.16, 0.0, layer + 2.0, 0.95, 0.92, 0.85, MaterialPlain)
+	emblemBox(0.11, -0.78, 0.07, 0.16, 0.0, layer + 2.0, 0.95, 0.92, 0.85, MaterialPlain)
+	// brows and the red eyes slanted down to the nose
+	emblemBox(-0.22, 0.17, 0.32, 0.08, -0.45, layer + 1.0, dr, dg, db, MaterialPlain)
+	emblemBox(0.22, 0.17, 0.32, 0.08, 0.45, layer + 1.0, dr, dg, db, MaterialPlain)
+	emblemBox(-0.2, 0.06, 0.22, 0.08, -0.4, layer + 2.0, 1.0, 0.1, 0.05, MaterialGlow)
+	emblemBox(0.2, 0.06, 0.22, 0.08, 0.4, layer + 2.0, 1.0, 0.1, 0.05, MaterialGlow)
+}

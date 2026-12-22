@@ -1,4 +1,4 @@
-open /v6/index.html?scene=75&fps
+open /v7/index.html?scene=75&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 wait 4200
 screenshot view

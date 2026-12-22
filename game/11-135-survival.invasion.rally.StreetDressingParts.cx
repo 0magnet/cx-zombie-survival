@@ -1,0 +1,56 @@
+package main
+
+// streetDressingParts: the banners the invaders hang over the city and
+// the avenue, the masts and braziers along it, and two banners across it.
+func streetDressingParts(part i32) {
+	var j i32
+	if part == 0 {
+	// the city avenue, north of the crossing: the facades
+	facadeBannerParts(4.0, 38.0, 65.7, Pi, 6.0, 24.0, 0)
+	facadeBannerParts(15.0, 38.0, 65.7, Pi, 6.0, 24.0, 1)
+	facadeBannerParts(26.0, 38.0, 65.7, Pi, 6.0, 24.0, 0)
+	facadeBannerParts(-12.0, 22.0, 65.7, Pi, 5.0, 16.0, 0)
+	facadeBannerParts(-30.0, 22.0, 65.7, Pi, 5.0, 16.0, 1)
+	facadeBannerParts(-7.7, 15.0, 12.0, Pi * 0.5, 3.0, 11.0, 0)
+	facadeBannerParts(-7.7, 15.0, 20.0, Pi * 0.5, 3.0, 11.0, 0)
+	facadeBannerParts(-7.7, 11.5, 40.0, Pi * 0.5, 3.0, 9.0, 1)
+	facadeBannerParts(7.7, 9.5, 13.0, 0.0 - Pi * 0.5, 2.6, 7.0, 0)
+	facadeBannerParts(7.7, 9.5, 23.0, 0.0 - Pi * 0.5, 2.6, 7.0, 0)
+	facadeBannerParts(11.0, 9.5, 7.7, Pi, 3.0, 7.0, 1)
+	facadeBannerParts(-12.0, 15.0, 7.7, Pi, 3.5, 11.0, 0)
+	facadeBannerParts(-22.0, 15.0, 7.7, Pi, 3.5, 11.0, 0)
+	facadeBannerParts(14.0, 6.6, -9.7, 0.0, 3.0, 5.0, 0)
+	facadeBannerParts(24.0, 6.6, -9.7, 0.0, 3.0, 5.0, 1)
+	// a banner across the avenue between the lamps at z 30
+	objectSet(0.0, 8.0, 30.6, Pi, 0.0, 0.0, false)
+	partDraw(0.0, 0.3, 0.0, 0.0, 0.0, 0.0, 14.0, 0.06, 0.06, 0.0, 0.05, 0.05, 0.05, MaterialMetal)
+	bannerParts(4.0, 5.0, 0)
+	}
+	if part == 1 {
+	brazierParts(-7.3, 20.0, 1.25)
+	brazierParts(7.3, 20.0, 1.25)
+	brazierParts(-7.3, 44.0, 1.25)
+	brazierParts(7.3, 44.0, 1.25)
+	// the outskirts avenue: masts on both verges, braziers between them
+	for j = 0; j < 5; j++ {
+		bannerMastParts(104.0 + i32.f32(j) * 20.0, 8.6, Pi, 9.0, 2.8, j % 2)
+		bannerMastParts(116.0 + i32.f32(j) * 20.0, -8.4, 0.0, 9.0, 2.8, (j + 1) % 2)
+	}
+	for j = 0; j < 4; j++ {
+		brazierParts(106.0 + i32.f32(j) * 20.0, -7.4, 1.25)
+		brazierParts(116.0 + i32.f32(j) * 20.0, 7.4, 1.25)
+	}
+	}
+	if part == 2 {
+	// two gates over the road: tall masts with a long banner across
+	for j = 0; j < 2; j++ {
+		var gx f32 = 132.0 + i32.f32(j) * 44.0
+		objectSet(gx, 0.0, 0.0, Pi * 0.5, 0.0, 0.0, false)
+		partDraw(-7.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 12.0, 0.3, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		partDraw(7.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 12.0, 0.3, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
+		partDraw(0.0, 11.8, 0.0, 0.0, 0.0, 0.0, 15.6, 0.3, 0.3, 0.0, 0.06, 0.055, 0.05, MaterialMetal)
+		objectSet(gx, 11.5, 0.0, Pi * 0.5, 0.0, 0.0, false)
+		bannerParts(4.4, 6.5, j)
+	}
+	}
+}

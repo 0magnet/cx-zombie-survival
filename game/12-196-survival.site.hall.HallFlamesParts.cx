@@ -1,0 +1,13 @@
+package main
+
+func hallFlamesParts(frame i32) {
+	var f f32 = SecretFloor
+	flameParts(32.0, f + 2.6, 124.5, 1.0, frame * 2)
+	flameParts(48.0, f + 2.6, 124.5, 1.0, frame * 2 + 1)
+	flameParts(43.7, f + 22.3, 110.0, 0.9, frame * 2)
+	var j i32
+	for j = 0; j < 6; j++ {
+		flameParts(35.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j) % RallyFlameFrames)
+		flameParts(45.0, f + 3.55, 127.0 + i32.f32(j) * 4.0, 0.5, (frame + j + 1) % RallyFlameFrames)
+	}
+}
