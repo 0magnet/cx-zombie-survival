@@ -1,0 +1,9 @@
+package npc
+
+import "state"
+
+func NpcSurvivorSayFon(i i32, line i32) {
+	global state.survivalState
+	state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindSay, state.SurvivalSaySurvivor, false, 0.0, 0.0, 0.0, 0.0, 0.0, line)
+	state.survivalState.area.survivors[i].sayWait = 3.5
+}

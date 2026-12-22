@@ -1,0 +1,9 @@
+package player
+
+import "state"
+
+// PlayerSwingHitSetFon marks that the swing under way has struck.
+func PlayerSwingHitSetFon() {
+	global state.survivalState
+	state.survivalState.shared.player.swingHit = true
+}

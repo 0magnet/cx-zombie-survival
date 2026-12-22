@@ -1,5 +1,0 @@
-package main
-
-const RallyX f32 = 178.0
-const RallyZ f32 = 40.0
-const RallyRanks i32 = 6

@@ -1,0 +1,8 @@
+package site
+
+import "state"
+
+func SiteUnderGeneratorSpawnWaitSetFon(v f32) {
+	global state.survivalState
+	state.survivalState.area.generator.spawnWait = v
+}

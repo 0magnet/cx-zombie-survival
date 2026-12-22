@@ -1,4 +1,4 @@
-open /v7/index.html?scene=62&fps
+open /v8/index.html?scene=62&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
 wait 400
@@ -7,5 +7,6 @@ eval tap("KeyF", 120); "ok"
 wait-eval has("@ev zeppelin burning 0")
 screenshot burning
 wait-eval has("@ev zeppelin down 0")
-wait-eval has("@ev zeppelin bomb 1")
+wait 8000
+eval-save nobomb window.gameLines.some(l => l.startsWith("@ev zeppelin bomb")) ? "bombed" : "nobomb"
 eval-save lines window.gameLines.join("\n")

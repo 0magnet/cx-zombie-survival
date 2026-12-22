@@ -1,0 +1,29 @@
+package math
+
+import "state"
+
+// angleOfVector is atan2(y, x).
+func MathAngleOfVectorFof(y f32, x f32) f32 {
+	ax := f32.abs(x)
+	ay := f32.abs(y)
+	if ax < 0.000001 && ay < 0.000001 {
+		return 0.0
+	}
+	var r f32
+	// atan of t for t from 0 to 1
+	var t f32
+	if ax >= ay {
+		t = ay / ax
+		r = 0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t)
+	} else {
+		t = ax / ay
+		r = state.MathPi * 0.5 - (0.7853981 * t - t * (t - 1.0) * (0.2447 + 0.0663 * t))
+	}
+	if x < 0.0 {
+		r = state.MathPi - r
+	}
+	if y < 0.0 {
+		r = 0.0 - r
+	}
+	return r
+}

@@ -1,0 +1,13 @@
+package npc
+
+import "state"
+
+func NpcSurvivorPlaceFon(i i32, x f32, z f32, found bool) {
+	global state.survivalState
+	state.survivalState.area.survivors[i].x = x
+	state.survivalState.area.survivors[i].y = 0.0
+	state.survivalState.area.survivors[i].z = z
+	state.survivalState.area.survivors[i].homeX = x
+	state.survivalState.area.survivors[i].homeZ = z
+	state.survivalState.area.survivors[i].found = found
+}

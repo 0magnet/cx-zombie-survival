@@ -1,7 +1,0 @@
-package main
-
-func captureFacesSet(first i32, count i32) {
-	global captureFaceFirst, captureFaceCount
-	captureFaceFirst = first
-	captureFaceCount = count
-}

@@ -1,0 +1,8 @@
+package vehicle
+
+import "state"
+
+func VehicleGliderFuelSetFon(v f32) {
+	global state.survivalState
+	state.survivalState.area.glider.fuel = v
+}

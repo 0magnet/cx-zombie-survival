@@ -1,0 +1,10 @@
+package vehicle
+
+import "state"
+
+// VehicleAreaUnloadFon empties the area fields vehicle owns.
+func VehicleAreaUnloadFon() {
+	global state.survivalState
+	state.survivalState.area.bus = state.VehicleBus{}
+	state.survivalState.area.glider = state.VehicleGlider{}
+}

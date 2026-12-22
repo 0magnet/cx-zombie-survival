@@ -1,0 +1,8 @@
+package player
+
+import "state"
+
+func PlayerAmmoAddFon(n i32) {
+	global state.survivalState
+	state.survivalState.shared.player.ammo = state.survivalState.shared.player.ammo + n
+}

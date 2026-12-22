@@ -1,0 +1,24 @@
+package render
+
+import "state"
+
+import "sys/gl"
+
+// modelsUpload sends the unit cube, the wedge and the baked models to the
+// shared vertex buffer, once every model is captured.
+func RenderModelsUploadFon() {
+	global state.survivalState
+	gl.BindVertexArray(state.survivalState.shared.renderer.vertexArray)
+	gl.BindBuffer(gl.ARRAY_BUFFER, state.survivalState.shared.renderer.vertexBuffer)
+	gl.BufferData(gl.ARRAY_BUFFER, len(state.survivalState.shared.capture.bytes), state.survivalState.shared.capture.bytes, gl.STATIC_DRAW)
+	gl.EnableVertexAttribArray(0)
+	gl.VertexAttribPointerI32(0, 3, gl.FLOAT, false, 20, 0)
+	gl.EnableVertexAttribArray(1)
+	gl.VertexAttribPointerI32(1, 4, gl.UNSIGNED_BYTE, true, 20, 12)
+	gl.EnableVertexAttribArray(2)
+	gl.VertexAttribPointerI32(2, 3, gl.UNSIGNED_BYTE, true, 20, 16)
+	var empty []ui8
+	state.survivalState.shared.capture.bytes = empty
+	state.survivalState.shared.capture.on = false
+	state.survivalState.shared.capture.local = false
+}

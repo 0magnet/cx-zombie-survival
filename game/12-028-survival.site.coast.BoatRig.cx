@@ -1,4 +1,0 @@
-package main
-
-const BoatRigX f32 = 40.0
-const BoatRigZ f32 = 180.6

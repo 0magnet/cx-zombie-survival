@@ -1,0 +1,8 @@
+package site
+
+import "state"
+
+func SiteCoastStorySurfaceTimeSetFon(v f32) {
+	global state.survivalState
+	state.survivalState.area.story.surfaceTime = v
+}

@@ -1,3 +1,0 @@
-package main
-
-var farmTankHp [3]f32

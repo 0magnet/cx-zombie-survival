@@ -1,0 +1,9 @@
+package radio
+
+import "state"
+
+// RadioStateLoadFon copies the fields radio owns back from the loaded save.
+func RadioStateLoadFon() {
+	global state.survivalState
+	state.survivalState.shared.radio = state.survivalState.shared.save.radio
+}

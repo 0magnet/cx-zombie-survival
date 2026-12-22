@@ -1,4 +1,0 @@
-package main
-
-const StairsX f32 = -33.5
-const StairsZ f32 = -36.5

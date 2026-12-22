@@ -1,6 +1,0 @@
-package main
-
-func rallyTorchParts(frame i32) {
-	brownShirtParts(0.0, 2, false)
-	flameParts(0.36, 2.3, 0.48, 0.34, frame * 2)
-}

@@ -1,0 +1,20 @@
+package invasion
+
+import "render"
+import "state"
+
+func InvasionRallyResetFon() {
+	global state.survivalState
+	state.survivalState.area.rallyLightOn = false
+	var k i32
+	for k = 0; k < 24; k++ {
+		state.survivalState.area.rallyTorchGone[k] = false
+	}
+	for k = 0; k < state.InvasionRallyRanks; k++ {
+		state.survivalState.area.rallyRankGone[k] = false
+	}
+	for k = 0; k < state.InvasionRallyLightCount; k++ {
+		render.RenderLightHeightSetFon(state.survivalState.area.rallyLightFirst + k, -200.0)
+		render.RenderLightPowerSetFon(state.survivalState.area.rallyLightFirst + k, 0.0)
+	}
+}

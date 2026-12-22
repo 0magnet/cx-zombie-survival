@@ -1,0 +1,10 @@
+package npc
+
+import "state"
+
+// NpcZombieStateSetFon puts zombie i in state st from its start.
+func NpcZombieStateSetFon(i i32, st i32) {
+	global state.survivalState
+	state.survivalState.area.zombies[i].state = st
+	state.survivalState.area.zombies[i].stateTime = 0.0
+}

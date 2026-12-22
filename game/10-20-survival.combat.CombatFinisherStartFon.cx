@@ -1,0 +1,21 @@
+package combat
+
+import "math"
+import "npc"
+import "player"
+import "state"
+import "world"
+
+// finisherStart grabs a weak zombie for a finisher. Put the zombie close in
+// front, facing the player. v4: not into a wall, where neither could move.
+func CombatFinisherStartFon(i i32) {
+	global state.survivalState
+	var fx f32 = player.PlayerForwardXFof()
+	var fz f32 = player.PlayerForwardZFof()
+	var room f32 = world.WorldRayHitDistanceFof(state.survivalState.shared.player.x, state.survivalState.shared.player.y + 1.0, state.survivalState.shared.player.z, fx, 0.0, fz, 3.0)
+	var hold f32 = math.MathClampFof(room - 0.32, 0.6, 1.1)
+	player.PlayerFinisherBeginFon(i, room)
+	npc.NpcZombieStateSetFon(i, state.NpcZombieHeld)
+	npc.NpcZombiePlaceFon(i, state.survivalState.shared.player.x + fx * hold, state.survivalState.shared.player.y, state.survivalState.shared.player.z + fz * hold, math.MathYawTowardFof(0.0 - fx, 0.0 - fz))
+	printf("@sfx groan\n")
+}

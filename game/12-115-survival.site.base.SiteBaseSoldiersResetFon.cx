@@ -1,0 +1,16 @@
+package site
+
+import "state"
+
+func SiteBaseSoldiersResetFon() {
+	global state.survivalState
+	state.survivalState.area.soldierCount = 0
+	state.survivalState.area.soldierLineWait = 0.0
+	state.survivalState.area.soldierLineLast = -1
+	state.survivalState.area.soldierWarningNext = 0
+	SiteBaseSoldierAddFon(123.4, 0.0, -36.4, 0.0)
+	SiteBaseSoldierAddFon(132.4, 0.0, -36.8, 0.2)
+	SiteBaseSoldierAddFon(134.5, 4.0, -36.5, 0.0)
+	SiteBaseSoldierAddFon(134.0, 0.0, -57.0, state.MathPi)
+	SiteBaseSoldierAddFon(118.6, 0.0, -71.0, state.MathPi * 0.75)
+}

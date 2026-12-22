@@ -1,0 +1,159 @@
+package site
+
+import "invasion"
+import "math"
+import "npc"
+import "player"
+import "state"
+import "world"
+
+func SiteBaseSoldiersUpdateFon(dt f32) {
+	global state.survivalState
+	var baseCenterX f32 = 122.0
+	var baseCenterZ f32 = -58.0
+	var baseSoldierRange f32 = 24.0
+	var baseSoldierCloseRange f32 = 9.0
+	state.survivalState.area.soldierLineWait = state.survivalState.area.soldierLineWait - dt
+	if state.survivalState.shared.player.under || math.MathLengthXZFof(state.survivalState.shared.player.x - baseCenterX, state.survivalState.shared.player.z - baseCenterZ) > 90.0 {
+		return
+	}
+	state.survivalState.area.soldierCandidateWait = state.survivalState.area.soldierCandidateWait - dt
+	if state.survivalState.area.soldierCandidateWait <= 0.0 {
+		state.survivalState.area.soldierCandidateWait = 0.3
+		state.survivalState.area.soldierCandidateCount = 0
+		var k i32
+		for k = 0; k < state.survivalState.area.zombieCount; k++ {
+			var x f32 = state.survivalState.area.zombies[k].x
+			var z f32 = state.survivalState.area.zombies[k].z
+			if x > state.SiteBaseMinX - baseSoldierRange && x < state.SiteBaseMaxX + baseSoldierRange && z > state.SiteBaseMinZ - baseSoldierRange && z < state.SiteBaseMaxZ + baseSoldierRange {
+				if player.PlayerZombieHittableFof(k) && state.survivalState.area.zombies[k].y > -1.0 {
+					state.survivalState.area.soldierCandidates[state.survivalState.area.soldierCandidateCount] = k
+					state.survivalState.area.soldierCandidateCount++
+				}
+			}
+		}
+	}
+	var s i32
+	for s = 0; s < state.survivalState.area.soldierCount; s++ {
+		if !state.survivalState.area.soldiers[s].down {
+			// is one soldier's turn. aim is a zombie, or 100 plus an
+			// invader's slot.
+			state.survivalState.area.soldiers[s].shotWait = state.survivalState.area.soldiers[s].shotWait - dt
+			state.survivalState.area.soldiers[s].flash = f32.max(0.0, state.survivalState.area.soldiers[s].flash - dt)
+			state.survivalState.area.soldiers[s].scanWait = state.survivalState.area.soldiers[s].scanWait - dt
+			var sx f32 = state.survivalState.area.soldiers[s].x
+			var sy f32 = state.survivalState.area.soldiers[s].y
+			var sz f32 = state.survivalState.area.soldiers[s].z
+			if state.survivalState.area.soldiers[s].scanWait <= 0.0 {
+				state.survivalState.area.soldiers[s].scanWait = 0.33
+				if f32.abs(state.survivalState.shared.player.x - sx) + f32.abs(state.survivalState.shared.player.z - sz) > 60.0 {
+					state.survivalState.area.soldiers[s].scanWait = 1.0
+				}
+				var best i32 = -1
+				var bestDistance f32 = baseSoldierRange
+				var c i32
+				for c = 0; c < state.survivalState.area.soldierCandidateCount; c++ {
+					var k i32 = state.survivalState.area.soldierCandidates[c]
+					var dx f32 = state.survivalState.area.zombies[k].x - sx
+					var dz f32 = state.survivalState.area.zombies[k].z - sz
+					if f32.abs(dx) < baseSoldierRange && f32.abs(dz) < baseSoldierRange && player.PlayerZombieHittableFof(k) {
+						var d f32 = math.MathLengthXZFof(dx, dz)
+						if d < bestDistance && (state.survivalState.area.zombies[k].state == state.NpcZombieChase || d < baseSoldierCloseRange) {
+							best = k
+							bestDistance = d
+						}
+					}
+				}
+				if state.survivalState.area.invasion.on {
+					var t i32
+					for t = 0; t < state.InvasionTrooperMax; t++ {
+						if state.survivalState.area.troopers[t].state == state.InvasionTrooperWalk || state.survivalState.area.troopers[t].state == state.InvasionTrooperAim {
+							var tdx f32 = state.survivalState.area.troopers[t].x - sx
+							var tdz f32 = state.survivalState.area.troopers[t].z - sz
+							if f32.abs(tdx) < baseSoldierRange && f32.abs(tdz) < baseSoldierRange {
+								var td f32 = math.MathLengthXZFof(tdx, tdz)
+								if td < bestDistance {
+									best = 100 + t
+									bestDistance = td
+								}
+							}
+						}
+					}
+				}
+				if best >= 0 {
+					var bx f32 = 0.0
+					var bz f32 = 0.0
+					if best >= 100 {
+						bx = state.survivalState.area.troopers[best - 100].x
+						bz = state.survivalState.area.troopers[best - 100].z
+					} else {
+						bx = state.survivalState.area.zombies[best].x
+						bz = state.survivalState.area.zombies[best].z
+					}
+					if !world.WorldLineOpenFof(sx, sy + 1.4, sz, bx, bz) && sy < 1.0 {
+						best = -1
+					}
+				}
+				state.survivalState.area.soldiers[s].aim = best
+			}
+			var aim i32 = state.survivalState.area.soldiers[s].aim
+			if aim >= 100 {
+				var ts i32 = state.survivalState.area.troopers[aim - 100].state
+				if ts != state.InvasionTrooperWalk && ts != state.InvasionTrooperAim {
+					state.survivalState.area.soldiers[s].aim = -1
+					aim = -1
+				}
+			} else if aim >= 0 && !player.PlayerZombieHittableFof(aim) {
+				state.survivalState.area.soldiers[s].aim = -1
+				aim = -1
+			}
+			if aim < 0 {
+				state.survivalState.area.soldiers[s].yaw = math.MathTurnTowardFof(state.survivalState.area.soldiers[s].yaw, state.survivalState.area.soldiers[s].homeYaw, dt * 1.5)
+				// with nothing to shoot, a soldier warns a player close by
+				if state.survivalState.area.soldierLineWait <= 0.0 && math.MathLengthXZFof(state.survivalState.shared.player.x - sx, state.survivalState.shared.player.z - sz) < 6.0 && f32.abs(state.survivalState.shared.player.y - sy) < 2.0 {
+					state.survivalState.area.soldierLineWait = 9.0
+					state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindSay, state.SurvivalSayWarning, false, 0.0, 0.0, 0.0, 0.0, 0.0, state.survivalState.area.soldierWarningNext)
+					printf("@ev soldier warning %d\n", state.survivalState.area.soldierWarningNext)
+					state.survivalState.area.soldierWarningNext = (state.survivalState.area.soldierWarningNext + 1) % 6
+				}
+			} else {
+				var ax f32 = 0.0
+				var az f32 = 0.0
+				if aim >= 100 {
+					ax = state.survivalState.area.troopers[aim - 100].x
+					az = state.survivalState.area.troopers[aim - 100].z
+				} else {
+					ax = state.survivalState.area.zombies[aim].x
+					az = state.survivalState.area.zombies[aim].z
+				}
+				var want f32 = math.MathYawTowardFof(ax - sx, az - sz)
+				state.survivalState.area.soldiers[s].yaw = math.MathTurnTowardFof(state.survivalState.area.soldiers[s].yaw, want, dt * 4.0)
+				if state.survivalState.area.soldiers[s].shotWait <= 0.0 && f32.abs(math.MathAngleWrapFof(want - state.survivalState.area.soldiers[s].yaw)) < 0.25 {
+					state.survivalState.area.soldiers[s].shotWait = math.MathRandomBetweenFon(0.9, 1.4)
+					state.survivalState.area.soldiers[s].flash = 0.07
+					printf("@sfx rifle\n")
+					var fx f32 = f32.sin(want)
+					var fz f32 = f32.cos(want)
+					if aim >= 100 {
+						printf("@ev soldier shot invader %d %d\n", s, aim - 100)
+						invasion.InvasionTrooperDamageFon(aim - 100, 34.0, fx * 1.5, fz * 1.5)
+					} else {
+						printf("@ev soldier shot %d %d\n", s, aim)
+						npc.NpcZombieDamageFon(aim, 34.0, fx * 1.5, fz * 1.5, false)
+					}
+					if state.survivalState.area.soldierLineWait <= 0.0 && math.MathLengthXZFof(state.survivalState.shared.player.x - sx, state.survivalState.shared.player.z - sz) < 40.0 {
+						var n i32 = f32.i32(math.MathRandomUnitFon() * 4.0) % 4
+						if n == state.survivalState.area.soldierLineLast {
+							n = (n + 1) % 4
+						}
+						state.survivalState.area.soldierLineLast = n
+						state.survivalState.area.soldierLineWait = 6.5
+						state.SurvivalStateRequestPushFon(state.SurvivalStateRequestKindSay, state.SurvivalSaySoldier, false, 0.0, 0.0, 0.0, 0.0, 0.0, n)
+						printf("@sfx soldier\n")
+						printf("@ev soldier line %d\n", n)
+					}
+				}
+			}
+		}
+	}
+}

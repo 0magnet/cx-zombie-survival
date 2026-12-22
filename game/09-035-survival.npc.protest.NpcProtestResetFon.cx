@@ -1,0 +1,24 @@
+package npc
+
+import "state"
+
+func NpcProtestResetFon() {
+	global state.survivalState
+	state.survivalState.area.protestScattered = false
+	// The city group goes round the north west block, the outskirts group
+	// up and down the road past the diner.
+	state.survivalState.area.protestGroups[0] = state.NpcProtestGroup{x0: -58.0, z0: 0.0, x1: 0.0, z1: 58.0, lead: 20.0, speed: 1.25, chantWait: 2.0}
+	state.survivalState.area.protestGroups[1] = state.NpcProtestGroup{x0: 100.0, z0: -3.2, x1: 170.0, z1: 3.2, lead: 30.0, speed: 1.15, chantWait: 3.0}
+	var k i32
+	for k = 0; k < state.NpcProtestMarcherMax; k++ {
+		var place i32 = k % state.NpcProtestMarcherPerGroup
+		side := 0.8
+		if place % 2 == 1 {
+			side = -0.8
+		}
+		if place == 4 {
+			side = 0.0
+		}
+		state.survivalState.area.marchers[k] = state.NpcProtestMarcher{group: k / state.NpcProtestMarcherPerGroup, look: (k * 3) % 5, sign: k % state.RenderSignsSignCount, row: i32.f32(place / 2) * 2.3, side: side, walk: i32.f32(k) * 1.7}
+	}
+}

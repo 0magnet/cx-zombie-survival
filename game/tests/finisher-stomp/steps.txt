@@ -1,4 +1,4 @@
-open /v7/index.html?scene=19&fps
+open /v8/index.html?scene=19&fps
 wait-eval window.gameReady === true || window.gameExit !== undefined
 eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
 wait 1700

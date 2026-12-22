@@ -1,3 +1,0 @@
-package main
-
-var marchers [10]Marcher

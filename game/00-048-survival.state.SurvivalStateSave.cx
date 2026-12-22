@@ -1,0 +1,11 @@
+package state
+
+// SurvivalStateSave is what a save keeps: the whole area and the parts of
+// the shared state that change in play (R13).
+type SurvivalStateSave struct {
+	area SurvivalStateArea
+	player Player
+	inventory [15]i32
+	radio Radio
+	recipeChoice i32
+}

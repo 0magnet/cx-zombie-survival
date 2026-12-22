@@ -1,0 +1,10 @@
+package item
+
+import "state"
+
+// ItemCraftCountAddFon adds n of kind to the inventory, or takes them for a
+// negative n.
+func ItemCraftCountAddFon(kind i32, n i32) {
+	global state.survivalState
+	state.survivalState.shared.inventory[kind] = state.survivalState.shared.inventory[kind] + n
+}

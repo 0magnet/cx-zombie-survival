@@ -1,9 +1,0 @@
-package main
-
-func survivorsReset() {
-	global survivors, survivorCount
-	survivorCount = SurvivorMax
-	survivors[0] = Survivor{x: SurvivorStartX, y: SurvivorStartY, z: SurvivorStartZ, yaw: 0.0 - Pi * 0.5, hp: 60.0, hpMax: 60.0, kind: SurvivorPanicky, panTier: PanTierPlain, panSwing: -1.0, target: -1, sayWait: 4.0, homeX: SurvivorStartX, homeZ: SurvivorStartZ}
-	survivors[1] = Survivor{x: GirlBossRedX, y: 0.0, z: GirlBossRedZ, yaw: Pi, hp: 160.0, hpMax: 160.0, kind: SurvivorGirlBoss, hair: HairRed, panTier: PanTierPlain, panSwing: -1.0, target: -1, order: OrderStay, homeX: GirlBossRedX, homeZ: GirlBossRedZ}
-	survivors[2] = Survivor{x: GirlBossBlueX, y: 0.0, z: GirlBossBlueZ, yaw: 0.0, hp: 160.0, hpMax: 160.0, kind: SurvivorGirlBoss, hair: HairBlue, panTier: PanTierPlain, panSwing: -1.0, target: -1, order: OrderStay, homeX: GirlBossBlueX, homeZ: GirlBossBlueZ}
-}

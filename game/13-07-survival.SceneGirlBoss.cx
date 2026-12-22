@@ -1,4 +1,0 @@
-package main
-
-const SceneGirlBossBlue i32 = 22
-const SceneGirlBossView i32 = 71

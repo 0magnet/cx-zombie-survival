@@ -1,5 +1,0 @@
-package main
-
-const GraniteR f32 = 0.26
-const GraniteG f32 = 0.07
-const GraniteB f32 = 0.06

@@ -1,0 +1,11 @@
+package main
+
+import "invasion"
+
+// invasionSceneStart starts the invasion for a test scene with no waves,
+// so the scene places what it tests.
+func SurvivalInvasionSceneStartFon() {
+	invasion.InvasionStartFon()
+	invasion.InvasionSurfaceFon()
+	invasion.InvasionWaitsSetFon(600.0, 600.0, 600.0)
+}

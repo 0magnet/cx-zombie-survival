@@ -1,0 +1,8 @@
+package vehicle
+
+import "state"
+
+func VehicleBusPlatesSetFon(v bool) {
+	global state.survivalState
+	state.survivalState.area.bus.plates = v
+}

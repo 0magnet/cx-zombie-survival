@@ -1,0 +1,30 @@
+package vehicle
+
+import "math"
+import "player"
+import "state"
+
+// VehicleBusDamageFon hits the bus for hurt, half with the plates on. At no
+// health it is wrecked and throws the player out (task 00033).
+func VehicleBusDamageFon(hurt f32) {
+	global state.survivalState
+	if state.survivalState.area.bus.wrecked {
+		return
+	}
+	var taken f32 = hurt
+	if state.survivalState.area.bus.plates {
+		taken = hurt * 0.5
+	}
+	state.survivalState.area.bus.hp = state.survivalState.area.bus.hp - taken
+	printf("@sfx clang\n")
+	printf("@ev bus hurt %d\n", math.MathRoundFof(f32.max(0.0, state.survivalState.area.bus.hp)))
+	if state.survivalState.area.bus.hp > 0.0 {
+		return
+	}
+	state.survivalState.area.bus.hp = 0.0
+	state.survivalState.area.bus.wrecked = true
+	printf("@ev bus wrecked\n")
+	printf("@say The bus is done for. Out, now!\n")
+	VehicleBusLeaveFon()
+	player.PlayerHurtFon(8.0)
+}

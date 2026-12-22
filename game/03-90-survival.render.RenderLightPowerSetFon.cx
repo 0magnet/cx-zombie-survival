@@ -1,0 +1,10 @@
+package render
+
+import "state"
+
+// RenderLightPowerSetFon sets the strength of light k. A negative power
+// makes it flicker and zero puts it out.
+func RenderLightPowerSetFon(k i32, power f32) {
+	global state.survivalState
+	state.survivalState.area.lightPower[k] = power
+}

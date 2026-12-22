@@ -1,9 +1,0 @@
-package main
-
-var goalLines [5]str = [5]str{
-	"Goal (placeholder 0046): reach the marina on the north shore",
-	"Goal (placeholder 0053): take the speed boat out to the oil rig",
-	"Goal (placeholder 0054): find the way down from the rig",
-	"Goal (placeholder 0012): face the Lenin figure in the command room",
-	"",
-}

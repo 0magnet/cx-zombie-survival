@@ -1,0 +1,21 @@
+package render
+
+import "state"
+
+import "sys/gl"
+
+// objectSet places the next parts: position, yaw, pitch and roll. view
+// true draws in camera space, for what the player holds.
+func RenderObjectSetFon(x f32, y f32, z f32, yaw f32, pitch f32, roll f32, view bool) {
+	global state.survivalState
+	if state.survivalState.shared.capture.on {
+		RenderObjectCaptureFon(x, y, z, yaw, pitch, roll)
+		return
+	}
+	viewFlag := 0.0
+	if view {
+		viewFlag = 1.0
+	}
+	gl.Uniform4f(state.survivalState.shared.renderer.locationObject, x, y, z, yaw)
+	gl.Uniform4f(state.survivalState.shared.renderer.locationObjectTurn, pitch, roll, viewFlag, 0.0)
+}

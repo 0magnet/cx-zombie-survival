@@ -1,3 +1,0 @@
-package main
-
-const LadderSurvivorSpeed f32 = 1.8

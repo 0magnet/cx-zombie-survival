@@ -1,0 +1,58 @@
+package invasion
+
+import "combat"
+import "math"
+import "state"
+
+// ---------------------------------------------------------------- zeppelins
+
+func InvasionZeppelinsUpdateFon(dt f32) {
+	global state.survivalState
+	var zeppelinBombRadius f32 = 1.5
+	var zeppelinBombDamage f32 = 10.0
+	var zeppelinCrashRadius f32 = 9.0
+	var zeppelinCrashDamage f32 = 45.0
+	var k i32
+	for k = 0; k < state.InvasionZeppelinMax; k++ {
+		var s i32 = state.survivalState.area.zeppelins[k].state
+		if s != state.InvasionZeppelinNone {
+			state.survivalState.area.zeppelins[k].t = state.survivalState.area.zeppelins[k].t + dt
+			state.survivalState.area.zeppelins[k].hitFlash = f32.max(0.0, state.survivalState.area.zeppelins[k].hitFlash - dt)
+			if s == state.InvasionZeppelinFly {
+				var fx f32 = f32.sin(state.survivalState.area.zeppelins[k].yaw)
+				var fz f32 = f32.cos(state.survivalState.area.zeppelins[k].yaw)
+				state.survivalState.area.zeppelins[k].x = state.survivalState.area.zeppelins[k].x + fx * state.survivalState.area.zeppelins[k].speed * dt
+				state.survivalState.area.zeppelins[k].z = state.survivalState.area.zeppelins[k].z + fz * state.survivalState.area.zeppelins[k].speed * dt
+				var dx f32 = state.survivalState.shared.player.x - state.survivalState.area.zeppelins[k].x
+				var dz f32 = state.survivalState.shared.player.z - state.survivalState.area.zeppelins[k].z
+				var d f32 = math.MathLengthXZFof(dx, dz)
+				if state.survivalState.area.zeppelins[k].t > 8.0 && d > 120.0 {
+					state.survivalState.area.zeppelins[k].state = state.InvasionZeppelinNone
+					printf("@ev zeppelin gone %d\n", k)
+				} else {
+				}
+			} else if s == state.InvasionZeppelinFall {
+				var fx f32 = f32.sin(state.survivalState.area.zeppelins[k].yaw)
+				var fz f32 = f32.cos(state.survivalState.area.zeppelins[k].yaw)
+				state.survivalState.area.zeppelins[k].x = state.survivalState.area.zeppelins[k].x + fx * 4.0 * dt
+				state.survivalState.area.zeppelins[k].z = state.survivalState.area.zeppelins[k].z + fz * 4.0 * dt
+				state.survivalState.area.zeppelins[k].y = state.survivalState.area.zeppelins[k].y - (3.0 + state.survivalState.area.zeppelins[k].t * 2.0) * dt
+				state.survivalState.area.zeppelins[k].pitch = f32.min(0.5, state.survivalState.area.zeppelins[k].pitch + dt * 0.08)
+				if math.MathRandomUnitFon() < 0.5 {
+					combat.CombatParticleAddFon(state.survivalState.area.zeppelins[k].x + math.MathRandomBetweenFon(-3.0, 3.0), state.survivalState.area.zeppelins[k].y + math.MathRandomBetweenFon(0.0, 2.5), state.survivalState.area.zeppelins[k].z + math.MathRandomBetweenFon(-6.0, 6.0), math.MathRandomBetweenFon(-1.0, 1.0), math.MathRandomBetweenFon(1.0, 4.0), math.MathRandomBetweenFon(-1.0, 1.0), 0.7, math.MathRandomBetweenFon(0.4, 0.9), 1.0, 0.45, 0.1, state.RenderMaterialGlow)
+				}
+				if state.survivalState.area.zeppelins[k].y < 3.0 {
+					state.survivalState.area.zeppelins[k].state = state.InvasionZeppelinWreck
+					state.survivalState.area.zeppelins[k].t = 0.0
+					state.survivalState.area.zeppelins[k].y = 0.0
+					printf("@ev zeppelin down %d\n", k)
+					var radius f32 = zeppelinCrashRadius + i32.f32(state.survivalState.area.zeppelins[k].bombs) * zeppelinBombRadius
+					var damage f32 = zeppelinCrashDamage + i32.f32(state.survivalState.area.zeppelins[k].bombs) * zeppelinBombDamage
+					printf("@ev zeppelin crash %d bombs %d radius %d damage %d\n", k, state.survivalState.area.zeppelins[k].bombs, f32.i32(radius), f32.i32(damage))
+					state.survivalState.area.zeppelins[k].bombs = 0
+					InvasionBlastFon(state.survivalState.area.zeppelins[k].x, 1.0, state.survivalState.area.zeppelins[k].z, radius, damage)
+				}
+			}
+		}
+	}
+}

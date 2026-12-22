@@ -1,0 +1,10 @@
+package world
+
+import "state"
+
+// WorldSolidHeightSetFon moves solid i up or down, to span y0 to y1.
+func WorldSolidHeightSetFon(i i32, y0 f32, y1 f32) {
+	global state.survivalState
+	state.survivalState.area.solids[i].y0 = y0
+	state.survivalState.area.solids[i].y1 = y1
+}

@@ -1,4 +1,0 @@
-package main
-
-const RecipePanBladed i32 = 1
-const RecipePanChainsaw i32 = 2

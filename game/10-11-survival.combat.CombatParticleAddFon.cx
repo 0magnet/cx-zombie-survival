@@ -1,0 +1,19 @@
+package combat
+
+import "math"
+import "state"
+import "world"
+
+func CombatParticleAddFon(x f32, y f32, z f32, vx f32, vy f32, vz f32, life f32, size f32, r f32, g f32, b f32, material f32) {
+	global state.survivalState
+	var at i32 = state.survivalState.area.particleLive
+	if state.survivalState.area.particleLive < state.CombatParticleMax {
+		state.survivalState.area.particleLive++
+	} else {
+		// all slots live: the oldest written slot gives way
+		at = state.survivalState.area.particleNext
+		state.survivalState.area.particleNext = (state.survivalState.area.particleNext + 1) % state.CombatParticleMax
+	}
+	state.survivalState.area.particles[at] = state.CombatParticle{x: x, y: y, z: z, vx: vx, vy: vy, vz: vz, life: life, size: size, r: r, g: g, b: b, material: material, spin: math.MathRandomUnitFon() * 6.0, shape: 0, floor: world.WorldGroundAtFof(x, z, 0.05, y + 0.3, 0.0)}
+	state.survivalState.area.particleLast = at
+}

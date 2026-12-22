@@ -1,0 +1,9 @@
+package player
+
+import "state"
+
+// PlayerShakeSetFon sets how hard the view shakes, 0 for still.
+func PlayerShakeSetFon(shake f32) {
+	global state.survivalState
+	state.survivalState.shared.player.shake = shake
+}

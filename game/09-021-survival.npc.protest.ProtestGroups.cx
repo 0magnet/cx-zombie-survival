@@ -1,3 +1,0 @@
-package main
-
-var protestGroups [2]ProtestGroup

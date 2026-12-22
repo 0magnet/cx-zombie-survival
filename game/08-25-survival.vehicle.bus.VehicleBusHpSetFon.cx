@@ -1,0 +1,8 @@
+package vehicle
+
+import "state"
+
+func VehicleBusHpSetFon(v f32) {
+	global state.survivalState
+	state.survivalState.area.bus.hp = v
+}

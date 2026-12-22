@@ -1,3 +1,0 @@
-package main
-
-var modelCount [96]i32

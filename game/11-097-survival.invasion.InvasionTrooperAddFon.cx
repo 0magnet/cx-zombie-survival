@@ -1,0 +1,17 @@
+package invasion
+
+import "math"
+import "state"
+
+// trooperAdd puts a soldier at x z when there is a slot for one.
+func InvasionTrooperAddFon(x f32, z f32) {
+	global state.survivalState
+	var k i32 = InvasionTrooperSlotFof()
+	if k < 0 {
+		return
+	}
+	state.survivalState.area.troopers[k] = state.InvasionTrooper{x: x, y: 0.0, z: z, yaw: math.MathYawTowardFof(state.survivalState.shared.player.x - x, state.survivalState.shared.player.z - z), hp: state.InvasionTrooperHealth, state: state.InvasionTrooperWalk, t: 0.0, shotWait: math.MathRandomBetweenFon(1.5, 3.0), lookWait: math.MathRandomUnitFon() * 0.5, loot: true}
+	// one in three is an officer of the Order of the Wolf (task 00065)
+	state.survivalState.area.troopers[k].wolf = k % 3 == 0
+	printf("@ev invader spawn %d\n", k)
+}

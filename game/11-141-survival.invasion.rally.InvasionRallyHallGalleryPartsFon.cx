@@ -1,0 +1,26 @@
+package invasion
+
+import "render"
+import "state"
+
+// hallGalleryParts: a gallery along a side wall at height y, 3 m deep,
+// with a balustrade and red cloth over its front. side is -1 west, 1 east.
+func InvasionRallyHallGalleryPartsFon(side f32, y f32) {
+	var f f32 = state.SiteCoastSecretFloor
+	var wx f32 = 40.0 + side * 16.5
+	render.RenderObjectSetFon(wx, f + y, 134.0, 0.0, 0.0, 0.0, false)
+	render.RenderPartDrawFon(0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 3.2, 0.5, 31.0, 0.5, state.SiteHallGraniteR, state.SiteHallGraniteG, state.SiteHallGraniteB, state.RenderMaterialTile)
+	render.RenderPartDrawFon(0.0 - side * 1.6, -0.5, 0.0, 0.0, 0.0, 0.0, 0.3, 0.6, 31.0, 0.5, state.InvasionRallyGoldR * 0.8, state.InvasionRallyGoldG * 0.8, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+	render.RenderPartDrawFon(0.0 - side * 1.55, 1.05, 0.0, 0.0, 0.0, 0.0, 0.25, 0.15, 31.0, 0.0, state.SiteHallMarbleR, state.SiteHallMarbleG, state.SiteHallMarbleB, state.RenderMaterialTile)
+	var j i32
+	for j = 0; j < 16; j++ {
+		render.RenderPartDrawFon(0.0 - side * 1.55, 0.0, -15.0 + i32.f32(j) * 2.0, 0.0, 0.0, 0.0, 0.2, 1.0, 0.2, 0.5, state.SiteHallMarbleR, state.SiteHallMarbleG, state.SiteHallMarbleB, state.RenderMaterialTile)
+	}
+	render.RenderCaptureFacesSetFon(0, 36)
+	for j = 0; j < 5; j++ {
+		render.RenderObjectSetFon(wx - side * 1.75, f + y - 0.3, 122.0 + i32.f32(j) * 6.0, side * state.MathPi * 0.5 * -1.0, 0.0, 0.0, false)
+		InvasionRallyBannerStyleSetFon(1, true)
+		InvasionRallyBannerPartsFon(3.6, 2.6, j % 2)
+		InvasionRallyBannerStyleSetFon(2, false)
+	}
+}

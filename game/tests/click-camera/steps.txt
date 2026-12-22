@@ -1,0 +1,16 @@
+open /v8/index.html?scene=13&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); window.has = (s) => window.gameLines.some(l => l.startsWith(s)); "ok"
+eval tap("Digit4"); "ok"
+wait 600
+eval window.gameClick = window.gameClick || ((down) => { const e = new MouseEvent(down ? "mousedown" : "mouseup", {button: 0, bubbles: true}); e.gameSynthetic = true; document.getElementById("cxfx-canvas").dispatchEvent(e); }); gameMouse(120, 30); "ok"
+wait 600
+eval window.y0 = gameState.yaw; window.p0 = gameState.pitch; window.worst = 0; window.watch = setInterval(() => { window.worst = Math.max(window.worst, Math.abs(gameState.yaw - y0), Math.abs(gameState.pitch - p0)); }, 30); "ok"
+eval gameClick(true); "ok"
+wait 150
+screenshot click
+eval gameClick(false); "ok"
+wait 700
+eval clearInterval(window.watch); "ok"
+eval-save steady window.worst < 20 ? "steady" : "jumped " + window.worst
+eval-save lines window.gameLines.join("\n")

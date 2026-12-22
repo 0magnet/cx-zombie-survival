@@ -1,0 +1,62 @@
+package invasion
+
+import "combat"
+import "math"
+import "render"
+import "state"
+
+// rallyUpdate lights the fires when the invasion starts and makes them
+// flicker, and tells the music when the player is near the rally.
+func InvasionRallyUpdateFon(dt f32, time f32) {
+	global state.survivalState
+	var rallyMarcherFightRange f32 = 4.0
+	if !state.survivalState.area.invasion.on {
+		return
+	}
+	if !state.survivalState.area.rallyLightOn {
+		state.survivalState.area.rallyLightOn = true
+		render.RenderLightsPickNowFon()
+		var k i32
+		for k = 0; k < state.InvasionRallyLightCount; k++ {
+			render.RenderLightHeightSetFon(state.survivalState.area.rallyLightFirst + k, state.survivalState.area.rallyLightY[k])
+		}
+		printf("@ev rally lit\n")
+	}
+	var j i32
+	for j = 0; j < state.InvasionRallyLightCount; j++ {
+		render.RenderLightPowerSetFon(state.survivalState.area.rallyLightFirst + j, state.survivalState.area.rallyLightPower[j] + f32.sin(time * 11.0 + i32.f32(j) * 1.7) * 0.18 + f32.sin(time * 23.0 + i32.f32(j)) * 0.1)
+	}
+	// turns the torch marchers near the player into
+	// troopers.
+	if !(math.MathLengthXZFof(state.survivalState.shared.player.x - state.InvasionRallyX, state.survivalState.shared.player.z - state.InvasionRallyZ) > 30.0) {
+		var rallyMarchersUpdateJ i32
+		for rallyMarchersUpdateJ = 0; rallyMarchersUpdateJ < 24; rallyMarchersUpdateJ++ {
+			if !state.survivalState.area.rallyTorchGone[rallyMarchersUpdateJ] {
+				var a f32 = combat.CombatRallyOuterAngleFof(rallyMarchersUpdateJ)
+				var x f32 = state.InvasionRallyX + f32.sin(a) * 8.6
+				var z f32 = state.InvasionRallyZ + f32.cos(a) * 8.6
+				if math.MathLengthXZFof(state.survivalState.shared.player.x - x, state.survivalState.shared.player.z - z) < rallyMarcherFightRange {
+					state.survivalState.area.rallyTorchGone[rallyMarchersUpdateJ] = true
+					InvasionRallyMarcherFightFon(x, z, 0.0, 0.0, 0.0)
+				}
+			}
+		}
+		for rallyMarchersUpdateJ = 0; rallyMarchersUpdateJ < state.InvasionRallyRanks; rallyMarchersUpdateJ++ {
+			if !state.survivalState.area.rallyRankGone[rallyMarchersUpdateJ] {
+				var a f32 = time * 1.1 / state.InvasionRallyPathRadius + i32.f32(rallyMarchersUpdateJ) * 0.34
+				var x f32 = state.InvasionRallyX + f32.sin(a) * state.InvasionRallyPathRadius
+				var z f32 = state.InvasionRallyZ + f32.cos(a) * state.InvasionRallyPathRadius
+				if math.MathLengthXZFof(state.survivalState.shared.player.x - x, state.survivalState.shared.player.z - z) < rallyMarcherFightRange {
+					state.survivalState.area.rallyRankGone[rallyMarchersUpdateJ] = true
+					InvasionRallyMarcherFightFon(x + f32.cos(a) * 0.65, z - f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
+					InvasionRallyMarcherFightFon(x - f32.cos(a) * 0.65, z + f32.sin(a) * 0.65, 0.0, 0.0, 0.0)
+				}
+			}
+		}
+	}
+	var near bool = !state.survivalState.shared.player.under && math.MathLengthXZFof(state.survivalState.shared.player.x - state.InvasionRallyX, state.survivalState.shared.player.z - state.InvasionRallyZ) < 40.0
+	if near != state.survivalState.area.rallyNear {
+		state.survivalState.area.rallyNear = near
+		printf("@music rally %d\n", math.MathBoolNumberFof(near))
+	}
+}

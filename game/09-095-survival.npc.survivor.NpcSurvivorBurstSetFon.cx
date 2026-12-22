@@ -1,0 +1,8 @@
+package npc
+
+import "state"
+
+func NpcSurvivorBurstSetFon(i i32, v i32) {
+	global state.survivalState
+	state.survivalState.area.survivors[i].burst = v
+}

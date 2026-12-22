@@ -1,0 +1,8 @@
+package site
+
+import "state"
+
+func SiteCoastBoatYawSetFon(yaw f32) {
+	global state.survivalState
+	state.survivalState.area.boat.yaw = yaw
+}

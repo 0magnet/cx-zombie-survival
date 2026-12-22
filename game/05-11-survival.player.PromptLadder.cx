@@ -1,3 +1,0 @@
-package main
-
-const PromptLadderDown i32 = 10

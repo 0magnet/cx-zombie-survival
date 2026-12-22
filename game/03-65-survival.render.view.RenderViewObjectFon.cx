@@ -1,0 +1,7 @@
+package render
+
+// viewObject places the next parts in camera space. The shader mirrors x
+// in camera space back, so x is to the right here.
+func RenderViewObjectFon(x f32, y f32, z f32, yaw f32, pitch f32, roll f32) {
+	RenderObjectSetFon(x, y, z, yaw, pitch, roll, true)
+}

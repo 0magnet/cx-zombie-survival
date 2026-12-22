@@ -1,0 +1,17 @@
+package state
+
+// SurvivalStateAreaLoadFon copies the area fields the state owns back from
+// the loaded save.
+func SurvivalStateAreaLoadFon() {
+	global survivalState
+	survivalState.area.benchX = survivalState.shared.save.area.benchX
+	survivalState.area.benchY = survivalState.shared.save.area.benchY
+	survivalState.area.benchZ = survivalState.shared.save.area.benchZ
+	survivalState.area.clueX = survivalState.shared.save.area.clueX
+	survivalState.area.clueY = survivalState.shared.save.area.clueY
+	survivalState.area.clueZ = survivalState.shared.save.area.clueZ
+	survivalState.area.farmTankX = survivalState.shared.save.area.farmTankX
+	survivalState.area.farmTankZ = survivalState.shared.save.area.farmTankZ
+	survivalState.area.farmVatX = survivalState.shared.save.area.farmVatX
+	survivalState.area.farmVatZ = survivalState.shared.save.area.farmVatZ
+}

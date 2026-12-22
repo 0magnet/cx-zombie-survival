@@ -1,0 +1,9 @@
+package render
+
+import "state"
+
+func RenderCaptureBytesReleaseFon() {
+	global state.survivalState
+	var empty []ui8
+	state.survivalState.shared.capture.bytes = empty
+}

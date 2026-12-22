@@ -1,0 +1,8 @@
+package site
+
+import "state"
+
+// farmInside is whether x z, below the street, is in the hall.
+func SiteFarmInsideFof(x f32, z f32) bool {
+	return x > state.SiteFarmMinX && x < state.SiteFarmMaxX && z > state.SiteFarmMinZ && z < state.SiteFarmMaxZ
+}

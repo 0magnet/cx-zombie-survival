@@ -1,0 +1,10 @@
+package render
+
+import "state"
+
+func RenderLightMoveFon(k i32, x f32, y f32, z f32) {
+	global state.survivalState
+	state.survivalState.area.lightX[k] = x
+	state.survivalState.area.lightY[k] = y
+	state.survivalState.area.lightZ[k] = z
+}

@@ -1,8 +1,0 @@
-package main
-
-func foodSay() {
-	global foodNames, foodNext
-	var name str = foodNames[foodNext % 4]
-	foodNext++
-	printf("@say A can of %s. V to eat it.\n", name)
-}

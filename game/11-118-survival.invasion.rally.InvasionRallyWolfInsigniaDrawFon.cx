@@ -1,0 +1,18 @@
+package invasion
+
+import "render"
+import "state"
+
+// wolfInsigniaDraw is the unit insignia: the wolf head in a red ring on
+// a black field.
+func InvasionRallyWolfInsigniaDrawFon(layer f32) {
+	render.RenderEmblemDiscFon(1.08, layer, 0.04, 0.035, 0.035, state.RenderMaterialPlain)
+	var emblemRingLayer f32 = layer + 1.0
+	var j i32
+	for j = 0; j < 10; j++ {
+		var a0 f32 = i32.f32(j) / i32.f32(10) * state.MathPi * 2.0
+		var a1 f32 = i32.f32(j + 1) / i32.f32(10) * state.MathPi * 2.0
+		render.RenderEmblemBarFon(f32.cos(a0) * 1.0, f32.sin(a0) * 1.0, f32.cos(a1) * 1.0, f32.sin(a1) * 1.0, 0.16, emblemRingLayer, 0.75, 0.05, 0.04, state.RenderMaterialPlain)
+	}
+	InvasionRallyWolfHeadDrawFon(layer + 1.0, 0.66, 0.66, 0.7)
+}

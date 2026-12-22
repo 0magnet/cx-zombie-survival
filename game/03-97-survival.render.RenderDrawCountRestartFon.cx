@@ -1,0 +1,8 @@
+package render
+
+import "state"
+
+func RenderDrawCountRestartFon() {
+	global state.survivalState
+	state.survivalState.shared.renderer.draws = 0
+}

@@ -1,4 +1,0 @@
-package main
-
-const KindWaterTank i32 = 7
-const KindWaterTower i32 = 13

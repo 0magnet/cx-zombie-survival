@@ -1,0 +1,12 @@
+package player
+
+import "state"
+
+func PlayerPlaceFon(x f32, y f32, z f32, yaw f32, pitch f32) {
+	global state.survivalState
+	state.survivalState.shared.player.x = x
+	state.survivalState.shared.player.y = y
+	state.survivalState.shared.player.z = z
+	state.survivalState.shared.player.yaw = yaw
+	state.survivalState.shared.player.pitch = pitch
+}

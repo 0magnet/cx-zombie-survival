@@ -1,0 +1,9 @@
+package site
+
+import "state"
+
+// SiteCoastLogReadFon reads the drill log on the rig, a clue of the story.
+func SiteCoastLogReadFon() {
+	global state.survivalState
+	state.survivalState.area.story.logRead = true
+}

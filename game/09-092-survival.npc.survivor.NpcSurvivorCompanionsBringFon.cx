@@ -1,0 +1,33 @@
+package npc
+
+import "player"
+import "state"
+
+// NpcSurvivorCompanionsBringFon brings every found survivor who follows to
+// the side of the player, who was placed first. down says down or up.
+func NpcSurvivorCompanionsBringFon(down bool) {
+	global state.survivalState
+	var fx f32 = player.PlayerForwardXFof()
+	var fz f32 = player.PlayerForwardZFof()
+	var slot i32 = 0
+	var j i32
+	for j = 0; j < state.survivalState.area.survivorCount; j++ {
+		if state.survivalState.area.survivors[j].found && state.survivalState.area.survivors[j].hp > 0.0 && state.survivalState.area.survivors[j].order == state.NpcSurvivorOrderFollow && !state.survivalState.area.survivors[j].riding {
+			var side f32 = 1.2 * i32.f32(1 + slot / 2)
+			if slot % 2 == 1 {
+				side = 0.0 - side
+			}
+			slot++
+			state.survivalState.area.survivors[j].x = state.survivalState.shared.player.x - fz * side - fx * 0.3
+			state.survivalState.area.survivors[j].y = state.survivalState.shared.player.y
+			state.survivalState.area.survivors[j].z = state.survivalState.shared.player.z + fx * side - fz * 0.3
+			state.survivalState.area.survivors[j].vy = 0.0
+			state.survivalState.area.survivors[j].climb = false
+			if down {
+				printf("@ev companion under %d\n", j)
+			} else {
+				printf("@ev companion up %d\n", j)
+			}
+		}
+	}
+}

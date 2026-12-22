@@ -1,5 +1,0 @@
-package main
-
-func rallyInnerAngle(j i32) f32 {
-	return Pi * 0.18 + i32.f32(j) * (Pi * 1.64 / 17.0)
-}

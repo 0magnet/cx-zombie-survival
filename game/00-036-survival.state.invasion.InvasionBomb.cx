@@ -1,0 +1,12 @@
+package state
+
+type InvasionBomb struct {
+	x f32
+	y f32
+	z f32
+	vx f32
+	vy f32
+	vz f32
+	live bool
+	shell bool
+}

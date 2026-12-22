@@ -1,0 +1,11 @@
+package player
+
+import "state"
+
+func PlayerNearPointFof(x f32, y f32, z f32, reach f32) bool {
+	global state.survivalState
+	// squared lengths, so the many checks of a frame take no sqrt and no call
+	var dx f32 = state.survivalState.shared.player.x - x
+	var dz f32 = state.survivalState.shared.player.z - z
+	return dx * dx + dz * dz < reach * reach && f32.abs(state.survivalState.shared.player.y - y) < 1.5
+}

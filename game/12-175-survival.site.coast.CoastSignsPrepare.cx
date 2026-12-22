@@ -1,9 +1,0 @@
-package main
-
-func coastSignsPrepare() {
-	signPack(SignMarina, "GULL POINT MARINA")
-	signPack(SignLeninPlaceholder, "PLACEHOLDER: LENIN FIGURE")
-	signPack(SignLeninNeedsSynth, "LOOK & LINES NEED SYNTH")
-	signPack(SignCove, "COVE: NEEDS SYNTH 0052")
-	signPack(SignRig, "MERROW BANK 7")
-}

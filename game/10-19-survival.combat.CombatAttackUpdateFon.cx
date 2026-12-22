@@ -1,0 +1,50 @@
+package combat
+
+import "player"
+import "state"
+
+func CombatAttackUpdateFon(dt f32) {
+	global state.survivalState
+	if state.survivalState.shared.player.swing < 0.0 {
+		return
+	}
+	// A swing stops when the weapon is put away or the player grabs a
+	// ladder or a ledge, vaults or climbs, so it cannot land from there.
+	if state.survivalState.shared.player.weapon != state.survivalState.shared.player.swingWeapon || (state.survivalState.shared.player.state != state.PlayerStateWalk && state.survivalState.shared.player.state != state.PlayerStateSlide && state.survivalState.shared.player.state != state.PlayerStateWallRun) {
+		printf("@ev swing cancel %d %d\n", state.survivalState.shared.player.swingKind, state.survivalState.shared.player.state)
+		player.PlayerSwingStopFon()
+		return
+	}
+	player.PlayerSwingSetFon(state.survivalState.shared.player.swing + dt)
+	var kind i32 = state.survivalState.shared.player.swingKind
+	if !state.survivalState.shared.player.swingHit {
+		if kind == state.CombatSwingPunch && state.survivalState.shared.player.swing > 0.12 {
+			player.PlayerSwingHitSetFon()
+			CombatMeleeHitFon(1.7, 20.0, 2.5, 1, false)
+		} else if (kind == state.CombatSwingKick || kind == state.CombatSwingSlideKick) && state.survivalState.shared.player.swing > 0.18 {
+			player.PlayerSwingHitSetFon()
+			printf("@ev kick %d\n", kind)
+			CombatMeleeHitFon(2.0, 30.0, 7.0, 1, true)
+		} else if kind == state.CombatSwingKnife && state.survivalState.shared.player.swing > 0.14 {
+			player.PlayerSwingHitSetFon()
+			CombatMeleeHitFon(1.9, 36.0, 1.5, 1, false)
+		} else if kind == state.CombatSwingAxe && state.survivalState.shared.player.swing > 0.27 {
+			player.PlayerSwingHitSetFon()
+			CombatMeleeHitFon(2.4, 62.0, 4.0, 2, false)
+		}
+	}
+	// how long a swing of this kind takes
+	var swingTime f32 = 0.3
+	if kind == state.CombatSwingPunch {
+		swingTime = 0.32
+	} else if kind == state.CombatSwingKick || kind == state.CombatSwingSlideKick {
+		swingTime = 0.5
+	} else if kind == state.CombatSwingKnife {
+		swingTime = 0.34
+	} else if kind == state.CombatSwingAxe {
+		swingTime = 0.62
+	}
+	if state.survivalState.shared.player.swing > swingTime {
+		player.PlayerSwingStopFon()
+	}
+}

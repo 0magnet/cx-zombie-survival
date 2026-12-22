@@ -1,0 +1,13 @@
+package invasion
+
+import "state"
+
+// InvasionTroopersHoldFireFon keeps every trooper from firing, for the scenes
+// that look at the base.
+func InvasionTroopersHoldFireFon() {
+	global state.survivalState
+	var k i32
+	for k = 0; k < state.InvasionTrooperMax; k++ {
+		state.survivalState.area.troopers[k].shotWait = 600.0
+	}
+}

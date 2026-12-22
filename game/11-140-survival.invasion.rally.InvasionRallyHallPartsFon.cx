@@ -1,0 +1,161 @@
+package invasion
+
+import "render"
+import "state"
+
+// hallParts bakes the hall in three units.
+func InvasionRallyHallPartsFon(part i32) {
+	var hallBronzeR f32 = 0.56
+	var hallBronzeG f32 = 0.38
+	var hallBronzeB f32 = 0.2
+	var f f32 = state.SiteCoastSecretFloor
+	var j i32
+	if part == 0 {
+		// two rows of colossal columns and the beams they carry
+		for j = 0; j < 4; j++ {
+			// a colossal column on each side: granite foot, gold ring,
+			// fluted marble shaft, gold capital and a marble block
+			var s i32
+			for s = 0; s < 2; s++ {
+				render.RenderObjectSetFon(27.5 + i32.f32(s) * 25.0, f, 124.0 + i32.f32(j) * 7.5, 0.0, 0.0, 0.0, false)
+				render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.8, 1.4, 2.8, 0.5, state.SiteHallGraniteR, state.SiteHallGraniteG, state.SiteHallGraniteB, state.RenderMaterialTile)
+				render.RenderPartDrawFon(0.0, 1.4, 0.0, 0.0, 0.0, 0.0, 2.3, 0.5, 2.3, 0.5, state.InvasionRallyGoldR * 0.8, state.InvasionRallyGoldG * 0.8, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+				render.RenderPartDrawFon(0.0, 1.9, 0.0, 0.0, 0.0, 0.0, 1.7, 19.6, 1.7, 0.5, state.SiteHallMarbleR, state.SiteHallMarbleG, state.SiteHallMarbleB, state.RenderMaterialTile)
+				render.RenderPartDrawFon(0.0, 1.9, 0.0, 0.0, state.MathPi * 0.25, 0.0, 1.7, 19.6, 1.7, 0.5, state.SiteHallMarbleR * 0.92, state.SiteHallMarbleG * 0.92, state.SiteHallMarbleB * 0.92, state.RenderMaterialTile)
+				render.RenderPartDrawFon(0.0, 21.5, 0.0, 0.0, 0.0, 0.0, 2.2, 0.5, 2.2, 0.5, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+				render.RenderPartDrawFon(0.0, 22.0, 0.0, 0.0, state.MathPi * 0.25, 0.0, 2.6, 0.8, 2.6, 0.5, state.InvasionRallyGoldR * 0.85, state.InvasionRallyGoldG * 0.85, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+				render.RenderPartDrawFon(0.0, 22.8, 0.0, 0.0, 0.0, 0.0, 3.0, 1.2, 3.0, 0.5, state.SiteHallMarbleR, state.SiteHallMarbleG, state.SiteHallMarbleB, state.RenderMaterialTile)
+			}
+		}
+		for j = 0; j < 2; j++ {
+			var cx f32 = 27.5 + i32.f32(j) * 25.0
+			render.RenderObjectSetFon(cx, f + 24.0, 134.0, 0.0, 0.0, 0.0, false)
+			render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.2, 1.6, 32.0, 0.5, state.SiteHallMarbleR, state.SiteHallMarbleG, state.SiteHallMarbleB, state.RenderMaterialTile)
+			render.RenderPartDrawFon(0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 3.3, 0.6, 32.1, 0.5, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 1.6, 0.0, 0.0, 0.0, 0.0, 3.6, 0.4, 32.4, 0.5, state.InvasionRallyGoldR * 0.8, state.InvasionRallyGoldG * 0.8, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		}
+		InvasionRallyHallGalleryPartsFon(-1.0, 8.0)
+		InvasionRallyHallGalleryPartsFon(1.0, 8.0)
+		InvasionRallyHallGalleryPartsFon(-1.0, 15.0)
+		InvasionRallyHallGalleryPartsFon(1.0, 15.0)
+	} else if part == 1 {
+		// the coffered ceiling round the dome and the dome in five rings
+		render.RenderObjectSetFon(40.0, f + state.SiteHallHeight, 134.0, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(-14.5, 0.0, 0.0, 0.0, 0.0, 0.0, 7.6, 0.6, 33.2, 0.5, 0.14, 0.04, 0.035, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(14.5, 0.0, 0.0, 0.0, 0.0, 0.0, 7.6, 0.6, 33.2, 0.5, 0.14, 0.04, 0.035, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, -12.8, 0.0, 0.0, 0.0, 22.0, 0.6, 7.6, 0.5, 0.14, 0.04, 0.035, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.0, 12.8, 0.0, 0.0, 0.0, 22.0, 0.6, 7.6, 0.5, 0.14, 0.04, 0.035, state.RenderMaterialPlain)
+		render.RenderObjectSetFon(40.0, f + state.SiteHallHeight, 111.0, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 21.8, 0.6, 14.6, 0.5, 0.14, 0.04, 0.035, state.RenderMaterialPlain)
+		render.RenderCaptureFacesSetFon(24, 12)
+		for j = 0; j < 12; j++ {
+			render.RenderPartDrawFon(-18.0 + i32.f32(j % 2) * 7.0, -0.05, -15.0 + i32.f32(j / 2) * 6.0, state.MathPi * 0.5, 0.0, 0.0, 7.4, 0.35, 0.05, 0.0, state.InvasionRallyGoldR * 0.7, state.InvasionRallyGoldG * 0.7, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(11.0 + i32.f32(j % 2) * 7.0, -0.05, -15.0 + i32.f32(j / 2) * 6.0, state.MathPi * 0.5, 0.0, 0.0, 7.4, 0.35, 0.05, 0.0, state.InvasionRallyGoldR * 0.7, state.InvasionRallyGoldG * 0.7, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		}
+		render.RenderCaptureFacesSetFon(0, 36)
+		var r i32
+		for r = 0; r < 5; r++ {
+			var half f32 = 11.0 - i32.f32(r) * 2.0
+			var y f32 = f + state.SiteHallHeight + 0.3 + i32.f32(r) * 1.6
+			render.RenderObjectSetFon(40.0, y, 134.0, 0.0, 0.0, 0.0, false)
+			var shade f32 = 0.12 + i32.f32(r) * 0.03
+			render.RenderPartDrawFon(0.0 - half, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.6, half * 2.0 + 2.0, 0.5, shade, shade * 0.3, shade * 0.25, state.RenderMaterialPlain)
+			render.RenderPartDrawFon(half, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.6, half * 2.0 + 2.0, 0.5, shade, shade * 0.3, shade * 0.25, state.RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 0.0, 0.0 - half, 0.0, 0.0, 0.0, half * 2.0, 1.6, 2.0, 0.5, shade, shade * 0.3, shade * 0.25, state.RenderMaterialPlain)
+			render.RenderPartDrawFon(0.0, 0.0, half, 0.0, 0.0, 0.0, half * 2.0, 1.6, 2.0, 0.5, shade, shade * 0.3, shade * 0.25, state.RenderMaterialPlain)
+			// a gilded rib under each ring, the coffers between them
+			render.RenderPartDrawFon(0.0, -0.05, 0.0 - half + 1.0, 0.0, 0.0, 0.0, half * 2.0, 0.2, 0.3, 0.5, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(0.0, -0.05, half - 1.0, 0.0, 0.0, 0.0, half * 2.0, 0.2, 0.3, 0.5, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(0.0 - half + 1.0, -0.05, 0.0, 0.0, 0.0, 0.0, 0.3, 0.2, half * 2.0, 0.5, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(half - 1.0, -0.05, 0.0, 0.0, 0.0, 0.0, 0.3, 0.2, half * 2.0, 0.5, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		}
+		// the oculus: a red glowing field with the gold emblem, seen from below
+		render.RenderObjectSetFon(40.0, f + state.SiteHallHeight + 8.4, 134.0, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 4.4, 0.3, 4.4, 0.5, 0.75, 0.04, 0.03, state.RenderMaterialGlow)
+		render.RenderEmblemPlaceFon(0.0, -0.05, 0.0, 0.0, state.MathPi * 0.5, 1.8)
+		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		// banners the full height of the side walls and the back wall
+		for j = 0; j < 3; j++ {
+			render.RenderObjectSetFon(21.85, f + state.SiteHallHeight - 0.8, 127.75 + i32.f32(j) * 7.5, state.MathPi * 0.5, 0.0, 0.0, false)
+			InvasionRallyBannerStyleSetFon(1, false)
+			InvasionRallyBannerPartsFon(4.2, 25.0, j % 2)
+			render.RenderObjectSetFon(58.15, f + state.SiteHallHeight - 0.8, 127.75 + i32.f32(j) * 7.5, 0.0 - state.MathPi * 0.5, 0.0, 0.0, false)
+			InvasionRallyBannerPartsFon(4.2, 25.0, (j + 1) % 2)
+		}
+		for j = 0; j < 2; j++ {
+			render.RenderObjectSetFon(25.7 + i32.f32(j) * 28.6, f + state.SiteHallHeight - 0.8, 118.15, 0.0, 0.0, 0.0, false)
+			InvasionRallyBannerPartsFon(5.6, 26.0, 0)
+		}
+		InvasionRallyBannerStyleSetFon(2, false)
+	} else {
+		// the bronze statue on its granite plinth, the torch raised
+		render.RenderObjectSetFon(40.0, f, 110.0, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 9.0, 1.0, 7.0, 0.5, state.SiteHallGraniteR * 0.8, state.SiteHallGraniteG, state.SiteHallGraniteB, state.RenderMaterialTile)
+		render.RenderPartDrawFon(0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 7.0, 4.0, 5.0, 0.5, state.SiteHallGraniteR, state.SiteHallGraniteG, state.SiteHallGraniteB, state.RenderMaterialTile)
+		render.RenderPartDrawFon(0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 7.6, 0.5, 5.6, 0.5, state.InvasionRallyGoldR * 0.8, state.InvasionRallyGoldG * 0.8, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		render.RenderEmblemPlaceFon(0.0, 3.0, 2.52, 0.0, 0.0, 1.5)
+		render.RenderHammerSickleDrawFon(0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		render.RenderObjectSetFon(40.0, f + 5.5, 110.0, 0.0, 0.0, 0.0, false)
+		// the legs mid stride under the coat, the boots
+		render.RenderPartDrawFon(-0.9, 5.2, 0.6, 0.3, 0.0, 0.0, 1.3, 5.4, 1.5, -0.5, hallBronzeR, hallBronzeG, hallBronzeB, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.9, 5.2, -0.4, -0.25, 0.0, 0.0, 1.3, 5.4, 1.5, -0.5, hallBronzeR, hallBronzeG, hallBronzeB, state.RenderMaterialMetal)
+		// the greatcoat flaring back, the chest and the belt
+		render.RenderPartDrawFon(0.0, 2.2, -0.6, -0.15, 0.0, 0.0, 4.4, 5.2, 2.6, 0.5, hallBronzeR * 0.9, hallBronzeG * 0.9, hallBronzeB * 0.9, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 6.8, 0.0, 0.0, 0.0, 0.0, 3.8, 4.4, 2.2, 0.5, hallBronzeR, hallBronzeG, hallBronzeB, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 7.2, 0.0, 0.0, 0.0, 0.0, 3.9, 0.5, 2.3, 0.0, hallBronzeR * 0.7, hallBronzeG * 0.7, hallBronzeB * 0.7, state.RenderMaterialMetal)
+		// the head, the jaw raised, the peaked cap
+		render.RenderPartDrawFon(0.0, 11.2, 0.2, -0.12, 0.0, 0.0, 1.5, 1.7, 1.5, 0.5, hallBronzeR * 1.1, hallBronzeG * 1.1, hallBronzeB * 1.1, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 12.8, 0.2, -0.12, 0.0, 0.0, 1.8, 0.6, 1.8, 0.5, hallBronzeR * 0.8, hallBronzeG * 0.8, hallBronzeB * 0.8, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.0, 12.75, 1.2, 0.2, 0.0, 0.0, 1.6, 0.15, 0.8, 0.0, hallBronzeR * 0.7, hallBronzeG * 0.7, hallBronzeB * 0.7, state.RenderMaterialMetal)
+		// the right arm raised high with the torch
+		render.RenderPartDrawFon(2.2, 10.6, 0.0, 0.0, 0.0, state.MathPi - 0.25, 1.0, 4.4, 1.1, -0.5, hallBronzeR, hallBronzeG, hallBronzeB, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(3.35, 14.9, 0.0, 0.0, 0.0, -0.25, 0.4, 3.2, 0.4, 0.0, hallBronzeR * 0.8, hallBronzeG * 0.8, hallBronzeB * 0.8, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(3.7, 16.4, 0.0, 0.0, state.MathPi * 0.25, 0.0, 1.1, 0.8, 1.1, 0.5, state.InvasionRallyGoldR * 0.8, state.InvasionRallyGoldG * 0.8, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		// the left arm holding the shield
+		render.RenderPartDrawFon(-2.2, 10.6, 0.0, -0.9, 0.0, 0.0, 1.0, 4.0, 1.1, -0.5, hallBronzeR, hallBronzeG, hallBronzeB, state.RenderMaterialMetal)
+		render.RenderEmblemPlaceFon(-2.3, 7.6, 3.3, 0.0, 0.0, 1.6)
+		render.RenderEmblemDiscFon(1.05, 0.0, hallBronzeR * 0.8, hallBronzeG * 0.8, hallBronzeB * 0.8, state.RenderMaterialMetal)
+		// draws a ring of radius in n strokes.
+		var emblemRingJ i32
+		for emblemRingJ = 0; emblemRingJ < 12; emblemRingJ++ {
+			var a0 f32 = i32.f32(emblemRingJ) / i32.f32(12) * state.MathPi * 2.0
+			var a1 f32 = i32.f32(emblemRingJ + 1) / i32.f32(12) * state.MathPi * 2.0
+			render.RenderEmblemBarFon(f32.cos(a0) * 1.0, f32.sin(a0) * 1.0, f32.cos(a1) * 1.0, f32.sin(a1) * 1.0, 0.12, 1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		}
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		// a gold sunburst behind the statue's head on the apse wall
+		render.RenderEmblemPlaceFon(40.0, f + 19.0, 104.1, 0.0, 0.0, 3.2)
+		render.RenderEmblemDiscFon(1.0, 0.0, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialPlain)
+		for j = 0; j < 16; j++ {
+			var a f32 = i32.f32(j) * state.MathPi * 0.125
+			render.RenderEmblemBoxFon(f32.cos(a) * 1.9, f32.sin(a) * 1.9, 1.6, 0.12, a, 0.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow)
+		}
+		render.RenderEmblemPlaceFon(40.0, f + 19.0, 104.15, 0.0, 0.0, 2.4)
+		render.RenderHammerSickleDrawFon(1.0, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialGlow, 1)
+		// the rostrum: its front clad in red, a gold band, the emblem
+		render.RenderObjectSetFon(40.0, f, 123.65, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 10.2, state.SiteCoastPodiumTop + 0.05, 0.1, 0.5, state.InvasionRallyRedR, state.InvasionRallyRedG, state.InvasionRallyRedB, state.RenderMaterialCanvas)
+		render.RenderPartDrawFon(0.0, state.SiteCoastPodiumTop - 0.3, 0.06, 0.0, 0.0, 0.0, 10.2, 0.2, 0.06, 0.5, state.InvasionRallyGoldR, state.InvasionRallyGoldG, state.InvasionRallyGoldB, state.RenderMaterialMetal)
+		render.RenderEmblemPlaceFon(-3.0, 1.2, 0.08, 0.0, 0.0, 0.8)
+		InvasionRallyWolfInsigniaDrawFon(0.0)
+		render.RenderEmblemPlaceFon(3.0, 1.2, 0.08, 0.0, 0.0, 0.8)
+		InvasionRallyWolfInsigniaDrawFon(0.0)
+		// two great braziers beside the rostrum and the torch lines
+		InvasionRallyBrazierPartsFon(32.0, 124.5, 2.6)
+		InvasionRallyBrazierPartsFon(48.0, 124.5, 2.6)
+		for j = 0; j < 6; j++ {
+			InvasionRallyTorchPostPartsFon(35.0, 127.0 + i32.f32(j) * 4.0, 3.4)
+			InvasionRallyTorchPostPartsFon(45.0, 127.0 + i32.f32(j) * 4.0, 3.4)
+		}
+		// searchlight beams from the floor up into the dome
+		for j = 0; j < 6; j++ {
+			var side f32 = -1.0
+			if j % 2 == 1 {
+				side = 1.0
+			}
+			render.RenderObjectSetFon(40.0 + side * 9.5, f, 126.0 + i32.f32(j / 2) * 9.0, 0.0, 0.0, 0.0, false)
+			render.RenderPartDrawFon(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.6, 1.0, 0.5, 0.12, 0.11, 0.1, state.RenderMaterialMetal)
+			render.RenderPartDrawFon(0.0, 0.6, 0.0, 0.0, 0.0, side * 0.05, 0.3, 30.0, 0.3, 0.5, 0.2, 0.18, 0.15, state.RenderMaterialGlow)
+		}
+	}
+}

@@ -1,7 +1,0 @@
-package main
-
-var leninLines [3]str = [3]str{
-	"[LENIN LINE 1, NEEDS SYNTH 0012]",
-	"[LENIN LINE 2, NEEDS SYNTH 0012]",
-	"[LENIN LINE 3, NEEDS SYNTH 0012]",
-}

@@ -1,4 +1,0 @@
-package main
-
-const RigLiftX f32 = 40.0
-const RigLiftZ f32 = 190.6

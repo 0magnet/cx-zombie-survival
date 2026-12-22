@@ -1,6 +1,0 @@
-package main
-
-// v6 signs, packed after the station sign.
-const SignMarina i32 = 19
-const SignCove i32 = 22
-const SignRig i32 = 23

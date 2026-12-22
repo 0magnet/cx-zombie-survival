@@ -27,6 +27,23 @@ window.addEventListener("mousemove", (e) => {
 		Object.defineProperty(e, "offsetY", {value: mouseY});
 	}
 }, true);
+// A mouse button event sets the shim's cursor from its offsetX and offsetY
+// too, and while the pointer is locked those are the frozen position, so a
+// click jumped the view and back. Give them the summed values.
+for (const type of ["mousedown", "mouseup"]) {
+	window.addEventListener(type, (e) => {
+		if (document.pointerLockElement === canvas || e.gameSynthetic) {
+			Object.defineProperty(e, "offsetX", {value: mouseX});
+			Object.defineProperty(e, "offsetY", {value: mouseY});
+		}
+	}, true);
+}
+// gameClick presses or releases the left mouse button, for tests.
+window.gameClick = (down) => {
+	const e = new MouseEvent(down ? "mousedown" : "mouseup", {button: 0, bubbles: true});
+	e.gameSynthetic = true;
+	canvas.dispatchEvent(e);
+};
 // gameMouse turns the view as a mouse move of dx dy would, for tests.
 window.gameMouse = (dx, dy) => {
 	const e = new MouseEvent("mousemove", {movementX: dx, movementY: dy, bubbles: true});
@@ -571,8 +588,10 @@ function chant() {
 
 // Lines the program prints. "@hud k v k v ..." sets the state, the rest
 // are events. Anything else goes to the log panel.
-const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol"};
+const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol", 4: "Rifle"};
 let sayTimer = 0;
+const savePath = "/home/cx/survival-save.bin";
+const saveKey = "cx-zombie-survival-v8-save";
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
 	// gameState and the @perf lines go to gamePerfLines, so the many
@@ -626,6 +645,19 @@ function lineHandle(line) {
 			setTimeout(() => { $("flash").style.opacity = 0; }, 50);
 		}
 		break;
+	case "@save": {
+		// the game wrote its save file; keep it in local storage for the next
+		// visit (R13)
+		const bytes = jsfs.readFile(savePath);
+		if (bytes) {
+			let text = "";
+			for (let i = 0; i < bytes.length; i += 32768) {
+				text += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+			}
+			try { localStorage.setItem(saveKey, btoa(text)); } catch (e) { logAdd("the save did not fit in local storage"); }
+		}
+		break;
+	}
 	case "@say":
 		$("say").textContent = rest;
 		$("say").style.display = "block";
@@ -688,7 +720,7 @@ function hudDraw() {
 	$("fuelText").textContent = Math.round(s.fuel ?? 0);
 	$("fuel").firstElementChild.style.width = Math.max(0, Math.min(100, s.fuel ?? 0)) + "%";
 	$("weaponName").textContent = hudNames[s.weapon ?? 1] || "";
-	$("ammo").textContent = s.weapon === 3 ? "Rounds " + (s.ammo ?? 0) : "";
+	$("ammo").textContent = s.weapon === 3 ? "Rounds " + (s.ammo ?? 0) : s.weapon === 4 ? "Rifle rounds " + (s.rifle ?? 0) : "";
 	const party = [];
 	survivorNames.forEach((name, k) => {
 		if (s["f" + k] > 0) {
@@ -789,7 +821,7 @@ async function gameStart() {
 		}
 	};
 	await Promise.all(Array.from({length: 24}, sourceWorker));
-	proc.registerURL("/bin/cx", "../runtime/cx/sha1-d6d4e8abd0/cx.wasm");
+	proc.registerURL("/bin/cx", "../runtime/cx/sha1-0c0c9010c4/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
 	// v3 and v4 draw at most 480 lines and the page scales them up without
 	// smoothing, for the chunky pixels of a late 1990s game.
@@ -806,7 +838,11 @@ async function gameStart() {
 			pending = pending.slice(i + 1);
 		}
 	};
-	const argv = ["cx", "--file-system=os", "--enable=graphics", "/home/cx/src", "++" + scene, "++" + width, "++" + height, "++" + slow];
+	const saved = localStorage.getItem(saveKey);
+	if (saved) {
+		jsfs.writeFile(savePath, Uint8Array.from(atob(saved), (c) => c.charCodeAt(0)));
+	}
+	const argv = ["cx", "--file-system=os", "--enable=graphics,reflect,serialize,file", "/home/cx/src", "++" + scene, "++" + width, "++" + height, "++" + slow];
 	const h = proc.spawn({argv, env: {PATH: "/bin", HOME: "/home/cx"}, cwd: "/home/cx", stdout: sink, stderr: sink});
 	window.gameProcess = h;
 	h.exited.then((c) => { logAdd("cx exited with status " + c); window.gameExit = c; $("go").textContent = "The game stopped, status " + c + ". Reload to play again."; });

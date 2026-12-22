@@ -1,0 +1,23 @@
+package site
+
+import "math"
+import "render"
+import "state"
+
+// cluesDraw draws the clues on the street: the manhole cover tipped up
+// beside its hole, and the dropped lawn with its ring of dirt.
+func SiteCluesDrawFon(cameraX f32, cameraZ f32, fx f32, fz f32) {
+	global state.survivalState
+	if state.survivalState.shared.player.under {
+		return
+	}
+	if math.MathLengthXZFof(state.SiteCluesManholeX - cameraX, state.SiteCluesManholeZ - cameraZ) < 50.0 {
+		render.RenderObjectSetFon(state.SiteCluesManholeX, 0.0, state.SiteCluesManholeZ, 0.0, 0.0, 0.0, false)
+		render.RenderPartDrawFon(0.0, 0.02, 0.0, 0.0, state.MathPi * 0.125, 0.0, 0.7, 0.03, 0.7, 0.5, 0.02, 0.02, 0.02, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.0, 0.02, 0.0, 0.0, 0.0 - state.MathPi * 0.125, 0.0, 0.7, 0.03, 0.7, 0.5, 0.02, 0.02, 0.02, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.62, 0.0, 0.3, 0.0, 0.4, 0.5, 0.72, 0.06, 0.72, 0.5, 0.26, 0.25, 0.24, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(0.62, 0.0, 0.3, 0.0, 0.0 - 0.4, 0.5, 0.72, 0.06, 0.72, 0.5, 0.26, 0.25, 0.24, state.RenderMaterialMetal)
+		render.RenderPartDrawFon(-0.5, 0.01, -0.4, 0.0, 0.7, 0.0, 0.5, 0.04, 0.2, 0.5, 0.42, 0.4, 0.37, state.RenderMaterialPlain)
+		render.RenderPartDrawFon(0.1, 0.01, -0.62, 0.0, 0.2, 0.0, 0.3, 0.03, 0.3, 0.5, 0.42, 0.4, 0.37, state.RenderMaterialPlain)
+	}
+}

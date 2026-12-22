@@ -1,0 +1,9 @@
+package player
+
+import "state"
+
+// PlayerEatLeftSetFon sets the health still to come from what was eaten.
+func PlayerEatLeftSetFon(eatLeft f32) {
+	global state.survivalState
+	state.survivalState.shared.player.eatLeft = eatLeft
+}

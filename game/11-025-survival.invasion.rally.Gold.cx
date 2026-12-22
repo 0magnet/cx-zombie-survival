@@ -1,5 +1,0 @@
-package main
-
-const GoldR f32 = 0.95
-const GoldG f32 = 0.7
-const GoldB f32 = 0.16

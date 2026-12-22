@@ -1,0 +1,26 @@
+package state
+
+import "sys/os"
+import "sys/reflect"
+import "sys/serialize"
+
+// SurvivalStateSaveFon writes the area and the changing shared parts to the
+// save file. The page copies the file to local storage on the @save line.
+func SurvivalStateSaveFon() {
+	global survivalState
+	survivalState.shared.save.area = survivalState.area
+	survivalState.shared.save.player = survivalState.shared.player
+	survivalState.shared.save.inventory = survivalState.shared.inventory
+	survivalState.shared.save.radio = survivalState.shared.radio
+	survivalState.shared.save.recipeChoice = survivalState.shared.recipeChoice
+	var count i32 = serialize.CxSerializeValueEncode(survivalState.shared.save, reflect.CxTypeOfValueGet(survivalState.shared.save), survivalState.shared.saveBytes)
+	var bytes []ui8
+	var k i32
+	for k = 0; k < count; k++ {
+		bytes = append(bytes, survivalState.shared.saveBytes[k])
+	}
+	var file i32 = os.Create(SurvivalStateSavePath)
+	var written bool = os.WriteUI8Slice(file, bytes)
+	var closed bool = os.Close(file)
+	printf("@save %d %v\n", count, written && closed)
+}

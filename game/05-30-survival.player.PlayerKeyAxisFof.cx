@@ -1,0 +1,12 @@
+package player
+
+func PlayerKeyAxisFof(plus i32, minus i32) f32 {
+	v := 0.0
+	if PlayerKeyDownFof(plus) {
+		v = v + 1.0
+	}
+	if PlayerKeyDownFof(minus) {
+		v = v - 1.0
+	}
+	return v
+}

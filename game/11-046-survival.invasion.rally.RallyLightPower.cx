@@ -1,3 +1,0 @@
-package main
-
-var rallyLightPower [12]f32

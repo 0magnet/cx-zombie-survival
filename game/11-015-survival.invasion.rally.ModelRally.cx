@@ -1,7 +1,0 @@
-package main
-
-const ModelRallyGround i32 = 56
-const ModelRallyCrowd i32 = 57
-const ModelRallyFlames i32 = 59
-const ModelRallyRank i32 = 63
-const ModelRallyArms i32 = 73

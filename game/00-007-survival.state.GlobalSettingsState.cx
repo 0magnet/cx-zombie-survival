@@ -1,0 +1,47 @@
+package state
+
+// the verb a SurvivalStateRequest asks for
+const SurvivalStateRequestKindBusLeave i32 = 1
+const SurvivalStateRequestKindGliderLeave i32 = 2
+const SurvivalStateRequestKindGliderMount i32 = 3
+const SurvivalStateRequestKindCompanionsBring i32 = 4
+const SurvivalStateRequestKindCompanionsRide i32 = 5
+const SurvivalStateRequestKindZombieDamage i32 = 6
+const SurvivalStateRequestKindFinisherStart i32 = 7
+const SurvivalStateRequestKindUndergroundSet i32 = 8
+const SurvivalStateRequestKindBoatSeat i32 = 9
+const SurvivalStateRequestKindBaseEnter i32 = 10
+const SurvivalStateRequestKindStorySay i32 = 11
+const SurvivalStateRequestKindSay i32 = 12
+const SurvivalStateRequestKindBloodBurst i32 = 13
+const SurvivalStateRequestKindTrooperDamage i32 = 14
+const SurvivalStateRequestKindMoleDamage i32 = 15
+const SurvivalStateRequestKindMarcherFight i32 = 16
+const SurvivalStateRequestKindFarmDestroy i32 = 17
+const SurvivalStateRequestKindFarmTankDamage i32 = 18
+const SurvivalStateRequestKindGeneratorDamage i32 = 19
+const SurvivalStateRequestKindZeppelinDamage i32 = 20
+const SurvivalStateRequestKindRallyTorchDrop i32 = 21
+const SurvivalStateRequestKindRallyRankBreak i32 = 22
+const SurvivalStateRequestKindZombieDown i32 = 23
+const SurvivalStateRequestKindZombieMove i32 = 24
+const SurvivalStateRequestKindSoldierHurt i32 = 25
+const SurvivalStateRequestKindSurvivorsBusLeave i32 = 26
+const SurvivalStateRequestKindBoatDock i32 = 27
+const SurvivalStateRequestKindBoatMount i32 = 28
+const SurvivalStateRequestKindLogRead i32 = 29
+const SurvivalStateRequestKindBaseLeave i32 = 30
+const SurvivalStateRequestKindClueFind i32 = 31
+const SurvivalStateRequestKindFarmHatchOpen i32 = 32
+const SurvivalStateRequestKindPanGive i32 = 33
+const SurvivalStateRequestKindBusMount i32 = 34
+const SurvivalStateRequestKindPickupTake i32 = 35
+const SurvivalStateRequestKindRecipeMake i32 = 36
+const SurvivalStateRequestKindBusPlatesFit i32 = 37
+const SurvivalStateRequestKindGliderRefuel i32 = 38
+
+// the size of the request pool
+const SurvivalStateRequestMax i32 = 256
+
+// the save file, in the working folder of cx (R13)
+const SurvivalStateSavePath str = "survival-save.bin"

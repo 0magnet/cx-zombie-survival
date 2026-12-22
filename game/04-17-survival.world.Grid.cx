@@ -1,3 +1,0 @@
-package main
-
-const GridSize f32 = 5.0

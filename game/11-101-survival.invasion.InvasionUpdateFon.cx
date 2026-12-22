@@ -1,0 +1,50 @@
+package invasion
+
+import "math"
+import "render"
+import "state"
+
+func InvasionUpdateFon(dt f32) {
+	global state.survivalState
+	if !state.survivalState.area.invasion.on {
+		return
+	}
+	state.survivalState.area.invasion.time = state.survivalState.area.invasion.time + dt
+	if state.survivalState.area.invasion.blastGlow > 0.0 {
+		state.survivalState.area.invasion.blastGlow = state.survivalState.area.invasion.blastGlow - dt
+		render.RenderLightPowerSetFon(state.survivalState.area.invasion.blastLight, f32.max(0.0, state.survivalState.area.invasion.blastPower * state.survivalState.area.invasion.blastGlow / state.InvasionBlastGlowTime))
+		if state.survivalState.area.invasion.blastGlow <= 0.0 {
+			render.RenderLightsPickNowFon()
+		}
+	}
+	// tells the page once a second whether an invader is
+	// within 35 m, so the guitars drop out in a lull (task 00048).
+	state.survivalState.area.invasion.musicWait = state.survivalState.area.invasion.musicWait - dt
+	if state.survivalState.area.invasion.musicWait <= 0.0 {
+		state.survivalState.area.invasion.musicWait = 1.0
+		var near i32 = 0
+		var k i32
+		for k = 0; k < state.InvasionTrooperMax; k++ {
+			if (state.survivalState.area.troopers[k].state == state.InvasionTrooperWalk || state.survivalState.area.troopers[k].state == state.InvasionTrooperAim) && math.MathLengthXZFof(state.survivalState.area.troopers[k].x - state.survivalState.shared.player.x, state.survivalState.area.troopers[k].z - state.survivalState.shared.player.z) < 35.0 {
+				near = 1
+			}
+		}
+		for k = 0; k < state.InvasionMoleMax; k++ {
+			if state.survivalState.area.moles[k].state != state.InvasionMoleNone && state.survivalState.area.moles[k].state != state.InvasionMoleWreck && math.MathLengthXZFof(state.survivalState.area.moles[k].x - state.survivalState.shared.player.x, state.survivalState.area.moles[k].z - state.survivalState.shared.player.z) < 35.0 {
+				near = 1
+			}
+		}
+		for k = 0; k < state.InvasionZeppelinMax; k++ {
+			if state.survivalState.area.zeppelins[k].state == state.InvasionZeppelinFly && math.MathLengthXZFof(state.survivalState.area.zeppelins[k].x - state.survivalState.shared.player.x, state.survivalState.area.zeppelins[k].z - state.survivalState.shared.player.z) < 45.0 {
+				near = 1
+			}
+		}
+		if state.survivalState.shared.player.under {
+			near = 0
+		}
+		if near != state.survivalState.area.invasion.musicNear {
+			state.survivalState.area.invasion.musicNear = near
+			printf("@music near %d\n", near)
+		}
+	}
+}

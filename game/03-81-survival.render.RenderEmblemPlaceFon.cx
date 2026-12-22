@@ -1,0 +1,17 @@
+package render
+
+import "state"
+
+func RenderEmblemPlaceFon(x f32, y f32, z f32, yaw f32, pitch f32, size f32) {
+	global state.survivalState
+	state.survivalState.area.emblemX = x
+	state.survivalState.area.emblemY = y
+	state.survivalState.area.emblemZ = z
+	state.survivalState.area.emblemYaw = yaw
+	state.survivalState.area.emblemPitch = pitch
+	state.survivalState.area.emblemSize = size
+	state.survivalState.area.emblemCp = f32.cos(pitch)
+	state.survivalState.area.emblemSp = f32.sin(pitch)
+	state.survivalState.area.emblemCy = f32.cos(yaw)
+	state.survivalState.area.emblemSy = f32.sin(yaw)
+}

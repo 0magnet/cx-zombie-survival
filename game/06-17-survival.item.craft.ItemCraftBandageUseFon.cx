@@ -1,0 +1,23 @@
+package item
+
+import "player"
+import "state"
+
+func ItemCraftBandageUseFon() {
+	global state.survivalState
+	if !player.PlayerKeyPressedFof(state.PlayerKeyBandage) || state.survivalState.shared.player.state == state.PlayerStateDead {
+		return
+	}
+	if state.survivalState.shared.inventory[state.ItemCraftBandage] <= 0 {
+		printf("@say No bandage. Cloth and a bottle make one at a workbench.\n")
+		return
+	}
+	if state.survivalState.shared.player.hp >= 100.0 {
+		return
+	}
+	state.survivalState.shared.inventory[state.ItemCraftBandage] = state.survivalState.shared.inventory[state.ItemCraftBandage] - 1
+	player.PlayerHealFon(40.0)
+	printf("@sfx bandage\n")
+	printf("@say +40 health\n")
+	printf("@ev bandage\n")
+}
