@@ -1,3 +1,0 @@
-package main
-
-const GridItemMax i32 = 6000

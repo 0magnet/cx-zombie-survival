@@ -1,0 +1,5 @@
+package main
+
+// signFloats holds each sign as the shader reads it: three lines of four
+// floats, each float three glyph numbers of 6 bits.
+var signFloats [216]f32

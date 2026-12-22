@@ -2,10 +2,10 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>CX Zombie Survival v2</title>
+<title>CX Zombie Survival v3</title>
 <style>
-html, body { margin: 0; height: 100%; background: #1b1715; overflow: hidden; font-family: "Courier New", monospace; color: #f1e6cf; }
-#cxfx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; image-rendering: auto; }
+html, body { margin: 0; height: 100%; background: #0e0c0d; overflow: hidden; font-family: "Courier New", monospace; color: #f1e6cf; }
+#cxfx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; image-rendering: pixelated; }
 #hud { position: fixed; inset: 0; pointer-events: none; }
 #crosshair { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; }
 #crosshair:before, #crosshair:after { content: ""; position: absolute; background: rgba(241,230,207,0.8); }
@@ -64,11 +64,13 @@ html, body { margin: 0; height: 100%; background: #1b1715; overflow: hidden; fon
 <div id="cover">
 	<div class="card">
 		<h1>CX Zombie Survival</h1>
-		<div class="sub">v2, a working title. Written in CX, drawn with WebGL.</div>
+		<div class="sub">v3, a working title. Written in CX, drawn with WebGL.</div>
 		<table>
 			<tr><td>W A S D</td><td>move, Shift to run</td></tr>
 			<tr><td>Mouse</td><td>look, left button to attack or shoot</td></tr>
 			<tr><td>Space</td><td>jump. At a low wall: vault. Beside a wall in the air: wall run</td></tr>
+			<tr><td>Ladders</td><td>walk into one to climb, W up, S down, Space jumps off. E at the top climbs down</td></tr>
+			<tr><td>Ledges</td><td>jump at a wall top and hold W to hang. A D shimmy, W climbs up, S lets go</td></tr>
 			<tr><td>C</td><td>slide while running, attack during it for a slide kick</td></tr>
 			<tr><td>1 2 3 4</td><td>fists, knife, axe, pistol. Fists in the air kick</td></tr>
 			<tr><td>E</td><td>pick up, use the glider, finisher on a weak zombie, give a companion a pan, craft at a workbench</td></tr>

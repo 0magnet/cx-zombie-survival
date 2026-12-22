@@ -1,0 +1,4 @@
+package main
+
+const SceneMeleeWall i32 = 34
+const SceneMeleeLadder i32 = 35

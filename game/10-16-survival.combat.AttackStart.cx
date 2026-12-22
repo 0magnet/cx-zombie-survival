@@ -17,6 +17,7 @@ func attackStart() {
 	}
 	player.swingHit = false
 	player.swing = 0.0
+	player.swingWeapon = player.weapon
 	if player.weapon == WeaponFists {
 		if player.state == StateSlide {
 			player.swingKind = SwingSlideKick

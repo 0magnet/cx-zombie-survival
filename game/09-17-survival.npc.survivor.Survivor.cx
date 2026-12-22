@@ -29,4 +29,7 @@ type Survivor struct {
 	scanWait f32
 	hurtWait f32
 	shout f32
+	climb bool
+	ladder i32
+	waitTold bool
 }

@@ -8,7 +8,10 @@ func gliderLeave(damage f32) {
 		return
 	}
 	glider.mounted = false
-	player.state = StateWalk
+	// playerHurt calls this on death: a dead pilot stays dead.
+	if player.state != StateDead {
+		player.state = StateWalk
+	}
 	player.x = glider.x
 	player.z = glider.z
 	player.y = glider.y

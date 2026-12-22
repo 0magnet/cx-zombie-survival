@@ -1,0 +1,32 @@
+package main
+
+// survivorUpward steers a companion whose target is above her to a
+// ladder and onto it. It reports false when there is no ladder, and she
+// waits below and says so once.
+func survivorUpward(i i32, targetY f32, dt f32) bool {
+	global survivors, ladderX, ladderZ
+	var sx f32 = survivors[i].x
+	var sy f32 = survivors[i].y
+	var sz f32 = survivors[i].z
+	var l i32 = ladderFor(sx, sy, sz, targetY, 30.0)
+	if l < 0 {
+		if !survivors[i].waitTold {
+			survivors[i].waitTold = true
+			survivorSay(i, "I can't get up there! I'll wait right here.")
+			printf("@ev survivor waits %d\n", i)
+		}
+		return false
+	}
+	var lx f32 = ladderX[l]
+	var lz f32 = ladderZ[l]
+	if lengthXZ(lx - sx, lz - sz) < 0.5 {
+		survivors[i].climb = true
+		survivors[i].ladder = l
+		survivors[i].x = lx
+		survivors[i].z = lz
+		printf("@ev survivor ladder %d %d\n", i, l)
+		return true
+	}
+	survivorWalk(i, lx, sy, lz, 4.2, dt)
+	return true
+}

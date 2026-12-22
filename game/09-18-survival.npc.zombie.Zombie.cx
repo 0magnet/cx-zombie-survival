@@ -29,4 +29,6 @@ type Zombie struct {
 	chaseTarget i32
 	jaw bool
 	kneel f32
+	climb bool
+	ladder i32
 }

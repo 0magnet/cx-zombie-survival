@@ -1,6 +1,7 @@
 package main
 
 // The workbenches: one at the foot of the tower, one at the hardware
-// store in the outskirts. These are their centers; world.cx and
-// outskirts.cx build them.
-var benchX [2]f32 = [2]f32{-25.0, 160.0}
+// store in the outskirts and one on the roof of the Hotel Meridian, up
+// the catwalk and the ledge. These are their centers; world.cx,
+// outskirts.cx and vertical.cx build them.
+var benchX [3]f32 = [3]f32{-25.0, 160.0, -36.0}

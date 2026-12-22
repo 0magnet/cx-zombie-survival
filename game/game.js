@@ -9,6 +9,8 @@ const sourcesAsked = params.get("files") ? params.get("files").split(",") : null
 const $ = (id) => document.getElementById(id);
 const canvas = $("cxfx-canvas");
 const scene = params.get("scene") || "0";
+// slow=N runs the game N times slower, for frame by frame screenshots.
+const slow = params.get("slow") || "1";
 window.gameLines = [];
 window.gameState = {};
 
@@ -432,7 +434,9 @@ async function gameStart() {
 	await Promise.all(Array.from({length: 24}, sourceWorker));
 	proc.registerURL("/bin/cx", "../runtime/cx/sha1-d6d4e8abd0/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
-	const height = Math.min(720, Math.max(360, window.innerHeight));
+	// v3 draws at most 480 lines and the page scales them up without
+	// smoothing, for the chunky pixels of a late 1990s game.
+	const height = Math.min(480, Math.max(300, window.innerHeight));
 	const width = Math.round(height * ratio);
 	globalThis.cxfxCanvas = canvas;
 	let pending = "";
@@ -445,7 +449,7 @@ async function gameStart() {
 			pending = pending.slice(i + 1);
 		}
 	};
-	const argv = ["cx", "--file-system=os", "--enable=graphics", "/home/cx/src", "++" + scene, "++" + width, "++" + height];
+	const argv = ["cx", "--file-system=os", "--enable=graphics", "/home/cx/src", "++" + scene, "++" + width, "++" + height, "++" + slow];
 	const h = proc.spawn({argv, env: {PATH: "/bin", HOME: "/home/cx"}, cwd: "/home/cx", stdout: sink, stderr: sink});
 	window.gameProcess = h;
 	h.exited.then((c) => { logAdd("cx exited with status " + c); window.gameExit = c; $("go").textContent = "The game stopped, status " + c + ". Reload to play again."; });
