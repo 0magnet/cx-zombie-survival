@@ -1,8 +1,0 @@
-package main
-
-func rallyBakeFinish() {
-	global rallyReady
-	for !rallyReady {
-		rallyBakeStep()
-	}
-}

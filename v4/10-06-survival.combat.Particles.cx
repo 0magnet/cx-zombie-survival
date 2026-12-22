@@ -1,3 +1,0 @@
-package main
-
-var particles [120]Particle

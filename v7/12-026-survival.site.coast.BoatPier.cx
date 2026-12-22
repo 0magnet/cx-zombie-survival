@@ -1,5 +1,0 @@
-package main
-
-// The places the player uses.
-const BoatPierX f32 = 24.6
-const BoatPierZ f32 = 152.0

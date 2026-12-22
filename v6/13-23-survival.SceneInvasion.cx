@@ -1,4 +1,0 @@
-package main
-
-const SceneInvasionCity i32 = 68
-const SceneInvasionView i32 = 75

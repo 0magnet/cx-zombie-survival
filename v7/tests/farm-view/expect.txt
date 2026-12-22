@@ -1,2 +1,0 @@
-contains lines.txt @ev farm door open
-contains lines.txt @ev farm enter

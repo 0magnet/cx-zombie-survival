@@ -1,5 +1,0 @@
-package main
-
-func zombieSkinB(i i32) f32 {
-	return 0.44
-}

@@ -1,4 +1,0 @@
-contains lines.txt @ev melee hit invader 2
-contains lines.txt @ev invader down 2
-contains lines.txt @ev loot ammo
-contains lines.txt @ev invader shot

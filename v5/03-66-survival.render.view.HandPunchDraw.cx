@@ -1,9 +1,0 @@
-package main
-
-// handPunchDraw draws a punching fist. As the punch reaches out by ext the
-// forearm turns from down to back toward the shoulder and gets longer.
-func handPunchDraw(x f32, y f32, z f32, ext f32) {
-	viewObject(x, y, z, 0.0, 0.0, 0.0)
-	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.065, 0.07, 0.085, 0.0, HandR, HandG, HandB, MaterialSkin)
-	partDraw(0.0, -0.01, -0.03, 0.95 + ext * 0.45, 0.0, 0.0, 0.075, 0.3 + ext * 0.4, 0.075, -0.5, SleeveR, SleeveG, SleeveB, MaterialPlain)
-}

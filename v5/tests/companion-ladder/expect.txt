@@ -1,2 +1,0 @@
-contains lines.txt @ev survivor ladder 0 8
-contains lines.txt @ev survivor ladder top 0 8

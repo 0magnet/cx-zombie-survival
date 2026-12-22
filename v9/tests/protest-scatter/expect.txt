@@ -1,3 +1,0 @@
-contains lines.txt @ev invasion start
-contains lines.txt @ev protest scatter
-contains lines.txt @ev marcher home

@@ -1,8 +1,0 @@
-package invasion
-
-import "state"
-
-func InvasionTrooperStateSetFon(i i32, v i32) {
-	global state.survivalState
-	state.survivalState.area.troopers[i].state = v
-}

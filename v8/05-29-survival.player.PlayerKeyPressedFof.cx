@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerKeyPressedFof(k i32) bool {
-	global state.survivalState
-	return state.survivalState.shared.input.keysNow[k] && !state.survivalState.shared.input.keysBefore[k]
-}

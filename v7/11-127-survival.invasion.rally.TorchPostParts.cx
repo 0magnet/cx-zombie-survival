@@ -1,9 +1,0 @@
-package main
-
-// torchPostParts places an iron torch post h high at x z.
-func torchPostParts(x f32, z f32, h f32) {
-	objectSet(x, 0.0, z, 0.0, 0.0, 0.0, false)
-	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.3, 0.4, 0.5, 0.12, 0.11, 0.1, MaterialMetal)
-	partDraw(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.12, h, 0.12, 0.5, 0.06, 0.055, 0.05, MaterialMetal)
-	partDraw(0.0, h - 0.1, 0.0, 0.0, Pi * 0.25, 0.0, 0.36, 0.3, 0.36, 0.5, 0.12, 0.11, 0.1, MaterialMetal)
-}

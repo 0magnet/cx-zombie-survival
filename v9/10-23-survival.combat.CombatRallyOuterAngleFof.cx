@@ -1,7 +1,0 @@
-package combat
-
-import "state"
-
-func CombatRallyOuterAngleFof(j i32) f32 {
-	return state.MathPi * 0.14 + i32.f32(j) * (state.MathPi * 1.72 / 23.0)
-}

@@ -1,3 +1,0 @@
-package main
-
-const BombMax i32 = 10

@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerAmmoSetFon(v i32) {
-	global state.survivalState
-	state.survivalState.shared.player.ammo = v
-}

@@ -1,9 +1,0 @@
-package math
-
-import "state"
-
-func MathRandomUnitFon() f32 {
-	global state.survivalState
-	state.survivalState.shared.randomState = (state.survivalState.shared.randomState * 1103515245 + 12345) & 2147483647
-	return i32.f32(state.survivalState.shared.randomState % 100000) / 100000.0
-}

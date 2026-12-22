@@ -1,8 +1,0 @@
-package main
-
-import "sys/gl"
-
-func effectSet(redFlash f32) {
-	global renderer
-	gl.Uniform4f(renderer.locationEffect, redFlash, 0.0, 0.0, 0.0)
-}

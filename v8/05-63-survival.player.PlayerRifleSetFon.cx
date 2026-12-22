@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerRifleSetFon(rifle bool) {
-	global state.survivalState
-	state.survivalState.shared.player.rifle = rifle
-}

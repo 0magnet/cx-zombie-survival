@@ -1,3 +1,0 @@
-package main
-
-const BenchCount i32 = 2

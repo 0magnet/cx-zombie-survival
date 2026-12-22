@@ -1,3 +1,0 @@
-contains lines.txt @ev farm door open
-contains lines.txt @ev farm enter
-contains state.txt "farm":1

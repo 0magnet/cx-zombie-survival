@@ -1,3 +1,0 @@
-package main
-
-var lightPositionLocations [12]i32

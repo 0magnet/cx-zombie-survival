@@ -1,4 +1,0 @@
-package main
-
-const NeonSignFirst i32 = 10
-const NeonSignCount i32 = 8

@@ -1,9 +1,0 @@
-package main
-
-// hudSendV4 sends what v4 adds: the items, the clues found, the
-// flashlight, the bus and its plates, being below the street and the
-// generator's health.
-func hudSendV4() {
-	global inventory, cluesFound, player, bus, generator
-	printf("@hud i10 %d i11 %d i12 %d i13 %d i14 %d clues %d light %d bus %d plates %d under %d gen %d\n", inventory[10], inventory[11], inventory[12], inventory[13], inventory[14], cluesFound, boolNumber(player.flashlight && inventory[ItemFlashlight] > 0), boolNumber(bus.mounted), boolNumber(bus.plates), boolNumber(player.under), f32.i32(f32.max(0.0, generator.hp)))
-}

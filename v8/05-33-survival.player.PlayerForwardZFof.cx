@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerForwardZFof() f32 {
-	global state.survivalState
-	return f32.cos(state.survivalState.shared.player.yaw)
-}

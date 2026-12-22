@@ -1,8 +1,0 @@
-package render
-
-import "state"
-
-func RenderLightsRemoveAllFon() {
-	global state.survivalState
-	state.survivalState.area.lightCount = 0
-}

@@ -1,4 +1,0 @@
-contains lines.txt @ev clue drill log
-contains lines.txt @ev base enter
-contains lines.txt @ev goal 3
-contains state.txt "base":1

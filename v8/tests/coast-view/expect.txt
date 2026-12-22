@@ -1,2 +1,0 @@
-contains lines.txt @ev world solids
-png coast

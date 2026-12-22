@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerKillsAddFon() {
-	global state.survivalState
-	state.survivalState.shared.player.kills++
-}

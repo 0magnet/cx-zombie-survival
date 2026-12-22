@@ -1,3 +1,0 @@
-package main
-
-var lightColorLocations [12]i32

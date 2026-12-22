@@ -1,4 +1,0 @@
-contains lines.txt @ev story marina
-contains lines.txt @ev boat mount
-contains lines.txt @ev boat dock 0
-contains state.txt "boat":1

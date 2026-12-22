@@ -1,9 +1,0 @@
-package invasion
-
-import "state"
-
-// InvasionRallyTorchDropFon marks torch bearer k of the outer ring as shot.
-func InvasionRallyTorchDropFon(k i32) {
-	global state.survivalState
-	state.survivalState.area.rallyTorchGone[k] = true
-}

@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerRifleAmmoAddFon(n i32) {
-	global state.survivalState
-	state.survivalState.shared.player.rifleAmmo = state.survivalState.shared.player.rifleAmmo + n
-}

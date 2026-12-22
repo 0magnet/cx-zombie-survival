@@ -1,3 +1,0 @@
-contains lines.txt @ev charge 1
-contains lines.txt @ev panhit 1 1
-png swing

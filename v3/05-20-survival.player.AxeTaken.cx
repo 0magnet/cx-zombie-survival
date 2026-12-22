@@ -1,4 +1,0 @@
-package main
-
-// Things lying in the city that the player can take.
-var axeTaken bool

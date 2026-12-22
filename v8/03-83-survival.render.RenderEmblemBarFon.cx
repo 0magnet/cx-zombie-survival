@@ -1,8 +1,0 @@
-package render
-
-import "math"
-
-// emblemBar draws a stroke from ax ay to bx by, w wide.
-func RenderEmblemBarFon(ax f32, ay f32, bx f32, by f32, w f32, layer f32, r f32, g f32, b f32, material f32) {
-	RenderEmblemBoxFon((ax + bx) * 0.5, (ay + by) * 0.5, math.MathLengthXZFof(bx - ax, by - ay) + w * 0.6, w, math.MathAngleOfVectorFof(by - ay, bx - ax), layer, r, g, b, material)
-}

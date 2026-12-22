@@ -1,3 +1,0 @@
-package main
-
-var gridStart [559]i32

@@ -1,9 +1,0 @@
-package player
-
-import "state"
-
-// PlayerSwingSetFon sets the time into the swing, negative for none.
-func PlayerSwingSetFon(swing f32) {
-	global state.survivalState
-	state.survivalState.shared.player.swing = swing
-}

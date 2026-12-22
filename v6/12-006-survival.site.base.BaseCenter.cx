@@ -1,4 +1,0 @@
-package main
-
-const BaseCenterX f32 = 122.0
-const BaseCenterZ f32 = -58.0

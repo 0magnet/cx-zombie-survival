@@ -1,6 +1,0 @@
-package main
-
-func gliderReset() {
-	global glider
-	glider = Glider{x: -21.6, y: RoofHeight, z: -21.6, yaw: yawToward(1.0, 1.0), fuel: GliderFuelStart, engineSent: -1.0}
-}

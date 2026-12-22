@@ -1,9 +1,0 @@
-package main
-
-// zombieAddAt adds a zombie standing at height y, on a floor above or
-// below the street.
-func zombieAddAt(x f32, y f32, z f32, look i32) {
-	global zombies, zombieCount
-	zombieAdd(x, z, look)
-	zombies[zombieCount - 1].y = y
-}

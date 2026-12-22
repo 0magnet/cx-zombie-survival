@@ -1,3 +1,0 @@
-package main
-
-var soldiers [5]Soldier

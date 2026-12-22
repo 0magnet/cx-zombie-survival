@@ -1,6 +1,0 @@
-package main
-
-const BurstRun i32 = 0
-const BurstStop i32 = 1
-const BurstScream i32 = 2
-const BurstAttack i32 = 3

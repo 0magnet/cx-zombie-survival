@@ -1,7 +1,0 @@
-open /v4/index.html?scene=27&fps
-wait-eval window.gameReady === true || window.gameExit !== undefined
-wait 6000
-screenshot climbing
-wait 5500
-screenshot landing
-eval-save lines window.gameLines.join("\n")

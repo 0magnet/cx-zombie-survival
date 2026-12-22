@@ -1,7 +1,0 @@
-open /v3/index.html?scene=23&fps
-wait-eval window.gameReady === true || window.gameExit !== undefined
-eval window.tap = (c, ms) => { gameKey(c, true); setTimeout(() => gameKey(c, false), ms || 220); }; window.hold = (c) => gameKey(c, true); window.lift = (c) => gameKey(c, false); "ok"
-wait 1500
-screenshot pans
-eval-save state JSON.stringify(window.gameState)
-eval-save lines window.gameLines.join("\n")

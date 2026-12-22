@@ -1,3 +1,0 @@
-package main
-
-var lightY [160]f32

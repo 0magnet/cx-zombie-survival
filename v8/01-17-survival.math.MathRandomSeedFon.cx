@@ -1,8 +1,0 @@
-package math
-
-import "state"
-
-func MathRandomSeedFon(seed i32) {
-	global state.survivalState
-	state.survivalState.shared.randomState = seed
-}

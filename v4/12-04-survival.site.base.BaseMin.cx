@@ -1,4 +1,0 @@
-package main
-
-const BaseMinX f32 = 96.0
-const BaseMinZ f32 = -84.0

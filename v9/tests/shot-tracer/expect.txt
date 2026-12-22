@@ -1,4 +1,0 @@
-contains lines.txt @ev shot tracer
-contains lines.txt impact 3
-contains lines.txt @ev shot miss
-contains lines.txt impact 2

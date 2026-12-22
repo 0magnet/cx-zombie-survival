@@ -1,7 +1,0 @@
-package main
-
-// v5
-const SceneFarmDoor i32 = 57
-const SceneFarmView i32 = 59
-const SceneFarmShaft i32 = 64
-const SceneFarmWalk i32 = 73

@@ -1,7 +1,0 @@
-package state
-
-// SurvivalStateRequestsDropFon empties the outbox after its requests ran.
-func SurvivalStateRequestsDropFon() {
-	global survivalState
-	survivalState.shared.requestCount = 0
-}

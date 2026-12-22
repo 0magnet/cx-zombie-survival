@@ -1,3 +1,0 @@
-package main
-
-var gridItems [9000]i32

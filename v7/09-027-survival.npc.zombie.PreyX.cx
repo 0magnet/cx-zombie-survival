@@ -1,4 +1,0 @@
-package main
-
-// The survivors zombies may go for this frame.
-var preyX [3]f32

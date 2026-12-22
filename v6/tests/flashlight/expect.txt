@@ -1,3 +1,0 @@
-contains lines.txt @ev pickup 14
-contains lines.txt @ev flashlight 0
-contains lines.txt @ev flashlight 1

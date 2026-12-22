@@ -1,8 +1,0 @@
-package site
-
-import "state"
-
-func SiteUnderGeneratorHpSetFon(v f32) {
-	global state.survivalState
-	state.survivalState.area.generator.hp = v
-}

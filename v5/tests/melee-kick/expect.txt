@@ -1,4 +1,0 @@
-contains verdict.txt hits 1 front 1 other 0
-contains lines.txt @ev kick 1
-contains lines.txt @ev melee hit 1
-png kick

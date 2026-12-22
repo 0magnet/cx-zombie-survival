@@ -1,6 +1,0 @@
-package main
-
-// stompKneeRaise is how far the kicking leg is raised at finisher time t.
-func stompKneeRaise(t f32) f32 {
-	return 0.3 + f32.sin(clampF(t / 0.45, 0.0, 1.0) * Pi) * 1.45
-}

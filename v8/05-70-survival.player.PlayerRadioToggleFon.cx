@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerRadioToggleFon() {
-	global state.survivalState
-	state.survivalState.shared.player.radioOut = !state.survivalState.shared.player.radioOut
-}

@@ -1,3 +1,0 @@
-package main
-
-const BusHalfWidth f32 = 1.25

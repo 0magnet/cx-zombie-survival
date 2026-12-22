@@ -1,3 +1,0 @@
-package main
-
-const LadderMax i32 = 16

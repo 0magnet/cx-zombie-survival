@@ -1,4 +1,0 @@
-package state
-
-// survivalState is the one state instance, which main owns (R12).
-var survivalState SurvivalState

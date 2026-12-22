@@ -1,8 +1,0 @@
-package site
-
-import "state"
-
-func SiteCoastBaseLeaveFon() {
-	global state.survivalState
-	state.survivalState.area.story.inBase = false
-}

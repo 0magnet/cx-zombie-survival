@@ -1,8 +1,0 @@
-package npc
-
-import "state"
-
-func NpcSurvivorZSetFon(i i32, v f32) {
-	global state.survivalState
-	state.survivalState.area.survivors[i].z = v
-}

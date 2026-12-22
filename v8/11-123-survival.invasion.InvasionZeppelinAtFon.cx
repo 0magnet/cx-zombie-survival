@@ -1,9 +1,0 @@
-package invasion
-
-import "state"
-
-func InvasionZeppelinAtFon(k i32, x f32, y f32, z f32, yaw f32) {
-	global state.survivalState
-	state.survivalState.area.zeppelins[k] = state.InvasionZeppelin{x: x, y: y, z: z, yaw: yaw, pitch: 0.0, hp: state.InvasionZeppelinHealth, state: state.InvasionZeppelinFly, t: 0.0, bombs: state.InvasionZeppelinBombLoad, speed: 7.5}
-	printf("@ev zeppelin %d\n", k)
-}

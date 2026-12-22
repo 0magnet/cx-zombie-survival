@@ -1,5 +1,0 @@
-package main
-
-// A ladder is where a climber stands, the way the climber faces, the
-// heights of its foot and top, and where the climber steps off at the top.
-var ladderX [16]f32

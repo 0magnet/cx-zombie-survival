@@ -1,3 +1,0 @@
-package main
-
-const SoldierCloseRange f32 = 9.0

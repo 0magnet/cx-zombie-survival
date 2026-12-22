@@ -1,5 +1,0 @@
-open /v8/index.html?scene=47&fps
-wait-eval window.gameReady === true || window.gameExit !== undefined
-wait 2500
-screenshot stairs
-eval-save lines window.gameLines.join("\n")

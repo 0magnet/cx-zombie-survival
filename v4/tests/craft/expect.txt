@@ -1,5 +1,0 @@
-contains lines.txt @ev craft 0
-contains lines.txt @ev craft 1
-contains lines.txt @ev craft 2
-contains lines.txt @ev bandage
-contains state.txt "i7":1

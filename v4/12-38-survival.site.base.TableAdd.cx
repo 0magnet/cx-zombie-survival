@@ -1,5 +1,0 @@
-package main
-
-func tableAdd(x0 f32, z0 f32, w f32, d f32) {
-	solidAdd(x0, z0, w, d, 0.0, 0.9, 0.42, 0.33, 0.22, MaterialWood, KindBox)
-}

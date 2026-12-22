@@ -1,3 +1,0 @@
-package main
-
-const PickupMax i32 = 32

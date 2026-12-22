@@ -1,7 +1,0 @@
-package main
-
-// v6 kinds of prop in the world mesh.
-const KindLattice i32 = 40
-const KindBanner i32 = 41
-const KindBuoy i32 = 42
-const KindRock i32 = 43

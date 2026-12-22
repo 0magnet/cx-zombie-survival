@@ -1,5 +1,0 @@
-package main
-
-func rallyOuterAngle(j i32) f32 {
-	return Pi * 0.14 + i32.f32(j) * (Pi * 1.72 / 23.0)
-}

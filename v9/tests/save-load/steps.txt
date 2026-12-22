@@ -1,7 +1,0 @@
-open /v9/index.html?scene=108&fps
-wait-eval window.gameReady === true || window.gameExit !== undefined
-wait-eval window.gameLines.some(l => l.startsWith("@ev saveload 1 ")) || window.gameExit !== undefined
-wait 1500
-eval-save lines window.gameLines.join("\n")
-eval-save check (() => { const a = window.gameLines.find(l => l.startsWith("@ev saveload 0 ")); const b = window.gameLines.find(l => l.startsWith("@ev saveload 1 ")); return a && b && a.slice(15) === b.slice(15) && !a.includes(" zombies 0 ") && window.gameExit === undefined ? "save and load match" : "differ: " + a + " / " + b; })()
-eval-save stored (localStorage.getItem("untitled-zombie-game-v9-save") || "").length > 0 ? "stored" : "missing"

@@ -1,6 +1,0 @@
-package main
-
-func radioReset() {
-	global radio
-	radio = Radio{channel: RadioSurvivorChannel}
-}

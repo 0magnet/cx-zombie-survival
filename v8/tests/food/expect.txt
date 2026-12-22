@@ -1,3 +1,0 @@
-contains lines.txt @ev pickup 13
-contains lines.txt @ev eat 0
-contains verdict.txt healed

@@ -1,5 +1,0 @@
-contains lines.txt @ev walkway
-contains lines.txt @ev ledgewalk
-contains lines.txt @ev ladder 7
-contains lines.txt @ev ladder top 7
-contains state.txt "py":28,

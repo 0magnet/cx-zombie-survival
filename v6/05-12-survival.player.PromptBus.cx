@@ -1,4 +1,0 @@
-package main
-
-const PromptBusLeave i32 = 12
-const PromptBusFit i32 = 13

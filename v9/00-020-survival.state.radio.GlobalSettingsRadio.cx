@@ -1,8 +1,0 @@
-package state
-
-// The radio shows no direction. On the survivor's channel the call is
-// louder and clearer when the player faces her and weaker with more static
-// when facing away, and distance adds static. The player finds her by
-// turning and walking. The page makes the sound from the two numbers.
-const RadioSurvivorChannel i32 = 3
-const RadioChannels i32 = 4

@@ -1,6 +1,0 @@
-package main
-
-// The workbenches: one at the foot of the tower, one at the hardware
-// store in the outskirts. These are their centers; world.cx and
-// outskirts.cx build them.
-var benchX [2]f32 = [2]f32{-25.0, 160.0}

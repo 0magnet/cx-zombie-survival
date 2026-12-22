@@ -1,2 +1,0 @@
-contains lines.txt @ev soldier warning 0
-contains lines.txt @say Soldier: "watch out for communists"

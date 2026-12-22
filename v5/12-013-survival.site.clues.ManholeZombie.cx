@@ -1,3 +1,0 @@
-package main
-
-const ManholeZombieMax i32 = 2

@@ -1,4 +1,0 @@
-contains lines.txt @ev shot zeppelin 0
-contains lines.txt @ev zeppelin down 0
-contains lines.txt @ev zeppelin bomb 1
-contains lines.txt @ev blast

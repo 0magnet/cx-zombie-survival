@@ -1,5 +1,0 @@
-package main
-
-// particleTime is how long the longest living particle has left, so the
-// loops over all particles are skipped when none is alive.
-var particleTime f32

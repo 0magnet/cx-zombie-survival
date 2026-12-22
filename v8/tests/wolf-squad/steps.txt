@@ -1,5 +1,0 @@
-open /v8/index.html?scene=91&fps
-wait-eval window.gameReady === true || window.gameExit !== undefined
-wait 2500
-screenshot squad
-eval-save lines window.gameLines.join("\n")

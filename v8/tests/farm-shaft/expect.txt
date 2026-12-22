@@ -1,5 +1,0 @@
-contains lines.txt @ev farm destroyed
-contains lines.txt @ev farm shaft up
-contains lines.txt @ev invasion surface
-contains lines.txt @ev zeppelin 0
-contains state.txt "under":0

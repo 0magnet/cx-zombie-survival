@@ -1,2 +1,0 @@
-contains lines.txt @ev zombie ladder 0
-contains lines.txt @ev zombie ladder top 0

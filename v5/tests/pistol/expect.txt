@@ -1,3 +1,0 @@
-contains lines.txt @ev shot
-contains lines.txt @ev pickup ammo
-contains lines.txt Ten pistol rounds.

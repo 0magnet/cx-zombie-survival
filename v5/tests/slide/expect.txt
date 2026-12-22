@@ -1,2 +1,0 @@
-contains lines.txt @ev slide
-contains lines.txt @ev slidekick

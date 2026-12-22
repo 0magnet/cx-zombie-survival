@@ -1,3 +1,0 @@
-contains lines.txt @ev rally fight
-contains lines.txt @ev shot invader
-contains lines.txt @ev invader down

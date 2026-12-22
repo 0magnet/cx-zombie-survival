@@ -1,3 +1,0 @@
-package main
-
-var ladderFaceZ [16]f32

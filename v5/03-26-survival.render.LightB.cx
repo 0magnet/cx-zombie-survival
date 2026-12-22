@@ -1,3 +1,0 @@
-package main
-
-var lightB [96]f32

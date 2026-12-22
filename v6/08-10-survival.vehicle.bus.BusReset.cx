@@ -1,6 +1,0 @@
-package main
-
-func busReset() {
-	global bus
-	bus = Bus{x: 128.0, z: -74.0, yaw: 0.0, engineSent: -1.0, hp: 100.0}
-}

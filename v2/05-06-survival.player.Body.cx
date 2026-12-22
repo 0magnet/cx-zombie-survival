@@ -1,4 +1,0 @@
-package main
-
-const BodyRadius f32 = 0.3
-const BodyHeight f32 = 1.75

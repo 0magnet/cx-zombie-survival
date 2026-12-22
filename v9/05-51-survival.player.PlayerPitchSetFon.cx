@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerPitchSetFon(pitch f32) {
-	global state.survivalState
-	state.survivalState.shared.player.pitch = pitch
-}

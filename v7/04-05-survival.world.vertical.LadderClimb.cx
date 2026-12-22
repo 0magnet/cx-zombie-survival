@@ -1,3 +1,0 @@
-package main
-
-const LadderClimbSpeed f32 = 2.4

@@ -1,2 +1,0 @@
-contains lines.txt @ev soldier shot
-contains lines.txt @sfx rifle

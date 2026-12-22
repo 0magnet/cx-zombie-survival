@@ -1,3 +1,0 @@
-package main
-
-var lightZ [96]f32

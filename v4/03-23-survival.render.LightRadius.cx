@@ -1,3 +1,0 @@
-package main
-
-var lightRadius [96]f32

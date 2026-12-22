@@ -1,8 +1,0 @@
-package render
-
-import "state"
-
-func RenderZombieSkinRFof(i i32) f32 {
-	global state.survivalState
-	return 0.48 + i32.f32(state.survivalState.area.zombies[i].look % 3) * 0.04
-}

@@ -1,6 +1,0 @@
-package main
-
-const PierX0 f32 = 16.0
-const PierX1 f32 = 22.0
-const PierZ1 f32 = 160.0
-const PierTop f32 = 0.5

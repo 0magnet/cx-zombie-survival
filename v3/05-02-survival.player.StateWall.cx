@@ -1,3 +1,0 @@
-package main
-
-const StateWallRun i32 = 3

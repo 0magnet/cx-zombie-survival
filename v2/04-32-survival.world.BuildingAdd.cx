@@ -1,7 +1,0 @@
-package main
-
-// buildingAdd adds a building with a roof slab of its own color.
-func buildingAdd(x0 f32, z0 f32, w f32, d f32, h f32, r f32, g f32, b f32) {
-	solidAdd(x0, z0, w, d, 0.0, h, r, g, b, MaterialFacade, KindBox)
-	decorAdd(x0 + 0.2, z0 + 0.2, w - 0.4, d - 0.4, h, 0.06, 0.3, 0.29, 0.28, MaterialRoof)
-}

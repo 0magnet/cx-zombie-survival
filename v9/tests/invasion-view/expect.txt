@@ -1,3 +1,0 @@
-contains lines.txt @ev mole surfaced 0
-contains lines.txt @ev invader spawn 2
-contains lines.txt @ev zeppelin 0

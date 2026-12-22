@@ -1,2 +1,0 @@
-contains lines.txt @ev kiosk dark
-contains state.txt "under":0

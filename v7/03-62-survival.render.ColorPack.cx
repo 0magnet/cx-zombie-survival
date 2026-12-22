@@ -1,9 +1,0 @@
-package main
-
-func colorPack(r f32, g f32, b f32, material f32) ui32 {
-	var ri i32 = f32.i32(clampF(r, 0.0, 1.0) * 255.0 + 0.5)
-	var gi i32 = f32.i32(clampF(g, 0.0, 1.0) * 255.0 + 0.5)
-	var bi i32 = f32.i32(clampF(b, 0.0, 1.0) * 255.0 + 0.5)
-	var mi i32 = f32.i32(material + 0.5)
-	return i32.ui32(ri + gi * 256 + bi * 65536 + mi * 16777216)
-}

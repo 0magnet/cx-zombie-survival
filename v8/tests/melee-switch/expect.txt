@@ -1,2 +1,0 @@
-contains lines.txt @ev swing cancel 3 0
-contains verdict.txt no melee

@@ -1,7 +1,0 @@
-package world
-
-import "state"
-
-func WorldTreeAddFon(x f32, z f32) {
-	WorldSolidAddFon(x - 0.25, z - 0.25, 0.5, 0.5, 0.0, 5.5, 0.35, 0.25, 0.16, state.RenderMaterialPlain, state.WorldKindTree)
-}

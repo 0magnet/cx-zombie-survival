@@ -1,6 +1,0 @@
-contains lines.txt @ev booth save 0
-contains lines.txt @ev booth wake 0
-contains lines.txt Saved. You will wake here.
-contains check.txt at booth
-contains check.txt ammo kept
-contains check.txt alive

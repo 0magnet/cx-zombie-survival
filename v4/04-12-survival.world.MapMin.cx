@@ -1,4 +1,0 @@
-package main
-
-const MapMinX f32 = -88.0
-const MapMinZ f32 = -88.0

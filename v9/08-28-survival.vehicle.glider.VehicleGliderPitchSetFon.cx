@@ -1,8 +1,0 @@
-package vehicle
-
-import "state"
-
-func VehicleGliderPitchSetFon(v f32) {
-	global state.survivalState
-	state.survivalState.area.glider.pitch = v
-}

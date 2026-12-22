@@ -1,8 +1,0 @@
-package npc
-
-import "state"
-
-func NpcZombieArmRightLoseFon(i i32) {
-	global state.survivalState
-	state.survivalState.area.zombies[i].armRight = false
-}

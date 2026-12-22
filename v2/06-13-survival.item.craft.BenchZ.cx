@@ -1,3 +1,0 @@
-package main
-
-var benchZ [2]f32 = [2]f32{-17.65, 8.25}

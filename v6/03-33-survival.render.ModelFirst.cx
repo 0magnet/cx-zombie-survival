@@ -1,3 +1,0 @@
-package main
-
-var modelFirst [64]i32

@@ -1,4 +1,0 @@
-contains lines.txt @ev order 1 1
-contains lines.txt @ev order 1 0
-contains lines.txt The girl boss plants her feet and stays.
-contains lines.txt The girl boss comes right after you.

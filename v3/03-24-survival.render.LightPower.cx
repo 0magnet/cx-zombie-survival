@@ -1,3 +1,0 @@
-package main
-
-var lightPower [96]f32

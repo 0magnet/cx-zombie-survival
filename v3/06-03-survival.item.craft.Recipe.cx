@@ -1,4 +1,0 @@
-package main
-
-const RecipeBandage i32 = 0
-const RecipeCount i32 = 3

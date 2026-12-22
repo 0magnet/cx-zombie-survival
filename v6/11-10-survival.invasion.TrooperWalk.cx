@@ -1,3 +1,0 @@
-package main
-
-const TrooperWalkFrames i32 = 8

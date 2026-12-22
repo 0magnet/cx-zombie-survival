@@ -1,9 +1,0 @@
-package main
-
-const MoleMax i32 = 3
-const MoleHealth f32 = 280.0
-const MoleNone i32 = 0
-const MoleDig i32 = 1
-const MoleRise i32 = 2
-const MoleDrive i32 = 3
-const MoleWreck i32 = 4

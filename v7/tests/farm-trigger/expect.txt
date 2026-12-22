@@ -1,3 +1,0 @@
-contains lines.txt @ev farm destroyed
-contains lines.txt @music battle
-png trigger

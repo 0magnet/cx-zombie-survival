@@ -1,8 +1,0 @@
-package player
-
-import "state"
-
-func PlayerForwardXFof() f32 {
-	global state.survivalState
-	return f32.sin(state.survivalState.shared.player.yaw)
-}

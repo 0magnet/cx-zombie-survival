@@ -1,7 +1,0 @@
-package math
-
-// easeF is a smooth step from 0 to 1 of t between start and end.
-func MathEaseFof(t f32, start f32, end f32) f32 {
-	u := MathClampFof((t - start) / (end - start), 0.0, 1.0)
-	return u * u * (3.0 - 2.0 * u)
-}

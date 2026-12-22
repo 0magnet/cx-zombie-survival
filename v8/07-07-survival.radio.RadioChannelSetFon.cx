@@ -1,8 +1,0 @@
-package radio
-
-import "state"
-
-func RadioChannelSetFon(v i32) {
-	global state.survivalState
-	state.survivalState.shared.radio.channel = v
-}

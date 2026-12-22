@@ -1,3 +1,0 @@
-contains lines.txt @ev story command room
-contains lines.txt @ev lenin line 0
-contains lines.txt NEEDS SYNTH 0012

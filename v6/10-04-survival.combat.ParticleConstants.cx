@@ -1,3 +1,0 @@
-package main
-
-const ParticleMax i32 = 120

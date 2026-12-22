@@ -1,4 +1,0 @@
-package main
-
-const OrderFollow i32 = 0
-const OrderStay i32 = 1

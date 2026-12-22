@@ -1,8 +1,0 @@
-package site
-
-import "state"
-
-func SiteUnderGeneratorBrokenSetFon(v bool) {
-	global state.survivalState
-	state.survivalState.area.generator.broken = v
-}

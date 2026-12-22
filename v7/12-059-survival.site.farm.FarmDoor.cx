@@ -1,4 +1,0 @@
-package main
-
-const FarmDoorX f32 = 171.0
-const FarmDoorZ f32 = 56.9

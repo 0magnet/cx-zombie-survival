@@ -1,8 +1,0 @@
-package item
-
-import "state"
-
-func ItemCraftCountSetFon(kind i32, n i32) {
-	global state.survivalState
-	state.survivalState.shared.inventory[kind] = n
-}

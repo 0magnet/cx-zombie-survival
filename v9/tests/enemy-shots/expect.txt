@@ -1,4 +1,0 @@
-contains lines.txt @ev invader shot
-contains lines.txt @ev invader hit
-contains check.txt ahead ok
-contains check.txt left ok

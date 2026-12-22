@@ -1,7 +1,0 @@
-package main
-
-func bannerStyleSet(sides i32, cheap bool) {
-	global bannerSides, bannerCheap
-	bannerSides = sides
-	bannerCheap = cheap
-}

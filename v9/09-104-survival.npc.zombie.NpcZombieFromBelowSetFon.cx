@@ -1,8 +1,0 @@
-package npc
-
-import "state"
-
-func NpcZombieFromBelowSetFon(i i32, v bool) {
-	global state.survivalState
-	state.survivalState.area.zombies[i].fromBelow = v
-}

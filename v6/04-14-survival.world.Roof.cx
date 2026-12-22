@@ -1,4 +1,0 @@
-package main
-
-// The roof of the start tower.
-const RoofHeight f32 = 60.0

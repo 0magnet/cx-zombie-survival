@@ -1,3 +1,0 @@
-contains lines.txt @ev base enter
-contains lines.txt @ev invader guard
-png tunnel

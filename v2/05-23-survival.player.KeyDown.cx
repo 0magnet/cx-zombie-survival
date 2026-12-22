@@ -1,6 +1,0 @@
-package main
-
-func keyDown(k i32) bool {
-	global input
-	return input.keysNow[k]
-}

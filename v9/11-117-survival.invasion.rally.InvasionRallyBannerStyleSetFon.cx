@@ -1,9 +1,0 @@
-package invasion
-
-import "state"
-
-func InvasionRallyBannerStyleSetFon(sides i32, cheap bool) {
-	global state.survivalState
-	state.survivalState.area.bannerSides = sides
-	state.survivalState.shared.bannerCheap = cheap
-}

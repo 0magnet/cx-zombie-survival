@@ -1,5 +1,0 @@
-open /v7/index.html?scene=94&fps
-wait-eval window.gameReady === true || window.gameExit !== undefined
-wait 3500
-screenshot statue
-eval-save lines window.gameLines.join("\n")

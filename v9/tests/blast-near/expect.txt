@@ -1,2 +1,0 @@
-contains lines.txt @ev blast 125 -2 3
-contains lines.txt @ev blast light 33

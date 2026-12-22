@@ -1,9 +1,0 @@
-package player
-
-import "state"
-
-// PlayerUnderSetFon says whether the player is below the street.
-func PlayerUnderSetFon(under bool) {
-	global state.survivalState
-	state.survivalState.shared.player.under = under
-}
