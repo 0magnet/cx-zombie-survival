@@ -8,6 +8,7 @@ func busLeave() {
 		return
 	}
 	bus.mounted = false
+	companionsUnseat()
 	bus.speed = 0.0
 	printf("@engine 0\n")
 	bus.engineSent = 0.0

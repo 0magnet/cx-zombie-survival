@@ -1,0 +1,3 @@
+package main
+
+const SceneMoleKill i32 = 74

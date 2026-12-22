@@ -1,0 +1,8 @@
+package main
+
+// invasionBuild keeps a light for the flash of each blast.
+func invasionBuild() {
+	global invasion, lightCount
+	invasion.blastLight = lightCount
+	lightAdd(0.0, -200.0, 0.0, 18.0, 1.0, 0.6, 0.25, 0.0)
+}

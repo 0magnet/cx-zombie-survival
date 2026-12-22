@@ -1,0 +1,93 @@
+package main
+
+func moleUpdate(k i32, dt f32) {
+	global moles, player
+	moles[k].t = moles[k].t + dt
+	moles[k].hitFlash = f32.max(0.0, moles[k].hitFlash - dt)
+	var s i32 = moles[k].state
+	var x f32 = moles[k].x
+	var z f32 = moles[k].z
+	var dx f32 = player.x - x
+	var dz f32 = player.z - z
+	var d f32 = lengthXZ(dx, dz)
+	if s == MoleWreck {
+		moles[k].dirtWait = moles[k].dirtWait - dt
+		if moles[k].dirtWait <= 0.0 && moles[k].t < 20.0 && d < 60.0 {
+			moles[k].dirtWait = 0.25
+			particleAdd(x + randomBetween(-0.6, 0.6), 1.6, z + randomBetween(-0.6, 0.6), randomBetween(-0.3, 0.3), 3.0, randomBetween(-0.3, 0.3), 0.9, 0.35, 0.12, 0.11, 0.1, MaterialPlain)
+		}
+		return
+	}
+	if d > 110.0 {
+		moles[k].state = MoleNone
+		return
+	}
+	moles[k].drill = moles[k].drill + dt * 14.0
+	if s == MoleDig || s == MoleRise {
+		moles[k].dirtWait = moles[k].dirtWait - dt
+		if moles[k].dirtWait <= 0.0 {
+			moles[k].dirtWait = 0.12
+			particleAdd(x + randomBetween(-1.4, 1.4), 0.2, z + randomBetween(-1.4, 1.4), randomBetween(-2.5, 2.5), randomBetween(3.0, 6.0), randomBetween(-2.5, 2.5), 1.0, randomBetween(0.15, 0.3), 0.3, 0.22, 0.14, MaterialPlain)
+		}
+		if d < 45.0 {
+			player.shake = f32.max(player.shake, 1.0 - d / 45.0)
+		}
+	}
+	if s == MoleDig {
+		if moles[k].t > 2.0 {
+			moles[k].state = MoleRise
+			moles[k].t = 0.0
+		}
+		return
+	}
+	if s == MoleRise {
+		var u f32 = clampF(moles[k].t / 1.6, 0.0, 1.0)
+		moles[k].y = -3.4 + 3.4 * u
+		moles[k].pitch = -0.9 * (1.0 - u)
+		if u >= 1.0 {
+			moles[k].state = MoleDrive
+			moles[k].t = 0.0
+			moles[k].y = 0.0
+			moles[k].pitch = 0.0
+			printf("@sfx clang\n")
+			printf("@ev mole surfaced %d\n", k)
+			// the hatch opens and two soldiers climb out
+			var fx f32 = f32.sin(moles[k].yaw)
+			var fz f32 = f32.cos(moles[k].yaw)
+			var j i32
+			for j = 0; j < 2; j++ {
+				var side f32 = i32.f32(j * 2 - 1) * 2.4
+				var tx f32 = x + fz * side - fx * 1.5
+				var tz f32 = z - fx * side - fz * 1.5
+				if solidAt(tx, tz, 0.3, 0.05, 1.8) < 0 {
+					trooperAdd(tx, tz)
+				}
+			}
+		}
+		return
+	}
+	// drive at the player and stop to shell from range
+	if player.under || player.state == StateDead {
+		return
+	}
+	var want f32 = yawToward(dx, dz)
+	moles[k].yaw = turnToward(moles[k].yaw, want, dt * 0.9)
+	if d > 14.0 && f32.abs(angleWrap(want - moles[k].yaw)) < 0.8 {
+		var fx f32 = f32.sin(moles[k].yaw)
+		var fz f32 = f32.cos(moles[k].yaw)
+		nx, nz, blocked := bodyMove(x, z, fx * 3.2 * dt, fz * 3.2 * dt, 1.0, 0.0, 2.4, StepHeight)
+		moles[k].x = nx
+		moles[k].z = nz
+		if blocked {
+			moles[k].yaw = angleWrap(moles[k].yaw + 0.8 * dt)
+		}
+	}
+	moles[k].shotWait = moles[k].shotWait - dt
+	if moles[k].shotWait <= 0.0 && d < 42.0 {
+		moles[k].shotWait = 5.0
+		if lineClear(x, 2.4, z, player.x, player.z) {
+			shellFire(x, 2.6, z, player.x + randomBetween(-2.5, 2.5), player.z + randomBetween(-2.5, 2.5))
+			printf("@ev mole shell %d\n", k)
+		}
+	}
+}

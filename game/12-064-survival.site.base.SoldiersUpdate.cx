@@ -1,0 +1,20 @@
+package main
+
+func soldiersUpdate(dt f32) {
+	global soldiers, soldierCount, player, soldierLineWait, soldierCandidateWait
+	soldierLineWait = soldierLineWait - dt
+	if player.under || lengthXZ(player.x - BaseCenterX, player.z - BaseCenterZ) > 90.0 {
+		return
+	}
+	soldierCandidateWait = soldierCandidateWait - dt
+	if soldierCandidateWait <= 0.0 {
+		soldierCandidateWait = 0.3
+		soldierCandidatesFind()
+	}
+	var s i32
+	for s = 0; s < soldierCount; s++ {
+		if !soldiers[s].down {
+			soldierThink(s, dt)
+		}
+	}
+}

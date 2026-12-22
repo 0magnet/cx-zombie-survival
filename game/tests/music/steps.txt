@@ -1,0 +1,6 @@
+open /v5/index.html?scene=0&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+wait 300
+eval musicRender(8).then((r) => { window.musicResult = JSON.stringify({loud: r.peak > 0.1, clean: r.peak < 1.0, steady: r.quietest > 0.005, bars: r.bars, peak: r.peak, rms: r.rms, quietest: r.quietest}); }); "ok"
+wait-eval window.musicResult !== undefined
+eval-save music window.musicResult

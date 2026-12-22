@@ -1,0 +1,16 @@
+package main
+
+type Invasion struct {
+	on bool
+	time f32
+	squadWait f32
+	moleWait f32
+	zeppelinWait f32
+	tremorWait f32
+	lineWait f32
+	surfaced bool
+	kills i32
+	blastLight i32
+	blastGlow f32
+	blasts i32
+}

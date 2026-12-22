@@ -1,3 +1,4 @@
 package main
 
 const SceneZombieLadder i32 = 27
+const SceneZombieWake i32 = 70

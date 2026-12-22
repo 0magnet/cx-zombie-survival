@@ -2,7 +2,7 @@ package main
 
 func busDoorNear() bool {
 	global bus
-	if bus.mounted {
+	if bus.mounted || bus.wrecked {
 		return false
 	}
 	var dx f32 = busPointX(2.6, -2.0)

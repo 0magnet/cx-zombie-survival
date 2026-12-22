@@ -7,7 +7,7 @@ func survivorTargetable(i i32) bool {
 	if survivorDormant(i) {
 		return false
 	}
-	if survivors[i].hp <= 0.0 {
+	if survivors[i].hp <= 0.0 || survivors[i].riding {
 		return false
 	}
 	return survivors[i].found || survivors[i].kind == SurvivorGirlBoss

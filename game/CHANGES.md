@@ -1,128 +1,102 @@
-# v4 changes
+# v5 changes
 
-v4 is a copy of v3 changed in place. v1, v2 and v3 stay as they were.
+v5 is a copy of v4 changed in place. v1 to v4 stay as they were.
 
-Synth split the rest of the story over v4, v5 and v6 and asked for an
-improvement loop between versions (6712). v4 holds the clue trail, the
-Army base with its soldiers and food, the battle bus with its first
-upgrade, and the first metro station and sewer with the flashlight and
-one zombie generator. The farm, the trigger, the rock track and the
-invasion are v5. The coast, the oil rig, the secret base, the Lenin
-figure and the ending are v6. Each change below has a task file in
-`tasks/` at the repo root.
+v5 holds the zombie farm in the sewers, the trigger, the rock battle
+track and the open invasion (6670, 6672). The coast, the oil rig, the
+secret base, the Lenin figure and the ending are v6. Each change below
+has a task file in `tasks/` at the repo root.
 
-Everything is original. Texts Synth has not written yet are placeholders
-and each has a "needs Synth" task.
+Everything is original: the names, the models, the sounds and the music.
+Texts Synth has not written yet are placeholders and each has a "needs
+Synth" task.
 
-## The clue trail (task 00013)
+## The zombie farm (task 00034)
 
-- Five clues, read with E: a burst manhole in the city that zombies climb
-  out of every 30 s, a sunken lawn in the outskirts that shakes the
-  ground when the player comes near, the seismograph in the base's
-  command tent, a bore hole in the metro station that goes down further,
-  and the maker's plate on the zombie generator.
-- The HUD counts the clues found. The clue texts are placeholders (task
-  00016).
-- Breaking the generator stops the manhole zombies.
+- A hall south of the v4 sewer, behind a blast door by the plank bridge.
+  The door is sealed while the zombie generator runs and opens when the
+  player breaks it.
+- Inside: two rows of glowing glass vats that grow zombies, three red
+  feed tanks at the far end and a service shaft with a ladder up to a
+  hatch on the lawns. While the farm runs a vat lets out a zombie every
+  8 s, up to four at a time.
+- Melee and the pistol break the feed tanks. The HUD counts the tanks
+  left.
 
-## The Army base (task 00014)
+## The trigger and the rock track (task 00035)
 
-- A fenced base south of the outskirts road: barbed wire with a gate and
-  a boom, a broken corner where zombies got in, sandbags, a guard tower
-  with a ladder and a searchlight, a command tent with the seismograph, a
-  mess tent, a supply hut, and a motor pool with a truck, a jeep, a tool
-  rack and a workbench.
-- Five soldiers in olive drab at their posts. They shoot zombies that
-  chase within 24 m, or any zombie within 9 m, when they have a clear
-  line, and say Synth's four lines from 6668. They ignore the player
-  (task 00020 asks Synth what they should do).
-- Food: canned food in the mess tent and in the city. V eats a can, which
-  heals 30 over five seconds. The labels are placeholders (task 00017).
-- The flashlight lies in the supply hut. L turns it on and off.
+- Breaking the third tank destroys the farm: the vats go dark, the lights
+  turn to a red alarm flicker, the hall shakes and the invasion starts.
+- A rock battle track made in code with WebAudio in `game.js`: a
+  distorted power chord riff in E minor at 152 beats a minute, bass,
+  drums and a lead, 16 bars that loop. It starts when the farm falls and
+  keeps playing.
+- New sounds made the same way: blasts, falling bomb whistles, tank
+  cannon and the invaders' shouts.
 
-## The battle bus (task 00015)
+## The invasion (tasks 00036, 00037, 00038)
 
-- A 1950s school bus in the motor pool. E at its door gets in. W drives,
-  S brakes and reverses, A D steer, the mouse looks around the cab, E
-  gets out.
-- It runs zombies down above walking pace and pushes them aside below
-  it. It stops at walls and fences.
-- Standing still or crawling, zombies at its sides reach in through the
-  windows and hurt the driver.
-- The first upgrade: two steel sheets and a box of bolts (both in the
-  base) make window plates at a workbench. E at the bus door bolts them
-  on: steel over the side windows with a slit to see through and a grille
-  over the windshield. Zombies then only bang on steel.
+- Once the farm is down the surface is at war around wherever the player
+  is (task 00042 asks Synth whether it should cover the whole map). Below
+  the street the player feels tremors.
+- Foot soldiers in squads of three: long brown greatcoats, tall fur hats
+  with a red star, red sashes. They close in, stop and fire. A downed one
+  drops four pistol rounds. Their shouts are placeholders (task 00040).
+- Mole tanks dig up through the ground: the earth heaves and shakes for
+  two seconds, a squat tank with a huge turning drill noses out, two
+  soldiers climb out, and it drives at the player and lobs shells.
+- Zeppelins in red with the hammer and sickle on their sides (6672) fly
+  over and drop bombs. Five pistol hits set one on fire and it crashes
+  and blows up.
+- Blasts hurt the player, the bus, zombies and invaders alike. The Army
+  soldiers at the base shoot invaders too.
+- Each kind has a near and a far look so the invasion stays playable
+  (task 00039).
 
-## Below the street (task 00018)
+## Fixes from the v4 review
 
-- A metro kiosk in the city leads down. Without a flashlight the player
-  will not go; with it, the stairs lead to a station.
-- The station: a tiled platform with the station's name on enamel
-  boards (a placeholder, task 00019), a stopped train, columns, benches, a
-  few dim bulbs and the bore hole.
-- A corridor leads to a sewer: a channel of water with walkways on both
-  sides, a bridge, pipes, and a chamber at the end with the zombie
-  generator.
-- It is dark. The moon and the sky are gone, the ambient light drops to
-  almost nothing, and the flashlight throws a cone of light 18 m ahead.
-- The generator makes a zombie every 9 s while it runs, up to three at a
-  time. Melee and the pistol break it (300 health). Broken, its light
-  goes out.
-
-## Fixes
-
-- The stomp finisher's knee kick now shows: the camera looks down at the
-  knee and the foot comes up into the view (task 00001).
-- The slide's contact kick no longer hits through walls (task 00002).
-- The finisher holds the zombie, and the stomp steps the player, short of
-  a wall instead of into it (task 00004).
-- `finisher-death` and `finisher-late-death` wait on the game's state
-  instead of fixed times, so they pass on a busy machine (task 00003).
-- A full solid list no longer flips the wrong solid when a decoration or
-  a gable is added (`solidLastSet`, review findings section 2). The list
-  grew from 420 to 960 solids for the base and the underground.
+- 00005: idle zombies near the player think every other frame and the
+  crowd push runs on every other frame.
+- 00023: HUD positions round instead of truncating.
+- 00024: a sleeping zombie wakes for survivors and soldiers near it, not
+  only for the player.
+- 00025: the glider prompt says that the first E pours the fuel and the
+  second flies.
+- 00026: the girl boss charges only a zombie the player can see, or one
+  within arm's length; the 26 m home leash is gone.
+- 00028: following companions take seats in the bus and come along down
+  and up the station stairs and the farm shaft.
+- 00029: the guard tower searchlight hangs below the platform so it no
+  longer fills the view from the tower.
+- 00030: the finisher scenes print the held zombie and the finisher-death
+  test checks the release against it.
+- 00031: `@hud` lines no longer fill the test log, `@perf` lines have
+  their own list, and the log holds 4000 lines.
+- 00032: soldiers share one list of zombies near the base, refreshed every
+  0.3 s; soldiers far from the player look less often and draw simpler.
+- 00033 (part): the bus has 100 health, the window plates halve damage,
+  and a wrecked bus throws the driver out. Fuel and upgrades wait on
+  task 00021.
 
 ## Scenes
 
-| N | scene |
-|---|---|
-| 37 | the base gate, a zombie inside comes at the soldiers |
-| 38 | a can of food in the mess tent, at half health |
-| 39 | the flashlight in the supply hut |
-| 40 | the seismograph |
-| 41 | the burst manhole, a zombie climbs out |
-| 42 | walking up to the sunken lawn, the ground shakes |
-| 43 | at the bus door, a zombie on the road ahead |
-| 44 | at the bus door with window plates, a zombie at the side |
-| 45 | at the bus door, no plates, a zombie at the side |
-| 46 | the base workbench with two steel sheets and bolts |
-| 47 | the metro kiosk with a flashlight |
-| 48 | the metro kiosk without one |
-| 49 | at the generator with the axe |
-| 50 | the whole clue trail, step by step, to the broken generator |
-| 51 | sliding at the alley wall, a zombie behind it |
-| 52 | a stomp finisher against the alley wall |
-| 53, 54, 56 | the base, the station and the plated bus, for screenshots |
-| 55 | the generator makes a zombie |
-
-Each has a test in `v4/tests/`, as does `stomp-kick-view` on scene 19.
-
-## Frame rate
-
-Measured in headless Brave on the GPU, v3 and v4 run one after the other
-on the same scenes, 12 s each, average of the `@perf` samples:
-
-| scene | v3 fps | v4 fps |
-|---|---|---|
-| 0, the roof | 34.7 | 39.7 |
-| 7, the street | 22.4 | 21.0 |
-| 29, the night street | 26.2 | 24.7 |
-| 30, the rooftops | 37.5 | 36.5 |
-| 53, the base | | 30.6 |
-| 54, the metro station | | 58.2 |
-| 49, the generator | | 59.8 |
-| 56, the plated bus | | 45.8 |
-
-One run each, so a few fps either way is noise. The zombie update is still
-the largest cost in the city (task 00005).
+| Scene | What it sets up |
+| --- | --- |
+| 57 | at the sealed farm door, the generator still running |
+| 58 | inside the farm with an axe, to break the tanks and climb out |
+| 59 | a view of the running farm |
+| 60 | the invasion on the outskirts avenue |
+| 61 | a mole tank digging up near the player |
+| 62 | a zeppelin low in the pistol sights, a second one coming |
+| 63 | a squad down the road and one soldier in front of the player |
+| 64 | at the foot of the shaft after the farm has blown |
+| 65 | on the guard tower platform looking out |
+| 66, 67 | a companion and the bus, a companion and the station stairs |
+| 68 | the invasion in the city |
+| 69 | invaders inside the Army base gate |
+| 70 | a sleeping zombie beside a companion told to stay |
+| 71 | the girl boss with one zombie in view and a nearer one behind |
+| 72 | the bus under bombs |
+| 73 | the walk from the broken generator into the farm |
+| 74 | the player with an axe next to a surfaced mole tank |
+| 75 | the invasion on the avenue in full view, for screenshots |

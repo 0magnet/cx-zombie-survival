@@ -13,6 +13,7 @@ const scene = params.get("scene") || "0";
 const slow = params.get("slow") || "1";
 window.gameLines = [];
 window.gameState = {};
+window.gamePerfLines = [];
 
 // Pointer lock: the glfw shim of cx reads offsetX and offsetY of a mouse
 // move. While the pointer is locked those stop changing, so a capture
@@ -176,6 +177,234 @@ const sounds = {
 	glass: () => { noiseBurst(0.3, 5000, 0.5, "highpass"); tone(2600, 1800, 0.15, 0.12, "triangle"); },
 	eat: () => { [0, 0.2, 0.4].forEach((d) => setTimeout(() => noiseBurst(0.08, 700, 0.25, "bandpass"), d * 1000)); },
 	soldier: () => shout([[140, 500, 1200], [130, 600, 1000], [150, 450, 1500], [125, 550, 1100]]),
+	// v5: the invasion
+	blast: () => { noiseBurst(1.6, 160, 1.0); noiseBurst(0.4, 1200, 0.5); tone(70, 28, 1.2, 0.7, "sawtooth"); },
+	whistle: () => tone(1500, 380, 1.6, 0.12, "sine"),
+	cannon: () => { noiseBurst(0.6, 500, 0.9); tone(90, 35, 0.4, 0.6, "square"); },
+	invader: () => shout([[105, 450, 900], [95, 520, 1000], [115, 400, 800], [90, 600, 1100], [120, 500, 950]]),
+};
+
+// The rock battle track of the invasion, original, made here in code: a
+// distorted guitar riff in E minor at 152 beats a minute, a bass that
+// follows it, drums, and a lead line in the second half. 16 bars loop.
+const musicBeat = 60 / 152;
+const musicBar = musicBeat * 4;
+// Each bar of the riff is 8 eighth notes, semitones above low E, -1 rests.
+const musicRiff = [
+	[0, 0, -1, 0, 3, -1, 0, 5], [0, 0, -1, 0, 7, 5, 3, 2],
+	[0, 0, -1, 0, 3, -1, 0, 5], [8, 8, 7, 7, 5, 5, 3, 2],
+	[0, 0, -1, 0, 3, -1, 0, 5], [0, 0, -1, 0, 7, 5, 3, 2],
+	[0, 0, -1, 0, 3, -1, 0, 5], [10, 10, 10, 10, 12, 12, 12, 12],
+	[3, 3, 3, 3, 3, 3, 3, 3], [10, 10, 10, 10, 10, 10, 10, 10], [0, 0, 0, 0, 0, 0, 0, 0], [8, 8, 8, 8, 7, 7, 7, 7],
+	[3, 3, 3, 3, 3, 3, 3, 3], [10, 10, 10, 10, 10, 10, 10, 10], [0, 0, 0, 0, 0, 0, 0, 0], [12, 12, 10, 10, 7, 7, 5, 5],
+];
+// The lead over bars 8 to 15: [eighth, semitones above E4, eighths long].
+const musicLead = [
+	[[0, 7, 2], [2, 10, 2], [4, 12, 3], [7, 10, 1]], [[0, 7, 4], [4, 5, 2], [6, 3, 2]],
+	[[0, 0, 3], [3, 3, 1], [4, 5, 2], [6, 7, 2]], [[0, 8, 2], [2, 7, 2], [4, 5, 2], [6, 3, 2]],
+	[[0, 15, 2], [2, 14, 2], [4, 12, 3], [7, 10, 1]], [[0, 12, 4], [4, 10, 2], [6, 7, 2]],
+	[[0, 7, 2], [2, 10, 2], [4, 12, 2], [6, 15, 2]], [[0, 12, 4], [4, 7, 4]],
+];
+
+// musicVoices builds the instruments on a context: a distortion for the
+// guitars, a low pass for the bass, and noise for the drums.
+function musicVoices(ctx, dest) {
+	// a compressor keeps the mix under full scale
+	const out = ctx.createDynamicsCompressor();
+	out.threshold.value = -14;
+	out.ratio.value = 8;
+	out.attack.value = 0.003;
+	const trim = ctx.createGain();
+	trim.gain.value = 0.7;
+	out.connect(trim).connect(dest);
+	const curve = new Float32Array(1024);
+	for (let i = 0; i < curve.length; i++) {
+		const x = i / (curve.length - 1) * 2 - 1;
+		curve[i] = Math.tanh(x * 6) * 0.9;
+	}
+	const drive = ctx.createWaveShaper();
+	drive.curve = curve;
+	drive.oversample = "2x";
+	const cab = ctx.createBiquadFilter();
+	cab.type = "lowpass";
+	cab.frequency.value = 3200;
+	const guitar = ctx.createGain();
+	guitar.gain.value = 0.22;
+	drive.connect(cab).connect(guitar).connect(out);
+	const bass = ctx.createBiquadFilter();
+	bass.type = "lowpass";
+	bass.frequency.value = 420;
+	const bassGain = ctx.createGain();
+	bassGain.gain.value = 0.5;
+	bass.connect(bassGain).connect(out);
+	const drums = ctx.createGain();
+	drums.gain.value = 0.8;
+	drums.connect(out);
+	const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+	const d = noise.getChannelData(0);
+	for (let i = 0; i < d.length; i++) {
+		d[i] = Math.random() * 2 - 1;
+	}
+	return {ctx, drive, bass, drums, noise};
+}
+
+function musicHz(semitones, base) {
+	return base * Math.pow(2, semitones / 12);
+}
+
+// musicNote plays one oscillator note into a node with a short envelope.
+function musicNote(mv, into, type, hz, t, length, volume) {
+	const o = mv.ctx.createOscillator();
+	o.type = type;
+	o.frequency.setValueAtTime(hz, t);
+	const g = mv.ctx.createGain();
+	g.gain.setValueAtTime(0, t);
+	g.gain.linearRampToValueAtTime(volume, t + 0.005);
+	g.gain.setTargetAtTime(volume * 0.6, t + 0.02, length * 0.3);
+	g.gain.setTargetAtTime(0, t + length, 0.02);
+	o.connect(g).connect(into);
+	o.start(t);
+	o.stop(t + length + 0.15);
+	return o;
+}
+
+function musicDrum(mv, t, kind) {
+	const ctx = mv.ctx;
+	if (kind === "kick") {
+		const o = ctx.createOscillator();
+		o.frequency.setValueAtTime(150, t);
+		o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+		const g = ctx.createGain();
+		g.gain.setValueAtTime(1.0, t);
+		g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+		o.connect(g).connect(mv.drums);
+		o.start(t);
+		o.stop(t + 0.3);
+		return;
+	}
+	const src = ctx.createBufferSource();
+	src.buffer = mv.noise;
+	const f = ctx.createBiquadFilter();
+	const g = ctx.createGain();
+	let length = 0.05;
+	let volume = 0.18;
+	if (kind === "snare") {
+		f.type = "bandpass";
+		f.frequency.value = 1900;
+		length = 0.18;
+		volume = 0.7;
+		musicNote(mv, mv.drums, "triangle", 190, t, 0.06, 0.35);
+	} else if (kind === "crash") {
+		f.type = "highpass";
+		f.frequency.value = 4000;
+		length = 1.4;
+		volume = 0.3;
+	} else {
+		f.type = "highpass";
+		f.frequency.value = 7500;
+	}
+	g.gain.setValueAtTime(volume, t);
+	g.gain.exponentialRampToValueAtTime(0.001, t + length);
+	src.connect(f).connect(g).connect(mv.drums);
+	src.start(t, Math.random() * 0.5);
+	src.stop(t + length + 0.05);
+}
+
+// musicBarPlay schedules bar n of the loop at time t.
+function musicBarPlay(mv, t, n) {
+	const bar = n % musicRiff.length;
+	const eighth = musicBeat / 2;
+	const riff = musicRiff[bar];
+	const chorus = bar >= 8;
+	riff.forEach((semi, k) => {
+		const at = t + k * eighth;
+		if (semi >= 0) {
+			const hz = musicHz(semi, 82.41);
+			const length = chorus ? eighth * 0.95 : eighth * 0.55;
+			// a power chord: root, fifth and octave, two detuned saws
+			[1, 1.5, 2].forEach((ratio) => {
+				musicNote(mv, mv.drive, "sawtooth", hz * ratio * 1.003, at, length, 0.12);
+				musicNote(mv, mv.drive, "sawtooth", hz * ratio * 0.997, at, length, 0.12);
+			});
+			musicNote(mv, mv.bass, "sawtooth", hz / 2, at, eighth * 0.8, 0.5);
+		}
+		musicDrum(mv, at, "hat");
+	});
+	for (let beat = 0; beat < 4; beat++) {
+		const at = t + beat * musicBeat;
+		musicDrum(mv, at, beat % 2 === 0 ? "kick" : "snare");
+		if (!chorus && beat === 3) {
+			musicDrum(mv, at + eighth, "kick");
+		}
+	}
+	if (bar % 8 === 0) {
+		musicDrum(mv, t, "crash");
+	}
+	if (chorus) {
+		(musicLead[bar - 8] || []).forEach(([at, semi, length]) => {
+			const o = musicNote(mv, mv.drive, "square", musicHz(semi, 329.63), t + at * eighth, length * eighth * 0.95, 0.1);
+			o.detune.setValueAtTime(0, t + at * eighth);
+			o.detune.linearRampToValueAtTime(18, t + (at + length) * eighth);
+		});
+	}
+}
+
+// The live track: a scheduler keeps half a second of bars queued ahead.
+let music = null;
+window.gameMusic = "";
+window.musicBars = 0;
+function musicSet(name) {
+	window.gameMusic = name;
+	if (name === "battle" && audio && !music) {
+		const out = audio.ctx.createGain();
+		out.gain.value = 0.55;
+		out.connect(audio.master);
+		music = {mv: musicVoices(audio.ctx, out), out, next: audio.ctx.currentTime + 0.1, bar: 0};
+		music.timer = setInterval(() => {
+			while (music && music.next < audio.ctx.currentTime + 0.5) {
+				musicBarPlay(music.mv, music.next, music.bar);
+				music.next += musicBar;
+				music.bar++;
+				window.musicBars = music.bar;
+			}
+		}, 100);
+	} else if (name !== "battle" && music) {
+		clearInterval(music.timer);
+		music.out.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.3);
+		music = null;
+	}
+}
+
+// musicRender renders seconds of the track without a speaker, for the
+// tests: it reports the peak and the loudness of what it made.
+window.musicRender = async (seconds) => {
+	const rate = 22050;
+	const oc = new OfflineAudioContext(1, Math.ceil(rate * seconds), rate);
+	const mv = musicVoices(oc, oc.destination);
+	let bars = 0;
+	for (let t = 0; t < seconds; t += musicBar) {
+		musicBarPlay(mv, t, bars);
+		bars++;
+	}
+	const buffer = await oc.startRendering();
+	const data = buffer.getChannelData(0);
+	let peak = 0;
+	let sum = 0;
+	for (let i = 0; i < data.length; i++) {
+		peak = Math.max(peak, Math.abs(data[i]));
+		sum += data[i] * data[i];
+	}
+	// loudness per half second, to show the track does not go silent
+	const parts = [];
+	const step = Math.floor(rate / 2);
+	for (let s = 0; s + step <= data.length; s += step) {
+		let p = 0;
+		for (let i = s; i < s + step; i++) {
+			p += data[i] * data[i];
+		}
+		parts.push(Math.sqrt(p / step));
+	}
+	return {peak, rms: Math.sqrt(sum / data.length), bars, quietest: Math.min(...parts)};
 };
 
 // shout says a line as a voice: each syllable is a pitch and two vowel
@@ -262,11 +491,16 @@ function chant() {
 const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol"};
 let sayTimer = 0;
 function lineHandle(line) {
-	// v4 sends a fourth @hud line, so the tests keep more lines to find
-	// events from early in a long scene.
-	window.gameLines.push(line);
-	if (window.gameLines.length > 1600) {
-		window.gameLines.shift();
+	// The tests read events from gameLines. The @hud lines only set
+	// gameState and the @perf lines go to gamePerfLines, so the many
+	// lines they make no longer push early events out (task 00031).
+	if (line.startsWith("@perf")) {
+		window.gamePerfLines.push(line);
+	} else if (!line.startsWith("@hud")) {
+		window.gameLines.push(line);
+		if (window.gameLines.length > 4000) {
+			window.gameLines.shift();
+		}
 	}
 	if (line.startsWith("warning: object model")) {
 		return;
@@ -328,6 +562,9 @@ function lineHandle(line) {
 	case "@log":
 		logAdd(rest);
 		break;
+	case "@music":
+		musicSet(rest);
+		break;
 	case "@ready":
 		$("go").textContent = "Click to play";
 		window.gameReady = true;
@@ -371,7 +608,13 @@ function hudDraw() {
 		party.push("Clues found " + s.clues + " of 5");
 	}
 	if (s.bus > 0) {
-		party.push("Driving the bus" + (s.plates > 0 ? ", plated" : ""));
+		party.push("Driving the bus" + (s.plates > 0 ? ", plated" : "") + ", bus health " + (s.bushp ?? 100));
+	}
+	if (s.under > 0 && s.farm === 1) {
+		party.push("The zombie farm, feed tanks left " + s.tanks);
+	}
+	if (s.inv > 0) {
+		party.push("THE INVASION. Invaders down " + (s.ikills ?? 0));
 	}
 	$("party").innerHTML = party.join("<br>");
 	const items = [];
@@ -475,6 +718,9 @@ $("cover").addEventListener("click", () => {
 		return;
 	}
 	audioInit();
+	if (window.gameMusic) {
+		musicSet(window.gameMusic);
+	}
 	$("cover").style.display = "none";
 	canvas.focus();
 	canvas.requestPointerLock && canvas.requestPointerLock();

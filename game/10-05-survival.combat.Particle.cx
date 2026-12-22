@@ -15,4 +15,5 @@ type Particle struct {
 	material f32
 	spin f32
 	shape i32
+	floor f32
 }

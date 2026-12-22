@@ -1,7 +1,7 @@
 package main
 
 func particlesUpdate(dt f32) {
-	global particles, particleTime
+	global particles, particleTime, game
 	if particleTime <= 0.0 {
 		return
 	}
@@ -14,7 +14,11 @@ func particlesUpdate(dt f32) {
 			particles[i].x = particles[i].x + particles[i].vx * dt
 			particles[i].y = particles[i].y + particles[i].vy * dt
 			particles[i].z = particles[i].z + particles[i].vz * dt
-			floor := groundAt(particles[i].x, particles[i].z, 0.05, particles[i].y + 0.3, 0.0)
+			// the floor under it is looked up again every eighth frame only
+			if (i + game.frame) % 8 == 0 {
+				particles[i].floor = groundAt(particles[i].x, particles[i].z, 0.05, particles[i].y + 0.3, 0.0)
+			}
+			var floor f32 = particles[i].floor
 			if particles[i].y < floor + particles[i].size * 0.5 {
 				particles[i].y = floor + particles[i].size * 0.5
 				particles[i].vx = particles[i].vx * 0.3

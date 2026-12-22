@@ -3,3 +3,4 @@ package main
 const SceneBusPlates i32 = 44
 const SceneBusWindow i32 = 45
 const SceneBusView i32 = 56
+const SceneBusBomb i32 = 72

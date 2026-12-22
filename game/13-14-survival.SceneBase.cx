@@ -4,3 +4,4 @@ package main
 const SceneBaseGate i32 = 37
 const SceneBaseBench i32 = 46
 const SceneBaseView i32 = 53
+const SceneBaseInvasion i32 = 69

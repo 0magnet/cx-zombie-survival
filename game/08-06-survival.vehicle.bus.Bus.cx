@@ -12,4 +12,6 @@ type Bus struct {
 	bumpWait f32
 	engineWait f32
 	engineSent f32
+	hp f32
+	wrecked bool
 }

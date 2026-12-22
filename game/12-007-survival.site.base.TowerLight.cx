@@ -1,0 +1,5 @@
+package main
+
+const TowerLightX f32 = 135.95
+const TowerLightZ f32 = -35.0
+const TowerLightTop f32 = 4.0

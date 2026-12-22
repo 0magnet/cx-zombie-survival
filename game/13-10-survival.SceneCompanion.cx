@@ -2,3 +2,5 @@ package main
 
 const SceneCompanionLadder i32 = 28
 const SceneCompanionPan i32 = 36
+const SceneCompanionBus i32 = 66
+const SceneCompanionStairs i32 = 67

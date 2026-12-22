@@ -1,0 +1,30 @@
+package main
+
+// ---------------------------------------------------------------- the
+// player's hits. meleeHit and pistolFire call these.
+
+// invasionMelee hits the nearest invader or feed tank in reach that is
+// nearer than limit, and reports whether it hit one.
+func invasionMelee(reach f32, damage f32, limit f32) bool {
+	var fx f32 = forwardX()
+	var fz f32 = forwardZ()
+	tk, td := trooperInReach(reach)
+	mk, md := moleInReach(reach)
+	var ft i32 = farmTankInReach(reach)
+	if tk >= 0 && td < limit && (mk < 0 || td <= md) {
+		printf("@ev melee hit invader %d\n", tk)
+		trooperDamage(tk, damage, fx * 4.0, fz * 4.0)
+		return true
+	}
+	if mk >= 0 && md < limit {
+		printf("@ev melee hit mole %d\n", mk)
+		moleDamage(mk, damage)
+		return true
+	}
+	if ft >= 0 && limit >= reach {
+		printf("@ev melee hit farm tank %d\n", ft)
+		farmTankDamage(ft, damage)
+		return true
+	}
+	return false
+}

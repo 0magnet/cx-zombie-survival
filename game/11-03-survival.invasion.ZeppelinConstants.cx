@@ -1,0 +1,9 @@
+package main
+
+const ZeppelinMax i32 = 2
+const ZeppelinHealth f32 = 125.0
+const ZeppelinHeight f32 = 40.0
+const ZeppelinNone i32 = 0
+const ZeppelinFly i32 = 1
+const ZeppelinFall i32 = 2
+const ZeppelinWreck i32 = 3

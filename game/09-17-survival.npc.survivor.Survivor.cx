@@ -32,4 +32,6 @@ type Survivor struct {
 	climb bool
 	ladder i32
 	waitTold bool
+	riding bool
+	row i32
 }

@@ -1,0 +1,12 @@
+package main
+
+// zombiesCalm sends every zombie back to shambling, after the player wakes.
+func zombiesCalm() {
+	global zombies, zombieCount
+	var i i32
+	for i = 0; i < zombieCount; i++ {
+		if zombies[i].state == ZombieChase && !zombies[i].far {
+			zombies[i].state = ZombieIdle
+		}
+	}
+}

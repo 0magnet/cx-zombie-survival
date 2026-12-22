@@ -28,8 +28,14 @@ func meleeHit(reach f32, damage f32, knock f32, count i32, knockDown bool) {
 				printf("@ev melee hit generator %d\n", player.swingKind)
 				generatorDamage(damage)
 			} else if hits == 0 {
-				printf("@ev melee miss %d %d\n", player.swingKind, player.state)
+				// v5: an invader, a mole tank or a feed tank of the farm
+				if !invasionMelee(reach, damage, reach) {
+					printf("@ev melee miss %d %d\n", player.swingKind, player.state)
+				}
 			}
+			hits = count
+		} else if hits == 0 && invasionMelee(reach, damage, bestDistance) {
+			// v5: an invader nearer than the zombie takes the first hit
 			hits = count
 		} else {
 			printf("@ev melee hit %d %d %d\n", player.swingKind, best, player.state)

@@ -1,0 +1,22 @@
+package main
+
+// farmTankInReach is the feed tank in front of the player within reach,
+// or -1, for a melee hit.
+func farmTankInReach(reach f32) i32 {
+	global player, farm, farmTankHp, farmTankX, farmTankZ
+	if farm.destroyed || !player.under {
+		return -1
+	}
+	var k i32
+	for k = 0; k < FarmTankCount; k++ {
+		if farmTankHp[k] > 0.0 {
+			var dx f32 = farmTankX[k] - player.x
+			var dz f32 = farmTankZ[k] - player.z
+			d := lengthXZ(dx, dz)
+			if d < reach + 1.5 && dx * forwardX() + dz * forwardZ() > d * 0.5 {
+				return k
+			}
+		}
+	}
+	return -1
+}

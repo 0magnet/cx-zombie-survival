@@ -1,0 +1,17 @@
+package main
+
+// companionsRide keeps the seated survivors in their rows as the bus
+// moves: one behind the other on the left, behind the driver.
+func companionsRide() {
+	global survivors, survivorCount, bus
+	var k i32
+	for k = 0; k < survivorCount; k++ {
+		if survivors[k].riding {
+			var forward f32 = 0.6 - i32.f32(survivors[k].row) * 1.7
+			survivors[k].x = busPointX(forward, 0.6)
+			survivors[k].z = busPointZ(forward, 0.6)
+			survivors[k].y = 0.35
+			survivors[k].yaw = bus.yaw
+		}
+	}
+}
