@@ -1,0 +1,11 @@
+open /game/index.html?scene=13&fps
+wait-eval window.gameReady === true || window.gameExit !== undefined
+wait 800
+eval document.getElementById("cover").style.display = "none"; "ok"
+drag #cxfx-canvas 300 300 500 340
+wait 800
+eval window.yaw1 = gameState.yaw; window.lock1 = document.pointerLockElement === document.getElementById("cxfx-canvas"); "ok"
+drag #cxfx-canvas 400 300 600 300
+wait 800
+eval-save verdict !lock1 ? "no lock" : yaw1 === 0 ? "first drag did not turn" : gameState.yaw === yaw1 ? "no turn with the lock" : window.gameExit !== undefined ? "exited " + window.gameExit : "turns"
+eval-save lines window.gameLines.join("\n")

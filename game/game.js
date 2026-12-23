@@ -15,11 +15,11 @@ window.gameLines = [];
 window.gameState = {};
 window.gamePerfLines = [];
 
-// Pointer lock: the glfw shim of cx reads offsetX and offsetY of a mouse
+// Pointer lock: the glfw shim of cx reads offsetX and offsetY of a pointer
 // move. While the pointer is locked those stop changing, so a capture
 // listener puts the summed movementX and movementY in their place.
 let mouseX = 0, mouseY = 0;
-window.addEventListener("mousemove", (e) => {
+window.addEventListener("pointermove", (e) => {
 	if (document.pointerLockElement === canvas || e.gameSynthetic) {
 		mouseX += e.movementX || 0;
 		mouseY += e.movementY || 0;
@@ -30,7 +30,7 @@ window.addEventListener("mousemove", (e) => {
 // A mouse button event sets the shim's cursor from its offsetX and offsetY
 // too, and while the pointer is locked those are the frozen position, so a
 // click jumped the view and back. Give them the summed values.
-for (const type of ["mousedown", "mouseup"]) {
+for (const type of ["pointerdown", "pointerup"]) {
 	window.addEventListener(type, (e) => {
 		if (document.pointerLockElement === canvas || e.gameSynthetic) {
 			Object.defineProperty(e, "offsetX", {value: mouseX});
@@ -40,13 +40,13 @@ for (const type of ["mousedown", "mouseup"]) {
 }
 // gameClick presses or releases the left mouse button, for tests.
 window.gameClick = (down) => {
-	const e = new MouseEvent(down ? "mousedown" : "mouseup", {button: 0, bubbles: true});
+	const e = new PointerEvent(down ? "pointerdown" : "pointerup", {button: 0, pointerType: "mouse", bubbles: true});
 	e.gameSynthetic = true;
 	canvas.dispatchEvent(e);
 };
 // gameMouse turns the view as a mouse move of dx dy would, for tests.
 window.gameMouse = (dx, dy) => {
-	const e = new MouseEvent("mousemove", {movementX: dx, movementY: dy, bubbles: true});
+	const e = new PointerEvent("pointermove", {movementX: dx, movementY: dy, pointerType: "mouse", bubbles: true});
 	e.gameSynthetic = true;
 	canvas.dispatchEvent(e);
 };
@@ -591,7 +591,7 @@ function chant() {
 const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol", 4: "Rifle"};
 let sayTimer = 0;
 const savePath = "/home/cx/survival-save.bin";
-const saveKey = "untitled-zombie-game-v10-save";
+const saveKey = "untitled-zombie-game-v11-save";
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
 	// gameState and the @perf lines go to gamePerfLines, so the many
@@ -847,7 +847,7 @@ async function gameStart() {
 		}
 	};
 	await Promise.all(Array.from({length: 24}, sourceWorker));
-	proc.registerURL("/bin/cx", "../runtime/cx/sha1-0c0c9010c4/cx.wasm");
+	proc.registerURL("/bin/cx", "../runtime/cx/sha1-8149afe627/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
 	// v3 and v4 draw at most 480 lines and the page scales them up without
 	// smoothing, for the chunky pixels of a late 1990s game.

@@ -1,46 +1,30 @@
-# v10 changes
+# v11 changes
 
-v10 is v9 with solid zeppelins. The changes of the versions before it are
-in `game/CHANGES.md` of their tags, `v0.0.1` to `v0.0.9`.
+v11 is v10 on a faster CX runtime. The game itself is the same. The changes
+of the versions before it are in `game/CHANGES.md` of their tags, `v0.0.1`
+to `v0.0.10`.
 
-## Solid zeppelins (task 00281)
+## The whole game on the fast vm
 
-A player who jumped from the roof onto a zeppelin fell straight through
-it. The zeppelins only existed as drawings and as targets for shots. The
-collision code knew only the fixed boxes of the city.
+CX has two loops that run a program, an old one and a fast one, the vm. One
+function the vm cannot run keeps the whole program on the old loop. The
+save and load code used `sys/reflect` and `os.Open`, so all of v10 ran on
+the old loop. skycoin-cx #914 lets the vm run them, so all of v11 runs on
+the vm.
 
-`WorldZeppelinColumnFof` now gives the height span a zeppelin fills over a
-point, from the sizes of the drawn model: the envelope with its ridge, the
-nose and tail, the fins, the keel, the engine beam and the gondola. It
-follows the zeppelin's heading and, when it falls, its tilt. The player's
-move and fall check it the way they check the city:
+Medians of three runs in headless Brave at 1024 by 768, on a machine with
+an old built in GPU. CPU time is that of all browser processes. The GPU
+limits the frame rate there, so it rises less than the CPU time falls.
 
-- The player lands on the top, stands, walks, slides and jumps there. The
-  feet follow the slope of the ridge.
-- The zeppelin carries the player who stands on it, and a jump keeps its
-  motion until the next landing. With the player on it, the zeppelin turns
-  back before the edge of the map.
-- The hull, the keel and the gondola stop the player from the side and
-  from below, and a zeppelin that flies into the player pushes them along.
-- A shot zeppelin that sinks takes the player down with it. The wreck on
-  the street is solid too.
-- The envelope gives, so a fall onto it hurts a third as much as a fall
-  onto a roof. The drop from the start roof to a zeppelin at its usual
-  height costs about 24 health in place of 73.
-- The glider lands on top of a zeppelin, rides along and takes off from
-  it. It crashes into the side as it does into a wall. When the zeppelin
-  goes down, the glider is set down on the roof or the street below.
-- On the deck the player shoots over the hull. Aiming down still hits it.
+| scene | CPU ms per frame, v10 | v11 | frames per second, v10 | v11 | seconds to load, v10 | v11 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 32.9 | 10.5 | 34.2 | 35.9 | 26.4 | 19.1 |
+| 60 | 38.5 | 13.6 | 30.2 | 32.7 | 38.3 | 20.2 |
+| 68 | 39.7 | 11.8 | 29.9 | 33.6 | 37.1 | 20.3 |
+| 75 | 48.1 | 19.7 | 22.9 | 23.6 | 37.2 | 21.1 |
 
-Zeppelins still fly through tall buildings. A player on top is stopped by
-the wall and left behind.
+## Pointer events
 
-Scenes 114 to 117 and the tests `zeppelin-deck`, `zeppelin-hull`,
-`zeppelin-glider`, `zeppelin-roof` and `zeppelin-ride-down` cover this.
-
-The saved game of v10 has its own key, as the saved state has two new
-fields.
-
-The frame rate holds. Medians of three interleaved runs against v9 on an
-idle machine are 42 against 42 fps in scene 0, 27 against 28 in scene 60
-and 28 against 28 in scene 75.
+The new runtime listens to pointer events in place of mouse events, so
+`game.js` corrects the position of those while the pointer is locked. The
+test `mouse-look` clicks and moves with real mouse input.
