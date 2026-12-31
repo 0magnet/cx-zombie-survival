@@ -9,7 +9,7 @@ import "sys/string"
 func RenderSignsSignPackFon(s i32, text str) {
 	global state.survivalState
 	var signsSignColumns i32 = 12
-	var bytes []ui8 = string.BytesOfString(text)
+	var bytes []ui8 = string.ConvertStringToBytes(text)
 	var n i32 = len(bytes)
 	var glyphs [36]i32
 	var lengths [3]i32

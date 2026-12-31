@@ -4,7 +4,7 @@ import "sys/os"
 
 func SurvivalArgumentNumberFof(index i32, fallback i32) i32 {
 	var buffer [16]ui8
-	length := os.ArgRead(index, buffer)
+	length := os.CommandLineReadArgumentBytes(index, buffer)
 	if length <= 0 {
 		return fallback
 	}

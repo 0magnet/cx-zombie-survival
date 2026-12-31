@@ -591,7 +591,7 @@ function chant() {
 const hudNames = {0: "Fists", 1: "Knife", 2: "Axe", 3: "Pistol", 4: "Rifle"};
 let sayTimer = 0;
 const savePath = "/home/cx/survival-save.bin";
-const saveKey = "untitled-zombie-game-v11-save";
+const saveKey = "untitled-zombie-game-v12-save";
 function lineHandle(line) {
 	// The tests read events from gameLines. The @hud lines only set
 	// gameState and the @perf lines go to gamePerfLines, so the many
@@ -847,7 +847,7 @@ async function gameStart() {
 		}
 	};
 	await Promise.all(Array.from({length: 24}, sourceWorker));
-	proc.registerURL("/bin/cx", "../runtime/cx/sha1-8149afe627/cx.wasm");
+	proc.registerURL("/bin/cx", "../runtime/cx/sha1-85d2cbb005/cx.wasm");
 	const ratio = window.innerWidth / Math.max(1, window.innerHeight);
 	// v3 and v4 draw at most 480 lines and the page scales them up without
 	// smoothing, for the chunky pixels of a late 1990s game.

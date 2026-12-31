@@ -89,7 +89,7 @@ func main() {
 	}
 	printf("@ready\n")
 	printf("@say You wake on the roof. The city below has gone quiet, but for them.\n")
-	os.OutputFlush()
+	os.StandardOutputFlushBuffer()
 	var aspect f32 = i32.f32(state.survivalState.shared.game.width) / i32.f32(state.survivalState.shared.game.height)
 	last := glfw.GetTime()
 	for !glfw.ShouldClose(state.survivalState.shared.input.window) {
@@ -362,7 +362,7 @@ func main() {
 		render.RenderEffectSetFon(0.0)
 		render.RenderViewDrawFon(state.survivalState.shared.game.time)
 		SurvivalPerfAddFon(f64.f32(drawStart - now), f64.f32(zombieTime), f64.f32(aiTime - zombieTime), f64.f32(glfw.GetTime() - drawStart), frameTime)
-		os.OutputFlush()
+		os.StandardOutputFlushBuffer()
 		glfw.PollEvents()
 		glfw.SwapBuffers(state.survivalState.shared.input.window)
 	}

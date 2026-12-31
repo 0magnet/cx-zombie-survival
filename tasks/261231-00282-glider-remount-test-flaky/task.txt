@@ -1,0 +1,15 @@
+00282 glider-remount test flaky
+
+status: open
+version: v11, v12
+kind: bug
+
+Problem: the browser test glider-remount expects one crash after the
+player takes the glider again. Some runs print a second "@ev crash"
+within 1.5 s of the launch and the test fails. On 2026-12-31 the test
+failed one run in five on v11 and two runs in six on v12. The two
+versions have the same game code, so the cause is older than v12.
+
+Plan: print the start spot, the heading and the solid that stops the
+glider. Then find why the check of VehicleGliderMountFon lets the
+glider start toward that solid.

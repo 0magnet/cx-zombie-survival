@@ -1,30 +1,55 @@
-# v11 changes
+# v12 changes
 
-v11 is v10 on a faster CX runtime. The game itself is the same. The changes
-of the versions before it are in `game/CHANGES.md` of their tags, `v0.0.1`
-to `v0.0.10`.
+v12 is v11 on the current CX. The rules, the world and the look of the game
+are the same. The changes of the versions before v12 are in `game/CHANGES.md`
+of their tags, `v0.0.1` to `v0.0.11`.
 
-## The whole game on the fast vm
+## New names of the CX library functions
 
-CX has two loops that run a program, an old one and a fast one, the vm. One
-function the vm cannot run keeps the whole program on the old loop. The
-save and load code used `sys/reflect` and `os.Open`, so all of v10 ran on
-the old loop. skycoin-cx #914 lets the vm run them, so all of v11 runs on
-the vm.
+CX language version 2612300001 gives most library functions a new name, and
+the compiler refuses the old name. The game called 12 of these functions, in
+five files.
 
-Medians of three runs in headless Brave at 1024 by 768, on a machine with
-an old built in GPU. CPU time is that of all browser processes. The GPU
-limits the frame rate there, so it rises less than the CPU time falls.
+| old name | new name |
+|---|---|
+| `os.ArgRead` | `os.CommandLineReadArgumentBytes` |
+| `os.Close` | `os.FileDescriptorClose` |
+| `os.Create` | `os.FileCreate` |
+| `os.Open` | `os.FileOpenWithReadAccess` |
+| `os.OutputFlush` | `os.StandardOutputFlushBuffer` |
+| `os.ReadUI8Slice` | `os.FileDescriptorReadUi8Slice` |
+| `os.WriteUI8Slice` | `os.FileDescriptorWriteUi8Slice` |
+| `reflect.CxTypeOfValueGet` | `reflect.CxValueReadType` |
+| `serialize.CxSerializeEncodedSizeInBytesGet` | `serialize.CxTypeComputeEncodedSizeInBytes` |
+| `serialize.CxSerializeValueDecode` | `serialize.CxValueDecodeFromBytes` |
+| `serialize.CxSerializeValueEncode` | `serialize.CxValueEncodeToBytes` |
+| `string.BytesOfString` | `string.ConvertStringToBytes` |
 
-| scene | CPU ms per frame, v10 | v11 | frames per second, v10 | v11 | seconds to load, v10 | v11 |
+## New runtime
+
+v12 loads `runtime/cx/sha1-85d2cbb005/`, built from skycoin-cx 78848e77e3e8.
+Its `cx.wasm` has 42.7 MB, and that of v11 has 34.4 MB.
+
+The table shows medians of three runs in headless Brave at 1024 by 768. The test
+program runs v11 and v12 in turn. CPU time is that of all browser processes. The
+screen limits the frame rate to 60. The test program repeated a run when other
+programs used more than 2.5 of the 8 processors.
+
+| scene | CPU ms per frame, v11 | v12 | frames per second, v11 | v12 | seconds to load, v11 | v12 |
 |---:|---:|---:|---:|---:|---:|---:|
-| 0 | 32.9 | 10.5 | 34.2 | 35.9 | 26.4 | 19.1 |
-| 60 | 38.5 | 13.6 | 30.2 | 32.7 | 38.3 | 20.2 |
-| 68 | 39.7 | 11.8 | 29.9 | 33.6 | 37.1 | 20.3 |
-| 75 | 48.1 | 19.7 | 22.9 | 23.6 | 37.2 | 21.1 |
+| 0 | 10.6 | 10.5 | 60.0 | 60.0 | 17.9 | 18.2 |
+| 60 | 13.7 | 13.9 | 60.0 | 59.8 | 21.0 | 21.9 |
+| 68 | 13.8 | 13.5 | 60.0 | 60.0 | 21.2 | 21.4 |
+| 75 | 17.9 | 18.0 | 59.7 | 59.7 | 20.9 | 22.2 |
 
-## Pointer events
+v12 needs 0.2 to 1.3 s more to load. The added time lies between the start of
+the cx program and the first line of the game. The browser fetches and compiles
+the larger `cx.wasm` in about 0.03 s more, and the first bake of the models
+takes about 0.1 s more. Outside the browser, the new CX reads and checks the
+source as fast as the old CX (1.24 s and 1.26 s). The cause of the other part
+is not known.
 
-The new runtime listens to pointer events in place of mouse events, so
-`game.js` corrects the position of those while the pointer is locked. The
-test `mouse-look` clicks and moves with real mouse input.
+## Save files
+
+Each version keeps its save under a key of its own in the browser. A save of v11
+therefore does not appear in v12.
